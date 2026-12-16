@@ -10,7 +10,8 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
 
 - **[modelos/](modelos/)** — scripts prontos para copiar e ajustar:
   vigia de notícias, vigia de preço, resumo diário, coletor de links,
-  organizador de arquivos, gerador de imagem com texto, legenda automática.
+  organizador de arquivos, gerador de imagem com texto, legenda automática
+  e clonador de sites (cópia local de site seu/com permissão, p/ offline).
 - **[aprendizado/](aprendizado/)** — trilha do zero, 10 lições curtas,
   de "o que é um script" até agendar para rodar sozinho.
 - **[CATALOGO-EMPREGO.md](CATALOGO-EMPREGO.md)** — os scripts que já rodam
@@ -33,6 +34,11 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
   ambiente e GitHub Secrets.
 - **[termux-celular.md](termux-celular.md)** — script no Android com Termux.
 - **[galeria/](galeria/)** — exemplos da comunidade para adaptar.
+- **[clonador-de-sites.md](clonador-de-sites.md)** — clonador passo a passo
+  no Windows e no Android (Termux), com roteiro das vídeo-aulas em
+  [video/roteiro-clonador-windows.md](video/roteiro-clonador-windows.md) e
+  [video/roteiro-clonador-android.md](video/roteiro-clonador-android.md).
+  ⚠️ Só site seu ou com permissão; respeite direitos autorais e `robots.txt`.
 
 ## Como usar (Windows)
 
@@ -62,6 +68,7 @@ python modelos/coletor_links.py --teste
 python modelos/organizador_arquivos.py
 python modelos/gerador_imagem_texto.py
 python modelos/legenda_automatica.py
+python modelos/clonador_sites.py --teste
 ```
 
 O organizador **não move nada** sem `--mover`. Comece sempre sem.
