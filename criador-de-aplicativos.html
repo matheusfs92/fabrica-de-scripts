@@ -49,6 +49,18 @@ input[type=color]{height:48px;padding:4px}
 .paleta{display:flex;flex-wrap:wrap;gap:7px}.paleta button{background:var(--painel2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px;font-weight:600;font-family:inherit}
 .gradefundo{background-image:linear-gradient(color-mix(in srgb,var(--texto) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--texto) 7%,transparent) 1px,transparent 1px);background-size:24px 24px;border-radius:14px;padding:4px 12px}
 .prevwrap{position:sticky;top:64px}
+body.letra-grande-pagina{font-size:19px}
+body.contraste-pagina{--fundo:#000;--painel:#111;--painel2:#222;--texto:#fff;--suave:#eee;--campo:#000;--borda:#fff;--destaque:#ffe600}
+.navrapida{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.navrapida a{background:var(--painel);border:1px solid var(--borda);color:var(--texto);border-radius:999px;padding:8px 13px;font-weight:650;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.iconeprev{width:84px;height:84px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;margin:8px 0;box-shadow:var(--sombra)}
+.projetos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.projeto{background:var(--painel2);border:1px solid var(--borda);border-radius:14px;padding:14px}
+.projeto .em{font-size:2rem}.projeto small{color:var(--suave);display:block;margin:4px 0 10px}
+.arrastar{cursor:grab;touch-action:none;padding:8px 6px;font-size:1.15rem;user-select:none}
+.ladoalado{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ladoalado figure{margin:0}.ladoalado figcaption{font-weight:650;margin:6px 0}
+.ladoalado iframe{width:100%;height:480px;border:6px solid #111;border-radius:24px;background:#fff}
 .aparelho{margin:0 auto;border:9px solid #111;border-radius:34px;overflow:hidden;background:#fff;transition:width .25s;max-width:100%;box-shadow:var(--sombra)}
 .aparelho.celular{width:320px}.aparelho.tablet{width:560px;border-radius:22px}.aparelho.windows{width:100%;border:3px solid #111;border-radius:12px}
 .aparelho .barra{background:#222;color:#fff;padding:8px 12px;font-size:.92rem;display:none}
@@ -96,16 +108,29 @@ summary{font-weight:650;cursor:pointer;font-size:1rem;min-height:36px}
 arrastando blocos, ajuste todos os parâmetros, confira a qualidade e baixe o
 <strong>aplicativo instalável (PWA)</strong> para celular e Windows — com código
 pronto de <strong>Electron, Tauri e Capacitor</strong> no pacote.</p>
+<nav class="navrapida" aria-label="Ir direto para">
+<a href="#conversar">💬 Conversar</a><a href="#modelosSec">🧑‍🏭 Modelos</a>
+<a href="#desenhar">🎨 Desenhar</a><a href="#previaSec">📱 Prévia</a>
+<a href="#meusApps">🗂️ Meus aplicativos</a><a href="#publicar">🚀 Publicar</a>
+</nav>
+<div class="cartao"><strong>♿ Acessibilidade desta página</strong>
+<div class="linha" style="margin-top:8px">
+<button class="botao sec mini" id="pagLetra">🔠 Letra grande</button>
+<button class="botao sec mini" id="pagContraste">◐ Alto contraste</button>
+<button class="botao sec mini" id="pagOuvir">🔊 Ouvir a página</button>
+</div></div>
 <p class="aviso"><strong>Limites honestos:</strong> o navegador não compila
 <code>.exe</code>/<code>.apk</code> aqui; o PWA sai pronto e instalável, e o
 pacote traz o código e o passo a passo para gerar instalador e loja. Login
 simulado guarda só neste aparelho e <strong>não é segurança de verdade</strong>.
 Notificação com o app fechado e formulário que guarda mensagens precisam de servidor.</p>
 
-<h2><span class="passo">1</span> Comece por um modelo completo</h2>
+<h2 id="modelosSec"><span class="passo">1</span> Comece conversando ou por um modelo de profissão</h2>
+<p>Não sabe por onde começar? Conte na conversa logo abaixo — ex.: “quero um app de loja com Pix” — que a primeira tela já nasce montada. Ou toque num modelo:</p>
+<div class="linha"><input id="buscaModelo" type="search" placeholder="🔎 Buscar modelo: loja, igreja, barbearia…" aria-label="Buscar modelo"></div>
 <div class="modelos" id="modelos"></div>
 
-<h2>💬 Conversar para criar</h2>
+<h2 id="conversar">💬 Conversar para criar</h2>
 <div class="cartao">
 <p>Conte o que você quer criar, do seu jeito. O assistente pergunta, sugere
 ideias e monta os parâmetros para você ajustar no editor.</p>
@@ -124,6 +149,8 @@ limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
 <button data-sugestao="Quero um app de notícias da minha cidade">📰 Notícias</button>
 <button data-sugestao="Quero um app para organizar tarefas e lembretes">📋 Tarefas</button>
 <button data-sugestao="Me dá uma ideia legal de aplicativo">💡 Me dá uma ideia</button>
+<button data-sugestao="Quero um app de barbearia com agenda e WhatsApp">💈 Barbearia</button>
+<button data-sugestao="Quero um app de escola com avisos e agenda">🎓 Escola</button>
 <button data-sugestao="Como publico meu aplicativo grátis?">🚀 Como publicar</button>
 </div>
 </div>
@@ -149,6 +176,9 @@ limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
 </div>
 <div class="cartao">
 <label for="emoji">Ícone (emoji)</label><input id="emoji" maxlength="4">
+<div class="iconeprev" id="iconePrev" aria-label="Prévia do ícone">📱</div>
+<button class="botao sec mini" id="baixarIcone" type="button">⬇️ Baixar ícone PNG 512</button>
+<p>Prévia do ícone e da tela de abertura: o emoji sobre a cor principal. No pacote vão SVG + PNG 512/192/180/32.</p>
 <label for="cor">Cor principal</label><input id="cor" type="color">
 <label for="cor2">Cor de fundo</label><input id="cor2" type="color">
 <label for="tema">Tema</label><select id="tema"><option value="escuro">Escuro</option><option value="claro">Claro</option><option value="auto">Automático (segue o aparelho)</option></select>
@@ -173,7 +203,7 @@ limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
 </div>
 </div>
 
-<h2><span class="passo">3</span> Desenhe as telas</h2>
+<h2 id="desenhar"><span class="passo">3</span> Desenhe as telas</h2>
 <p>Toque numa tela, arraste os blocos para mudar a ordem (ou use ↑ ↓), toque
 num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o topo da tela.</p>
 <div class="abas" id="abasTelas"></div>
@@ -220,7 +250,8 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 
 <h2><span class="passo">4</span> Comportamento avançado</h2>
 <div class="grade">
-<div class="cartao"><strong>Dados e busca</strong>
+<div class="cartao"><strong>🗄️ Banco de dados fácil (neste aparelho)</strong>
+<p>Adicione o bloco <strong>🗄️ Banco de dados</strong> numa tela: cada linha do texto do bloco vira um campo (ex.: Nome, Telefone, Preço). Quem usa o app cadastra, busca, apaga e exporta os registros — tudo salvo no aparelho, sem servidor. Para dados compartilhados entre pessoas, precisa de servidor.</p>
 <label class="check"><input type="checkbox" id="salvar"> Salvar dados no aparelho</label>
 <label class="check"><input type="checkbox" id="busca"> Busca e filtro nas listas</label>
 <label for="graficoTipo">Gráfico</label>
@@ -230,9 +261,15 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <p>Se preencher, o bloco de dados tenta ler esse endereço; sem internet, mostra os itens do bloco.</p>
 </div>
 <div class="cartao"><strong>Acesso e permissões</strong>
-<label class="check"><input type="checkbox" id="login"> Login simulado (só neste aparelho)</label>
+<label class="check"><input type="checkbox" id="login"> Login e cadastro simulados (só neste aparelho)</label>
 <p class="aviso">Login simulado <strong>não protege nada</strong>: qualquer pessoa com o aparelho entra. Para conta de verdade precisa de servidor.</p>
 <label class="check"><input type="checkbox" class="permissao" value="notifications"> Notificações</label>
+<strong>🔔 Notificação do aplicativo</strong>
+<label for="notifTitulo">Título do aviso</label><input id="notifTitulo" placeholder="Novidade!">
+<label for="notifTexto">Texto do aviso</label><input id="notifTexto" placeholder="Tem coisa nova no aplicativo.">
+<label for="notifMinutos">Avisar depois de (minutos, com o app aberto)</label><input id="notifMinutos" type="number" min="0" max="1440" step="1">
+<button class="botao sec mini" id="testarNotif" type="button">🔔 Testar notificação agora</button>
+<p>Aviso com o app aberto funciona aqui. Aviso com o app fechado (push) precisa de servidor — o pacote não finge isso.</p>
 <label class="check"><input type="checkbox" class="permissao" value="camera"> Câmera</label>
 <label class="check"><input type="checkbox" class="permissao" value="microphone"> Microfone</label>
 <label class="check"><input type="checkbox" class="permissao" value="geolocation"> Localização</label>
@@ -249,12 +286,14 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 </div>
 </div>
 
-<h2><span class="passo">5</span> Prévia e qualidade</h2>
+<h2 id="previaSec"><span class="passo">5</span> Prévia e qualidade</h2>
 <div class="abas" role="tablist" aria-label="Aparelho da prévia">
 <button class="aba ativa" data-aparelho="celular">📱 Celular</button>
 <button class="aba" data-aparelho="tablet">📱 Tablet</button>
 <button class="aba" data-aparelho="windows">💻 Windows</button>
+<button class="aba" id="abaLado">🧩 Lado a lado</button>
 </div>
+<div class="ladoalado" id="ladoALado" hidden></div>
 <div class="editor">
 <div class="prevwrap"><div class="aparelho celular" id="aparelho">
 <div class="barra" id="barraJanela">Aplicativo — Windows</div>
@@ -263,11 +302,11 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <div class="cartao">
 <strong>✅ Teste de qualidade do app gerado</strong>
 <p><span class="nota" id="nota">–</span> / 100</p>
-<ul class="checklist" id="checklist"></ul>
+<ul class="checklist" id="checklist"></ul><p id="dicaQualidade"></p>
 </div>
 </div>
 
-<h2><span class="passo">6</span> Projetos</h2>
+<h2 id="meusApps"><span class="passo">6</span> Meus aplicativos</h2>
 <div class="cartao">
 <div class="linha">
 <input id="nomeProjeto" placeholder="Nome do projeto" aria-label="Nome do projeto">
@@ -284,7 +323,8 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <label class="botao sec" for="importarProjeto" style="text-align:center">⬆️ Importar projeto</label>
 <input id="importarProjeto" type="file" accept=".json,application/json" hidden>
 </div>
-<p>Projeto salvo fica neste navegador. Para guardar de verdade, exporte o .json ou baixe o pacote do app.</p>
+<div class="projetos" id="cartoesProjetos"></div>
+<p>Projeto salvo fica neste navegador. Para guardar de verdade, exporte o .json ou baixe o pacote do app. Toque em <strong>Continuar</strong> para voltar a editar de onde parou.</p>
 </div>
 
 <h2 id="publicar"><span class="passo">7</span> Baixar e publicar</h2>
@@ -299,8 +339,7 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 </div>
 <div class="cartao"><strong>🚀<span class="rotulo"> Publicar</span> no GitHub Pages</strong>
 <p>Jeito guiado: <a href="publicar-site.html">guia de publicar grátis</a>.
-Jeito direto: crie o repositório público e ligue Settings → Pages uma vez;
-depois envie os arquivos aqui. O token é <strong>digitado na hora e nunca guardado</strong> —
+Jeito direto, <strong>um toque</strong>: preencha usuário, nome do repositório e token — o Criador cria o repositório público se não existir, liga o GitHub Pages e envia os arquivos. O token é <strong>digitado na hora e nunca guardado</strong> —
 ele é apagado do campo ao terminar. Use token com acesso só a esse repositório.</p>
 <label for="ghUsuario">Usuário do GitHub</label><input id="ghUsuario" placeholder="matheusfs92">
 <label for="ghRepo">Repositório</label><input id="ghRepo" placeholder="meu-aplicativo">
@@ -328,7 +367,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let uid=1;
 const bloco=(tipo,titulo,texto,extra)=>Object.assign({id:uid++,tipo,titulo:titulo||"",texto:texto||"",link:"",cor:"",tamanho:"normal",oculto:false},extra||{});
 const tela=(nome,icone,blocos)=>({nome,icone:icone||"🏠",blocos:blocos||[]});
-function base(){return{nome:"Meu Aplicativo",descricao:"Feito na Fábrica de JavaScript",tipo:"lista",idioma:"pt-BR",autor:"",versao:"1.0.0",emoji:"📱",cor:"#f7df1e",cor2:"#141a08",tema:"escuro",fonte:"Arial,Helvetica,sans-serif",navegacao:"inferior",splashAtiva:true,splashTexto:"Carregando…",splashTempo:1.2,salvar:true,busca:true,graficoTipo:"barras",dadosUrl:"",login:false,permissoes:[],offline:true,instalar:true,letraGrande:false,contraste:false,leitor:false,botoesGrandes:true,reduzirMovimento:false,telas:[tela("Início","🏠",[bloco("titulo","Bem-vindo",""),bloco("texto","","Edite este texto no editor."),bloco("lista","Itens","Primeiro item\nSegundo item\nTerceiro item")]),tela("Sobre","ℹ️",[bloco("texto","Sobre","Conte aqui o que o aplicativo faz.")])]};}
+function base(){return{nome:"Meu Aplicativo",descricao:"Feito na Fábrica de JavaScript",tipo:"lista",idioma:"pt-BR",autor:"",versao:"1.0.0",emoji:"📱",cor:"#f7df1e",cor2:"#141a08",tema:"escuro",fonte:"Arial,Helvetica,sans-serif",navegacao:"inferior",splashAtiva:true,splashTexto:"Carregando…",splashTempo:1.2,salvar:true,busca:true,graficoTipo:"barras",dadosUrl:"",login:false,notifTitulo:"Novidade!",notifTexto:"Tem coisa nova no aplicativo.",notifMinutos:0,permissoes:[],offline:true,instalar:true,letraGrande:false,contraste:false,leitor:false,botoesGrandes:true,reduzirMovimento:false,telas:[tela("Início","🏠",[bloco("titulo","Bem-vindo",""),bloco("texto","","Edite este texto no editor."),bloco("lista","Itens","Primeiro item\nSegundo item\nTerceiro item")]),tela("Sobre","ℹ️",[bloco("texto","Sobre","Conte aqui o que o aplicativo faz.")])]};}
 const MODELOS=[
 {id:"lista",em:"📋",nome:"Lista / tarefas",desc:"Anotar e marcar feito",faz:s=>{s.nome="Minhas Tarefas";s.emoji="📋";s.telas=[tela("Tarefas","📋",[bloco("titulo","Minhas tarefas",""),bloco("lista","Para fazer","Comprar pão\nEstudar JavaScript\nCaminhar 20 minutos")]),tela("Feitas","✅",[bloco("texto","Feitas","Mova para cá o que terminar.")])];}},
 {id:"loja",em:"🛒",nome:"Loja",desc:"Produto, Pix e WhatsApp",faz:s=>{s.nome="Minha Loja";s.tipo="loja";s.emoji="🛒";s.permissoes=["clipboard-write"];s.telas=[tela("Produtos","🛒",[bloco("titulo","Produtos",""),bloco("produto","Produto 1","R$ 29,90"),bloco("produto","Produto 2","R$ 49,90"),bloco("pix","Pagar com Pix",""),bloco("whatsapp","Pedir no WhatsApp","")]),tela("Contato","💬",[bloco("whatsapp","Falar com a loja",""),bloco("mapa","Onde estamos","")])];}},
@@ -341,9 +380,13 @@ const MODELOS=[
 {id:"igreja",em:"⛪",nome:"Igreja",desc:"Cultos e avisos",faz:s=>{s.nome="Nossa Igreja";s.tipo="igreja";s.emoji="⛪";s.telas=[tela("Início","⛪",[bloco("titulo","Bem-vindo",""),bloco("agenda","Horários","Domingo 9h\nQuarta 19h30"),bloco("video","Mensagem","")]),tela("Avisos","📣",[bloco("card","Aviso","Escreva o aviso aqui.")])];}},
 {id:"curriculo",em:"🧑‍💼",nome:"Currículo",desc:"Portfólio pessoal",faz:s=>{s.nome="Meu Currículo";s.tipo="curriculo";s.emoji="🧑‍💼";s.telas=[tela("Sobre mim","🧑‍💼",[bloco("imagem","Minha foto",""),bloco("texto","Resumo","Conte sua experiência."),bloco("lista","Habilidades","Atendimento\nInformática\nTrabalho em equipe")]),tela("Contato","💬",[bloco("whatsapp","WhatsApp",""),bloco("botao","Baixar currículo","")])];}},
 {id:"calculadora",em:"🧮",nome:"Calculadora",desc:"Contas rápidas",faz:s=>{s.nome="Calculadora";s.tipo="calculadora";s.emoji="🧮";s.telas=[tela("Calcular","🧮",[bloco("calculadora","Calculadora","")])];}},
+{id:"barbearia",em:"💈",nome:"Barbearia / salão",desc:"Agenda e WhatsApp",faz:s=>{s.nome="Minha Barbearia";s.tipo="agenda";s.emoji="💈";s.cor="#c9a227";s.permissoes=["notifications","clipboard-write"];s.telas=[tela("Serviços","💈",[bloco("produto","Corte","R$ 35,00"),bloco("produto","Barba","R$ 25,00"),bloco("whatsapp","Agendar no WhatsApp","")]),tela("Agenda","🗓️",[bloco("agenda","Horários","Seg a sex 9h às 19h\nSábado 9h às 17h"),bloco("mapa","Onde fica","")])];}},
+{id:"escola",em:"🎓",nome:"Escola / curso",desc:"Avisos e horários",faz:s=>{s.nome="Minha Escola";s.tipo="agenda";s.emoji="🎓";s.permissoes=["notifications"];s.telas=[tela("Avisos","📣",[bloco("card","Aviso importante","Escreva o aviso aqui."),bloco("agenda","Horários das aulas","Seg 8h\nQua 8h\nSex 8h")]),tela("Turmas","🎓",[bloco("lista","Turmas","Turma A\nTurma B\nTurma C"),bloco("whatsapp","Falar com a escola","")])];}},
+{id:"oficina",em:"🔧",nome:"Oficina / serviços",desc:"Orçamento e contato",faz:s=>{s.nome="Minha Oficina";s.tipo="formulario";s.emoji="🔧";s.cor="#ff8a3d";s.telas=[tela("Serviços","🔧",[bloco("lista","O que fazemos","Troca de óleo\nFreios\nRevisão completa"),bloco("formulario","Pedir orçamento","Nome\nTelefone\nMensagem"),bloco("whatsapp","WhatsApp da oficina","")]),tela("Local","📍",[bloco("mapa","Como chegar",""),bloco("texto","Horário","Seg a sex, 8h às 18h")])];}},
+{id:"delivery",em:"🍕",nome:"Delivery",desc:"Cardápio e pedido",faz:s=>{s.nome="Meu Delivery";s.tipo="loja";s.emoji="🍕";s.cor="#ff5252";s.permissoes=["clipboard-write"];s.telas=[tela("Cardápio","🍕",[bloco("produto","Pizza grande","R$ 49,90"),bloco("produto","Refrigerante 2L","R$ 12,00"),bloco("pix","Pagar com Pix",""),bloco("whatsapp","Fazer pedido","")]),tela("Entrega","🛵",[bloco("texto","Área de entrega","Escreva os bairros atendidos."),bloco("agenda","Horário","Todos os dias, 18h às 23h")])];}},
 {id:"chat",em:"💬",nome:"Chat",desc:"Respostas prontas",faz:s=>{s.nome="Atendimento";s.tipo="chat";s.emoji="💬";s.telas=[tela("Chat","💬",[bloco("chat","Pergunte","preço, horário ou endereço"),bloco("whatsapp","Falar com pessoa","")])];}}
 ];
-const TIPOS_BLOCO=[["titulo","🔠 Título"],["texto","📝 Texto"],["imagem","🖼️ Imagem"],["botao","🔘 Botão"],["card","🃏 Cartão"],["lista","📋 Lista"],["produto","🛒 Produto"],["numero","🔢 Número grande"],["grafico","📊 Gráfico"],["galeria","🖼️ Galeria"],["video","▶️ Vídeo"],["mapa","📍 Mapa"],["formulario","📝 Formulário"],["agenda","🗓️ Agenda"],["contagem","⏳ Contagem"],["whatsapp","💬 WhatsApp"],["pix","💠 Pix"],["calculadora","🧮 Calculadora"],["chat","💬 Chat"]];
+const TIPOS_BLOCO=[["titulo","🔠 Título"],["texto","📝 Texto"],["imagem","🖼️ Imagem"],["botao","🔘 Botão"],["card","🃏 Cartão"],["lista","📋 Lista"],["produto","🛒 Produto"],["numero","🔢 Número grande"],["grafico","📊 Gráfico"],["galeria","🖼️ Galeria"],["video","▶️ Vídeo"],["mapa","📍 Mapa"],["formulario","📝 Formulário"],["agenda","🗓️ Agenda"],["contagem","⏳ Contagem"],["whatsapp","💬 WhatsApp"],["pix","💠 Pix"],["calculadora","🧮 Calculadora"],["chat","💬 Chat"],["banco","🗄️ Banco de dados"],["notificacao","🔔 Notificação"]];
 let estado=base(), telaAtual=0, blocoSel=null, historico=[], futuro=[];
 function registrar(){historico.push(JSON.stringify(estado));if(historico.length>80)historico.shift();futuro=[];botoesHistorico();}
 function botoesHistorico(){$("desfazer").disabled=!historico.length;$("refazer").disabled=!futuro.length;}
@@ -352,24 +395,26 @@ function refazer(){if(!futuro.length)return;historico.push(JSON.stringify(estado
 $("desfazer").onclick=desfazer;$("refazer").onclick=refazer;
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();desfazer();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();refazer();}});
 function camposParaEstado(){
-  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl"].forEach(k=>estado[k]=$(k).value);
-  estado.splashTempo=parseFloat($("splashTempo").value)||0;
+  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl","notifTitulo","notifTexto"].forEach(k=>estado[k]=$(k).value);
+  estado.splashTempo=parseFloat($("splashTempo").value)||0;estado.notifMinutos=parseFloat($("notifMinutos").value)||0;
   ["splashAtiva","salvar","busca","login","offline","instalar","letraGrande","contraste","leitor","botoesGrandes","reduzirMovimento"].forEach(k=>estado[k]=$(k).checked);
   estado.permissoes=[...document.querySelectorAll(".permissao:checked")].map(c=>c.value);
 }
 function estadoParaCampos(){
-  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl"].forEach(k=>$(k).value=estado[k]??"");
-  $("splashTempo").value=estado.splashTempo??1.2;
+  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl","notifTitulo","notifTexto"].forEach(k=>$(k).value=estado[k]??"");
+  $("splashTempo").value=estado.splashTempo??1.2;$("notifMinutos").value=estado.notifMinutos??0;
   ["splashAtiva","salvar","busca","login","offline","instalar","letraGrande","contraste","leitor","botoesGrandes","reduzirMovimento"].forEach(k=>$(k).checked=!!estado[k]);
   document.querySelectorAll(".permissao").forEach(c=>c.checked=(estado.permissoes||[]).includes(c.value));
 }
 function desenharModelos(){
-  $("modelos").innerHTML=MODELOS.map(m=>'<button class="modelo" data-modelo="'+m.id+'"><span class="em">'+m.em+"</span><strong>"+esc(m.nome)+"</strong><small>"+esc(m.desc)+"</small></button>").join("");
+  const q=($("buscaModelo")?.value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const lista=MODELOS.filter(m=>!q||(m.nome+" "+m.desc).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q));
+  $("modelos").innerHTML=(lista.length?lista:MODELOS).map(m=>'<button class="modelo" data-modelo="'+m.id+'"><span class="em">'+m.em+"</span><strong>"+esc(m.nome)+"</strong><small>"+esc(m.desc)+"</small></button>").join("");
   document.querySelectorAll("[data-modelo]").forEach(b=>b.onclick=()=>{registrar();const m=MODELOS.find(x=>x.id===b.dataset.modelo);estado=base();m.faz(estado);telaAtual=0;blocoSel=null;sincronizar();$("msg").textContent="Modelo "+m.nome+" aplicado. Agora desenhe do seu jeito.";});
 }
 function desenharPaleta(){
   $("paleta").innerHTML=TIPOS_BLOCO.map(([t,n])=>'<button data-add="'+t+'">'+n+"</button>").join("");
-  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{registrar();const t=b.dataset.add;const novo=bloco(t,TIPOS_BLOCO.find(x=>x[0]===t)[1].replace(/^\S+\s/,""),t==="lista"?"Item 1\nItem 2":t==="grafico"?"Seg 10\nTer 16\nQua 12":"");estado.telas[telaAtual].blocos.push(novo);blocoSel=novo.id;sincronizar();});
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{registrar();const t=b.dataset.add;const novo=bloco(t,TIPOS_BLOCO.find(x=>x[0]===t)[1].replace(/^\S+\s/,""),t==="lista"?"Item 1\nItem 2":t==="grafico"?"Seg 10\nTer 16\nQua 12":t==="banco"?"Nome\nTelefone\nPreço":t==="notificacao"?"Tem novidade no aplicativo!":"");estado.telas[telaAtual].blocos.push(novo);blocoSel=novo.id;sincronizar();});
 }
 function desenharTelas(){
   $("abasTelas").innerHTML=estado.telas.map((t,i)=>'<button class="aba'+(i===telaAtual?" ativa":"")+'" data-tela="'+i+'">'+esc(t.icone)+" "+esc(t.nome)+"</button>").join("");
@@ -381,7 +426,7 @@ function desenharBlocos(){
   $("listaBlocos").className=$("grade").checked?"gradefundo":"";
   $("listaBlocos").innerHTML=blocos.length?blocos.map((b,i)=>
     '<div class="bloco'+(b.id===blocoSel?" sel":"")+(b.oculto?" oculto":"")+'" draggable="true" data-bloco="'+b.id+'">'
-    +'<div class="cab"><strong>'+esc(nomeTipo(b.tipo))+" — "+esc(b.titulo||"(sem título)")+'</strong>'
+    +'<div class="cab"><span class="arrastar" data-arrastar="'+b.id+'" title="Arraste para mudar a ordem">⠿</span><strong>'+esc(nomeTipo(b.tipo))+" — "+esc(b.titulo||"(sem título)")+'</strong>'
     +'<button class="iconebtn" data-mover="-1" data-i="'+i+'" title="Subir">↑</button>'
     +'<button class="iconebtn" data-mover="1" data-i="'+i+'" title="Descer">↓</button>'
     +'<button class="iconebtn" data-olho="'+i+'" title="Mostrar/ocultar">'+(b.oculto?"🙈":"👁️")+"</button></div>"
@@ -393,6 +438,19 @@ function desenharBlocos(){
     el.ondragend=()=>el.classList.remove("arrastando");
     el.ondragover=e=>e.preventDefault();
     el.ondrop=e=>{e.preventDefault();const id=+e.dataTransfer.getData("text/plain");const de=blocos.findIndex(x=>x.id===id),para=blocos.findIndex(x=>x.id===+el.dataset.bloco);if(de<0||para<0||de===para)return;registrar();const[mov]=blocos.splice(de,1);blocos.splice(para,0,mov);sincronizar();};
+  });
+  document.querySelectorAll("[data-arrastar]").forEach(alca=>{
+    alca.addEventListener("pointerdown",e=>{
+      e.preventDefault();const id=+alca.dataset.arrastar;
+      const mover=ev=>{
+        const alvo=document.elementFromPoint(ev.clientX,ev.clientY)?.closest("[data-bloco]");
+        if(!alvo||+alvo.dataset.bloco===id)return;
+        const de=blocos.findIndex(x=>x.id===id),para=blocos.findIndex(x=>x.id===+alvo.dataset.bloco);
+        if(de<0||para<0)return;const[mov]=blocos.splice(de,1);blocos.splice(para,0,mov);desenharBlocos();atualizarPrevia();
+      };
+      const soltar=()=>{removeEventListener("pointermove",mover);removeEventListener("pointerup",soltar);};
+      registrar();addEventListener("pointermove",mover);addEventListener("pointerup",soltar);
+    });
   });
   document.querySelectorAll("[data-mover]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.mover;if(j<0||j>=blocos.length)return;registrar();[blocos[i],blocos[j]]=[blocos[j],blocos[i]];sincronizar();});
   document.querySelectorAll("[data-olho]").forEach(b=>b.onclick=()=>{registrar();const bl=blocos[+b.dataset.olho];bl.oculto=!bl.oculto;sincronizar();});
@@ -413,7 +471,8 @@ $("apagarTela").onclick=()=>{if(estado.telas.length<=1){$("msg").textContent="O 
 $("duplicarBloco").onclick=()=>{const blocos=estado.telas[telaAtual].blocos;const i=blocos.findIndex(b=>b.id===blocoSel);if(i<0)return;registrar();const copia=clone(blocos[i]);copia.id=uid++;copia.titulo+=" (cópia)";blocos.splice(i+1,0,copia);blocoSel=copia.id;sincronizar();};
 $("apagarBloco").onclick=()=>{const blocos=estado.telas[telaAtual].blocos;const i=blocos.findIndex(b=>b.id===blocoSel);if(i<0)return;registrar();blocos.splice(i,1);blocoSel=null;sincronizar();};
 $("grade").onchange=()=>desenharBlocos();
-document.querySelectorAll("[data-aparelho]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-aparelho]").forEach(x=>x.classList.toggle("ativa",x===b));$("aparelho").className="aparelho "+b.dataset.aparelho;});
+document.querySelectorAll("[data-aparelho]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-aparelho]").forEach(x=>x.classList.toggle("ativa",x===b));$("abaLado").classList.remove("ativa");$("ladoALado").hidden=true;$("aparelho").className="aparelho "+b.dataset.aparelho;});
+$("abaLado").onclick=()=>{document.querySelectorAll("[data-aparelho]").forEach(x=>x.classList.remove("ativa"));$("abaLado").classList.add("ativa");$("ladoALado").hidden=false;atualizarPrevia();};
 </script>
 <script>
 "use strict";
@@ -446,6 +505,15 @@ function blocoHtml(p,b){
     case "pix": corpo='<button class="btn copiarPix" data-pix="'+esc(b.link)+'" style="background:'+esc(cor)+'">💠 '+(esc(b.titulo)||"Copiar chave Pix")+"</button>";break;
     case "calculadora": corpo="<h3>"+esc(b.titulo)+'</h3><label>Número 1<input class="n1" type="number" value="0"></label><label>Número 2<input class="n2" type="number" value="0"></label><button class="btn calc" data-op="+" style="background:'+esc(cor)+'">Somar</button> <button class="btn calc" data-op="-" style="background:'+esc(cor)+'">Subtrair</button> <button class="btn calc" data-op="*" style="background:'+esc(cor)+'">Multiplicar</button> <button class="btn calc" data-op="/" style="background:'+esc(cor)+'">Dividir</button><p class="resultado" style="font-size:1.7em;font-weight:bold"></p>';break;
     case "chat": corpo="<h3>"+esc(b.titulo)+'</h3><div class="card chatLog">Olá! Pergunte preço, horário ou endereço.</div><label>Sua mensagem<input class="chatIn"></label><button class="btn chatBtn" style="background:'+esc(cor)+'">Enviar</button>';break;
+    case "banco": {const campos=itens.length?itens:["Nome","Telefone"];
+      corpo="<h3>🗄️ "+esc(b.titulo||"Banco de dados")+'</h3><div class="banco" data-banco="'+esc(b.titulo||"dados")+'" data-campos="'+esc(JSON.stringify(campos))+'">'
+      +(p.busca?'<label>Buscar<input class="bancoBusca" type="search" placeholder="Buscar registro…"></label>':"")
+      +'<div class="bancoLista"></div>'
+      +campos.map(c=>"<label>"+esc(c)+'<input class="bancoCampo" data-campo="'+esc(c)+'"></label>').join("")
+      +'<button class="btn bancoAdd" style="background:'+esc(cor)+'">➕ Cadastrar</button> '
+      +'<button class="btn bancoExportar" style="background:'+esc(cor)+'">⬇️ Exportar dados</button>'
+      +"<p>Registros salvos só neste aparelho, sem servidor.</p></div>";break;}
+    case "notificacao": corpo='<div class="card"><h3>🔔 '+esc(b.titulo||"Avisos")+"</h3><p>"+esc(b.texto||"Tem novidade no aplicativo!")+'</p><button class="btn notifBtn" data-titulo="'+esc(b.titulo||"Novidade!")+'" data-texto="'+esc(b.texto||"Tem novidade no aplicativo!")+'" style="background:'+esc(cor)+'">Ativar e testar aviso</button><p>Com o app fechado, aviso push precisa de servidor.</p></div>';break;
     default: corpo=(b.titulo?"<h3>"+esc(b.titulo)+"</h3>":"")+"<p>"+esc(b.texto).replace(/\n/g,"<br>")+"</p>";
   }
   return '<div class="bloco" style="font-size:'+tam+'">'+corpo+"</div>";
@@ -466,9 +534,10 @@ function gerarApp(p){
   const js=[
   "document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tela').forEach(s=>s.hidden=s.dataset.tela!==b.dataset.ir);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));});",
   p.splashAtiva?"setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove();},"+Math.round((p.splashTempo||1)*1000)+");":"",
-  p.login?"const lg=document.getElementById('loginForm');if(lg){if(localStorage.getItem('app-login'))document.getElementById('loginBox').hidden=true;lg.onsubmit=e=>{e.preventDefault();localStorage.setItem('app-login',document.getElementById('loginNome').value);document.getElementById('loginBox').hidden=true;};}":"",
+  p.login?"const mostrarUsuario=()=>{const u=localStorage.getItem('app-login');const box=document.getElementById('loginBox');const cad=document.getElementById('cadastroBox');const sair=document.getElementById('sairBox');if(box)box.hidden=!!u;if(cad)cad.hidden=!!u;if(sair){sair.hidden=!u;const nome=document.getElementById('usuarioNome');if(nome)nome.textContent=u||'';}};const lg=document.getElementById('loginForm');if(lg)lg.onsubmit=e=>{e.preventDefault();localStorage.setItem('app-login',document.getElementById('loginNome').value);mostrarUsuario();};const cf=document.getElementById('cadastroForm');if(cf)cf.onsubmit=e=>{e.preventDefault();localStorage.setItem('app-cadastro',JSON.stringify({nome:document.getElementById('cadNome').value,email:document.getElementById('cadEmail').value}));localStorage.setItem('app-login',document.getElementById('cadNome').value);mostrarUsuario();};const sb=document.getElementById('sairBtn');if(sb)sb.onclick=()=>{localStorage.removeItem('app-login');mostrarUsuario();};mostrarUsuario();":"",
   p.busca?"document.querySelectorAll('.busca').forEach(inp=>inp.oninput=()=>{const q=inp.value.toLowerCase();inp.parentElement.querySelectorAll('[data-lista] li').forEach(li=>li.hidden=!li.textContent.toLowerCase().includes(q));});":"",
-  p.salvar?"document.querySelectorAll('.addItem').forEach(btn=>btn.onclick=()=>{const box=btn.parentElement;const inp=box.querySelector('.novoItem');const v=inp.value.trim();if(!v)return;const li=document.createElement('li');li.textContent=v;box.querySelector('[data-lista]').appendChild(li);const chave='app-itens-'+location.pathname;const itens=JSON.parse(localStorage.getItem(chave)||'[]');itens.push(v);localStorage.setItem(chave,JSON.stringify(itens));inp.value='';});":"",
+  p.salvar?"const chaveItens='app-itens-'+location.pathname;const salvos=()=>JSON.parse(localStorage.getItem(chaveItens)||'[]');document.querySelectorAll('[data-lista]').forEach(ul=>{salvos().forEach(v=>{const li=document.createElement('li');li.textContent=v;ul.appendChild(li);});ul.addEventListener('click',e=>{const li=e.target.closest('li');if(!li||!confirm('Apagar este item?'))return;const v=li.textContent;li.remove();localStorage.setItem(chaveItens,JSON.stringify(salvos().filter(x=>x!==v)));});});document.querySelectorAll('.addItem').forEach(btn=>btn.onclick=()=>{const box=btn.parentElement;const inp=box.querySelector('.novoItem');const v=inp.value.trim();if(!v)return;const li=document.createElement('li');li.textContent=v;box.querySelector('[data-lista]').appendChild(li);const itens=salvos();itens.push(v);localStorage.setItem(chaveItens,JSON.stringify(itens));inp.value='';});":"",
+  "document.querySelectorAll('.banco').forEach(box=>{const campos=JSON.parse(box.dataset.campos||'[]');const chave='app-banco-'+box.dataset.banco;const ler=()=>JSON.parse(localStorage.getItem(chave)||'[]');const gravar=r=>localStorage.setItem(chave,JSON.stringify(r));const lista=box.querySelector('.bancoLista');const desenhar=()=>{const q=(box.querySelector('.bancoBusca')?.value||'').toLowerCase();const regs=ler();lista.innerHTML='';if(!regs.length){lista.innerHTML='<p>Nenhum registro ainda.</p>';return;}regs.forEach((reg,i)=>{const txt=campos.map(c=>c+': '+(reg[c]||'')).join(' · ');if(q&&!txt.toLowerCase().includes(q))return;const div=document.createElement('div');div.className='card';div.textContent=txt+' ';const del=document.createElement('button');del.className='btn';del.textContent='Apagar';del.onclick=()=>{if(!confirm('Apagar este registro?'))return;const r=ler();r.splice(i,1);gravar(r);desenhar();};div.appendChild(del);lista.appendChild(div);});};desenhar();box.querySelector('.bancoAdd').onclick=()=>{const reg={};let vazio=true;box.querySelectorAll('.bancoCampo').forEach(inp=>{reg[inp.dataset.campo]=inp.value.trim();if(inp.value.trim())vazio=false;inp.value='';});if(vazio)return;const r=ler();r.push(reg);gravar(r);desenhar();};const busca=box.querySelector('.bancoBusca');if(busca)busca.oninput=desenhar;box.querySelector('.bancoExportar').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ler(),null,2)],{type:'application/json'}));a.download='dados.json';a.click();};});",
   "document.querySelectorAll('.calc').forEach(b=>b.onclick=()=>{const box=b.parentElement;const a=+box.querySelector('.n1').value,c=+box.querySelector('.n2').value;const r=b.dataset.op==='+'?a+c:b.dataset.op==='-'?a-c:b.dataset.op==='*'?a*c:(c?a/c:'Não dá para dividir por zero');box.querySelector('.resultado').textContent=r;});",
   "document.querySelectorAll('.form').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.parentElement.querySelector('.formMsg').textContent='Recebido neste aparelho. Para guardar de verdade, ligue um serviço de formulário.';});",
   "document.querySelectorAll('.chatBtn').forEach(b=>b.onclick=()=>{const box=b.parentElement;const v=box.querySelector('.chatIn').value;const q=v.toLowerCase();const r=q.includes('preço')||q.includes('preco')?'Consulte os preços no app.':q.includes('horário')||q.includes('horario')?'Funcionamos em horário comercial.':q.includes('endereço')||q.includes('endereco')?'Veja o botão do mapa.':'Recebi! Respondo já.';const log=box.querySelector('.chatLog');const p1=document.createElement('p');p1.textContent='Você: '+v;const p2=document.createElement('p');p2.textContent='App: '+r;log.append(p1,p2);});",
@@ -480,6 +549,8 @@ function gerarApp(p){
   :"dados.forEach((d,i)=>{const h=(d.valor/max)*240;c.fillStyle='"+p.cor+"';c.fillRect(30+i*90,280-h,56,h);c.fillStyle='#111';c.fillText(d.rotulo.slice(0,10),30+i*90,308);});",
   "});",
   p.dadosUrl?"fetch("+JSON.stringify(p.dadosUrl)+").then(r=>r.json()).then(d=>{const el=document.getElementById('dadosExternos');if(el)el.textContent=JSON.stringify(d).slice(0,600);}).catch(()=>{});":"",
+  "const avisar=(titulo,texto)=>{if('Notification' in window&&Notification.permission==='granted')new Notification(titulo,{body:texto});else alert(titulo+'\\n'+texto);};document.querySelectorAll('.notifBtn').forEach(b=>b.onclick=async()=>{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission();avisar(b.dataset.titulo,b.dataset.texto);});",
+  p.notifMinutos>0?"setTimeout(()=>avisar("+JSON.stringify(p.notifTitulo||"Novidade!")+","+JSON.stringify(p.notifTexto||"") +"),"+Math.round(p.notifMinutos*60000)+");":"",
   "document.querySelectorAll('.permissao').forEach(b=>b.onclick=async()=>{const nome=b.dataset.perm;try{if(nome==='notifications'){b.textContent='Notificações: '+await Notification.requestPermission();}else if(nome==='camera'||nome==='microphone'){const s=await navigator.mediaDevices.getUserMedia(nome==='camera'?{video:true}:{audio:true});s.getTracks().forEach(t=>t.stop());b.textContent=nome+': permitido';}else if(nome==='geolocation'){navigator.geolocation.getCurrentPosition(()=>b.textContent='Localização: permitida',()=>b.textContent='Localização: negada');}else{b.textContent=nome+': ok';}}catch(e){b.textContent=nome+': negado';}});",
   p.leitor?"const ouvir=document.getElementById('ouvirBtn');if(ouvir)ouvir.onclick=()=>speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('main').innerText));":"",
   "let promptInstalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;const b=document.getElementById('instalarBtn');if(b)b.hidden=false;});const ib=document.getElementById('instalarBtn');if(ib)ib.onclick=()=>promptInstalar&&promptInstalar.prompt();",
@@ -505,7 +576,7 @@ function gerarApp(p){
   +(p.instalar?'<button class="btn" id="instalarBtn" hidden>📲 Instalar aplicativo</button>':"")
   +(p.leitor?'<button class="btn" id="ouvirBtn">🔊 Ouvir a tela</button>':"")
   +permBtns+"</header>\n"
-  +(p.login?'<div id="loginBox" class="card" style="margin:16px"><h2>Entrar</h2><p>Login simulado: guarda só neste aparelho, não é segurança de verdade.</p><form id="loginForm"><label>Nome<input id="loginNome" required></label><label>Senha<input type="password"></label><button class="btn">Entrar</button></form></div>\n':"")
+  +(p.login?'<div id="loginBox" class="card" style="margin:16px"><h2>Entrar</h2><p>Login simulado: guarda só neste aparelho, não é segurança de verdade. Conta de verdade precisa de servidor.</p><form id="loginForm"><label>Nome<input id="loginNome" required></label><label>Senha<input type="password"></label><button class="btn">Entrar</button></form></div>\n<div id="cadastroBox" class="card" style="margin:16px"><h2>Cadastrar</h2><form id="cadastroForm"><label>Nome<input id="cadNome" required></label><label>E-mail<input id="cadEmail" type="email" required></label><label>Senha<input type="password" required></label><button class="btn">Cadastrar e entrar</button></form></div>\n<div id="sairBox" class="card" style="margin:16px" hidden><p>Olá, <strong id="usuarioNome"></strong>!</p><button class="btn" id="sairBtn">Sair</button></div>\n':"")
   +"<main>\n"+secoes+(p.dadosUrl?'\n<pre id="dadosExternos"></pre>':"")+"\n</main>\n<nav>"+nav+"</nav>\n<script>\n"+js+"\n<\/script>\n</body>\n</html>\n";
 }
 function contrasteOk(hex){const m=String(hex).match(/^#([0-9a-f]{6})$/i);if(!m)return false;const n=parseInt(m[1],16);const r=n>>16&255,g=n>>8&255,b=n&255;const lum=(.299*r+.587*g+.114*b)/255;return lum>.25&&lum<.92;}
@@ -524,7 +595,13 @@ function qualidade(p){
     ["Funciona sem internet",!!p.offline],
     ["Botão de instalar ligado",!!p.instalar],
     ["Botões grandes ou letra grande",!!(p.botoesGrandes||p.letraGrande)],
-    ["Autor preenchido",!!p.autor.trim()]
+    ["Autor preenchido",!!p.autor.trim()],
+    ["Tela de abertura ligada",!!p.splashAtiva],
+    ["Acessibilidade: letra grande, contraste ou ouvir a tela",!!(p.letraGrande||p.contraste||p.leitor)],
+    ["Salvar dados ou banco de dados no aparelho",!!p.salvar||blocos.some(b=>b.tipo==="banco")],
+    ["Contato rápido (WhatsApp, Pix ou formulário)",blocos.some(b=>["whatsapp","pix","formulario"].includes(b.tipo))],
+    ["WhatsApp/Pix com link ou chave preenchidos",blocos.filter(b=>["whatsapp","pix"].includes(b.tipo)).every(b=>!!b.link)],
+    ["Sem bloco de imagem/vídeo/mapa sem link",blocos.filter(b=>["imagem","video","mapa"].includes(b.tipo)).every(b=>!!b.link)]
   ];
   const nota=Math.round(itens.filter(i=>i[1]).length/itens.length*100);
   return{nota,itens};
@@ -536,6 +613,15 @@ function atualizarPrevia(){
   const q=qualidade(estado);
   $("nota").textContent=q.nota;
   $("checklist").innerHTML=q.itens.map(([t,ok])=>'<li><span class="'+(ok?"ok":"falta")+'">'+(ok?"✅":"⚠️")+"</span> "+esc(t)+"</li>").join("");
+  const faltam=q.itens.filter(i=>!i[1]).map(i=>i[0]);
+  $("dicaQualidade").textContent=faltam.length?"Para melhorar: "+faltam.slice(0,3).join("; ")+".":"Tudo certo nos itens conferidos. Baixe o pacote e teste no aparelho.";
+  const ip=$("iconePrev");if(ip){ip.textContent=estado.emoji||"📱";ip.style.background=estado.cor;}
+  const lado=$("ladoALado");
+  if(lado&&!lado.hidden){
+    const html=gerarApp(estado);
+    lado.innerHTML=["📱 Celular","📱 Tablet","💻 Windows"].map(n=>"<figure><figcaption>"+n+'</figcaption><iframe title="Prévia '+n+'"></iframe></figure>').join("");
+    lado.querySelectorAll("iframe").forEach(f=>f.srcdoc=html);
+  }
 }
 function sincronizar(registrarHistorico=true){
   estadoParaCampos();desenharTelas();desenharBlocos();atualizarPrevia();botoesHistorico();
@@ -564,8 +650,11 @@ function responderChat(msgOriginal){
     if(extra)extra(estado);
     telaAtual=0;blocoSel=null;sincronizar();
   };
+  if(/faz esse|faz essa|pode fazer|quero esse/.test(msg)&&window.__ultimaIdeia){
+    responderChat(window.__ultimaIdeia);return;
+  }
   if(/ideia|nao sei|sugere|sugestao/.test(msg)){
-    const ideia=IDEIAS[ideiaIdx++%IDEIAS.length];
+    const ideia=IDEIAS[ideiaIdx++%IDEIAS.length];window.__ultimaIdeia=ideia;
     falar("Assistente","Que tal um "+ideia+"? Se gostar, me diga “faz esse” ou conte do seu jeito: para quem é, o que a pessoa faz nele e se precisa de WhatsApp, Pix, mapa ou gráfico.");
     return;
   }
@@ -577,7 +666,27 @@ function responderChat(msgOriginal){
     falar("Assistente","IA local sem limite de uso é no seu notebook, com Ollama: instale o Ollama, baixe um modelo do tamanho que cabe nos 8 GB (ex.: qwen3.5:4b) e converse sem depender de nuvem. Aqui no Criador, o assistente é por regras e não manda nada para fora.");
     return;
   }
-  const mapa=[[/loja|vender|produto|pix|whatsapp/,"loja","loja com produtos, Pix e WhatsApp"],
+  const nomeNovo=msgOriginal.match(/(?:troca o nome para|nome para|chama de)\s+["“]?([^"”]+)["”]?$/i);
+  if(nomeNovo){registrar();estado.nome=nomeNovo[1].trim();sincronizar();falar("Assistente","Nome trocado para "+estado.nome+".");return;}
+  const cores={azul:"#2196f3",verde:"#4caf50",vermelho:"#f44336",rosa:"#e91e63",roxo:"#9c27b0",laranja:"#ff9800",amarelo:"#f7df1e"};
+  for(const [nomeCor,hex] of Object.entries(cores)){
+    if(msg.includes(nomeCor)){registrar();estado.cor=hex;sincronizar();falar("Assistente","Cor principal trocada para "+nomeCor+". Olhe a prévia.");return;}
+  }
+  const adicionar={pix:["pix","Pagar com Pix",""],whatsapp:["whatsapp","WhatsApp",""],formulario:["formulario","Formulário","Nome\nMensagem"],grafico:["grafico","Gráfico","Seg 10\nTer 16\nQua 12"],notificacao:["notificacao","Avisos","Tem novidade no aplicativo!"],banco:["banco","Banco de dados","Nome\nTelefone\nPreço"],video:["video","Vídeo",""],galeria:["galeria","Galeria",""]};
+  for(const [palavra,[tipo,titulo,texto]] of Object.entries(adicionar)){
+    if(msg.includes(palavra)&&(msg.includes("coloca")||msg.includes("adiciona")||msg.includes("poe"))){
+      registrar();estado.telas[telaAtual].blocos.push(bloco(tipo,titulo,texto));
+      if(tipo==="notificacao"&&!estado.permissoes.includes("notifications"))estado.permissoes.push("notifications");
+      sincronizar();falar("Assistente","Bloco de "+titulo+" adicionado nesta tela.");return;
+    }
+  }
+  if(/login|cadastro/.test(msg)){registrar();estado.login=true;sincronizar();falar("Assistente","Login e cadastro simulados ligados. Aviso honesto: guarda só neste aparelho, conta de verdade precisa de servidor.");return;}
+  if(/letra grande|acessib|contraste|ouvir/.test(msg)){registrar();estado.letraGrande=true;estado.contraste=true;estado.leitor=true;estado.botoesGrandes=true;sincronizar();falar("Assistente","Acessibilidade ligada: letra grande, alto contraste, botões grandes e botão Ouvir a tela.");return;}
+  const mapa=[
+    [/barbearia|salao|cabelo|barba/,"barbearia","barbearia com agenda e WhatsApp"],
+    [/escola|curso|aula|turma/,"escola","escola com avisos e horários"],
+    [/oficina|servico|conserto|mecanico/,"oficina","oficina com orçamento e WhatsApp"],
+    [/delivery|pizza|lanche|entrega/,"delivery","delivery com cardápio, Pix e pedido"],[/loja|vender|produto|pix|whatsapp/,"loja","loja com produtos, Pix e WhatsApp"],
     [/noticia|jornal|manchete/,"noticias","notícias com manchetes e vídeo"],
     [/tarefa|lista|organizar|lembrete|agenda/,"lista","lista de tarefas com busca e salvar no aparelho"],
     [/dado|grafico|painel|numero/,"dados","painel de dados com gráfico"],
@@ -587,7 +696,7 @@ function responderChat(msgOriginal){
     [/igreja|culto|comunidade/,"igreja","igreja com horários e avisos"],
     [/curriculo|portfolio|trabalho/,"curriculo","currículo/portfólio"],
     [/calculadora|conta|calcular/,"calculadora","calculadora"],
-    [/chat|atendimento|responder/,"chat","chat de atendimento com respostas prontas"]];
+    [/chat|atendimento|responder/,"chat","chat de atendimento com respostas prontas"],,,,];
   for(const [re,id,desc] of mapa){
     if(re.test(msg)){
       aplicarModelo(id,s=>{
@@ -700,9 +809,28 @@ $("copiarCodigo").onclick=async()=>{camposParaEstado();await navigator.clipboard
 const CHAVE_PROJETOS="criador-aplicativos-projetos";
 function projetos(){try{return JSON.parse(localStorage.getItem(CHAVE_PROJETOS)||"{}");}catch(e){return{};}}
 function guardarProjetos(p){localStorage.setItem(CHAVE_PROJETOS,JSON.stringify(p));listarProjetos();}
-function listarProjetos(){const nomes=Object.keys(projetos());$("listaProjetos").innerHTML=nomes.length?nomes.map(n=>'<option value="'+esc(n)+'">'+esc(n)+"</option>").join(""):'<option value="">Nenhum projeto salvo</option>';}
-$("salvarProjeto").onclick=()=>{camposParaEstado();const nome=$("nomeProjeto").value.trim()||estado.nome;const p=projetos();p[nome]=clone(estado);guardarProjetos(p);$("listaProjetos").value=nome;$("msg").textContent="Projeto “"+nome+"” salvo neste navegador.";};
-$("abrirProjeto").onclick=()=>{const nome=$("listaProjetos").value;const p=projetos()[nome];if(!p){$("msg").textContent="Nenhum projeto para abrir.";return;}registrar();estado=Object.assign(base(),p);telaAtual=0;blocoSel=null;sincronizar();$("msg").textContent="Projeto “"+nome+"” aberto.";};
+function listarProjetos(){
+  const todos=projetos();const nomes=Object.keys(todos);
+  $("listaProjetos").innerHTML=nomes.length?nomes.map(n=>'<option value="'+esc(n)+'">'+esc(n)+"</option>").join(""):'<option value="">Nenhum projeto salvo</option>';
+  $("cartoesProjetos").innerHTML=nomes.length?nomes.map(n=>{
+    const pr=todos[n]||{};const data=pr._atualizado?new Date(pr._atualizado).toLocaleDateString("pt-BR"):"";
+    return '<div class="projeto"><span class="em">'+esc(pr.emoji||"📱")+"</span><strong> "+esc(n)+"</strong><small>"
+      +esc(pr.descricao||"")+(data?" · atualizado em "+data:"")+"</small>"
+      +'<button class="botao mini" data-proj="continuar" data-nome="'+esc(n)+'">▶️ Continuar</button> '
+      +'<button class="botao sec mini" data-proj="baixar" data-nome="'+esc(n)+'">⬇️ Baixar app</button> '
+      +'<button class="botao sec mini" data-proj="duplicar" data-nome="'+esc(n)+'">📄 Duplicar</button> '
+      +'<button class="botao sec mini" data-proj="apagar" data-nome="'+esc(n)+'">🗑️ Apagar</button></div>';
+  }).join(""):'<p>Nenhum aplicativo salvo ainda. Monte um acima e toque em Salvar.</p>';
+  document.querySelectorAll("[data-proj]").forEach(b=>b.onclick=async()=>{
+    const nome=b.dataset.nome,todos2=projetos(),pr=todos2[nome];if(!pr)return;
+    if(b.dataset.proj==="continuar"){registrar();estado=Object.assign(base(),clone(pr));delete estado._atualizado;telaAtual=0;blocoSel=null;sincronizar();$("msg").textContent="Continuando “"+nome+"”.";scrollTo({top:0,behavior:"smooth"});}
+    if(b.dataset.proj==="baixar"){const p=Object.assign(base(),clone(pr));delete p._atualizado;baixar(zip(await gerarArquivos(p)),slug(p.nome)+".zip");}
+    if(b.dataset.proj==="duplicar"){let novo=nome+" (cópia)",i=2;while(todos2[novo])novo=nome+" (cópia "+(i++)+")";todos2[novo]=clone(pr);guardarProjetos(todos2);}
+    if(b.dataset.proj==="apagar"&&confirm("Apagar o aplicativo "+nome+"?")){delete todos2[nome];guardarProjetos(todos2);}
+  });
+}
+$("salvarProjeto").onclick=()=>{camposParaEstado();const nome=$("nomeProjeto").value.trim()||estado.nome;const p=projetos();p[nome]=Object.assign(clone(estado),{_atualizado:new Date().toISOString()});guardarProjetos(p);$("listaProjetos").value=nome;$("msg").textContent="Projeto “"+nome+"” salvo neste navegador.";};
+$("abrirProjeto").onclick=()=>{const nome=$("listaProjetos").value;const p=projetos()[nome];if(!p){$("msg").textContent="Nenhum projeto para abrir.";return;}registrar();estado=Object.assign(base(),clone(p));delete estado._atualizado;telaAtual=0;blocoSel=null;sincronizar();$("msg").textContent="Projeto “"+nome+"” aberto.";};
 $("duplicarProjeto").onclick=()=>{const nome=$("listaProjetos").value;const todos=projetos();if(!todos[nome])return;let novo=nome+" (cópia)",i=2;while(todos[novo])novo=nome+" (cópia "+(i++)+")";todos[novo]=clone(todos[nome]);guardarProjetos(todos);$("listaProjetos").value=novo;$("msg").textContent="Projeto duplicado: "+novo;};
 $("apagarProjeto").onclick=()=>{const nome=$("listaProjetos").value;const todos=projetos();if(!todos[nome]||!confirm("Apagar o projeto "+nome+"?"))return;delete todos[nome];guardarProjetos(todos);$("msg").textContent="Projeto apagado.";};
 $("exportarProjeto").onclick=()=>{camposParaEstado();baixar(new Blob([JSON.stringify(estado,null,2)],{type:"application/json"}),slug(estado.nome)+"-projeto.json");};
@@ -714,6 +842,16 @@ $("publicarGh").onclick=async()=>{
   camposParaEstado();
   const usuario=$("ghUsuario").value.trim(),repo=$("ghRepo").value.trim(),token=$("ghToken").value.trim();
   if(!usuario||!repo||!token){$("ghMsg").textContent="Preencha usuário, repositório e token.";return;}
+  const cab0={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+  try{
+    $("ghMsg").textContent="Preparando repositório e Pages…";
+    let r=await fetch("https://api.github.com/repos/"+usuario+"/"+repo,{headers:cab0});
+    if(r.status===404){
+      r=await fetch("https://api.github.com/user/repos",{method:"POST",headers:cab0,body:JSON.stringify({name:repo,public:true,description:estado.descricao,auto_init:true})});
+      if(!r.ok)throw new Error("criar repositório: HTTP "+r.status);
+    }
+    await fetch("https://api.github.com/repos/"+usuario+"/"+repo+"/pages",{method:"POST",headers:cab0,body:JSON.stringify({source:{branch:"main",path:"/"}})}).catch(()=>{});
+  }catch(err){$("ghMsg").textContent="Não consegui preparar o repositório ("+err.message+"). Confira usuário e token. Nada ficou guardado aqui.";$("ghToken").value="";return;}
   const arquivos=await gerarArquivos(estado);
   const enviar=Object.entries(arquivos).filter(([n])=>!n.includes("/"));
   let feitos=0;
@@ -735,7 +873,33 @@ $("publicarGh").onclick=async()=>{
   }finally{$("ghToken").value="";}
 };
 
+/* ---------- Acessibilidade desta página, notificação e ícone ---------- */
+try{
+  const pref=JSON.parse(localStorage.getItem("criador-apps-acessibilidade")||"{}");
+  document.body.classList.toggle("letra-grande-pagina",!!pref.letra);
+  document.body.classList.toggle("contraste-pagina",!!pref.contraste);
+}catch(e){}
+function salvarPrefPagina(){
+  try{localStorage.setItem("criador-apps-acessibilidade",JSON.stringify({
+    letra:document.body.classList.contains("letra-grande-pagina"),
+    contraste:document.body.classList.contains("contraste-pagina")}));}catch(e){}
+}
+$("pagLetra").onclick=()=>{document.body.classList.toggle("letra-grande-pagina");salvarPrefPagina();};
+$("pagContraste").onclick=()=>{document.body.classList.toggle("contraste-pagina");salvarPrefPagina();};
+$("pagOuvir").onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector("main").innerText.slice(0,1200)));};
+$("testarNotif").onclick=async()=>{
+  camposParaEstado();
+  const titulo=estado.notifTitulo||"Novidade!",texto=estado.notifTexto||"";
+  if("Notification" in window){
+    if(Notification.permission==="default")await Notification.requestPermission();
+    if(Notification.permission==="granted"){new Notification(titulo,{body:texto});$("msg").textContent="Notificação enviada. Se não apareceu, o navegador/aparelho bloqueou.";return;}
+  }
+  alert(titulo+"\n"+texto);$("msg").textContent="Notificação bloqueada no navegador; mostrei como alerta.";
+};
+$("baixarIcone").onclick=async()=>{camposParaEstado();baixar(new Blob([await iconePng(estado,512)],{type:"image/png"}),slug(estado.nome)+"-icone-512.png");};
+
 /* ---------- Início ---------- */
+$("buscaModelo").addEventListener("input",desenharModelos);
 desenharModelos();desenharPaleta();listarProjetos();sincronizar(false);botoesHistorico();
 </script>
 </body>
