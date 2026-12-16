@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economia de créditos — script primeiro</title><link rel="stylesheet" href="fabrica-visual.css">
+<style>textarea{width:100%;min-height:110px;font:inherit;padding:12px;border-radius:12px}label{display:block;margin:8px 0}button{font:inherit;padding:10px 16px;border-radius:999px;cursor:pointer}.modelo{border:1px solid #8884;border-radius:14px;padding:12px;margin:10px 0}</style></head><body><main>
+<p><a href="meus-sites.html">← Meus sites</a> · <a href="auditoria-automacao.html">Auditoria da automação</a></p>
+<h1>💰 Economia de créditos</h1>
+<p>Regra escolhida pelo Matheus em 16/12/2026: <strong>script faz o repetido, IA só entra na exceção.</strong></p>
+<h2>Os 6 combinados</h2><ol>
+<li><strong>Script primeiro, IA depois.</strong> Vigia filtra notícia e dado; só sinal novo e relevante acorda a Muse. Sem novidade, silêncio.</li>
+<li><strong>Resumo curto automático.</strong> Script monta o resumo do dia; a Muse só confere exceção, pendência e decisão.</li>
+<li><strong>Imagem, capa e legenda no site.</strong> <a href="emprego-no-brasil-ferramenta.html">Ferramenta do Emprego</a> gera resumo, 3 partes, capas e legendas no navegador.</li>
+<li><strong>Conferência automática antes de atualizar.</strong> Total × lista, estados somando, duplicado, estabelecimento separado, link e visual (lista 30px). Divergiu, não atualiza até corrigir.</li>
+<li><strong>Respostas prontas</strong> para caso repetido, abaixo — só trocar nome, cidade e número conferido.</li>
+<li><strong>Juntar pedidos</strong> numa mensagem só, usando o montador abaixo.</li></ol>
+
+<h2>🧺 Montador de pedido único</h2>
+<p>Marca o que tu queres, escreve o detalhe uma vez e copia a mensagem pronta. Um pedido junto gasta menos que dez separados.</p>
+<div id="opcoes">
+<label><input type="checkbox" value="confere a fonte e me diz se entra na lista"> Conferir fonte / se entra</label>
+<label><input type="checkbox" value="gera imagem completa, capa e legenda na ferramenta do site"> Imagem + capa + legenda no site</label>
+<label><input type="checkbox" value="roda a conferência automática antes de atualizar"> Conferência automática</label>
+<label><input type="checkbox" value="prepara o post e espera minha autorização para publicar"> Preparar post (autorização antes)</label>
+<label><input type="checkbox" value="atualiza os sites e verifica ao vivo com link novo"> Atualizar sites e verificar ao vivo</label>
+<label><input type="checkbox" value="me traz ideias numeradas para eu escolher"> Ideias numeradas</label>
+</div>
+<label>Detalhe (empresa, link, cidade…)<textarea id="detalhe" placeholder="Ex.: empresa X, cidade Y, link da notícia"></textarea></label>
+<button onclick="montar()">Montar mensagem</button> <button onclick="copiar()">Copiar</button>
+<textarea id="saida" readonly placeholder="A mensagem pronta aparece aqui"></textarea>
+
+<h2>✉️ Respostas prontas</h2>
+<p>Modelo é ponto de partida: número e fonte sempre conferidos antes de usar. Fechamento e demissão são notícia ruim, nunca “novidade”.</p>
+<div class="modelo"><b>Sinal novo para autorização</b><p id="m1">Achei um caso novo: [EMPRESA], [CIDADE/UF]. Fonte: [LINK]. Vagas na fonte: [NÚMERO ou “não informado”]. Quer que eu adicione e atualize tudo?</p><button onclick="copiarTexto('m1')">Copiar</button></div>
+<div class="modelo"><b>Duplicado / já está na lista</b><p id="m2">Esse já está na lista, Matheus: [EMPRESA], [CIDADE/UF]. Não dupliquei.</p><button onclick="copiarTexto('m2')">Copiar</button></div>
+<div class="modelo"><b>Fora do Brasil / não entra</b><p id="m3">Conferi: [CASO] é fora do Brasil / não é fechamento confirmado. Fica fora da lista, sem inventar número.</p><button onclick="copiarTexto('m3')">Copiar</button></div>
+<div class="modelo"><b>Monitoramento</b><p id="m4">[EMPRESA] entra só em monitoramento: há sinal preocupante, mas sem fechamento ou demissão em massa confirmados. Não entra no total.</p><button onclick="copiarTexto('m4')">Copiar</button></div>
+<div class="modelo"><b>Atualização pronta</b><p id="m5">Atualização pronta: [TOTAL] empresas, ~[VAGAS] vagas afetadas. Imagem, capa e legenda geradas por script e conferidas. Posso publicar?</p><button onclick="copiarTexto('m5')">Copiar</button></div>
+<div class="modelo"><b>Sem novidade (só se ele perguntar)</b><p id="m6">Conferi hoje: nenhum caso novo confirmado além dos [TOTAL] já na lista.</p><button onclick="copiarTexto('m6')">Copiar</button></div>
+
+<p><a href="economia-de-creditos.md">Guia completo em texto</a> · <a href="emprego-no-brasil-ferramenta.html">Ferramenta do Emprego</a> · <a href="gerador-de-capa.html">Gerador de capa</a></p>
+<script>
+function montar(){var itens=[...document.querySelectorAll('#opcoes input:checked')].map(i=>i.value);var d=document.getElementById('detalhe').value.trim();
+document.getElementById('saida').value=(d?d+'\n':'')+(itens.length?('Faz junto, por favor: '+itens.join('; ')+'.'):'Marca pelo menos um item.');}
+function copiar(){montar();navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('saida').value);}
+function copiarTexto(id){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(id).innerText);}
+</script></main></body></html>
