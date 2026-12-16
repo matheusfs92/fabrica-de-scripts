@@ -91,78 +91,79 @@ summary{font-weight:650;cursor:pointer;font-size:1rem;min-height:36px}
  .aparelho iframe{height:500px}
  .prevwrap{position:static}
 }
+
+/* Alinhado ao Criador de Sites Profissional: abertura compacta e conversa no topo */
+header.topo{overflow-x:auto;scrollbar-width:none}
+header.topo::-webkit-scrollbar{display:none}
+.marca{font-weight:800;margin-right:auto;white-space:nowrap;line-height:1.15}
+.marca small{display:block;font-weight:500;color:var(--suave);font-size:.72rem}
+.intro h1{margin-top:2px}
+.conversa-painel{margin-top:14px}
+.conversa{display:grid;gap:8px;margin-bottom:10px}
+.conversa .bolha,.bolha{background:var(--painel2);border:1px solid var(--borda);border-radius:14px;padding:10px 12px;font-size:.96rem;color:var(--texto)}
+#chatLog{display:grid;gap:8px}
+#chatLog>div{background:var(--painel2);border:1px solid var(--borda);border-radius:14px;padding:10px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{background:var(--painel2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px;font-weight:650;font-family:inherit}
+.acessibilidade-compacta{margin-top:14px}
+.acessibilidade-compacta .linha{margin-top:8px}
+@media(max-width:640px){.marca small{display:none}header.topo .botao{white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head>
 <body>
 <header class="topo">
-<strong>📱💻 Criador de Aplicativos</strong>
-<button class="botao sec mini" id="desfazer" title="Desfazer (Ctrl+Z)">↩️<span class="rotulo"> Desfazer</span></button>
-<button class="botao sec mini" id="refazer" title="Refazer (Ctrl+Y)">↪️<span class="rotulo"> Refazer</span></button>
+<div class="marca">📱 Criador de Aplicativos<small>Fábrica de JavaScript · editor visual</small></div>
+<a class="botao sec mini" href="javascript.html">← Voltar</a>
+<button class="botao sec mini" id="desfazer" title="Desfazer (Ctrl+Z)">↩<span class="rotulo"> Desfazer</span></button>
+<button class="botao sec mini" id="refazer" title="Refazer (Ctrl+Y)">↪<span class="rotulo"> Refazer</span></button>
 <a class="botao sec mini" href="#publicar">🚀<span class="rotulo"> Publicar</span></a>
-<button class="botao mini" id="baixarZipTopo">⬇️ Baixar</button>
+<button class="botao mini" id="baixarZipTopo">⬇ Baixar aplicativo</button>
 </header>
 <main>
-<p class="voltar"><a href="javascript.html">← Fábrica de JavaScript</a></p>
-<h1>Criador de Aplicativos Profissional</h1>
-<p class="subtitulo">Uma página só para criar aplicativo: escolha um modelo, desenhe as telas
-arrastando blocos, ajuste todos os parâmetros, confira a qualidade e baixe o
-<strong>aplicativo instalável (PWA)</strong> para celular e Windows — com código
-pronto de <strong>Electron, Tauri e Capacitor</strong> no pacote.</p>
-<nav class="navrapida" aria-label="Ir direto para">
-<a href="#conversar">💬 Conversar</a><a href="#modelosSec">🧑‍🏭 Modelos</a>
-<a href="#desenhar">🎨 Desenhar</a><a href="#previaSec">📱 Prévia</a>
-<a href="#meusApps">🗂️ Meus aplicativos</a><a href="#publicar">🚀 Publicar</a>
-</nav>
-<div class="cartao"><strong>♿ Acessibilidade desta página</strong>
+<section class="intro">
+<h1>📱 Criador de Aplicativos Profissional</h1>
+<p class="subtitulo">Converse, escolha um modelo ou desenhe as telas. Confira a prévia no celular, tablet e computador, veja a nota de qualidade e baixe o aplicativo pronto ou publique grátis.</p>
+</section>
+<section class="cartao conversa-painel" aria-labelledby="conversar">
+<h2 id="conversar" style="margin-top:0">💬 Conversar para criar</h2>
+<div class="conversa"><div class="bolha">Oi! Me conta o aplicativo que tu queres. Ex.: “quero um app de loja chamado Loja da Ana, com Pix e WhatsApp”.</div></div>
+<div id="chatLog" aria-live="polite" style="max-height:340px;overflow:auto"></div>
+<label for="chatTexto">Seu pedido</label>
+<textarea id="chatTexto" rows="2" placeholder="Ex.: aplicativo de restaurante com cardápio, mapa e WhatsApp"></textarea>
 <div class="linha" style="margin-top:8px">
-<button class="botao sec mini" id="pagLetra">🔠 Letra grande</button>
-<button class="botao sec mini" id="pagContraste">◐ Alto contraste</button>
-<button class="botao sec mini" id="pagOuvir">🔊 Ouvir a página</button>
-</div></div>
-<p class="aviso"><strong>Limites honestos:</strong> o navegador não compila
-<code>.exe</code>/<code>.apk</code> aqui; o PWA sai pronto e instalável, e o
-pacote traz o código e o passo a passo para gerar instalador e loja. Login
-simulado guarda só neste aparelho e <strong>não é segurança de verdade</strong>.
-Notificação com o app fechado e formulário que guarda mensagens precisam de servidor.</p>
+<button class="botao" id="chatEnviar">Montar para mim</button>
+<button class="botao sec" id="chatVoz" type="button">🎙️ Falar</button>
+</div>
+<div class="chips">
+<button data-sugestao="Quero um app de loja com Pix e WhatsApp">🛍️ Loja</button>
+<button data-sugestao="Quero um app de restaurante com cardápio e mapa">🍽️ Restaurante</button>
+<button data-sugestao="Quero um app de notícias da minha cidade">📰 Notícias</button>
+<button data-sugestao="Quero um memorial bonito com fotos">🕊️ Memorial</button>
+<button data-sugestao="Quero um app de barbearia com agenda e WhatsApp">💈 Barbearia</button>
+<button data-sugestao="Quero uma loja completa com carrinho, Pix e estoque">🛒 Loja completa</button>
+<button data-sugestao="Quero um app de jogo com quiz e memória">🎮 Jogo</button>
+<button data-sugestao="Me dá uma ideia legal de aplicativo">💡 Me dá uma ideia</button>
+</div>
+<p>Assistente por regras, aqui no navegador: nada sai do aparelho. Ele monta aplicativos legítimos e não ajuda a burlar login, roubar dados ou criar spam.</p>
+<p id="vozMsg" role="status"></p>
+</section>
 
-<h2 id="modelosSec"><span class="passo">1</span> Comece conversando ou por um modelo de profissão</h2>
-<p>Não sabe por onde começar? Conte na conversa logo abaixo — ex.: “quero um app de loja com Pix” — que a primeira tela já nasce montada. Ou toque num modelo:</p>
+<h2 id="modelosSec"><span class="passo">1</span> Modelos por profissão</h2>
+<p>Prefere começar pronto? Toque num modelo e ajuste nome, cor, blocos e tema no editor.</p>
 <div class="linha"><input id="buscaModelo" type="search" placeholder="🔎 Buscar modelo: loja, igreja, barbearia…" aria-label="Buscar modelo"></div>
 <div class="modelos" id="modelos"></div>
 
-<h2 id="conversar">💬 Conversar para criar</h2>
-<div class="cartao">
-<p>Conte o que você quer criar, do seu jeito. O assistente pergunta, sugere
-ideias e monta os parâmetros para você ajustar no editor.</p>
-<p class="aviso">É um <strong>assistente por regras e modelos aqui no navegador</strong>,
-não IA na nuvem: nada do que você escreve sai deste aparelho. Ele desenvolve
-livremente aplicativos legítimos; só não ajuda a burlar login/paywall, roubar
-dados, criar malware/spam nem executar código perigoso. Para IA local sem
-limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
-<div id="chatLog" aria-live="polite" style="max-height:340px;overflow:auto"></div>
+<details class="acessibilidade-compacta"><summary>♿ Acessibilidade desta página e limites honestos</summary>
 <div class="linha">
-<input id="chatTexto" placeholder="Ex.: quero um app de loja com Pix e WhatsApp" aria-label="Sua mensagem para o assistente">
-<button class="botao" id="chatEnviar">Enviar</button>
-<button class="botao sec" id="chatVoz" type="button">🎙️ Falar</button>
+<button class="botao sec mini" id="pagLetra">🔠 Letra grande</button>
+<button class="botao sec mini" id="pagContraste">◐ Alto contraste</button>
+<button class="botao sec mini" id="pagOuvir">🔊 Ouvir a página</button>
 </div>
-<p id="vozMsg" role="status">🎙️ App por voz: toque em Falar e diga ex.: “quero um app de barbearia com agenda”. Se o navegador não tiver reconhecimento de voz, digite normalmente.</p>
+<p>O navegador não compila instalador aqui; o aplicativo sai pronto para instalar pelo navegador e o pacote traz o passo a passo para loja. Login simulado guarda só neste aparelho e não é segurança de verdade. Notificação com o app fechado e formulário que guarda mensagens precisam de servidor.</p>
+</details>
 
-<div class="paleta" style="margin-top:10px">
-<button data-sugestao="Quero um app de loja com Pix e WhatsApp">🛒 Loja</button>
-<button data-sugestao="Quero um app de notícias da minha cidade">📰 Notícias</button>
-<button data-sugestao="Quero um app para organizar tarefas e lembretes">📋 Tarefas</button>
-<button data-sugestao="Me dá uma ideia legal de aplicativo">💡 Me dá uma ideia</button>
-<button data-sugestao="Quero um app de barbearia com agenda e WhatsApp">💈 Barbearia</button>
-<button data-sugestao="Quero um app de escola com avisos e agenda">🎓 Escola</button>
-<button data-sugestao="Como publico meu aplicativo grátis?">🚀 Como publicar</button>
-<button data-sugestao="Quero uma loja completa com carrinho, Pix e estoque">🛒 Loja completa</button>
-<button data-sugestao="Quero um app de jogo com quiz e memória">🎮 Jogo</button>
-<button data-sugestao="Quero um app de dados ao vivo do meu dados.json">📡 Dados ao vivo</button>
-</div>
-</div>
-
-<h2><span class="passo">2</span> Identidade e parâmetros</h2>
+<h2><span class="passo">2</span> Nome, tema e parâmetros</h2>
 <div class="grade">
 <div class="cartao">
 <label for="nome">Nome do aplicativo</label><input id="nome">
@@ -210,7 +211,7 @@ limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
 </div>
 </div>
 
-<h2 id="desenhar"><span class="passo">3</span> Desenhe as telas</h2>
+<h2 id="desenhar"><span class="passo">3</span> Adicionar e desenhar as telas</h2>
 <p>Toque numa tela, arraste os blocos para mudar a ordem (ou use ↑ ↓), toque
 num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o topo da tela.</p>
 <div class="abas" id="abasTelas"></div>
@@ -235,7 +236,7 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <div class="editor">
 <div>
 <div class="cartao">
-<strong>➕ Adicionar bloco na tela</strong>
+<strong>🧩 Blocos</strong> <span style="color:var(--suave)">· toque para adicionar na tela</span>
 <div class="paleta" id="paleta"></div>
 <label class="check"><input type="checkbox" id="grade"> Mostrar grade de encaixe no editor</label>
 <label class="check"><input type="checkbox" id="encaixe" checked> Encaixar blocos na ordem (snap)</label>
@@ -261,7 +262,7 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 </div>
 </div>
 <div class="cartao">
-<strong>🧱 Camadas desta tela</strong>
+<strong>🧱 Camadas</strong>
 <ol id="camadas"></ol>
 </div>
 </div>
@@ -325,8 +326,8 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <iframe id="previa" title="Prévia do aplicativo"></iframe>
 </div></div>
 <div class="cartao">
-<strong>✅ Teste de qualidade do app gerado</strong>
-<p><span class="nota" id="nota">–</span> / 100</p>
+<strong>✅ Qualidade do aplicativo gerado</strong>
+<p><span class="nota" id="nota">–</span> <small>/ 100</small></p>
 <ul class="checklist" id="checklist"></ul><p id="dicaQualidade"></p>
 </div>
 </div>
@@ -852,7 +853,7 @@ function enviarChat(texto){
   falar("Você",t);$("chatTexto").value="";responderChat(t);
 }
 $("chatEnviar").onclick=()=>enviarChat();
-$("chatTexto").addEventListener("keydown",e=>{if(e.key==="Enter")enviarChat();});
+$("chatTexto").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();enviarChat();}});
 document.querySelectorAll("[data-sugestao]").forEach(b=>b.onclick=()=>enviarChat(b.dataset.sugestao));
 $("chatVoz").onclick=()=>{
   const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
