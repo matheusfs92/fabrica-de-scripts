@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emprego no Brasil — ferramenta de atualização</title>
+<meta name="description" content="Gera no navegador as imagens em 3 partes, o resumo, as legendas e o checklist do Emprego no Brasil a partir do dados.json oficial. Não posta nada.">
+<link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
+<style>
+:root{--fundo:#f6f7f9;--painel:#fff;--painel2:#eef1f5;--texto:#17202b;--suave:#5b6877;--linha:#dde3ea;--acento:#f5c518;--teal:#0f766e;--ok:#15803d;--erro:#b91c1c;--sombra:0 1px 3px rgba(16,24,40,.07),0 10px 28px rgba(16,24,40,.06)}
+@media(prefers-color-scheme:dark){:root{--fundo:#0f141b;--painel:#171f29;--painel2:#202b38;--texto:#eef3f8;--suave:#a9b6c4;--linha:#2b3948}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--painel) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha);padding:8px 14px;display:flex;gap:8px;align-items:center;min-height:52px}
+header b{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.12;letter-spacing:-.03em;margin:.2em 0}
+.sub{color:var(--suave);max-width:760px}
+.painel{background:var(--painel);border:1px solid var(--linha);border-radius:16px;box-shadow:var(--sombra);padding:18px;margin-top:16px}
+.painel h2{font-size:1.15rem;margin:0 0 10px}
+.botao{display:inline-block;border:1px solid var(--linha);background:var(--painel2);color:var(--texto);font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;font:inherit}
+.primario{background:var(--acento);color:#191600;border-color:var(--acento)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+label{display:block;font-weight:650;font-size:.9rem;margin:12px 0 4px}
+input,textarea{width:100%;padding:11px 13px;border:1px solid var(--linha);border-radius:12px;background:var(--painel);color:var(--texto);font:inherit}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.numero{background:var(--painel2);border:1px solid var(--linha);border-radius:14px;padding:14px}
+.numero b{font-size:1.7rem;display:block;line-height:1.1}
+.numero span{color:var(--suave);font-size:.9rem}
+.ok{color:var(--ok)} .erro{color:var(--erro);font-weight:700}
+canvas.arte{width:100%;height:auto;border-radius:14px;display:block;box-shadow:var(--sombra);background:#fff}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.contador{color:var(--suave);font-size:.9rem}
+.checkitem{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--linha)}
+.checkitem input{width:auto;margin-top:4px;transform:scale(1.25)}
+.nota{color:var(--suave);font-size:.94rem}
+video{width:100%;max-height:520px;border-radius:14px;background:#000}
+</style></head><body>
+<header><b>🇧🇷 Emprego no Brasil — ferramenta</b><a class="botao" href="meus-sites.html">🌐 Meus sites</a><a class="botao" href="index.html">🏭 Fábrica</a></header>
+<main>
+<h1>Atualização pronta no próprio site</h1>
+<p class="sub">Esta ferramenta lê o <b>dados.json oficial</b> do Emprego no Brasil e gera aqui no navegador:
+imagem resumo, as <b>3 partes</b> com a lista completa em <b>30px</b> (item longo quebra de linha, a letra nunca encolhe),
+legendas de Facebook, X e Instagram, vídeo curto de prévia e o checklist de publicação.
+Ela <b>não posta nada</b> e <b>não altera os dados oficiais</b>: o site gera, a Muse confere a fonte e o Matheus autoriza.</p>
+
+<section class="painel"><h2>1. Dados oficiais ao vivo</h2>
+<div class="acoes" style="margin:0 0 12px"><button class="botao primario" onclick="carregar()">🔄 Carregar dados.json agora</button>
+<a class="botao" href="https://matheusfs92.github.io/emprego-no-brasil/dados.json" target="_blank" rel="noopener">Ver dados.json</a></div>
+<p id="estado" class="nota">Carregando…</p>
+<div class="numeros" id="numeros"></div>
+<div id="conferencia"></div>
+<details><summary>Se não carregar: colar o JSON aqui</summary>
+<label for="jsonColado">Cole o conteúdo do dados.json</label>
+<textarea id="jsonColado" rows="5" placeholder='{"total_empresas":61,...}'></textarea>
+<div class="acoes"><button class="botao" onclick="usarColado()">Usar JSON colado</button></div></details>
+</section>
+
+<section class="painel"><h2>2. Texto da atualização</h2>
+<label for="manchete">Manchete / comentário (notícia ruim, nunca “novidade”)</label>
+<textarea id="manchete" rows="3"></textarea>
+<label for="pergunta">Pergunta para engajar</label>
+<input id="pergunta" value="Na tua cidade, alguma empresa fechou ou cortou vaga nos últimos meses?">
+<div class="acoes"><button class="botao primario" onclick="gerarTudo()">⚙️ Gerar imagens e legendas</button></div>
+</section>
+
+<section class="painel"><h2>3. Imagem resumo (Story / Instagram)</h2>
+<canvas class="arte" id="cvResumo" width="1200" height="1346"></canvas>
+<div class="acoes"><button class="botao primario" onclick="baixarPng('cvResumo','emprego-resumo.png')">⬇ Baixar resumo PNG</button></div>
+</section>
+
+<section class="painel"><h2>4. As 3 partes — lista completa em 30px</h2>
+<p class="nota">Parte 1: CAGED + resumo + começo da lista. Parte 2: lista continua + rotatividade.
+Parte 3: fim da lista + situação de rua + serviços + o que isso mostra.</p>
+<div class="grade">
+<div><h3>Parte 1 de 3</h3><canvas class="arte" id="cvP1" width="1200" height="1800"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvP1','emprego-parte-1.png')">⬇ Parte 1 PNG</button></div></div>
+<div><h3>Parte 2 de 3</h3><canvas class="arte" id="cvP2" width="1200" height="1800"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvP2','emprego-parte-2.png')">⬇ Parte 2 PNG</button></div></div>
+<div><h3>Parte 3 de 3</h3><canvas class="arte" id="cvP3" width="1200" height="1800"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvP3','emprego-parte-3.png')">⬇ Parte 3 PNG</button></div></div>
+</div>
+<div class="acoes"><button class="botao primario" onclick="baixarTodas()">⬇ Baixar as 4 imagens</button></div>
+</section>
+
+<section class="painel"><h2>5. Legendas prontas</h2>
+<label for="legFb">Facebook (texto completo)</label><textarea id="legFb" rows="9"></textarea>
+<div class="acoes"><button class="botao" onclick="copiar('legFb')">Copiar Facebook</button></div>
+<label for="legX">X (até 280 caracteres) <span class="contador" id="contX"></span></label><textarea id="legX" rows="3" maxlength="280"></textarea>
+<div class="acoes"><button class="botao" onclick="copiar('legX')">Copiar X</button></div>
+<label for="legIg">Instagram</label><textarea id="legIg" rows="7"></textarea>
+<div class="acoes"><button class="botao" onclick="copiar('legIg')">Copiar Instagram</button>
+<button class="botao primario" onclick="baixarTexto()">⬇ Baixar legendas .txt</button>
+<button class="botao" onclick="baixarPacote()">⬇ Baixar pacote .json</button></div>
+</section>
+
+<section class="painel"><h2>6. Vídeo curto de prévia</h2>
+<p class="nota">Animação de ~6 segundos com os números, gravada no navegador (WebM).
+É prévia para conferir o visual; o vídeo narrado oficial continua sendo gerado no fluxo da Muse.</p>
+<canvas class="arte" id="cvVideo" width="720" height="1280" style="max-width:360px;margin:auto"></canvas>
+<div class="acoes"><button class="botao primario" onclick="gravarVideo()">▶ Gerar vídeo de prévia</button>
+<a class="botao" id="baixarVideo" style="display:none" download="emprego-previa.webm">⬇ Baixar vídeo</a></div>
+<video id="videoPronto" controls style="display:none;margin-top:12px"></video>
+</section>
+
+<section class="painel"><h2>7. Checklist de conferência e publicação</h2>
+<p class="nota" id="progresso"></p><div id="checklist"></div>
+<div class="acoes"><button class="botao" onclick="limparChecklist()">Limpar marcações</button></div>
+</section>
+
+<section class="painel"><h2>Como a Muse usa esta ferramenta</h2>
+<ol>
+<li>Os vigias/scripts pegam o sinal; a Muse confirma cada caso na fonte original.</li>
+<li>Com o caso confirmado, os dados oficiais são atualizados (dados.json + sites) — nunca por esta página.</li>
+<li>Esta ferramenta gera imagens, legendas, prévia e checklist a partir dos dados oficiais.</li>
+<li>A Muse mostra o pacote ao Matheus e só publica com a autorização dele.</li>
+<li>Depois de publicar: sincronizar sites/API, verificar ao vivo com link novo e arquivar a fonte.</li>
+</ol>
+<p class="nota">Limites honestos: sem internet a ferramenta não lê os dados (dá para colar o JSON);
+o vídeo de prévia depende do navegador gravar WebM e não tem narração;
+caso ainda não confirmado/autorizado não entra, porque só entra o que já está no dados.json oficial.</p>
+</section>
+</main>
+<script src="emprego-ferramenta.js?v=202612161545"></script>
+<script>
+"use strict";
+var F = window.EmpregoFerramenta, DADOS = null;
+var TEAL = "rgb(10,30,70)", AMARELO = "#f5c518";
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function carregar(){
+  $("estado").textContent = "Carregando dados.json oficial…";
+  fetch(F.URL_DADOS + "?v=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(d){ aplicar(d, "ao vivo"); })
+    .catch(function(e){
+      $("estado").innerHTML = "<span class='erro'>Não consegui carregar ("+esc(e.message)+").</span> " +
+        "Confere a internet ou cola o JSON abaixo. Nada foi inventado.";
+    });
+}
+function usarColado(){
+  try { aplicar(JSON.parse($("jsonColado").value), "JSON colado"); }
+  catch(e){ $("estado").innerHTML = "<span class='erro'>JSON inválido: "+esc(e.message)+"</span>"; }
+}
+function aplicar(d, origem){
+  DADOS = d;
+  var est = (d.estabelecimentos_fechados||{}).total;
+  $("estado").textContent = "Dados carregados ("+origem+") — atualizado em " + F.dataBR(d.atualizado_em) + ".";
+  $("numeros").innerHTML =
+    numero(d.total_empresas, "empresas fechando ou cortando") +
+    numero("~"+F.fmt(d.vagas_afetadas_aprox), "vagas afetadas (aprox.)") +
+    numero(est, "estabelecimentos separados") +
+    numero((d.caged? (d.caged.saldo>=0?"+":"")+F.fmt(d.caged.saldo):"—"),
+           "saldo CAGED " + (d.caged?F.mesBR(d.caged.mes):""));
+  var v = F.validar(d), html = "<h3>Conferência automática</h3><ul>";
+  v.ok.forEach(function(s){ html += "<li class='ok'>✓ "+esc(s)+"</li>"; });
+  v.avisos.forEach(function(s){ html += "<li class='erro'>⚠ "+esc(s)+"</li>"; });
+  $("conferencia").innerHTML = html + "</ul>";
+  var leg = F.gerarLegendas(d, {pergunta:$("pergunta").value});
+  if(!$("manchete").value) $("manchete").value = leg.manchete;
+  gerarTudo();
+}
+function numero(v, rotulo){ return "<div class='numero'><b>"+esc(v)+"</b><span>"+esc(rotulo)+"</span></div>"; }
+
+/* ---------- desenho: MESMO modelo da imagem atual (3 partes + resumo) ----------
+   Topo azul-marinho, fundo claro, caixas brancas arredondadas, verde no
+   saldo, vermelho nas empresas, lista em 30px. Não inventar visual novo. */
+var NAVY = "rgb(10,30,70)", FUNDO_IMG = "rgb(240,243,248)", SUB = "rgb(180,200,230)",
+    VERDE = "rgb(0,120,60)", VERMELHO_IMG = "rgb(200,0,0)", CINZA = "rgb(90,90,90)",
+    AZUL_BARRA = "rgb(10,90,180)", LARANJA = "rgb(220,120,20)";
+function texto(ctx, t, x, y, largura, alturaLinha){
+  var linhas = quebrar(ctx, t, largura);
+  linhas.forEach(function(l,i){ ctx.fillText(l, x, y + i*alturaLinha); });
+  return y + linhas.length*alturaLinha;
+}
+function fonte(px, bold){ return (bold?"700 ":"400 ") + px + "px system-ui, Arial, sans-serif"; }
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function quebrar(ctx, texto, largura){
+  var linhas = [];
+  String(texto).split("\n").forEach(function(para){
+    var atual = "";
+    para.split(/\s+/).forEach(function(p){
+      var teste = atual ? atual + " " + p : p;
+      if(ctx.measureText(teste).width > largura && atual){ linhas.push(atual); atual = p; }
+      else atual = teste;
+    });
+    if(atual) linhas.push(atual);
+  });
+  return linhas;
+}
+function bloco(ctx, texto, x, y, largura, px, bold, cor, lh){
+  ctx.font = fonte(px, bold); ctx.fillStyle = cor || "rgb(30,30,30)";
+  var linhas = quebrar(ctx, texto, largura);
+  linhas.forEach(function(l,i){ ctx.fillText(l, x, y + px + i*(lh||px+12)); });
+  return y + linhas.length*(lh||px+12);
+}
+function alturaBloco(ctx, texto, largura, px, bold, lh){
+  ctx.font = fonte(px, bold);
+  return quebrar(ctx, texto, largura).length*(lh||px+12);
+}
+function cabecalho(ctx, titulo, sub){
+  ctx.fillStyle = NAVY; ctx.fillRect(0,0,1200,150);
+  ctx.fillStyle = "#fff"; ctx.font = fonte(42,true); ctx.fillText(titulo, 30, 66);
+  ctx.fillStyle = SUB; ctx.font = fonte(28,false); ctx.fillText(sub, 30, 118);
+}
+function caixaBranca(ctx,x,y,w,h,fill,outline){
+  ctx.fillStyle = fill || "#fff"; rr(ctx,x,y,w,h,16); ctx.fill();
+  if(outline){ ctx.strokeStyle = outline; ctx.lineWidth = 3; rr(ctx,x,y,w,h,16); ctx.stroke(); }
+}
+function ondeEstao(d){
+  var e = d.empresas_por_estado || {};
+  return "Onde estão: " + Object.keys(e).map(function(k){return k+" "+e[k];}).join(" • ");
+}
+function ultimasTexto(d){
+  return "Últimas entradas da lista: " + F.ultimas(d,3).slice().reverse().map(function(e){
+    return e.empresa + " (" + e.cidade_uf + ", " + e.vagas + ")";
+  }).join("; ");
+}
+function focusTexto(d){
+  if(!d.focus) return "";
+  var p = String(d.focus.data||"").split("-");
+  var quando = p.length===3 ? p[2]+"/"+p[1] : "";
+  return "Focus " + quando + ": IPCA 2026 a " + Number(d.focus.ipca_2026_pct).toFixed(2).replace(".",",") +
+         "%; PIB 2027 a " + Number(d.focus.pib_2027_pct).toFixed(2).replace(".",",") + "%.";
+}
+function listaAltura(ctx, itens){
+  ctx.font = fonte(F.FONTE_LISTA_PX,false);
+  return itens.reduce(function(a,e){
+    return a + quebrar(ctx, F.linhaEmpresa(e), 1090).length*46;
+  },0);
+}
+function caixaLista(ctx, y, titulo, itens){
+  var h = 80 + listaAltura(ctx,itens) + 30;
+  caixaBranca(ctx,20,y,1160,h);
+  bloco(ctx,titulo,45,y+20,1090,32,true,NAVY);
+  var yy = y+94;
+  ctx.font = fonte(F.FONTE_LISTA_PX,false); ctx.fillStyle = "rgb(30,30,30)";
+  itens.forEach(function(e){
+    var linhas = quebrar(ctx, F.linhaEmpresa(e), 1090);
+    linhas.forEach(function(l,i){ ctx.fillText(l, i?85:45, yy+30+i*46); });
+    yy += linhas.length*46;
+  });
+  return y+h;
+}
+function caixaBarras(ctx, y, titulo, series, conclusao, nota, cores){
+  var h = 80 + series.length*60 + 10 +
+    alturaBloco(ctx,conclusao,1090,28,true) + 14 +
+    alturaBloco(ctx,nota,1090,24,false) + 34;
+  caixaBranca(ctx,20,y,1160,h,cores.fundo,cores.borda);
+  var yy = bloco(ctx,titulo,45,y+20,1090,30,true,cores.titulo) + 10;
+  var max = Math.max.apply(null, series.map(function(s){return Math.abs(s.valor);}));
+  series.forEach(function(s){
+    ctx.font = fonte(28,true); ctx.fillStyle = NAVY; ctx.fillText(s.rotulo,45,yy+36);
+    var bw = Math.max(24, Math.round(680*Math.abs(s.valor)/ (cores.escala||max)));
+    ctx.fillStyle = s.cor || AZUL_BARRA; rr(ctx,170,yy+6,bw,38,8); ctx.fill();
+    ctx.font = fonte(28,true); ctx.fillStyle = s.corTexto || NAVY;
+    ctx.fillText(s.texto,182+bw,yy+36);
+    yy += 60;
+  });
+  yy = bloco(ctx,conclusao,45,yy+14,1090,28,true,cores.titulo);
+  bloco(ctx,nota,45,yy+8,1090,24,false,cores.notaCor || CINZA);
+  return y+h;
+}
+function caixaMostra(ctx, y, titulo, texto, destaque){
+  var h = 80 + alturaBloco(ctx,texto,1090,29,false,41) + 16 +
+    (destaque ? alturaBloco(ctx,destaque,1090,25,true) + 14 : 0) + 24;
+  caixaBranca(ctx,20,y,1160,h,"rgb(220,235,250)");
+  var yy = bloco(ctx,titulo,45,y+20,1090,32,true,NAVY);
+  yy = bloco(ctx,texto,45,yy+8,1090,29,false,"rgb(30,30,30)",41);
+  if(destaque) bloco(ctx,destaque,45,yy+12,1090,25,true,NAVY);
+  return y+h;
+}
+
+function desenharResumo(){
+  var cv = $("cvResumo"), ctx = cv.getContext("2d"), d = DADOS, est = (d.estabelecimentos_fechados||{}).total;
+  var med = document.createElement("canvas").getContext("2d");
+  var hCaged = 210, hEmp = 200 + alturaBloco(med,ondeEstao(d),1090,30,false) + 60;
+  var ult = F.ultimas(d,3).slice().reverse().map(function(e){
+    return "• " + e.empresa + " — " + e.cidade_uf + " — " + e.vagas; }).join("\n");
+  var hUlt = 80 + alturaBloco(med,ult,1090,30,true,42) + 16 +
+    alturaBloco(med,focusTexto(d),1090,28,false) + 14 +
+    alturaBloco(med,"Fonte: MTE / Novo Caged e jornais, até "+F.dataBR(d.atualizado_em)+
+      ".\nOs números são os casos encontrados, não o total do Brasil.",1090,26,false) + 36;
+  cv.width = 1200; cv.height = 150+20+hCaged+20+hEmp+20+hUlt+30;
+  ctx = cv.getContext("2d");
+  ctx.fillStyle = FUNDO_IMG; ctx.fillRect(0,0,1200,cv.height);
+  cabecalho(ctx,"EMPREGO NO BRASIL","Novo CAGED + empresas fechando  •  "+F.dataBR(d.atualizado_em));
+  var y = 170;
+  caixaBranca(ctx,20,y,1160,hCaged);
+  var yy = bloco(ctx,"NOVO CAGED — "+F.mesBR(d.caged.mes).toUpperCase(),45,y+20,1090,32,true,NAVY);
+  yy = bloco(ctx,"Saldo:  "+(d.caged.saldo>=0?"+":"")+F.fmt(d.caged.saldo)+" vagas",45,yy+8,1090,40,true,VERDE);
+  bloco(ctx,"Admissões "+F.fmt(d.caged.admissoes)+" • Desligamentos "+F.fmt(d.caged.desligamentos),
+        45,yy+8,1090,30,false,NAVY);
+  y += hCaged+20;
+  caixaBranca(ctx,20,y,1160,hEmp);
+  yy = bloco(ctx,"EMPRESAS FECHANDO / CORTANDO",45,y+20,1090,32,true,NAVY);
+  yy = bloco(ctx,d.total_empresas+" empresas",45,yy+8,1090,40,true,VERMELHO_IMG);
+  yy = bloco(ctx,"~"+F.fmt(d.vagas_afetadas_aprox)+" vagas afetadas",45,yy+2,1090,36,true,VERMELHO_IMG);
+  yy = bloco(ctx,ondeEstao(d),45,yy+8,1090,30,false,NAVY);
+  bloco(ctx,"+ "+est+" estabelecimentos pequenos (contagem separada)",45,yy+6,1090,30,false,NAVY);
+  y += hEmp+20;
+  caixaBranca(ctx,20,y,1160,hUlt,"rgb(253,232,232)");
+  yy = bloco(ctx,"ÚLTIMAS ENTRADAS DA LISTA",45,y+20,1090,32,true,VERMELHO_IMG);
+  yy = bloco(ctx,ult,45,yy+8,1090,30,true,NAVY,42);
+  yy = bloco(ctx,focusTexto(d),45,yy+12,1090,28,false,NAVY);
+  bloco(ctx,"Fonte: MTE / Novo Caged e jornais, até "+F.dataBR(d.atualizado_em)+
+        ".\nOs números são os casos encontrados, não o total do Brasil.",
+        45,yy+10,1090,26,false,CINZA);
+}
+
+function desenharParte(num){
+  var cv = $("cvP"+num), d = DADOS, est = (d.estabelecimentos_fechados||{}).total;
+  var partes = F.dividirLista(d.empresas), itens = partes[num-1];
+  var med = document.createElement("canvas").getContext("2d");
+  var hLista = 80 + listaAltura(med,itens) + 30;
+  var alturas = {1:0,2:0,3:0};
+  if(num===1){
+    var hTopo = Math.max(560,
+      250 + alturaBloco(med,ondeEstao(d),510,27,false) +
+      alturaBloco(med,ultimasTexto(d),510,27,true) + 240);
+    var mostra1 = "O CAGED de "+F.mesBR(d.caged.mes).split("/")[0]+" fechou com saldo de "+
+      (d.caged.saldo>=0?"+":"")+F.fmt(d.caged.saldo)+" vagas, enquanto a lista de notícias ruins já soma "+
+      d.total_empresas+" empresas e ~"+F.fmt(d.vagas_afetadas_aprox)+
+      " vagas afetadas. A lista completa continua nas partes 2 e 3 — nenhuma empresa de fora.";
+    alturas[1] = 150+20+hTopo+20+hLista+20+
+      (80+alturaBloco(med,mostra1,1090,29,false,41)+40)+30;
+    cv.width=1200; cv.height=alturas[1];
+    var ctx=cv.getContext("2d");
+    ctx.fillStyle=FUNDO_IMG; ctx.fillRect(0,0,1200,cv.height);
+    cabecalho(ctx,"EMPREGO NO BRASIL — PARTE 1 DE 3",
+      "Novo CAGED "+F.mesBR(d.caged.mes)+"  •  Empresas fechando  •  "+F.dataBR(d.atualizado_em));
+    var y=170;
+    caixaBranca(ctx,20,y,560,hTopo); caixaBranca(ctx,600,y,580,hTopo);
+    var dias = new Date(Number(d.caged.mes.slice(0,4)), Number(d.caged.mes.slice(5,7)), 0).getDate();
+    var yy=bloco(ctx,"NOVO CAGED — "+F.mesBR(d.caged.mes).split("/")[0].slice(0,3).toUpperCase()+"/"+d.caged.mes.slice(0,4),45,y+20,510,30,true,NAVY);
+    yy=bloco(ctx,"Saldo:  "+(d.caged.saldo>=0?"+":"")+F.fmt(d.caged.saldo)+" vagas",45,yy+8,510,38,true,VERDE);
+    ["Admissões "+F.fmt(d.caged.admissoes),
+     "Desligamentos "+F.fmt(d.caged.desligamentos),
+     "Acumulado "+d.caged.mes.slice(0,4)+": +"+F.fmt(d.caged.acumulado_ano),
+     "Estoque: "+F.fmt(d.caged.estoque_emprego_formal),
+     "Movimentação total no mês: "+F.fmt(d.caged.admissoes+d.caged.desligamentos),
+     "Desligamentos por dia: ~"+F.fmt(Math.round(d.caged.desligamentos/dias))
+    ].forEach(function(l){ yy=bloco(ctx,l,45,yy+4,510,27,false,"rgb(30,30,30)"); });
+    yy=bloco(ctx,"O saldo equivale a só "+
+      (100*d.caged.saldo/d.caged.admissoes).toFixed(2).replace(".",",")+
+      "% das admissões do mês.",45,yy+8,510,27,true,NAVY);
+    bloco(ctx,focusTexto(d),45,yy+10,510,25,false,CINZA);
+    yy=bloco(ctx,"EMPRESAS FECHANDO",625,y+20,510,30,true,NAVY);
+    yy=bloco(ctx,d.total_empresas+" empresas",625,yy+8,510,36,true,VERMELHO_IMG);
+    yy=bloco(ctx,"~"+F.fmt(d.vagas_afetadas_aprox)+" vagas afetadas",625,yy+2,510,32,true,VERMELHO_IMG);
+    yy=bloco(ctx,ondeEstao(d),625,yy+8,510,27,false,"rgb(30,30,30)");
+    yy=bloco(ctx,ultimasTexto(d),625,yy+8,510,27,true,VERMELHO_IMG);
+    yy=bloco(ctx,"+ "+est+" estabelecimentos pequenos que fecharam (contagem separada, fora das "+
+      d.total_empresas+" e das vagas).",625,yy+8,510,27,false,"rgb(30,30,30)");
+    bloco(ctx,"Fonte: MTE/Caged e jornais, até "+F.dataBR(d.atualizado_em)+
+      ". Fechamentos e cortes são notícias ruins.",625,yy+8,510,23,false,CINZA);
+    y=caixaLista(ctx,y+hTopo+20,"TODAS AS EMPRESAS — PARTE 1 ("+itens[0].n+" a "+itens[itens.length-1].n+")",itens)+20;
+    caixaMostra(ctx,y,"O QUE ISSO MOSTRA (continua na parte 2)",mostra1);
+  }
+  if(num===2){
+    var r=d.rotatividade_pct||{}, anos=Object.keys(r);
+    var serie=anos.map(function(k){return{rotulo:k.replace("_jan_out","*"),valor:r[k],
+      texto:String(r[k]).replace(".",",")+"%",
+      cor:k.indexOf("2026")===0?LARANJA:AZUL_BARRA};});
+    var conc="Em 2025, "+String(r["2025"]).replace(".",",")+
+      "% do estoque formal passou por desligamento (era "+String(r["2022"]).replace(".",",")+"% em 2022).";
+    var nota="*Ano parcial (jan-out, 10 meses) — não é taxa anual. Não existe taxa oficial por empresa, só o agregado nacional (método DIEESE, Novo CAGED).";
+    var hBarras=80+serie.length*60+10+alturaBloco(med,conc,1090,28,true)+14+alturaBloco(med,nota,1090,24,false)+34;
+    cv.width=1200; cv.height=150+20+hLista+20+hBarras+30;
+    var ctx2=cv.getContext("2d");
+    ctx2.fillStyle=FUNDO_IMG; ctx2.fillRect(0,0,1200,cv.height);
+    cabecalho(ctx2,"EMPREGO NO BRASIL — PARTE 2 DE 3",
+      "Empresas ("+itens[0].n+" a "+itens[itens.length-1].n+")  •  Rotatividade  •  "+F.dataBR(d.atualizado_em));
+    var y2=caixaLista(ctx2,170,"TODAS AS EMPRESAS — PARTE 2 ("+itens[0].n+" a "+itens[itens.length-1].n+")",itens)+20;
+    caixaBarras(ctx2,y2,"TAXA DE ROTATIVIDADE (método DIEESE — Novo CAGED)",serie,conc,nota,
+      {fundo:"rgb(255,243,205)",borda:"rgb(230,190,80)",titulo:"rgb(120,80,0)",
+       notaCor:"rgb(90,80,50)",escala:60});
+  }
+  if(num===3){
+    var rua=d.moradores_de_rua||{}, serv=d.volume_servicos_pct||{};
+    var serieRua=Object.keys(rua).map(function(k){return{rotulo:k,valor:rua[k],texto:F.fmt(rua[k])};});
+    var anosRua=Object.keys(rua), primeiro=rua[anosRua[0]], ultimo=rua[anosRua[anosRua.length-1]];
+    var concRua="De "+F.fmt(primeiro)+" em "+anosRua[0]+" para "+F.fmt(ultimo)+" em "+
+      anosRua[anosRua.length-1]+": +"+Math.round(100*(ultimo/primeiro-1))+"% no período.";
+    var notaRua="CadÚnico é um registro, não um censo. Parte do aumento é o fortalecimento do cadastro e da busca ativa (OBPopRua/UFMG).";
+    var serieServ=Object.keys(serv).map(function(k){return{
+      rotulo:k==="2026-10"?"out/26":k,valor:serv[k],
+      texto:(serv[k]>0?"+":"")+String(serv[k]).replace(".",",")+"%",
+      cor:serv[k]<0?VERMELHO_IMG:AZUL_BARRA,corTexto:serv[k]<0?VERMELHO_IMG:NAVY};});
+    var concServ="Último dado ("+F.mesBR("2026-10")+"): -1,3% na comparação anual.";
+    var notaServ="Serviços é o maior setor da economia e o que segura o CAGED — e agora encolhe. Fonte: IBGE/PMS.";
+    function hB(serie,conc,nota){return 80+serie.length*60+10+alturaBloco(med,conc,1090,28,true)+14+alturaBloco(med,nota,1090,24,false)+34;}
+    var mostra3="São "+d.total_empresas+" empresas fechando ou cortando vagas (~"+
+      F.fmt(d.vagas_afetadas_aprox)+" vagas afetadas) — notícias ruins, não novidades. "+
+      "Ao mesmo tempo, as pessoas em situação de rua foram de "+F.fmt(primeiro)+" ("+anosRua[0]+
+      ") para "+F.fmt(ultimo)+" ("+anosRua[anosRua.length-1]+"). "+focusTexto(d);
+    var destaque="~"+F.fmt(d.vagas_afetadas_aprox)+
+      " são os casos encontrados, não o total do Brasil. CAGED é o dado oficial nacional.";
+    cv.width=1200;
+    cv.height=150+20+hLista+20+hB(serieRua,concRua,notaRua)+20+hB(serieServ,concServ,notaServ)+20+
+      (80+alturaBloco(med,mostra3,1090,29,false,41)+16+alturaBloco(med,destaque,1090,25,true)+38)+30;
+    var ctx3=cv.getContext("2d");
+    ctx3.fillStyle=FUNDO_IMG; ctx3.fillRect(0,0,1200,cv.height);
+    cabecalho(ctx3,"EMPREGO NO BRASIL — PARTE 3 DE 3",
+      "Empresas ("+itens[0].n+" a "+itens[itens.length-1].n+")  •  Situação de rua  •  Serviços  •  "+F.dataBR(d.atualizado_em));
+    var y3=caixaLista(ctx3,170,"TODAS AS EMPRESAS — PARTE 3 ("+itens[0].n+" a "+itens[itens.length-1].n+")",itens)+20;
+    y3=caixaBarras(ctx3,y3,"PESSOAS EM SITUAÇÃO DE RUA (CadÚnico — OBPopRua/UFMG)",serieRua,concRua,notaRua,
+      {fundo:"rgb(235,240,250)",borda:"rgb(120,150,200)",titulo:NAVY,escala:400000})+20;
+    y3=caixaBarras(ctx3,y3,"VOLUME DE SERVIÇOS (PMS/IBGE) — VARIAÇÃO ANUAL",serieServ,concServ,notaServ,
+      {fundo:"rgb(255,243,230)",borda:"rgb(220,140,60)",titulo:"rgb(120,60,0)",
+       notaCor:"rgb(90,80,50)",escala:12})+20;
+    caixaMostra(ctx3,y3,"O QUE ISSO MOSTRA",mostra3,destaque);
+  }
+}
+
+
+function gerarTudo(){
+  if(!DADOS) return;
+  desenharResumo(); desenharParte(1); desenharParte(2); desenharParte(3);
+  desenharQuadroVideo(1);
+  var leg = F.gerarLegendas(DADOS, {manchete:$("manchete").value || undefined,
+                                    pergunta:$("pergunta").value});
+  $("legFb").value = leg.facebook; $("legX").value = leg.x; $("legIg").value = leg.instagram;
+  contarX();
+}
+function contarX(){
+  var n = $("legX").value.length;
+  $("contX").textContent = "— " + n + "/280" + (n>280 ? " ⚠ passou do limite" : " ✓");
+  $("contX").className = "contador " + (n>280 ? "erro" : "ok");
+}
+$("legX").addEventListener("input", contarX);
+$("pergunta").addEventListener("change", gerarTudo);
+$("manchete").addEventListener("change", gerarTudo);
+
+/* ---------- baixar / copiar ---------- */
+function baixarPng(id, nome){
+  var a = document.createElement("a");
+  a.href = $(id).toDataURL("image/png"); a.download = nome; a.click();
+}
+function baixarTodas(){
+  [["cvResumo","emprego-resumo.png"],["cvP1","emprego-parte-1.png"],
+   ["cvP2","emprego-parte-2.png"],["cvP3","emprego-parte-3.png"]]
+   .forEach(function(p,i){ setTimeout(function(){ baixarPng(p[0],p[1]); }, i*450); });
+}
+function copiar(id){
+  var el = $(id); el.select();
+  if(navigator.clipboard) navigator.clipboard.writeText(el.value);
+  else document.execCommand("copy");
+}
+function baixarArquivo(nome, conteudo, tipo){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([conteudo], {type:tipo}));
+  a.download = nome; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);}, 2000);
+}
+function baixarTexto(){
+  baixarArquivo("emprego-legendas.txt",
+    "FACEBOOK\n" + $("legFb").value + "\n\nX\n" + $("legX").value +
+    "\n\nINSTAGRAM\n" + $("legIg").value + "\n", "text/plain;charset=utf-8");
+}
+function baixarPacote(){
+  var marcados = F.CHECKLIST.map(function(item,i){
+    return {item:item, feito: !!($("chk"+i) && $("chk"+i).checked)};
+  });
+  baixarArquivo("emprego-pacote.json", JSON.stringify({
+    gerado_em: new Date().toISOString(), fonte: F.URL_DADOS,
+    atualizado_em: DADOS && DADOS.atualizado_em,
+    total_empresas: DADOS && DADOS.total_empresas,
+    vagas_afetadas_aprox: DADOS && DADOS.vagas_afetadas_aprox,
+    estabelecimentos: DADOS && (DADOS.estabelecimentos_fechados||{}).total,
+    conferencia: DADOS && F.validar(DADOS),
+    legendas: {facebook:$("legFb").value, x:$("legX").value, instagram:$("legIg").value},
+    checklist: marcados,
+    aviso: "Pacote gerado no navegador. Não posta nada; publicar só com fonte conferida e autorização do Matheus."
+  }, null, 2), "application/json");
+}
+
+/* ---------- vídeo de prévia ---------- */
+function desenharQuadroVideo(t){ /* t de 0 a 1 */
+  var cv = $("cvVideo"), ctx = cv.getContext("2d"), w = cv.width, h = cv.height;
+  if(!DADOS) return;
+  var d = DADOS, est = (d.estabelecimentos_fechados||{}).total;
+  var g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,TEAL); g.addColorStop(1,"rgb(16,48,105)");
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = AMARELO; ctx.fillRect(0,0,w,14);
+  ctx.fillStyle = "#fff"; ctx.font = "800 52px system-ui, Arial";
+  texto(ctx, "Emprego no Brasil", 48, 110, w-96, 60);
+  ctx.font = "400 30px system-ui, Arial"; ctx.fillStyle = "#d7f0ec";
+  ctx.fillText("Atualizado em " + F.dataBR(d.atualizado_em), 48, 168);
+  var linhas = [
+    [String(Math.round(d.total_empresas*Math.min(1,t*1.6))), "empresas fechando ou cortando"],
+    ["~"+F.fmt(Math.round(d.vagas_afetadas_aprox*Math.min(1,Math.max(0,t*1.6-.25)))), "vagas afetadas"],
+    [String(est), "estabelecimentos separados"]
+  ];
+  linhas.forEach(function(l,i){
+    var y = 300 + i*250, entra = Math.min(1, Math.max(0, t*3 - i*.7));
+    ctx.globalAlpha = entra;
+    ctx.fillStyle = "rgba(255,255,255,.08)"; rr(ctx,48,y-96,w-96,200,24); ctx.fill();
+    ctx.fillStyle = i===1 ? "#fca5a5" : "#fff"; ctx.font = "900 84px system-ui, Arial";
+    ctx.fillText(l[0], 80, y);
+    ctx.fillStyle = "#d7f0ec"; ctx.font = "400 31px system-ui, Arial";
+    texto(ctx, l[1], 80, y+52, w-160, 38);
+    ctx.globalAlpha = 1;
+  });
+  ctx.fillStyle = "#fff"; ctx.font = "700 30px system-ui, Arial";
+  texto(ctx, F.URL_SITE, 48, h-64, w-96, 38);
+}
+function gravarVideo(){
+  if(!DADOS) return;
+  var cv = $("cvVideo"), inicio = performance.now(), duracao = 6000;
+  var gravador = null, pedacos = [];
+  if(cv.captureStream && window.MediaRecorder){
+    try {
+      gravador = new MediaRecorder(cv.captureStream(30), {mimeType:"video/webm"});
+      gravador.ondataavailable = function(e){ if(e.data.size) pedacos.push(e.data); };
+      gravador.onstop = function(){
+        var url = URL.createObjectURL(new Blob(pedacos, {type:"video/webm"}));
+        $("videoPronto").src = url; $("videoPronto").style.display = "block";
+        var b = $("baixarVideo"); b.href = url; b.style.display = "inline-block";
+      };
+      gravador.start();
+    } catch(e){ gravador = null; }
+  }
+  (function quadro(agora){
+    var t = Math.min(1, (agora-inicio)/duracao);
+    desenharQuadroVideo(t);
+    if(t < 1) requestAnimationFrame(quadro);
+    else if(gravador) gravador.stop();
+  })(inicio);
+}
+
+/* ---------- checklist ---------- */
+function montarChecklist(){
+  var salvos = [];
+  try { salvos = JSON.parse(localStorage.getItem("emprego-checklist") || "[]"); } catch(e){}
+  $("checklist").innerHTML = F.CHECKLIST.map(function(item,i){
+    return "<label class='checkitem'><input type='checkbox' id='chk"+i+"' " +
+      (salvos[i]?"checked":"") + " onchange='salvarChecklist()'><span>"+esc(item)+"</span></label>";
+  }).join("");
+  salvarChecklist(true);
+}
+function salvarChecklist(somenteLer){
+  var estados = F.CHECKLIST.map(function(_,i){ return !!($("chk"+i) && $("chk"+i).checked); });
+  if(!somenteLer) try { localStorage.setItem("emprego-checklist", JSON.stringify(estados)); } catch(e){}
+  var feitos = estados.filter(Boolean).length;
+  $("progresso").textContent = feitos + " de " + estados.length + " itens conferidos" +
+    (feitos===estados.length ? " — pacote pronto para o Matheus autorizar." : ".");
+}
+function limparChecklist(){
+  F.CHECKLIST.forEach(function(_,i){ if($("chk"+i)) $("chk"+i).checked = false; });
+  salvarChecklist();
+}
+montarChecklist();
+carregar();
+</script>
+</body></html>
