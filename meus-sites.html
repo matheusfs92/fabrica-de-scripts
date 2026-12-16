@@ -69,6 +69,19 @@ html[data-tema="escuro"] a.cartao .abrir,html[data-tema="escuro"] .rodape a:hove
 html[data-tema="claro"] a.cartao .abrir{color:#8a5f00}
 html[data-tema] .busca input{background:transparent;color:var(--texto)}
 html[data-tema] .busca input::placeholder{color:var(--suave);opacity:1}
+/* Escuro de verdade: nenhum card, caixa ou botão claro sobrando. */
+html[data-tema="escuro"] body{background:#0b0e13!important;color:#f5f2e9!important}
+html[data-tema="escuro"] .topo{background:rgba(11,14,19,.92)!important;border-bottom-color:#262e3d!important}
+html[data-tema="escuro"] .hero,html[data-tema="escuro"] .ferramentas,html[data-tema="escuro"] main,html[data-tema="escuro"] footer{background:transparent!important;color:#f5f2e9!important}
+html[data-tema="escuro"] .etiqueta,html[data-tema="escuro"] .numero,html[data-tema="escuro"] .busca,html[data-tema="escuro"] .botao,html[data-tema="escuro"] .filtro{background:#151a23!important;color:#f5f2e9!important;border-color:#2a3345!important}
+html[data-tema="escuro"] .cartao{background:linear-gradient(180deg,#1a212e,#121722)!important;color:#f5f2e9!important;border-color:#2a3345!important}
+html[data-tema="escuro"] .cartao p,html[data-tema="escuro"] .hero p,html[data-tema="escuro"] .numero small,html[data-tema="escuro"] .estado,html[data-tema="escuro"] .meta span,html[data-tema="escuro"] .rodape,html[data-tema="escuro"] .vazio{color:#c3bdae!important}
+html[data-tema="escuro"] .meta span{border-color:#2a3345!important;background:#10151f!important}
+html[data-tema="escuro"] .filtro.ativo{background:#ffd23f!important;color:#17130a!important;border-color:#ffd23f!important}
+html[data-tema="escuro"] .busca input{background:transparent!important;color:#f5f2e9!important}
+html[data-tema="escuro"] footer{border-top-color:#262e3d!important}
+html[data-tema="escuro"] a{color:#f5f2e9}
+html[data-tema="escuro"] section a{color:#ffd23f}
 </style>
 <script>
 /* Tema inicial sem piscar: preferência salva, senão o tema do aparelho. */
