@@ -1,32 +1,57 @@
-# Criador de Sites desenhando
+# Criador de Sites — editor visual profissional
 
-Página: `criador-de-sites.html` — criar site rapidamente desenhando blocos,
-sem escrever código e sem servidor. Tudo roda no navegador (JavaScript).
+Página: `criador-de-sites.html` — criar site desenhando blocos, sem
+escrever código e sem servidor. Tudo roda no navegador (JavaScript).
 
-## Como usar
+## O editor
 
-1. Escolha um modelo pronto (página simples, loja, memorial,
-   notícias/dados ou portfólio) ou comece do zero.
-2. Toque num bloco para adicionar: menu, título, texto, imagem, botão,
-   card, lista, vídeo ou rodapé.
-3. Arraste o bloco na tela. Arraste o cantinho rosa para mudar o tamanho.
-4. Toque no bloco e mude texto, link, cor, fundo e tamanho da letra.
-5. Ou toque em "Desenhar retângulo e virar bloco", escolha o tipo e
-   arraste um retângulo na tela: o bloco nasce naquele lugar e tamanho.
-6. Veja a prévia ao vivo.
-7. Toque em "Baixar site (.html)": sai um arquivo único com HTML, CSS e
-   JavaScript juntos, pronto para abrir no navegador ou publicar.
-8. Salve o projeto com nome para abrir depois no mesmo navegador
-   (fica guardado no aparelho, em localStorage).
+- **Barra de ferramentas:** desfazer/refazer (Ctrl+Z / Ctrl+Y), zoom,
+  ajustar à tela, grade, encaixe, salvar e baixar.
+- **Abas:** Blocos, Modelos, Tema e Camadas.
+- **Blocos:** menu, título, subtítulo, texto, imagem, botão, card,
+  lista, vídeo (YouTube, Vimeo ou MP4), mapa, formulário, divisor e
+  rodapé. Também dá para desenhar um retângulo e ele virar bloco.
+- **Modelos:** página simples, loja, memorial, notícias/dados,
+  portfólio e página de contato.
+- **Temas:** 6 paletas prontas, fonte do site inteiro e cor de fundo.
+- **Camadas:** lista dos blocos na ordem; toque para escolher,
+  ↑ traz para a frente, ↓ manda para trás.
+- **Grade e encaixe:** o bloco gruda de 10 em 10 pixels e no centro
+  da página, com linha-guia rosa.
+- **Prévia:** computador ou celular, ao vivo.
+
+## Propriedades de cada bloco
+
+Texto, link, cor do texto e do fundo, fonte, tamanho e peso da letra,
+alinhamento, espaço interno, canto redondo, borda, sombra,
+transparência, ajuste da imagem (preencher, mostrar inteira ou
+esticar) e posição/tamanho exatos em números. Tudo muda na hora,
+sem botão "aplicar". Duplicar e apagar também estão ali.
+Tecla Delete apaga o bloco escolhido.
+
+## Site e Google (SEO)
+
+Nome/título, descrição para o Google, ícone da aba (emoji ou link de
+imagem) e autor. O exportado leva título, descrição, Open Graph e
+favicon.
+
+## Exportar e projeto
+
+- **Baixar site (.html):** um arquivo único, código limpo, responsivo
+  de verdade — no celular os blocos empilham um embaixo do outro.
+- **Copiar código:** o mesmo HTML, para colar onde quiser.
+- **Salvar/abrir no navegador** com nome, rascunho automático,
+  **baixar projeto (.json)** e **importar projeto** de volta.
+  Projeto antigo (versão anterior do criador) também importa.
 
 ## Limites honestos
 
 - Não é IA adivinhando desenho livre à mão: o desenho é por retângulo
-  (você marca onde e qual tamanho) e o caminho principal é arrastar
-  blocos prontos. Isso é simples e confiável.
-- Imagem e vídeo entram por endereço (link). Para vídeo do YouTube,
-  cole o link normal do vídeo que a página transforma em player.
-- O site exportado é uma página só, em um arquivo. Para site com
-  várias páginas, crie e baixe uma de cada vez e ligue pelos botões.
-- Projeto salvo fica só naquele navegador/aparelho. Para guardar de
-  verdade, baixe o arquivo .html do site.
+  e o caminho principal é arrastar blocos prontos.
+- Imagem, vídeo e mapa entram por endereço (link).
+- Formulário envia para o link ou e-mail colocado no bloco; sem um
+  serviço por trás, ele não guarda as mensagens sozinho.
+- O site exportado é uma página só, em um arquivo. Para várias
+  páginas, crie uma de cada vez e ligue pelos botões/menu.
+- Projeto salvo no navegador fica só naquele aparelho. Para guardar
+  de verdade, baixe o .html do site e o .json do projeto.
