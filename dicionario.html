@@ -5,80 +5,90 @@
 <style>
 :root{--fundo:#0e1b2c;--cartao:#16283f;--texto:#f2f6fb;--suave:#b9c9dc;--destaque:#ffb020}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
-main{max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{font-size:2rem}h2{color:var(--destaque)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 56px}h1{font-size:2rem}
 p{color:var(--suave);font-size:1.05rem}a{color:var(--destaque)}
-#busca{width:100%;font-size:1.15rem;padding:14px;border-radius:12px;border:2px solid var(--destaque);margin:10px 0}
+#busca,#categoria{width:100%;font-size:1.15rem;padding:14px;border-radius:12px;border:2px solid var(--destaque);margin:10px 0}
 .filtro,.copiar{background:var(--cartao);color:var(--texto);border:1px solid var(--suave);border-radius:999px;padding:10px 16px;margin:4px;font-size:1rem;min-height:44px;cursor:pointer}
 .filtro.ativo{background:var(--destaque);color:#1a1200;font-weight:bold}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
-.cartao{background:var(--cartao);border-radius:14px;padding:18px}.cartao h3{margin:.1em 0}
-.cat{color:var(--destaque);font-weight:bold;margin:.2em 0}pre{background:#0a141f;padding:12px;border-radius:10px;overflow-x:auto;font-size:.98rem}
-code{background:#0a141f;padding:2px 7px;border-radius:6px}pre code{padding:0}
-.saida code{color:#9fe8a9} .oculto{display:none}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px}
+.cartao{background:var(--cartao);border-radius:14px;padding:18px}.cartao h3{margin:.1em 0;overflow-wrap:anywhere}
+.cat{color:var(--destaque);font-weight:bold;margin:.2em 0}pre{background:#0a141f;padding:12px;border-radius:10px;overflow-x:auto;font-size:.98rem;white-space:pre-wrap}
+code{background:#0a141f;padding:2px 7px;border-radius:6px}
+.saida code{color:#9fe8a9;white-space:pre-wrap}.oculto{display:none}
 </style></head><body><main>
 <p><a href="index.html">← Fábrica de Scripts</a></p>
 <h1>📖 Dicionário de comandos</h1>
-<p>Você não precisa decorar código. Procure pelo que quer fazer — por exemplo
-<strong>“mostrar na tela”</strong>, <strong>“repetir”</strong> ou <strong>“salvar arquivo”</strong> —
-copie o exemplo e troque os valores. São 38 comandos essenciais de Python,
-explicados em português simples. Todos os exemplos foram executados no teste.</p>
+<p>Você não precisa decorar código. Procure pelo que quer fazer — <strong>“mostrar na tela”</strong>,
+<strong>“salvar arquivo”</strong>, <strong>“preço”</strong> — copie o exemplo e troque os valores.</p>
+<p>São <strong>164 comandos de uso comum</strong> em três camadas:
+<strong>Essencial</strong> para começar, <strong>Intermediário</strong> para o dia a dia e
+<strong>Avançado</strong> para quando precisar. É a referência completa do uso comum,
+não cada função rara de cada biblioteca. Todos os exemplos foram executados no teste.</p>
 <input id="busca" type="search" placeholder="Buscar comando ou o que quer fazer…" aria-label="Buscar no dicionário">
-<div><button type="button" class="filtro ativo" data-filtro="">Todos</button><button type="button" class="filtro" data-filtro="Começar">Começar</button><button type="button" class="filtro" data-filtro="Guardar informação">Guardar informação</button><button type="button" class="filtro" data-filtro="Texto">Texto</button><button type="button" class="filtro" data-filtro="Decidir">Decidir</button><button type="button" class="filtro" data-filtro="Repetir">Repetir</button><button type="button" class="filtro" data-filtro="Lista">Lista</button><button type="button" class="filtro" data-filtro="Número e data">Número e data</button><button type="button" class="filtro" data-filtro="Função e erro">Função e erro</button><button type="button" class="filtro" data-filtro="Arquivo">Arquivo</button><button type="button" class="filtro" data-filtro="Internet">Internet</button></div>
+<div><button type="button" class="filtro camada ativo" data-camada="">Todas as camadas</button><button type="button" class="filtro camada" data-camada="Essencial">Essencial</button><button type="button" class="filtro camada" data-camada="Intermediário">Intermediário</button><button type="button" class="filtro camada" data-camada="Avançado">Avançado</button></div>
+<select id="categoria" aria-label="Categoria"><option value="">Todas as categorias</option><option value="Começar">Começar</option><option value="Guardar">Guardar</option><option value="Número">Número</option><option value="Texto">Texto</option><option value="Decidir">Decidir</option><option value="Repetir">Repetir</option><option value="Lista">Lista</option><option value="Dicionário e conjunto">Dicionário e conjunto</option><option value="Bibliotecas">Bibliotecas</option><option value="Função">Função</option><option value="Erros">Erros</option><option value="Arquivo e pasta">Arquivo e pasta</option><option value="JSON e CSV">JSON e CSV</option><option value="Data e hora">Data e hora</option><option value="Internet">Internet</option><option value="Palavras-chave">Palavras-chave</option><option value="Matemática e sorteio">Matemática e sorteio</option><option value="Sistema">Sistema</option></select>
 <p id="contagem"></p>
-<div class="grade" id="grade"><article class="cartao" data-cat="Começar" data-busca="print() comecar mostra um texto ou valor na tela. para ver o resultado e conferir se o script chegou ate ali.">
-<h3><code>print()</code></h3><p class="cat">Começar</p>
-<p>Mostra um texto ou valor na tela.</p><p><strong>Quando usar:</strong> Para ver o resultado e conferir se o script chegou até ali.</p>
+<div class="grade" id="grade"><article class="cartao" data-camada="Essencial" data-cat="Começar" data-busca="print() essencial comecar mostra texto ou valor na tela. ver resultado e conferir o script. mostrar tela exibir">
+<h3><code>print()</code></h3><p class="cat">Essencial · Começar</p>
+<p>Mostra texto ou valor na tela.</p><p><strong>Quando usar:</strong> Ver resultado e conferir o script.</p>
 <pre>print(&quot;Oi, Matheus!&quot;)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>Oi, Matheus!</code></p></article>
-<article class="cartao" data-cat="Começar" data-busca="# comentario comecar linha que o python ignora. serve para explicar. para deixar recado para voce mesmo no codigo.">
-<h3><code># comentário</code></h3><p class="cat">Começar</p>
-<p>Linha que o Python ignora. Serve para explicar.</p><p><strong>Quando usar:</strong> Para deixar recado para você mesmo no código.</p>
-<pre># isto é um recado
+<article class="cartao" data-camada="Essencial" data-cat="Começar" data-busca="# comentario essencial comecar linha ignorada pelo python, para explicar. deixar recado no codigo. recado explicar">
+<h3><code># comentário</code></h3><p class="cat">Essencial · Começar</p>
+<p>Linha ignorada pelo Python, para explicar.</p><p><strong>Quando usar:</strong> Deixar recado no código.</p>
+<pre># recado
 print(&quot;rodou&quot;)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>rodou</code></p></article>
-<article class="cartao" data-cat="Guardar informação" data-busca="variavel = guardar informacao guarda um valor com um nome, para usar depois. nome, preco, palavra vigiada, limite.">
-<h3><code>variável =</code></h3><p class="cat">Guardar informação</p>
-<p>Guarda um valor com um nome, para usar depois.</p><p><strong>Quando usar:</strong> Nome, preço, palavra vigiada, limite.</p>
+<article class="cartao" data-camada="Essencial" data-cat="Começar" data-busca="input() essencial comecar pergunta e guarda a resposta como texto. script precisa que voce digite. perguntar digitar">
+<h3><code>input()</code></h3><p class="cat">Essencial · Começar</p>
+<p>Pergunta e guarda a resposta como texto.</p><p><strong>Quando usar:</strong> Script precisa que você digite.</p>
+<pre>nome = input(&quot;Seu nome? &quot;)
+print(&quot;Oi,&quot;, nome)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Seu nome? Oi, Matheus</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="variavel = essencial guardar guarda um valor com um nome. nome, preco, limite. guardar valor">
+<h3><code>variável =</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Guarda um valor com um nome.</p><p><strong>Quando usar:</strong> Nome, preço, limite.</p>
 <pre>nome = &quot;Matheus&quot;
 print(nome)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>Matheus</code></p></article>
-<article class="cartao" data-cat="Começar" data-busca="input() comecar pergunta algo e guarda a resposta como texto. quando o script precisa que voce digite algo.">
-<h3><code>input()</code></h3><p class="cat">Começar</p>
-<p>Pergunta algo e guarda a resposta como texto.</p><p><strong>Quando usar:</strong> Quando o script precisa que você digite algo.</p>
-<pre>resposta = input(&quot;Seu nome? &quot;)
-print(&quot;Oi,&quot;, resposta)</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="true / false / none essencial guardar verdade, mentira e nada. comecam com maiuscula. interruptor ligado/desligado. verdadeiro falso nada">
+<h3><code>True / False / None</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Verdade, mentira e nada. Começam com maiúscula.</p><p><strong>Quando usar:</strong> Interruptor ligado/desligado.</p>
+<pre>ligado = True
+print(ligado, None)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>Oi, Matheus</code></p></article>
-<article class="cartao" data-cat="Guardar informação" data-busca="int() / float() guardar informacao transforma texto em numero inteiro / com virgula. depois do input(), antes de fazer conta.">
-<h3><code>int() / float()</code></h3><p class="cat">Guardar informação</p>
-<p>Transforma texto em número inteiro / com vírgula.</p><p><strong>Quando usar:</strong> Depois do input(), antes de fazer conta.</p>
-<pre>idade = int(&quot;33&quot;)
-preco = float(&quot;9.90&quot;)
-print(idade + 1, preco)</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>True None</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="int() / float() essencial numero transforma texto em numero inteiro ou com ponto. depois do input, antes de conta. numero inteiro decimal converter">
+<h3><code>int() / float()</code></h3><p class="cat">Essencial · Número</p>
+<p>Transforma texto em número inteiro ou com ponto.</p><p><strong>Quando usar:</strong> Depois do input, antes de conta.</p>
+<pre>print(int(&quot;33&quot;) + 1, float(&quot;9.90&quot;))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>34 9.9</code></p></article>
-<article class="cartao" data-cat="Texto" data-busca="str() texto transforma numero em texto. para juntar numero dentro de uma frase.">
-<h3><code>str()</code></h3><p class="cat">Texto</p>
-<p>Transforma número em texto.</p><p><strong>Quando usar:</strong> Para juntar número dentro de uma frase.</p>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca="str() essencial texto transforma numero em texto. juntar numero numa frase. texto converter">
+<h3><code>str()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Transforma número em texto.</p><p><strong>Quando usar:</strong> Juntar número numa frase.</p>
 <pre>print(&quot;Tenho &quot; + str(33) + &quot; anos&quot;)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>Tenho 33 anos</code></p></article>
-<article class="cartao" data-cat="Decidir" data-busca="if / else decidir se a condicao for verdade, faz uma coisa; senao, outra. avisar so se o preco baixar, por exemplo.">
-<h3><code>if / else</code></h3><p class="cat">Decidir</p>
-<p>Se a condição for verdade, faz uma coisa; senão, outra.</p><p><strong>Quando usar:</strong> Avisar só se o preço baixar, por exemplo.</p>
-<pre>preco = 8
-if preco &lt; 10:
-    print(&quot;barato&quot;)
-else:
-    print(&quot;caro&quot;)</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="bool() essencial guardar diz se um valor conta como verdade. zero, vazio e none sao false. conferir se veio algo. verdade vazio">
+<h3><code>bool()</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Diz se um valor conta como verdade. Zero, vazio e None são False.</p><p><strong>Quando usar:</strong> Conferir se veio algo.</p>
+<pre>print(bool(&quot;oi&quot;), bool(&quot;&quot;), bool(0))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>barato</code></p></article>
-<article class="cartao" data-cat="Decidir" data-busca="elif decidir testa outra condicao quando a primeira falhou. varios casos: barato, normal, caro.">
-<h3><code>elif</code></h3><p class="cat">Decidir</p>
-<p>Testa outra condição quando a primeira falhou.</p><p><strong>Quando usar:</strong> Vários casos: barato, normal, caro.</p>
+<p class="saida"><strong>Sai na tela:</strong> <code>True False False</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="type() essencial guardar mostra o tipo do valor: texto, numero, lista. descobrir por que deu erro. tipo descobrir">
+<h3><code>type()</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Mostra o tipo do valor: texto, número, lista.</p><p><strong>Quando usar:</strong> Descobrir por que deu erro.</p>
+<pre>print(type(&quot;oi&quot;).__name__, type(3).__name__)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>str int</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="if / elif / else essencial decidir se for verdade faz uma coisa; senao testa outra ou faz o resto. avisar so se preco baixar. se senao condicao">
+<h3><code>if / elif / else</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Se for verdade faz uma coisa; senão testa outra ou faz o resto.</p><p><strong>Quando usar:</strong> Avisar só se preço baixar.</p>
 <pre>preco = 10
 if preco &lt; 10:
     print(&quot;barato&quot;)
@@ -88,52 +98,54 @@ else:
     print(&quot;caro&quot;)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>normal</code></p></article>
-<article class="cartao" data-cat="Decidir" data-busca="==  !=  &lt;  &gt; decidir compara: igual, diferente, menor, maior. repare: igual e ==, um so = guarda valor. dentro do if.">
-<h3><code>==  !=  &lt;  &gt;</code></h3><p class="cat">Decidir</p>
-<p>Compara: igual, diferente, menor, maior. Repare: igual é ==, um só = guarda valor.</p><p><strong>Quando usar:</strong> Dentro do if.</p>
-<pre>print(5 == 5, 5 != 3, 2 &lt; 9)</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="== != &lt; &gt; &lt;= &gt;= essencial decidir compara igual, diferente, menor, maior. igual e ==; um = guarda. dentro do if. comparar igual maior menor">
+<h3><code>== != &lt; &gt; &lt;= &gt;=</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Compara igual, diferente, menor, maior. Igual é ==; um = guarda.</p><p><strong>Quando usar:</strong> Dentro do if.</p>
+<pre>print(5 == 5, 5 != 3, 2 &lt; 9, 9 &gt;= 9)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>True True True</code></p></article>
-<article class="cartao" data-cat="Decidir" data-busca="and / or / not decidir junta condicoes: e / ou / nao. preco baixo e mercado perto.">
-<h3><code>and / or / not</code></h3><p class="cat">Decidir</p>
-<p>Junta condições: e / ou / não.</p><p><strong>Quando usar:</strong> Preço baixo E mercado perto.</p>
+<p class="saida"><strong>Sai na tela:</strong> <code>True True True True</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="and / or / not essencial decidir junta condicoes: e, ou, nao. preco baixo e mercado perto. e ou nao">
+<h3><code>and / or / not</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Junta condições: e, ou, não.</p><p><strong>Quando usar:</strong> Preço baixo E mercado perto.</p>
 <pre>preco = 8
 perto = True
-if preco &lt; 10 and perto:
-    print(&quot;vale ir&quot;)</pre>
+print(preco &lt; 10 and perto)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>vale ir</code></p></article>
-<article class="cartao" data-cat="Repetir" data-busca="for repetir repete para cada item de uma lista. passar por noticias, arquivos, precos.">
-<h3><code>for</code></h3><p class="cat">Repetir</p>
-<p>Repete para cada item de uma lista.</p><p><strong>Quando usar:</strong> Passar por notícias, arquivos, preços.</p>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="in / not in essencial decidir pergunta se um pedaco ou item esta dentro. achar palavra em manchete. dentro contem palavra">
+<h3><code>in / not in</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Pergunta se um pedaço ou item está dentro.</p><p><strong>Quando usar:</strong> Achar palavra em manchete.</p>
+<pre>print(&quot;fecha&quot; in &quot;fábrica fecha&quot;, &quot;x&quot; not in &quot;abc&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True True</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Repetir" data-busca="for essencial repetir repete para cada item. passar por noticias e arquivos. repetir cada">
+<h3><code>for</code></h3><p class="cat">Essencial · Repetir</p>
+<p>Repete para cada item.</p><p><strong>Quando usar:</strong> Passar por notícias e arquivos.</p>
 <pre>for fruta in [&quot;maçã&quot;, &quot;banana&quot;]:
     print(fruta)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>maçã
 banana</code></p></article>
-<article class="cartao" data-cat="Repetir" data-busca="while repetir repete enquanto a condicao for verdade. contar ate um limite. cuidado para nao repetir para sempre.">
-<h3><code>while</code></h3><p class="cat">Repetir</p>
-<p>Repete enquanto a condição for verdade.</p><p><strong>Quando usar:</strong> Contar até um limite. Cuidado para não repetir para sempre.</p>
+<article class="cartao" data-camada="Essencial" data-cat="Repetir" data-busca="while essencial repetir repete enquanto for verdade. contar ate limite, com cuidado. enquanto repetir">
+<h3><code>while</code></h3><p class="cat">Essencial · Repetir</p>
+<p>Repete enquanto for verdade.</p><p><strong>Quando usar:</strong> Contar até limite, com cuidado.</p>
 <pre>n = 1
 while n &lt;= 3:
     print(n)
-    n = n + 1</pre>
+    n += 1</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>1
 2
 3</code></p></article>
-<article class="cartao" data-cat="Repetir" data-busca="range() repetir cria uma sequencia de numeros. repetir um numero certo de vezes.">
-<h3><code>range()</code></h3><p class="cat">Repetir</p>
-<p>Cria uma sequência de números.</p><p><strong>Quando usar:</strong> Repetir um número certo de vezes.</p>
-<pre>for n in range(3):
-    print(n)</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Repetir" data-busca="range() essencial repetir cria sequencia de numeros. repetir numero certo de vezes. sequencia numeros">
+<h3><code>range()</code></h3><p class="cat">Essencial · Repetir</p>
+<p>Cria sequência de números.</p><p><strong>Quando usar:</strong> Repetir número certo de vezes.</p>
+<pre>print(list(range(1, 4)))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>0
-1
-2</code></p></article>
-<article class="cartao" data-cat="Repetir" data-busca="break / continue repetir break para a repeticao; continue pula para a proxima volta. parar quando achou o que procurava.">
-<h3><code>break / continue</code></h3><p class="cat">Repetir</p>
-<p>break para a repetição; continue pula para a próxima volta.</p><p><strong>Quando usar:</strong> Parar quando achou o que procurava.</p>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2, 3]</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Repetir" data-busca="break / continue essencial repetir break para; continue pula para a proxima volta. parar quando achou. parar pular">
+<h3><code>break / continue</code></h3><p class="cat">Essencial · Repetir</p>
+<p>break para; continue pula para a próxima volta.</p><p><strong>Quando usar:</strong> Parar quando achou.</p>
 <pre>for n in range(5):
     if n == 2:
         break
@@ -141,199 +153,1136 @@ while n &lt;= 3:
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>0
 1</code></p></article>
-<article class="cartao" data-cat="Texto" data-busca="f-string f&quot;...{ }&quot; texto monta frase colocando valores dentro das chaves. mensagem de aviso com nome e preco.">
-<h3><code>f-string f&quot;...{ }&quot;</code></h3><p class="cat">Texto</p>
-<p>Monta frase colocando valores dentro das chaves.</p><p><strong>Quando usar:</strong> Mensagem de aviso com nome e preço.</p>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca="f-string essencial texto monta frase com valores entre chaves. aviso com nome e preco. frase montar preco">
+<h3><code>f-string</code></h3><p class="cat">Essencial · Texto</p>
+<p>Monta frase com valores entre chaves.</p><p><strong>Quando usar:</strong> Aviso com nome e preço.</p>
 <pre>nome = &quot;arroz&quot;
-preco = 8.5
-print(f&quot;O {nome} custa R$ {preco}&quot;)</pre>
+print(f&quot;O {nome} custa R$ {8.5:.2f}&quot;)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>O arroz custa R$ 8.5</code></p></article>
-<article class="cartao" data-cat="Texto" data-busca=".lower() / .upper() texto deixa o texto todo minusculo / maiusculo. comparar palavra sem importar maiuscula.">
-<h3><code>.lower() / .upper()</code></h3><p class="cat">Texto</p>
-<p>Deixa o texto todo minúsculo / maiúsculo.</p><p><strong>Quando usar:</strong> Comparar palavra sem importar maiúscula.</p>
-<pre>print(&quot;Notícia&quot;.lower())</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>O arroz custa R$ 8.50</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".lower() / .upper() essencial texto deixa texto minusculo ou maiusculo. comparar sem importar maiuscula. minusculo maiusculo">
+<h3><code>.lower() / .upper()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Deixa texto minúsculo ou maiúsculo.</p><p><strong>Quando usar:</strong> Comparar sem importar maiúscula.</p>
+<pre>print(&quot;Notícia&quot;.lower(), &quot;oi&quot;.upper())</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>notícia</code></p></article>
-<article class="cartao" data-cat="Texto" data-busca="in (dentro do texto) texto pergunta se um pedaco esta dentro do texto. achar palavra-chave numa manchete.">
-<h3><code>in (dentro do texto)</code></h3><p class="cat">Texto</p>
-<p>Pergunta se um pedaço está dentro do texto.</p><p><strong>Quando usar:</strong> Achar palavra-chave numa manchete.</p>
-<pre>manchete = &quot;Fábrica fecha em São Leopoldo&quot;
-print(&quot;fecha&quot; in manchete.lower())</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>notícia OI</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".strip() essencial texto tira espacos e quebras das pontas. limpar texto de site/arquivo. limpar espacos">
+<h3><code>.strip()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Tira espaços e quebras das pontas.</p><p><strong>Quando usar:</strong> Limpar texto de site/arquivo.</p>
+<pre>print(&quot;  oi  &quot;.strip())</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
-<article class="cartao" data-cat="Texto" data-busca=".strip() / .replace() texto strip tira espacos das pontas; replace troca um pedaco por outro. limpar texto que veio de site ou arquivo.">
-<h3><code>.strip() / .replace()</code></h3><p class="cat">Texto</p>
-<p>strip tira espaços das pontas; replace troca um pedaço por outro.</p><p><strong>Quando usar:</strong> Limpar texto que veio de site ou arquivo.</p>
-<pre>print(&quot;  oi  &quot;.strip())
-print(&quot;preço velho&quot;.replace(&quot;velho&quot;, &quot;novo&quot;))</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".replace() essencial texto troca um pedaco por outro. corrigir palavra ou formato. trocar substituir">
+<h3><code>.replace()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Troca um pedaço por outro.</p><p><strong>Quando usar:</strong> Corrigir palavra ou formato.</p>
+<pre>print(&quot;preço velho&quot;.replace(&quot;velho&quot;, &quot;novo&quot;))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>oi
-preço novo</code></p></article>
-<article class="cartao" data-cat="Texto" data-busca=".split() / .join() texto split corta o texto em pedacos; join junta pedacos com separador. separar palavras ou montar lista de nomes.">
-<h3><code>.split() / .join()</code></h3><p class="cat">Texto</p>
-<p>split corta o texto em pedaços; join junta pedaços com separador.</p><p><strong>Quando usar:</strong> Separar palavras ou montar lista de nomes.</p>
-<pre>palavras = &quot;arroz feijão carne&quot;.split()
-print(palavras)
-print(&quot;, &quot;.join(palavras))</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>preço novo</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".split() / .join() essencial texto split corta em pedacos; join junta com separador. separar palavras, montar lista. cortar juntar separar">
+<h3><code>.split() / .join()</code></h3><p class="cat">Essencial · Texto</p>
+<p>split corta em pedaços; join junta com separador.</p><p><strong>Quando usar:</strong> Separar palavras, montar lista.</p>
+<pre>p = &quot;arroz feijão&quot;.split()
+print(p)
+print(&quot;, &quot;.join(p))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;arroz&#x27;, &#x27;feijão&#x27;, &#x27;carne&#x27;]
-arroz, feijão, carne</code></p></article>
-<article class="cartao" data-cat="Lista" data-busca="lista [ ] lista guarda varios itens em ordem, entre colchetes. manchetes, precos, nomes de arquivo.">
-<h3><code>lista [ ]</code></h3><p class="cat">Lista</p>
-<p>Guarda vários itens em ordem, entre colchetes.</p><p><strong>Quando usar:</strong> Manchetes, preços, nomes de arquivo.</p>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;arroz&#x27;, &#x27;feijão&#x27;]
+arroz, feijão</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca="lista [ ] e indice essencial lista guarda itens em ordem. primeiro e [0], ultimo [-1]. manchetes, precos, arquivos. lista primeiro ultimo">
+<h3><code>lista [ ] e índice</code></h3><p class="cat">Essencial · Lista</p>
+<p>Guarda itens em ordem. Primeiro é [0], último [-1].</p><p><strong>Quando usar:</strong> Manchetes, preços, arquivos.</p>
 <pre>compras = [&quot;arroz&quot;, &quot;feijão&quot;]
-print(compras[0])</pre>
+print(compras[0], compras[-1])</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>arroz</code></p></article>
-<article class="cartao" data-cat="Lista" data-busca=".append() lista coloca um item novo no fim da lista. guardar cada noticia nova achada.">
-<h3><code>.append()</code></h3><p class="cat">Lista</p>
-<p>Coloca um item novo no fim da lista.</p><p><strong>Quando usar:</strong> Guardar cada notícia nova achada.</p>
-<pre>compras = [&quot;arroz&quot;]
-compras.append(&quot;feijão&quot;)
-print(compras)</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>arroz feijão</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca=".append() essencial lista coloca item no fim da lista. guardar noticia nova. adicionar lista">
+<h3><code>.append()</code></h3><p class="cat">Essencial · Lista</p>
+<p>Coloca item no fim da lista.</p><p><strong>Quando usar:</strong> Guardar notícia nova.</p>
+<pre>c = [&quot;arroz&quot;]
+c.append(&quot;feijão&quot;)
+print(c)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;arroz&#x27;, &#x27;feijão&#x27;]</code></p></article>
-<article class="cartao" data-cat="Lista" data-busca="len() lista conta quantos itens tem (lista ou texto). saber quantas noticias novas vieram.">
-<h3><code>len()</code></h3><p class="cat">Lista</p>
-<p>Conta quantos itens tem (lista ou texto).</p><p><strong>Quando usar:</strong> Saber quantas notícias novas vieram.</p>
-<pre>print(len([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca="len() essencial lista conta itens de lista/texto. quantas noticias vieram. quantidade contar tamanho">
+<h3><code>len()</code></h3><p class="cat">Essencial · Lista</p>
+<p>Conta itens de lista/texto.</p><p><strong>Quando usar:</strong> Quantas notícias vieram.</p>
+<pre>print(len([&quot;a&quot;, &quot;b&quot;]), len(&quot;oi&quot;))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>3</code></p></article>
-<article class="cartao" data-cat="Guardar informação" data-busca="dicionario { } guardar informacao guarda pares nome: valor, como uma ficha. ficha de empresa: nome, cidade, vagas.">
-<h3><code>dicionário { }</code></h3><p class="cat">Guardar informação</p>
-<p>Guarda pares nome: valor, como uma ficha.</p><p><strong>Quando usar:</strong> Ficha de empresa: nome, cidade, vagas.</p>
+<p class="saida"><strong>Sai na tela:</strong> <code>2 2</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Dicionário e conjunto" data-busca="dicionario { } essencial dicionario e conjunto ficha de pares nome: valor. empresa: nome, cidade, vagas. ficha chave valor">
+<h3><code>dicionário { }</code></h3><p class="cat">Essencial · Dicionário e conjunto</p>
+<p>Ficha de pares nome: valor.</p><p><strong>Quando usar:</strong> Empresa: nome, cidade, vagas.</p>
 <pre>empresa = {&quot;nome&quot;: &quot;Ditália&quot;, &quot;cidade&quot;: &quot;Monte Belo do Sul&quot;}
 print(empresa[&quot;nome&quot;])</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>Ditália</code></p></article>
-<article class="cartao" data-cat="Lista" data-busca="sorted() lista devolve a lista ordenada. ordenar precos ou nomes.">
-<h3><code>sorted()</code></h3><p class="cat">Lista</p>
-<p>Devolve a lista ordenada.</p><p><strong>Quando usar:</strong> Ordenar preços ou nomes.</p>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca="sorted() essencial lista devolve lista ordenada sem mexer na original. ordenar precos/nomes. ordenar">
+<h3><code>sorted()</code></h3><p class="cat">Essencial · Lista</p>
+<p>Devolve lista ordenada sem mexer na original.</p><p><strong>Quando usar:</strong> Ordenar preços/nomes.</p>
 <pre>print(sorted([9, 2, 5]))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>[2, 5, 9]</code></p></article>
-<article class="cartao" data-cat="Número e data" data-busca="sum() / min() / max() numero e data soma / menor / maior de uma lista de numeros. total da compra, menor preco.">
-<h3><code>sum() / min() / max()</code></h3><p class="cat">Número e data</p>
-<p>Soma / menor / maior de uma lista de números.</p><p><strong>Quando usar:</strong> Total da compra, menor preço.</p>
-<pre>precos = [8, 12, 5]
-print(sum(precos), min(precos), max(precos))</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="sum() / min() / max() essencial numero soma, menor e maior de numeros. total e menor preco. soma menor maior total">
+<h3><code>sum() / min() / max()</code></h3><p class="cat">Essencial · Número</p>
+<p>Soma, menor e maior de números.</p><p><strong>Quando usar:</strong> Total e menor preço.</p>
+<pre>p = [8, 12, 5]
+print(sum(p), min(p), max(p))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>25 5 12</code></p></article>
-<article class="cartao" data-cat="Número e data" data-busca="round() numero e data arredonda numero com virgula. mostrar preco com 2 casas.">
-<h3><code>round()</code></h3><p class="cat">Número e data</p>
-<p>Arredonda número com vírgula.</p><p><strong>Quando usar:</strong> Mostrar preço com 2 casas.</p>
-<pre>print(round(8.567, 2))</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="round() / abs() essencial numero arredonda; abs tira sinal negativo. preco com 2 casas, diferenca. arredondar">
+<h3><code>round() / abs()</code></h3><p class="cat">Essencial · Número</p>
+<p>Arredonda; abs tira sinal negativo.</p><p><strong>Quando usar:</strong> Preço com 2 casas, diferença.</p>
+<pre>print(round(8.567, 2), abs(-3))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>8.57</code></p></article>
-<article class="cartao" data-cat="Começar" data-busca="import comecar traz uma ferramenta pronta do python. data, internet, arquivo, sorteio.">
-<h3><code>import</code></h3><p class="cat">Começar</p>
-<p>Traz uma ferramenta pronta do Python.</p><p><strong>Quando usar:</strong> Data, internet, arquivo, sorteio.</p>
+<p class="saida"><strong>Sai na tela:</strong> <code>8.57 3</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="operadores + - * / // % ** essencial numero conta: somar, tirar, vezes, dividir, divisao inteira, resto, potencia. qualquer conta. conta somar resto potencia">
+<h3><code>operadores + - * / // % **</code></h3><p class="cat">Essencial · Número</p>
+<p>Conta: somar, tirar, vezes, dividir, divisão inteira, resto, potência.</p><p><strong>Quando usar:</strong> Qualquer conta.</p>
+<pre>print(7 + 2, 7 // 2, 7 % 2, 2 ** 3)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>9 3 1 8</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="+= -= *= /= essencial numero atalho para mudar a propria variavel. contador e total acumulado. acumular contador">
+<h3><code>+= -= *= /=</code></h3><p class="cat">Essencial · Número</p>
+<p>Atalho para mudar a própria variável.</p><p><strong>Quando usar:</strong> Contador e total acumulado.</p>
+<pre>total = 10
+total += 5
+print(total)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>15</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Bibliotecas" data-busca="import essencial bibliotecas traz ferramenta pronta do python. data, internet, arquivo. trazer biblioteca ferramenta">
+<h3><code>import</code></h3><p class="cat">Essencial · Bibliotecas</p>
+<p>Traz ferramenta pronta do Python.</p><p><strong>Quando usar:</strong> Data, internet, arquivo.</p>
 <pre>import math
 print(math.sqrt(9))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>3.0</code></p></article>
-<article class="cartao" data-cat="Número e data" data-busca="datetime (data de hoje) numero e data pega a data e hora de agora. carimbar o resumo do dia.">
-<h3><code>datetime (data de hoje)</code></h3><p class="cat">Número e data</p>
-<p>Pega a data e hora de agora.</p><p><strong>Quando usar:</strong> Carimbar o resumo do dia.</p>
-<pre>from datetime import date
-print(date.today().year)</pre>
-<button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>2026</code></p></article>
-<article class="cartao" data-cat="Função e erro" data-busca="def (funcao) funcao e erro cria um comando seu, para reusar sem repetir codigo. avisar, limpar texto, montar legenda.">
-<h3><code>def (função)</code></h3><p class="cat">Função e erro</p>
-<p>Cria um comando seu, para reusar sem repetir código.</p><p><strong>Quando usar:</strong> Avisar, limpar texto, montar legenda.</p>
-<pre>def avisar(nome):
-    print(&quot;Aviso:&quot;, nome)
-avisar(&quot;preço baixou&quot;)</pre>
-<button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>Aviso: preço baixou</code></p></article>
-<article class="cartao" data-cat="Função e erro" data-busca="return funcao e erro devolve um valor de dentro da funcao. funcao que calcula e entrega o resultado.">
-<h3><code>return</code></h3><p class="cat">Função e erro</p>
-<p>Devolve um valor de dentro da função.</p><p><strong>Quando usar:</strong> Função que calcula e entrega o resultado.</p>
+<article class="cartao" data-camada="Essencial" data-cat="Função" data-busca="def / return essencial funcao cria comando seu e devolve resultado. reusar sem repetir codigo. funcao criar comando devolver">
+<h3><code>def / return</code></h3><p class="cat">Essencial · Função</p>
+<p>Cria comando seu e devolve resultado.</p><p><strong>Quando usar:</strong> Reusar sem repetir código.</p>
 <pre>def dobro(n):
     return n * 2
 print(dobro(4))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>8</code></p></article>
-<article class="cartao" data-cat="Função e erro" data-busca="try / except funcao e erro tenta; se der erro, faz o plano b sem quebrar o script. site fora do ar, arquivo que nao existe.">
-<h3><code>try / except</code></h3><p class="cat">Função e erro</p>
-<p>Tenta; se der erro, faz o plano B sem quebrar o script.</p><p><strong>Quando usar:</strong> Site fora do ar, arquivo que não existe.</p>
+<article class="cartao" data-camada="Essencial" data-cat="Erros" data-busca="try / except essencial erros tenta; se der erro, faz plano b sem quebrar. site fora do ar, arquivo faltando. erro tentar plano b">
+<h3><code>try / except</code></h3><p class="cat">Essencial · Erros</p>
+<p>Tenta; se der erro, faz plano B sem quebrar.</p><p><strong>Quando usar:</strong> Site fora do ar, arquivo faltando.</p>
 <pre>try:
-    numero = int(&quot;abc&quot;)
+    int(&quot;abc&quot;)
 except ValueError:
     print(&quot;não é número&quot;)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>não é número</code></p></article>
-<article class="cartao" data-cat="Arquivo" data-busca="open() ler arquivo arquivo abre um arquivo de texto para ler. ler sua lista de palavras vigiadas.">
-<h3><code>open() ler arquivo</code></h3><p class="cat">Arquivo</p>
-<p>Abre um arquivo de texto para ler.</p><p><strong>Quando usar:</strong> Ler sua lista de palavras vigiadas.</p>
-<pre>with open(&quot;exemplo.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+<article class="cartao" data-camada="Essencial" data-cat="Arquivo e pasta" data-busca="open() ler e salvar essencial arquivo e pasta abre arquivo. w escreve apagando, a acrescenta, r le. salvar resumo e relatorio. arquivo salvar ler escrever">
+<h3><code>open() ler e salvar</code></h3><p class="cat">Essencial · Arquivo e pasta</p>
+<p>Abre arquivo. w escreve apagando, a acrescenta, r lê.</p><p><strong>Quando usar:</strong> Salvar resumo e relatório.</p>
+<pre>with open(&quot;resumo.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
     f.write(&quot;oi arquivo&quot;)
-with open(&quot;exemplo.txt&quot;, encoding=&quot;utf-8&quot;) as f:
-    print(f.read())</pre>
+print(open(&quot;resumo.txt&quot;, encoding=&quot;utf-8&quot;).read())</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>oi arquivo</code></p></article>
-<article class="cartao" data-cat="Arquivo" data-busca="open() salvar arquivo arquivo salva texto num arquivo. &quot;w&quot; apaga e escreve; &quot;a&quot; acrescenta no fim. salvar resumo, relatorio, lista.">
-<h3><code>open() salvar arquivo</code></h3><p class="cat">Arquivo</p>
-<p>Salva texto num arquivo. &quot;w&quot; apaga e escreve; &quot;a&quot; acrescenta no fim.</p><p><strong>Quando usar:</strong> Salvar resumo, relatório, lista.</p>
-<pre>with open(&quot;resumo.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
-    f.write(&quot;resumo do dia&quot;)
-print(&quot;salvo&quot;)</pre>
+<article class="cartao" data-camada="Essencial" data-cat="Arquivo e pasta" data-busca="with essencial arquivo e pasta abre e fecha sozinho no fim do bloco. arquivo e conexao sem esquecer fechar. fechar sozinho">
+<h3><code>with</code></h3><p class="cat">Essencial · Arquivo e pasta</p>
+<p>Abre e fecha sozinho no fim do bloco.</p><p><strong>Quando usar:</strong> Arquivo e conexão sem esquecer fechar.</p>
+<pre>with open(&quot;a.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;oi&quot;)
+print(&quot;fechou sozinho&quot;)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>salvo</code></p></article>
-<article class="cartao" data-cat="Arquivo" data-busca="os.path.exists() arquivo pergunta se o arquivo ou pasta existe. conferir antes de abrir.">
-<h3><code>os.path.exists()</code></h3><p class="cat">Arquivo</p>
-<p>Pergunta se o arquivo ou pasta existe.</p><p><strong>Quando usar:</strong> Conferir antes de abrir.</p>
-<pre>import os
-print(os.path.exists(&quot;.&quot;))  # &quot;.&quot; é a pasta atual</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>fechou sozinho</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="JSON e CSV" data-busca="json.dumps() / loads() essencial json e csv transforma dados em texto json e volta. guardar o que vigia ja viu. json guardar dados">
+<h3><code>json.dumps() / loads()</code></h3><p class="cat">Essencial · JSON e CSV</p>
+<p>Transforma dados em texto JSON e volta.</p><p><strong>Quando usar:</strong> Guardar o que vigia já viu.</p>
+<pre>import json
+t = json.dumps({&quot;empresas&quot;: 61})
+print(t, json.loads(t)[&quot;empresas&quot;])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>{&quot;empresas&quot;: 61} 61</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Data e hora" data-busca="date / datetime essencial data e hora data e hora; aqui data fixa de exemplo. carimbar resumo do dia. data hoje dia">
+<h3><code>date / datetime</code></h3><p class="cat">Essencial · Data e hora</p>
+<p>Data e hora; aqui data fixa de exemplo.</p><p><strong>Quando usar:</strong> Carimbar resumo do dia.</p>
+<pre>from datetime import date
+print(date(2026, 12, 16).strftime(&quot;%d/%m/%Y&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>16/12/2026</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Internet" data-busca="time.sleep() essencial internet espera segundos antes de continuar. pausa entre pedidos a site. esperar pausa">
+<h3><code>time.sleep()</code></h3><p class="cat">Essencial · Internet</p>
+<p>Espera segundos antes de continuar.</p><p><strong>Quando usar:</strong> Pausa entre pedidos a site.</p>
+<pre>import time
+time.sleep(0.1)
+print(&quot;continuou&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>continuou</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Palavras-chave" data-busca="pass essencial palavras-chave nao faz nada; segura lugar vazio por enquanto. funcao que ainda vai escrever. vazio depois">
+<h3><code>pass</code></h3><p class="cat">Essencial · Palavras-chave</p>
+<p>Não faz nada; segura lugar vazio por enquanto.</p><p><strong>Quando usar:</strong> Função que ainda vai escrever.</p>
+<pre>def depois():
+    pass
+print(&quot;ok&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>ok</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".title() / .capitalize() intermediario texto cada palavra com maiuscula / so a primeira. arrumar nome e titulo. titulo nome">
+<h3><code>.title() / .capitalize()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Cada palavra com maiúscula / só a primeira.</p><p><strong>Quando usar:</strong> Arrumar nome e título.</p>
+<pre>print(&quot;são leopoldo&quot;.title(), &quot;oi mundo&quot;.capitalize())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>São Leopoldo Oi mundo</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".startswith() / .endswith() intermediario texto comeca ou termina com aquele pedaco? arquivo .txt, link https. comeca termina extensao">
+<h3><code>.startswith() / .endswith()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Começa ou termina com aquele pedaço?</p><p><strong>Quando usar:</strong> Arquivo .txt, link https.</p>
+<pre>print(&quot;foto.jpg&quot;.endswith(&quot;.jpg&quot;), &quot;https://x&quot;.startswith(&quot;https&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".find() / .count() intermediario texto posicao do pedaco (-1 se nao achou) e quantas vezes aparece. procurar palavra. procurar posicao contar">
+<h3><code>.find() / .count()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Posição do pedaço (-1 se não achou) e quantas vezes aparece.</p><p><strong>Quando usar:</strong> Procurar palavra.</p>
+<pre>t = &quot;banana&quot;
+print(t.find(&quot;na&quot;), t.count(&quot;a&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>2 3</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".isdigit() / .isalpha() intermediario texto so digitos? so letras? conferir antes de converter. digito letra conferir">
+<h3><code>.isdigit() / .isalpha()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Só dígitos? Só letras?</p><p><strong>Quando usar:</strong> Conferir antes de converter.</p>
+<pre>print(&quot;123&quot;.isdigit(), &quot;abc&quot;.isalpha())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".removeprefix() / .removesuffix() intermediario texto tira comeco/fim exato se tiver. limpar prefixo de nome. tirar comeco fim">
+<h3><code>.removeprefix() / .removesuffix()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Tira começo/fim exato se tiver.</p><p><strong>Quando usar:</strong> Limpar prefixo de nome.</p>
+<pre>print(&quot;Sr. Matheus&quot;.removeprefix(&quot;Sr. &quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Matheus</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".partition() intermediario texto corta em antes, separador e depois. separar nome e valor. cortar separar">
+<h3><code>.partition()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Corta em antes, separador e depois.</p><p><strong>Quando usar:</strong> Separar nome e valor.</p>
+<pre>print(&quot;preço=8&quot;.partition(&quot;=&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>(&#x27;preço&#x27;, &#x27;=&#x27;, &#x27;8&#x27;)</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".zfill() / .center() intermediario texto completa com zeros / centraliza com espacos. numero 001, titulo. zeros centro">
+<h3><code>.zfill() / .center()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Completa com zeros / centraliza com espaços.</p><p><strong>Quando usar:</strong> Número 001, título.</p>
+<pre>print(&quot;7&quot;.zfill(3), &quot;oi&quot;.center(6, &quot;-&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>007 --oi--</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".format() intermediario texto monta frase com {} (jeito antigo da f-string). codigo antigo. frase montar">
+<h3><code>.format()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Monta frase com {} (jeito antigo da f-string).</p><p><strong>Quando usar:</strong> Código antigo.</p>
+<pre>print(&quot;Oi, {}!&quot;.format(&quot;Matheus&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Oi, Matheus!</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca="fatia texto [inicio:fim] intermediario texto pega pedaco do texto/lista. fim nao entra. primeiras letras, resumo. pedaco fatia cortar">
+<h3><code>fatia texto [início:fim]</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Pega pedaço do texto/lista. Fim não entra.</p><p><strong>Quando usar:</strong> Primeiras letras, resumo.</p>
+<pre>t = &quot;Matheus&quot;
+print(t[:3], t[-2:])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Mat us</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca="texto * n e + intermediario texto repete e junta textos. linha separadora. repetir juntar">
+<h3><code>texto * n e +</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Repete e junta textos.</p><p><strong>Quando usar:</strong> Linha separadora.</p>
+<pre>print(&quot;-&quot; * 5, &quot;oi&quot; + &quot; mundo&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>----- oi mundo</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".extend() intermediario lista junta varios itens de uma vez na lista. somar duas listas de noticias. juntar lista varios">
+<h3><code>.extend()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Junta vários itens de uma vez na lista.</p><p><strong>Quando usar:</strong> Somar duas listas de notícias.</p>
+<pre>a = [1]
+a.extend([2, 3])
+print(a)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2, 3]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".insert() intermediario lista coloca item numa posicao. item urgente no comeco. inserir posicao">
+<h3><code>.insert()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Coloca item numa posição.</p><p><strong>Quando usar:</strong> Item urgente no começo.</p>
+<pre>a = [&quot;b&quot;, &quot;c&quot;]
+a.insert(0, &quot;a&quot;)
+print(a)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".remove() / .pop() intermediario lista remove tira pelo valor; pop tira pela posicao e devolve. tirar item tratado. tirar remover">
+<h3><code>.remove() / .pop()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>remove tira pelo valor; pop tira pela posição e devolve.</p><p><strong>Quando usar:</strong> Tirar item tratado.</p>
+<pre>a = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+a.remove(&quot;b&quot;)
+print(a, a.pop())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;a&#x27;] c</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".index() / .count() lista intermediario lista posicao do item e quantas vezes aparece. achar item na lista. posicao contar lista">
+<h3><code>.index() / .count() lista</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Posição do item e quantas vezes aparece.</p><p><strong>Quando usar:</strong> Achar item na lista.</p>
+<pre>a = [&quot;a&quot;, &quot;b&quot;, &quot;a&quot;]
+print(a.index(&quot;b&quot;), a.count(&quot;a&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>1 2</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".sort() / .reverse() intermediario lista ordena/inverte a propria lista. ordenar no lugar. ordenar inverter">
+<h3><code>.sort() / .reverse()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Ordena/inverte a própria lista.</p><p><strong>Quando usar:</strong> Ordenar no lugar.</p>
+<pre>a = [3, 1, 2]
+a.sort()
+print(a)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2, 3]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".copy() lista intermediario lista copia separada da lista. mexer sem estragar original. copia lista">
+<h3><code>.copy() lista</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Cópia separada da lista.</p><p><strong>Quando usar:</strong> Mexer sem estragar original.</p>
+<pre>a = [1, 2]
+b = a.copy()
+b.append(3)
+print(a, b)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2] [1, 2, 3]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="enumerate() intermediario lista repete com numero e item juntos. lista numerada. numerar posicao">
+<h3><code>enumerate()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Repete com número e item juntos.</p><p><strong>Quando usar:</strong> Lista numerada.</p>
+<pre>for i, nome in enumerate([&quot;a&quot;, &quot;b&quot;], 1):
+    print(i, nome)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>1 a
+2 b</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="zip() intermediario lista anda em duas listas ao mesmo tempo. nome com preco. juntas pares">
+<h3><code>zip()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Anda em duas listas ao mesmo tempo.</p><p><strong>Quando usar:</strong> Nome com preço.</p>
+<pre>for nome, preco in zip([&quot;arroz&quot;], [8]):
+    print(nome, preco)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>arroz 8</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="reversed() intermediario lista devolve itens de tras para frente. mais novo primeiro. inverter tras">
+<h3><code>reversed()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Devolve itens de trás para frente.</p><p><strong>Quando usar:</strong> Mais novo primeiro.</p>
+<pre>print(list(reversed([1, 2, 3])))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[3, 2, 1]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="compreensao de lista intermediario lista monta lista nova numa linha, com filtro se quiser. so precos abaixo de 10. filtrar lista linha">
+<h3><code>compreensão de lista</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Monta lista nova numa linha, com filtro se quiser.</p><p><strong>Quando usar:</strong> Só preços abaixo de 10.</p>
+<pre>print([p for p in [5, 12, 8] if p &lt; 10])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[5, 8]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="any() / all() intermediario lista algum e verdade? todos sao? algum alerta ligado? algum todos">
+<h3><code>any() / all()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Algum é verdade? Todos são?</p><p><strong>Quando usar:</strong> Algum alerta ligado?</p>
+<pre>print(any([False, True]), all([True, True]))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="map() / filter() intermediario lista aplica funcao em todos / filtra pelos verdadeiros. transformar e filtrar. transformar filtrar">
+<h3><code>map() / filter()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Aplica função em todos / filtra pelos verdadeiros.</p><p><strong>Quando usar:</strong> Transformar e filtrar.</p>
+<pre>print(list(map(str, [1, 2])), list(filter(lambda n: n &gt; 1, [1, 2])))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;1&#x27;, &#x27;2&#x27;] [2]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="tupla ( ) intermediario lista lista que nao muda. coordenada, data fixa. fixo nao muda">
+<h3><code>tupla ( )</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Lista que não muda.</p><p><strong>Quando usar:</strong> Coordenada, data fixa.</p>
+<pre>ponto = (10, 20)
+print(ponto[0])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>10</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca="desempacotar intermediario lista separa valores em variaveis de uma vez. nome e cidade. separar variaveis">
+<h3><code>desempacotar</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Separa valores em variáveis de uma vez.</p><p><strong>Quando usar:</strong> Nome e cidade.</p>
+<pre>nome, cidade = &quot;Matheus&quot;, &quot;São Leopoldo&quot;
+print(nome, cidade)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Matheus São Leopoldo</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca=".get() dicionario intermediario dicionario e conjunto pega valor; se faltar, devolve padrao sem erro. ficha que pode faltar campo. ficha faltando padrao">
+<h3><code>.get() dicionário</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Pega valor; se faltar, devolve padrão sem erro.</p><p><strong>Quando usar:</strong> Ficha que pode faltar campo.</p>
+<pre>f = {&quot;nome&quot;: &quot;x&quot;}
+print(f.get(&quot;cidade&quot;, &quot;sem cidade&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>sem cidade</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca=".keys() / .values() / .items() intermediario dicionario e conjunto nomes, valores ou pares da ficha. passar por toda ficha. ficha pares">
+<h3><code>.keys() / .values() / .items()</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Nomes, valores ou pares da ficha.</p><p><strong>Quando usar:</strong> Passar por toda ficha.</p>
+<pre>f = {&quot;a&quot;: 1}
+print(list(f.keys()), list(f.values()), list(f.items()))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;a&#x27;] [1] [(&#x27;a&#x27;, 1)]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca=".update() / .setdefault() intermediario dicionario e conjunto atualiza varios campos / so poe se faltar. completar ficha. atualizar ficha">
+<h3><code>.update() / .setdefault()</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Atualiza vários campos / só põe se faltar.</p><p><strong>Quando usar:</strong> Completar ficha.</p>
+<pre>f = {&quot;a&quot;: 1}
+f.update({&quot;b&quot;: 2})
+f.setdefault(&quot;a&quot;, 9)
+print(f)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>{&#x27;a&#x27;: 1, &#x27;b&#x27;: 2}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca=".pop() dicionario intermediario dicionario e conjunto tira campo e devolve valor. remover campo tratado. tirar campo">
+<h3><code>.pop() dicionário</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Tira campo e devolve valor.</p><p><strong>Quando usar:</strong> Remover campo tratado.</p>
+<pre>f = {&quot;a&quot;: 1, &quot;b&quot;: 2}
+print(f.pop(&quot;a&quot;), f)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>1 {&#x27;b&#x27;: 2}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca="conjunto set { } intermediario dicionario e conjunto colecao sem repetido. tirar duplicado. sem repetido duplicado">
+<h3><code>conjunto set { }</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Coleção sem repetido.</p><p><strong>Quando usar:</strong> Tirar duplicado.</p>
+<pre>print(sorted({1, 2, 2, 3}))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2, 3]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca=".add() / .remove() conjunto intermediario dicionario e conjunto adiciona ou tira do conjunto. marcar ja visto. conjunto adicionar">
+<h3><code>.add() / .remove() conjunto</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Adiciona ou tira do conjunto.</p><p><strong>Quando usar:</strong> Marcar já visto.</p>
+<pre>s = {&quot;a&quot;}
+s.add(&quot;b&quot;)
+s.remove(&quot;a&quot;)
+print(s)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>{&#x27;b&#x27;}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca="uniao / intersecao / diferenca intermediario dicionario e conjunto junta, so comuns, so de um lado. comparar duas listas. comparar conjuntos">
+<h3><code>união / interseção / diferença</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Junta, só comuns, só de um lado.</p><p><strong>Quando usar:</strong> Comparar duas listas.</p>
+<pre>a, b = {1, 2}, {2, 3}
+print(sorted(a | b), sorted(a &amp; b), sorted(a - b))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2, 3] [2] [1]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Dicionário e conjunto" data-busca="compreensao de dicionario intermediario dicionario e conjunto monta ficha numa linha. preco por produto. ficha linha">
+<h3><code>compreensão de dicionário</code></h3><p class="cat">Intermediário · Dicionário e conjunto</p>
+<p>Monta ficha numa linha.</p><p><strong>Quando usar:</strong> Preço por produto.</p>
+<pre>print({n: len(n) for n in [&quot;a&quot;, &quot;bb&quot;]})</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>{&#x27;a&#x27;: 1, &#x27;bb&#x27;: 2}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Palavras-chave" data-busca="is / is not intermediario palavras-chave e o mesmo objeto? use com none. conferir se e none. mesmo none">
+<h3><code>is / is not</code></h3><p class="cat">Intermediário · Palavras-chave</p>
+<p>É o mesmo objeto? Use com None.</p><p><strong>Quando usar:</strong> Conferir se é None.</p>
+<pre>x = None
+print(x is None)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
-<article class="cartao" data-cat="Internet" data-busca="urllib (internet) internet ferramenta para abrir pagina publica e preparar endereco com espaco e acento. o exemplo prepara o endereco, sem abrir site. ler rss de noticias, pagina publica.">
-<h3><code>urllib (internet)</code></h3><p class="cat">Internet</p>
-<p>Ferramenta para abrir página pública e preparar endereço com espaço e acento. O exemplo prepara o endereço, sem abrir site.</p><p><strong>Quando usar:</strong> Ler RSS de notícias, página pública.</p>
+<article class="cartao" data-camada="Intermediário" data-cat="Palavras-chave" data-busca="condicao numa linha intermediario palavras-chave valor_se_sim if condicao else valor_se_nao. escolha curta. escolha curta">
+<h3><code>condição numa linha</code></h3><p class="cat">Intermediário · Palavras-chave</p>
+<p>valor_se_sim if condição else valor_se_não.</p><p><strong>Quando usar:</strong> Escolha curta.</p>
+<pre>preco = 8
+print(&quot;barato&quot; if preco &lt; 10 else &quot;caro&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>barato</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Palavras-chave" data-busca="del intermediario palavras-chave apaga variavel, item ou campo. limpar item. apagar deletar">
+<h3><code>del</code></h3><p class="cat">Intermediário · Palavras-chave</p>
+<p>Apaga variável, item ou campo.</p><p><strong>Quando usar:</strong> Limpar item.</p>
+<pre>a = [1, 2, 3]
+del a[0]
+print(a)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[2, 3]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Erros" data-busca="assert intermediario erros se nao for verdade, para com erro. para testar. conferir conta no teste. testar conferir">
+<h3><code>assert</code></h3><p class="cat">Intermediário · Erros</p>
+<p>Se não for verdade, para com erro. Para testar.</p><p><strong>Quando usar:</strong> Conferir conta no teste.</p>
+<pre>assert 2 + 2 == 4
+print(&quot;passou&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>passou</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Erros" data-busca="raise intermediario erros levanta um erro de proposito com recado. avisar entrada errada. erro recado">
+<h3><code>raise</code></h3><p class="cat">Intermediário · Erros</p>
+<p>Levanta um erro de propósito com recado.</p><p><strong>Quando usar:</strong> Avisar entrada errada.</p>
+<pre>try:
+    raise ValueError(&quot;faltou nome&quot;)
+except ValueError as erro:
+    print(erro)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>faltou nome</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Erros" data-busca="finally intermediario erros roda sempre, com ou sem erro. fechar e avisar no fim. sempre fim">
+<h3><code>finally</code></h3><p class="cat">Intermediário · Erros</p>
+<p>Roda sempre, com ou sem erro.</p><p><strong>Quando usar:</strong> Fechar e avisar no fim.</p>
+<pre>try:
+    print(&quot;tentou&quot;)
+finally:
+    print(&quot;sempre&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>tentou
+sempre</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Erros" data-busca="except ... as erro intermediario erros guarda a mensagem do erro. mostrar o que falhou. mensagem erro">
+<h3><code>except ... as erro</code></h3><p class="cat">Intermediário · Erros</p>
+<p>Guarda a mensagem do erro.</p><p><strong>Quando usar:</strong> Mostrar o que falhou.</p>
+<pre>try:
+    int(&quot;x&quot;)
+except ValueError as erro:
+    print(&quot;erro:&quot;, erro)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>erro: invalid literal for int() with base 10: &#x27;x&#x27;</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Erros" data-busca="erros comuns intermediario erros valueerror valor errado, keyerror chave faltando, indexerror posicao fora, filenotfounderror arquivo faltando, typeerror tipo errado. ler ultima linha do erro. keyerror valueerror typeerror">
+<h3><code>erros comuns</code></h3><p class="cat">Intermediário · Erros</p>
+<p>ValueError valor errado, KeyError chave faltando, IndexError posição fora, FileNotFoundError arquivo faltando, TypeError tipo errado.</p><p><strong>Quando usar:</strong> Ler última linha do erro.</p>
+<pre>try:
+    {}[&quot;x&quot;]
+except KeyError:
+    print(&quot;chave faltando&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>chave faltando</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Função" data-busca="*args / **kwargs intermediario funcao funcao recebe varios valores / varios nomeados. funcao flexivel. varios argumentos">
+<h3><code>*args / **kwargs</code></h3><p class="cat">Intermediário · Função</p>
+<p>Função recebe vários valores / vários nomeados.</p><p><strong>Quando usar:</strong> Função flexível.</p>
+<pre>def soma(*nums):
+    return sum(nums)
+print(soma(1, 2, 3))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>6</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Função" data-busca="valor padrao na funcao intermediario funcao parametro ja vem com valor se nao passar. limite padrao 10. padrao parametro">
+<h3><code>valor padrão na função</code></h3><p class="cat">Intermediário · Função</p>
+<p>Parâmetro já vem com valor se não passar.</p><p><strong>Quando usar:</strong> Limite padrão 10.</p>
+<pre>def avisar(limite=10):
+    return limite
+print(avisar(), avisar(5))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>10 5</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Função" data-busca="lambda intermediario funcao funcao curtinha numa linha. ordenar por preco. funcao curta ordenar">
+<h3><code>lambda</code></h3><p class="cat">Intermediário · Função</p>
+<p>Função curtinha numa linha.</p><p><strong>Quando usar:</strong> Ordenar por preço.</p>
+<pre>itens = [(&quot;a&quot;, 9), (&quot;b&quot;, 2)]
+print(sorted(itens, key=lambda x: x[1]))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[(&#x27;b&#x27;, 2), (&#x27;a&#x27;, 9)]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Função" data-busca="global intermediario funcao muda variavel de fora dentro da funcao. use pouco. contador geral. variavel fora">
+<h3><code>global</code></h3><p class="cat">Intermediário · Função</p>
+<p>Muda variável de fora dentro da função. Use pouco.</p><p><strong>Quando usar:</strong> Contador geral.</p>
+<pre>total = 0
+def somar():
+    global total
+    total += 1
+somar()
+print(total)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>1</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Função" data-busca="isinstance() intermediario funcao e daquele tipo? conferir texto/numero. tipo conferir">
+<h3><code>isinstance()</code></h3><p class="cat">Intermediário · Função</p>
+<p>É daquele tipo?</p><p><strong>Quando usar:</strong> Conferir texto/número.</p>
+<pre>print(isinstance(&quot;oi&quot;, str), isinstance(3, int))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="chr() / ord() intermediario numero letra pelo codigo e codigo da letra. mexer com codigo de letra. letra codigo">
+<h3><code>chr() / ord()</code></h3><p class="cat">Intermediário · Número</p>
+<p>Letra pelo código e código da letra.</p><p><strong>Quando usar:</strong> Mexer com código de letra.</p>
+<pre>print(chr(65), ord(&quot;A&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>A 65</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="hex() / bin() intermediario numero numero em hexadecimal / binario. cor, codigo tecnico. hexadecimal binario">
+<h3><code>hex() / bin()</code></h3><p class="cat">Intermediário · Número</p>
+<p>Número em hexadecimal / binário.</p><p><strong>Quando usar:</strong> Cor, código técnico.</p>
+<pre>print(hex(255), bin(5))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>0xff 0b101</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="format() numero intermediario numero formata numero: casas, milhar, porcentagem. preco e porcentagem. formatar numero preco">
+<h3><code>format() número</code></h3><p class="cat">Intermediário · Número</p>
+<p>Formata número: casas, milhar, porcentagem.</p><p><strong>Quando usar:</strong> Preço e porcentagem.</p>
+<pre>print(format(1234.5, &quot;,.2f&quot;), format(0.25, &quot;.0%&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>1,234.50 25%</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="divmod() intermediario numero devolve divisao inteira e resto juntos. horas e minutos. resto divisao">
+<h3><code>divmod()</code></h3><p class="cat">Intermediário · Número</p>
+<p>Devolve divisão inteira e resto juntos.</p><p><strong>Quando usar:</strong> Horas e minutos.</p>
+<pre>print(divmod(90, 60))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>(1, 30)</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="pow() intermediario numero potencia, igual a **. conta de potencia. potencia">
+<h3><code>pow()</code></h3><p class="cat">Intermediário · Número</p>
+<p>Potência, igual a **.</p><p><strong>Quando usar:</strong> Conta de potência.</p>
+<pre>print(pow(2, 3))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>8</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="path (pathlib) intermediario arquivo e pasta jeito moderno de lidar com caminho de arquivo/pasta. montar caminho sem brigar com barra. caminho pasta arquivo">
+<h3><code>Path (pathlib)</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Jeito moderno de lidar com caminho de arquivo/pasta.</p><p><strong>Quando usar:</strong> Montar caminho sem brigar com barra.</p>
+<pre>from pathlib import Path
+p = Path(&quot;pasta&quot;) / &quot;arquivo.txt&quot;
+print(p.name, p.suffix)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>arquivo.txt .txt</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="path.exists() / mkdir() intermediario arquivo e pasta existe? cria pasta. preparar pasta de saida. pasta criar existe">
+<h3><code>Path.exists() / mkdir()</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Existe? Cria pasta.</p><p><strong>Quando usar:</strong> Preparar pasta de saída.</p>
+<pre>from pathlib import Path
+Path(&quot;saida&quot;).mkdir(exist_ok=True)
+print(Path(&quot;saida&quot;).exists())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="path.glob() / iterdir() intermediario arquivo e pasta acha arquivos por padrao / lista a pasta. todos .txt da pasta. achar arquivos pasta">
+<h3><code>Path.glob() / iterdir()</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Acha arquivos por padrão / lista a pasta.</p><p><strong>Quando usar:</strong> Todos .txt da pasta.</p>
+<pre>from pathlib import Path
+Path(&quot;a.txt&quot;).write_text(&quot;oi&quot;, encoding=&quot;utf-8&quot;)
+print([p.name for p in Path(&quot;.&quot;).glob(&quot;*.txt&quot;)])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;a.txt&#x27;]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="read_text() / write_text() intermediario arquivo e pasta le/escreve arquivo inteiro numa linha. arquivo pequeno. ler escrever arquivo">
+<h3><code>read_text() / write_text()</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Lê/escreve arquivo inteiro numa linha.</p><p><strong>Quando usar:</strong> Arquivo pequeno.</p>
+<pre>from pathlib import Path
+Path(&quot;a.txt&quot;).write_text(&quot;oi&quot;, encoding=&quot;utf-8&quot;)
+print(Path(&quot;a.txt&quot;).read_text(encoding=&quot;utf-8&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="os.listdir() / os.getcwd() intermediario arquivo e pasta lista pasta / pasta atual. ver onde esta rodando. pasta atual listar">
+<h3><code>os.listdir() / os.getcwd()</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Lista pasta / pasta atual.</p><p><strong>Quando usar:</strong> Ver onde está rodando.</p>
+<pre>import os
+print(os.path.basename(os.getcwd()) != &quot;&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="os.path.join() / basename() intermediario arquivo e pasta junta caminho / so nome do arquivo. caminho no windows e linux. caminho nome arquivo">
+<h3><code>os.path.join() / basename()</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Junta caminho / só nome do arquivo.</p><p><strong>Quando usar:</strong> Caminho no Windows e Linux.</p>
+<pre>import os
+c = os.path.join(&quot;pasta&quot;, &quot;a.txt&quot;)
+print(os.path.basename(c))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>a.txt</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="os.environ.get() intermediario arquivo e pasta le variavel de ambiente, onde fica segredo. chave fora do codigo. segredo ambiente chave">
+<h3><code>os.environ.get()</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Lê variável de ambiente, onde fica segredo.</p><p><strong>Quando usar:</strong> Chave fora do código.</p>
+<pre>import os
+print(os.environ.get(&quot;NAO_EXISTE_X&quot;, &quot;sem valor&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>sem valor</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca="shutil.copy() intermediario arquivo e pasta copia arquivo. cuidado com mover/apagar. backup de arquivo. copiar backup arquivo">
+<h3><code>shutil.copy()</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Copia arquivo. Cuidado com mover/apagar.</p><p><strong>Quando usar:</strong> Backup de arquivo.</p>
+<pre>import shutil
+open(&quot;a.txt&quot;, &quot;w&quot;).write(&quot;oi&quot;)
+shutil.copy(&quot;a.txt&quot;, &quot;b.txt&quot;)
+print(open(&quot;b.txt&quot;).read())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Arquivo e pasta" data-busca=".readlines() / for linha intermediario arquivo e pasta le linhas ou passa linha por linha. arquivo grande linha a linha. linhas arquivo">
+<h3><code>.readlines() / for linha</code></h3><p class="cat">Intermediário · Arquivo e pasta</p>
+<p>Lê linhas ou passa linha por linha.</p><p><strong>Quando usar:</strong> Arquivo grande linha a linha.</p>
+<pre>open(&quot;a.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;).write(&quot;um\ndois&quot;)
+print([l.strip() for l in open(&quot;a.txt&quot;, encoding=&quot;utf-8&quot;)])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;um&#x27;, &#x27;dois&#x27;]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="JSON e CSV" data-busca="csv (planilha texto) intermediario json e csv le/escreve tabela separada por virgula. exportar empresas e precos. csv planilha tabela">
+<h3><code>csv (planilha texto)</code></h3><p class="cat">Intermediário · JSON e CSV</p>
+<p>Lê/escreve tabela separada por vírgula.</p><p><strong>Quando usar:</strong> Exportar empresas e preços.</p>
+<pre>import csv, io
+s = io.StringIO()
+csv.writer(s).writerow([&quot;nome&quot;, &quot;preco&quot;])
+print(s.getvalue().strip())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>nome,preco</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="JSON e CSV" data-busca="json.dump() / load() arquivo intermediario json e csv salva e le json direto no arquivo. estado do vigia. json arquivo salvar">
+<h3><code>json.dump() / load() arquivo</code></h3><p class="cat">Intermediário · JSON e CSV</p>
+<p>Salva e lê JSON direto no arquivo.</p><p><strong>Quando usar:</strong> Estado do vigia.</p>
+<pre>import json
+json.dump({&quot;a&quot;: 1}, open(&quot;d.json&quot;, &quot;w&quot;))
+print(json.load(open(&quot;d.json&quot;)))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>{&#x27;a&#x27;: 1}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="urllib.parse.quote() intermediario internet prepara texto para endereco com espaco/acento. busca no google news. endereco url acento">
+<h3><code>urllib.parse.quote()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Prepara texto para endereço com espaço/acento.</p><p><strong>Quando usar:</strong> Busca no Google News.</p>
 <pre>from urllib.parse import quote
 print(quote(&quot;São Leopoldo&quot;))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
 <p class="saida"><strong>Sai na tela:</strong> <code>S%C3%A3o%20Leopoldo</code></p></article>
-<article class="cartao" data-cat="Arquivo" data-busca="json arquivo guarda dados organizados em arquivo .json e le de volta. guardar o que o vigia ja viu.">
-<h3><code>json</code></h3><p class="cat">Arquivo</p>
-<p>Guarda dados organizados em arquivo .json e lê de volta.</p><p><strong>Quando usar:</strong> Guardar o que o vigia já viu.</p>
-<pre>import json
-dados = {&quot;empresas&quot;: 61}
-print(json.dumps(dados))</pre>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="urlparse() intermediario internet quebra endereco em partes. pegar dominio e caminho. url dominio caminho">
+<h3><code>urlparse()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Quebra endereço em partes.</p><p><strong>Quando usar:</strong> Pegar domínio e caminho.</p>
+<pre>from urllib.parse import urlparse
+u = urlparse(&quot;https://exemplo.com/pagina?x=1&quot;)
+print(u.netloc, u.path)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>{&quot;empresas&quot;: 61}</code></p></article>
-<article class="cartao" data-cat="Internet" data-busca="time.sleep() internet espera alguns segundos antes de continuar. pausa entre pedidos a um site, para nao sobrecarregar.">
-<h3><code>time.sleep()</code></h3><p class="cat">Internet</p>
-<p>Espera alguns segundos antes de continuar.</p><p><strong>Quando usar:</strong> Pausa entre pedidos a um site, para não sobrecarregar.</p>
-<pre>import time
-time.sleep(0.1)
-print(&quot;esperou e continuou&quot;)</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>exemplo.com /pagina</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="urljoin() intermediario internet completa link relativo com endereco base. link achado em pagina. link completar">
+<h3><code>urljoin()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Completa link relativo com endereço base.</p><p><strong>Quando usar:</strong> Link achado em página.</p>
+<pre>from urllib.parse import urljoin
+print(urljoin(&quot;https://exemplo.com/a/&quot;, &quot;b.html&quot;))</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>esperou e continuou</code></p></article>
-<article class="cartao" data-cat="Decidir" data-busca="true / false / none decidir verdade / mentira / nada. comecam com letra maiuscula. interruptor ligado/desligado no script.">
-<h3><code>True / False / None</code></h3><p class="cat">Decidir</p>
-<p>Verdade / mentira / nada. Começam com letra maiúscula.</p><p><strong>Quando usar:</strong> Interruptor ligado/desligado no script.</p>
-<pre>ligado = True
-print(ligado, None)</pre>
+<p class="saida"><strong>Sai na tela:</strong> <code>https://exemplo.com/a/b.html</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="urllib.request.urlopen() intermediario internet abre pagina publica. exemplo nao abre site, so monta pedido. ler rss e pagina publica. internet pagina abrir site">
+<h3><code>urllib.request.urlopen()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Abre página pública. Exemplo não abre site, só monta pedido.</p><p><strong>Quando usar:</strong> Ler RSS e página pública.</p>
+<pre>from urllib.request import Request
+r = Request(&quot;https://exemplo.com&quot;, headers={&quot;User-Agent&quot;: &quot;Fabrica&quot;})
+print(r.full_url)</pre>
 <button class="copiar" type="button">Copiar exemplo</button>
-<p class="saida"><strong>Sai na tela:</strong> <code>True None</code></p></article>
+<p class="saida"><strong>Sai na tela:</strong> <code>https://exemplo.com</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="html.escape() / unescape() intermediario internet protege texto para html / desfaz. montar pagina sem quebrar. html proteger">
+<h3><code>html.escape() / unescape()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Protege texto para HTML / desfaz.</p><p><strong>Quando usar:</strong> Montar página sem quebrar.</p>
+<pre>import html
+print(html.escape(&quot;&lt;oi&gt;&quot;), html.unescape(&quot;&amp;lt;oi&amp;gt;&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>&amp;lt;oi&amp;gt; &lt;oi&gt;</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="re.search() / findall() intermediario internet acha padrao no texto, como preco ou numero. extrair numero de manchete. padrao numero extrair regex">
+<h3><code>re.search() / findall()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Acha padrão no texto, como preço ou número.</p><p><strong>Quando usar:</strong> Extrair número de manchete.</p>
+<pre>import re
+print(re.findall(r&quot;\d+&quot;, &quot;preço 8 e 12&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;8&#x27;, &#x27;12&#x27;]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="re.sub() intermediario internet troca tudo que casa com padrao. limpar texto. limpar padrao regex">
+<h3><code>re.sub()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Troca tudo que casa com padrão.</p><p><strong>Quando usar:</strong> Limpar texto.</p>
+<pre>import re
+print(re.sub(r&quot;\s+&quot;, &quot; &quot;, &quot;a   b&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>a b</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="xml.etree (rss) intermediario internet le xml, formato de rss de noticia. vigia de noticias. rss xml noticia">
+<h3><code>xml.etree (RSS)</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Lê XML, formato de RSS de notícia.</p><p><strong>Quando usar:</strong> Vigia de notícias.</p>
+<pre>import xml.etree.ElementTree as ET
+r = ET.fromstring(&quot;&lt;rss&gt;&lt;titulo&gt;Oi&lt;/titulo&gt;&lt;/rss&gt;&quot;)
+print(r.find(&quot;titulo&quot;).text)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Oi</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca="timedelta intermediario data e hora soma ou tira dias/horas de uma data. prazo daqui a 30 dias. prazo dias data">
+<h3><code>timedelta</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Soma ou tira dias/horas de uma data.</p><p><strong>Quando usar:</strong> Prazo daqui a 30 dias.</p>
+<pre>from datetime import date, timedelta
+print(date(2026, 12, 16) + timedelta(days=14))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>2026-12-30</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca="strptime() intermediario data e hora transforma texto em data. data que veio de site. texto data converter">
+<h3><code>strptime()</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Transforma texto em data.</p><p><strong>Quando usar:</strong> Data que veio de site.</p>
+<pre>from datetime import datetime
+print(datetime.strptime(&quot;16/12/2026&quot;, &quot;%d/%m/%Y&quot;).date())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>2026-12-16</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca="strftime() intermediario data e hora transforma data em texto no formato que quer. data brasileira. data formato brasileiro">
+<h3><code>strftime()</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Transforma data em texto no formato que quer.</p><p><strong>Quando usar:</strong> Data brasileira.</p>
+<pre>from datetime import date
+print(date(2026, 12, 16).strftime(&quot;%d/%m/%Y&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>16/12/2026</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca="calendar.monthrange() intermediario data e hora quantos dias tem o mes. conta e prazo. dias mes calendario">
+<h3><code>calendar.monthrange()</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Quantos dias tem o mês.</p><p><strong>Quando usar:</strong> Conta e prazo.</p>
+<pre>import calendar
+print(calendar.monthrange(2026, 12)[1])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>31</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="math.sqrt() / ceil() / floor() intermediario matematica e sorteio raiz, arredonda para cima/baixo. conta e pagina. raiz arredondar cima baixo">
+<h3><code>math.sqrt() / ceil() / floor()</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Raiz, arredonda para cima/baixo.</p><p><strong>Quando usar:</strong> Conta e página.</p>
+<pre>import math
+print(math.sqrt(16), math.ceil(1.2), math.floor(1.8))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>4.0 2 1</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="random.choice() / randint() intermediario matematica e sorteio sorteia item / numero. seed fixa no exemplo. sortear capa, embaralhar. sorteio aleatorio">
+<h3><code>random.choice() / randint()</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Sorteia item / número. seed fixa no exemplo.</p><p><strong>Quando usar:</strong> Sortear capa, embaralhar.</p>
+<pre>import random
+random.seed(1)
+print(random.choice([&quot;a&quot;, &quot;b&quot;]), random.randint(1, 6))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>a 5</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="random.shuffle() intermediario matematica e sorteio embaralha lista no lugar. galeria embaralhada. embaralhar">
+<h3><code>random.shuffle()</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Embaralha lista no lugar.</p><p><strong>Quando usar:</strong> Galeria embaralhada.</p>
+<pre>import random
+random.seed(1)
+a = [1, 2, 3]
+random.shuffle(a)
+print(a)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[2, 3, 1]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="statistics.mean() / median() intermediario matematica e sorteio media e valor do meio. preco medio. media mediana">
+<h3><code>statistics.mean() / median()</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Média e valor do meio.</p><p><strong>Quando usar:</strong> Preço médio.</p>
+<pre>import statistics
+print(statistics.mean([8, 12]), statistics.median([8, 10, 12]))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>10 10</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="decimal intermediario matematica e sorteio conta de dinheiro sem erro de ponto flutuante. preco exato. dinheiro exato preco">
+<h3><code>Decimal</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Conta de dinheiro sem erro de ponto flutuante.</p><p><strong>Quando usar:</strong> Preço exato.</p>
+<pre>from decimal import Decimal
+print(Decimal(&quot;0.1&quot;) + Decimal(&quot;0.2&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>0.3</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="collections.counter intermediario matematica e sorteio conta quantas vezes cada item aparece. palavra mais repetida. contar repetido">
+<h3><code>collections.Counter</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Conta quantas vezes cada item aparece.</p><p><strong>Quando usar:</strong> Palavra mais repetida.</p>
+<pre>from collections import Counter
+print(Counter([&quot;a&quot;, &quot;b&quot;, &quot;a&quot;])[&quot;a&quot;])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>2</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="collections.defaultdict intermediario matematica e sorteio ficha que ja cria lista vazia na chave nova. agrupar por cidade. agrupar cidade">
+<h3><code>collections.defaultdict</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Ficha que já cria lista vazia na chave nova.</p><p><strong>Quando usar:</strong> Agrupar por cidade.</p>
+<pre>from collections import defaultdict
+g = defaultdict(list)
+g[&quot;RS&quot;].append(&quot;São Leopoldo&quot;)
+print(dict(g))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>{&#x27;RS&#x27;: [&#x27;São Leopoldo&#x27;]}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática e sorteio" data-busca="itertools.chain() / product() intermediario matematica e sorteio junta sequencias / combina tudo com tudo. combinar opcoes. combinar juntar">
+<h3><code>itertools.chain() / product()</code></h3><p class="cat">Intermediário · Matemática e sorteio</p>
+<p>Junta sequências / combina tudo com tudo.</p><p><strong>Quando usar:</strong> Combinar opções.</p>
+<pre>import itertools
+print(list(itertools.chain([1], [2])), list(itertools.product(&quot;ab&quot;, [1])))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2] [(&#x27;a&#x27;, 1), (&#x27;b&#x27;, 1)]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Sistema" data-busca="sys.argv intermediario sistema palavras passadas ao rodar o script. opcao --teste. argumento opcao teste">
+<h3><code>sys.argv</code></h3><p class="cat">Intermediário · Sistema</p>
+<p>Palavras passadas ao rodar o script.</p><p><strong>Quando usar:</strong> Opção --teste.</p>
+<pre>import sys
+print(len(sys.argv) &gt;= 1)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Sistema" data-busca="sys.exit() intermediario sistema para o script com codigo de saida. parar se faltou algo. parar sair">
+<h3><code>sys.exit()</code></h3><p class="cat">Intermediário · Sistema</p>
+<p>Para o script com código de saída.</p><p><strong>Quando usar:</strong> Parar se faltou algo.</p>
+<pre>import sys
+print(&quot;antes&quot;)
+# sys.exit(1) pararia aqui</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>antes</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Sistema" data-busca="platform.system() intermediario sistema diz o sistema: windows, linux, darwin. caminho diferente por sistema. windows linux sistema">
+<h3><code>platform.system()</code></h3><p class="cat">Intermediário · Sistema</p>
+<p>Diz o sistema: Windows, Linux, Darwin.</p><p><strong>Quando usar:</strong> Caminho diferente por sistema.</p>
+<pre>import platform
+print(platform.system() != &quot;&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Sistema" data-busca="subprocess.run() intermediario sistema roda outro programa e pega saida. cuidado. chamar ferramenta pronta. rodar programa comando">
+<h3><code>subprocess.run()</code></h3><p class="cat">Intermediário · Sistema</p>
+<p>Roda outro programa e pega saída. Cuidado.</p><p><strong>Quando usar:</strong> Chamar ferramenta pronta.</p>
+<pre>import subprocess, sys
+r = subprocess.run([sys.executable, &quot;-c&quot;, &quot;print(42)&quot;], capture_output=True, text=True)
+print(r.stdout.strip())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>42</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Sistema" data-busca="argparse intermediario sistema opcoes bonitas na linha de comando, com --help. script com --limite 5. opcoes ajuda limite">
+<h3><code>argparse</code></h3><p class="cat">Intermediário · Sistema</p>
+<p>Opções bonitas na linha de comando, com --help.</p><p><strong>Quando usar:</strong> Script com --limite 5.</p>
+<pre>import argparse
+p = argparse.ArgumentParser()
+p.add_argument(&quot;--limite&quot;, type=int, default=5)
+print(p.parse_args([]).limite)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>5</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Sistema" data-busca="logging intermediario sistema recado organizado com nivel: info, aviso, erro. script que roda sozinho. registro log aviso">
+<h3><code>logging</code></h3><p class="cat">Intermediário · Sistema</p>
+<p>Recado organizado com nível: info, aviso, erro.</p><p><strong>Quando usar:</strong> Script que roda sozinho.</p>
+<pre>import logging
+logging.basicConfig(level=logging.INFO, format=&quot;%(levelname)s %(message)s&quot;)
+logging.info(&quot;rodou&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>INFO rodou</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Bibliotecas" data-busca="hashlib.sha256() intermediario bibliotecas impressao digital do texto/arquivo. conferir se mudou. impressao conferir mudanca">
+<h3><code>hashlib.sha256()</code></h3><p class="cat">Intermediário · Bibliotecas</p>
+<p>Impressão digital do texto/arquivo.</p><p><strong>Quando usar:</strong> Conferir se mudou.</p>
+<pre>import hashlib
+print(hashlib.sha256(&quot;oi&quot;.encode()).hexdigest()[:8])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>87f63363</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Bibliotecas" data-busca="base64 intermediario bibliotecas codifica em texto seguro. nao e senha nem protecao. mandar binario em texto. codificar texto">
+<h3><code>base64</code></h3><p class="cat">Intermediário · Bibliotecas</p>
+<p>Codifica em texto seguro. Não é senha nem proteção.</p><p><strong>Quando usar:</strong> Mandar binário em texto.</p>
+<pre>import base64
+print(base64.b64encode(&quot;oi&quot;.encode()).decode())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>b2k=</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Bibliotecas" data-busca="uuid.uuid5() intermediario bibliotecas codigo unico a partir de um nome. identificador estavel. codigo unico id">
+<h3><code>uuid.uuid5()</code></h3><p class="cat">Intermediário · Bibliotecas</p>
+<p>Código único a partir de um nome.</p><p><strong>Quando usar:</strong> Identificador estável.</p>
+<pre>import uuid
+print(str(uuid.uuid5(uuid.NAMESPACE_DNS, &quot;exemplo&quot;))[:8])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>aff69ef6</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Bibliotecas" data-busca="textwrap.shorten() intermediario bibliotecas corta texto longo com reticencias. resumo de manchete. cortar resumo texto">
+<h3><code>textwrap.shorten()</code></h3><p class="cat">Intermediário · Bibliotecas</p>
+<p>Corta texto longo com reticências.</p><p><strong>Quando usar:</strong> Resumo de manchete.</p>
+<pre>import textwrap
+print(textwrap.shorten(&quot;uma manchete bem longa aqui&quot;, 12))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>uma [...]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Bibliotecas" data-busca="pprint intermediario bibliotecas mostra ficha/lista grande de forma legivel. conferir dados. mostrar dados bonito">
+<h3><code>pprint</code></h3><p class="cat">Intermediário · Bibliotecas</p>
+<p>Mostra ficha/lista grande de forma legível.</p><p><strong>Quando usar:</strong> Conferir dados.</p>
+<pre>from pprint import pprint
+pprint({&quot;a&quot;: [1, 2]})</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>{&#x27;a&#x27;: [1, 2]}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Bibliotecas" data-busca="unicodedata (tirar acento) intermediario bibliotecas tira acento para comparar e buscar. busca sem acento. acento tirar busca">
+<h3><code>unicodedata (tirar acento)</code></h3><p class="cat">Intermediário · Bibliotecas</p>
+<p>Tira acento para comparar e buscar.</p><p><strong>Quando usar:</strong> Busca sem acento.</p>
+<pre>import unicodedata
+t = unicodedata.normalize(&quot;NFD&quot;, &quot;São&quot;)
+print(&quot;&quot;.join(c for c in t if not unicodedata.combining(c)))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Sao</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="class / __init__ avancado funcao cria molde de objeto com dados e acoes. organizar script grande. classe objeto molde">
+<h3><code>class / __init__</code></h3><p class="cat">Avançado · Função</p>
+<p>Cria molde de objeto com dados e ações.</p><p><strong>Quando usar:</strong> Organizar script grande.</p>
+<pre>class Vigia:
+    def __init__(self, palavra):
+        self.palavra = palavra
+print(Vigia(&quot;fecha&quot;).palavra)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>fecha</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="heranca avancado funcao classe filha reaproveita a mae. tipos parecidos de vigia. heranca classe">
+<h3><code>herança</code></h3><p class="cat">Avançado · Função</p>
+<p>Classe filha reaproveita a mãe.</p><p><strong>Quando usar:</strong> Tipos parecidos de vigia.</p>
+<pre>class A:
+    def oi(self): return &quot;oi&quot;
+class B(A): pass
+print(B().oi())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="@property avancado funcao metodo que se usa como atributo. valor calculado. propriedade">
+<h3><code>@property</code></h3><p class="cat">Avançado · Função</p>
+<p>Método que se usa como atributo.</p><p><strong>Quando usar:</strong> Valor calculado.</p>
+<pre>class C:
+    @property
+    def dobro(self): return 4
+print(C().dobro)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>4</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="gerador yield avancado funcao entrega um item por vez, sem guardar tudo. arquivo ou lista enorme. gerador yield">
+<h3><code>gerador yield</code></h3><p class="cat">Avançado · Função</p>
+<p>Entrega um item por vez, sem guardar tudo.</p><p><strong>Quando usar:</strong> Arquivo ou lista enorme.</p>
+<pre>def nums():
+    yield 1
+    yield 2
+print(list(nums()))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 2]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="decorador avancado funcao embrulha funcao para acrescentar comportamento. medir tempo, registrar. decorador embrulhar">
+<h3><code>decorador</code></h3><p class="cat">Avançado · Função</p>
+<p>Embrulha função para acrescentar comportamento.</p><p><strong>Quando usar:</strong> Medir tempo, registrar.</p>
+<pre>def marca(f):
+    def dentro(): return &quot;antes &quot; + f()
+    return dentro
+@marca
+def oi(): return &quot;oi&quot;
+print(oi())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>antes oi</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Arquivo e pasta" data-busca="context manager proprio avancado arquivo e pasta classe com __enter__/__exit__ para usar no with. abrir e fechar recurso. with entrar sair">
+<h3><code>context manager próprio</code></h3><p class="cat">Avançado · Arquivo e pasta</p>
+<p>Classe com __enter__/__exit__ para usar no with.</p><p><strong>Quando usar:</strong> Abrir e fechar recurso.</p>
+<pre>class Bloco:
+    def __enter__(self): return &quot;aberto&quot;
+    def __exit__(self, *a): print(&quot;fechou&quot;)
+with Bloco() as b:
+    print(b)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>aberto
+fechou</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="nonlocal avancado funcao muda variavel da funcao de fora. contador interno. variavel funcao fora">
+<h3><code>nonlocal</code></h3><p class="cat">Avançado · Função</p>
+<p>Muda variável da função de fora.</p><p><strong>Quando usar:</strong> Contador interno.</p>
+<pre>def fora():
+    n = 0
+    def dentro():
+        nonlocal n
+        n += 1
+        return n
+    return dentro()
+print(fora())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>1</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="type hints avancado funcao anota tipo esperado; ajuda leitura, nao obriga. script maior e claro. tipo anotacao">
+<h3><code>type hints</code></h3><p class="cat">Avançado · Função</p>
+<p>Anota tipo esperado; ajuda leitura, não obriga.</p><p><strong>Quando usar:</strong> Script maior e claro.</p>
+<pre>def dobro(n: int) -&gt; int:
+    return n * 2
+print(dobro(3))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>6</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="dataclass avancado funcao ficha com campos sem escrever muito. registro organizado. ficha classe dados">
+<h3><code>dataclass</code></h3><p class="cat">Avançado · Função</p>
+<p>Ficha com campos sem escrever muito.</p><p><strong>Quando usar:</strong> Registro organizado.</p>
+<pre>from dataclasses import dataclass
+@dataclass
+class Empresa:
+    nome: str
+    vagas: int
+print(Empresa(&quot;x&quot;, 10).vagas)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>10</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Guardar" data-busca="enum avancado guardar lista fixa de opcoes nomeadas. status possiveis. opcoes fixas status">
+<h3><code>enum</code></h3><p class="cat">Avançado · Guardar</p>
+<p>Lista fixa de opções nomeadas.</p><p><strong>Quando usar:</strong> Status possíveis.</p>
+<pre>from enum import Enum
+class Status(Enum):
+    ABERTO = 1
+print(Status.ABERTO.name)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>ABERTO</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="functools.lru_cache avancado funcao guarda resultado para nao recalcular. conta repetida pesada. cache guardar resultado">
+<h3><code>functools.lru_cache</code></h3><p class="cat">Avançado · Função</p>
+<p>Guarda resultado para não recalcular.</p><p><strong>Quando usar:</strong> Conta repetida pesada.</p>
+<pre>from functools import lru_cache
+@lru_cache
+def dobro(n): return n * 2
+print(dobro(4), dobro(4))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>8 8</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Sistema" data-busca="threading avancado sistema faz tarefas ao mesmo tempo. cuidado com bagunca. esperar varios sites. paralelo tarefa">
+<h3><code>threading</code></h3><p class="cat">Avançado · Sistema</p>
+<p>Faz tarefas ao mesmo tempo. Cuidado com bagunça.</p><p><strong>Quando usar:</strong> Esperar vários sites.</p>
+<pre>import threading
+t = threading.Thread(target=lambda: print(&quot;oi&quot;))
+t.start()
+t.join()</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Sistema" data-busca="asyncio avancado sistema espera muita coisa sem travar, com async/await. muitos pedidos de rede. async esperar rede">
+<h3><code>asyncio</code></h3><p class="cat">Avançado · Sistema</p>
+<p>Espera muita coisa sem travar, com async/await.</p><p><strong>Quando usar:</strong> Muitos pedidos de rede.</p>
+<pre>import asyncio
+async def oi(): return &quot;oi&quot;
+print(asyncio.run(oi()))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="JSON e CSV" data-busca="sqlite3 avancado json e csv banco de dados em arquivo, ja vem no python. guardar historico consultavel. banco dados sqlite">
+<h3><code>sqlite3</code></h3><p class="cat">Avançado · JSON e CSV</p>
+<p>Banco de dados em arquivo, já vem no Python.</p><p><strong>Quando usar:</strong> Guardar histórico consultável.</p>
+<pre>import sqlite3
+c = sqlite3.connect(&quot;:memory:&quot;)
+c.execute(&quot;create table t (n text)&quot;)
+c.execute(&quot;insert into t values (?)&quot;, (&quot;oi&quot;,))
+print(c.execute(&quot;select n from t&quot;).fetchone()[0])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Arquivo e pasta" data-busca="zipfile / tarfile avancado arquivo e pasta abre e cria arquivo compactado .zip. backup compactado. zip compactar backup">
+<h3><code>zipfile / tarfile</code></h3><p class="cat">Avançado · Arquivo e pasta</p>
+<p>Abre e cria arquivo compactado .zip.</p><p><strong>Quando usar:</strong> Backup compactado.</p>
+<pre>import zipfile
+with zipfile.ZipFile(&quot;a.zip&quot;, &quot;w&quot;) as z:
+    z.writestr(&quot;oi.txt&quot;, &quot;oi&quot;)
+print(zipfile.ZipFile(&quot;a.zip&quot;).namelist())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;oi.txt&#x27;]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Arquivo e pasta" data-busca="tempfile avancado arquivo e pasta arquivo/pasta temporaria segura. teste sem sujar pasta. temporario teste">
+<h3><code>tempfile</code></h3><p class="cat">Avançado · Arquivo e pasta</p>
+<p>Arquivo/pasta temporária segura.</p><p><strong>Quando usar:</strong> Teste sem sujar pasta.</p>
+<pre>import tempfile, os
+with tempfile.TemporaryDirectory() as d:
+    print(os.path.isdir(d))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Lista" data-busca="bisect avancado lista acha posicao em lista ja ordenada. inserir mantendo ordem. ordenada inserir">
+<h3><code>bisect</code></h3><p class="cat">Avançado · Lista</p>
+<p>Acha posição em lista já ordenada.</p><p><strong>Quando usar:</strong> Inserir mantendo ordem.</p>
+<pre>import bisect
+a = [1, 3, 5]
+bisect.insort(a, 4)
+print(a)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[1, 3, 4, 5]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Lista" data-busca="heapq avancado lista menores itens de forma rapida. top 3 menores precos. menores top">
+<h3><code>heapq</code></h3><p class="cat">Avançado · Lista</p>
+<p>Menores itens de forma rápida.</p><p><strong>Quando usar:</strong> Top 3 menores preços.</p>
+<pre>import heapq
+print(heapq.nsmallest(2, [9, 2, 5]))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[2, 5]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Número" data-busca="fractions.fraction avancado numero fracao exata. conta sem arredondar. fracao exata">
+<h3><code>fractions.Fraction</code></h3><p class="cat">Avançado · Número</p>
+<p>Fração exata.</p><p><strong>Quando usar:</strong> Conta sem arredondar.</p>
+<pre>from fractions import Fraction
+print(Fraction(1, 3) + Fraction(1, 3))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>2/3</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Bibliotecas" data-busca="secrets avancado bibliotecas sorteio seguro para codigo e senha temporaria. token de verdade. token seguro senha">
+<h3><code>secrets</code></h3><p class="cat">Avançado · Bibliotecas</p>
+<p>Sorteio seguro para código e senha temporária.</p><p><strong>Quando usar:</strong> Token de verdade.</p>
+<pre>import secrets
+print(len(secrets.token_hex(4)))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>8</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Bibliotecas" data-busca="hmac.compare_digest() avancado bibliotecas compara segredo sem vazar pelo tempo. conferir assinatura. segredo comparar">
+<h3><code>hmac.compare_digest()</code></h3><p class="cat">Avançado · Bibliotecas</p>
+<p>Compara segredo sem vazar pelo tempo.</p><p><strong>Quando usar:</strong> Conferir assinatura.</p>
+<pre>import hmac
+print(hmac.compare_digest(&quot;abc&quot;, &quot;abc&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Internet" data-busca="urllib.robotparser avancado internet le robots.txt e diz se pode buscar. clonador respeitando site. robots permissao site">
+<h3><code>urllib.robotparser</code></h3><p class="cat">Avançado · Internet</p>
+<p>Lê robots.txt e diz se pode buscar.</p><p><strong>Quando usar:</strong> Clonador respeitando site.</p>
+<pre>from urllib.robotparser import RobotFileParser
+r = RobotFileParser()
+r.parse([&quot;User-agent: *&quot;, &quot;Disallow: /privado&quot;])
+print(r.can_fetch(&quot;*&quot;, &quot;https://exemplo.com/privado&quot;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>False</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Internet" data-busca="http.server avancado internet servidor simples de arquivos da pasta. ver site local. servidor local site">
+<h3><code>http.server</code></h3><p class="cat">Avançado · Internet</p>
+<p>Servidor simples de arquivos da pasta.</p><p><strong>Quando usar:</strong> Ver site local.</p>
+<pre>from http.server import SimpleHTTPRequestHandler
+print(SimpleHTTPRequestHandler.__name__)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>SimpleHTTPRequestHandler</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Internet" data-busca="email.message avancado internet monta e-mail. exemplo so monta, nao envia. aviso por e-mail. email aviso">
+<h3><code>email.message</code></h3><p class="cat">Avançado · Internet</p>
+<p>Monta e-mail. Exemplo só monta, não envia.</p><p><strong>Quando usar:</strong> Aviso por e-mail.</p>
+<pre>from email.message import EmailMessage
+m = EmailMessage()
+m[&quot;Subject&quot;] = &quot;Aviso&quot;
+print(m[&quot;Subject&quot;])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>Aviso</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="JSON e CSV" data-busca="tomllib avancado json e csv le arquivo de configuracao .toml. ajuste fora do codigo. configuracao ajuste">
+<h3><code>tomllib</code></h3><p class="cat">Avançado · JSON e CSV</p>
+<p>Lê arquivo de configuração .toml.</p><p><strong>Quando usar:</strong> Ajuste fora do código.</p>
+<pre>import tomllib
+print(tomllib.loads(&quot;limite = 5&quot;)[&quot;limite&quot;])</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>5</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Sistema" data-busca="gc.isenabled() avancado sistema coleta de lixo de memoria. raro. script gigante com memoria. memoria lixo">
+<h3><code>gc.isenabled()</code></h3><p class="cat">Avançado · Sistema</p>
+<p>Coleta de lixo de memória. Raro.</p><p><strong>Quando usar:</strong> Script gigante com memória.</p>
+<pre>import gc
+print(gc.isenabled())</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>True</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="inspect.signature() avancado funcao olha parametros de uma funcao. ferramenta para programador. inspecionar funcao">
+<h3><code>inspect.signature()</code></h3><p class="cat">Avançado · Função</p>
+<p>Olha parâmetros de uma função.</p><p><strong>Quando usar:</strong> Ferramenta para programador.</p>
+<pre>import inspect
+def oi(nome): pass
+print(list(inspect.signature(oi).parameters))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;nome&#x27;]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Função" data-busca="ast.parse() avancado funcao le codigo como estrutura, sem executar. testador de script. codigo estrutura testar">
+<h3><code>ast.parse()</code></h3><p class="cat">Avançado · Função</p>
+<p>Lê código como estrutura, sem executar.</p><p><strong>Quando usar:</strong> Testador de script.</p>
+<pre>import ast
+print(ast.parse(&quot;x = 1&quot;).body[0].targets[0].id)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>x</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Texto" data-busca="difflib.get_close_matches() avancado texto acha texto parecido. nome quase igual. parecido comparar nome">
+<h3><code>difflib.get_close_matches()</code></h3><p class="cat">Avançado · Texto</p>
+<p>Acha texto parecido.</p><p><strong>Quando usar:</strong> Nome quase igual.</p>
+<pre>import difflib
+print(difflib.get_close_matches(&quot;matheus&quot;, [&quot;mateus&quot;, &quot;joao&quot;]))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;mateus&#x27;]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Sistema" data-busca="shlex.split() avancado sistema quebra comando respeitando aspas. comando digitado. comando aspas">
+<h3><code>shlex.split()</code></h3><p class="cat">Avançado · Sistema</p>
+<p>Quebra comando respeitando aspas.</p><p><strong>Quando usar:</strong> Comando digitado.</p>
+<pre>import shlex
+print(shlex.split(&#x27;echo &quot;oi mundo&quot;&#x27;))</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>[&#x27;echo&#x27;, &#x27;oi mundo&#x27;]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Sistema" data-busca="atexit.register() avancado sistema roda funcao ao sair do script. fechar direito no fim. sair fim">
+<h3><code>atexit.register()</code></h3><p class="cat">Avançado · Sistema</p>
+<p>Roda função ao sair do script.</p><p><strong>Quando usar:</strong> Fechar direito no fim.</p>
+<pre>import atexit
+atexit.register(lambda: print(&quot;fim&quot;))
+print(&quot;rodando&quot;)</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela:</strong> <code>rodando
+fim</code></p></article>
 </div>
 <p>Não achou? Use o <a href="guiado.html">script guiado</a> (pergunta e monta para você)
 ou o <a href="tradutor-codigo.html">tradutor de código</a>.</p>
 </main><script>
-const busca=document.getElementById('busca'),cartoes=[...document.querySelectorAll('.cartao')];
-let cat='';
+const busca=document.getElementById('busca'),categoria=document.getElementById('categoria'),cartoes=[...document.querySelectorAll('.cartao')];
+let camada='';
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function filtrar(){const q=norm(busca.value.trim());let n=0;
- cartoes.forEach(c=>{const ok=(!cat||c.dataset.cat===cat)&&(!q||q.split(/\s+/).every(p=>c.dataset.busca.includes(p)));
+ cartoes.forEach(c=>{const ok=(!camada||c.dataset.camada===camada)&&(!categoria.value||c.dataset.cat===categoria.value)&&(!q||q.split(/\s+/).every(p=>c.dataset.busca.includes(p)));
  c.classList.toggle('oculto',!ok);if(ok)n++});
- document.getElementById('contagem').textContent=n+' comando(s) encontrado(s)';}
-busca.addEventListener('input',filtrar);
-document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.filtro').forEach(x=>x.classList.remove('ativo'));
- b.classList.add('ativo');cat=b.dataset.filtro;filtrar()}));
+ document.getElementById('contagem').textContent=n+' comando(s) encontrado(s) de 164';}
+busca.addEventListener('input',filtrar);categoria.addEventListener('change',filtrar);
+document.querySelectorAll('.camada').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.camada').forEach(x=>x.classList.remove('ativo'));
+ b.classList.add('ativo');camada=b.dataset.camada;filtrar()}));
 document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',async()=>{
  const codigo=b.parentElement.querySelector('pre').innerText;
  try{await navigator.clipboard.writeText(codigo);b.textContent='Copiado ✓'}
