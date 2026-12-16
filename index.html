@@ -11,7 +11,9 @@
   h1{font-size:2.2rem;margin:.2em 0} h2{margin-top:1.6em;color:var(--destaque)}
   p{font-size:1.08rem;color:var(--suave)}
   .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .cartao{background:var(--cartao);border-radius:14px;padding:18px}
+  .cartao{display:block;background:var(--cartao);border-radius:14px;padding:18px;text-decoration:none;color:var(--texto);min-height:44px}
+  a.cartao:active{outline:3px solid var(--destaque)}
+  a.cartao .abrir{display:block;margin-top:10px;color:var(--destaque);font-weight:bold}
   .cartao h3{margin:.1em 0 .4em;font-size:1.15rem}
   a{color:var(--destaque)} .botao{display:inline-block;background:var(--destaque);color:#1a1200;
     font-weight:bold;padding:12px 20px;border-radius:999px;text-decoration:none;margin:6px 6px 0 0}
@@ -26,16 +28,34 @@
   <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/modelos">Ver os modelos</a>
   <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/aprendizado">Aprender do zero</a>
 
+  <h2>🎬 Vídeo-aulas: como fazer funcionar</h2>
+  <p>Do zero, em português simples: instalar, baixar modelo, ajustar,
+  rodar, corrigir erro, agendar — e o módulo do clonador de sites.</p>
+  <div class="cartao">
+    <h3>🪟 No Windows</h3>
+    <video controls preload="metadata" style="width:100%;border-radius:12px;background:#000"
+      src="video/video-fabrica-scripts.mp4"></video>
+    <p><a href="video/video-fabrica-scripts-vertical.mp4">Versão vertical para celular</a> ·
+    <a href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/video/roteiro.md">Roteiro</a></p>
+  </div>
+  <div class="cartao" style="margin-top:14px">
+    <h3>📱 No Android (Termux)</h3>
+    <video controls preload="metadata" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;background:#000"
+      src="video/video-fabrica-scripts-android.mp4"></video>
+    <p>Instalar o Termux, o Python, baixar a Fábrica, ajustar, rodar,
+    corrigir erro, agendar e clonar o seu site para abrir offline.</p>
+  </div>
+
   <h2>Modelos prontos</h2>
   <div class="grade">
-    <div class="cartao"><h3>📰 Vigia de notícias</h3><p>Procura por palavra-chave e avisa só o que é novo.</p></div>
-    <div class="cartao"><h3>💲 Vigia de preço</h3><p>Avisa se um preço mudar além do limite que você escolher.</p></div>
-    <div class="cartao"><h3>🗓️ Resumo diário</h3><p>Textinho do dia salvo em arquivo, pronto para agendar.</p></div>
-    <div class="cartao"><h3>🔗 Coletor de links</h3><p>Lista os links de uma página pública.</p></div>
-    <div class="cartao"><h3>🗂️ Organizador de arquivos</h3><p>Mostra como organizaria a pasta, sem mover nada.</p></div>
-    <div class="cartao"><h3>🖼️ Imagem com texto</h3><p>Cria imagem com título e texto, sem programa pago.</p></div>
-    <div class="cartao"><h3>✍️ Legenda automática</h3><p>Legenda de Facebook e X (até 280 letras) pronta.</p></div>
-    <div class="cartao"><h3>🧬 Clonador de sites</h3><p>Cópia local de site seu ou com permissão, para abrir offline. Respeita robots.txt, sem login nem paywall. <a href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/clonador-de-sites.md">Guia Windows e Android</a>.</p></div>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/vigia_noticias.py"><h3>📰 Vigia de notícias</h3><p>Procura por palavra-chave e avisa só o que é novo.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/vigia_preco.py"><h3>💲 Vigia de preço</h3><p>Avisa se um preço mudar além do limite que você escolher.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/resumo_diario.py"><h3>🗓️ Resumo diário</h3><p>Textinho do dia salvo em arquivo, pronto para agendar.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/coletor_links.py"><h3>🔗 Coletor de links</h3><p>Lista os links de uma página pública.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/organizador_arquivos.py"><h3>🗂️ Organizador de arquivos</h3><p>Mostra como organizaria a pasta, sem mover nada.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/gerador_imagem_texto.py"><h3>🖼️ Imagem com texto</h3><p>Cria imagem com título e texto, sem programa pago.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/legenda_automatica.py"><h3>✍️ Legenda automática</h3><p>Legenda de Facebook e X (até 280 letras) pronta.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/clonador-de-sites.md"><h3>🧬 Clonador de sites</h3><p>Cópia local de site seu ou com permissão, para abrir offline. Respeita robots.txt, sem login nem paywall. Guia Windows e Android.</p><span class="abrir">Toque para abrir →</span></a>
   </div>
 
   <h2>Aprender do zero</h2>
@@ -57,10 +77,10 @@
 
   <h2>Script da semana, desafio e receitas</h2>
   <div class="grade">
-    <div class="cartao"><h3>🗓️ Script da semana</h3><p>Preço de mercado, vaga na região, edital e conta vencendo — 4 semanas prontas.</p></div>
-    <div class="cartao"><h3>🏁 Desafio de 7 dias</h3><p>Um mini script por dia, 10 minutos, até um mini vigia.</p></div>
-    <div class="cartao"><h3>🍳 Receitas prontas</h3><p>Avisar notícia, baixar foto, renomear arquivos, lembrete de conta.</p></div>
-    <div class="cartao"><h3>🖼️ Galeria</h3><p>Exemplos da comunidade para adaptar, com crédito genérico.</p></div>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/script-da-semana"><h3>🗓️ Script da semana</h3><p>Preço de mercado, vaga na região, edital e conta vencendo — 4 semanas prontas.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/desafio-7-dias"><h3>🏁 Desafio de 7 dias</h3><p>Um mini script por dia, 10 minutos, até um mini vigia.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/receitas"><h3>🍳 Receitas prontas</h3><p>Avisar notícia, baixar foto, renomear arquivos, lembrete de conta.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/galeria"><h3>🖼️ Galeria</h3><p>Exemplos da comunidade para adaptar, com crédito genérico.</p><span class="abrir">Toque para abrir →</span></a>
   </div>
   <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/script-da-semana">Script da semana</a>
   <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/desafio-7-dias">Desafio de 7 dias</a>
@@ -69,12 +89,12 @@
 
   <h2>Ajuda sem medo</h2>
   <div class="grade">
-    <div class="cartao"><h3>🧪 Testador de script</h3><p>Cole o código, confira a escrita antes de rodar. Nada é executado.</p></div>
-    <div class="cartao"><h3>🩹 Corretor de erro</h3><p>Cole o erro, entenda em português simples.</p></div>
-    <div class="cartao"><h3>🔤 Tradutor de código</h3><p>Linha por linha, por regras simples.</p></div>
-    <div class="cartao"><h3>▶️ Meus scripts rodando</h3><p>Veja no GitHub Actions se rodou ou quebrou.</p></div>
-    <div class="cartao"><h3>🔐 Cofre de senhas</h3><p>Senha fora do código, do jeito certo.</p></div>
-    <div class="cartao"><h3>📱 No celular</h3><p>Passo a passo com Termux no Android.</p></div>
+    <a class="cartao" href="testador.html"><h3>🧪 Testador de script</h3><p>Cole o código, confira a escrita antes de rodar. Nada é executado.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="corretor-erro.html"><h3>🩹 Corretor de erro</h3><p>Cole o erro, entenda em português simples.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="tradutor-codigo.html"><h3>🔤 Tradutor de código</h3><p>Linha por linha, por regras simples.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/meus-scripts-rodando.md"><h3>▶️ Meus scripts rodando</h3><p>Veja no GitHub Actions se rodou ou quebrou.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/cofre-senhas.md"><h3>🔐 Cofre de senhas</h3><p>Senha fora do código, do jeito certo.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/termux-celular.md"><h3>📱 No celular</h3><p>Passo a passo com Termux no Android.</p><span class="abrir">Toque para abrir →</span></a>
   </div>
   <a class="botao" href="testador.html">Testador de script</a>
   <a class="botao" href="corretor-erro.html">Corretor de erro</a>
