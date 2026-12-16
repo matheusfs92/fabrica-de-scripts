@@ -113,6 +113,26 @@
              manchete: manchete, pergunta: pergunta };
   }
 
+  /* Capa pronta automática: toda atualização já sai com capa por script,
+     nos 4 tamanhos, com total/vagas/data do dados.json. Sem gastar crédito. */
+  var CAPAS = [
+    { id: "cvCapaVideo", nome: "capa-video-1280x720.png", rotulo: "Vídeo / YouTube", largura: 1280, altura: 720 },
+    { id: "cvCapaStory", nome: "capa-story-1080x1920.png", rotulo: "Story / Reels / Shorts", largura: 1080, altura: 1920 },
+    { id: "cvCapaPost", nome: "capa-post-1080x1080.png", rotulo: "Post quadrado", largura: 1080, altura: 1080 },
+    { id: "cvCapaSocial", nome: "capa-facebook-x-1200x630.png", rotulo: "Facebook / X", largura: 1200, altura: 630 }
+  ];
+  function gerarTextoCapa(d) {
+    var est = (d.estabelecimentos_fechados || {}).total;
+    return {
+      selo: "EMPREGO NO BRASIL",
+      titulo: d.total_empresas + " empresas fechando ou cortando vagas",
+      apoio: "~" + fmt(d.vagas_afetadas_aprox) + " vagas afetadas" +
+        (typeof est === "number" ? " • +" + est + " estabelecimentos separados" : "") +
+        " • Atualizado em " + dataBR(d.atualizado_em),
+      assinatura: "Dados completos e fontes: " + URL_SITE
+    };
+  }
+
   var CHECKLIST = [
     "Fonte de cada caso novo conferida na matéria original",
     "Empresa nova não é duplicada (empresa + cidade) e é no Brasil",
@@ -120,6 +140,7 @@
     "Vagas sem número na fonte ficaram como “não informado” (nunca estimar)",
     "Totais conferidos: empresas, vagas, estados somando o total, data",
     "Imagens em 3 partes com lista em 30px, legíveis no celular",
+    "Capa pronta automática conferida nos 4 tamanhos (vídeo, Story, post, Facebook/X)",
     "Legenda do X com até 280 caracteres",
     "Matheus autorizou publicar",
     "Publicar: Facebook, X, Instagram, YouTube (TikTok/Kwai ficam com o Matheus)",
@@ -130,7 +151,8 @@
   var api = { FONTE_LISTA_PX: FONTE_LISTA_PX, URL_DADOS: URL_DADOS, URL_SITE: URL_SITE,
     fmt: fmt, dataBR: dataBR, mesBR: mesBR, vagasCurto: vagasCurto, vagasImagem: vagasImagem,
     linhaEmpresa: linhaEmpresa, validar: validar, dividirLista: dividirLista,
-    ultimas: ultimas, gerarLegendas: gerarLegendas, CHECKLIST: CHECKLIST };
+    ultimas: ultimas, gerarLegendas: gerarLegendas, CAPAS: CAPAS,
+    gerarTextoCapa: gerarTextoCapa, CHECKLIST: CHECKLIST };
   global.EmpregoFerramenta = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
