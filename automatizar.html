@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Quero automatizar isso — Fábrica de Scripts</title>
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0e1b2c;color:#f2f6fb;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{color:#ffb020}
+.cartao{background:#16283f;border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;margin:12px 0 4px;font-weight:bold}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #35506f;background:#0a141f;color:#f2f6fb;font-size:1rem}
+button{background:#ffb020;color:#1a1200;font-weight:bold;padding:13px 22px;border:0;border-radius:999px;font-size:1rem;cursor:pointer;margin:10px 8px 0 0}
+pre{white-space:pre-wrap;background:#0a141f;padding:14px;border-radius:10px}a{color:#ffb020}</style></head><body><main>
+<h1>🤖 Quero automatizar isso</h1>
+<p>Responda as perguntas. A página monta o texto pronto para você copiar e mandar para a Muse.</p>
+<div class="cartao">
+<label>O que você quer automatizar?</label><input id="oque" placeholder="Ex.: avisar quando sair notícia de empresa fechando">
+<label>O que ele deve olhar? (site, palavra, preço, pasta)</label><input id="olhar" placeholder="Ex.: notícias com a palavra demissão em São Leopoldo">
+<label>Quando deve avisar?</label><select id="quando"><option>Só quando tiver novidade</option><option>Todo dia de manhã</option><option>Uma vez por semana</option></select>
+<label>O que ele nunca pode fazer?</label><input id="nunca" placeholder="Ex.: nunca postar nem apagar nada sem eu autorizar">
+<button onclick="montar()">Montar o pedido</button><button onclick="copiar()">Copiar texto</button>
+<pre id="saida">Preencha e toque em Montar o pedido.</pre><p id="modelo"></p>
+</div><p><a href="index.html">← Voltar para a Fábrica</a></p></main>
+<script>
+function montar(){
+ const o=document.getElementById('oque').value||'(descreva aqui)';
+ const l=document.getElementById('olhar').value||'(o que olhar)';
+ const q=document.getElementById('quando').value;
+ const n=document.getElementById('nunca').value||'nunca postar, apagar ou comprar sem minha autorização';
+ document.getElementById('saida').textContent=
+ "Muse, quero um script para: "+o+"\nEle deve olhar: "+l+"\nAvisar: "+q.toLowerCase()+
+ "\nRegra: "+n+".\nQuero em Python, só biblioteca padrão, comentado em português simples, com modo --teste que não muda nada, e passo a passo para rodar no Windows e no GitHub Actions.";
+ const t=(o+' '+l).toLowerCase(); let m='resumo_diario.py';
+ if(t.includes('notíc')||t.includes('notic')||t.includes('demiss'))m='vigia_noticias.py';
+ else if(t.includes('preço')||t.includes('preco')||t.includes('mercado'))m='vigia_preco.py';
+ else if(t.includes('foto')||t.includes('arquivo')||t.includes('pasta'))m='organizador_arquivos.py';
+ else if(t.includes('legenda')||t.includes('post'))m='legenda_automatica.py';
+ document.getElementById('modelo').innerHTML='Modelo mais perto do seu pedido: <a href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos/'+m+'">'+m+'</a>';
+}
+function copiar(){navigator.clipboard.writeText(document.getElementById('saida').textContent);alert('Texto copiado. Agora cole na conversa com a Muse.');}
+</script></body></html>
