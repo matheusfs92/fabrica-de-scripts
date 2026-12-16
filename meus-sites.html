@@ -56,6 +56,24 @@ footer{border-top:1px solid var(--linha);margin-top:26px}
 @media(max-width:560px){.hero{padding-top:38px}main{grid-template-columns:1fr}.topo nav .botao:first-child{display:none}}
 </style>
 <link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
+<meta name="theme-color" id="cor-barra" content="#0d0f14">
+<style id="tema-manual">
+/* O botão manda nesta página: estas regras vêm depois do visual geral,
+   que segue o aparelho, para Escuro/Claro alternar de verdade. */
+html[data-tema="escuro"]{color-scheme:dark;--fundo:#0d0f14;--bg:#0d0f14;--superficie:#161a22;--superficie2:#1c212c;--cartao:#161a22;--painel:#161a22;--painel2:#1c212c;--campo:#10141c;--texto:#f4f1e8;--suave:#b6b0a1;--linha:#2a3140;--borda:#2a3140;--sombra:0 18px 40px rgba(0,0,0,.35)}
+html[data-tema="claro"]{color-scheme:light;--fundo:#f6f4ee;--bg:#f6f4ee;--superficie:#ffffff;--superficie2:#fbf9f3;--cartao:#ffffff;--painel:#ffffff;--painel2:#f1ede1;--campo:#ffffff;--texto:#1c1a14;--suave:#5d594d;--linha:#e0d8c6;--borda:#e0d8c6;--sombra:0 18px 40px rgba(60,50,20,.12)}
+html[data-tema] body{background:radial-gradient(900px 420px at 50% -120px,rgba(255,210,63,.14),transparent 60%),var(--fundo)!important;color:var(--texto)!important}
+html[data-tema] .cartao{background:linear-gradient(180deg,var(--superficie2),var(--superficie))!important;color:var(--texto)}
+html[data-tema] a{color:inherit}
+html[data-tema="escuro"] a.cartao .abrir,html[data-tema="escuro"] .rodape a:hover{color:var(--amarelo)}
+html[data-tema="claro"] a.cartao .abrir{color:#8a5f00}
+html[data-tema] .busca input{background:transparent;color:var(--texto)}
+html[data-tema] .busca input::placeholder{color:var(--suave);opacity:1}
+</style>
+<script>
+/* Tema inicial sem piscar: preferência salva, senão o tema do aparelho. */
+try{var t=localStorage.getItem('meus-sites-tema');document.documentElement.dataset.tema=(t==='escuro'||t==='claro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){document.documentElement.dataset.tema=matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}
+</script>
 </head>
 <body>
 <div class="topo"><div class="topo-dentro">
@@ -165,10 +183,23 @@ document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filtro').forEach(x=>x.classList.remove('ativo'));
   b.classList.add('ativo');filtro=b.dataset.filtro;aplicar();
 }));
-const botaoTema=document.getElementById('tema');
-function tema(t){document.documentElement.dataset.tema=t;botaoTema.textContent=t==='escuro'?'☀️ Claro':'🌙 Escuro';try{localStorage.setItem('meus-sites-tema',t)}catch(e){}}
-botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro'));
-try{const salvo=localStorage.getItem('meus-sites-tema');if(salvo)tema(salvo)}catch(e){}
+const botaoTema=document.getElementById('tema'),corBarra=document.getElementById('cor-barra');
+function tema(t,salvar){
+  document.documentElement.dataset.tema=t;
+  botaoTema.textContent=t==='escuro'?'☀️ Claro':'🌙 Escuro';
+  botaoTema.setAttribute('aria-pressed',t==='escuro'?'true':'false');
+  botaoTema.setAttribute('aria-label',t==='escuro'?'Mudar para tema claro':'Mudar para tema escuro');
+  if(corBarra)corBarra.setAttribute('content',t==='escuro'?'#0d0f14':'#f6f4ee');
+  if(salvar){try{localStorage.setItem('meus-sites-tema',t)}catch(e){}}
+}
+botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
+/* Sem preferência salva, acompanha o aparelho; com salva, o botão manda. */
+let salvo=null;try{salvo=localStorage.getItem('meus-sites-tema')}catch(e){}
+tema((salvo==='escuro'||salvo==='claro')?salvo:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'),false);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{
+  let s=null;try{s=localStorage.getItem('meus-sites-tema')}catch(err){}
+  if(s!=='escuro'&&s!=='claro')tema(e.matches?'escuro':'claro',false);
+});
 </script>
 </body>
 </html>
