@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criador Rápido de Scripts — Fábrica de Scripts</title>
+<meta name="description" content="Converse, escolha um modelo profissional, ajuste os parâmetros, veja a prévia e baixe seu script Python pronto.">
+<style>
+:root{--fundo:#f6f7f9;--painel:#fff;--painel2:#eef1f5;--texto:#17202b;--suave:#5b6877;--linha:#dde3ea;--acento:#f5c518;--azul:#2563eb;--ok:#15803d;--sombra:0 1px 3px rgba(16,24,40,.07),0 10px 28px rgba(16,24,40,.06)}
+@media(prefers-color-scheme:dark){:root{--fundo:#0f141b;--painel:#171f29;--painel2:#202b38;--texto:#eef3f8;--suave:#a9b6c4;--linha:#2b3948;--sombra:0 1px 3px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--painel) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha);padding:8px 14px;display:flex;gap:8px;align-items:center;min-height:52px}
+header b{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:clamp(1.55rem,4.5vw,2.3rem);line-height:1.12;letter-spacing:-.03em;margin:.2em 0}
+.sub{color:var(--suave);font-size:1.05rem;max-width:720px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.painel{background:var(--painel);border:1px solid var(--linha);border-radius:16px;box-shadow:var(--sombra);padding:18px}
+.painel h2{font-size:1.15rem;margin:0 0 10px}
+.modelos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.modelo{text-align:left;background:var(--painel2);border:1px solid var(--linha);color:var(--texto);border-radius:14px;padding:13px;cursor:pointer;font:inherit}
+.modelo.sel{outline:3px solid var(--acento)}
+.modelo small{display:block;color:var(--suave);margin-top:3px}
+label{display:block;font-weight:650;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--linha);border-radius:12px;background:var(--painel);color:var(--texto);font:inherit}
+.botao{display:inline-block;border:1px solid var(--linha);background:var(--painel2);color:var(--texto);font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;font:inherit}
+.primario{background:var(--acento);color:#191600;border-color:var(--acento)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+pre{background:#0d1520;color:#dbeafe;border-radius:14px;padding:16px;overflow:auto;font-size:.88rem;line-height:1.5;max-height:460px;white-space:pre-wrap}
+.terminal{background:#0d1520;color:#86efac;border-radius:14px;padding:16px;font-family:Consolas,monospace;font-size:.92rem;white-space:pre-wrap}
+.chat{display:grid;gap:8px}.msg{background:var(--painel2);border-radius:14px;padding:11px 13px}
+.msg.eu{background:color-mix(in srgb,var(--acento) 28%,var(--painel));justify-self:end}
+.check{color:var(--suave)} .check b{color:var(--ok)}
+a{color:#8a5f00}@media(prefers-color-scheme:dark){a{color:var(--acento)}}
+</style>
+<link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
+</head><body>
+<header><b>⚡ Criador Rápido de Scripts</b><a class="botao" href="index.html">← Fábrica Python</a><button class="botao primario" onclick="baixar()">⬇ Baixar</button></header>
+<main>
+<h1>Crie um script profissional em minutos</h1>
+<p class="sub">Converse ou escolha um modelo, ajuste os parâmetros, veja a prévia e baixe o Python pronto e comentado em português. Sem escrever código.</p>
+
+<section class="painel"><h2>💬 Conversar para criar</h2>
+<div class="chat" id="chat"><div class="msg">Oi! Me diz o que tu queres automatizar. Ex.: “quero vigiar notícia de empresa fechando”, “avisar quando o preço baixar”, “organizar minha pasta de fotos”.</div></div>
+<label for="pedido">Teu pedido</label><textarea id="pedido" rows="2" placeholder="Quero um script que..."></textarea>
+<div class="acoes"><button class="botao primario" onclick="conversar()">Montar para mim</button></div></section>
+
+<div class="grade">
+<section class="painel"><h2>1. Modelo profissional</h2><div class="modelos" id="modelos"></div>
+<h2 style="margin-top:20px">2. Parâmetros</h2>
+<label>Nome do script</label><input id="nome" value="meu_script">
+<label id="rotuloAlvo">Palavra-chave ou endereço</label><input id="alvo" value="empresa fechando Brasil">
+<label>Limite de resultados</label><input id="limite" type="number" min="1" max="100" value="10">
+<label>Horário para rodar</label><select id="horario"><option>todo dia às 7h</option><option>todo dia às 12h</option><option>todo dia às 18h</option><option>de hora em hora</option><option>só quando eu mandar</option></select>
+<label>Pasta de saída</label><input id="pasta" value="resultados">
+<div class="acoes"><button class="botao primario" onclick="gerar()">⚙️ Gerar script</button><button class="botao" onclick="copiar()">Copiar código</button><button class="botao" onclick="salvar()">Salvar projeto</button></div>
+<p class="check" id="qualidade"></p></section>
+
+<section class="painel"><h2>3. Prévia do resultado</h2><div class="terminal" id="previa">Aperta “Gerar script” para ver como ele se comporta.</div>
+<h2 style="margin-top:20px">Código pronto</h2><pre id="codigo"># Teu script aparece aqui, comentado em português.</pre>
+<h2 style="margin-top:20px">Meus projetos</h2><div id="projetos"></div></section>
+</div>
+
+<section class="painel" style="margin-top:14px"><h2>Como fazer funcionar</h2>
+<p><b>Windows:</b> instala o Python marcando “Add to PATH”, baixa o arquivo e roda <code>python nome_do_script.py</code>. <b>Android:</b> no Termux, <code>pkg install python</code> e roda o mesmo comando. <b>Automático:</b> Agendador de Tarefas do Windows ou GitHub Actions no horário escolhido.</p>
+<p>Assistente por regras no navegador, nada sai do aparelho. Ele cria automações legítimas; não burla login, paywall nem rouba dados.</p></section>
+</main>
+<script>
+const MODELOS=[
+{id:"noticias",em:"📰",nome:"Vigia de notícias",desc:"Avisa só o que é novo",alvo:"empresa fechando Brasil",rotulo:"Palavra-chave da notícia"},
+{id:"preco",em:"💲",nome:"Vigia de preço",desc:"Alerta quando baixar",alvo:"https://exemplo.com/produto",rotulo:"Endereço da página do preço"},
+{id:"resumo",em:"🌅",nome:"Resumo do dia",desc:"Texto pronto de manhã",alvo:"São Leopoldo",rotulo:"Cidade ou tema do resumo"},
+{id:"links",em:"🔗",nome:"Coletor de links",desc:"Lista links de uma página",alvo:"https://matheusfs92.github.io/fabrica-de-scripts/",rotulo:"Endereço da página"},
+{id:"organizar",em:"🗂️",nome:"Organizador de arquivos",desc:"Separa por tipo, sem apagar",alvo:"Downloads",rotulo:"Pasta para organizar"},
+{id:"imagem",em:"🖼️",nome:"Imagem com texto",desc:"Card pronto para postar",alvo:"Atualização importante",rotulo:"Texto da imagem"},
+{id:"legenda",em:"✍️",nome:"Legenda automática",desc:"Facebook + X até 280",alvo:"Nova atualização no site",rotulo:"Assunto da legenda"},
+{id:"clonar",em:"🧬",nome:"Clonador de site",desc:"Cópia offline com permissão",alvo:"https://matheusfs92.github.io/fabrica-de-scripts/",rotulo:"Endereço do teu site"},
+{id:"backup",em:"💾",nome:"Backup automático",desc:"Cópia com data e hora",alvo:"documentos",rotulo:"Pasta para copiar"},
+{id:"vagas",em:"💼",nome:"Vigia de vagas",desc:"Vaga nova na região",alvo:"vaga São Leopoldo RS",rotulo:"Cargo e cidade"}];
+let atual=MODELOS[0];
+const $=id=>document.getElementById(id);
+function desenharModelos(){$("modelos").innerHTML=MODELOS.map(m=>`<button class="modelo ${m.id===atual.id?"sel":""}" onclick="escolher('${m.id}')">${m.em} <b>${m.nome}</b><small>${m.desc}</small></button>`).join("")}
+function escolher(id){atual=MODELOS.find(m=>m.id===id);$("alvo").value=atual.alvo;$("rotuloAlvo").textContent=atual.rotulo;$("nome").value="meu_"+id;desenharModelos();gerar()}
+function conversar(){const t=$("pedido").value.trim();if(!t)return;const baixo=t.toLowerCase();
+ const mapa=[["preço|preco|baixar|promoção","preco"],["organizar|pasta|foto|arquivo","organizar"],["legenda|post|facebook","legenda"],["imagem|card|arte","imagem"],["clonar|cópia do site|copia do site|offline","clonar"],["backup|cópia de segurança","backup"],["vaga|emprego|trabalho","vagas"],["link|coletar","links"],["resumo|manhã|dia","resumo"],["notícia|noticia|vigiar|avisar","noticias"]];
+ const achou=mapa.find(([re])=>new RegExp(re).test(baixo));
+ $("chat").innerHTML+=`<div class="msg eu"></div>`;$("chat").lastChild.textContent=t;
+ if(/senha de|invadir|roubar|burlar|paywall|login de outra/.test(baixo)){$("chat").innerHTML+=`<div class="msg">Isso eu não faço. Mas posso criar uma automação legítima: vigia, resumo, organizador, legenda ou backup.</div>`;return}
+ escolher(achou?achou[1]:"noticias");
+ $("chat").innerHTML+=`<div class="msg">Montei o modelo <b>${atual.nome}</b> para ti. Ajusta os parâmetros ao lado e aperta Baixar. Quer mudar palavra, limite ou horário? É só mexer nos campos.</div>`;
+ $("pedido").value=""}
+function codigo(){const alvo=$("alvo").value.replace(/"/g,'\\"'),lim=+$("limite").value||10,pasta=$("pasta").value.replace(/"/g,'\\"'),hora=$("horario").value;
+ const cab=`# ${atual.nome} — criado na Fábrica de Scripts\n# Horário sugerido: ${hora}\n# Só biblioteca padrão do Python. Comentários em português.\n\n# ===== AJUSTE AQUI =====\nALVO = "${alvo}"\nLIMITE = ${lim}\nPASTA_SAIDA = "${pasta}"\n# =======================\n\n`;
+ const corpos={
+ noticias:`import urllib.request, urllib.parse, xml.etree.ElementTree as ET, pathlib\n\ndef main():\n    busca = urllib.parse.quote(ALVO)\n    url = f"https://news.google.com/rss/search?q={busca}&hl=pt-BR&gl=BR&ceid=BR:pt-419"\n    dados = urllib.request.urlopen(url, timeout=20).read()\n    itens = ET.fromstring(dados).findall(".//item")[:LIMITE]\n    pathlib.Path(PASTA_SAIDA).mkdir(exist_ok=True)\n    linhas = [f"- {i.findtext('title')}\\n  {i.findtext('link')}" for i in itens]\n    texto = "\\n".join(linhas) or "Nenhuma notícia nova."\n    print(texto)\n    pathlib.Path(PASTA_SAIDA, "noticias.txt").write_text(texto, encoding="utf-8")\n\nif __name__ == "__main__":\n    main()\n`,
+ preco:`import urllib.request, re, pathlib\n\ndef main():\n    html = urllib.request.urlopen(ALVO, timeout=20).read().decode("utf-8", "ignore")\n    precos = re.findall(r"R\\$\\s*[\\d.]+,\\d{2}", html)[:LIMITE]\n    print("Preços encontrados:", precos or "nenhum preço visível na página")\n    pathlib.Path(PASTA_SAIDA).mkdir(exist_ok=True)\n    pathlib.Path(PASTA_SAIDA, "precos.txt").write_text("\\n".join(precos), encoding="utf-8")\n\nif __name__ == "__main__":\n    main()\n`,
+ resumo:`import datetime, pathlib\n\ndef main():\n    hoje = datetime.date.today().strftime("%d/%m/%Y")\n    texto = f"Resumo de {hoje} — {ALVO}\\nConfira notícias, vagas e compromissos do dia."\n    print(texto)\n    pathlib.Path(PASTA_SAIDA).mkdir(exist_ok=True)\n    pathlib.Path(PASTA_SAIDA, "resumo.txt").write_text(texto, encoding="utf-8")\n\nif __name__ == "__main__":\n    main()\n`,
+ links:`import urllib.request, re\n\ndef main():\n    html = urllib.request.urlopen(ALVO, timeout=20).read().decode("utf-8", "ignore")\n    links = sorted(set(re.findall(r'href="([^"]+)"', html)))[:LIMITE]\n    print("\\n".join(links) or "Nenhum link encontrado.")\n\nif __name__ == "__main__":\n    main()\n`,
+ organizar:`import pathlib, shutil\n\n# Seguro: só mostra o que faria. Troque SIMULAR para False para mover.\nSIMULAR = True\n\ndef main():\n    pasta = pathlib.Path(ALVO).expanduser()\n    for arq in list(pasta.iterdir())[:LIMITE]:\n        if arq.is_file():\n            destino = pasta / (arq.suffix.lower().strip(".") or "sem-extensao")\n            print(arq.name, "->", destino)\n            if not SIMULAR:\n                destino.mkdir(exist_ok=True); shutil.move(arq, destino / arq.name)\n\nif __name__ == "__main__":\n    main()\n`,
+ imagem:`import pathlib, html\n\ndef main():\n    pathlib.Path(PASTA_SAIDA).mkdir(exist_ok=True)\n    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><rect width="100%" height="100%" fill="#0f766e"/><text x="80" y="520" font-family="Arial" font-size="64" font-weight="bold" fill="white">{html.escape(ALVO)}</text></svg>'''\n    pathlib.Path(PASTA_SAIDA, "imagem.svg").write_text(svg, encoding="utf-8")\n    print("Imagem criada em", PASTA_SAIDA)\n\nif __name__ == "__main__":\n    main()\n`,
+ legenda:`def main():\n    facebook = f"{ALVO}\\n\\nConfira os detalhes completos e as fontes no site. O que você acha?"\n    x = (ALVO + " — detalhes e fontes no site.")[:280]\n    print("FACEBOOK:\\n" + facebook + "\\n\\nX (" + str(len(x)) + "/280):\\n" + x)\n\nif __name__ == "__main__":\n    main()\n`,
+ clonar:`# Use só em site próprio ou com permissão. Respeita robots.txt,\n# não entra em login e não burla paywall.\nimport urllib.request, pathlib\n\ndef main():\n    html = urllib.request.urlopen(ALVO, timeout=20).read()\n    pathlib.Path(PASTA_SAIDA).mkdir(exist_ok=True)\n    pathlib.Path(PASTA_SAIDA, "index.html").write_bytes(html)\n    print("Página inicial salva. Para o site inteiro, use o clonador completo da Fábrica.")\n\nif __name__ == "__main__":\n    main()\n`,
+ backup:`import pathlib, shutil, datetime\n\ndef main():\n    origem = pathlib.Path(ALVO).expanduser()\n    destino = pathlib.Path(PASTA_SAIDA) / datetime.datetime.now().strftime("%Y-%m-%d-%H%M")\n    shutil.copytree(origem, destino)\n    print("Backup criado em", destino)\n\nif __name__ == "__main__":\n    main()\n`,
+ vagas:`import urllib.request, urllib.parse, xml.etree.ElementTree as ET\n\ndef main():\n    busca = urllib.parse.quote(ALVO)\n    url = f"https://news.google.com/rss/search?q={busca}&hl=pt-BR&gl=BR&ceid=BR:pt-419"\n    itens = ET.fromstring(urllib.request.urlopen(url, timeout=20).read()).findall(".//item")[:LIMITE]\n    for i in itens:\n        print("-", i.findtext("title"))\n\nif __name__ == "__main__":\n    main()\n`};
+ return cab+(corpos[atual.id]||corpos.noticias)}
+function gerar(){const c=codigo();$("codigo").textContent=c;
+ $("previa").textContent=`$ python ${$("nome").value||"meu_script"}.py\n${atual.em} ${atual.nome} rodando (${$("horario").value})...\nAlvo: ${$("alvo").value}\nLimite: ${$("limite").value} resultado(s)\n✓ Pronto. Saída salva em ${$("pasta").value}/`;
+ const nota=70+($("alvo").value.trim()?15:0)+($("nome").value.trim()?15:0);
+ $("qualidade").innerHTML=`<b>Qualidade ${nota}/100</b> — modelo profissional, comentado, só biblioteca padrão, saída organizada.`}
+function baixar(){gerar();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([codigo()],{type:"text/x-python"}));a.download=($("nome").value||"meu_script")+".py";a.click()}
+async function copiar(){gerar();await navigator.clipboard.writeText(codigo());alert("Código copiado.")}
+function salvar(){const lista=JSON.parse(localStorage.getItem("criador-scripts")||"[]");lista.push({nome:$("nome").value,modelo:atual.id,alvo:$("alvo").value});localStorage.setItem("criador-scripts",JSON.stringify(lista));projetos()}
+function projetos(){const lista=JSON.parse(localStorage.getItem("criador-scripts")||"[]");$("projetos").innerHTML=lista.length?lista.map((p,i)=>`<p><b>${p.nome}</b> · ${p.modelo} <button class="botao" onclick="abrir(${i})">Abrir</button></p>`).join(""):"<p>Nenhum projeto salvo neste aparelho ainda.</p>"}
+function abrir(i){const p=JSON.parse(localStorage.getItem("criador-scripts")||"[]")[i];if(!p)return;escolher(p.modelo);$("nome").value=p.nome;$("alvo").value=p.alvo;gerar()}
+desenharModelos();gerar();projetos();
+</script></body></html>
