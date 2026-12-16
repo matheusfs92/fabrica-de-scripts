@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corretor de erro JavaScript</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#0e1b2c;color:#f2f6fb;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}textarea{width:100%;min-height:140px;padding:14px;border-radius:10px;font-size:1rem}
+button{background:#f7df1e;border:0;font-weight:bold;padding:14px 22px;border-radius:999px;font-size:1.05rem;margin-top:14px;cursor:pointer}
+.cartao{background:#16283f;border-radius:14px;padding:18px;margin-top:16px}a{color:#f7df1e}</style></head>
+<body><main><p><a href="javascript.html">← Fábrica de JavaScript</a></p>
+<h1>🩹 Corretor de erro JavaScript</h1>
+<p>Cole a mensagem de erro. Explicação em português simples, por regras. Nada é executado.</p>
+<textarea id="erro" placeholder="Ex.: ReferenceError: nome is not defined"></textarea>
+<button onclick="explicar()">Explicar</button>
+<div class="cartao" id="saida">A explicação aparece aqui.</div>
+<script>
+const regras=[
+ [/is not defined/i,"Você usou um nome que não foi criado. Confira se declarou com let/const e se escreveu igualzinho."],
+ [/Unexpected token/i,"Tem um sinal fora do lugar: parêntese, chave, vírgula ou aspas. Olhe a linha indicada."],
+ [/Unexpected end of input/i,"Faltou fechar algo: parêntese ), chave } ou aspas."],
+ [/Cannot read properties of (null|undefined)/i,"Você tentou usar algo que está vazio. Confira se o elemento/variável existe antes."],
+ [/is not a function/i,"Você chamou como função algo que não é função. Confira o nome e os parênteses."],
+ [/Failed to fetch|NetworkError/i,"A internet/endereço falhou ou o site barrou (CORS). Confira o endereço e a conexão."],
+ [/Assignment to constant/i,"Você tentou mudar uma const. Use let se o valor precisa mudar."]];
+function explicar(){const t=document.getElementById("erro").value;
+ const r=regras.find(([re])=>re.test(t));
+ document.getElementById("saida").textContent=r?r[1]:"Não reconheci esse erro. Copie a última linha dele e confira o número da linha no seu código, ou use o testador.";}
+</script></main></body></html>
