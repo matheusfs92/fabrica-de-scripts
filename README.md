@@ -14,6 +14,7 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
   e clonador de sites (cópia local de site seu/com permissão, p/ offline).
 - **[aprendizado/](aprendizado/)** — trilha do zero, 10 lições curtas,
   de "o que é um script" até agendar para rodar sozinho.
+- **[emprego-no-brasil-ferramenta.html](emprego-no-brasil-ferramenta.html)** — ferramenta do Emprego no Brasil: lê o dados.json oficial e gera no navegador imagem resumo, 3 partes com lista em 30px, legendas Facebook/X/Instagram, vídeo de prévia e checklist ([guia](emprego-no-brasil-ferramenta.md)). Não posta nada.
 - **[CATALOGO-EMPREGO.md](CATALOGO-EMPREGO.md)** — os scripts que já rodam
   no projeto Emprego no Brasil, com links.
 - **[index.html](index.html)** — a página da Fábrica (GitHub Pages).
