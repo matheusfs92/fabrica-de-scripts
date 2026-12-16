@@ -23,6 +23,10 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
   preço de mercado, vaga na região, edital, conta vencendo.
 - **[corretor-erro.md](corretor-erro.md)** — erro de Python explicado em
   português simples ([página](https://matheusfs92.github.io/fabrica-de-scripts/corretor-erro.html)).
+- **[testador.md](testador.md)** — testador de script: confere a sintaxe
+  antes de rodar, sem executar o código, aponta a linha e explica em
+  português simples ([página](https://matheusfs92.github.io/fabrica-de-scripts/testador.html)
+  ou `python testador.py meu_script.py`).
 - **[meus-scripts-rodando.md](meus-scripts-rodando.md)** — onde ver se os
   scripts automáticos rodaram (GitHub Actions).
 - **[desafio-7-dias/](desafio-7-dias/)** — um mini script por dia, 10 minutos.
