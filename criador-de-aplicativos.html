@@ -143,7 +143,10 @@ limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
 <div class="linha">
 <input id="chatTexto" placeholder="Ex.: quero um app de loja com Pix e WhatsApp" aria-label="Sua mensagem para o assistente">
 <button class="botao" id="chatEnviar">Enviar</button>
+<button class="botao sec" id="chatVoz" type="button">🎙️ Falar</button>
 </div>
+<p id="vozMsg" role="status">🎙️ App por voz: toque em Falar e diga ex.: “quero um app de barbearia com agenda”. Se o navegador não tiver reconhecimento de voz, digite normalmente.</p>
+
 <div class="paleta" style="margin-top:10px">
 <button data-sugestao="Quero um app de loja com Pix e WhatsApp">🛒 Loja</button>
 <button data-sugestao="Quero um app de notícias da minha cidade">📰 Notícias</button>
@@ -152,6 +155,9 @@ limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
 <button data-sugestao="Quero um app de barbearia com agenda e WhatsApp">💈 Barbearia</button>
 <button data-sugestao="Quero um app de escola com avisos e agenda">🎓 Escola</button>
 <button data-sugestao="Como publico meu aplicativo grátis?">🚀 Como publicar</button>
+<button data-sugestao="Quero uma loja completa com carrinho, Pix e estoque">🛒 Loja completa</button>
+<button data-sugestao="Quero um app de jogo com quiz e memória">🎮 Jogo</button>
+<button data-sugestao="Quero um app de dados ao vivo do meu dados.json">📡 Dados ao vivo</button>
 </div>
 </div>
 
@@ -213,6 +219,18 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <button class="botao sec" id="renomearTela">✏️ Renomear tela</button>
 <button class="botao sec" id="apagarTela">🗑️ Apagar tela</button>
 </div>
+<div class="cartao">
+<strong>🖼️ Foto/print de referência</strong>
+<p>Envie uma foto ou print de um aplicativo que você gostou para olhar o estilo enquanto desenha. É só referência visual aqui no editor — <strong>não é IA copiando o app</strong> e a foto não vai no aplicativo baixado.</p>
+<div class="linha">
+<label class="botao sec" for="refFoto" style="text-align:center">📷 Escolher foto/print</label>
+<input id="refFoto" type="file" accept="image/*" hidden>
+<button class="botao sec" id="refRemover" type="button">Remover referência</button>
+</div>
+<label for="refOpacidade">Transparência da referência</label>
+<input id="refOpacidade" type="range" min="20" max="100" value="100">
+<img id="refImg" alt="Foto de referência do estilo desejado" style="width:100%;border-radius:14px;margin-top:10px" hidden>
+</div>
 <div class="editor">
 <div>
 <div class="cartao">
@@ -259,6 +277,12 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <label for="dadosUrl">Endereço de dados (JSON, opcional)</label>
 <input id="dadosUrl" placeholder="https://.../dados.json">
 <p>Se preencher, o bloco de dados tenta ler esse endereço; sem internet, mostra os itens do bloco.</p>
+<label for="dadosCampo">Campo do dados.json (ex.: total_empresas)</label>
+<input id="dadosCampo" placeholder="total_empresas">
+<label for="dadosIntervalo">Atualizar dados a cada (segundos)</label>
+<input id="dadosIntervalo" type="number" min="10" max="3600" step="10">
+<label class="check"><input type="checkbox" id="idiomasApp"> Vários idiomas no app (Português / English / Español)</label>
+<p>Botão de idioma traduz a interface do aplicativo gerado. O texto que você escreveu continua como está — traduza os blocos se quiser tudo nos três idiomas.</p>
 </div>
 <div class="cartao"><strong>Acesso e permissões</strong>
 <label class="check"><input type="checkbox" id="login"> Login e cadastro simulados (só neste aparelho)</label>
@@ -350,13 +374,25 @@ ele é apagado do campo ao terminar. Use token com acesso só a esse repositóri
 </div>
 <p id="msg" role="status"></p>
 
-<details><summary>Depois de baixar: Windows, celular e loja</summary>
-<p><strong>Usar já:</strong> publique os arquivos (GitHub Pages), abra o endereço
-e toque em “Instalar aplicativo” no celular e no Windows.
-<strong>Windows .exe:</strong> pasta <code>electron/</code> (mais simples) ou
-<code>tauri/</code> (mais leve) do pacote, com os comandos no README de cada uma.
-<strong>Celular/loja:</strong> pasta <code>capacitor/</code> ou PWABuilder com o
-endereço público; loja exige conta de desenvolvedor e revisão.</p></details>
+<details><summary>Depois de baixar: Windows, celular e publicar na loja</summary>
+<p><strong>Usar já, grátis:</strong> publique os arquivos (GitHub Pages), abra o endereço
+e toque em “Instalar aplicativo” no celular e no Windows. Sem loja, sem custo.</p>
+<p><strong>Windows .exe:</strong> pasta <code>electron/</code> (mais simples) ou
+<code>tauri/</code> (mais leve) do pacote, com os comandos no README de cada uma.</p>
+<p><strong>📱 Google Play (Android):</strong> gere o <code>.aab</code> com a pasta
+<code>capacitor/</code> ou pelo PWABuilder com o endereço público. Exige conta de
+desenvolvedor Google Play (taxa única de US$ 25), ficha da loja com descrição,
+ícone e capturas de tela, política de privacidade em endereço público e revisão
+do Google, que pode pedir ajustes. Conta nova de pessoa física pode precisar de
+teste fechado com testadores antes de liberar para todos — confira a regra atual
+na Play Console antes de pagar.</p>
+<p><strong>💻 Microsoft Store (Windows):</strong> gere o pacote com Electron/Tauri
+ou envie o PWA pelo PWABuilder. Exige conta de desenvolvedor Microsoft
+(taxa única, valor conforme o tipo de conta), nome reservado, descrição,
+capturas de tela e certificação da Microsoft, que também pode pedir ajustes.</p>
+<p><strong>Honesto:</strong> loja não é obrigatória. O PWA instala direto pelo
+navegador, grátis e sem revisão. Só vale pagar loja se você quer aparecer na
+busca da loja e passar mais confiança para quem não te conhece.</p></details>
 <p><a href="javascript.html">← Voltar para a Fábrica de JavaScript</a></p>
 </main>
 <script>
@@ -367,7 +403,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let uid=1;
 const bloco=(tipo,titulo,texto,extra)=>Object.assign({id:uid++,tipo,titulo:titulo||"",texto:texto||"",link:"",cor:"",tamanho:"normal",oculto:false},extra||{});
 const tela=(nome,icone,blocos)=>({nome,icone:icone||"🏠",blocos:blocos||[]});
-function base(){return{nome:"Meu Aplicativo",descricao:"Feito na Fábrica de JavaScript",tipo:"lista",idioma:"pt-BR",autor:"",versao:"1.0.0",emoji:"📱",cor:"#f7df1e",cor2:"#141a08",tema:"escuro",fonte:"Arial,Helvetica,sans-serif",navegacao:"inferior",splashAtiva:true,splashTexto:"Carregando…",splashTempo:1.2,salvar:true,busca:true,graficoTipo:"barras",dadosUrl:"",login:false,notifTitulo:"Novidade!",notifTexto:"Tem coisa nova no aplicativo.",notifMinutos:0,permissoes:[],offline:true,instalar:true,letraGrande:false,contraste:false,leitor:false,botoesGrandes:true,reduzirMovimento:false,telas:[tela("Início","🏠",[bloco("titulo","Bem-vindo",""),bloco("texto","","Edite este texto no editor."),bloco("lista","Itens","Primeiro item\nSegundo item\nTerceiro item")]),tela("Sobre","ℹ️",[bloco("texto","Sobre","Conte aqui o que o aplicativo faz.")])]};}
+function base(){return{nome:"Meu Aplicativo",descricao:"Feito na Fábrica de JavaScript",tipo:"lista",idioma:"pt-BR",autor:"",versao:"1.0.0",emoji:"📱",cor:"#f7df1e",cor2:"#141a08",tema:"escuro",fonte:"Arial,Helvetica,sans-serif",navegacao:"inferior",splashAtiva:true,splashTexto:"Carregando…",splashTempo:1.2,salvar:true,busca:true,graficoTipo:"barras",dadosUrl:"",dadosCampo:"",dadosIntervalo:60,idiomasApp:true,login:false,notifTitulo:"Novidade!",notifTexto:"Tem coisa nova no aplicativo.",notifMinutos:0,permissoes:[],offline:true,instalar:true,letraGrande:false,contraste:false,leitor:false,botoesGrandes:true,reduzirMovimento:false,telas:[tela("Início","🏠",[bloco("titulo","Bem-vindo",""),bloco("texto","","Edite este texto no editor."),bloco("lista","Itens","Primeiro item\nSegundo item\nTerceiro item")]),tela("Sobre","ℹ️",[bloco("texto","Sobre","Conte aqui o que o aplicativo faz.")])]};}
 const MODELOS=[
 {id:"lista",em:"📋",nome:"Lista / tarefas",desc:"Anotar e marcar feito",faz:s=>{s.nome="Minhas Tarefas";s.emoji="📋";s.telas=[tela("Tarefas","📋",[bloco("titulo","Minhas tarefas",""),bloco("lista","Para fazer","Comprar pão\nEstudar JavaScript\nCaminhar 20 minutos")]),tela("Feitas","✅",[bloco("texto","Feitas","Mova para cá o que terminar.")])];}},
 {id:"loja",em:"🛒",nome:"Loja",desc:"Produto, Pix e WhatsApp",faz:s=>{s.nome="Minha Loja";s.tipo="loja";s.emoji="🛒";s.permissoes=["clipboard-write"];s.telas=[tela("Produtos","🛒",[bloco("titulo","Produtos",""),bloco("produto","Produto 1","R$ 29,90"),bloco("produto","Produto 2","R$ 49,90"),bloco("pix","Pagar com Pix",""),bloco("whatsapp","Pedir no WhatsApp","")]),tela("Contato","💬",[bloco("whatsapp","Falar com a loja",""),bloco("mapa","Onde estamos","")])];}},
@@ -384,9 +420,18 @@ const MODELOS=[
 {id:"escola",em:"🎓",nome:"Escola / curso",desc:"Avisos e horários",faz:s=>{s.nome="Minha Escola";s.tipo="agenda";s.emoji="🎓";s.permissoes=["notifications"];s.telas=[tela("Avisos","📣",[bloco("card","Aviso importante","Escreva o aviso aqui."),bloco("agenda","Horários das aulas","Seg 8h\nQua 8h\nSex 8h")]),tela("Turmas","🎓",[bloco("lista","Turmas","Turma A\nTurma B\nTurma C"),bloco("whatsapp","Falar com a escola","")])];}},
 {id:"oficina",em:"🔧",nome:"Oficina / serviços",desc:"Orçamento e contato",faz:s=>{s.nome="Minha Oficina";s.tipo="formulario";s.emoji="🔧";s.cor="#ff8a3d";s.telas=[tela("Serviços","🔧",[bloco("lista","O que fazemos","Troca de óleo\nFreios\nRevisão completa"),bloco("formulario","Pedir orçamento","Nome\nTelefone\nMensagem"),bloco("whatsapp","WhatsApp da oficina","")]),tela("Local","📍",[bloco("mapa","Como chegar",""),bloco("texto","Horário","Seg a sex, 8h às 18h")])];}},
 {id:"delivery",em:"🍕",nome:"Delivery",desc:"Cardápio e pedido",faz:s=>{s.nome="Meu Delivery";s.tipo="loja";s.emoji="🍕";s.cor="#ff5252";s.permissoes=["clipboard-write"];s.telas=[tela("Cardápio","🍕",[bloco("produto","Pizza grande","R$ 49,90"),bloco("produto","Refrigerante 2L","R$ 12,00"),bloco("pix","Pagar com Pix",""),bloco("whatsapp","Fazer pedido","")]),tela("Entrega","🛵",[bloco("texto","Área de entrega","Escreva os bairros atendidos."),bloco("agenda","Horário","Todos os dias, 18h às 23h")])];}},
-{id:"chat",em:"💬",nome:"Chat",desc:"Respostas prontas",faz:s=>{s.nome="Atendimento";s.tipo="chat";s.emoji="💬";s.telas=[tela("Chat","💬",[bloco("chat","Pergunte","preço, horário ou endereço"),bloco("whatsapp","Falar com pessoa","")])];}}
+{id:"chat",em:"💬",nome:"Chat",desc:"Respostas prontas",faz:s=>{s.nome="Atendimento";s.tipo="chat";s.emoji="💬";s.telas=[tela("Chat","💬",[bloco("chat","Pergunte","preço, horário ou endereço"),bloco("whatsapp","Falar com pessoa","")])];}},
+{id:"lojacompleta",em:"🛍️",nome:"Loja completa",desc:"Carrinho, Pix, WhatsApp e estoque",faz:s=>{s.nome="Minha Loja Completa";s.tipo="loja";s.emoji="🛍️";s.permissoes=["clipboard-write"];s.telas=[tela("Loja","🛍️",[bloco("titulo","Minha Loja",""),bloco("loja","Produtos","Camiseta | 49,90 | 10\nBoné | 29,90 | 5\nCaneca | 19,90 | 20"),bloco("entrega","Entrega","Centro | 5,00\nCampina | 8,00\nOutro bairro | 12,00")]),tela("Atendimento","💬",[bloco("chatclientes","Fale com a loja","preço | Veja os produtos na primeira tela.\nentrega | Entregamos no mesmo dia.\nhorário | Seg a sex, 9h às 18h.")])];}},
+{id:"agendahorario",em:"📅",nome:"Agenda com horário",desc:"Cliente marca pelo WhatsApp",faz:s=>{s.nome="Agende seu horário";s.tipo="agenda";s.emoji="📅";s.permissoes=["notifications"];s.telas=[tela("Agendar","📅",[bloco("titulo","Agende seu horário",""),bloco("agendahorario","Escolha serviço, dia e hora","Corte\nBarba\nCorte + barba")]),tela("Local","📍",[bloco("mapa","Como chegar",""),bloco("whatsapp","WhatsApp","")])];}},
+{id:"entrega",em:"🛵",nome:"Entrega / mapa",desc:"Bairro, taxa e rota",faz:s=>{s.nome="Entrega Rápida";s.tipo="loja";s.emoji="🛵";s.telas=[tela("Pedido","🛵",[bloco("produto","Pedido 1","R$ 39,90"),bloco("entrega","Calcular entrega","Centro | 5,00\nCampina | 8,00\nFeitoria | 10,00")]),tela("Rota","📍",[bloco("mapa","Ver rota","")])];}},
+{id:"midia",em:"🎬",nome:"Vídeo e música",desc:"Galeria, player e playlist",faz:s=>{s.nome="Minha Mídia";s.emoji="🎬";s.telas=[tela("Assistir e ouvir","🎬",[bloco("midia","Vídeos e músicas",""),bloco("galeria","Fotos","")])];}},
+{id:"jogo",em:"🎮",nome:"Jogo",desc:"Quiz, memória e caça-palavra",faz:s=>{s.nome="Meu Jogo";s.emoji="🎮";s.telas=[tela("Jogar","🎮",[bloco("jogo","Vamos jogar","Quiz: Qual é a capital do Brasil? Brasília\nQuiz: Quanto é 2 + 2? 4\nMemória: sol, lua, mar, flor\nCaça: CASA, BOLA, SOL")])];}},
+{id:"dadosvivo",em:"📡",nome:"Dados ao vivo",desc:"Número do dados.json sozinho",faz:s=>{s.nome="Dados ao Vivo";s.tipo="dados";s.emoji="📡";s.dadosUrl="https://matheusfs92.github.io/emprego-no-brasil/dados.json";s.dadosCampo="total_empresas";s.telas=[tela("Painel","📡",[bloco("dadosvivo","Empresas na lista","total_empresas | 60",{link:"https://matheusfs92.github.io/emprego-no-brasil/dados.json"}),bloco("grafico","Semana","Seg 12\nTer 19\nQua 15\nQui 22")])];}},
+{id:"assinatura",em:"⭐",nome:"Assinatura mensal",desc:"Planos e pagamento",faz:s=>{s.nome="Clube de Assinantes";s.emoji="⭐";s.permissoes=["clipboard-write"];s.telas=[tela("Planos","⭐",[bloco("assinatura","Escolha seu plano","Básico | 9,90 | Acesso ao conteúdo\nCompleto | 19,90 | Tudo + suporte no WhatsApp")]),tela("Conta","👤",[bloco("texto","Minha assinatura","Depois de pagar, envie o comprovante no WhatsApp.")])];}},
+{id:"atendimento",em:"🤝",nome:"Atendimento",desc:"Respostas prontas e WhatsApp",faz:s=>{s.nome="Atendimento";s.tipo="chat";s.emoji="🤝";s.telas=[tela("Atendimento","🤝",[bloco("chatclientes","Como posso ajudar?","preço | Consulte a tabela no aplicativo.\nhorário | Seg a sex, 9h às 18h.\nendereço | Veja o mapa na outra tela."),bloco("whatsapp","Falar com pessoa","")]),tela("Local","📍",[bloco("mapa","Onde estamos","")])];}}
+
 ];
-const TIPOS_BLOCO=[["titulo","🔠 Título"],["texto","📝 Texto"],["imagem","🖼️ Imagem"],["botao","🔘 Botão"],["card","🃏 Cartão"],["lista","📋 Lista"],["produto","🛒 Produto"],["numero","🔢 Número grande"],["grafico","📊 Gráfico"],["galeria","🖼️ Galeria"],["video","▶️ Vídeo"],["mapa","📍 Mapa"],["formulario","📝 Formulário"],["agenda","🗓️ Agenda"],["contagem","⏳ Contagem"],["whatsapp","💬 WhatsApp"],["pix","💠 Pix"],["calculadora","🧮 Calculadora"],["chat","💬 Chat"],["banco","🗄️ Banco de dados"],["notificacao","🔔 Notificação"]];
+const TIPOS_BLOCO=[["titulo","🔠 Título"],["texto","📝 Texto"],["imagem","🖼️ Imagem"],["botao","🔘 Botão"],["card","🃏 Cartão"],["lista","📋 Lista"],["produto","🛒 Produto"],["numero","🔢 Número grande"],["grafico","📊 Gráfico"],["galeria","🖼️ Galeria"],["video","▶️ Vídeo"],["mapa","📍 Mapa"],["formulario","📝 Formulário"],["agenda","🗓️ Agenda"],["contagem","⏳ Contagem"],["whatsapp","💬 WhatsApp"],["pix","💠 Pix"],["calculadora","🧮 Calculadora"],["chat","💬 Chat"],["banco","🗄️ Banco de dados"],["notificacao","🔔 Notificação"],["loja","🛍️ Loja completa"],["agendahorario","📅 Agenda com horário"],["entrega","🛵 Entrega / mapa"],["midia","🎬 Vídeo e música"],["jogo","🎮 Jogo"],["dadosvivo","📡 Dados ao vivo"],["assinatura","⭐ Assinatura mensal"],["chatclientes","🤝 Chat com clientes"]];
 let estado=base(), telaAtual=0, blocoSel=null, historico=[], futuro=[];
 function registrar(){historico.push(JSON.stringify(estado));if(historico.length>80)historico.shift();futuro=[];botoesHistorico();}
 function botoesHistorico(){$("desfazer").disabled=!historico.length;$("refazer").disabled=!futuro.length;}
@@ -395,14 +440,14 @@ function refazer(){if(!futuro.length)return;historico.push(JSON.stringify(estado
 $("desfazer").onclick=desfazer;$("refazer").onclick=refazer;
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();desfazer();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();refazer();}});
 function camposParaEstado(){
-  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl","notifTitulo","notifTexto"].forEach(k=>estado[k]=$(k).value);
-  estado.splashTempo=parseFloat($("splashTempo").value)||0;estado.notifMinutos=parseFloat($("notifMinutos").value)||0;
-  ["splashAtiva","salvar","busca","login","offline","instalar","letraGrande","contraste","leitor","botoesGrandes","reduzirMovimento"].forEach(k=>estado[k]=$(k).checked);
+  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl","dadosCampo","notifTitulo","notifTexto"].forEach(k=>estado[k]=$(k).value);
+  estado.splashTempo=parseFloat($("splashTempo").value)||0;estado.notifMinutos=parseFloat($("notifMinutos").value)||0;estado.dadosIntervalo=Math.max(10,parseFloat($("dadosIntervalo").value)||60);
+  ["splashAtiva","salvar","busca","login","idiomasApp","idiomasApp","offline","instalar","letraGrande","contraste","leitor","botoesGrandes","reduzirMovimento"].forEach(k=>estado[k]=$(k).checked);
   estado.permissoes=[...document.querySelectorAll(".permissao:checked")].map(c=>c.value);
 }
 function estadoParaCampos(){
   ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl","notifTitulo","notifTexto"].forEach(k=>$(k).value=estado[k]??"");
-  $("splashTempo").value=estado.splashTempo??1.2;$("notifMinutos").value=estado.notifMinutos??0;
+  $("splashTempo").value=estado.splashTempo??1.2;$("notifMinutos").value=estado.notifMinutos??0;$("dadosIntervalo").value=estado.dadosIntervalo??60;
   ["splashAtiva","salvar","busca","login","offline","instalar","letraGrande","contraste","leitor","botoesGrandes","reduzirMovimento"].forEach(k=>$(k).checked=!!estado[k]);
   document.querySelectorAll(".permissao").forEach(c=>c.checked=(estado.permissoes||[]).includes(c.value));
 }
@@ -414,7 +459,7 @@ function desenharModelos(){
 }
 function desenharPaleta(){
   $("paleta").innerHTML=TIPOS_BLOCO.map(([t,n])=>'<button data-add="'+t+'">'+n+"</button>").join("");
-  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{registrar();const t=b.dataset.add;const novo=bloco(t,TIPOS_BLOCO.find(x=>x[0]===t)[1].replace(/^\S+\s/,""),t==="lista"?"Item 1\nItem 2":t==="grafico"?"Seg 10\nTer 16\nQua 12":t==="banco"?"Nome\nTelefone\nPreço":t==="notificacao"?"Tem novidade no aplicativo!":"");estado.telas[telaAtual].blocos.push(novo);blocoSel=novo.id;sincronizar();});
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{registrar();const t=b.dataset.add;const novo=bloco(t,TIPOS_BLOCO.find(x=>x[0]===t)[1].replace(/^\S+\s/,""),t==="lista"?"Item 1\nItem 2":t==="grafico"?"Seg 10\nTer 16\nQua 12":t==="banco"?"Nome\nTelefone\nPreço":t==="notificacao"?"Tem novidade no aplicativo!":t==="loja"?"Produto 1 | 29,90 | 10\nProduto 2 | 49,90 | 5":t==="agendahorario"?"Serviço 1\nServiço 2":t==="entrega"?"Centro | 5,00\nOutro bairro | 10,00":t==="jogo"?"Quiz: Quanto é 2 + 2? 4\nMemória: sol, lua, mar, flor\nCaça: CASA, BOLA, SOL":t==="dadosvivo"?"total | 60":t==="assinatura"?"Básico | 9,90 | Acesso ao conteúdo\nCompleto | 19,90 | Tudo incluído":t==="chatclientes"?"preço | Consulte no aplicativo.\nhorário | Seg a sex, 9h às 18h.":"");estado.telas[telaAtual].blocos.push(novo);blocoSel=novo.id;sincronizar();});
 }
 function desenharTelas(){
   $("abasTelas").innerHTML=estado.telas.map((t,i)=>'<button class="aba'+(i===telaAtual?" ativa":"")+'" data-tela="'+i+'">'+esc(t.icone)+" "+esc(t.nome)+"</button>").join("");
@@ -514,6 +559,56 @@ function blocoHtml(p,b){
       +'<button class="btn bancoExportar" style="background:'+esc(cor)+'">⬇️ Exportar dados</button>'
       +"<p>Registros salvos só neste aparelho, sem servidor.</p></div>";break;}
     case "notificacao": corpo='<div class="card"><h3>🔔 '+esc(b.titulo||"Avisos")+"</h3><p>"+esc(b.texto||"Tem novidade no aplicativo!")+'</p><button class="btn notifBtn" data-titulo="'+esc(b.titulo||"Novidade!")+'" data-texto="'+esc(b.texto||"Tem novidade no aplicativo!")+'" style="background:'+esc(cor)+'">Ativar e testar aviso</button><p>Com o app fechado, aviso push precisa de servidor.</p></div>';break;
+
+    case "loja": {const prods=itens.map(l=>{const a=l.split("|").map(x=>x.trim());return{nome:a[0]||"Produto",preco:parseFloat((a[1]||"0").replace(/[^\d,.-]/g,"").replace(",","."))||0,estoque:parseInt(a[2])||0};});
+      const partes=String(b.link||"").split("|").map(x=>x.trim());
+      corpo="<h3>🛍️ "+esc(b.titulo||"Loja")+'</h3><div class="loja" data-produtos="'+esc(JSON.stringify(prods))+'" data-wa="'+esc((partes[0]||"").replace(/\D/g,""))+'" data-pix="'+esc(partes[1]||"")+'">'
+      +prods.map((pr,i)=>'<article class="card"><h3>'+esc(pr.nome)+'</h3><p><strong>R$ '+pr.preco.toFixed(2).replace(".",",")+'</strong> · estoque: <span class="estoque" data-i="'+i+'">'+pr.estoque+'</span></p><button class="btn addCarrinho" data-i="'+i+'" style="background:'+esc(cor)+'">Adicionar ao carrinho</button></article>').join("")
+      +'<div class="card"><h3>🧺 Carrinho</h3><div class="carrinhoItens"><p>Carrinho vazio.</p></div><p><strong>Total: <span class="carrinhoTotal">R$ 0,00</span></strong></p>'
+      +'<button class="btn fecharPedido" style="background:'+esc(cor)+'">Enviar pedido no WhatsApp</button> '
+      +'<button class="btn pixLoja" style="background:'+esc(cor)+'">💠 Copiar chave Pix</button>'
+      +"<p>Estoque controlado neste aparelho. Coloque no link do bloco: número do WhatsApp | chave Pix.</p></div></div>";break;}
+    case "agendahorario": {const num=(b.link||"").replace(/\D/g,"");
+      corpo="<h3>📅 "+esc(b.titulo||"Agende seu horário")+'</h3><div class="agendar" data-wa="'+esc(num)+'">'
+      +'<label>Serviço<select class="agServico">'+(itens.length?itens:["Serviço"]).map(i=>"<option>"+esc(i)+"</option>").join("")+"</select></label>"
+      +'<label>Seu nome<input class="agNome"></label><label>Dia<input class="agDia" type="date"></label>'
+      +'<label>Hora<input class="agHora" type="time"></label>'
+      +'<button class="btn agEnviar" style="background:'+esc(cor)+'">Confirmar pelo WhatsApp</button>'
+      +"<p>Coloque o número do WhatsApp no link do bloco. O horário só confirma quando a pessoa responder.</p></div>";break;}
+    case "entrega": {const bairros=itens.map(l=>{const a=l.split("|").map(x=>x.trim());return{nome:a[0]||"Bairro",taxa:parseFloat((a[1]||"0").replace(/[^\d,.-]/g,"").replace(",","."))||0};});
+      const num=(b.link||"").replace(/\D/g,"");
+      corpo="<h3>🛵 "+esc(b.titulo||"Entrega")+'</h3><div class="entrega" data-bairros="'+esc(JSON.stringify(bairros))+'" data-wa="'+esc(num)+'">'
+      +'<label>Bairro<select class="entBairro">'+bairros.map((x,i)=>'<option value="'+i+'">'+esc(x.nome)+" — R$ "+x.taxa.toFixed(2).replace(".",",")+"</option>").join("")+"</select></label>"
+      +'<label>Endereço completo<input class="entEndereco" placeholder="Rua, número, complemento"></label>'
+      +'<label>Valor do pedido (R$)<input class="entValor" type="number" min="0" step="0.01" value="0"></label>'
+      +'<p><strong>Total com entrega: <span class="entTotal">R$ 0,00</span></strong></p>'
+      +'<button class="btn entRota" style="background:'+esc(cor)+'">📍 Ver rota no mapa</button> '
+      +'<button class="btn entWhats" style="background:'+esc(cor)+'">Enviar pelo WhatsApp</button></div>';break;}
+    case "midia": corpo="<h3>🎬 "+esc(b.titulo||"Vídeo e música")+'</h3><div class="midia"><div class="midiaPalco"></div><div class="midiaLista">'
+      +itens.map((u,i)=>'<button class="btn midiaItem" data-url="'+esc(u)+'" style="background:'+esc(cor)+'">'+(i+1)+". "+esc(u.split("/").pop().slice(0,42)||u)+"</button>").join("")
+      +"</div>"+(itens.length?"":"<p>Coloque um link por linha no texto do bloco: YouTube, .mp3, .mp4 ou imagem.</p>")+"</div>";break;
+    case "jogo": {const quiz=[],memoria=[],caca=[];
+      itens.forEach(l=>{const m=l.match(/^Quiz:\s*(.+?)\?\s*(.+)$/i);if(m)quiz.push({p:m[1]+"?",r:m[2].trim()});
+        else if(/^Mem[óo]ria:/i.test(l))memoria.push(...l.replace(/^Mem[óo]ria:\s*/i,"").split(",").map(x=>x.trim()).filter(Boolean));
+        else if(/^Ca[çc]a:/i.test(l))caca.push(...l.replace(/^Ca[çc]a:\s*/i,"").split(",").map(x=>x.trim().toUpperCase()).filter(Boolean));});
+      corpo="<h3>🎮 "+esc(b.titulo||"Jogo")+'</h3><div class="jogo" data-quiz="'+esc(JSON.stringify(quiz))+'" data-memoria="'+esc(JSON.stringify(memoria))+'" data-caca="'+esc(JSON.stringify(caca))+'">'
+      +'<div class="card"><h3>❓ Quiz</h3><p class="quizPergunta"></p><label>Sua resposta<input class="quizResp"></label><button class="btn quizBtn" style="background:'+esc(cor)+'">Responder</button> <button class="btn quizProxima" style="background:'+esc(cor)+'">Próxima</button><p class="quizMsg"></p></div>'
+      +'<div class="card"><h3>🧠 Jogo da memória</h3><div class="memoriaGrade" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><p class="memoriaMsg">Toque em duas cartas iguais.</p></div>'
+      +'<div class="card"><h3>🔎 Caça-palavra</h3><pre class="cacaGrade" style="font-size:1.15em;letter-spacing:.35em;overflow:auto"></pre><p>Ache: '+esc(caca.join(", "))+'</p><label>Palavra achada<input class="cacaResp"></label><button class="btn cacaBtn" style="background:'+esc(cor)+'">Conferir</button><p class="cacaMsg"></p></div></div>';break;}
+    case "dadosvivo": {const a=String(b.texto||"").split("|").map(x=>x.trim());
+      corpo='<div class="card dadosVivo" data-url="'+esc(b.link||p.dadosUrl||"")+'" data-campo="'+esc(a[0]||p.dadosCampo||"")+'" data-segundos="'+esc(a[1]||p.dadosIntervalo||60)+'" style="text-align:center"><div class="dadosValor" style="font-size:3em;font-weight:bold;color:'+esc(cor)+'">…</div><p>'+esc(b.titulo||"Dados ao vivo")+'</p><p class="dadosHora">Buscando dados…</p><button class="btn dadosAtualizar" style="background:'+esc(cor)+'">Atualizar agora</button></div>';break;}
+    case "assinatura": {const planos=itens.map(l=>{const a=l.split("|").map(x=>x.trim());return{nome:a[0]||"Plano",preco:a[1]||"",beneficio:a[2]||""};});
+      const partes=String(b.link||"").split("|").map(x=>x.trim());
+      corpo="<h3>⭐ "+esc(b.titulo||"Assinatura mensal")+'</h3><div class="assinatura" data-wa="'+esc((partes[0]||"").replace(/\D/g,""))+'" data-pix="'+esc(partes[1]||"")+'">'
+      +planos.map(pl=>'<article class="card"><h3>'+esc(pl.nome)+'</h3><p><strong>R$ '+esc(pl.preco)+'/mês</strong></p><p>'+esc(pl.beneficio)+'</p><button class="btn assinar" data-plano="'+esc(pl.nome+" — R$ "+pl.preco+"/mês")+'" style="background:'+esc(cor)+'">Assinar</button></article>').join("")
+      +'<p class="assinaturaMsg"></p><p>Pagamento e liberação de verdade precisam de servidor/serviço de pagamento. Aqui o botão prepara o pedido e o Pix/WhatsApp. Link do bloco: WhatsApp | chave Pix.</p></div>';break;}
+    case "chatclientes": {const respostas=itens.map(l=>{const a=l.split("|").map(x=>x.trim());return{palavra:(a[0]||"").toLowerCase(),resposta:a[1]||""};}).filter(x=>x.palavra);
+      const num=(b.link||"").replace(/\D/g,"");
+      corpo="<h3>🤝 "+esc(b.titulo||"Atendimento")+'</h3><div class="chatclientes" data-respostas="'+esc(JSON.stringify(respostas))+'" data-wa="'+esc(num)+'">'
+      +'<div class="card chatLog">Olá! Toque numa pergunta ou escreva a sua.</div>'
+      +respostas.map(r=>'<button class="btn chatRapida" data-q="'+esc(r.palavra)+'" style="background:'+esc(cor)+'">'+esc(r.palavra)+"</button>").join(" ")
+      +'<label>Sua mensagem<input class="chatIn"></label><button class="btn chatBtn2" style="background:'+esc(cor)+'">Enviar</button> '
+      +'<button class="btn chatWhats" style="background:'+esc(cor)+'">💬 Falar com pessoa</button></div>';break;}
     default: corpo=(b.titulo?"<h3>"+esc(b.titulo)+"</h3>":"")+"<p>"+esc(b.texto).replace(/\n/g,"<br>")+"</p>";
   }
   return '<div class="bloco" style="font-size:'+tam+'">'+corpo+"</div>";
@@ -548,10 +643,21 @@ function gerarApp(p){
   :p.graficoTipo==="pizza"?"const total=dados.reduce((s,d)=>s+d.valor,0)||1;let ang=-Math.PI/2;const cores=['"+p.cor+"','#4da3ff','#9be15d','#ff8a80','#c792ea','#ffd54f'];dados.forEach((d,i)=>{const fat=d.valor/total*Math.PI*2;c.beginPath();c.moveTo(320,160);c.arc(320,160,130,ang,ang+fat);c.fillStyle=cores[i%cores.length];c.fill();ang+=fat;c.fillStyle='#111';c.fillText(d.rotulo.slice(0,14),20,30+i*22);});"
   :"dados.forEach((d,i)=>{const h=(d.valor/max)*240;c.fillStyle='"+p.cor+"';c.fillRect(30+i*90,280-h,56,h);c.fillStyle='#111';c.fillText(d.rotulo.slice(0,10),30+i*90,308);});",
   "});",
-  p.dadosUrl?"fetch("+JSON.stringify(p.dadosUrl)+").then(r=>r.json()).then(d=>{const el=document.getElementById('dadosExternos');if(el)el.textContent=JSON.stringify(d).slice(0,600);}).catch(()=>{});":"",
+  p.dadosUrl?"const buscarDados=()=>fetch("+JSON.stringify(p.dadosUrl)+").then(r=>r.json()).then(d=>{let v=d;for(const parte of "+JSON.stringify(p.dadosCampo||"")+".split('.').filter(Boolean))v=v?.[parte];const el=document.getElementById('dadosExternos');if(el)el.textContent=(v===undefined?JSON.stringify(d).slice(0,600):String(v))+'\\nAtualizado às '+new Date().toLocaleTimeString();}).catch(()=>{});buscarDados();setInterval(buscarDados,"+Math.round(Math.max(10,p.dadosIntervalo||60)*1000)+");":"",
+
+  "const moeda=v=>'R$ '+v.toFixed(2).replace('.',',');",
+  "document.querySelectorAll('.loja').forEach(loja=>{const prods=JSON.parse(loja.dataset.produtos||'[]');const chave='app-estoque-'+location.pathname;let estoque;try{estoque=JSON.parse(localStorage.getItem(chave))||prods.map(p=>p.estoque);}catch(e){estoque=prods.map(p=>p.estoque);}const carrinho={};const desenhar=()=>{let total=0;const linhas=Object.entries(carrinho).filter(([,q])=>q>0).map(([i,q])=>{total+=prods[i].preco*q;return prods[i].nome+' x'+q+' = '+moeda(prods[i].preco*q);});loja.querySelector('.carrinhoItens').innerHTML=linhas.length?linhas.map(l=>'<p>'+l+'</p>').join(''):'<p>Carrinho vazio.</p>';loja.querySelector('.carrinhoTotal').textContent=moeda(total);loja.querySelectorAll('.estoque').forEach(el=>el.textContent=estoque[el.dataset.i]);return{total,linhas};};desenhar();loja.querySelectorAll('.addCarrinho').forEach(b=>b.onclick=()=>{const i=b.dataset.i;if((carrinho[i]||0)>=estoque[i]){alert('Sem estoque deste produto.');return;}carrinho[i]=(carrinho[i]||0)+1;desenhar();});loja.querySelector('.pixLoja').onclick=()=>{if(!loja.dataset.pix){alert('Coloque a chave Pix no link do bloco, depois do WhatsApp e da barra |.');return;}navigator.clipboard&&navigator.clipboard.writeText(loja.dataset.pix).then(()=>alert('Chave Pix copiada!'));};loja.querySelector('.fecharPedido').onclick=()=>{const r=desenhar();if(!r.linhas.length){alert('Carrinho vazio.');return;}Object.entries(carrinho).forEach(([i,q])=>estoque[i]=Math.max(0,estoque[i]-q));localStorage.setItem(chave,JSON.stringify(estoque));const texto='Pedido:\\n'+r.linhas.join('\\n')+'\\nTotal: '+moeda(r.total);if(loja.dataset.wa)open('https://wa.me/'+loja.dataset.wa+'?text='+encodeURIComponent(texto),'_blank');else alert(texto);Object.keys(carrinho).forEach(k=>delete carrinho[k]);desenhar();};});",
+  "document.querySelectorAll('.agendar').forEach(box=>{box.querySelector('.agEnviar').onclick=()=>{const texto='Olá! Quero agendar: '+box.querySelector('.agServico').value+' no dia '+box.querySelector('.agDia').value+' às '+box.querySelector('.agHora').value+'. Meu nome: '+box.querySelector('.agNome').value;if(box.dataset.wa)open('https://wa.me/'+box.dataset.wa+'?text='+encodeURIComponent(texto),'_blank');else alert(texto);};});",
+  "document.querySelectorAll('.entrega').forEach(box=>{const bairros=JSON.parse(box.dataset.bairros||'[]');const calc=()=>{const taxa=bairros[box.querySelector('.entBairro').value]?.taxa||0;const valor=parseFloat(box.querySelector('.entValor').value)||0;box.querySelector('.entTotal').textContent=moeda(valor+taxa);return{taxa,valor};};box.querySelectorAll('select,input').forEach(el=>el.oninput=calc);calc();box.querySelector('.entRota').onclick=()=>open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(box.querySelector('.entEndereco').value),'_blank');box.querySelector('.entWhats').onclick=()=>{const r=calc();const texto='Entrega para '+box.querySelector('.entEndereco').value+' ('+(bairros[box.querySelector('.entBairro').value]?.nome||'')+'). Pedido '+moeda(r.valor)+' + taxa '+moeda(r.taxa)+' = '+moeda(r.valor+r.taxa);if(box.dataset.wa)open('https://wa.me/'+box.dataset.wa+'?text='+encodeURIComponent(texto),'_blank');else alert(texto);};});",
+  "document.querySelectorAll('.midia').forEach(box=>{const palco=box.querySelector('.midiaPalco');const tocar=url=>{const yt=url.match(/(?:youtube\\.com\\/watch\\?v=|youtu\\.be\\/|youtube\\.com\\/shorts\\/)([\\w-]{6,})/);if(yt)palco.innerHTML='<div class=\"video\"><iframe src=\"https://www.youtube.com/embed/'+yt[1]+'\" allowfullscreen title=\"Vídeo\"></iframe></div>';else if(/\\.mp3($|\\?)/i.test(url))palco.innerHTML='<audio controls autoplay style=\"width:100%\" src=\"'+url+'\"></audio>';else if(/\\.mp4($|\\?)/i.test(url))palco.innerHTML='<video controls autoplay style=\"width:100%;border-radius:12px\" src=\"'+url+'\"></video>';else palco.innerHTML='<img src=\"'+url+'\" alt=\"\" style=\"width:100%;border-radius:12px\">';};box.querySelectorAll('.midiaItem').forEach(b=>b.onclick=()=>tocar(b.dataset.url));const primeiro=box.querySelector('.midiaItem');if(primeiro)tocar(primeiro.dataset.url);});",
+  "document.querySelectorAll('.jogo').forEach(box=>{const quiz=JSON.parse(box.dataset.quiz||'[]');let qi=0;const mostrarQuiz=()=>{box.querySelector('.quizPergunta').textContent=quiz.length?quiz[qi%quiz.length].p:'Sem perguntas.';box.querySelector('.quizMsg').textContent=quiz.length?'Pergunta '+((qi%quiz.length)+1)+' de '+quiz.length:'';};mostrarQuiz();box.querySelector('.quizBtn').onclick=()=>{if(!quiz.length)return;const ok=box.querySelector('.quizResp').value.trim().toLowerCase()===quiz[qi%quiz.length].r.toLowerCase();box.querySelector('.quizMsg').textContent=ok?'✅ Acertou!':'❌ Não foi dessa vez. Resposta: '+quiz[qi%quiz.length].r;};box.querySelector('.quizProxima').onclick=()=>{qi++;box.querySelector('.quizResp').value='';mostrarQuiz();};const palavras=JSON.parse(box.dataset.memoria||'[]');const cartas=[...palavras,...palavras].sort(()=>Math.random()-.5);let aberta=null,achadas=0;const grade=box.querySelector('.memoriaGrade');cartas.forEach(palavra=>{const b=document.createElement('button');b.className='btn';b.textContent='?';b.onclick=()=>{if(b.disabled||b===aberta)return;b.textContent=palavra;if(!aberta){aberta=b;return;}if(aberta.textContent===palavra){aberta.disabled=b.disabled=true;achadas++;box.querySelector('.memoriaMsg').textContent=achadas===palavras.length?'🎉 Você achou todos os pares!':'Par achado: '+achadas+' de '+palavras.length;}else{const a=aberta;setTimeout(()=>{a.textContent='?';b.textContent='?';},700);}aberta=null;};grade.appendChild(b);});const caca=JSON.parse(box.dataset.caca||'[]');const letras='ABCDEFGHIJKLMNOPQRSTUVWXYZ';const linhasGrade=caca.map(p=>{let l=p;while(l.length<10)l+=letras[Math.floor(Math.random()*26)];return l.slice(0,10);});box.querySelector('.cacaGrade').textContent=linhasGrade.join('\\n');const achadasCaca=new Set();box.querySelector('.cacaBtn').onclick=()=>{const v=box.querySelector('.cacaResp').value.trim().toUpperCase();if(caca.includes(v)){achadasCaca.add(v);box.querySelector('.cacaMsg').textContent='✅ Achou '+v+' ('+achadasCaca.size+' de '+caca.length+')';}else box.querySelector('.cacaMsg').textContent='Essa não está na lista.';};});",
+  "document.querySelectorAll('.dadosVivo').forEach(box=>{const buscar=async()=>{if(!box.dataset.url){box.querySelector('.dadosHora').textContent='Coloque o endereço do dados.json no link do bloco.';return;}try{const d=await(await fetch(box.dataset.url)).json();let v=d;for(const parte of box.dataset.campo.split('.'))v=v?.[parte];box.querySelector('.dadosValor').textContent=v??'—';box.querySelector('.dadosHora').textContent='Atualizado às '+new Date().toLocaleTimeString();}catch(e){box.querySelector('.dadosHora').textContent='Sem internet ou endereço inválido. Tentando de novo…';}};buscar();setInterval(buscar,Math.max(10,+box.dataset.segundos||60)*1000);box.querySelector('.dadosAtualizar').onclick=buscar;});",
+  "document.querySelectorAll('.assinatura').forEach(box=>{box.querySelectorAll('.assinar').forEach(b=>b.onclick=()=>{const texto='Quero assinar o plano '+b.dataset.plano;box.querySelector('.assinaturaMsg').textContent='Plano escolhido: '+b.dataset.plano+'. Pague no Pix e envie o comprovante.';if(box.dataset.pix&&navigator.clipboard)navigator.clipboard.writeText(box.dataset.pix);if(box.dataset.wa)open('https://wa.me/'+box.dataset.wa+'?text='+encodeURIComponent(texto),'_blank');});});",
+  "document.querySelectorAll('.chatclientes').forEach(box=>{const respostas=JSON.parse(box.dataset.respostas||'[]');const log=box.querySelector('.chatLog');const responder=q=>{const p=document.createElement('p');p.textContent='Você: '+q;log.appendChild(p);const achada=respostas.find(r=>q.toLowerCase().includes(r.palavra));const r=document.createElement('p');r.textContent='App: '+(achada?achada.resposta:'Recebi! Para falar com uma pessoa, toque no botão do WhatsApp.');log.appendChild(r);};box.querySelectorAll('.chatRapida').forEach(b=>b.onclick=()=>responder(b.dataset.q));box.querySelector('.chatBtn2').onclick=()=>{const inp=box.querySelector('.chatIn');if(inp.value.trim()){responder(inp.value.trim());inp.value='';}};box.querySelector('.chatWhats').onclick=()=>{if(box.dataset.wa)open('https://wa.me/'+box.dataset.wa,'_blank');else alert('Coloque o número do WhatsApp no link do bloco.');};});",
   "const avisar=(titulo,texto)=>{if('Notification' in window&&Notification.permission==='granted')new Notification(titulo,{body:texto});else alert(titulo+'\\n'+texto);};document.querySelectorAll('.notifBtn').forEach(b=>b.onclick=async()=>{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission();avisar(b.dataset.titulo,b.dataset.texto);});",
   p.notifMinutos>0?"setTimeout(()=>avisar("+JSON.stringify(p.notifTitulo||"Novidade!")+","+JSON.stringify(p.notifTexto||"") +"),"+Math.round(p.notifMinutos*60000)+");":"",
   "document.querySelectorAll('.permissao').forEach(b=>b.onclick=async()=>{const nome=b.dataset.perm;try{if(nome==='notifications'){b.textContent='Notificações: '+await Notification.requestPermission();}else if(nome==='camera'||nome==='microphone'){const s=await navigator.mediaDevices.getUserMedia(nome==='camera'?{video:true}:{audio:true});s.getTracks().forEach(t=>t.stop());b.textContent=nome+': permitido';}else if(nome==='geolocation'){navigator.geolocation.getCurrentPosition(()=>b.textContent='Localização: permitida',()=>b.textContent='Localização: negada');}else{b.textContent=nome+': ok';}}catch(e){b.textContent=nome+': negado';}});",
+  p.idiomasApp!==false?"const TRAD={pt:{instalar:'📲 Instalar aplicativo',ouvir:'🔊 Ouvir a tela'},en:{instalar:'📲 Install app',ouvir:'🔊 Listen to screen'},es:{instalar:'📲 Instalar aplicación',ouvir:'🔊 Escuchar pantalla'}};const trocarIdioma=l=>{document.documentElement.lang=l;localStorage.setItem('app-idioma',l);document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TRAD[l][el.dataset.i18n];if(t)el.textContent=t;});};document.querySelectorAll('.idiomaBtn').forEach(b=>b.onclick=()=>trocarIdioma(b.dataset.idioma));trocarIdioma(localStorage.getItem('app-idioma')||'pt');":"",
   p.leitor?"const ouvir=document.getElementById('ouvirBtn');if(ouvir)ouvir.onclick=()=>speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('main').innerText));":"",
   "let promptInstalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;const b=document.getElementById('instalarBtn');if(b)b.hidden=false;});const ib=document.getElementById('instalarBtn');if(ib)ib.onclick=()=>promptInstalar&&promptInstalar.prompt();",
   p.offline?"if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');":""
@@ -573,8 +679,9 @@ function gerarApp(p){
   +navCss+"\n#splash{position:fixed;inset:0;background:"+p.cor2+";color:"+texto+";display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;font-size:1.4em}\n</style>\n</head>\n<body>\n"
   +(p.splashAtiva?'<div id="splash"><div style="font-size:4em">'+esc(p.emoji)+"</div><strong>"+esc(p.nome)+"</strong><p>"+esc(p.splashTexto)+"</p></div>\n":"")
   +"<header><h1>"+esc(p.emoji)+" "+esc(p.nome)+"</h1><p>"+esc(p.descricao)+"</p>"
-  +(p.instalar?'<button class="btn" id="instalarBtn" hidden>📲 Instalar aplicativo</button>':"")
-  +(p.leitor?'<button class="btn" id="ouvirBtn">🔊 Ouvir a tela</button>':"")
+  +(p.idiomasApp!==false?'<div><button class="btn idiomaBtn" data-idioma="pt">Português</button><button class="btn idiomaBtn" data-idioma="en">English</button><button class="btn idiomaBtn" data-idioma="es">Español</button></div>':"")
+  +(p.instalar?'<button class="btn" id="instalarBtn" hidden data-i18n="instalar">📲 Instalar aplicativo</button>':"")
+  +(p.leitor?'<button class="btn" id="ouvirBtn" data-i18n="ouvir">🔊 Ouvir a tela</button>':"")
   +permBtns+"</header>\n"
   +(p.login?'<div id="loginBox" class="card" style="margin:16px"><h2>Entrar</h2><p>Login simulado: guarda só neste aparelho, não é segurança de verdade. Conta de verdade precisa de servidor.</p><form id="loginForm"><label>Nome<input id="loginNome" required></label><label>Senha<input type="password"></label><button class="btn">Entrar</button></form></div>\n<div id="cadastroBox" class="card" style="margin:16px"><h2>Cadastrar</h2><form id="cadastroForm"><label>Nome<input id="cadNome" required></label><label>E-mail<input id="cadEmail" type="email" required></label><label>Senha<input type="password" required></label><button class="btn">Cadastrar e entrar</button></form></div>\n<div id="sairBox" class="card" style="margin:16px" hidden><p>Olá, <strong id="usuarioNome"></strong>!</p><button class="btn" id="sairBtn">Sair</button></div>\n':"")
   +"<main>\n"+secoes+(p.dadosUrl?'\n<pre id="dadosExternos"></pre>':"")+"\n</main>\n<nav>"+nav+"</nav>\n<script>\n"+js+"\n<\/script>\n</body>\n</html>\n";
@@ -601,7 +708,9 @@ function qualidade(p){
     ["Salvar dados ou banco de dados no aparelho",!!p.salvar||blocos.some(b=>b.tipo==="banco")],
     ["Contato rápido (WhatsApp, Pix ou formulário)",blocos.some(b=>["whatsapp","pix","formulario"].includes(b.tipo))],
     ["WhatsApp/Pix com link ou chave preenchidos",blocos.filter(b=>["whatsapp","pix"].includes(b.tipo)).every(b=>!!b.link)],
-    ["Sem bloco de imagem/vídeo/mapa sem link",blocos.filter(b=>["imagem","video","mapa"].includes(b.tipo)).every(b=>!!b.link)]
+    ["Sem bloco de imagem/vídeo/mapa sem link",blocos.filter(b=>["imagem","video","mapa"].includes(b.tipo)).every(b=>!!b.link)],
+    ["Vários idiomas ligados ou idioma único escolhido",p.idiomasApp!==false||!!p.idioma],
+    ["Loja/agenda/entrega com WhatsApp no link do bloco",blocos.filter(b=>["loja","agendahorario","entrega","chatclientes"].includes(b.tipo)).every(b=>/\d{10,}/.test(b.link||""))]
   ];
   const nota=Math.round(itens.filter(i=>i[1]).length/itens.length*100);
   return{nota,itens};
@@ -672,7 +781,7 @@ function responderChat(msgOriginal){
   for(const [nomeCor,hex] of Object.entries(cores)){
     if(msg.includes(nomeCor)){registrar();estado.cor=hex;sincronizar();falar("Assistente","Cor principal trocada para "+nomeCor+". Olhe a prévia.");return;}
   }
-  const adicionar={pix:["pix","Pagar com Pix",""],whatsapp:["whatsapp","WhatsApp",""],formulario:["formulario","Formulário","Nome\nMensagem"],grafico:["grafico","Gráfico","Seg 10\nTer 16\nQua 12"],notificacao:["notificacao","Avisos","Tem novidade no aplicativo!"],banco:["banco","Banco de dados","Nome\nTelefone\nPreço"],video:["video","Vídeo",""],galeria:["galeria","Galeria",""]};
+  const adicionar={loja:["loja","Produtos","Produto 1 | 29,90 | 10"],jogo:["jogo","Vamos jogar","Quiz: Quanto é 2 + 2? 4\nMemória: sol, lua, mar, flor\nCaça: CASA, BOLA, SOL"],assinatura:["assinatura","Planos","Básico | 9,90 | Acesso"],pix:["pix","Pagar com Pix",""],whatsapp:["whatsapp","WhatsApp",""],formulario:["formulario","Formulário","Nome\nMensagem"],grafico:["grafico","Gráfico","Seg 10\nTer 16\nQua 12"],notificacao:["notificacao","Avisos","Tem novidade no aplicativo!"],banco:["banco","Banco de dados","Nome\nTelefone\nPreço"],video:["video","Vídeo",""],galeria:["galeria","Galeria",""]};
   for(const [palavra,[tipo,titulo,texto]] of Object.entries(adicionar)){
     if(msg.includes(palavra)&&(msg.includes("coloca")||msg.includes("adiciona")||msg.includes("poe"))){
       registrar();estado.telas[telaAtual].blocos.push(bloco(tipo,titulo,texto));
@@ -683,6 +792,14 @@ function responderChat(msgOriginal){
   if(/login|cadastro/.test(msg)){registrar();estado.login=true;sincronizar();falar("Assistente","Login e cadastro simulados ligados. Aviso honesto: guarda só neste aparelho, conta de verdade precisa de servidor.");return;}
   if(/letra grande|acessib|contraste|ouvir/.test(msg)){registrar();estado.letraGrande=true;estado.contraste=true;estado.leitor=true;estado.botoesGrandes=true;sincronizar();falar("Assistente","Acessibilidade ligada: letra grande, alto contraste, botões grandes e botão Ouvir a tela.");return;}
   const mapa=[
+    [/loja completa|carrinho|estoque/,"lojacompleta","loja completa com carrinho, Pix, WhatsApp e estoque"],
+    [/agendar|agenda com horario|marcar horario/,"agendahorario","agenda com horário pelo WhatsApp"],
+    [/entrega|taxa.*bairro|rota/,"entrega","entrega com taxa por bairro e rota"],
+    [/video|musica|playlist|galeria/,"midia","vídeo e música com playlist"],
+    [/jogo|quiz|memoria|caca-palavra/,"jogo","jogo com quiz, memória e caça-palavra"],
+    [/dados ao vivo|dados\.json|atualizar sozinho/,"dadosvivo","dados ao vivo do dados.json"],
+    [/assinatura|plano mensal|mensalidade/,"assinatura","assinatura mensal com planos"],
+    [/atendimento|respostas prontas|chat com cliente/,"atendimento","atendimento com respostas prontas"],
     [/barbearia|salao|cabelo|barba/,"barbearia","barbearia com agenda e WhatsApp"],
     [/escola|curso|aula|turma/,"escola","escola com avisos e horários"],
     [/oficina|servico|conserto|mecanico/,"oficina","oficina com orçamento e WhatsApp"],
@@ -726,6 +843,24 @@ function enviarChat(texto){
 $("chatEnviar").onclick=()=>enviarChat();
 $("chatTexto").addEventListener("keydown",e=>{if(e.key==="Enter")enviarChat();});
 document.querySelectorAll("[data-sugestao]").forEach(b=>b.onclick=()=>enviarChat(b.dataset.sugestao));
+$("chatVoz").onclick=()=>{
+  const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Rec){$("vozMsg").textContent="Este navegador não tem reconhecimento de voz. Digite sua ideia na caixa acima que funciona igual.";$("chatTexto").focus();return;}
+  const rec=new Rec();rec.lang="pt-BR";rec.interimResults=false;
+  $("vozMsg").textContent="🎙️ Ouvindo… fale agora: ex.: “quero um app de barbearia com agenda”.";
+  rec.onresult=e=>{const texto=e.results[0][0].transcript;$("vozMsg").textContent="Você falou: “"+texto+"”";enviarChat(texto);};
+  rec.onerror=()=>{$("vozMsg").textContent="Não consegui ouvir. Confira a permissão do microfone ou digite sua ideia.";};
+  rec.onend=()=>{if($("vozMsg").textContent.startsWith("🎙️ Ouvindo"))$("vozMsg").textContent="🎙️ Toque em Falar para falar de novo, ou digite.";};
+  try{rec.start();}catch(e){$("vozMsg").textContent="Não consegui ligar o microfone. Digite sua ideia.";}
+};
+$("refFoto").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const leitor=new FileReader();
+  leitor.onload=()=>{const img=$("refImg");img.src=leitor.result;img.hidden=false;img.style.opacity=$("refOpacidade").value/100;$("msg").textContent="Referência colocada. Desenhe os blocos olhando o estilo — a foto não vai no aplicativo baixado.";};
+  leitor.readAsDataURL(f);e.target.value="";
+};
+$("refOpacidade").oninput=e=>{$("refImg").style.opacity=e.target.value/100;};
+$("refRemover").onclick=()=>{const img=$("refImg");img.hidden=true;img.removeAttribute("src");};
 falar("Assistente","Olá! Me conte o aplicativo que você imagina, do seu jeito. Eu pergunto, sugiro ideias e já monto os parâmetros para você ajustar. Ex.: “quero um app de loja com Pix e WhatsApp”.");
 
 /* ---------- Arquivos do pacote ---------- */
@@ -753,7 +888,7 @@ async function gerarArquivos(p){
     +"self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting())));\n"
     +"self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\n"
     +"self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const copia=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,copia));return resp;}).catch(()=>caches.match('index.html'))));});\n";
-  const readme="# "+p.emoji+" "+p.nome+"\n\n"+p.descricao+"\n\nVersão "+p.versao+(p.autor?" · "+p.autor:"")+"\n\nAplicativo web instalável (PWA) feito no Criador de Aplicativos Profissional da Fábrica de JavaScript.\n\n## Usar já\n\nPublique estes arquivos numa hospedagem grátis (GitHub Pages), abra o endereço no celular ou no Windows e toque em **Instalar aplicativo**.\n\n## Pastas\n\n- `electron/` — programa de Windows com Electron\n- `tauri/` — programa de Windows leve com Tauri\n- `capacitor/` — aplicativo Android/iOS com Capacitor\n- `projeto.json` — abra de novo no Criador para continuar editando\n\n## Limites honestos\n\nLogin simulado não é segurança. Notificação com o app fechado e formulário que guarda mensagens precisam de servidor. Dados salvos ficam no aparelho de quem usa.\n\n## IA local (Ollama), caminho separado\n\nPara conversar com IA sem limite de uso no seu notebook: instale o Ollama (ollama.com), baixe um modelo que caiba na memória (ex.: `ollama run qwen3.5:4b` num notebook de 8 GB) e use localmente. Isso é separado deste aplicativo e não manda dados para a nuvem.\n";
+  const readme="# "+p.emoji+" "+p.nome+"\n\n"+p.descricao+"\n\nVersão "+p.versao+(p.autor?" · "+p.autor:"")+"\n\nAplicativo web instalável (PWA) feito no Criador de Aplicativos Profissional da Fábrica de JavaScript.\n\n## Usar já\n\nPublique estes arquivos numa hospedagem grátis (GitHub Pages), abra o endereço no celular ou no Windows e toque em **Instalar aplicativo**.\n\n## Pastas\n\n- `electron/` — programa de Windows com Electron\n- `tauri/` — programa de Windows leve com Tauri\n- `capacitor/` — aplicativo Android/iOS com Capacitor\n- `projeto.json` — abra de novo no Criador para continuar editando\n\n## Limites honestos\n\nLogin simulado não é segurança. Notificação com o app fechado e formulário que guarda mensagens precisam de servidor. Dados salvos ficam no aparelho de quem usa.\n\n## Publicar na loja\n\nGoogle Play: conta de desenvolvedor (taxa única de US$ 25), .aab via Capacitor/PWABuilder, ficha, política de privacidade pública e revisão; conta nova pode precisar de teste fechado. Microsoft Store: conta de desenvolvedor (taxa única conforme o tipo), pacote Electron/Tauri ou PWA, nome reservado, capturas e certificação. Loja não é obrigatória: o PWA instala direto pelo navegador, grátis e sem revisão.\n\n## IA local (Ollama), caminho separado\n\nPara conversar com IA sem limite de uso no seu notebook: instale o Ollama (ollama.com), baixe um modelo que caiba na memória (ex.: `ollama run qwen3.5:4b` num notebook de 8 GB) e use localmente. Isso é separado deste aplicativo e não manda dados para a nuvem.\n";
   const electronMain="const {app,BrowserWindow}=require('electron');\nconst path=require('path');\nfunction criarJanela(){const janela=new BrowserWindow({width:1100,height:800,autoHideMenuBar:true,webPreferences:{contextIsolation:true,nodeIntegration:false}});janela.loadFile(path.join(__dirname,'..','index.html'));}\napp.whenReady().then(criarJanela);\napp.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit();});\n";
   const electronPkg=JSON.stringify({name:slug(p.nome),version:p.versao,description:p.descricao,main:"main.js",scripts:{start:"electron .",dist:"electron-builder"},devDependencies:{electron:"^31.0.0","electron-builder":"^24.13.0"},build:{appId:"br.fabrica."+slug(p.nome).replace(/-/g,""),productName:p.nome,win:{target:"nsis"}}},null,2)+"\n";
   const tauriConf=JSON.stringify({$schema:"https://schema.tauri.app/config/2",productName:p.nome,version:p.versao,identifier:"br.fabrica."+slug(p.nome).replace(/-/g,""),build:{frontendDist:".."},app:{windows:[{title:p.nome,width:1100,height:800}]},bundle:{active:true,targets:"all"}},null,2)+"\n";
