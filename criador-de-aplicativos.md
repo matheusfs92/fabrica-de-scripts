@@ -43,3 +43,27 @@ sendo por regras.
 - Notificação com o app fechado e formulário que guarda mensagens precisam
   de servidor.
 - Projeto salvo fica naquele navegador; exporte o `.json`/`.zip` para guardar.
+
+## As 12 ideias (16/12/2026)
+
+1. **Começar conversando** — a conversa monta a primeira tela e aceita ajustes
+   ("coloca banco de dados", "troca o nome para…", cor, letra grande).
+2. **Modelos por profissão** — 16 modelos, com busca: loja, restaurante,
+   barbearia/salão, escola/curso, oficina/serviços, delivery, igreja,
+   currículo, memorial, notícias, agenda e mais.
+3. **Desenhar arrastando** — arrastar com mouse ou dedo (alça ⠿), camadas,
+   grade de encaixe, desfazer/refazer.
+4. **Prévia** — celular, tablet, Windows e lado a lado.
+5. **Banco de dados fácil** — bloco 🗄️ com campos próprios: cadastrar,
+   buscar, apagar e exportar registros, salvos no aparelho sem servidor.
+6. **Login e cadastro** simulados no aparelho, com sair — conta de verdade
+   precisa de servidor.
+7. **Notificação** — bloco 🔔, testar agora e aviso agendado com o app
+   aberto; push com app fechado precisa de servidor.
+8. **Publicar um toque** — cria o repositório público se não existir, liga o
+   GitHub Pages e envia os arquivos; token digitado na hora, nunca guardado.
+9. **Ícone e abertura** — prévia do ícone, baixar PNG 512, splash configurável.
+10. **Meus aplicativos** — cartões com continuar, baixar app, duplicar e apagar.
+11. **Teste de qualidade** — nota, checklist expandido e dica do que melhorar.
+12. **Acessibilidade** — no app gerado e nesta página: letra grande, alto
+    contraste, botões grandes e ouvir a tela/página.
