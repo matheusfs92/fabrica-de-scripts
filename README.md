@@ -23,6 +23,10 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
   preço de mercado, vaga na região, edital, conta vencendo.
 - **[corretor-erro.md](corretor-erro.md)** — erro de Python explicado em
   português simples ([página](https://matheusfs92.github.io/fabrica-de-scripts/corretor-erro.html)).
+- **[guiado.md](guiado.md)** — meu primeiro script guiado: assistente
+  passo a passo, uma pergunta por vez, monta o script pronto para
+  baixar ([página](https://matheusfs92.github.io/fabrica-de-scripts/guiado.html)
+  ou `python guiado.py` no terminal).
 - **[testador.md](testador.md)** — testador de script: confere a sintaxe
   antes de rodar, sem executar o código, aponta a linha e explica em
   português simples ([página](https://matheusfs92.github.io/fabrica-de-scripts/testador.html)
@@ -73,6 +77,7 @@ python modelos/organizador_arquivos.py
 python modelos/gerador_imagem_texto.py
 python modelos/legenda_automatica.py
 python modelos/clonador_sites.py --teste
+python guiado.py --teste
 ```
 
 O organizador **não move nada** sem `--mover`. Comece sempre sem.
