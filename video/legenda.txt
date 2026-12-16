@@ -1,0 +1,8 @@
+🎬 Como fazer um script funcionar, do zero — sem palavra difícil
+
+Script é uma receita que o computador segue sozinho. Neste vídeo: instalar o Python, baixar um modelo pronto da Fábrica de Scripts, ajustar, rodar, corrigir erro e agendar para rodar todo dia. Tem versão para Windows e para celular Android com Termux.
+
+Modelos prontos e trilha do zero, de graça:
+matheusfs92.github.io/fabrica-de-scripts
+
+Você já tentou automatizar alguma coisa? Conta aqui 👇
