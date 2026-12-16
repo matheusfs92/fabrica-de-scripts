@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicionário de JavaScript — Fábrica de Scripts</title>
+<style>
+:root{--fundo:#0e1b2c;--cartao:#16283f;--texto:#f2f6fb;--suave:#b9c9dc;--destaque:#ffb020}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+main{max-width:900px;margin:0 auto;padding:24px 18px 56px}h1{font-size:2rem}
+p{color:var(--suave);font-size:1.05rem}a{color:var(--destaque)}
+#busca,#categoria{width:100%;font-size:1.15rem;padding:14px;border-radius:12px;border:2px solid var(--destaque);margin:10px 0}
+.filtro,.copiar{background:var(--cartao);color:var(--texto);border:1px solid var(--suave);border-radius:999px;padding:10px 16px;margin:4px;font-size:1rem;min-height:44px;cursor:pointer}
+.filtro.ativo{background:var(--destaque);color:#1a1200;font-weight:bold}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px}
+.cartao{background:var(--cartao);border-radius:14px;padding:18px}.cartao h3{margin:.1em 0;overflow-wrap:anywhere}
+.cat{color:var(--destaque);font-weight:bold;margin:.2em 0}pre{background:#0a141f;padding:12px;border-radius:10px;overflow-x:auto;font-size:.98rem;white-space:pre-wrap}
+code{background:#0a141f;padding:2px 7px;border-radius:6px}
+.saida code{color:#9fe8a9;white-space:pre-wrap}.oculto{display:none}
+.botao{display:inline-block;background:var(--destaque);color:#1a1200;font-weight:bold;padding:12px 20px;border-radius:999px;text-decoration:none;margin:6px 6px 0 0}
+</style></head><body><main>
+<p><a href="index.html">← Fábrica de Scripts</a></p>
+<h1>📒 Dicionário de JavaScript</h1>
+<p>Igual ao <a href="dicionario.html">dicionário de Python</a>, só que de JavaScript — a linguagem das páginas de site.
+Você não precisa decorar código. Procure pelo que quer fazer — <strong>“clique no botão”</strong>,
+<strong>“mostrar na tela”</strong>, <strong>“preço”</strong> — copie o exemplo e troque os valores.</p>
+<p>São <strong>119 comandos de uso comum</strong> em três camadas:
+<strong>Essencial</strong> (40) para começar, <strong>Intermediário</strong> (55) para o dia a dia e
+<strong>Avançado</strong> (24) para quando precisar. É a referência completa do uso comum,
+não cada função rara. Os exemplos que rodam fora da página foram executados no teste com Node;
+os de página (DOM) mostram o que acontece no navegador.</p>
+<a class="botao" href="dicionario.html">📖 Dicionário de Python</a>
+<input id="busca" type="search" placeholder="Buscar comando ou o que quer fazer…" aria-label="Buscar no dicionário de JavaScript">
+<div><button type="button" class="filtro camada ativo" data-camada="">Todas as camadas</button><button type="button" class="filtro camada" data-camada="Essencial">Essencial</button><button type="button" class="filtro camada" data-camada="Intermediário">Intermediário</button><button type="button" class="filtro camada" data-camada="Avançado">Avançado</button></div>
+<select id="categoria" aria-label="Categoria"><option value="">Todas as categorias</option><option value="Começar">Começar</option><option value="Guardar">Guardar</option><option value="Texto">Texto</option><option value="Número">Número</option><option value="Decidir">Decidir</option><option value="Repetir">Repetir</option><option value="Função">Função</option><option value="Lista">Lista</option><option value="Objeto">Objeto</option><option value="Matemática">Matemática</option><option value="JSON">JSON</option><option value="Data e hora">Data e hora</option><option value="Erros">Erros</option><option value="Internet">Internet</option><option value="Página (DOM)">Página (DOM)</option><option value="Módulos">Módulos</option></select>
+<p id="contagem"></p>
+<div class="grade" id="grade"><article class="cartao" data-camada="Essencial" data-cat="Começar" data-busca="console.log() essencial comecar mostra texto ou valor no console. ver resultado e conferir o script. mostrar tela exibir imprimir">
+<h3><code>console.log()</code></h3><p class="cat">Essencial · Começar</p>
+<p>Mostra texto ou valor no console.</p><p><strong>Quando usar:</strong> Ver resultado e conferir o script.</p>
+<pre>console.log(&quot;Oi, Matheus!&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Oi, Matheus!</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Começar" data-busca="// comentario essencial comecar linha ignorada, para explicar. deixar recado no codigo. recado explicar">
+<h3><code>// comentário</code></h3><p class="cat">Essencial · Começar</p>
+<p>Linha ignorada, para explicar.</p><p><strong>Quando usar:</strong> Deixar recado no código.</p>
+<pre>// recado
+console.log(&quot;rodou&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>rodou</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="let essencial guardar guarda valor que pode mudar. preco, contador, nome que muda. variavel guardar mudar">
+<h3><code>let</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Guarda valor que pode mudar.</p><p><strong>Quando usar:</strong> Preço, contador, nome que muda.</p>
+<pre>let preco = 10;
+preco = 12;
+console.log(preco);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>12</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="const essencial guardar guarda valor que nao muda. limite, endereco, nome fixo. variavel fixo constante">
+<h3><code>const</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Guarda valor que não muda.</p><p><strong>Quando usar:</strong> Limite, endereço, nome fixo.</p>
+<pre>const limite = 100;
+console.log(limite);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>100</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="typeof essencial guardar diz o tipo do valor. descobrir se e texto, numero ou outro. tipo texto numero">
+<h3><code>typeof</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Diz o tipo do valor.</p><p><strong>Quando usar:</strong> Descobrir se é texto, número ou outro.</p>
+<pre>console.log(typeof &quot;oi&quot;);
+console.log(typeof 42);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>string
+number</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca="string (texto) essencial texto texto entre aspas. nome, mensagem, titulo. texto palavra">
+<h3><code>string (texto)</code></h3><p class="cat">Essencial · Texto</p>
+<p>Texto entre aspas.</p><p><strong>Quando usar:</strong> Nome, mensagem, título.</p>
+<pre>const nome = &quot;Matheus&quot;;
+console.log(nome);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Matheus</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="number (numero) essencial numero numero, inteiro ou com decimal. preco, idade, quantidade. numero preco decimal">
+<h3><code>number (número)</code></h3><p class="cat">Essencial · Número</p>
+<p>Número, inteiro ou com decimal.</p><p><strong>Quando usar:</strong> Preço, idade, quantidade.</p>
+<pre>const preco = 9.90;
+console.log(preco);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>9.9</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Guardar" data-busca="boolean (true/false) essencial guardar verdadeiro ou falso. sim ou nao, ligado ou desligado. verdadeiro falso sim nao">
+<h3><code>boolean (true/false)</code></h3><p class="cat">Essencial · Guardar</p>
+<p>Verdadeiro ou falso.</p><p><strong>Quando usar:</strong> Sim ou não, ligado ou desligado.</p>
+<pre>const ligado = true;
+console.log(ligado);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Guardar" data-busca="null intermediario guardar valor vazio de proposito. ainda nao tem valor. vazio nada">
+<h3><code>null</code></h3><p class="cat">Intermediário · Guardar</p>
+<p>Valor vazio de propósito.</p><p><strong>Quando usar:</strong> Ainda não tem valor.</p>
+<pre>let foto = null;
+console.log(foto);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>null</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Guardar" data-busca="undefined intermediario guardar valor ainda nao definido. descobrir o que faltou preencher. indefinido faltou">
+<h3><code>undefined</code></h3><p class="cat">Intermediário · Guardar</p>
+<p>Valor ainda não definido.</p><p><strong>Quando usar:</strong> Descobrir o que faltou preencher.</p>
+<pre>let nome;
+console.log(nome);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>undefined</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca="template string `...${}` essencial texto monta texto com valor dentro. mensagem com nome ou preco. texto montar juntar crase">
+<h3><code>template string `...${}`</code></h3><p class="cat">Essencial · Texto</p>
+<p>Monta texto com valor dentro.</p><p><strong>Quando usar:</strong> Mensagem com nome ou preço.</p>
+<pre>const nome = &quot;Matheus&quot;;
+console.log(`Oi, ${nome}!`);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Oi, Matheus!</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="+ - * / % essencial numero contas basicas e resto da divisao. somar, tirar desconto, resto. somar conta resto">
+<h3><code>+ - * / %</code></h3><p class="cat">Essencial · Número</p>
+<p>Contas básicas e resto da divisão.</p><p><strong>Quando usar:</strong> Somar, tirar desconto, resto.</p>
+<pre>console.log(10 + 5);
+console.log(10 % 3);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>15
+1</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="++ e -- essencial numero soma 1 ou tira 1. contador. contador somar um">
+<h3><code>++ e --</code></h3><p class="cat">Essencial · Número</p>
+<p>Soma 1 ou tira 1.</p><p><strong>Quando usar:</strong> Contador.</p>
+<pre>let n = 1;
+n++;
+console.log(n);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>2</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="+= intermediario numero soma e guarda no mesmo lugar. total acumulando. acumular somar total">
+<h3><code>+=</code></h3><p class="cat">Intermediário · Número</p>
+<p>Soma e guarda no mesmo lugar.</p><p><strong>Quando usar:</strong> Total acumulando.</p>
+<pre>let total = 10;
+total += 5;
+console.log(total);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>15</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="=== e !== essencial decidir compara se e igual ou diferente. conferir valor certo. igual diferente comparar">
+<h3><code>=== e !==</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Compara se é igual ou diferente.</p><p><strong>Quando usar:</strong> Conferir valor certo.</p>
+<pre>console.log(10 === 10);
+console.log(10 !== 5);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true
+true</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="&gt; &lt; &gt;= &lt;= essencial decidir compara maior ou menor. preco passou do limite? maior menor limite preco">
+<h3><code>&gt; &lt; &gt;= &lt;=</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Compara maior ou menor.</p><p><strong>Quando usar:</strong> Preço passou do limite?</p>
+<pre>console.log(12 &gt; 10);
+console.log(5 &lt;= 5);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true
+true</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="&amp;&amp; (e) essencial decidir as duas condicoes precisam ser verdade. preco baixo e tem estoque. e condicao duas">
+<h3><code>&amp;&amp; (e)</code></h3><p class="cat">Essencial · Decidir</p>
+<p>As duas condições precisam ser verdade.</p><p><strong>Quando usar:</strong> Preço baixo E tem estoque.</p>
+<pre>console.log(true &amp;&amp; false);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>false</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="|| (ou) essencial decidir basta uma condicao ser verdade. sabado ou domingo. ou condicao">
+<h3><code>|| (ou)</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Basta uma condição ser verdade.</p><p><strong>Quando usar:</strong> Sábado OU domingo.</p>
+<pre>console.log(true || false);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Decidir" data-busca="! (nao) intermediario decidir inverte verdadeiro e falso. se nao estiver ligado. nao inverter">
+<h3><code>! (não)</code></h3><p class="cat">Intermediário · Decidir</p>
+<p>Inverte verdadeiro e falso.</p><p><strong>Quando usar:</strong> Se NÃO estiver ligado.</p>
+<pre>console.log(!true);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>false</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="if / else essencial decidir se for verdade faz uma coisa, senao outra. avisar se passou do limite. se entao senao decidir">
+<h3><code>if / else</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Se for verdade faz uma coisa, senão outra.</p><p><strong>Quando usar:</strong> Avisar se passou do limite.</p>
+<pre>const preco = 12;
+if (preco &gt; 10) {
+  console.log(&quot;caro&quot;);
+} else {
+  console.log(&quot;ok&quot;);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>caro</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Decidir" data-busca="else if essencial decidir testa outra condicao no meio. varios niveis de preco. se senao nivel">
+<h3><code>else if</code></h3><p class="cat">Essencial · Decidir</p>
+<p>Testa outra condição no meio.</p><p><strong>Quando usar:</strong> Vários níveis de preço.</p>
+<pre>const nota = 7;
+if (nota &gt;= 9) console.log(&quot;ótimo&quot;);
+else if (nota &gt;= 6) console.log(&quot;passou&quot;);
+else console.log(&quot;reprovou&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>passou</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Decidir" data-busca="operador ? : intermediario decidir decisao curta em uma linha. escolher texto rapido. decisao curta">
+<h3><code>operador ? :</code></h3><p class="cat">Intermediário · Decidir</p>
+<p>Decisão curta em uma linha.</p><p><strong>Quando usar:</strong> Escolher texto rápido.</p>
+<pre>const idade = 20;
+console.log(idade &gt;= 18 ? &quot;maior&quot; : &quot;menor&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>maior</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Decidir" data-busca="switch intermediario decidir escolhe entre varios casos. dia da semana, menu. escolher caso menu">
+<h3><code>switch</code></h3><p class="cat">Intermediário · Decidir</p>
+<p>Escolhe entre vários casos.</p><p><strong>Quando usar:</strong> Dia da semana, menu.</p>
+<pre>const dia = 2;
+switch (dia) {
+  case 1: console.log(&quot;segunda&quot;); break;
+  case 2: console.log(&quot;terça&quot;); break;
+  default: console.log(&quot;outro&quot;);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>terça</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Repetir" data-busca="for essencial repetir repete contando. fazer 5 vezes, passar na lista. repetir contar vezes">
+<h3><code>for</code></h3><p class="cat">Essencial · Repetir</p>
+<p>Repete contando.</p><p><strong>Quando usar:</strong> Fazer 5 vezes, passar na lista.</p>
+<pre>for (let i = 1; i &lt;= 3; i++) {
+  console.log(i);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>1
+2
+3</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Repetir" data-busca="while essencial repetir repete enquanto for verdade. ate acabar ou chegar no limite. repetir enquanto">
+<h3><code>while</code></h3><p class="cat">Essencial · Repetir</p>
+<p>Repete enquanto for verdade.</p><p><strong>Quando usar:</strong> Até acabar ou chegar no limite.</p>
+<pre>let n = 1;
+while (n &lt;= 3) {
+  console.log(n);
+  n++;
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>1
+2
+3</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Repetir" data-busca="for...of essencial repetir passa item por item da lista. mostrar cada nome ou preco. lista cada item repetir">
+<h3><code>for...of</code></h3><p class="cat">Essencial · Repetir</p>
+<p>Passa item por item da lista.</p><p><strong>Quando usar:</strong> Mostrar cada nome ou preço.</p>
+<pre>const nomes = [&quot;Ana&quot;, &quot;Bia&quot;];
+for (const nome of nomes) console.log(nome);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Ana
+Bia</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Repetir" data-busca="for...in intermediario repetir passa pelas chaves do objeto. ver cada campo da ficha. objeto chave ficha">
+<h3><code>for...in</code></h3><p class="cat">Intermediário · Repetir</p>
+<p>Passa pelas chaves do objeto.</p><p><strong>Quando usar:</strong> Ver cada campo da ficha.</p>
+<pre>const pessoa = { nome: &quot;Matheus&quot;, cidade: &quot;São Leopoldo&quot; };
+for (const chave in pessoa) console.log(chave);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>nome
+cidade</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Repetir" data-busca="break intermediario repetir para a repeticao na hora. achou o que queria, para. parar repetir achou">
+<h3><code>break</code></h3><p class="cat">Intermediário · Repetir</p>
+<p>Para a repetição na hora.</p><p><strong>Quando usar:</strong> Achou o que queria, para.</p>
+<pre>for (let i = 1; i &lt;= 9; i++) {
+  if (i === 3) break;
+  console.log(i);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>1
+2</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Repetir" data-busca="continue intermediario repetir pula esta volta e segue. ignorar um item. pular item repetir">
+<h3><code>continue</code></h3><p class="cat">Intermediário · Repetir</p>
+<p>Pula esta volta e segue.</p><p><strong>Quando usar:</strong> Ignorar um item.</p>
+<pre>for (let i = 1; i &lt;= 3; i++) {
+  if (i === 2) continue;
+  console.log(i);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>1
+3</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Função" data-busca="function essencial funcao bloco com nome que faz uma tarefa. reaproveitar a mesma conta. funcao tarefa reaproveitar">
+<h3><code>function</code></h3><p class="cat">Essencial · Função</p>
+<p>Bloco com nome que faz uma tarefa.</p><p><strong>Quando usar:</strong> Reaproveitar a mesma conta.</p>
+<pre>function dobro(n) {
+  return n * 2;
+}
+console.log(dobro(5));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>10</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Função" data-busca="return essencial funcao devolve o resultado da funcao. usar o valor calculado. devolver resultado">
+<h3><code>return</code></h3><p class="cat">Essencial · Função</p>
+<p>Devolve o resultado da função.</p><p><strong>Quando usar:</strong> Usar o valor calculado.</p>
+<pre>function soma(a, b) {
+  return a + b;
+}
+console.log(soma(2, 3));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>5</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Função" data-busca="arrow function =&gt; intermediario funcao funcao curta com seta. conta rapida, lista transformada. funcao curta seta">
+<h3><code>arrow function =&gt;</code></h3><p class="cat">Intermediário · Função</p>
+<p>Função curta com seta.</p><p><strong>Quando usar:</strong> Conta rápida, lista transformada.</p>
+<pre>const dobro = (n) =&gt; n * 2;
+console.log(dobro(4));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>8</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Função" data-busca="parametro padrao intermediario funcao valor usado se ninguem passar. nome padrao na saudacao. padrao parametro">
+<h3><code>parâmetro padrão</code></h3><p class="cat">Intermediário · Função</p>
+<p>Valor usado se ninguém passar.</p><p><strong>Quando usar:</strong> Nome padrão na saudação.</p>
+<pre>function oi(nome = &quot;amigo&quot;) {
+  return &quot;Oi, &quot; + nome;
+}
+console.log(oi());</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Oi, amigo</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca="array [ ] (lista) essencial lista lista de valores em ordem. nomes, precos, links. lista valores">
+<h3><code>array [ ] (lista)</code></h3><p class="cat">Essencial · Lista</p>
+<p>Lista de valores em ordem.</p><p><strong>Quando usar:</strong> Nomes, preços, links.</p>
+<pre>const precos = [10, 20, 30];
+console.log(precos);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 10, 20, 30 ]</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca="lista[0] essencial lista pega item pela posicao, comecando no 0. primeiro item da lista. primeiro item posicao">
+<h3><code>lista[0]</code></h3><p class="cat">Essencial · Lista</p>
+<p>Pega item pela posição, começando no 0.</p><p><strong>Quando usar:</strong> Primeiro item da lista.</p>
+<pre>const nomes = [&quot;Ana&quot;, &quot;Bia&quot;];
+console.log(nomes[0]);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Ana</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca=".length essencial lista quantos itens ou letras tem. contar itens ou tamanho do texto. quantos tamanho contar">
+<h3><code>.length</code></h3><p class="cat">Essencial · Lista</p>
+<p>Quantos itens ou letras tem.</p><p><strong>Quando usar:</strong> Contar itens ou tamanho do texto.</p>
+<pre>console.log([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;].length);
+console.log(&quot;Matheus&quot;.length);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>3
+7</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca=".push() essencial lista coloca item no fim da lista. adicionar nome ou preco. adicionar lista fim">
+<h3><code>.push()</code></h3><p class="cat">Essencial · Lista</p>
+<p>Coloca item no fim da lista.</p><p><strong>Quando usar:</strong> Adicionar nome ou preço.</p>
+<pre>const nomes = [&quot;Ana&quot;];
+nomes.push(&quot;Bia&quot;);
+console.log(nomes);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ &#x27;Ana&#x27;, &#x27;Bia&#x27; ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".pop() intermediario lista tira o ultimo item. remover o ultimo. tirar ultimo lista">
+<h3><code>.pop()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Tira o último item.</p><p><strong>Quando usar:</strong> Remover o último.</p>
+<pre>const nomes = [&quot;Ana&quot;, &quot;Bia&quot;];
+console.log(nomes.pop());
+console.log(nomes);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Bia
+[ &#x27;Ana&#x27; ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".shift() / .unshift() intermediario lista tira ou coloca no comeco da lista. fila de atendimento. fila comeco lista">
+<h3><code>.shift() / .unshift()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Tira ou coloca no começo da lista.</p><p><strong>Quando usar:</strong> Fila de atendimento.</p>
+<pre>const fila = [&quot;Ana&quot;, &quot;Bia&quot;];
+console.log(fila.shift());
+fila.unshift(&quot;Caio&quot;);
+console.log(fila);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Ana
+[ &#x27;Caio&#x27;, &#x27;Bia&#x27; ]</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca=".includes() essencial lista diz se o item esta na lista ou texto. conferir se ja tem. contem esta lista texto">
+<h3><code>.includes()</code></h3><p class="cat">Essencial · Lista</p>
+<p>Diz se o item está na lista ou texto.</p><p><strong>Quando usar:</strong> Conferir se já tem.</p>
+<pre>console.log([&quot;Ana&quot;, &quot;Bia&quot;].includes(&quot;Bia&quot;));
+console.log(&quot;Matheus&quot;.includes(&quot;the&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true
+true</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".indexof() intermediario lista posicao do item, ou -1 se nao tem. achar onde esta. posicao achar onde">
+<h3><code>.indexOf()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Posição do item, ou -1 se não tem.</p><p><strong>Quando usar:</strong> Achar onde está.</p>
+<pre>console.log([&quot;Ana&quot;, &quot;Bia&quot;].indexOf(&quot;Bia&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>1</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Lista" data-busca=".join() essencial lista junta a lista virando texto. lista de nomes numa frase. juntar lista texto">
+<h3><code>.join()</code></h3><p class="cat">Essencial · Lista</p>
+<p>Junta a lista virando texto.</p><p><strong>Quando usar:</strong> Lista de nomes numa frase.</p>
+<pre>console.log([&quot;Ana&quot;, &quot;Bia&quot;].join(&quot;, &quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Ana, Bia</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".slice() intermediario lista copia um pedaco da lista ou texto. primeiros itens, pedaco do texto. pedaco copia parte">
+<h3><code>.slice()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Copia um pedaço da lista ou texto.</p><p><strong>Quando usar:</strong> Primeiros itens, pedaço do texto.</p>
+<pre>console.log([10, 20, 30].slice(0, 2));
+console.log(&quot;Matheus&quot;.slice(0, 3));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 10, 20 ]
+Mat</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Lista" data-busca=".splice() avancado lista tira ou troca itens no meio. remover item da posicao. remover meio lista">
+<h3><code>.splice()</code></h3><p class="cat">Avançado · Lista</p>
+<p>Tira ou troca itens no meio.</p><p><strong>Quando usar:</strong> Remover item da posição.</p>
+<pre>const nomes = [&quot;Ana&quot;, &quot;Bia&quot;, &quot;Caio&quot;];
+nomes.splice(1, 1);
+console.log(nomes);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ &#x27;Ana&#x27;, &#x27;Caio&#x27; ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".map() intermediario lista transforma cada item da lista. dobrar precos, deixar maiusculo. transformar cada lista">
+<h3><code>.map()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Transforma cada item da lista.</p><p><strong>Quando usar:</strong> Dobrar preços, deixar maiúsculo.</p>
+<pre>console.log([1, 2, 3].map((n) =&gt; n * 2));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 2, 4, 6 ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".filter() intermediario lista fica so com quem passa no teste. so precos abaixo do limite. filtrar so lista preco">
+<h3><code>.filter()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Fica só com quem passa no teste.</p><p><strong>Quando usar:</strong> Só preços abaixo do limite.</p>
+<pre>console.log([5, 12, 8].filter((p) =&gt; p &lt; 10));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 5, 8 ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".find() intermediario lista acha o primeiro que passa no teste. primeiro preco caro. achar primeiro lista">
+<h3><code>.find()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Acha o primeiro que passa no teste.</p><p><strong>Quando usar:</strong> Primeiro preço caro.</p>
+<pre>console.log([5, 12, 8].find((p) =&gt; p &gt; 10));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>12</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Lista" data-busca=".reduce() avancado lista junta a lista num valor so. somar todos os precos. somar total lista">
+<h3><code>.reduce()</code></h3><p class="cat">Avançado · Lista</p>
+<p>Junta a lista num valor só.</p><p><strong>Quando usar:</strong> Somar todos os preços.</p>
+<pre>console.log([10, 20, 30].reduce((s, p) =&gt; s + p, 0));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>60</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".sort() intermediario lista ordena a lista. precos do menor pro maior. ordenar lista preco">
+<h3><code>.sort()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Ordena a lista.</p><p><strong>Quando usar:</strong> Preços do menor pro maior.</p>
+<pre>console.log([30, 10, 20].sort((a, b) =&gt; a - b));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 10, 20, 30 ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".reverse() intermediario lista vira a lista de tras pra frente. mais novo primeiro. inverter lista ordem">
+<h3><code>.reverse()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Vira a lista de trás pra frente.</p><p><strong>Quando usar:</strong> Mais novo primeiro.</p>
+<pre>console.log([1, 2, 3].reverse());</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 3, 2, 1 ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Lista" data-busca=".foreach() intermediario lista faz algo com cada item. mostrar cada nome. cada item lista mostrar">
+<h3><code>.forEach()</code></h3><p class="cat">Intermediário · Lista</p>
+<p>Faz algo com cada item.</p><p><strong>Quando usar:</strong> Mostrar cada nome.</p>
+<pre>[&quot;Ana&quot;, &quot;Bia&quot;].forEach((nome) =&gt; console.log(nome));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Ana
+Bia</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Lista" data-busca="desestruturar lista avancado lista pega itens direto em variaveis. primeiro e segundo valor. pegar itens variavel">
+<h3><code>desestruturar lista</code></h3><p class="cat">Avançado · Lista</p>
+<p>Pega itens direto em variáveis.</p><p><strong>Quando usar:</strong> Primeiro e segundo valor.</p>
+<pre>const [a, b] = [10, 20];
+console.log(a, b);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>10 20</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Lista" data-busca="... espalhar (spread) avancado lista espalha itens para juntar ou copiar. juntar duas listas. juntar listas copiar">
+<h3><code>... espalhar (spread)</code></h3><p class="cat">Avançado · Lista</p>
+<p>Espalha itens para juntar ou copiar.</p><p><strong>Quando usar:</strong> Juntar duas listas.</p>
+<pre>const tudo = [...[1, 2], ...[3]];
+console.log(tudo);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 1, 2, 3 ]</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Objeto" data-busca="objeto { } essencial objeto ficha com campos nomeados. pessoa, produto, empresa. ficha campo pessoa">
+<h3><code>objeto { }</code></h3><p class="cat">Essencial · Objeto</p>
+<p>Ficha com campos nomeados.</p><p><strong>Quando usar:</strong> Pessoa, produto, empresa.</p>
+<pre>const pessoa = { nome: &quot;Matheus&quot;, cidade: &quot;São Leopoldo&quot; };
+console.log(pessoa.nome);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Matheus</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Objeto" data-busca="objeto.campo essencial objeto pega o valor do campo. nome ou preco da ficha. campo valor ficha">
+<h3><code>objeto.campo</code></h3><p class="cat">Essencial · Objeto</p>
+<p>Pega o valor do campo.</p><p><strong>Quando usar:</strong> Nome ou preço da ficha.</p>
+<pre>const produto = { nome: &quot;arroz&quot;, preco: 25 };
+console.log(produto.preco);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>25</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Objeto" data-busca="objeto[&quot;campo&quot;] intermediario objeto pega campo pelo nome em texto. campo que vem de variavel. campo nome texto">
+<h3><code>objeto[&quot;campo&quot;]</code></h3><p class="cat">Intermediário · Objeto</p>
+<p>Pega campo pelo nome em texto.</p><p><strong>Quando usar:</strong> Campo que vem de variável.</p>
+<pre>const produto = { preco: 25 };
+const campo = &quot;preco&quot;;
+console.log(produto[campo]);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>25</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Objeto" data-busca="object.keys() intermediario objeto lista os nomes dos campos. ver o que a ficha tem. campos ficha nomes">
+<h3><code>Object.keys()</code></h3><p class="cat">Intermediário · Objeto</p>
+<p>Lista os nomes dos campos.</p><p><strong>Quando usar:</strong> Ver o que a ficha tem.</p>
+<pre>console.log(Object.keys({ nome: &quot;Ana&quot;, idade: 30 }));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ &#x27;nome&#x27;, &#x27;idade&#x27; ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Objeto" data-busca="object.values() intermediario objeto lista os valores dos campos. so os valores da ficha. valores ficha">
+<h3><code>Object.values()</code></h3><p class="cat">Intermediário · Objeto</p>
+<p>Lista os valores dos campos.</p><p><strong>Quando usar:</strong> Só os valores da ficha.</p>
+<pre>console.log(Object.values({ nome: &quot;Ana&quot;, idade: 30 }));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ &#x27;Ana&#x27;, 30 ]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Objeto" data-busca="object.entries() avancado objeto lista campo e valor juntos. passar por toda a ficha. campo valor ficha">
+<h3><code>Object.entries()</code></h3><p class="cat">Avançado · Objeto</p>
+<p>Lista campo e valor juntos.</p><p><strong>Quando usar:</strong> Passar por toda a ficha.</p>
+<pre>console.log(Object.entries({ nome: &quot;Ana&quot; }));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ [ &#x27;nome&#x27;, &#x27;Ana&#x27; ] ]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Objeto" data-busca="desestruturar objeto avancado objeto pega campos direto em variaveis. nome e cidade da ficha. pegar campos ficha">
+<h3><code>desestruturar objeto</code></h3><p class="cat">Avançado · Objeto</p>
+<p>Pega campos direto em variáveis.</p><p><strong>Quando usar:</strong> Nome e cidade da ficha.</p>
+<pre>const { nome, cidade } = { nome: &quot;Matheus&quot;, cidade: &quot;São Leopoldo&quot; };
+console.log(nome, cidade);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Matheus São Leopoldo</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Objeto" data-busca="?. (se existir) avancado objeto acessa sem quebrar se estiver vazio. campo que pode nao vir. se existir vazio nao quebrar">
+<h3><code>?. (se existir)</code></h3><p class="cat">Avançado · Objeto</p>
+<p>Acessa sem quebrar se estiver vazio.</p><p><strong>Quando usar:</strong> Campo que pode não vir.</p>
+<pre>const pessoa = {};
+console.log(pessoa.endereco?.cidade);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>undefined</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Objeto" data-busca="?? (se for vazio) avancado objeto usa reserva se for null ou undefined. nome padrao quando falta. reserva vazio padrao">
+<h3><code>?? (se for vazio)</code></h3><p class="cat">Avançado · Objeto</p>
+<p>Usa reserva se for null ou undefined.</p><p><strong>Quando usar:</strong> Nome padrão quando falta.</p>
+<pre>const nome = null;
+console.log(nome ?? &quot;sem nome&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>sem nome</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".touppercase() essencial texto deixa o texto em maiusculas. titulo, destaque. maiusculas texto">
+<h3><code>.toUpperCase()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Deixa o texto em MAIÚSCULAS.</p><p><strong>Quando usar:</strong> Título, destaque.</p>
+<pre>console.log(&quot;matheus&quot;.toUpperCase());</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>MATHEUS</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".tolowercase() essencial texto deixa o texto em minusculas. comparar sem erro de caixa. minusculas texto">
+<h3><code>.toLowerCase()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Deixa o texto em minúsculas.</p><p><strong>Quando usar:</strong> Comparar sem erro de caixa.</p>
+<pre>console.log(&quot;MATHEUS&quot;.toLowerCase());</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>matheus</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".trim() essencial texto tira espaco das pontas. limpar o que foi digitado. espaco limpar pontas">
+<h3><code>.trim()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Tira espaço das pontas.</p><p><strong>Quando usar:</strong> Limpar o que foi digitado.</p>
+<pre>console.log(&quot;  oi  &quot;.trim());</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>oi</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Texto" data-busca=".split() essencial texto quebra o texto em lista. separar palavras ou itens. quebrar separar lista">
+<h3><code>.split()</code></h3><p class="cat">Essencial · Texto</p>
+<p>Quebra o texto em lista.</p><p><strong>Quando usar:</strong> Separar palavras ou itens.</p>
+<pre>console.log(&quot;Ana,Bia,Caio&quot;.split(&quot;,&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ &#x27;Ana&#x27;, &#x27;Bia&#x27;, &#x27;Caio&#x27; ]</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".replace() intermediario texto troca um pedaco do texto. corrigir palavra ou preco. trocar texto substituir">
+<h3><code>.replace()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Troca um pedaço do texto.</p><p><strong>Quando usar:</strong> Corrigir palavra ou preço.</p>
+<pre>console.log(&quot;preço: 10&quot;.replace(&quot;10&quot;, &quot;12&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>preço: 12</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".replaceall() intermediario texto troca todas as ocorrencias. limpar todos os pontos. trocar todos texto">
+<h3><code>.replaceAll()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Troca todas as ocorrências.</p><p><strong>Quando usar:</strong> Limpar todos os pontos.</p>
+<pre>console.log(&quot;1.000.000&quot;.replaceAll(&quot;.&quot;, &quot;&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>1000000</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".startswith() / .endswith() intermediario texto comeca ou termina com isso? link, arquivo .pdf, nome. comeca termina arquivo link">
+<h3><code>.startsWith() / .endsWith()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Começa ou termina com isso?</p><p><strong>Quando usar:</strong> Link, arquivo .pdf, nome.</p>
+<pre>console.log(&quot;foto.jpg&quot;.endsWith(&quot;.jpg&quot;));
+console.log(&quot;https://site&quot;.startsWith(&quot;https&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true
+true</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Texto" data-busca=".padstart() avancado texto completa com zeros na frente. hora 07, numero 001. zero frente hora numero">
+<h3><code>.padStart()</code></h3><p class="cat">Avançado · Texto</p>
+<p>Completa com zeros na frente.</p><p><strong>Quando usar:</strong> Hora 07, número 001.</p>
+<pre>console.log(&quot;7&quot;.padStart(2, &quot;0&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>07</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca=".repeat() intermediario texto repete o texto. linha de separacao. repetir texto linha">
+<h3><code>.repeat()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Repete o texto.</p><p><strong>Quando usar:</strong> Linha de separação.</p>
+<pre>console.log(&quot;-&quot;.repeat(5));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>-----</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca="number() essencial numero transforma texto em numero. preco digitado virar conta. texto virar numero converter">
+<h3><code>Number()</code></h3><p class="cat">Essencial · Número</p>
+<p>Transforma texto em número.</p><p><strong>Quando usar:</strong> Preço digitado virar conta.</p>
+<pre>console.log(Number(&quot;42&quot;) + 1);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>43</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="parseint() / parsefloat() intermediario numero le numero do comeco do texto. preco com texto junto. ler numero texto preco">
+<h3><code>parseInt() / parseFloat()</code></h3><p class="cat">Intermediário · Número</p>
+<p>Lê número do começo do texto.</p><p><strong>Quando usar:</strong> Preço com texto junto.</p>
+<pre>console.log(parseInt(&quot;42 reais&quot;));
+console.log(parseFloat(&quot;9.90&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>42
+9.9</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Texto" data-busca="string() intermediario texto transforma valor em texto. numero virar texto. numero virar texto">
+<h3><code>String()</code></h3><p class="cat">Intermediário · Texto</p>
+<p>Transforma valor em texto.</p><p><strong>Quando usar:</strong> Número virar texto.</p>
+<pre>console.log(String(42) + &quot; reais&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>42 reais</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Número" data-busca=".tofixed() essencial numero arredonda casas decimais, como texto. preco com 2 casas. preco casas decimal arredondar">
+<h3><code>.toFixed()</code></h3><p class="cat">Essencial · Número</p>
+<p>Arredonda casas decimais, como texto.</p><p><strong>Quando usar:</strong> Preço com 2 casas.</p>
+<pre>console.log((9.9).toFixed(2));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>9.90</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática" data-busca="math.round() intermediario matematica arredonda para o inteiro perto. nota, quantidade. arredondar inteiro">
+<h3><code>Math.round()</code></h3><p class="cat">Intermediário · Matemática</p>
+<p>Arredonda para o inteiro perto.</p><p><strong>Quando usar:</strong> Nota, quantidade.</p>
+<pre>console.log(Math.round(4.6));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>5</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática" data-busca="math.floor() / math.ceil() intermediario matematica arredonda para baixo ou para cima. paginas, caixas. baixo cima arredondar">
+<h3><code>Math.floor() / Math.ceil()</code></h3><p class="cat">Intermediário · Matemática</p>
+<p>Arredonda para baixo ou para cima.</p><p><strong>Quando usar:</strong> Páginas, caixas.</p>
+<pre>console.log(Math.floor(4.9));
+console.log(Math.ceil(4.1));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>4
+5</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática" data-busca="math.max() / math.min() intermediario matematica maior ou menor valor. preco mais caro ou barato. maior menor preco">
+<h3><code>Math.max() / Math.min()</code></h3><p class="cat">Intermediário · Matemática</p>
+<p>Maior ou menor valor.</p><p><strong>Quando usar:</strong> Preço mais caro ou barato.</p>
+<pre>console.log(Math.max(10, 25, 7));
+console.log(Math.min(10, 25, 7));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>25
+7</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática" data-busca="math.random() intermediario matematica numero sorteado entre 0 e 1. sorteio, embaralhar. sorteio aleatorio">
+<h3><code>Math.random()</code></h3><p class="cat">Intermediário · Matemática</p>
+<p>Número sorteado entre 0 e 1.</p><p><strong>Quando usar:</strong> Sorteio, embaralhar.</p>
+<pre>const n = Math.random();
+console.log(n &gt;= 0 &amp;&amp; n &lt; 1);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Matemática" data-busca="sorteio inteiro intermediario matematica sorteia inteiro ate o limite. sortear nome ou numero. sortear numero inteiro">
+<h3><code>sorteio inteiro</code></h3><p class="cat">Intermediário · Matemática</p>
+<p>Sorteia inteiro até o limite.</p><p><strong>Quando usar:</strong> Sortear nome ou número.</p>
+<pre>const n = Math.floor(Math.random() * 10) + 1;
+console.log(n &gt;= 1 &amp;&amp; n &lt;= 10);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Número" data-busca="number.isnan() avancado numero diz se a conta deu erro (nan). conferir conversao. erro numero invalido">
+<h3><code>Number.isNaN()</code></h3><p class="cat">Avançado · Número</p>
+<p>Diz se a conta deu erro (NaN).</p><p><strong>Quando usar:</strong> Conferir conversão.</p>
+<pre>console.log(Number.isNaN(Number(&quot;abc&quot;)));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Número" data-busca="tolocalestring() moeda intermediario numero formata preco em reais. mostrar r$ bonito. reais moeda preco formato">
+<h3><code>toLocaleString() moeda</code></h3><p class="cat">Intermediário · Número</p>
+<p>Formata preço em reais.</p><p><strong>Quando usar:</strong> Mostrar R$ bonito.</p>
+<pre>console.log((1234.5).toLocaleString(&quot;pt-BR&quot;, { style: &quot;currency&quot;, currency: &quot;BRL&quot; }));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>R$ 1.234,50</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="JSON" data-busca="json.stringify() intermediario json objeto vira texto json. salvar ou enviar dados. json salvar enviar objeto texto">
+<h3><code>JSON.stringify()</code></h3><p class="cat">Intermediário · JSON</p>
+<p>Objeto vira texto JSON.</p><p><strong>Quando usar:</strong> Salvar ou enviar dados.</p>
+<pre>console.log(JSON.stringify({ nome: &quot;Ana&quot; }));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>{&quot;nome&quot;:&quot;Ana&quot;}</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="JSON" data-busca="json.parse() intermediario json texto json vira objeto. ler dados recebidos. json ler dados objeto">
+<h3><code>JSON.parse()</code></h3><p class="cat">Intermediário · JSON</p>
+<p>Texto JSON vira objeto.</p><p><strong>Quando usar:</strong> Ler dados recebidos.</p>
+<pre>const dados = JSON.parse(&#x27;{&quot;nome&quot;:&quot;Ana&quot;}&#x27;);
+console.log(dados.nome);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Ana</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca="new date() intermediario data e hora data e hora de agora. carimbo de quando rodou. data agora ano">
+<h3><code>new Date()</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Data e hora de agora.</p><p><strong>Quando usar:</strong> Carimbo de quando rodou.</p>
+<pre>const agora = new Date(&quot;2026-12-16T12:00:00&quot;);
+console.log(agora.getFullYear());</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>2026</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca=".getdate() .getmonth() .getfullyear() intermediario data e hora dia, mes (comeca no 0) e ano. montar data brasileira. dia mes ano data">
+<h3><code>.getDate() .getMonth() .getFullYear()</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Dia, mês (começa no 0) e ano.</p><p><strong>Quando usar:</strong> Montar data brasileira.</p>
+<pre>const d = new Date(&quot;2026-12-16T12:00:00&quot;);
+console.log(d.getDate(), d.getMonth() + 1, d.getFullYear());</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>16 12 2026</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca=".tolocaledatestring() intermediario data e hora data formatada em portugues. mostrar 16/12/2026. data brasileira formato">
+<h3><code>.toLocaleDateString()</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Data formatada em português.</p><p><strong>Quando usar:</strong> Mostrar 16/12/2026.</p>
+<pre>console.log(new Date(&quot;2026-12-16T12:00:00&quot;).toLocaleDateString(&quot;pt-BR&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>16/12/2026</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Data e hora" data-busca="date.now() avancado data e hora milissegundos desde 1970. medir tempo, nome unico. tempo agora medir">
+<h3><code>Date.now()</code></h3><p class="cat">Avançado · Data e hora</p>
+<p>Milissegundos desde 1970.</p><p><strong>Quando usar:</strong> Medir tempo, nome único.</p>
+<pre>console.log(Date.now() &gt; 0);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Data e hora" data-busca="settimeout() intermediario data e hora espera e depois faz. aviso depois de 2 segundos. esperar depois tempo">
+<h3><code>setTimeout()</code></h3><p class="cat">Intermediário · Data e hora</p>
+<p>Espera e depois faz.</p><p><strong>Quando usar:</strong> Aviso depois de 2 segundos.</p>
+<pre>setTimeout(() =&gt; console.log(&quot;passou&quot;), 10);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>passou</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Data e hora" data-busca="setinterval() avancado data e hora repete de tempos em tempos. relogio, vigia na pagina. repetir tempo relogio">
+<h3><code>setInterval()</code></h3><p class="cat">Avançado · Data e hora</p>
+<p>Repete de tempos em tempos.</p><p><strong>Quando usar:</strong> Relógio, vigia na página.</p>
+<pre>let n = 0;
+const id = setInterval(() =&gt; {
+  n++;
+  console.log(n);
+  if (n === 2) clearInterval(id);
+}, 10);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>1
+2</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Erros" data-busca="try / catch intermediario erros tenta; se der erro, trata sem quebrar. internet caiu, dado errado. erro tratar quebrar">
+<h3><code>try / catch</code></h3><p class="cat">Intermediário · Erros</p>
+<p>Tenta; se der erro, trata sem quebrar.</p><p><strong>Quando usar:</strong> Internet caiu, dado errado.</p>
+<pre>try {
+  JSON.parse(&quot;não é json&quot;);
+} catch (erro) {
+  console.log(&quot;deu erro&quot;);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>deu erro</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Erros" data-busca="throw new error() avancado erros cria um erro de proposito. avisar valor invalido. criar erro aviso">
+<h3><code>throw new Error()</code></h3><p class="cat">Avançado · Erros</p>
+<p>Cria um erro de propósito.</p><p><strong>Quando usar:</strong> Avisar valor inválido.</p>
+<pre>try {
+  throw new Error(&quot;preço vazio&quot;);
+} catch (erro) {
+  console.log(erro.message);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>preço vazio</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Erros" data-busca="finally avancado erros roda no fim, dando erro ou nao. fechar, limpar, avisar fim. fim sempre erro">
+<h3><code>finally</code></h3><p class="cat">Avançado · Erros</p>
+<p>Roda no fim, dando erro ou não.</p><p><strong>Quando usar:</strong> Fechar, limpar, avisar fim.</p>
+<pre>try {
+  console.log(&quot;tentou&quot;);
+} finally {
+  console.log(&quot;fim&quot;);
+}</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>tentou
+fim</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="fetch() intermediario internet busca dados de um endereco. preco, noticia, api publica. buscar internet api dados">
+<h3><code>fetch()</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Busca dados de um endereço.</p><p><strong>Quando usar:</strong> Preço, notícia, API pública.</p>
+<pre>const resposta = await fetch(&quot;https://exemplo.com/dados.json&quot;);
+const dados = await resposta.json();
+console.log(dados);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>dados recebidos (no navegador)</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Internet" data-busca="async / await intermediario internet espera a busca sem travar a pagina. usar com fetch. esperar buscar internet">
+<h3><code>async / await</code></h3><p class="cat">Intermediário · Internet</p>
+<p>Espera a busca sem travar a página.</p><p><strong>Quando usar:</strong> Usar com fetch.</p>
+<pre>async function buscar() {
+  const r = await fetch(&quot;https://exemplo.com&quot;);
+  console.log(r.ok);
+}
+buscar();</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true se o site responder</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Internet" data-busca="promise avancado internet promessa de resultado futuro. entender fetch por dentro. promessa futuro resultado">
+<h3><code>Promise</code></h3><p class="cat">Avançado · Internet</p>
+<p>Promessa de resultado futuro.</p><p><strong>Quando usar:</strong> Entender fetch por dentro.</p>
+<pre>const p = Promise.resolve(&quot;pronto&quot;);
+p.then((valor) =&gt; console.log(valor));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>pronto</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Internet" data-busca=".then() / .catch() avancado internet quando der certo / quando der erro. tratar busca sem await. certo erro promessa">
+<h3><code>.then() / .catch()</code></h3><p class="cat">Avançado · Internet</p>
+<p>Quando der certo / quando der erro.</p><p><strong>Quando usar:</strong> Tratar busca sem await.</p>
+<pre>Promise.resolve(42)
+  .then((n) =&gt; console.log(n))
+  .catch(() =&gt; console.log(&quot;erro&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>42</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Internet" data-busca="encodeuricomponent() avancado internet prepara texto para ir no link. busca com espaco e acento. link busca acento espaco">
+<h3><code>encodeURIComponent()</code></h3><p class="cat">Avançado · Internet</p>
+<p>Prepara texto para ir no link.</p><p><strong>Quando usar:</strong> Busca com espaço e acento.</p>
+<pre>console.log(encodeURIComponent(&quot;São Leopoldo&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>S%C3%A3o%20Leopoldo</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Internet" data-busca="new url() avancado internet separa as partes do link. pegar dominio e parametros. link partes dominio busca">
+<h3><code>new URL()</code></h3><p class="cat">Avançado · Internet</p>
+<p>Separa as partes do link.</p><p><strong>Quando usar:</strong> Pegar domínio e parâmetros.</p>
+<pre>const u = new URL(&quot;https://exemplo.com/busca?q=arroz&quot;);
+console.log(u.hostname, u.searchParams.get(&quot;q&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>exemplo.com arroz</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Página (DOM)" data-busca="document.queryselector() essencial pagina (dom) acha um elemento da pagina. botao, titulo, campo. pagina elemento titulo achar">
+<h3><code>document.querySelector()</code></h3><p class="cat">Essencial · Página (DOM)</p>
+<p>Acha um elemento da página.</p><p><strong>Quando usar:</strong> Botão, título, campo.</p>
+<pre>const titulo = document.querySelector(&quot;h1&quot;);
+console.log(titulo.textContent);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>texto do título (na página)</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca="document.queryselectorall() intermediario pagina (dom) acha todos os elementos iguais. todos os cards ou links. todos elementos cards pagina">
+<h3><code>document.querySelectorAll()</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Acha todos os elementos iguais.</p><p><strong>Quando usar:</strong> Todos os cards ou links.</p>
+<pre>const cards = document.querySelectorAll(&quot;.card&quot;);
+console.log(cards.length);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>quantidade de cards (na página)</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Página (DOM)" data-busca=".textcontent essencial pagina (dom) le ou troca o texto do elemento. mudar titulo ou aviso. texto pagina trocar titulo">
+<h3><code>.textContent</code></h3><p class="cat">Essencial · Página (DOM)</p>
+<p>Lê ou troca o texto do elemento.</p><p><strong>Quando usar:</strong> Mudar título ou aviso.</p>
+<pre>document.querySelector(&quot;h1&quot;).textContent = &quot;Novo título&quot;;</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>título trocado na página</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca=".innerhtml intermediario pagina (dom) le ou troca o html de dentro. montar lista na pagina. cuidado com texto de fora. html pagina lista montar">
+<h3><code>.innerHTML</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Lê ou troca o HTML de dentro.</p><p><strong>Quando usar:</strong> Montar lista na página. Cuidado com texto de fora.</p>
+<pre>document.querySelector(&quot;#lista&quot;).innerHTML = &quot;&lt;li&gt;Ana&lt;/li&gt;&quot;;</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>item aparece na página</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Página (DOM)" data-busca="addeventlistener() essencial pagina (dom) faz algo quando acontece um evento. clique no botao. clique botao evento pagina">
+<h3><code>addEventListener()</code></h3><p class="cat">Essencial · Página (DOM)</p>
+<p>Faz algo quando acontece um evento.</p><p><strong>Quando usar:</strong> Clique no botão.</p>
+<pre>document.querySelector(&quot;button&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  console.log(&quot;clicou&quot;);
+});</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>clicou (ao clicar)</code></p></article>
+<article class="cartao" data-camada="Essencial" data-cat="Página (DOM)" data-busca="input .value essencial pagina (dom) le o que foi digitado no campo. busca, nome, preco digitado. digitado campo busca pagina">
+<h3><code>input .value</code></h3><p class="cat">Essencial · Página (DOM)</p>
+<p>Lê o que foi digitado no campo.</p><p><strong>Quando usar:</strong> Busca, nome, preço digitado.</p>
+<pre>const texto = document.querySelector(&quot;#busca&quot;).value;
+console.log(texto);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>o que foi digitado (na página)</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca="classlist.add/remove/toggle intermediario pagina (dom) liga ou desliga classe de estilo. mostrar, esconder, destacar. estilo mostrar esconder classe">
+<h3><code>classList.add/remove/toggle</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Liga ou desliga classe de estilo.</p><p><strong>Quando usar:</strong> Mostrar, esconder, destacar.</p>
+<pre>document.querySelector(&quot;.card&quot;).classList.toggle(&quot;ativo&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>card liga/desliga o destaque</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca="style.display intermediario pagina (dom) mostra ou esconde elemento. esconder aviso ou card. esconder mostrar pagina">
+<h3><code>style.display</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Mostra ou esconde elemento.</p><p><strong>Quando usar:</strong> Esconder aviso ou card.</p>
+<pre>document.querySelector(&quot;#aviso&quot;).style.display = &quot;none&quot;;</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>aviso some da página</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca="createelement() / append() intermediario pagina (dom) cria elemento e coloca na pagina. adicionar item na lista. criar elemento lista pagina">
+<h3><code>createElement() / append()</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Cria elemento e coloca na página.</p><p><strong>Quando usar:</strong> Adicionar item na lista.</p>
+<pre>const li = document.createElement(&quot;li&quot;);
+li.textContent = &quot;Ana&quot;;
+document.querySelector(&quot;#lista&quot;).append(li);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Ana aparece na lista</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca="localstorage.setitem/getitem intermediario pagina (dom) guarda dado no navegador. lembrar escolha ou progresso. guardar navegador lembrar salvar">
+<h3><code>localStorage.setItem/getItem</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Guarda dado no navegador.</p><p><strong>Quando usar:</strong> Lembrar escolha ou progresso.</p>
+<pre>localStorage.setItem(&quot;nome&quot;, &quot;Matheus&quot;);
+console.log(localStorage.getItem(&quot;nome&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>Matheus (no navegador)</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca="alert() / confirm() intermediario pagina (dom) caixinha de aviso ou pergunta. avisar, confirmar apagar. aviso confirmar apagar tela">
+<h3><code>alert() / confirm()</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Caixinha de aviso ou pergunta.</p><p><strong>Quando usar:</strong> Avisar, confirmar apagar.</p>
+<pre>alert(&quot;Salvou!&quot;);
+const ok = confirm(&quot;Apagar mesmo?&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>caixinha na tela</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Página (DOM)" data-busca="window.location.href intermediario pagina (dom) endereco atual; trocar leva a outra pagina. ir para outra pagina. endereco pagina ir link">
+<h3><code>window.location.href</code></h3><p class="cat">Intermediário · Página (DOM)</p>
+<p>Endereço atual; trocar leva a outra página.</p><p><strong>Quando usar:</strong> Ir para outra página.</p>
+<pre>console.log(window.location.href);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>endereço da página atual</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Módulos" data-busca="import / export avancado modulos divide o codigo em arquivos. organizar script grande. arquivo dividir modulo importar">
+<h3><code>import / export</code></h3><p class="cat">Avançado · Módulos</p>
+<p>Divide o código em arquivos.</p><p><strong>Quando usar:</strong> Organizar script grande.</p>
+<pre>// arquivo conta.js
+export function dobro(n) { return n * 2; }
+// outro arquivo
+import { dobro } from &quot;./conta.js&quot;;
+console.log(dobro(5));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>10 (com os dois arquivos)</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Objeto" data-busca="class avancado objeto molde para criar objetos iguais. produto, pessoa, empresa. molde objeto produto classe">
+<h3><code>class</code></h3><p class="cat">Avançado · Objeto</p>
+<p>Molde para criar objetos iguais.</p><p><strong>Quando usar:</strong> Produto, pessoa, empresa.</p>
+<pre>class Produto {
+  constructor(nome, preco) {
+    this.nome = nome;
+    this.preco = preco;
+  }
+}
+console.log(new Produto(&quot;arroz&quot;, 25).nome);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>arroz</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Lista" data-busca="set (sem repetir) avancado lista colecao sem item repetido. tirar duplicados. sem repetir duplicado lista">
+<h3><code>Set (sem repetir)</code></h3><p class="cat">Avançado · Lista</p>
+<p>Coleção sem item repetido.</p><p><strong>Quando usar:</strong> Tirar duplicados.</p>
+<pre>console.log([...new Set([1, 1, 2, 2, 3])]);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>[ 1, 2, 3 ]</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Objeto" data-busca="map (chave e valor) avancado objeto ficha com qualquer chave. contar por nome. chave valor ficha contar">
+<h3><code>Map (chave e valor)</code></h3><p class="cat">Avançado · Objeto</p>
+<p>Ficha com qualquer chave.</p><p><strong>Quando usar:</strong> Contar por nome.</p>
+<pre>const m = new Map();
+m.set(&quot;arroz&quot;, 25);
+console.log(m.get(&quot;arroz&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>25</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Texto" data-busca="expressao regular /.../ avancado texto acha padrao no texto. so numeros, telefone, preco. padrao numero texto achar">
+<h3><code>expressão regular /.../</code></h3><p class="cat">Avançado · Texto</p>
+<p>Acha padrão no texto.</p><p><strong>Quando usar:</strong> Só números, telefone, preço.</p>
+<pre>console.log(&quot;preço 25 reais&quot;.match(/\d+/)[0]);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>25</code></p></article>
+<article class="cartao" data-camada="Avançado" data-cat="Texto" data-busca=".match() / .test() avancado texto acha padrao ou diz se tem. conferir formato. padrao conferir formato">
+<h3><code>.match() / .test()</code></h3><p class="cat">Avançado · Texto</p>
+<p>Acha padrão ou diz se tem.</p><p><strong>Quando usar:</strong> Conferir formato.</p>
+<pre>console.log(/\d/.test(&quot;abc1&quot;));</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>true</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Começar" data-busca="console.table() intermediario comecar mostra lista de fichas em tabela. ver dados organizados. tabela dados mostrar">
+<h3><code>console.table()</code></h3><p class="cat">Intermediário · Começar</p>
+<p>Mostra lista de fichas em tabela.</p><p><strong>Quando usar:</strong> Ver dados organizados.</p>
+<pre>console.table([{ nome: &quot;Ana&quot; }, { nome: &quot;Bia&quot; }]);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>tabela no console</code></p></article>
+<article class="cartao" data-camada="Intermediário" data-cat="Erros" data-busca="console.error() / console.warn() intermediario erros mostra erro ou aviso no console. destacar problema. erro aviso console">
+<h3><code>console.error() / console.warn()</code></h3><p class="cat">Intermediário · Erros</p>
+<p>Mostra erro ou aviso no console.</p><p><strong>Quando usar:</strong> Destacar problema.</p>
+<pre>console.warn(&quot;atenção&quot;);
+console.error(&quot;deu erro&quot;);</pre>
+<button class="copiar" type="button">Copiar exemplo</button>
+<p class="saida"><strong>Sai na tela/console:</strong> <code>atenção
+deu erro</code></p></article>
+</div>
+<p>Não achou? Use o <a href="guiado.html">script guiado</a> (pergunta e monta para você)
+ou o <a href="dicionario.html">dicionário de Python</a>.</p>
+</main><script>
+const busca=document.getElementById('busca'),categoria=document.getElementById('categoria'),cartoes=[...document.querySelectorAll('.cartao')];
+let camada='';
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filtrar(){const q=norm(busca.value.trim());let n=0;
+ cartoes.forEach(c=>{const ok=(!camada||c.dataset.camada===camada)&&(!categoria.value||c.dataset.cat===categoria.value)&&(!q||q.split(/\s+/).every(p=>c.dataset.busca.includes(p)));
+ c.classList.toggle('oculto',!ok);if(ok)n++});
+ document.getElementById('contagem').textContent=n+' comando(s) encontrado(s) de 119';}
+busca.addEventListener('input',filtrar);categoria.addEventListener('change',filtrar);
+document.querySelectorAll('.camada').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.camada').forEach(x=>x.classList.remove('ativo'));
+ b.classList.add('ativo');camada=b.dataset.camada;filtrar()}));
+document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',async()=>{
+ const codigo=b.parentElement.querySelector('pre').innerText;
+ try{await navigator.clipboard.writeText(codigo);b.textContent='Copiado ✓'}
+ catch(e){b.textContent='Selecione e copie o exemplo acima'}
+ setTimeout(()=>b.textContent='Copiar exemplo',2000)}));
+filtrar();
+</script></body></html>
