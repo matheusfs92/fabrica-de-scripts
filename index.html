@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de Scripts — Matheus Farias</title>
+<style>
+  :root{--fundo:#0e1b2c;--cartao:#16283f;--texto:#f2f6fb;--suave:#b9c9dc;--destaque:#ffb020}
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+  main{max-width:860px;margin:0 auto;padding:24px 18px 56px}
+  h1{font-size:2.2rem;margin:.2em 0} h2{margin-top:1.6em;color:var(--destaque)}
+  p{font-size:1.08rem;color:var(--suave)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .cartao{background:var(--cartao);border-radius:14px;padding:18px}
+  .cartao h3{margin:.1em 0 .4em;font-size:1.15rem}
+  a{color:var(--destaque)} .botao{display:inline-block;background:var(--destaque);color:#1a1200;
+    font-weight:bold;padding:12px 20px;border-radius:999px;text-decoration:none;margin:6px 6px 0 0}
+  code{background:#0a141f;padding:2px 7px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🏭 Fábrica de Scripts</h1>
+  <p>Scripts prontos para facilitar a vida, em português simples, e uma trilha
+  para aprender a criar o seu do zero. Do Matheus Farias (@matheusfs1992).</p>
+  <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/modelos">Ver os modelos</a>
+  <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/aprendizado">Aprender do zero</a>
+
+  <h2>Modelos prontos</h2>
+  <div class="grade">
+    <div class="cartao"><h3>📰 Vigia de notícias</h3><p>Procura por palavra-chave e avisa só o que é novo.</p></div>
+    <div class="cartao"><h3>💲 Vigia de preço</h3><p>Avisa se um preço mudar além do limite que você escolher.</p></div>
+    <div class="cartao"><h3>🗓️ Resumo diário</h3><p>Textinho do dia salvo em arquivo, pronto para agendar.</p></div>
+    <div class="cartao"><h3>🔗 Coletor de links</h3><p>Lista os links de uma página pública.</p></div>
+    <div class="cartao"><h3>🗂️ Organizador de arquivos</h3><p>Mostra como organizaria a pasta, sem mover nada.</p></div>
+    <div class="cartao"><h3>🖼️ Imagem com texto</h3><p>Cria imagem com título e texto, sem programa pago.</p></div>
+    <div class="cartao"><h3>✍️ Legenda automática</h3><p>Legenda de Facebook e X (até 280 letras) pronta.</p></div>
+  </div>
+
+  <h2>Aprender do zero</h2>
+  <p>10 lições curtas: o que é um script, instalar o Python, oi mundo,
+  variáveis, condição, repetição, ler notícia, salvar arquivo, agendar
+  para rodar sozinho e corrigir erro sem medo.</p>
+  <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/aprendizado/README.md">Começar a trilha</a>
+
+  <h2>Scripts que já rodam de verdade</h2>
+  <p>Os vigias do projeto <strong>Emprego no Brasil</strong> (empresas fechando,
+  leis, ações, risco) estão catalogados com links para o código.</p>
+  <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/CATALOGO-EMPREGO.md">Ver o catálogo</a>
+  <a class="botao" href="https://matheusfs92.github.io/emprego-no-brasil/">Site Emprego no Brasil</a>
+
+  <h2>Como começar</h2>
+  <p>Instale o Python marcando <code>Add python.exe to PATH</code>, baixe o
+  repositório e rode <code>python modelos/legenda_automatica.py</code>.
+  Ajuste o bloco <strong>AJUSTE AQUI</strong> de cada modelo. Só isso.</p>
+</main>
+</body>
+</html>
