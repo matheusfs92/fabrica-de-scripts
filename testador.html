@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Testador de script — Fábrica de Scripts</title>
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0e1b2c;color:#f2f6fb;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{color:#ffb020}
+.cartao{background:#16283f;border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;margin:12px 0 4px;font-weight:bold}
+textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #35506f;background:#0a141f;color:#f2f6fb;font-size:1rem;font-family:Consolas,monospace}
+button{background:#ffb020;color:#1a1200;font-weight:bold;padding:13px 22px;border:0;border-radius:999px;font-size:1rem;cursor:pointer;margin:10px 8px 0 0}
+button.secundario{background:#35506f;color:#f2f6fb}
+pre{white-space:pre-wrap;background:#0a141f;padding:14px;border-radius:10px}a{color:#ffb020}
+.aviso{background:#3a2a08;border:1px solid #ffb020;border-radius:10px;padding:12px 14px}</style></head><body><main>
+<h1>🧪 Testador de script</h1>
+<p>Cole o código Python e aperte <strong>Testar</strong>. A página confere a
+escrita (sintaxe) e aponta a linha do problema em português simples.</p>
+<p class="aviso">🔒 <strong>Segurança:</strong> nada é executado aqui e nada sai
+do seu aparelho. É só leitura e conferência. Sintaxe certa não quer dizer
+script certo: leia o código e rode primeiro em modo teste/simulação. Nunca
+rode código de desconhecido sem entender o que ele faz.</p>
+<div class="cartao"><label for="codigo">Código Python</label>
+<textarea id="codigo" rows="12" placeholder="Cole o código aqui…"></textarea>
+<button onclick="testar()">Testar</button>
+<button class="secundario" onclick="exemploCerto()">Exemplo certo</button>
+<button class="secundario" onclick="exemploErrado()">Exemplo com erro</button>
+<pre id="saida">Esperando o código…</pre></div>
+<div class="cartao"><h2>Teste completo no computador ou celular</h2>
+<p>Esta página faz a conferência rápida dos erros mais comuns. Para o teste
+completo de sintaxe, baixe o <a href="testador.py">testador.py</a> e rode:</p>
+<pre>python testador.py meu_script.py
+python testador.py --teste</pre>
+<p>Ele usa o próprio Python (<code>compile</code>/<code>ast</code>) só para
+ler e conferir — também sem executar o código testado.</p></div>
+<p><a href="index.html">← Voltar para a Fábrica</a> ·
+<a href="corretor-erro.html">Corretor de erro</a></p></main><script>
+// Conferência rápida por regras, no próprio aparelho. Nada é executado.
+const PERIGOS=[["os.remove","apaga arquivo — confira o caminho"],
+["shutil.rmtree","apaga pasta inteira com tudo dentro — muito cuidado"],
+["os.system","roda comando do sistema — só rode se entender"],
+["subprocess","roda programa de fora — só rode se entender"],
+["eval(","executa texto como código — perigoso"],
+["exec(","executa texto como código — perigoso"],
+["senha","parece ter senha no código — senha fica fora do código"],
+["token","parece ter token/chave no código — chave fica fora do código"],
+["password","parece ter senha no código — senha fica fora do código"]];
+function semTexto(linha){ // tira textos entre aspas e comentários p/ não confundir
+  return linha.replace(/"(\\.|[^"\\])*"|'(\\.|[^'\\])*'/g,'""').split("#")[0];}
+function testar(){
+  const codigo=document.getElementById('codigo').value;
+  const linhas=codigo.split("\n"); const problemas=[]; const avisos=[];
+  if(!codigo.trim()){mostrar("Cole um código primeiro.");return;}
+  let abre={ "(":0,"[":0,"{":0 }; const fecha={")":"(","]":"[","}":"{"};
+  let linhaAbriu={};
+  linhas.forEach((bruta,i)=>{
+    const n=i+1, limpa=semTexto(bruta), t=bruta.trim();
+    // aspas sem fechar (contagem simples fora de comentário)
+    const semComentario=bruta.split("#")[0];
+    for(const q of ['"',"'"]){
+      const qtd=(semComentario.match(new RegExp(q==="'"?"'":'"',"g"))||[]).length;
+      if(qtd%2===1 && !semComentario.includes(q+q+q))
+        problemas.push("Linha "+n+": faltou fechar as aspas "+q+" do texto. Abra e feche com a mesma aspa.");
+    }
+    // parênteses/colchetes/chaves
+    for(const c of limpa){
+      if(c in abre){abre[c]++;linhaAbriu[c]=n;}
+      else if(c in fecha){abre[fecha[c]]--;
+        if(abre[fecha[c]]<0){problemas.push("Linha "+n+": fechou "+c+" sem ter aberto. Tire ou confira a linha de cima.");abre[fecha[c]]=0;}}
+    }
+    // faltou dois-pontos
+    if(/^(if|elif|else|for|while|def|try|except|finally|with|class)\b/.test(t)
+       && !limpa.trim().endsWith(":") && !limpa.trim().endsWith("\\"))
+      problemas.push("Linha "+n+": faltou os dois-pontos (:) no fim. Exemplo: if idade >= 18:");
+    // = dentro do if/while (o certo é ==)
+    if(/^(if|elif|while)\b/.test(t) && /[^=!<>+\-*\/%]=[^=]/.test(limpa))
+      problemas.push("Linha "+n+": dentro do if/while, comparar é com dois iguais (==). Um = só guarda valor.");
+    // print sem parênteses (Python 2)
+    if(/^print\s+[^(]/.test(t))
+      problemas.push("Linha "+n+": print precisa de parênteses. Exemplo: print(\"oi\")");
+    // tab misturado com espaço no recuo
+    const recuo=bruta.match(/^[ \t]*/)[0];
+    if(recuo.includes("\t")&&recuo.includes(" "))
+      problemas.push("Linha "+n+": recuo misturando tab e espaço. Use só 4 espaços por nível.");
+    // aspas curvas coladas de outro lugar
+    if(/[“”‘’]/.test(bruta))
+      problemas.push("Linha "+n+": tem aspa curva (“ ”), que o Python não aceita. Troque por aspa reta.");
+    // avisos de segurança
+    const minuscula=bruta.toLowerCase();
+    if(!t.startsWith("#")) for(const [trecho,aviso] of PERIGOS)
+      if(minuscula.includes(trecho)){avisos.push("⚠️ Linha "+n+": "+aviso+".");break;}
+  });
+  for(const c in abre) if(abre[c]>0)
+    problemas.push("Faltou fechar "+c+" aberto perto da linha "+linhaAbriu[c]+". Conte: abriu, tem que fechar.");
+  let texto="";
+  if(problemas.length===0)
+    texto="✅ Nenhum erro comum encontrado ("+linhas.length+" linhas).\n"+
+      "Lembrete: isto é a conferência rápida. Para o teste completo de sintaxe, rode o testador.py no computador/celular. E sintaxe certa não garante lógica certa — rode em modo teste primeiro.";
+  else
+    texto="❌ Achei "+problemas.length+" problema(s):\n\n"+problemas.join("\n\n")+
+      "\n\nArrume um de cada vez, de cima para baixo, e teste de novo.";
+  if(avisos.length) texto+="\n\nAvisos para conferir antes de rodar:\n"+avisos.join("\n");
+  mostrar(texto);
+}
+function mostrar(t){document.getElementById('saida').textContent=t;}
+function exemploCerto(){document.getElementById('codigo').value=
+  'nome = "Matheus"\nif nome:\n    print("Oi,", nome)';testar();}
+function exemploErrado(){document.getElementById('codigo').value=
+  'idade = 20\nif idade = 20\n    print("vinte")';testar();}
+</script></body></html>
