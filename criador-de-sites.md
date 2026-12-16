@@ -82,3 +82,18 @@ favicon.
 10. **Página de dados:** bloco de número e gráfico ligados a um
     `dados.json` configurável no formato `endereço|campo`
     (ex.: `https://exemplo.com/dados.json|total_empresas`).
+
+## Melhorias de 16/12/2026 (padrão dos criadores de aplicativos e scripts)
+
+- **Conversar para criar:** assistente por regras no navegador monta o
+  site a partir do pedido (tipo, nome, tema e blocos como WhatsApp,
+  Pix, mapa, galeria), com botões rápidos. Recusa pedido de burlar
+  login, roubar dados ou spam, sem alterar o projeto.
+- **Prévia** computador, tablet e celular.
+- **Qualidade do site gerado:** nota de 0 a 100 com checklist
+  (nome, descrição, ícone, título, contato, foto, rodapé, responsivo,
+  SEO e sem texto técnico na tela do visitante) e dica do que melhorar.
+- **Publicar com um toque:** se o repositório não existir, o criador
+  cria o repositório público, envia o `index.html` e liga o GitHub
+  Pages. Token digitado na hora, nunca guardado e apagado do campo.
+- **Visual moderno compacto** no celular, topo em uma linha rolável.
