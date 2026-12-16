@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu primeiro script guiado — Fábrica de Scripts</title>
+<style>
+  :root{--fundo:#0e1b2c;--cartao:#16283f;--texto:#f2f6fb;--suave:#b9c9dc;--destaque:#ffb020}
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+  h1{font-size:2rem;margin:.2em 0} h2{color:var(--destaque)}
+  p{font-size:1.08rem;color:var(--suave)}
+  .passo{color:var(--destaque);font-weight:bold;letter-spacing:.04em}
+  .opcao{display:block;width:100%;text-align:left;background:var(--cartao);color:var(--texto);
+    border:2px solid transparent;border-radius:14px;padding:18px;margin:12px 0;
+    font-size:1.15rem;cursor:pointer;min-height:56px}
+  .opcao:active,.opcao:focus{border-color:var(--destaque);outline:none}
+  .opcao small{display:block;color:var(--suave);font-size:1rem;margin-top:4px}
+  input{width:100%;font-size:1.15rem;padding:16px;border-radius:12px;border:2px solid var(--suave);
+    background:#0a141f;color:var(--texto);margin:10px 0}
+  .botao{display:inline-block;background:var(--destaque);color:#1a1200;font-weight:bold;
+    padding:14px 22px;border-radius:999px;border:none;font-size:1.05rem;cursor:pointer;margin:8px 8px 0 0;min-height:52px}
+  .voltar{background:transparent;color:var(--destaque);border:2px solid var(--destaque)}
+  pre{background:#0a141f;border-radius:12px;padding:16px;overflow-x:auto;font-size:.92rem;line-height:1.45}
+  code{background:#0a141f;padding:2px 7px;border-radius:6px}
+  a{color:var(--destaque)} .escondido{display:none}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Fábrica de Scripts</a></p>
+  <h1>🧭 Meu primeiro script guiado</h1>
+  <p>Responda uma pergunta por vez, tocando nas opções grandes.
+  Eu monto o script pronto para você. Sem escrever código.</p>
+
+  <!-- PASSO 1: o que o script faz -->
+  <section id="passo1">
+    <p class="passo">PASSO 1 DE 3</p>
+    <h2>O que você quer que o script faça?</h2>
+    <div id="opcoes"></div>
+  </section>
+
+  <!-- PASSO 2: o detalhe -->
+  <section id="passo2" class="escondido">
+    <p class="passo">PASSO 2 DE 3</p>
+    <h2 id="pergunta"></h2>
+    <input id="detalhe" type="text" autocomplete="off">
+    <button class="botao" id="montar">Montar meu script →</button>
+    <button class="botao voltar" data-voltar="1">← Voltar</button>
+  </section>
+
+  <!-- PASSO 3: resultado -->
+  <section id="passo3" class="escondido">
+    <p class="passo">PASSO 3 DE 3</p>
+    <h2>✅ Seu script está pronto!</h2>
+    <p>Arquivo: <code id="nomeArquivo"></code></p>
+    <pre id="codigo"></pre>
+    <button class="botao" id="copiar">Copiar código</button>
+    <button class="botao" id="baixar">Baixar arquivo .py</button>
+    <button class="botao voltar" data-voltar="1">Fazer outro</button>
+    <p id="aviso" aria-live="polite"></p>
+
+    <h2>Como rodar no Windows</h2>
+    <p>1. Instale o Python marcando <code>Add python.exe to PATH</code>.<br>
+    2. Baixe o arquivo acima e guarde numa pasta sua.<br>
+    3. Abra o Prompt de Comando nessa pasta e rode:
+    <code id="cmdWindows"></code></p>
+
+    <h2>Como rodar no Android (Termux)</h2>
+    <p>1. Instale o Termux e rode <code>pkg install python</code>.<br>
+    2. Baixe o arquivo acima para o celular.<br>
+    3. No Termux, rode: <code id="cmdAndroid"></code></p>
+
+    <p>Para mudar depois, abra o arquivo e ajuste o bloco
+    <strong>AJUSTE AQUI</strong>. Prefere no terminal?
+    Rode <code>python guiado.py</code> do
+    <a href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/guiado.py">repositório</a>.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+// Os modelos: cada um monta o código com o detalhe que a pessoa respondeu.
+// JSON.stringify coloca as aspas do jeito certo, mesmo se o texto tiver aspas.
+const TIPOS = [
+ {id:"noticias", nome:"📰 Vigia de notícias", desc:"Avisa só notícia nova do assunto que você escolher.",
+  arquivo:"meu_vigia_noticias.py",
+  pergunta:"Qual assunto você quer vigiar?",
+  exemplo:"empresa fecha fábrica Brasil",
+  gerar:d=>`# Vigia de notícias — feito com o assistente guiado da Fábrica
+# Como rodar:  python meu_vigia_noticias.py
+# Teste sem internet:  python meu_vigia_noticias.py --teste
+import json, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+from pathlib import Path
+
+# ===== AJUSTE AQUI =====
+PALAVRA = ${JSON.stringify(d)}  # o assunto que você quer vigiar
+# =======================
+
+VISTOS = Path(__file__).with_name("noticias_vistas.json")
+
+def buscar():
+    q = urllib.parse.quote(PALAVRA)
+    url = f"https://news.google.com/rss/search?q={q}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    xml = urllib.request.urlopen(req, timeout=30).read()
+    return [(i.findtext("title", ""), i.findtext("link", ""))
+            for i in ET.fromstring(xml).iter("item")]
+
+def main():
+    if "--teste" in sys.argv:
+        print("TESTE OK: vigiando", PALAVRA); return
+    vistos = set(json.loads(VISTOS.read_text())) if VISTOS.exists() else set()
+    novos = [(t, l) for t, l in buscar() if l not in vistos]
+    vistos.update(l for _, l in novos)
+    VISTOS.write_text(json.dumps(sorted(vistos), ensure_ascii=False))
+    if not novos:
+        print("Nada novo sobre:", PALAVRA); return
+    for titulo, link in novos:
+        print("-", titulo); print(" ", link)
+
+if __name__ == "__main__":
+    main()
+`},
+ {id:"resumo", nome:"🗓️ Resumo do dia", desc:"Textinho do dia com suas tarefas, salvo em arquivo.",
+  arquivo:"meu_resumo.py",
+  pergunta:"Qual é a primeira tarefa do seu dia?",
+  exemplo:"Conferir os vigias",
+  gerar:d=>`# Resumo do dia — feito com o assistente guiado da Fábrica
+# Como rodar:  python meu_resumo.py
+from datetime import date
+from pathlib import Path
+
+# ===== AJUSTE AQUI =====
+TAREFAS = [${JSON.stringify(d)}]  # acrescente outras entre aspas, separadas por vírgula
+# =======================
+
+def main():
+    hoje = date.today()
+    linhas = [f"Resumo de {hoje.strftime('%d/%m/%Y')}", ""]
+    linhas += [f"[ ] {t}" for t in TAREFAS]
+    texto = "\\n".join(linhas)
+    print(texto)
+    nome = f"resumo-{hoje.isoformat()}.txt"
+    Path(__file__).with_name(nome).write_text(texto, encoding="utf-8")
+    print("\\nSalvo em", nome)
+
+if __name__ == "__main__":
+    main()
+`},
+ {id:"lembrete", nome:"⏰ Lembrete de conta", desc:"Avisa quantos dias faltam para o vencimento.",
+  arquivo:"meu_lembrete.py",
+  pergunta:"Qual conta você quer lembrar?",
+  exemplo:"conta de luz",
+  gerar:d=>`# Lembrete de conta — feito com o assistente guiado da Fábrica
+# Como rodar:  python meu_lembrete.py
+from datetime import date
+
+# ===== AJUSTE AQUI =====
+CONTA = ${JSON.stringify(d)}  # nome da conta
+DIA_VENCIMENTO = 10  # dia do mês em que vence: troque pelo seu
+# =======================
+
+def main():
+    hoje = date.today()
+    vencimento = hoje.replace(day=DIA_VENCIMENTO)
+    if vencimento < hoje:
+        ano = hoje.year + (1 if hoje.month == 12 else 0)
+        mes = 1 if hoje.month == 12 else hoje.month + 1
+        vencimento = date(ano, mes, DIA_VENCIMENTO)
+    faltam = (vencimento - hoje).days
+    if faltam == 0:
+        print(f"ATENÇÃO: {CONTA} vence HOJE!")
+    elif faltam <= 3:
+        print(f"Quase lá: {CONTA} vence em {faltam} dia(s).")
+    else:
+        print(f"Tranquilo: {CONTA} vence dia {vencimento.strftime('%d/%m')} (faltam {faltam} dias).")
+
+if __name__ == "__main__":
+    main()
+`},
+ {id:"links", nome:"🔗 Coletor de links", desc:"Lista os links de uma página pública.",
+  arquivo:"meu_coletor_links.py",
+  pergunta:"Qual página pública?",
+  exemplo:"https://matheusfs92.github.io/fabrica-de-scripts/",
+  gerar:d=>`# Coletor de links — feito com o assistente guiado da Fábrica
+# Como rodar:  python meu_coletor_links.py
+# Teste sem internet:  python meu_coletor_links.py --teste
+import re, sys, urllib.request
+
+# ===== AJUSTE AQUI =====
+PAGINA = ${JSON.stringify(d)}  # endereço da página pública
+# =======================
+
+def main():
+    if "--teste" in sys.argv:
+        print("TESTE OK: página", PAGINA); return
+    req = urllib.request.Request(PAGINA, headers={"User-Agent": "Mozilla/5.0"})
+    html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+    links = sorted(set(re.findall(r'href=["\\'](https?://[^"\\']+)', html)))
+    print(f"{len(links)} links encontrados:")
+    for link in links:
+        print("-", link)
+
+if __name__ == "__main__":
+    main()
+`},
+ {id:"legenda", nome:"✍️ Legenda automática", desc:"Legenda de Facebook e versão curta para o X.",
+  arquivo:"minha_legenda.py",
+  pergunta:"Qual é o assunto do post?",
+  exemplo:"Mais uma empresa fechando no Brasil",
+  gerar:d=>`# Legenda automática — feito com o assistente guiado da Fábrica
+# Como rodar:  python minha_legenda.py
+
+# ===== AJUSTE AQUI =====
+TEMA = ${JSON.stringify(d)}  # o assunto do post
+FONTE = "matheusfs92.github.io/emprego-no-brasil"
+# =======================
+
+def main():
+    facebook = (f"{TEMA}\\n\\n"
+                "O que você acha? Comenta aí.\\n"
+                f"Dados completos e fontes: {FONTE}")
+    x = f"{TEMA} Dados e fontes: {FONTE}"
+    if len(x) > 280:
+        x = x[:277] + "..."
+    print("=== Facebook ==="); print(facebook)
+    print(f"\\n=== X ({len(x)}/280) ==="); print(x)
+
+if __name__ == "__main__":
+    main()
+`},
+ {id:"organizador", nome:"🗂️ Organizador de arquivos", desc:"Mostra como organizaria a pasta. Não move nada.",
+  arquivo:"meu_organizador.py",
+  pergunta:"Qual pasta você quer organizar?",
+  exemplo:"Downloads",
+  gerar:d=>`# Organizador de arquivos — feito com o assistente guiado da Fábrica
+# MOSTRA como organizaria a pasta. Não move nada.
+# Como rodar:  python meu_organizador.py
+from pathlib import Path
+
+# ===== AJUSTE AQUI =====
+PASTA = ${JSON.stringify(d)}  # pasta que você quer organizar
+# =======================
+
+TIPOS = {"Fotos": [".jpg", ".jpeg", ".png"], "Documentos": [".pdf", ".docx", ".txt"],
+         "Vídeos": [".mp4", ".mkv"], "Músicas": [".mp3"]}
+
+def main():
+    pasta = Path(PASTA).expanduser()
+    if not pasta.exists():
+        print("Pasta não encontrada:", pasta); return
+    for arquivo in sorted(pasta.iterdir()):
+        if arquivo.is_file():
+            destino = next((nome for nome, exts in TIPOS.items()
+                            if arquivo.suffix.lower() in exts), "Outros")
+            print(f"{arquivo.name}  ->  {destino}/")
+    print("\\nIsto foi só uma simulação: nada foi movido.")
+
+if __name__ == "__main__":
+    main()
+`}
+];
+
+let escolhido = null, codigoAtual = "";
+const $ = id => document.getElementById(id);
+function mostrar(passo){
+  [1,2,3].forEach(n => $("passo"+n).classList.toggle("escondido", n !== passo));
+  window.scrollTo(0,0);
+}
+TIPOS.forEach(t => {
+  const b = document.createElement("button");
+  b.className = "opcao";
+  b.innerHTML = t.nome + "<small>" + t.desc + "</small>";
+  b.onclick = () => {
+    escolhido = t;
+    $("pergunta").textContent = t.pergunta;
+    $("detalhe").placeholder = "Ex.: " + t.exemplo;
+    $("detalhe").value = "";
+    mostrar(2); $("detalhe").focus();
+  };
+  $("opcoes").appendChild(b);
+});
+$("montar").onclick = () => {
+  const detalhe = $("detalhe").value.trim() || escolhido.exemplo;
+  codigoAtual = escolhido.gerar(detalhe);
+  $("codigo").textContent = codigoAtual;
+  $("nomeArquivo").textContent = escolhido.arquivo;
+  $("cmdWindows").textContent = "python " + escolhido.arquivo;
+  $("cmdAndroid").textContent = "python " + escolhido.arquivo;
+  $("aviso").textContent = "";
+  mostrar(3);
+};
+$("detalhe").addEventListener("keydown", e => { if (e.key === "Enter") $("montar").click(); });
+document.querySelectorAll("[data-voltar]").forEach(b => b.onclick = () => mostrar(1));
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(codigoAtual); $("aviso").textContent = "✅ Código copiado!"; }
+  catch(e){ $("aviso").textContent = "Não consegui copiar sozinho: segure o dedo no código e copie."; }
+};
+$("baixar").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([codigoAtual], {type:"text/x-python"}));
+  a.download = escolhido.arquivo; a.click();
+  URL.revokeObjectURL(a.href);
+  $("aviso").textContent = "✅ Baixando " + escolhido.arquivo;
+};
+</script>
+</body>
+</html>
