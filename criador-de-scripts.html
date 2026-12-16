@@ -193,4 +193,4 @@ function projetos(){const lista=JSON.parse(localStorage.getItem("criador-scripts
 function abrir(i){const p=JSON.parse(localStorage.getItem("criador-scripts")||"[]")[i];if(!p)return;escolher(p.modelo);$("nome").value=p.nome;$("alvo").value=p.alvo;gerar()}
 ["nome","alvo","limite","horario","pasta"].forEach(id=>$(id).addEventListener("input",gerar));
 desenharModelos();gerar();projetos();
-</script></body></html>
+</script><script>window.RESULTADO_PRONTO={tipo:"script"};</script><script src="resultado-pronto.js?v=202612161535"></script></body></html>
