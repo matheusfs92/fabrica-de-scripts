@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de JavaScript — Matheus Farias</title>
+<style>
+  :root{--fundo:#141a08;--cartao:#232b10;--texto:#f7f9ee;--suave:#d6ddba;--destaque:#f7df1e}
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+  main{max-width:860px;margin:0 auto;padding:24px 18px 56px}
+  h1{font-size:2.2rem;margin:.2em 0} h2{margin-top:1.6em;color:var(--destaque)}
+  p{font-size:1.08rem;color:var(--suave)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .cartao{display:block;background:var(--cartao);border-radius:14px;padding:18px;text-decoration:none;color:var(--texto);min-height:44px}
+  a.cartao:active{outline:3px solid var(--destaque)}
+  a.cartao .abrir{display:block;margin-top:10px;color:var(--destaque);font-weight:bold}
+  .cartao h3{margin:.1em 0 .4em;font-size:1.15rem}
+  a{color:var(--destaque)} .botao{display:inline-block;background:var(--destaque);color:#1a1600;
+    font-weight:bold;padding:12px 20px;border-radius:999px;text-decoration:none;margin:6px 6px 0 0}
+  code{background:#0d1005;padding:2px 7px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Fábrica de Scripts Python</a></p>
+  <h1>🟨 Fábrica de JavaScript</h1>
+  <p>A mesma fábrica, só que em JavaScript — a linguagem das páginas de site.
+  Separada da de Python para não confundir. Do Matheus Farias (@matheusfs1992).</p>
+  <a class="botao" href="guiado-javascript.html">🧭 Meu primeiro script guiado</a>
+  <a class="botao" href="dicionario-javascript.html">📒 Dicionário de JavaScript</a>
+  <a class="botao" href="testador-javascript.html">🧪 Testador de JavaScript</a>
+  <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/modelos-javascript">Ver os modelos</a>
+  <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/aprendizado-javascript">Aprender do zero</a>
+
+  <h2>Modelos prontos</h2>
+  <div class="grade">
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos-javascript/vigia-noticias.js"><h3>📰 Vigia de notícias</h3><p>Busca palavra em RSS com fetch e avisa o que achou.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos-javascript/vigia-preco.js"><h3>💲 Vigia de preço</h3><p>Avisa se o preço mudar além do limite.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos-javascript/resumo-diario.js"><h3>🗓️ Resumo diário</h3><p>Textinho do dia com as tarefas.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos-javascript/coletor-links.js"><h3>🔗 Coletor de links</h3><p>Lista os links de uma página pública.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="modelos-javascript/imagem-canvas.html"><h3>🖼️ Imagem com texto</h3><p>Desenha título e texto com Canvas, no navegador.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos-javascript/legenda-automatica.js"><h3>✍️ Legenda automática</h3><p>Legenda de Facebook e X (até 280 letras).</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/modelos-javascript/clonador-conceito.md"><h3>🧬 Clonador de sites</h3><p>Conceito e limites em JavaScript: CORS, permissão e robots.txt.</p><span class="abrir">Toque para abrir →</span></a>
+  </div>
+
+  <h2>Aprender do zero</h2>
+  <p>10 lições curtas: o que é JavaScript, oi mundo, guardar valor, decidir,
+  repetir, lista, função, página, internet e erro sem medo.</p>
+  <a class="botao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/aprendizado-javascript/README.md">Começar a trilha</a>
+
+  <h2>Receitas prontas</h2>
+  <div class="grade">
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/tree/main/receitas-javascript"><h3>🍳 Receitas</h3><p>Avisar notícia, lembrete de conta e renomear em simulação.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="guiado-javascript.html"><h3>🧭 Guiado</h3><p>Responda e baixe o script pronto, sem escrever código.</p><span class="abrir">Toque para abrir →</span></a>
+  </div>
+
+  <h2>Ajuda sem medo</h2>
+  <div class="grade">
+    <a class="cartao" href="dicionario-javascript.html"><h3>📒 Dicionário de comandos</h3><p>Busque pelo que quer fazer e copie o exemplo. 119 comandos em português simples.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="testador-javascript.html"><h3>🧪 Testador de JavaScript</h3><p>Cole o código e confira a escrita antes de rodar. Nada é executado.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="corretor-erro-javascript.html"><h3>🩹 Corretor de erro</h3><p>Cole o erro, entenda em português simples.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="tradutor-javascript.html"><h3>🔤 Tradutor de código</h3><p>Linha por linha, por regras simples.</p><span class="abrir">Toque para abrir →</span></a>
+    <a class="cartao" href="https://github.com/matheusfs92/fabrica-de-scripts/blob/main/como-rodar-javascript.md"><h3>▶️ Como rodar</h3><p>Navegador, Node no Windows e Termux no Android.</p><span class="abrir">Toque para abrir →</span></a>
+  </div>
+
+  <h2>Como começar</h2>
+  <p>No navegador: F12, aba Console, cole o código. No computador: instale o
+  Node e rode <code>node modelos-javascript/legenda-automatica.js</code>.
+  Ajuste o bloco <strong>AJUSTE AQUI</strong>. Só isso.</p>
+  <p><a href="index.html">← Voltar para a Fábrica de Scripts Python</a></p>
+</main>
+</body>
+</html>
