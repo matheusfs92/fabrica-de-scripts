@@ -55,3 +55,30 @@ favicon.
   páginas, crie uma de cada vez e ligue pelos botões/menu.
 - Projeto salvo no navegador fica só naquele aparelho. Para guardar
   de verdade, baixe o .html do site e o .json do projeto.
+
+## Melhorias (10 ideias)
+
+1. **Modelos de verdade:** loja, memorial, notícias/dados, portfólio,
+   restaurante/delivery, igreja/comunidade, currículo, contato e
+   página de dados.
+2. **Tema com um toque:** botão Claro/Escuro na barra, além das
+   6 paletas.
+3. **Publicar no GitHub Pages:** direto da página com token digitado
+   na hora (nunca guardado, campo apagado depois) ou pelo guia
+   `publicar-site.html`, passo a passo com caixinhas para marcar.
+4. **Blocos inteligentes:** WhatsApp, Pix (copiar chave), produto,
+   galeria, contagem regressiva, mapa, vídeo e formulário.
+5. **Celular automático:** o exportado empilha os blocos no celular;
+   prévia celular/computador no editor.
+6. **Banco de imagens grátis:** busca no Openverse por palavra, sem
+   chave; se não responder, links de busca Unsplash/Pexels para colar
+   o link. Confira a licença antes de uso comercial.
+7. **Meus sites salvos:** listar, abrir, duplicar, baixar e apagar.
+8. **Desenho vira site:** importar foto do rascunho como referência
+   de fundo (com transparência) e desenhar os blocos por cima; a
+   referência não vai no exportado e não é IA lendo o desenho.
+9. **Loja simples:** produto com preço e botão de pedido, WhatsApp
+   e Pix no modelo de loja.
+10. **Página de dados:** bloco de número e gráfico ligados a um
+    `dados.json` configurável no formato `endereço|campo`
+    (ex.: `https://exemplo.com/dados.json|total_empresas`).
