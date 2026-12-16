@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferramenta do Memorial — Matheus Farias</title><meta name="description" content="Ferramenta do Memorial, ferramenta gratuita do Matheus Farias.">
+<style>*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:22px 16px 56px}
+.topo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.topo a{text-decoration:none;font-weight:700}
+h1{margin:.15em 0}.sub{color:var(--suave);font-size:1.05rem;max-width:65ch}
+.painel{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;box-shadow:var(--sombra);padding:18px;margin:16px 0}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,textarea,select{width:100%}
+textarea{min-height:84px;resize:vertical}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.botao{display:inline-block;background:var(--destaque);color:#17130a;font-weight:800;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;margin:6px 6px 0 0;min-height:46px}
+.botao.sec{background:var(--painel2);color:var(--texto);border:1px solid var(--linha)}
+iframe{width:100%;height:560px;border:1px solid var(--linha);border-radius:16px;background:#fff}
+canvas{max-width:100%;height:auto;border-radius:16px;box-shadow:var(--sombra)}
+pre{white-space:pre-wrap;padding:14px;overflow:auto}
+.selo{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--destaque) 22%,transparent);font-size:.85rem;font-weight:700}
+.cartao{display:block;text-decoration:none;color:var(--texto);padding:18px}
+.cartao h3{margin:.2em 0}.cartao p{color:var(--suave)}
+.aviso{border-left:5px solid var(--destaque);padding:10px 14px;background:var(--painel2);border-radius:12px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filtro{padding:9px 15px;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);cursor:pointer}
+.filtro.ativo{background:var(--destaque);color:#17130a}
+@media(max-width:560px){iframe{height:480px}.botao{width:100%;text-align:center}}</style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455"></head>
+<body><main>
+<nav class="topo"><a href="index.html">🏭 Fábrica Python</a> · <a href="javascript.html">🟨 JavaScript</a> · <a href="meus-sites.html">🌐 Meus sites</a> · <a href="mapa-projetos.html">🗺️ Mapa dos projetos</a></nav>
+<h1>🕊️ Ferramenta do Memorial</h1>
+<p class="sub">Monte uma página de homenagem com foto, vídeo e áudio. Veja pronta na tela e baixe o arquivo HTML. Nada sai do seu aparelho e o memorial oficial da Neiva não é alterado.</p>
+<section class="painel"><h2>1. Conte sobre a pessoa</h2>
+<label>Nome</label><input id="nome" value="Nome da pessoa">
+<label>Datas (ex.: 1963 — 2026)</label><input id="datas" value="">
+<label>Mensagem</label><textarea id="msg">Para sempre em nossos corações. Sua voz, seu sorriso e seu amor continuam vivos em cada lembrança.</textarea>
+<label>Cor da página</label><select id="cor"><option value="#8a6d1f">Dourado suave</option><option value="#14532d">Verde sereno</option><option value="#1e3a5f">Azul profundo</option><option value="#5b2333">Vinho</option></select>
+<h2>2. Foto, vídeo e áudio</h2>
+<label>Links de fotos (um por linha)</label><textarea id="fotos" placeholder="https://.../foto.jpg"></textarea>
+<label>Links de vídeos (um por linha)</label><textarea id="videos" placeholder="https://.../video.mp4"></textarea>
+<label>Links de áudios (um por linha)</label><textarea id="audios" placeholder="https://.../audio.mp3"></textarea>
+<label>Ou escolha arquivos do aparelho (foto/vídeo/áudio)</label>
+<input id="arquivos" type="file" multiple accept="image/*,video/*,audio/*">
+<p class="aviso">Arquivo pequeno entra dentro do HTML baixado. Arquivo grande deixa o HTML pesado — prefira link para vídeo e áudio longos.</p>
+<button class="botao" id="gerar">✨ Montar e ver pronta</button>
+<button class="botao sec" id="baixar">⬇️ Baixar página (HTML)</button>
+</section>
+<section class="painel"><h2>Resultado pronto</h2><iframe id="previa" title="Prévia do memorial"></iframe></section>
+</main><script>
+const $=id=>document.getElementById(id);let htmlAtual='',locais=[];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const linhas=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+$('arquivos').addEventListener('change',e=>{locais=[];[...e.target.files].forEach(f=>{
+ if(f.size>8*1024*1024){alert(f.name+' é grande demais para entrar no HTML. Use um link para ele.');return}
+ const r=new FileReader();r.onload=()=>{locais.push({tipo:f.type.split('/')[0],src:r.result});gerar()};r.readAsDataURL(f);});});
+function gerar(){
+ const cor=$('cor').value;
+ const fotos=[...linhas('fotos'),...locais.filter(x=>x.tipo==='image').map(x=>x.src)];
+ const videos=[...linhas('videos'),...locais.filter(x=>x.tipo==='video').map(x=>x.src)];
+ const audios=[...linhas('audios'),...locais.filter(x=>x.tipo==='audio').map(x=>x.src)];
+ const capa=fotos[0]||'';
+ htmlAtual=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memorial — ${esc($('nome').value)}</title><style>
+body{margin:0;font-family:Georgia,serif;background:#faf7f0;color:#2b2620;text-align:center}
+.capa{padding:56px 20px 30px;background:linear-gradient(180deg,${cor}22,#faf7f0)}
+.capa img{width:190px;height:190px;object-fit:cover;border-radius:50%;border:5px solid ${cor};box-shadow:0 12px 34px #0003}
+h1{font-size:2.2rem;margin:.4em 0 .1em;color:${cor}}.datas{letter-spacing:.18em;color:#7a6a4f}
+.msg{max-width:620px;margin:18px auto;font-size:1.12rem;line-height:1.7;padding:0 18px}
+h2{color:${cor};margin-top:42px}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:900px;margin:0 auto;padding:0 16px}
+.grade img,.grade video{width:100%;border-radius:16px;box-shadow:0 6px 20px #0002}audio{width:min(520px,92%);margin:8px}
+footer{padding:44px 16px;color:#8a7a5c}</style></head><body>
+<header class="capa">${capa?`<img src="${esc(capa)}" alt="Foto de ${esc($('nome').value)}">`:''}
+<h1>${esc($('nome').value)}</h1><div class="datas">${esc($('datas').value)}</div>
+<p class="msg">${esc($('msg').value)}</p></header>
+${fotos.length?`<h2>Fotos</h2><div class="grade">${fotos.map(f=>`<img src="${esc(f)}" alt="Foto de lembrança" loading="lazy">`).join('')}</div>`:''}
+${videos.length?`<h2>Vídeos</h2><div class="grade">${videos.map(v=>`<video controls preload="metadata" src="${esc(v)}"></video>`).join('')}</div>`:''}
+${audios.length?`<h2>Ouça a voz</h2>${audios.map(a=>`<div><audio controls preload="metadata" src="${esc(a)}"></audio></div>`).join('')}`:''}
+<footer>Feito com amor, para a lembrança continuar viva. 🕊️</footer></body></html>`;
+ $('previa').srcdoc=htmlAtual;
+}
+$('gerar').onclick=gerar;
+['nome','datas','msg','cor','fotos','videos','audios'].forEach(id=>$(id).addEventListener('input',gerar));
+$('baixar').onclick=()=>{gerar();const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([htmlAtual],{type:'text/html'}));a.download='memorial.html';a.click();};
+gerar();
+</script></body></html>
