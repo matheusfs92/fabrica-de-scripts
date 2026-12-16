@@ -20,3 +20,6 @@ Regra do Matheus (16/12/2026): automatizar tudo que a Muse faz repetido, e **ant
 
 ## Como conferir antes de atualizar
 Rode `python3 auditoria.py` (nesta pasta). Se der divergência, pare e corrija a regra no mesmo dia em `esteira-automatica/correcoes.md`.
+
+## Economia de créditos (1–6, 16/12/2026)
+Script primeiro e só sinal que passa acorda; resumo curto por script; imagem/capa/legenda sempre na ferramenta do site; conferência automática antes de atualizar; respostas prontas; pedidos juntos numa mensagem. Detalhe: `economia-de-creditos.md` / página `economia-de-creditos.html`.
