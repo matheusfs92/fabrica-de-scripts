@@ -3,296 +3,659 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Criador de Aplicativos — Fábrica de JavaScript</title>
+<title>Criador de Aplicativos Profissional — Fábrica de JavaScript</title>
+<meta name="description" content="Crie aplicativos para celular e Windows desenhando telas e blocos, sem escrever código. Baixe PWA instalável e código Electron, Tauri e Capacitor.">
 <style>
-:root{--fundo:#141a08;--cartao:#232b10;--texto:#f7f9ee;--suave:#d6ddba;--destaque:#f7df1e;--campo:#0d1005}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
-main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
-h1{font-size:2.1rem;margin:.2em 0}h2{color:var(--destaque);margin-top:1.7em}
-p{color:var(--suave);font-size:1.05rem}a{color:var(--destaque)}
-.botao{display:inline-block;background:var(--destaque);color:#1a1600;font-weight:bold;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;margin:6px 6px 0 0;font-size:1rem;text-decoration:none;min-height:48px}
-.botao.sec{background:var(--cartao);color:var(--texto);border:2px solid var(--destaque)}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.cartao{background:var(--cartao);border-radius:14px;padding:18px}
-label{display:block;font-weight:bold;margin:14px 0 5px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid #4a571f;background:var(--campo);color:var(--texto);font-size:1rem}
+:root{--fundo:#10130a;--painel:#1d2410;--painel2:#28331a;--texto:#f7f9ee;--suave:#d6ddba;--destaque:#f7df1e;--campo:#0b0e05;--borda:#4a571f;--erro:#ff8a80;--ok:#9be15d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+a{color:var(--destaque)}header.topo{position:sticky;top:0;z-index:50;background:#0b0e05ee;backdrop-filter:blur(6px);border-bottom:2px solid var(--borda);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header.topo strong{font-size:1.05rem;margin-right:auto}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 70px}
+h1{font-size:2.2rem;margin:.15em 0}h2{color:var(--destaque);margin:1.6em 0 .5em}h3{margin:.4em 0}
+p{color:var(--suave)} .aviso{background:#3a2f05;border-left:6px solid var(--destaque);padding:13px;border-radius:10px;color:var(--texto)}
+.botao{display:inline-block;background:var(--destaque);color:#1a1600;font-weight:bold;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;margin:5px 5px 5px 0;font-size:1rem;text-decoration:none;min-height:48px}
+.botao.sec{background:var(--painel2);color:var(--texto);border:2px solid var(--destaque)}
+.botao.mini{padding:8px 13px;min-height:42px;font-size:.95rem}
+.botao:disabled{opacity:.45;cursor:not-allowed}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.cartao{background:var(--painel);border:1px solid var(--borda);border-radius:16px;padding:17px}
+label{display:block;font-weight:bold;margin:13px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid var(--borda);background:var(--campo);color:var(--texto);font-size:1rem}
 input[type=color]{height:52px;padding:4px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal;background:var(--campo);padding:11px;border-radius:10px;margin:8px 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal;background:var(--campo);padding:11px;border-radius:10px;margin:8px 0;cursor:pointer}
 .check input{width:auto;margin-top:4px;transform:scale(1.35)}
 .passo{display:inline-block;background:var(--destaque);color:#1a1600;border-radius:999px;padding:2px 12px;font-weight:bold}
-.previas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start}
-.celular{width:300px;max-width:100%;margin:0 auto;border:10px solid #000;border-radius:36px;overflow:hidden;background:#fff}
-.celular iframe{width:100%;height:540px;border:0;display:block}
-.janela{border:3px solid #000;border-radius:12px;overflow:hidden;background:#fff}
-.janela .barra{background:#222;color:#fff;padding:8px 12px;font-size:.92rem}
-.janela iframe{width:100%;height:440px;border:0;display:block}
-.aviso{background:#3a2f05;border-left:6px solid var(--destaque);padding:14px;border-radius:10px;color:var(--texto)}
-code{background:var(--campo);padding:2px 7px;border-radius:6px}
-#msg{font-weight:bold;color:var(--destaque);min-height:1.4em}
+.modelos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.modelo{background:var(--painel);border:2px solid var(--borda);border-radius:16px;padding:16px 12px;color:var(--texto);cursor:pointer;text-align:left;font-size:1rem;min-height:112px}
+.modelo:hover,.modelo.ativo{border-color:var(--destaque);background:var(--painel2)}
+.modelo .em{font-size:2rem;display:block}.modelo small{color:var(--suave);display:block;margin-top:5px}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.aba{background:var(--painel2);color:var(--texto);border:2px solid var(--borda);border-radius:999px;padding:10px 16px;font-weight:bold;cursor:pointer;min-height:46px}
+.aba.ativa{background:var(--destaque);color:#1a1600;border-color:var(--destaque)}
+.editor{display:grid;grid-template-columns:minmax(300px,1.15fr) minmax(300px,.85fr);gap:16px;align-items:start}
+@media(max-width:860px){.editor{grid-template-columns:1fr}}
+.bloco{background:var(--painel);border:2px solid var(--borda);border-radius:14px;padding:13px;margin:10px 0;cursor:grab}
+.bloco.sel{border-color:var(--destaque)} .bloco.arrastando{opacity:.45} .bloco.oculto{opacity:.55}
+.bloco .cab{display:flex;gap:8px;align-items:center}.bloco .cab strong{margin-right:auto}
+.iconebtn{background:var(--campo);color:var(--texto);border:1px solid var(--borda);border-radius:9px;min-width:42px;min-height:42px;cursor:pointer;font-size:1rem}
+.paleta{display:flex;flex-wrap:wrap;gap:8px}.paleta button{background:var(--painel2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:10px 14px;cursor:pointer;min-height:46px;font-weight:bold}
+.gradefundo{background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:24px 24px;border-radius:14px;padding:4px 12px}
+.prevwrap{position:sticky;top:76px}
+.aparelho{margin:0 auto;border:10px solid #000;border-radius:36px;overflow:hidden;background:#fff;transition:width .25s;max-width:100%}
+.aparelho.celular{width:320px}.aparelho.tablet{width:560px;border-radius:22px}.aparelho.windows{width:100%;border:3px solid #000;border-radius:12px}
+.aparelho .barra{background:#222;color:#fff;padding:8px 12px;font-size:.92rem;display:none}
+.aparelho.windows .barra{display:block}
+.aparelho iframe{width:100%;height:560px;border:0;display:block;background:#fff}
+.aparelho.windows iframe{height:500px}
+.checklist{list-style:none;padding:0}.checklist li{padding:9px 11px;background:var(--campo);border-radius:10px;margin:7px 0}
+.ok{color:var(--ok);font-weight:bold}.falta{color:var(--erro);font-weight:bold}
+.nota{font-size:2.4rem;font-weight:bold;color:var(--destaque)}
+#msg{font-weight:bold;color:var(--destaque);min-height:1.5em}
+code{background:var(--campo);padding:2px 7px;border-radius:6px;word-break:break-word}
+details{background:var(--painel);border:1px solid var(--borda);border-radius:14px;padding:14px 17px;margin:11px 0}
+summary{font-weight:bold;cursor:pointer;font-size:1.05rem;min-height:40px}
+.linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.linha>*{flex:1}.linha>.botao{flex:0 1 auto}
 </style>
 </head>
 <body>
+<header class="topo">
+<strong>📱💻 Criador de Aplicativos</strong>
+<button class="botao sec mini" id="desfazer" title="Desfazer (Ctrl+Z)">↩️ Desfazer</button>
+<button class="botao sec mini" id="refazer" title="Refazer (Ctrl+Y)">↪️ Refazer</button>
+<a class="botao sec mini" href="#publicar">🚀 Publicar</a>
+<button class="botao mini" id="baixarZipTopo">⬇️ Baixar app</button>
+</header>
 <main>
 <p><a href="javascript.html">← Fábrica de JavaScript</a></p>
-<h1>📱💻 Criador de Aplicativos</h1>
-<p>Responda os parâmetros, como se estivesse pedindo para uma IA, e baixe um
-<strong>aplicativo web instalável (PWA)</strong> pronto: funciona no celular e no
-Windows pelo navegador, pode instalar na tela inicial e abrir sem internet.
-Depois, o pacote traz o passo seguinte para virar programa de Windows
-(Electron/Tauri) e aplicativo de celular (Capacitor/PWABuilder).</p>
-<p class="aviso"><strong>Limite honesto:</strong> esta página não compila
-<code>.exe</code> nem <code>.apk</code> aqui no navegador. O que sai pronto é o
-aplicativo PWA completo; para loja de aplicativos ou instalador, siga as
-instruções que vão dentro do pacote.</p>
+<h1>Criador de Aplicativos Profissional</h1>
+<p>Uma página só para criar aplicativo: escolha um modelo, desenhe as telas
+arrastando blocos, ajuste todos os parâmetros, confira a qualidade e baixe o
+<strong>aplicativo instalável (PWA)</strong> para celular e Windows — com código
+pronto de <strong>Electron, Tauri e Capacitor</strong> no pacote.</p>
+<p class="aviso"><strong>Limites honestos:</strong> o navegador não compila
+<code>.exe</code>/<code>.apk</code> aqui; o PWA sai pronto e instalável, e o
+pacote traz o código e o passo a passo para gerar instalador e loja. Login
+simulado guarda só neste aparelho e <strong>não é segurança de verdade</strong>.
+Notificação com o app fechado e formulário que guarda mensagens precisam de servidor.</p>
 
-<h2><span class="passo">1</span> O que é o aplicativo?</h2>
+<h2><span class="passo">1</span> Comece por um modelo completo</h2>
+<div class="modelos" id="modelos"></div>
+
+<h2>💬 Conversar para criar</h2>
+<div class="cartao">
+<p>Conte o que você quer criar, do seu jeito. O assistente pergunta, sugere
+ideias e monta os parâmetros para você ajustar no editor.</p>
+<p class="aviso">É um <strong>assistente por regras e modelos aqui no navegador</strong>,
+não IA na nuvem: nada do que você escreve sai deste aparelho. Ele desenvolve
+livremente aplicativos legítimos; só não ajuda a burlar login/paywall, roubar
+dados, criar malware/spam nem executar código perigoso. Para IA local sem
+limite de uso no seu notebook, veja a opção Ollama no guia do pacote.</p>
+<div id="chatLog" aria-live="polite" style="max-height:340px;overflow:auto"></div>
+<div class="linha">
+<input id="chatTexto" placeholder="Ex.: quero um app de loja com Pix e WhatsApp" aria-label="Sua mensagem para o assistente">
+<button class="botao" id="chatEnviar">Enviar</button>
+</div>
+<div class="paleta" style="margin-top:10px">
+<button data-sugestao="Quero um app de loja com Pix e WhatsApp">🛒 Loja</button>
+<button data-sugestao="Quero um app de notícias da minha cidade">📰 Notícias</button>
+<button data-sugestao="Quero um app para organizar tarefas e lembretes">📋 Tarefas</button>
+<button data-sugestao="Me dá uma ideia legal de aplicativo">💡 Me dá uma ideia</button>
+<button data-sugestao="Como publico meu aplicativo grátis?">🚀 Como publicar</button>
+</div>
+</div>
+
+<h2><span class="passo">2</span> Identidade e parâmetros</h2>
 <div class="grade">
 <div class="cartao">
-<label for="nome">Nome do aplicativo</label>
-<input id="nome" value="Meu Aplicativo">
-<label for="descricao">Descrição curta</label>
-<input id="descricao" value="Feito na Fábrica de JavaScript">
-<label for="tipo">Tipo de aplicativo</label>
+<label for="nome">Nome do aplicativo</label><input id="nome">
+<label for="descricao">Descrição curta</label><input id="descricao">
+<label for="tipo">Tipo principal</label>
 <select id="tipo">
-<option value="lista">📋 Lista / tarefas</option>
-<option value="loja">🛒 Loja simples</option>
-<option value="noticias">📰 Notícias</option>
-<option value="dados">📊 Dados e gráfico</option>
-<option value="memorial">🕊️ Memorial / fotos</option>
-<option value="formulario">📝 Formulário</option>
-<option value="calculadora">🧮 Calculadora</option>
-<option value="chat">💬 Chat simples</option>
-<option value="agenda">🗓️ Agenda / lembretes</option>
+<option value="lista">📋 Lista / tarefas</option><option value="loja">🛒 Loja</option>
+<option value="noticias">📰 Notícias</option><option value="dados">📊 Dados e gráfico</option>
+<option value="memorial">🕊️ Memorial / fotos</option><option value="formulario">📝 Formulário</option>
+<option value="calculadora">🧮 Calculadora</option><option value="chat">💬 Chat simples</option>
+<option value="agenda">🗓️ Agenda</option><option value="restaurante">🍽️ Restaurante / cardápio</option>
+<option value="igreja">⛪ Igreja / comunidade</option><option value="curriculo">🧑‍💼 Currículo / portfólio</option>
 </select>
-<label for="idioma">Idioma</label>
-<select id="idioma"><option>pt-BR</option><option>pt-PT</option><option>en</option><option>es</option></select>
-<label for="dados">Dados de exemplo (um por linha)</label>
-<textarea id="dados" rows="5">Primeiro item
-Segundo item
-Terceiro item</textarea>
+<label for="idioma">Idioma do aplicativo</label>
+<select id="idioma"><option value="pt-BR">Português (Brasil)</option><option value="pt-PT">Português (Portugal)</option><option value="en">English</option><option value="es">Español</option></select>
+<label for="autor">Autor / empresa</label><input id="autor" placeholder="Seu nome">
+<label for="versao">Versão</label><input id="versao" value="1.0.0">
 </div>
 <div class="cartao">
-<label for="emoji">Ícone (emoji)</label>
-<input id="emoji" value="📱" maxlength="4">
-<label for="cor">Cor principal</label>
-<input id="cor" type="color" value="#f7df1e">
-<label for="tema">Tema</label>
-<select id="tema"><option value="escuro">Escuro</option><option value="claro">Claro</option></select>
+<label for="emoji">Ícone (emoji)</label><input id="emoji" maxlength="4">
+<label for="cor">Cor principal</label><input id="cor" type="color">
+<label for="cor2">Cor de fundo</label><input id="cor2" type="color">
+<label for="tema">Tema</label><select id="tema"><option value="escuro">Escuro</option><option value="claro">Claro</option><option value="auto">Automático (segue o aparelho)</option></select>
 <label for="fonte">Fonte</label>
 <select id="fonte">
 <option value="Arial,Helvetica,sans-serif">Arial (simples)</option>
+<option value="Verdana,Geneva,sans-serif">Verdana (larga)</option>
 <option value="Georgia,serif">Georgia (clássica)</option>
+<option value="'Trebuchet MS',sans-serif">Trebuchet (moderna)</option>
 <option value="'Courier New',monospace">Courier (máquina)</option>
-<option value="Verdana,sans-serif">Verdana (larga)</option>
 </select>
-<label for="botaoTexto">Texto do botão principal</label>
-<input id="botaoTexto" value="Começar">
-<label for="botaoLink">Link do botão principal</label>
-<input id="botaoLink" placeholder="https://... (pode deixar vazio)">
+<label for="navegacao">Navegação entre telas</label>
+<select id="navegacao"><option value="inferior">Abas embaixo (celular)</option><option value="superior">Abas em cima</option><option value="lateral">Menu lateral (Windows)</option></select>
 </div>
-</div>
-
-<h2><span class="passo">2</span> Telas e blocos</h2>
-<div class="grade">
-<div class="cartao"><strong>Telas / abas</strong>
-<label class="check"><input type="checkbox" class="tela" value="Início" checked> Início</label>
-<label class="check"><input type="checkbox" class="tela" value="Lista" checked> Lista</label>
-<label class="check"><input type="checkbox" class="tela" value="Sobre"> Sobre</label>
-<label class="check"><input type="checkbox" class="tela" value="Contato"> Contato</label>
-<label class="check"><input type="checkbox" class="tela" value="Configurações"> Configurações</label>
-</div>
-<div class="cartao"><strong>Blocos extras</strong>
-<label for="whats">WhatsApp (número com DDD, só números)</label>
-<input id="whats" placeholder="Ex.: 5551999999999">
-<label for="pix">Chave Pix (para botão copiar)</label>
-<input id="pix" placeholder="Pode deixar vazio">
-<label for="mapa">Link de mapa</label>
-<input id="mapa" placeholder="Link do Google Maps (pode deixar vazio)">
-<label for="video">Link de vídeo (YouTube)</label>
-<input id="video" placeholder="https://www.youtube.com/watch?v=...">
-</div>
-</div>
-
-<h2><span class="passo">3</span> Como ele se comporta?</h2>
-<div class="grade">
 <div class="cartao">
-<label class="check"><input type="checkbox" id="offline" checked> Funcionar sem internet (offline)</label>
-<label class="check"><input type="checkbox" id="salvar" checked> Salvar dados no aparelho</label>
-<label class="check"><input type="checkbox" id="instalar" checked> Botão “Instalar aplicativo”</label>
-<label class="check"><input type="checkbox" id="notificacoes"> Pedir permissão de notificações</label>
-<p>Notificação de verdade, chegando com o app fechado, precisa de servidor.
-Sem servidor, o app só avisa com ele aberto. Não prometo o que não dá.</p>
+<strong>Tela de abertura (splash)</strong>
+<label class="check"><input type="checkbox" id="splashAtiva"> Mostrar tela de abertura</label>
+<label for="splashTexto">Texto da abertura</label><input id="splashTexto">
+<label for="splashTempo">Tempo (segundos)</label><input id="splashTempo" type="number" min="0" max="10" step="0.5">
+<strong>Ícones gerados no pacote</strong>
+<p>SVG + PNG 512, 192, 180 e 32, desenhados do emoji e da cor escolhidos.</p>
 </div>
-<div class="cartao"><strong>Acessibilidade</strong>
+</div>
+
+<h2><span class="passo">3</span> Desenhe as telas</h2>
+<p>Toque numa tela, arraste os blocos para mudar a ordem (ou use ↑ ↓), toque
+num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o topo da tela.</p>
+<div class="abas" id="abasTelas"></div>
+<div class="linha">
+<input id="novaTelaNome" placeholder="Nome da nova tela" aria-label="Nome da nova tela">
+<button class="botao sec" id="addTela">➕ Nova tela</button>
+<button class="botao sec" id="renomearTela">✏️ Renomear tela</button>
+<button class="botao sec" id="apagarTela">🗑️ Apagar tela</button>
+</div>
+<div class="editor">
+<div>
+<div class="cartao">
+<strong>➕ Adicionar bloco na tela</strong>
+<div class="paleta" id="paleta"></div>
+<label class="check"><input type="checkbox" id="grade"> Mostrar grade de encaixe no editor</label>
+<label class="check"><input type="checkbox" id="encaixe" checked> Encaixar blocos na ordem (snap)</label>
+</div>
+<div id="listaBlocos"></div>
+</div>
+<div>
+<div class="cartao" id="propriedades">
+<strong>🎛️ Propriedades do bloco</strong>
+<p id="semBloco">Toque num bloco para editar aqui.</p>
+<div id="formBloco" hidden>
+<label for="bTitulo">Título</label><input id="bTitulo">
+<label for="bTexto">Texto / itens (um por linha)</label><textarea id="bTexto" rows="5"></textarea>
+<label for="bLink">Link / endereço</label><input id="bLink" placeholder="https://...">
+<label for="bCor">Cor do bloco</label><input id="bCor" type="color">
+<label for="bTamanho">Tamanho</label>
+<select id="bTamanho"><option value="pequeno">Pequeno</option><option value="normal">Normal</option><option value="grande">Grande</option></select>
+<label class="check"><input type="checkbox" id="bOculto"> Ocultar bloco (camada desligada)</label>
+<div class="linha">
+<button class="botao sec mini" id="duplicarBloco">📄 Duplicar</button>
+<button class="botao sec mini" id="apagarBloco">🗑️ Apagar</button>
+</div>
+</div>
+</div>
+<div class="cartao">
+<strong>🧱 Camadas desta tela</strong>
+<ol id="camadas"></ol>
+</div>
+</div>
+</div>
+
+<h2><span class="passo">4</span> Comportamento avançado</h2>
+<div class="grade">
+<div class="cartao"><strong>Dados e busca</strong>
+<label class="check"><input type="checkbox" id="salvar"> Salvar dados no aparelho</label>
+<label class="check"><input type="checkbox" id="busca"> Busca e filtro nas listas</label>
+<label for="graficoTipo">Gráfico</label>
+<select id="graficoTipo"><option value="barras">Barras</option><option value="linha">Linha</option><option value="pizza">Pizza</option></select>
+<label for="dadosUrl">Endereço de dados (JSON, opcional)</label>
+<input id="dadosUrl" placeholder="https://.../dados.json">
+<p>Se preencher, o bloco de dados tenta ler esse endereço; sem internet, mostra os itens do bloco.</p>
+</div>
+<div class="cartao"><strong>Acesso e permissões</strong>
+<label class="check"><input type="checkbox" id="login"> Login simulado (só neste aparelho)</label>
+<p class="aviso">Login simulado <strong>não protege nada</strong>: qualquer pessoa com o aparelho entra. Para conta de verdade precisa de servidor.</p>
+<label class="check"><input type="checkbox" class="permissao" value="notifications"> Notificações</label>
+<label class="check"><input type="checkbox" class="permissao" value="camera"> Câmera</label>
+<label class="check"><input type="checkbox" class="permissao" value="microphone"> Microfone</label>
+<label class="check"><input type="checkbox" class="permissao" value="geolocation"> Localização</label>
+<label class="check"><input type="checkbox" class="permissao" value="clipboard-write"> Copiar texto (Pix)</label>
+</div>
+<div class="cartao"><strong>Instalação e acessibilidade</strong>
+<label class="check"><input type="checkbox" id="offline"> Funcionar sem internet (offline)</label>
+<label class="check"><input type="checkbox" id="instalar"> Botão “Instalar aplicativo”</label>
 <label class="check"><input type="checkbox" id="letraGrande"> Letra grande</label>
 <label class="check"><input type="checkbox" id="contraste"> Alto contraste</label>
-<label class="check"><input type="checkbox" id="leitor"> Botão “Ouvir a tela” (leitura em voz alta)</label>
-<label class="check"><input type="checkbox" id="botoesGrandes" checked> Botões grandes de tocar</label>
+<label class="check"><input type="checkbox" id="leitor"> Botão “Ouvir a tela”</label>
+<label class="check"><input type="checkbox" id="botoesGrandes"> Botões grandes de tocar</label>
+<label class="check"><input type="checkbox" id="reduzirMovimento"> Reduzir movimento</label>
 </div>
 </div>
 
-<h2><span class="passo">4</span> Prévia ao vivo</h2>
-<div class="previas">
-<div><p><strong>📱 No celular</strong></p><div class="celular"><iframe id="previaCelular" title="Prévia no celular"></iframe></div></div>
-<div><p><strong>💻 No Windows</strong></p><div class="janela"><div class="barra" id="barraJanela">Meu Aplicativo</div><iframe id="previaWindows" title="Prévia no Windows"></iframe></div></div>
+<h2><span class="passo">5</span> Prévia e qualidade</h2>
+<div class="abas" role="tablist" aria-label="Aparelho da prévia">
+<button class="aba ativa" data-aparelho="celular">📱 Celular</button>
+<button class="aba" data-aparelho="tablet">📱 Tablet</button>
+<button class="aba" data-aparelho="windows">💻 Windows</button>
+</div>
+<div class="editor">
+<div class="prevwrap"><div class="aparelho celular" id="aparelho">
+<div class="barra" id="barraJanela">Aplicativo — Windows</div>
+<iframe id="previa" title="Prévia do aplicativo"></iframe>
+</div></div>
+<div class="cartao">
+<strong>✅ Teste de qualidade do app gerado</strong>
+<p><span class="nota" id="nota">–</span> / 100</p>
+<ul class="checklist" id="checklist"></ul>
+</div>
 </div>
 
-<h2><span class="passo">5</span> Baixar e guardar</h2>
-<p>O pacote <code>.zip</code> vem com <code>index.html</code>,
-<code>manifest.json</code>, <code>sw.js</code> (offline), <code>icone.svg</code>,
-<code>README.md</code> e as instruções de Windows e celular.</p>
+<h2><span class="passo">6</span> Projetos</h2>
+<div class="cartao">
+<div class="linha">
+<input id="nomeProjeto" placeholder="Nome do projeto" aria-label="Nome do projeto">
+<button class="botao" id="salvarProjeto">💾 Salvar</button>
+</div>
+<div class="linha">
+<select id="listaProjetos" aria-label="Projetos salvos"></select>
+<button class="botao sec" id="abrirProjeto">📂 Abrir</button>
+<button class="botao sec" id="duplicarProjeto">📄 Duplicar</button>
+<button class="botao sec" id="apagarProjeto">🗑️ Apagar</button>
+</div>
+<div class="linha">
+<button class="botao sec" id="exportarProjeto">⬇️ Exportar projeto (.json)</button>
+<label class="botao sec" for="importarProjeto" style="text-align:center">⬆️ Importar projeto</label>
+<input id="importarProjeto" type="file" accept=".json,application/json" hidden>
+</div>
+<p>Projeto salvo fica neste navegador. Para guardar de verdade, exporte o .json ou baixe o pacote do app.</p>
+</div>
+
+<h2 id="publicar"><span class="passo">7</span> Baixar e publicar</h2>
+<div class="grade">
+<div class="cartao"><strong>⬇️ Pacote completo</strong>
+<p>ZIP com PWA (<code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>,
+ícones SVG/PNG, splash), código <code>electron/</code>, <code>tauri/</code> e
+<code>capacitor/</code> prontos, projeto <code>.json</code> e guias.</p>
 <button class="botao" id="baixarZip">⬇️ Baixar aplicativo (.zip)</button>
-<button class="botao sec" id="baixarHtml">Baixar só o index.html</button>
-<button class="botao sec" id="salvarProjeto">💾 Salvar projeto neste navegador</button>
-<button class="botao sec" id="abrirProjeto">📂 Abrir projeto salvo</button>
+<button class="botao sec" id="baixarHtml">Só o index.html</button>
+<button class="botao sec" id="copiarCodigo">📋 Copiar código</button>
+</div>
+<div class="cartao"><strong>🚀 Publicar no GitHub Pages</strong>
+<p>Jeito guiado: <a href="publicar-site.html">guia de publicar grátis</a>.
+Jeito direto: crie o repositório público e ligue Settings → Pages uma vez;
+depois envie os arquivos aqui. O token é <strong>digitado na hora e nunca guardado</strong> —
+ele é apagado do campo ao terminar. Use token com acesso só a esse repositório.</p>
+<label for="ghUsuario">Usuário do GitHub</label><input id="ghUsuario" placeholder="matheusfs92">
+<label for="ghRepo">Repositório</label><input id="ghRepo" placeholder="meu-aplicativo">
+<label for="ghToken">Token (não fica guardado)</label><input id="ghToken" type="password" autocomplete="off" placeholder="Cole só na hora de publicar">
+<button class="botao" id="publicarGh">🚀 Enviar arquivos ao GitHub</button>
+<p id="ghMsg" role="status"></p>
+</div>
+</div>
 <p id="msg" role="status"></p>
 
-<h2>Depois de baixar</h2>
-<p><strong>Usar já:</strong> publique os arquivos numa hospedagem grátis
-(GitHub Pages, por exemplo), abra o endereço no celular ou no Windows e use
-“Instalar aplicativo”. <strong>Virar programa:</strong> siga
-<code>empacotar-windows.md</code> (Electron ou Tauri) e
-<code>empacotar-celular.md</code> (Capacitor ou PWABuilder) dentro do pacote.</p>
+<details><summary>Depois de baixar: Windows, celular e loja</summary>
+<p><strong>Usar já:</strong> publique os arquivos (GitHub Pages), abra o endereço
+e toque em “Instalar aplicativo” no celular e no Windows.
+<strong>Windows .exe:</strong> pasta <code>electron/</code> (mais simples) ou
+<code>tauri/</code> (mais leve) do pacote, com os comandos no README de cada uma.
+<strong>Celular/loja:</strong> pasta <code>capacitor/</code> ou PWABuilder com o
+endereço público; loja exige conta de desenvolvedor e revisão.</p></details>
 <p><a href="javascript.html">← Voltar para a Fábrica de JavaScript</a></p>
 </main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function ler(){
-  return {
-    nome:$("nome").value.trim()||"Meu Aplicativo",
-    descricao:$("descricao").value.trim(),
-    tipo:$("tipo").value, idioma:$("idioma").value,
-    dados:$("dados").value.split("\n").map(s=>s.trim()).filter(Boolean),
-    emoji:$("emoji").value.trim()||"📱", cor:$("cor").value,
-    tema:$("tema").value, fonte:$("fonte").value,
-    botaoTexto:$("botaoTexto").value.trim()||"Começar",
-    botaoLink:$("botaoLink").value.trim(),
-    telas:[...document.querySelectorAll(".tela:checked")].map(c=>c.value),
-    whats:$("whats").value.replace(/\D/g,""), pix:$("pix").value.trim(),
-    mapa:$("mapa").value.trim(), video:$("video").value.trim(),
-    offline:$("offline").checked, salvar:$("salvar").checked,
-    instalar:$("instalar").checked, notificacoes:$("notificacoes").checked,
-    letraGrande:$("letraGrande").checked, contraste:$("contraste").checked,
-    leitor:$("leitor").checked, botoesGrandes:$("botoesGrandes").checked
-  };
+const clone=o=>JSON.parse(JSON.stringify(o));
+let uid=1;
+const bloco=(tipo,titulo,texto,extra)=>Object.assign({id:uid++,tipo,titulo:titulo||"",texto:texto||"",link:"",cor:"",tamanho:"normal",oculto:false},extra||{});
+const tela=(nome,icone,blocos)=>({nome,icone:icone||"🏠",blocos:blocos||[]});
+function base(){return{nome:"Meu Aplicativo",descricao:"Feito na Fábrica de JavaScript",tipo:"lista",idioma:"pt-BR",autor:"",versao:"1.0.0",emoji:"📱",cor:"#f7df1e",cor2:"#141a08",tema:"escuro",fonte:"Arial,Helvetica,sans-serif",navegacao:"inferior",splashAtiva:true,splashTexto:"Carregando…",splashTempo:1.2,salvar:true,busca:true,graficoTipo:"barras",dadosUrl:"",login:false,permissoes:[],offline:true,instalar:true,letraGrande:false,contraste:false,leitor:false,botoesGrandes:true,reduzirMovimento:false,telas:[tela("Início","🏠",[bloco("titulo","Bem-vindo",""),bloco("texto","","Edite este texto no editor."),bloco("lista","Itens","Primeiro item\nSegundo item\nTerceiro item")]),tela("Sobre","ℹ️",[bloco("texto","Sobre","Conte aqui o que o aplicativo faz.")])]};}
+const MODELOS=[
+{id:"lista",em:"📋",nome:"Lista / tarefas",desc:"Anotar e marcar feito",faz:s=>{s.nome="Minhas Tarefas";s.emoji="📋";s.telas=[tela("Tarefas","📋",[bloco("titulo","Minhas tarefas",""),bloco("lista","Para fazer","Comprar pão\nEstudar JavaScript\nCaminhar 20 minutos")]),tela("Feitas","✅",[bloco("texto","Feitas","Mova para cá o que terminar.")])];}},
+{id:"loja",em:"🛒",nome:"Loja",desc:"Produto, Pix e WhatsApp",faz:s=>{s.nome="Minha Loja";s.tipo="loja";s.emoji="🛒";s.permissoes=["clipboard-write"];s.telas=[tela("Produtos","🛒",[bloco("titulo","Produtos",""),bloco("produto","Produto 1","R$ 29,90"),bloco("produto","Produto 2","R$ 49,90"),bloco("pix","Pagar com Pix",""),bloco("whatsapp","Pedir no WhatsApp","")]),tela("Contato","💬",[bloco("whatsapp","Falar com a loja",""),bloco("mapa","Onde estamos","")])];}},
+{id:"noticias",em:"📰",nome:"Notícias",desc:"Manchetes e leitura",faz:s=>{s.nome="Notícias do Dia";s.tipo="noticias";s.emoji="📰";s.telas=[tela("Manchetes","📰",[bloco("card","Manchete principal","Resumo curto da notícia."),bloco("card","Outra notícia","Resumo curto."),bloco("video","Vídeo do dia","")]),tela("Sobre","ℹ️",[bloco("texto","Sobre","Fontes e contato.")])];}},
+{id:"dados",em:"📊",nome:"Dados",desc:"Número grande e gráfico",faz:s=>{s.nome="Painel de Dados";s.tipo="dados";s.emoji="📊";s.telas=[tela("Painel","📊",[bloco("numero","Total hoje","128"),bloco("grafico","Semana","Seg 12\nTer 19\nQua 15\nQui 22\nSex 18"),bloco("lista","Detalhes","Item A\nItem B\nItem C")])];}},
+{id:"memorial",em:"🕊️",nome:"Memorial",desc:"Fotos e lembranças",faz:s=>{s.nome="Memorial";s.tipo="memorial";s.emoji="🕊️";s.tema="claro";s.cor2="#f7f3ea";s.telas=[tela("Lembranças","🕊️",[bloco("imagem","Foto principal",""),bloco("texto","Uma lembrança","Escreva aqui."),bloco("galeria","Galeria","")]),tela("História","📖",[bloco("texto","História","Conte a história.")])];}},
+{id:"formulario",em:"📝",nome:"Formulário",desc:"Pedido e contato",faz:s=>{s.nome="Faça seu pedido";s.tipo="formulario";s.emoji="📝";s.telas=[tela("Pedido","📝",[bloco("formulario","Seus dados","Nome\nTelefone\nMensagem"),bloco("whatsapp","Ou pelo WhatsApp","")])];}},
+{id:"agenda",em:"🗓️",nome:"Agenda",desc:"Lembretes do dia",faz:s=>{s.nome="Minha Agenda";s.tipo="agenda";s.emoji="🗓️";s.permissoes=["notifications"];s.telas=[tela("Hoje","🗓️",[bloco("agenda","Lembretes","08:00 Café\n12:00 Almoço\n18:30 Caminhada"),bloco("contagem","Contagem regressiva","")])];}},
+{id:"restaurante",em:"🍽️",nome:"Restaurante",desc:"Cardápio e pedido",faz:s=>{s.nome="Meu Restaurante";s.tipo="restaurante";s.emoji="🍽️";s.cor="#ff9f1c";s.telas=[tela("Cardápio","🍽️",[bloco("produto","Prato do dia","R$ 24,90"),bloco("produto","Sobremesa","R$ 12,00"),bloco("whatsapp","Pedir agora","")]),tela("Local","📍",[bloco("mapa","Como chegar",""),bloco("texto","Horário","Seg a sex, 11h às 15h")])];}},
+{id:"igreja",em:"⛪",nome:"Igreja",desc:"Cultos e avisos",faz:s=>{s.nome="Nossa Igreja";s.tipo="igreja";s.emoji="⛪";s.telas=[tela("Início","⛪",[bloco("titulo","Bem-vindo",""),bloco("agenda","Horários","Domingo 9h\nQuarta 19h30"),bloco("video","Mensagem","")]),tela("Avisos","📣",[bloco("card","Aviso","Escreva o aviso aqui.")])];}},
+{id:"curriculo",em:"🧑‍💼",nome:"Currículo",desc:"Portfólio pessoal",faz:s=>{s.nome="Meu Currículo";s.tipo="curriculo";s.emoji="🧑‍💼";s.telas=[tela("Sobre mim","🧑‍💼",[bloco("imagem","Minha foto",""),bloco("texto","Resumo","Conte sua experiência."),bloco("lista","Habilidades","Atendimento\nInformática\nTrabalho em equipe")]),tela("Contato","💬",[bloco("whatsapp","WhatsApp",""),bloco("botao","Baixar currículo","")])];}},
+{id:"calculadora",em:"🧮",nome:"Calculadora",desc:"Contas rápidas",faz:s=>{s.nome="Calculadora";s.tipo="calculadora";s.emoji="🧮";s.telas=[tela("Calcular","🧮",[bloco("calculadora","Calculadora","")])];}},
+{id:"chat",em:"💬",nome:"Chat",desc:"Respostas prontas",faz:s=>{s.nome="Atendimento";s.tipo="chat";s.emoji="💬";s.telas=[tela("Chat","💬",[bloco("chat","Pergunte","preço, horário ou endereço"),bloco("whatsapp","Falar com pessoa","")])];}}
+];
+const TIPOS_BLOCO=[["titulo","🔠 Título"],["texto","📝 Texto"],["imagem","🖼️ Imagem"],["botao","🔘 Botão"],["card","🃏 Cartão"],["lista","📋 Lista"],["produto","🛒 Produto"],["numero","🔢 Número grande"],["grafico","📊 Gráfico"],["galeria","🖼️ Galeria"],["video","▶️ Vídeo"],["mapa","📍 Mapa"],["formulario","📝 Formulário"],["agenda","🗓️ Agenda"],["contagem","⏳ Contagem"],["whatsapp","💬 WhatsApp"],["pix","💠 Pix"],["calculadora","🧮 Calculadora"],["chat","💬 Chat"]];
+let estado=base(), telaAtual=0, blocoSel=null, historico=[], futuro=[];
+function registrar(){historico.push(JSON.stringify(estado));if(historico.length>80)historico.shift();futuro=[];botoesHistorico();}
+function botoesHistorico(){$("desfazer").disabled=!historico.length;$("refazer").disabled=!futuro.length;}
+function desfazer(){if(!historico.length)return;futuro.push(JSON.stringify(estado));estado=JSON.parse(historico.pop());telaAtual=0;blocoSel=null;sincronizar();botoesHistorico();}
+function refazer(){if(!futuro.length)return;historico.push(JSON.stringify(estado));estado=JSON.parse(futuro.pop());telaAtual=0;blocoSel=null;sincronizar();botoesHistorico();}
+$("desfazer").onclick=desfazer;$("refazer").onclick=refazer;
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();desfazer();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();refazer();}});
+function camposParaEstado(){
+  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl"].forEach(k=>estado[k]=$(k).value);
+  estado.splashTempo=parseFloat($("splashTempo").value)||0;
+  ["splashAtiva","salvar","busca","login","offline","instalar","letraGrande","contraste","leitor","botoesGrandes","reduzirMovimento"].forEach(k=>estado[k]=$(k).checked);
+  estado.permissoes=[...document.querySelectorAll(".permissao:checked")].map(c=>c.value);
 }
-function aplicar(p){
-  $("nome").value=p.nome;$("descricao").value=p.descricao;$("tipo").value=p.tipo;
-  $("idioma").value=p.idioma;$("dados").value=(p.dados||[]).join("\n");
-  $("emoji").value=p.emoji;$("cor").value=p.cor;$("tema").value=p.tema;$("fonte").value=p.fonte;
-  $("botaoTexto").value=p.botaoTexto;$("botaoLink").value=p.botaoLink;
-  document.querySelectorAll(".tela").forEach(c=>c.checked=(p.telas||[]).includes(c.value));
-  $("whats").value=p.whats;$("pix").value=p.pix;$("mapa").value=p.mapa;$("video").value=p.video;
-  ["offline","salvar","instalar","notificacoes","letraGrande","contraste","leitor","botoesGrandes"]
-    .forEach(k=>$(k).checked=!!p[k]);
-  atualizar();
+function estadoParaCampos(){
+  ["nome","descricao","tipo","idioma","autor","versao","emoji","cor","cor2","tema","fonte","navegacao","splashTexto","graficoTipo","dadosUrl"].forEach(k=>$(k).value=estado[k]??"");
+  $("splashTempo").value=estado.splashTempo??1.2;
+  ["splashAtiva","salvar","busca","login","offline","instalar","letraGrande","contraste","leitor","botoesGrandes","reduzirMovimento"].forEach(k=>$(k).checked=!!estado[k]);
+  document.querySelectorAll(".permissao").forEach(c=>c.checked=(estado.permissoes||[]).includes(c.value));
 }
-function conteudoTipo(p){
-  const itens=p.dados.map(d=>"<li>"+esc(d)+"</li>").join("");
-  const cartoes=p.dados.map(d=>'<article class="card"><h3>'+esc(d)+'</h3><p>'+esc(p.descricao)+"</p></article>").join("");
-  switch(p.tipo){
-    case "loja": return "<h2>Produtos</h2>"+p.dados.map(d=>'<article class="card"><h3>'+esc(d)+'</h3><p>Preço: R$ 0,00 — ajuste no código.</p>'+(p.whats?'<a class="btn" href="https://wa.me/'+p.whats+"?text="+encodeURIComponent("Quero: "+d)+'">Pedir no WhatsApp</a>':"")+"</article>").join("");
-    case "noticias": return "<h2>Notícias</h2>"+cartoes;
-    case "dados": return '<h2>Dados</h2><canvas id="grafico" width="640" height="320" style="width:100%;background:#fff;border-radius:12px"></canvas><ul>'+itens+"</ul>";
-    case "memorial": return "<h2>Memórias</h2>"+cartoes+"<p>Troque os textos por fotos e lembranças no código.</p>";
-    case "formulario": return '<h2>Formulário</h2><form id="form"><label>Nome<input required name="nome"></label><label>Mensagem<textarea required name="msg"></textarea></label><button class="btn">Enviar</button></form><p id="formMsg"></p>';
-    case "calculadora": return '<h2>Calculadora</h2><label>Número 1<input id="n1" type="number" value="0"></label><label>Número 2<input id="n2" type="number" value="0"></label><button class="btn" id="somar">Somar</button> <button class="btn" id="subtrair">Subtrair</button><p id="resultado" style="font-size:1.6em;font-weight:bold"></p>';
-    case "chat": return '<h2>Chat simples</h2><div id="chatLog" class="card">Olá! Pergunte preço, horário ou endereço.</div><label>Sua mensagem<input id="chatIn"></label><button class="btn" id="chatBtn">Enviar</button>';
-    case "agenda": return '<h2>Agenda</h2><ul id="listaItens">'+itens+'</ul><label>Novo lembrete<input id="novoItem"></label><button class="btn" id="addItem">Adicionar lembrete</button>';
-    default: return '<h2>Lista</h2><ul id="listaItens">'+itens+'</ul><label>Novo item<input id="novoItem"></label><button class="btn" id="addItem">Adicionar</button>';
+function desenharModelos(){
+  $("modelos").innerHTML=MODELOS.map(m=>'<button class="modelo" data-modelo="'+m.id+'"><span class="em">'+m.em+"</span><strong>"+esc(m.nome)+"</strong><small>"+esc(m.desc)+"</small></button>").join("");
+  document.querySelectorAll("[data-modelo]").forEach(b=>b.onclick=()=>{registrar();const m=MODELOS.find(x=>x.id===b.dataset.modelo);estado=base();m.faz(estado);telaAtual=0;blocoSel=null;sincronizar();$("msg").textContent="Modelo "+m.nome+" aplicado. Agora desenhe do seu jeito.";});
+}
+function desenharPaleta(){
+  $("paleta").innerHTML=TIPOS_BLOCO.map(([t,n])=>'<button data-add="'+t+'">'+n+"</button>").join("");
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{registrar();const t=b.dataset.add;const novo=bloco(t,TIPOS_BLOCO.find(x=>x[0]===t)[1].replace(/^\S+\s/,""),t==="lista"?"Item 1\nItem 2":t==="grafico"?"Seg 10\nTer 16\nQua 12":"");estado.telas[telaAtual].blocos.push(novo);blocoSel=novo.id;sincronizar();});
+}
+function desenharTelas(){
+  $("abasTelas").innerHTML=estado.telas.map((t,i)=>'<button class="aba'+(i===telaAtual?" ativa":"")+'" data-tela="'+i+'">'+esc(t.icone)+" "+esc(t.nome)+"</button>").join("");
+  document.querySelectorAll("[data-tela]").forEach(b=>b.onclick=()=>{telaAtual=+b.dataset.tela;blocoSel=null;sincronizar(false);});
+}
+function nomeTipo(t){const f=TIPOS_BLOCO.find(x=>x[0]===t);return f?f[1]:t;}
+function desenharBlocos(){
+  const blocos=estado.telas[telaAtual].blocos;
+  $("listaBlocos").className=$("grade").checked?"gradefundo":"";
+  $("listaBlocos").innerHTML=blocos.length?blocos.map((b,i)=>
+    '<div class="bloco'+(b.id===blocoSel?" sel":"")+(b.oculto?" oculto":"")+'" draggable="true" data-bloco="'+b.id+'">'
+    +'<div class="cab"><strong>'+esc(nomeTipo(b.tipo))+" — "+esc(b.titulo||"(sem título)")+'</strong>'
+    +'<button class="iconebtn" data-mover="-1" data-i="'+i+'" title="Subir">↑</button>'
+    +'<button class="iconebtn" data-mover="1" data-i="'+i+'" title="Descer">↓</button>'
+    +'<button class="iconebtn" data-olho="'+i+'" title="Mostrar/ocultar">'+(b.oculto?"🙈":"👁️")+"</button></div>"
+    +"<p>"+esc((b.texto||"").split("\n")[0]||"Toque para editar")+"</p></div>").join("")
+    :'<div class="cartao">Nenhum bloco nesta tela. Adicione um acima.</div>';
+  document.querySelectorAll("[data-bloco]").forEach(el=>{
+    el.onclick=e=>{if(e.target.closest("button"))return;blocoSel=+el.dataset.bloco;sincronizar(false);};
+    el.ondragstart=e=>{el.classList.add("arrastando");e.dataTransfer.setData("text/plain",el.dataset.bloco);};
+    el.ondragend=()=>el.classList.remove("arrastando");
+    el.ondragover=e=>e.preventDefault();
+    el.ondrop=e=>{e.preventDefault();const id=+e.dataTransfer.getData("text/plain");const de=blocos.findIndex(x=>x.id===id),para=blocos.findIndex(x=>x.id===+el.dataset.bloco);if(de<0||para<0||de===para)return;registrar();const[mov]=blocos.splice(de,1);blocos.splice(para,0,mov);sincronizar();};
+  });
+  document.querySelectorAll("[data-mover]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.mover;if(j<0||j>=blocos.length)return;registrar();[blocos[i],blocos[j]]=[blocos[j],blocos[i]];sincronizar();});
+  document.querySelectorAll("[data-olho]").forEach(b=>b.onclick=()=>{registrar();const bl=blocos[+b.dataset.olho];bl.oculto=!bl.oculto;sincronizar();});
+  $("camadas").innerHTML=blocos.map((b,i)=>"<li>"+(i+1)+". "+esc(nomeTipo(b.tipo))+" — "+esc(b.titulo||"")+(b.oculto?" (oculta)":"")+"</li>").join("")||"<li>Sem camadas.</li>";
+  const sel=blocos.find(b=>b.id===blocoSel);
+  $("semBloco").hidden=!!sel;$("formBloco").hidden=!sel;
+  if(sel){$("bTitulo").value=sel.titulo;$("bTexto").value=sel.texto;$("bLink").value=sel.link;$("bCor").value=sel.cor||estado.cor;$("bTamanho").value=sel.tamanho;$("bOculto").checked=!!sel.oculto;}
+}
+$("addTela").onclick=()=>{const nome=$("novaTelaNome").value.trim();if(!nome){$("msg").textContent="Escreva o nome da nova tela.";return;}registrar();estado.telas.push(tela(nome,"📄",[bloco("titulo",nome,"")]));telaAtual=estado.telas.length-1;$("novaTelaNome").value="";sincronizar();};
+$("renomearTela").onclick=()=>{const nome=$("novaTelaNome").value.trim();if(!nome){$("msg").textContent="Escreva o novo nome e toque em Renomear.";return;}registrar();estado.telas[telaAtual].nome=nome;$("novaTelaNome").value="";sincronizar();};
+$("apagarTela").onclick=()=>{if(estado.telas.length<=1){$("msg").textContent="O aplicativo precisa de pelo menos uma tela.";return;}if(!confirm("Apagar a tela "+estado.telas[telaAtual].nome+"?"))return;registrar();estado.telas.splice(telaAtual,1);telaAtual=0;blocoSel=null;sincronizar();};
+["bTitulo","bTexto","bLink","bCor","bTamanho","bOculto"].forEach(id=>$(id).addEventListener("input",()=>{
+  const sel=estado.telas[telaAtual].blocos.find(b=>b.id===blocoSel);if(!sel)return;
+  sel.titulo=$("bTitulo").value;sel.texto=$("bTexto").value;sel.link=$("bLink").value.trim();
+  sel.cor=$("bCor").value;sel.tamanho=$("bTamanho").value;sel.oculto=$("bOculto").checked;
+  desenharBlocos();atualizarPrevia();
+}));
+$("duplicarBloco").onclick=()=>{const blocos=estado.telas[telaAtual].blocos;const i=blocos.findIndex(b=>b.id===blocoSel);if(i<0)return;registrar();const copia=clone(blocos[i]);copia.id=uid++;copia.titulo+=" (cópia)";blocos.splice(i+1,0,copia);blocoSel=copia.id;sincronizar();};
+$("apagarBloco").onclick=()=>{const blocos=estado.telas[telaAtual].blocos;const i=blocos.findIndex(b=>b.id===blocoSel);if(i<0)return;registrar();blocos.splice(i,1);blocoSel=null;sincronizar();};
+$("grade").onchange=()=>desenharBlocos();
+document.querySelectorAll("[data-aparelho]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-aparelho]").forEach(x=>x.classList.toggle("ativa",x===b));$("aparelho").className="aparelho "+b.dataset.aparelho;});
+</script>
+<script>
+"use strict";
+function linhas(t){return String(t||"").split("\n").map(s=>s.trim()).filter(Boolean);}
+function ytEmbed(url){const m=String(url||"").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/);return m?"https://www.youtube.com/embed/"+m[1]:"";}
+function blocoHtml(p,b){
+  if(b.oculto)return "";
+  const cor=b.cor||p.cor, tam=b.tamanho==="grande"?"1.35em":b.tamanho==="pequeno"?".9em":"1em";
+  const itens=linhas(b.texto);
+  const btn=(txt,href)=>'<a class="btn" style="background:'+esc(cor)+'" href="'+esc(href||"#")+'">'+esc(txt)+"</a>";
+  let corpo="";
+  switch(b.tipo){
+    case "titulo": corpo="<h2 style='font-size:1.7em'>"+esc(b.titulo)+"</h2>"+(b.texto?"<p>"+esc(b.texto)+"</p>":"");break;
+    case "imagem": corpo=(b.titulo?"<h3>"+esc(b.titulo)+"</h3>":"")+(b.link?'<img src="'+esc(b.link)+'" alt="'+esc(b.titulo)+'" style="width:100%;border-radius:14px">':"<p>🖼️ Coloque o link da imagem no bloco.</p>")+(b.texto?"<p>"+esc(b.texto)+"</p>":"");break;
+    case "botao": corpo=btn(b.titulo||"Abrir",b.link);break;
+    case "card": corpo='<article class="card"><h3>'+esc(b.titulo)+"</h3><p>"+esc(b.texto)+"</p>"+(b.link?btn("Abrir",b.link):"")+"</article>";break;
+    case "lista": case "agenda":
+      corpo="<h3>"+esc(b.titulo)+"</h3>"+(p.busca?'<input class="busca" type="search" placeholder="Buscar…" aria-label="Buscar">':"")
+      +'<ul class="lista" data-lista>'+itens.map(i=>"<li>"+esc(i)+"</li>").join("")+"</ul>"
+      +(p.salvar?'<label>Novo item<input class="novoItem"></label><button class="btn addItem" style="background:'+esc(cor)+'">Adicionar</button>':"");break;
+    case "produto": corpo='<article class="card"><h3>'+esc(b.titulo)+"</h3><p><strong>"+esc(b.texto)+"</strong></p>"+btn("Pedir",b.link||"#")+"</article>";break;
+    case "numero": corpo='<div class="card" style="text-align:center"><div style="font-size:3em;font-weight:bold;color:'+esc(cor)+'">'+esc(b.texto||"0")+"</div><p>"+esc(b.titulo)+"</p></div>";break;
+    case "grafico": corpo="<h3>"+esc(b.titulo)+'</h3><canvas class="grafico" width="640" height="320" data-valores="'+esc(JSON.stringify(itens))+'" style="width:100%;background:#fff;border-radius:12px"></canvas>';break;
+    case "galeria": corpo="<h3>"+esc(b.titulo)+'</h3><div class="galeria">'+itens.map(u=>'<img src="'+esc(u)+'" alt="" loading="lazy">').join("")+"</div>"+(itens.length?"":"<p>Coloque um link de imagem por linha no texto do bloco.</p>");break;
+    case "video": {const e=ytEmbed(b.link);corpo="<h3>"+esc(b.titulo)+"</h3>"+(e?'<div class="video"><iframe src="'+e+'" allowfullscreen title="Vídeo"></iframe></div>':b.link?btn("▶️ Ver vídeo",b.link):"<p>Coloque o link do YouTube no bloco.</p>");break;}
+    case "mapa": corpo="<h3>"+esc(b.titulo)+"</h3>"+(b.link?btn("📍 Ver no mapa",b.link):"<p>Coloque o link do mapa no bloco.</p>");break;
+    case "formulario": corpo="<h3>"+esc(b.titulo)+'</h3><form class="form">'+(itens.length?itens:["Nome","Mensagem"]).map(c=>"<label>"+esc(c)+(c.toLowerCase().includes("mensagem")?'<textarea required></textarea>':'<input required>')+"</label>").join("")+'<button class="btn" style="background:'+esc(cor)+'">Enviar</button></form><p class="formMsg"></p>';break;
+    case "contagem": corpo='<div class="card" style="text-align:center"><h3>'+esc(b.titulo||"Contagem regressiva")+'</h3><div class="contagem" data-alvo="'+esc(b.link)+'" style="font-size:1.8em;font-weight:bold">—</div><p>Coloque a data no link do bloco, ex.: 2027-01-01</p></div>';break;
+    case "whatsapp": {const num=(b.link||"").replace(/\D/g,"");corpo=btn("💬 "+(b.titulo||"WhatsApp"),num?"https://wa.me/"+num:"#");break;}
+    case "pix": corpo='<button class="btn copiarPix" data-pix="'+esc(b.link)+'" style="background:'+esc(cor)+'">💠 '+(esc(b.titulo)||"Copiar chave Pix")+"</button>";break;
+    case "calculadora": corpo="<h3>"+esc(b.titulo)+'</h3><label>Número 1<input class="n1" type="number" value="0"></label><label>Número 2<input class="n2" type="number" value="0"></label><button class="btn calc" data-op="+" style="background:'+esc(cor)+'">Somar</button> <button class="btn calc" data-op="-" style="background:'+esc(cor)+'">Subtrair</button> <button class="btn calc" data-op="*" style="background:'+esc(cor)+'">Multiplicar</button> <button class="btn calc" data-op="/" style="background:'+esc(cor)+'">Dividir</button><p class="resultado" style="font-size:1.7em;font-weight:bold"></p>';break;
+    case "chat": corpo="<h3>"+esc(b.titulo)+'</h3><div class="card chatLog">Olá! Pergunte preço, horário ou endereço.</div><label>Sua mensagem<input class="chatIn"></label><button class="btn chatBtn" style="background:'+esc(cor)+'">Enviar</button>';break;
+    default: corpo=(b.titulo?"<h3>"+esc(b.titulo)+"</h3>":"")+"<p>"+esc(b.texto).replace(/\n/g,"<br>")+"</p>";
   }
+  return '<div class="bloco" style="font-size:'+tam+'">'+corpo+"</div>";
 }
 function gerarApp(p){
-  const escuro=p.tema==="escuro";
-  const fundo=p.contraste?"#000":(escuro?"#141a08":"#f7f9ee");
+  const escuro=p.tema!=="claro";
+  const fundo=p.contraste?"#000":p.cor2;
   const texto=p.contraste?"#fff":(escuro?"#f7f9ee":"#141a08");
-  const cartao=escuro?"#232b10":"#ffffff";
-  const telas=p.telas.length?p.telas:["Início"];
-  const secoes=telas.map((t,i)=>{
-    let corpo="";
-    if(i===0) corpo="<p>"+esc(p.descricao)+"</p>"+conteudoTipo(p)
-      +(p.botaoLink?'<p><a class="btn" href="'+esc(p.botaoLink)+'">'+esc(p.botaoTexto)+"</a></p>":"")
-      +(p.whats?'<p><a class="btn" href="https://wa.me/'+p.whats+'">💬 WhatsApp</a></p>':"")
-      +(p.pix?'<p><button class="btn" id="copiarPix">Copiar chave Pix</button></p>':"")
-      +(p.mapa?'<p><a class="btn" href="'+esc(p.mapa)+'">📍 Ver no mapa</a></p>':"")
-      +(p.video?'<p><a class="btn" href="'+esc(p.video)+'">▶️ Ver vídeo</a></p>':"");
-    else if(t==="Sobre") corpo="<p>"+esc(p.descricao)+"</p><p>Feito com o Criador de Aplicativos da Fábrica de JavaScript.</p>";
-    else if(t==="Contato") corpo=(p.whats?'<p><a class="btn" href="https://wa.me/'+p.whats+'">💬 WhatsApp</a></p>':"<p>Coloque seu contato aqui.</p>");
-    else if(t==="Configurações") corpo='<p><button class="btn" id="alternarTema">Alternar tema claro/escuro</button></p>';
-    else corpo="<ul>"+p.dados.map(d=>"<li>"+esc(d)+"</li>").join("")+"</ul>";
-    return '<section class="tela" data-tela="'+esc(t)+'"'+(i?" hidden":"")+"><h2>"+esc(t)+"</h2>"+corpo+"</section>";
-  }).join("\n");
-  const nav=telas.map((t,i)=>'<button data-ir="'+esc(t)+'"'+(i?'':' class="ativo"')+">"+esc(t)+"</button>").join("");
+  const cartao=escuro?"#ffffff18":"#ffffff";
+  const secoes=p.telas.map((t,i)=>'<section class="tela" data-tela="'+esc(t.nome)+'"'+(i?" hidden":"")+">"+t.blocos.map(b=>blocoHtml(p,b)).join("\n")+"</section>").join("\n");
+  const nav=p.telas.map((t,i)=>'<button data-ir="'+esc(t.nome)+'"'+(i?'':' class="ativo"')+">"+esc(t.icone)+" "+esc(t.nome)+"</button>").join("");
+  const navCss=p.navegacao==="lateral"
+    ?"nav{position:fixed;left:0;top:0;bottom:0;width:180px;display:flex;flex-direction:column;background:"+cartao+";border-right:2px solid "+p.cor+"}main{margin-left:180px}@media(max-width:640px){nav{width:64px}nav button{font-size:.72em}main{margin-left:64px}}"
+    :p.navegacao==="superior"
+    ?"nav{position:sticky;top:0;display:flex;background:"+cartao+";border-bottom:2px solid "+p.cor+"}"
+    :"nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:"+cartao+";border-top:2px solid "+p.cor+"}main{padding-bottom:96px}";
+  const permBtns=(p.permissoes||[]).map(x=>'<button class="btn permissao" data-perm="'+esc(x)+'">Permitir: '+esc(x)+"</button>").join("");
+  const js=[
+  "document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tela').forEach(s=>s.hidden=s.dataset.tela!==b.dataset.ir);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));});",
+  p.splashAtiva?"setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove();},"+Math.round((p.splashTempo||1)*1000)+");":"",
+  p.login?"const lg=document.getElementById('loginForm');if(lg){if(localStorage.getItem('app-login'))document.getElementById('loginBox').hidden=true;lg.onsubmit=e=>{e.preventDefault();localStorage.setItem('app-login',document.getElementById('loginNome').value);document.getElementById('loginBox').hidden=true;};}":"",
+  p.busca?"document.querySelectorAll('.busca').forEach(inp=>inp.oninput=()=>{const q=inp.value.toLowerCase();inp.parentElement.querySelectorAll('[data-lista] li').forEach(li=>li.hidden=!li.textContent.toLowerCase().includes(q));});":"",
+  p.salvar?"document.querySelectorAll('.addItem').forEach(btn=>btn.onclick=()=>{const box=btn.parentElement;const inp=box.querySelector('.novoItem');const v=inp.value.trim();if(!v)return;const li=document.createElement('li');li.textContent=v;box.querySelector('[data-lista]').appendChild(li);const chave='app-itens-'+location.pathname;const itens=JSON.parse(localStorage.getItem(chave)||'[]');itens.push(v);localStorage.setItem(chave,JSON.stringify(itens));inp.value='';});":"",
+  "document.querySelectorAll('.calc').forEach(b=>b.onclick=()=>{const box=b.parentElement;const a=+box.querySelector('.n1').value,c=+box.querySelector('.n2').value;const r=b.dataset.op==='+'?a+c:b.dataset.op==='-'?a-c:b.dataset.op==='*'?a*c:(c?a/c:'Não dá para dividir por zero');box.querySelector('.resultado').textContent=r;});",
+  "document.querySelectorAll('.form').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.parentElement.querySelector('.formMsg').textContent='Recebido neste aparelho. Para guardar de verdade, ligue um serviço de formulário.';});",
+  "document.querySelectorAll('.chatBtn').forEach(b=>b.onclick=()=>{const box=b.parentElement;const v=box.querySelector('.chatIn').value;const q=v.toLowerCase();const r=q.includes('preço')||q.includes('preco')?'Consulte os preços no app.':q.includes('horário')||q.includes('horario')?'Funcionamos em horário comercial.':q.includes('endereço')||q.includes('endereco')?'Veja o botão do mapa.':'Recebi! Respondo já.';const log=box.querySelector('.chatLog');const p1=document.createElement('p');p1.textContent='Você: '+v;const p2=document.createElement('p');p2.textContent='App: '+r;log.append(p1,p2);});",
+  "document.querySelectorAll('.copiarPix').forEach(b=>b.onclick=()=>{if(!b.dataset.pix){b.textContent='Coloque a chave Pix no bloco';return;}navigator.clipboard&&navigator.clipboard.writeText(b.dataset.pix).then(()=>b.textContent='Pix copiado!');});",
+  "document.querySelectorAll('.contagem').forEach(el=>{const alvo=Date.parse(el.dataset.alvo);if(!alvo)return;const tick=()=>{let s=Math.max(0,Math.floor((alvo-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;el.textContent=d+'d '+h+'h '+m+'m '+ss+'s';};tick();setInterval(tick,1000);});",
+  "document.querySelectorAll('.grafico').forEach(g=>{const dados=JSON.parse(g.dataset.valores||'[]').map(l=>{const m=l.match(/^(.*?)\\s+([\\d.,]+)$/);return m?{rotulo:m[1],valor:parseFloat(m[2].replace(',','.'))}:{rotulo:l,valor:10};});const c=g.getContext('2d');const max=Math.max(...dados.map(d=>d.valor),1);c.fillStyle='"+p.cor+"';",
+  p.graficoTipo==="linha"?"c.strokeStyle='"+p.cor+"';c.lineWidth=4;c.beginPath();dados.forEach((d,i)=>{const x=40+i*(560/Math.max(dados.length-1,1)),y=280-(d.valor/max)*240;i?c.lineTo(x,y):c.moveTo(x,y);c.fillStyle='#111';c.fillText(d.rotulo.slice(0,10),x-16,308);});c.stroke();"
+  :p.graficoTipo==="pizza"?"const total=dados.reduce((s,d)=>s+d.valor,0)||1;let ang=-Math.PI/2;const cores=['"+p.cor+"','#4da3ff','#9be15d','#ff8a80','#c792ea','#ffd54f'];dados.forEach((d,i)=>{const fat=d.valor/total*Math.PI*2;c.beginPath();c.moveTo(320,160);c.arc(320,160,130,ang,ang+fat);c.fillStyle=cores[i%cores.length];c.fill();ang+=fat;c.fillStyle='#111';c.fillText(d.rotulo.slice(0,14),20,30+i*22);});"
+  :"dados.forEach((d,i)=>{const h=(d.valor/max)*240;c.fillStyle='"+p.cor+"';c.fillRect(30+i*90,280-h,56,h);c.fillStyle='#111';c.fillText(d.rotulo.slice(0,10),30+i*90,308);});",
+  "});",
+  p.dadosUrl?"fetch("+JSON.stringify(p.dadosUrl)+").then(r=>r.json()).then(d=>{const el=document.getElementById('dadosExternos');if(el)el.textContent=JSON.stringify(d).slice(0,600);}).catch(()=>{});":"",
+  "document.querySelectorAll('.permissao').forEach(b=>b.onclick=async()=>{const nome=b.dataset.perm;try{if(nome==='notifications'){b.textContent='Notificações: '+await Notification.requestPermission();}else if(nome==='camera'||nome==='microphone'){const s=await navigator.mediaDevices.getUserMedia(nome==='camera'?{video:true}:{audio:true});s.getTracks().forEach(t=>t.stop());b.textContent=nome+': permitido';}else if(nome==='geolocation'){navigator.geolocation.getCurrentPosition(()=>b.textContent='Localização: permitida',()=>b.textContent='Localização: negada');}else{b.textContent=nome+': ok';}}catch(e){b.textContent=nome+': negado';}});",
+  p.leitor?"const ouvir=document.getElementById('ouvirBtn');if(ouvir)ouvir.onclick=()=>speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('main').innerText));":"",
+  "let promptInstalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;const b=document.getElementById('instalarBtn');if(b)b.hidden=false;});const ib=document.getElementById('instalarBtn');if(ib)ib.onclick=()=>promptInstalar&&promptInstalar.prompt();",
+  p.offline?"if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');":""
+  ].filter(Boolean).join("\n");
   return "<!DOCTYPE html>\n<html lang=\""+esc(p.idioma)+"\">\n<head>\n<meta charset=\"utf-8\">\n"
-  +'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-  +"<title>"+esc(p.emoji)+" "+esc(p.nome)+"</title>\n"
-  +'<meta name="description" content="'+esc(p.descricao)+'">\n'
-  +'<meta name="theme-color" content="'+esc(p.cor)+'">\n'
-  +'<link rel="manifest" href="manifest.json">\n<link rel="icon" href="icone.svg">\n<style>\n'
+  +'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(p.emoji)+" "+esc(p.nome)+"</title>\n"
+  +'<meta name="description" content="'+esc(p.descricao)+'">\n<meta name="author" content="'+esc(p.autor)+'">\n'
+  +'<meta name="theme-color" content="'+esc(p.cor)+'">\n<link rel="manifest" href="manifest.json">\n<link rel="icon" href="icone.svg">\n<link rel="apple-touch-icon" href="icone-180.png">\n<style>\n'
   +"body{margin:0;font-family:"+p.fonte+";background:"+fundo+";color:"+texto+";font-size:"+(p.letraGrande?"20px":"17px")+";line-height:1.55}\n"
+  +(p.reduzirMovimento?"*{animation:none!important;transition:none!important}\n":"")
   +"header{background:"+p.cor+";color:#111;padding:20px}header h1{margin:0;font-size:1.7em}\n"
-  +"main{max-width:760px;margin:0 auto;padding:18px 16px 96px}\n"
+  +"main{max-width:820px;margin:0 auto;padding:18px 16px}\n.bloco{margin:16px 0}\n"
   +".card{background:"+cartao+";border-radius:14px;padding:16px;margin:12px 0}\n"
   +".btn{display:inline-block;background:"+p.cor+";color:#111;font-weight:bold;border:0;border-radius:999px;padding:"+(p.botoesGrandes?"15px 24px":"10px 18px")+";cursor:pointer;text-decoration:none;font-size:1em;margin:4px 4px 4px 0}\n"
-  +"label{display:block;margin:12px 0}input,textarea{width:100%;padding:12px;border-radius:10px;font-size:1em;box-sizing:border-box}\n"
-  +"nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:"+cartao+";border-top:2px solid "+p.cor+"}\n"
-  +"nav button{flex:1;background:none;border:0;color:"+texto+";padding:16px 4px;font-weight:bold;cursor:pointer}\n"
-  +"nav button.ativo{background:"+p.cor+";color:#111}\n</style>\n</head>\n<body>\n"
+  +"label{display:block;margin:12px 0}input,textarea,select{width:100%;padding:12px;border-radius:10px;font-size:1em;box-sizing:border-box}\n"
+  +".galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.galeria img{width:100%;border-radius:12px}\n"
+  +".video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}\n"
+  +"nav button{flex:1;background:none;border:0;color:"+texto+";padding:15px 4px;font-weight:bold;cursor:pointer}nav button.ativo{background:"+p.cor+";color:#111}\n"
+  +navCss+"\n#splash{position:fixed;inset:0;background:"+p.cor2+";color:"+texto+";display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;font-size:1.4em}\n</style>\n</head>\n<body>\n"
+  +(p.splashAtiva?'<div id="splash"><div style="font-size:4em">'+esc(p.emoji)+"</div><strong>"+esc(p.nome)+"</strong><p>"+esc(p.splashTexto)+"</p></div>\n":"")
   +"<header><h1>"+esc(p.emoji)+" "+esc(p.nome)+"</h1><p>"+esc(p.descricao)+"</p>"
   +(p.instalar?'<button class="btn" id="instalarBtn" hidden>📲 Instalar aplicativo</button>':"")
   +(p.leitor?'<button class="btn" id="ouvirBtn">🔊 Ouvir a tela</button>':"")
-  +(p.notificacoes?'<button class="btn" id="notifBtn">🔔 Permitir notificações</button>':"")
-  +"</header>\n<main>\n"+secoes+"\n</main>\n<nav>"+nav+"</nav>\n<script>\n"
-  +"const DADOS="+JSON.stringify(p.dados)+";\n"
-  +"document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tela').forEach(s=>s.hidden=s.dataset.tela!==b.dataset.ir);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));});\n"
-  +(p.salvar?"const chave='app-itens';let itens=JSON.parse(localStorage.getItem(chave)||'null')||DADOS.slice();function desenhar(){const ul=document.getElementById('listaItens');if(ul)ul.innerHTML=itens.map(i=>'<li>'+i.replace(/</g,'&lt;')+'</li>').join('');}desenhar();const add=document.getElementById('addItem');if(add)add.onclick=()=>{const v=document.getElementById('novoItem').value.trim();if(!v)return;itens.push(v);localStorage.setItem(chave,JSON.stringify(itens));desenhar();};\n":"")
-  +"const somar=document.getElementById('somar');if(somar){const calc=s=>document.getElementById('resultado').textContent=(+document.getElementById('n1').value)+s*(+document.getElementById('n2').value);somar.onclick=()=>calc(1);document.getElementById('subtrair').onclick=()=>calc(-1);}\n"
-  +"const form=document.getElementById('form');if(form)form.onsubmit=e=>{e.preventDefault();document.getElementById('formMsg').textContent='Recebido neste aparelho. Para guardar de verdade, ligue um serviço de formulário.';};\n"
-  +"const chatBtn=document.getElementById('chatBtn');if(chatBtn)chatBtn.onclick=()=>{const v=document.getElementById('chatIn').value.toLowerCase();const r=v.includes('preço')||v.includes('preco')?'Consulte a lista de preços.':v.includes('horário')||v.includes('horario')?'Funcionamos em horário comercial.':v.includes('endereço')||v.includes('endereco')?'Veja o botão do mapa.':'Recebi! Respondo já.';document.getElementById('chatLog').innerHTML+='<p><b>Você:</b> '+v.replace(/</g,'&lt;')+'</p><p><b>App:</b> '+r+'</p>';};\n"
-  +"const g=document.getElementById('grafico');if(g){const c=g.getContext('2d');const vals=DADOS.map((_,i)=>20+((i*37)%70));vals.forEach((v,i)=>{c.fillStyle='"+p.cor+"';c.fillRect(30+i*90,300-v*3,56,v*3);c.fillStyle='#111';c.fillText(DADOS[i].slice(0,10),30+i*90,315);});}\n"
-  +(p.pix?"const cp=document.getElementById('copiarPix');if(cp)cp.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText("+JSON.stringify(p.pix)+").then(()=>cp.textContent='Pix copiado!');\n":"")
-  +"const temaBtn=document.getElementById('alternarTema');if(temaBtn)temaBtn.onclick=()=>{const d=document.body.style;const escuro=d.background!=='rgb(247, 249, 238)';d.background=escuro?'#f7f9ee':'#141a08';d.color=escuro?'#141a08':'#f7f9ee';};\n"
-  +(p.leitor?"const ouvir=document.getElementById('ouvirBtn');if(ouvir)ouvir.onclick=()=>speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('main').innerText));\n":"")
-  +(p.notificacoes?"const nb=document.getElementById('notifBtn');if(nb)nb.onclick=async()=>{const r=await Notification.requestPermission();nb.textContent='Notificações: '+r;if(r==='granted')new Notification('"+esc(p.nome)+"',{body:'Funciona com o app aberto. Com ele fechado, precisa de servidor.'});};\n":"")
-  +"let promptInstalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;const b=document.getElementById('instalarBtn');if(b)b.hidden=false;});const ib=document.getElementById('instalarBtn');if(ib)ib.onclick=()=>promptInstalar&&promptInstalar.prompt();\n"
-  +(p.offline?"if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');\n":"")
-  +"<\/script>\n</body>\n</html>\n";
+  +permBtns+"</header>\n"
+  +(p.login?'<div id="loginBox" class="card" style="margin:16px"><h2>Entrar</h2><p>Login simulado: guarda só neste aparelho, não é segurança de verdade.</p><form id="loginForm"><label>Nome<input id="loginNome" required></label><label>Senha<input type="password"></label><button class="btn">Entrar</button></form></div>\n':"")
+  +"<main>\n"+secoes+(p.dadosUrl?'\n<pre id="dadosExternos"></pre>':"")+"\n</main>\n<nav>"+nav+"</nav>\n<script>\n"+js+"\n<\/script>\n</body>\n</html>\n";
 }
-function gerarArquivos(p){
-  const manifest={name:p.nome,short_name:p.nome.slice(0,12),description:p.descricao,
-    lang:p.idioma,start_url:".",scope:".",display:"standalone",
-    background_color:p.tema==="escuro"?"#141a08":"#f7f9ee",theme_color:p.cor,
-    icons:[{src:"icone.svg",sizes:"any",type:"image/svg+xml",purpose:"any"}]};
-  const sw="const CACHE='app-v1';const ARQUIVOS=['./','index.html','manifest.json','icone.svg'];\n"
-    +"self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS))));\n"
-    +"self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));\n"
-    +"self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));\n";
-  const icone='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="'+p.cor+'"/><text x="256" y="340" font-size="260" text-anchor="middle">'+esc(p.emoji)+"</text></svg>\n";
-  const readme="# "+p.emoji+" "+p.nome+"\n\n"+p.descricao+"\n\nAplicativo web instalável (PWA) feito no Criador de Aplicativos da Fábrica de JavaScript.\n\n## Usar já\n\nPublique estes arquivos numa hospedagem (GitHub Pages, por exemplo), abra o endereço no celular ou no Windows e toque em **Instalar aplicativo**.\n\n## Arquivos\n\n- `index.html` — o aplicativo\n- `manifest.json` — nome, ícone e cor para instalar\n- `sw.js` — funcionamento sem internet\n- `icone.svg` — ícone\n- `empacotar-windows.md` — virar programa de Windows\n- `empacotar-celular.md` — virar aplicativo de celular\n\n## Limites honestos\n\nNotificação com o app fechado precisa de servidor. Formulário sem serviço por trás não guarda mensagens. Dados salvos ficam no aparelho de quem usa.\n";
-  const win="# Virar programa de Windows\n\nO PWA já instala no Windows pelo Edge/Chrome. Para instalador `.exe`, escolha um caminho:\n\n## Electron (mais simples)\n\n1. Instale o Node.js.\n2. Na pasta do app: `npm init -y` e `npm install electron --save-dev`.\n3. Crie `main.js` abrindo `index.html` numa janela.\n4. Empacote com `electron-builder`.\n\n## Tauri (mais leve)\n\n1. Instale Rust e Node.js.\n2. `npm create tauri-app@latest` e aponte para estes arquivos.\n3. `npm run tauri build` gera o instalador.\n\nNenhum dos dois roda dentro do navegador: é um passo no computador, com as ferramentas instaladas.\n";
-  const cel="# Virar aplicativo de celular\n\nO PWA já instala na tela inicial pelo Chrome. Para loja de aplicativos:\n\n## PWABuilder (sem código)\n\n1. Publique o app num endereço público (GitHub Pages).\n2. Abra pwabuilder.com, cole o endereço e baixe o pacote Android/Windows.\n\n## Capacitor (com código)\n\n1. Instale o Node.js.\n2. `npm install @capacitor/core @capacitor/cli` e `npx cap init`.\n3. Copie estes arquivos para a pasta `www`, rode `npx cap add android`.\n4. Abra no Android Studio e gere o `.aab` para a Play Store.\n\nPublicar na loja exige conta de desenvolvedor e revisão da loja.\n";
-  return {"index.html":gerarApp(p),"manifest.json":JSON.stringify(manifest,null,2)+"\n",
-    "sw.js":sw,"icone.svg":icone,"README.md":readme,
-    "empacotar-windows.md":win,"empacotar-celular.md":cel};
+function contrasteOk(hex){const m=String(hex).match(/^#([0-9a-f]{6})$/i);if(!m)return false;const n=parseInt(m[1],16);const r=n>>16&255,g=n>>8&255,b=n&255;const lum=(.299*r+.587*g+.114*b)/255;return lum>.25&&lum<.92;}
+function qualidade(p){
+  const blocos=p.telas.flatMap(t=>t.blocos.filter(b=>!b.oculto));
+  const links=blocos.map(b=>b.link).filter(Boolean);
+  const itens=[
+    ["Nome do aplicativo preenchido",!!p.nome.trim()],
+    ["Descrição preenchida",p.descricao.trim().length>=10],
+    ["Ícone definido",!!p.emoji.trim()],
+    ["Cor principal com contraste razoável",contrasteOk(p.cor)],
+    ["Pelo menos uma tela",p.telas.length>=1],
+    ["Pelo menos 3 blocos visíveis",blocos.length>=3],
+    ["Nenhuma tela vazia",p.telas.every(t=>t.blocos.some(b=>!b.oculto))],
+    ["Links começam com https://",links.every(l=>/^https:\/\//.test(l)||/^\d{4}-\d{2}-\d{2}$/.test(l))],
+    ["Funciona sem internet",!!p.offline],
+    ["Botão de instalar ligado",!!p.instalar],
+    ["Botões grandes ou letra grande",!!(p.botoesGrandes||p.letraGrande)],
+    ["Autor preenchido",!!p.autor.trim()]
+  ];
+  const nota=Math.round(itens.filter(i=>i[1]).length/itens.length*100);
+  return{nota,itens};
 }
-/* ZIP simples (sem compressão), para baixar o pacote num arquivo só */
+function atualizarPrevia(){
+  camposParaEstado();
+  $("previa").srcdoc=gerarApp(estado);
+  $("barraJanela").textContent=estado.emoji+" "+estado.nome+" — Windows";
+  const q=qualidade(estado);
+  $("nota").textContent=q.nota;
+  $("checklist").innerHTML=q.itens.map(([t,ok])=>'<li><span class="'+(ok?"ok":"falta")+'">'+(ok?"✅":"⚠️")+"</span> "+esc(t)+"</li>").join("");
+}
+function sincronizar(registrarHistorico=true){
+  estadoParaCampos();desenharTelas();desenharBlocos();atualizarPrevia();botoesHistorico();
+}
+document.addEventListener("input",e=>{if(e.target.closest("#formBloco"))return;atualizarPrevia();});
+document.addEventListener("change",e=>{if(e.target.closest("#formBloco"))return;atualizarPrevia();});
+</script>
+<script>
+"use strict";
+/* ---------- Assistente de conversa (regras, no navegador) ---------- */
+const chatLog=$("chatLog");
+function falar(quem,texto){
+  const div=document.createElement("div");
+  div.style.cssText="background:var(--campo);border-radius:12px;padding:11px 13px;margin:8px 0";
+  div.innerHTML="<strong>"+esc(quem)+":</strong> "+esc(texto).replace(/\n/g,"<br>");
+  chatLog.appendChild(div);chatLog.scrollTop=chatLog.scrollHeight;
+}
+const IDEIAS=["app de preços do mercado do bairro, com lista e busca","app de vagas da região, com aviso de vaga nova","app de cardápio com pedido no WhatsApp","app de memorial com fotos e áudios","app de dados com gráfico ligado ao seu dados.json","app de agenda de cursos gratuitos de manhã"];
+let ideiaIdx=0;
+function responderChat(msgOriginal){
+  const msg=msgOriginal.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const proibido=/(burlar|quebrar senha|roubar|malware|virus|spam|paywall|invadir|clonar conta|phishing)/.test(msg);
+  if(proibido){falar("Assistente","Nisso eu não ajudo: burlar login/paywall, roubar dados, malware ou spam ficam fora. Mas posso montar um aplicativo legítimo parecido no uso — por exemplo, sua própria loja, lista ou painel. O que você quer criar?");return;}
+  const aplicarModelo=(id,extra)=>{
+    registrar();const m=MODELOS.find(x=>x.id===id);estado=base();m.faz(estado);
+    if(extra)extra(estado);
+    telaAtual=0;blocoSel=null;sincronizar();
+  };
+  if(/ideia|nao sei|sugere|sugestao/.test(msg)){
+    const ideia=IDEIAS[ideiaIdx++%IDEIAS.length];
+    falar("Assistente","Que tal um "+ideia+"? Se gostar, me diga “faz esse” ou conte do seu jeito: para quem é, o que a pessoa faz nele e se precisa de WhatsApp, Pix, mapa ou gráfico.");
+    return;
+  }
+  if(/publicar|github|colocar no ar|hospedar/.test(msg)){
+    falar("Assistente","Para publicar grátis: baixe o pacote na etapa 7, crie um repositório público no GitHub, envie os arquivos e ligue Settings → Pages (main, / root). Em minutos o endereço fica usuario.github.io/nome-do-app/. Tem guia passo a passo no botão “Guia: publicar grátis” e envio direto com token digitado na hora, sem guardar.");
+    return;
+  }
+  if(/ollama|ia local|sem trava|sem limite/.test(msg)){
+    falar("Assistente","IA local sem limite de uso é no seu notebook, com Ollama: instale o Ollama, baixe um modelo do tamanho que cabe nos 8 GB (ex.: qwen3.5:4b) e converse sem depender de nuvem. Aqui no Criador, o assistente é por regras e não manda nada para fora.");
+    return;
+  }
+  const mapa=[[/loja|vender|produto|pix|whatsapp/,"loja","loja com produtos, Pix e WhatsApp"],
+    [/noticia|jornal|manchete/,"noticias","notícias com manchetes e vídeo"],
+    [/tarefa|lista|organizar|lembrete|agenda/,"lista","lista de tarefas com busca e salvar no aparelho"],
+    [/dado|grafico|painel|numero/,"dados","painel de dados com gráfico"],
+    [/memorial|foto|lembranca|familia/,"memorial","memorial com fotos e lembranças"],
+    [/formulario|pedido|cadastro|contato/,"formulario","formulário de pedido"],
+    [/restaurante|cardapio|comida|lanche/,"restaurante","cardápio com pedido no WhatsApp"],
+    [/igreja|culto|comunidade/,"igreja","igreja com horários e avisos"],
+    [/curriculo|portfolio|trabalho/,"curriculo","currículo/portfólio"],
+    [/calculadora|conta|calcular/,"calculadora","calculadora"],
+    [/chat|atendimento|responder/,"chat","chat de atendimento com respostas prontas"]];
+  for(const [re,id,desc] of mapa){
+    if(re.test(msg)){
+      aplicarModelo(id,s=>{
+        if(/pix/.test(msg)&&!s.telas[0].blocos.some(b=>b.tipo==="pix"))s.telas[0].blocos.push(bloco("pix","Pagar com Pix",""));
+        if(/whatsapp/.test(msg)&&!s.telas[0].blocos.some(b=>b.tipo==="whatsapp"))s.telas[0].blocos.push(bloco("whatsapp","WhatsApp",""));
+        if(/mapa|endereco|local/.test(msg))s.telas[0].blocos.push(bloco("mapa","Onde estamos",""));
+        if(/grafico/.test(msg)&&!s.telas[0].blocos.some(b=>b.tipo==="grafico"))s.telas[0].blocos.push(bloco("grafico","Gráfico","Seg 10\nTer 16\nQua 12"));
+        if(/escuro|preto/.test(msg)){s.tema="escuro";s.cor2="#141a08";}
+        if(/claro|branco/.test(msg)){s.tema="claro";s.cor2="#f7f9ee";}
+        const nomeMatch=msgOriginal.match(/chamado?\s+["“]([^"”]+)["”]/i);
+        if(nomeMatch)s.nome=nomeMatch[1].trim();
+      });
+      falar("Assistente","Montei um aplicativo de "+desc+" para você. Olhe a prévia na etapa 5, ajuste nome, cor e blocos no editor, e me diga o que mudar: “mais escuro”, “coloca mapa”, “troca o nome para …”. Quando estiver bom, baixe o pacote na etapa 7.");
+      return;
+    }
+  }
+  if(/escuro|preto/.test(msg)){registrar();estado.tema="escuro";estado.cor2="#141a08";sincronizar();falar("Assistente","Tema escuro aplicado. Quer também mudar a cor principal?");return;}
+  if(/claro|branco/.test(msg)){registrar();estado.tema="claro";estado.cor2="#f7f9ee";sincronizar();falar("Assistente","Tema claro aplicado.");return;}
+  if(/mapa/.test(msg)){registrar();estado.telas[telaAtual].blocos.push(bloco("mapa","Onde estamos",""));sincronizar();falar("Assistente","Bloco de mapa adicionado nesta tela. Cole o link do mapa nas propriedades do bloco.");return;}
+  if(/obrigado|valeu|ficou bom|otimo|ótimo/.test(msg)){falar("Assistente","Que bom! Quando quiser, baixe o pacote e publique. Se travar em alguma parte, me pergunte aqui.");return;}
+  falar("Assistente","Entendi. Para eu montar certinho, me conte: 1) para quem é o aplicativo? 2) o que a pessoa faz nele (comprar, ler, anotar, ver dados)? 3) precisa de WhatsApp, Pix, mapa, gráfico ou formulário? Pode responder numa frase só, do seu jeito.");
+}
+function enviarChat(texto){
+  const t=(texto??$("chatTexto").value).trim();if(!t)return;
+  falar("Você",t);$("chatTexto").value="";responderChat(t);
+}
+$("chatEnviar").onclick=()=>enviarChat();
+$("chatTexto").addEventListener("keydown",e=>{if(e.key==="Enter")enviarChat();});
+document.querySelectorAll("[data-sugestao]").forEach(b=>b.onclick=()=>enviarChat(b.dataset.sugestao));
+falar("Assistente","Olá! Me conte o aplicativo que você imagina, do seu jeito. Eu pergunto, sugiro ideias e já monto os parâmetros para você ajustar. Ex.: “quero um app de loja com Pix e WhatsApp”.");
+
+/* ---------- Arquivos do pacote ---------- */
+function slug(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"meu-aplicativo";}
+function iconeSvg(p){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="'+esc(p.cor)+'"/><text x="256" y="345" font-size="260" text-anchor="middle">'+esc(p.emoji)+"</text></svg>\n";}
+function iconePng(p,tamanho){
+  return new Promise(resolve=>{
+    const c=document.createElement("canvas");c.width=c.height=tamanho;
+    const x=c.getContext("2d");x.fillStyle=p.cor;
+    const r=tamanho*.19;x.beginPath();x.roundRect(0,0,tamanho,tamanho,r);x.fill();
+    x.font=(tamanho*.52)+"px Arial";x.textAlign="center";x.textBaseline="middle";
+    x.fillText(p.emoji,tamanho/2,tamanho/2+tamanho*.03);
+    c.toBlob(async b=>resolve(new Uint8Array(await b.arrayBuffer())),"image/png");
+  });
+}
+async function gerarArquivos(p){
+  const manifest={name:p.nome,short_name:p.nome.slice(0,12),description:p.descricao,lang:p.idioma,
+    start_url:".",scope:".",display:"standalone",orientation:"any",
+    background_color:p.cor2,theme_color:p.cor,
+    icons:[{src:"icone.svg",sizes:"any",type:"image/svg+xml",purpose:"any"},
+      {src:"icone-512.png",sizes:"512x512",type:"image/png",purpose:"any maskable"},
+      {src:"icone-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
+      {src:"icone-180.png",sizes:"180x180",type:"image/png",purpose:"any"}]};
+  const sw="const CACHE='"+slug(p.nome)+"-v"+p.versao+"';const ARQUIVOS=['./','index.html','manifest.json','icone.svg','icone-512.png','icone-192.png','icone-180.png'];\n"
+    +"self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting())));\n"
+    +"self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\n"
+    +"self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(resp=>{const copia=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,copia));return resp;}).catch(()=>caches.match('index.html'))));});\n";
+  const readme="# "+p.emoji+" "+p.nome+"\n\n"+p.descricao+"\n\nVersão "+p.versao+(p.autor?" · "+p.autor:"")+"\n\nAplicativo web instalável (PWA) feito no Criador de Aplicativos Profissional da Fábrica de JavaScript.\n\n## Usar já\n\nPublique estes arquivos numa hospedagem grátis (GitHub Pages), abra o endereço no celular ou no Windows e toque em **Instalar aplicativo**.\n\n## Pastas\n\n- `electron/` — programa de Windows com Electron\n- `tauri/` — programa de Windows leve com Tauri\n- `capacitor/` — aplicativo Android/iOS com Capacitor\n- `projeto.json` — abra de novo no Criador para continuar editando\n\n## Limites honestos\n\nLogin simulado não é segurança. Notificação com o app fechado e formulário que guarda mensagens precisam de servidor. Dados salvos ficam no aparelho de quem usa.\n\n## IA local (Ollama), caminho separado\n\nPara conversar com IA sem limite de uso no seu notebook: instale o Ollama (ollama.com), baixe um modelo que caiba na memória (ex.: `ollama run qwen3.5:4b` num notebook de 8 GB) e use localmente. Isso é separado deste aplicativo e não manda dados para a nuvem.\n";
+  const electronMain="const {app,BrowserWindow}=require('electron');\nconst path=require('path');\nfunction criarJanela(){const janela=new BrowserWindow({width:1100,height:800,autoHideMenuBar:true,webPreferences:{contextIsolation:true,nodeIntegration:false}});janela.loadFile(path.join(__dirname,'..','index.html'));}\napp.whenReady().then(criarJanela);\napp.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit();});\n";
+  const electronPkg=JSON.stringify({name:slug(p.nome),version:p.versao,description:p.descricao,main:"main.js",scripts:{start:"electron .",dist:"electron-builder"},devDependencies:{electron:"^31.0.0","electron-builder":"^24.13.0"},build:{appId:"br.fabrica."+slug(p.nome).replace(/-/g,""),productName:p.nome,win:{target:"nsis"}}},null,2)+"\n";
+  const tauriConf=JSON.stringify({$schema:"https://schema.tauri.app/config/2",productName:p.nome,version:p.versao,identifier:"br.fabrica."+slug(p.nome).replace(/-/g,""),build:{frontendDist:".."},app:{windows:[{title:p.nome,width:1100,height:800}]},bundle:{active:true,targets:"all"}},null,2)+"\n";
+  const capConf=JSON.stringify({appId:"br.fabrica."+slug(p.nome).replace(/-/g,""),appName:p.nome,webDir:"www"},null,2)+"\n";
+  const guias={
+    "electron/README.md":"# Windows com Electron\n\n1. Instale o Node.js.\n2. Nesta pasta: `npm install`\n3. Testar: `npm start`\n4. Gerar instalador: `npm run dist`\n\nO `main.js` abre o `index.html` do aplicativo numa janela própria.\n",
+    "tauri/README.md":"# Windows leve com Tauri\n\n1. Instale Node.js e Rust.\n2. `npm install @tauri-apps/cli@next`\n3. Copie `tauri.conf.json` para `src-tauri/` de um projeto Tauri novo (`npm create tauri-app@latest`).\n4. `npm run tauri build` gera o instalador.\n",
+    "capacitor/README.md":"# Celular com Capacitor\n\n1. Instale o Node.js.\n2. `npm install @capacitor/core @capacitor/cli`\n3. Copie os arquivos do app para a pasta `www/` e o `capacitor.config.json` para a raiz.\n4. `npx cap add android` e abra no Android Studio para gerar o `.aab`.\n\nLoja exige conta de desenvolvedor e revisão. Sem loja, o PWA instala direto pelo navegador.\n"};
+  const arquivos={"index.html":gerarApp(p),"manifest.json":JSON.stringify(manifest,null,2)+"\n",
+    "sw.js":sw,"icone.svg":iconeSvg(p),"README.md":readme,
+    "projeto.json":JSON.stringify(p,null,2)+"\n",
+    "electron/main.js":electronMain,"electron/package.json":electronPkg,
+    "tauri/tauri.conf.json":tauriConf,"capacitor/capacitor.config.json":capConf,...guias};
+  arquivos["icone-512.png"]=await iconePng(p,512);
+  arquivos["icone-192.png"]=await iconePng(p,192);
+  arquivos["icone-180.png"]=await iconePng(p,180);
+  arquivos["icone-32.png"]=await iconePng(p,32);
+  return arquivos;
+}
+/* ZIP sem compressão */
 const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=CRC[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
 function zip(arquivos){
-  const enc=new TextEncoder();const partes=[];const central=[];let offset=0;
+  const enc=new TextEncoder(),partes=[],central=[];let offset=0;
   for(const [nome,conteudo] of Object.entries(arquivos)){
-    const nomeB=enc.encode(nome),dados=enc.encode(conteudo),crc=crc32(dados);
+    const nomeB=enc.encode(nome),dados=conteudo instanceof Uint8Array?conteudo:enc.encode(conteudo),crc=crc32(dados);
     const cab=new DataView(new ArrayBuffer(30));
-    cab.setUint32(0,0x04034b50,true);cab.setUint16(4,20,true);cab.setUint16(6,0x0800,true);cab.setUint16(8,0,true);
+    cab.setUint32(0,0x04034b50,true);cab.setUint16(4,20,true);cab.setUint16(6,0x0800,true);
     cab.setUint32(14,crc,true);cab.setUint32(18,dados.length,true);cab.setUint32(22,dados.length,true);
     cab.setUint16(26,nomeB.length,true);
     partes.push(new Uint8Array(cab.buffer),nomeB,dados);
     const cen=new DataView(new ArrayBuffer(46));
-    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
-    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint32(16,crc,true);
-    cen.setUint32(20,dados.length,true);cen.setUint32(24,dados.length,true);
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,dados.length,true);cen.setUint32(24,dados.length,true);
     cen.setUint16(28,nomeB.length,true);cen.setUint32(42,offset,true);
     central.push(new Uint8Array(cen.buffer),nomeB);
     offset+=30+nomeB.length+dados.length;
@@ -300,25 +663,57 @@ function zip(arquivos){
   const tamCentral=central.reduce((s,a)=>s+a.length,0);
   const fim=new DataView(new ArrayBuffer(22));
   fim.setUint32(0,0x06054b50,true);
-  fim.setUint16(8,Object.keys(arquivos).length,true);
-  fim.setUint16(10,Object.keys(arquivos).length,true);
+  fim.setUint16(8,Object.keys(arquivos).length,true);fim.setUint16(10,Object.keys(arquivos).length,true);
   fim.setUint32(12,tamCentral,true);fim.setUint32(16,offset,true);
   return new Blob([...partes,...central,new Uint8Array(fim.buffer)],{type:"application/zip"});
 }
 function baixar(blob,nome){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
-function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"meu-aplicativo";}
-function atualizar(){
-  const p=ler();const html=gerarApp(p);
-  $("previaCelular").srcdoc=html;$("previaWindows").srcdoc=html;
-  $("barraJanela").textContent=p.emoji+" "+p.nome+" — Windows";
-}
-document.addEventListener("input",atualizar);
-document.addEventListener("change",atualizar);
-$("baixarZip").onclick=()=>{const p=ler();baixar(zip(gerarArquivos(p)),slug(p.nome)+".zip");$("msg").textContent="Pacote baixado! Publique os arquivos e instale pelo navegador.";};
-$("baixarHtml").onclick=()=>{baixar(new Blob([gerarApp(ler())],{type:"text/html"}),"index.html");};
-$("salvarProjeto").onclick=()=>{localStorage.setItem("criador-aplicativos-projeto",JSON.stringify(ler()));$("msg").textContent="Projeto salvo neste navegador.";};
-$("abrirProjeto").onclick=()=>{const s=localStorage.getItem("criador-aplicativos-projeto");if(!s){$("msg").textContent="Nenhum projeto salvo ainda.";return;}aplicar(JSON.parse(s));$("msg").textContent="Projeto aberto.";};
-atualizar();
+async function baixarPacote(){camposParaEstado();baixar(zip(await gerarArquivos(estado)),slug(estado.nome)+".zip");$("msg").textContent="Pacote completo baixado: PWA, ícones, Electron, Tauri, Capacitor e projeto.";}
+$("baixarZip").onclick=baixarPacote;$("baixarZipTopo").onclick=baixarPacote;
+$("baixarHtml").onclick=()=>{camposParaEstado();baixar(new Blob([gerarApp(estado)],{type:"text/html"}),"index.html");};
+$("copiarCodigo").onclick=async()=>{camposParaEstado();await navigator.clipboard.writeText(gerarApp(estado));$("msg").textContent="Código do aplicativo copiado.";};
+
+/* ---------- Projetos ---------- */
+const CHAVE_PROJETOS="criador-aplicativos-projetos";
+function projetos(){try{return JSON.parse(localStorage.getItem(CHAVE_PROJETOS)||"{}");}catch(e){return{};}}
+function guardarProjetos(p){localStorage.setItem(CHAVE_PROJETOS,JSON.stringify(p));listarProjetos();}
+function listarProjetos(){const nomes=Object.keys(projetos());$("listaProjetos").innerHTML=nomes.length?nomes.map(n=>'<option value="'+esc(n)+'">'+esc(n)+"</option>").join(""):'<option value="">Nenhum projeto salvo</option>';}
+$("salvarProjeto").onclick=()=>{camposParaEstado();const nome=$("nomeProjeto").value.trim()||estado.nome;const p=projetos();p[nome]=clone(estado);guardarProjetos(p);$("listaProjetos").value=nome;$("msg").textContent="Projeto “"+nome+"” salvo neste navegador.";};
+$("abrirProjeto").onclick=()=>{const nome=$("listaProjetos").value;const p=projetos()[nome];if(!p){$("msg").textContent="Nenhum projeto para abrir.";return;}registrar();estado=Object.assign(base(),p);telaAtual=0;blocoSel=null;sincronizar();$("msg").textContent="Projeto “"+nome+"” aberto.";};
+$("duplicarProjeto").onclick=()=>{const nome=$("listaProjetos").value;const todos=projetos();if(!todos[nome])return;let novo=nome+" (cópia)",i=2;while(todos[novo])novo=nome+" (cópia "+(i++)+")";todos[novo]=clone(todos[nome]);guardarProjetos(todos);$("listaProjetos").value=novo;$("msg").textContent="Projeto duplicado: "+novo;};
+$("apagarProjeto").onclick=()=>{const nome=$("listaProjetos").value;const todos=projetos();if(!todos[nome]||!confirm("Apagar o projeto "+nome+"?"))return;delete todos[nome];guardarProjetos(todos);$("msg").textContent="Projeto apagado.";};
+$("exportarProjeto").onclick=()=>{camposParaEstado();baixar(new Blob([JSON.stringify(estado,null,2)],{type:"application/json"}),slug(estado.nome)+"-projeto.json");};
+$("importarProjeto").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(!p||!Array.isArray(p.telas))throw new Error("formato");registrar();estado=Object.assign(base(),p);telaAtual=0;blocoSel=null;sincronizar();$("msg").textContent="Projeto importado.";}catch(err){$("msg").textContent="Arquivo de projeto inválido.";}e.target.value="";};
+
+/* ---------- Publicar no GitHub Pages (token digitado na hora) ---------- */
+function b64(bytes){let s="";bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s);}
+$("publicarGh").onclick=async()=>{
+  camposParaEstado();
+  const usuario=$("ghUsuario").value.trim(),repo=$("ghRepo").value.trim(),token=$("ghToken").value.trim();
+  if(!usuario||!repo||!token){$("ghMsg").textContent="Preencha usuário, repositório e token.";return;}
+  const arquivos=await gerarArquivos(estado);
+  const enviar=Object.entries(arquivos).filter(([n])=>!n.includes("/"));
+  let feitos=0;
+  try{
+    for(const [nome,conteudo] of enviar){
+      const url="https://api.github.com/repos/"+usuario+"/"+repo+"/contents/"+encodeURIComponent(nome);
+      const cab={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+      let sha=null;
+      const atual=await fetch(url,{headers:cab});
+      if(atual.ok)sha=(await atual.json()).sha;
+      const dados=conteudo instanceof Uint8Array?conteudo:new TextEncoder().encode(conteudo);
+      const resp=await fetch(url,{method:"PUT",headers:cab,body:JSON.stringify({message:"Publica aplicativo "+estado.nome,content:b64(dados),...(sha?{sha}:{})})});
+      if(!resp.ok)throw new Error(nome+": HTTP "+resp.status);
+      feitos++;$("ghMsg").textContent="Enviando… "+feitos+"/"+enviar.length;
+    }
+    $("ghMsg").innerHTML="✅ Arquivos enviados. Se o Pages já estiver ligado, o app abre em https://"+esc(usuario)+".github.io/"+esc(repo)+"/ em alguns minutos.";
+  }catch(err){
+    $("ghMsg").textContent="Não consegui enviar ("+err.message+"). Confira se o repositório existe, é público e o token tem acesso a ele. Nada ficou guardado aqui.";
+  }finally{$("ghToken").value="";}
+};
+
+/* ---------- Início ---------- */
+desenharModelos();desenharPaleta();listarProjetos();sincronizar(false);botoesHistorico();
 </script>
 </body>
 </html>
