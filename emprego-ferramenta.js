@@ -1,0 +1,136 @@
+/* Emprego no Brasil — ferramenta dos criadores
+   Gera, no navegador, imagens (resumo + 3 partes), legendas e checklist
+   a partir do dados.json oficial. Não posta nada e não altera dados.
+   Regra do Matheus: lista sempre em 30px; item longo quebra de linha,
+   a imagem cresce — a letra nunca encolhe. */
+(function (global) {
+  "use strict";
+  var FONTE_LISTA_PX = 30;
+  var URL_DADOS = "https://matheusfs92.github.io/emprego-no-brasil/dados.json";
+  var URL_SITE = "matheusfs92.github.io/emprego-no-brasil";
+
+  function fmt(n) {
+    if (n === null || n === undefined || isNaN(Number(n))) return "não informado";
+    return Number(n).toLocaleString("pt-BR");
+  }
+  function dataBR(iso) {
+    if (!iso) return "data não informada";
+    var p = String(iso).slice(0, 10).split("-");
+    return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(iso);
+  }
+  function mesBR(mes) {
+    var nomes = ["janeiro","fevereiro","março","abril","maio","junho","julho",
+      "agosto","setembro","outubro","novembro","dezembro"];
+    var p = String(mes || "").split("-");
+    if (p.length !== 2) return String(mes || "");
+    return (nomes[Number(p[1]) - 1] || p[1]) + "/" + p[0];
+  }
+  function vagasCurto(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (!s || /^n[ãa]o informado/i.test(s)) return "vagas não informadas";
+    s = s.split("(")[0].trim();
+    return s + " vagas";
+  }
+  function vagasImagem(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (!s || s === "não informado") return "n/inf.";
+    if (/^\d{4,}$/.test(s)) return Number(s).toLocaleString("pt-BR");
+    return s;
+  }
+  function linhaEmpresa(e) {
+    /* mesmo formato da imagem atual: "1 Grupo Bimbo — Guarapuava/PR — 100+" */
+    return e.n + " " + e.empresa + " — " + e.cidade_uf + " — " + vagasImagem(e.vagas);
+  }
+
+  function validar(d) {
+    var avisos = [], ok = [];
+    if (!d || typeof d !== "object") return { ok: [], avisos: ["Dados vazios ou inválidos."] };
+    var lista = Array.isArray(d.empresas) ? d.empresas : [];
+    if (d.total_empresas === lista.length) ok.push("Total de empresas bate com a lista: " + lista.length + ".");
+    else avisos.push("Total (" + d.total_empresas + ") não bate com a lista (" + lista.length + "). Não publicar sem conferir.");
+    var estados = d.empresas_por_estado || {};
+    var soma = Object.keys(estados).reduce(function (a, k) { return a + Number(estados[k] || 0); }, 0);
+    if (soma === d.total_empresas) ok.push("Empresas por estado somam " + soma + ", igual ao total.");
+    else avisos.push("Empresas por estado somam " + soma + ", diferente do total " + d.total_empresas + ".");
+    var est = (d.estabelecimentos_fechados || {}).total;
+    if (typeof est === "number") ok.push("Estabelecimentos separados: " + est + " (fora do total de empresas e das vagas).");
+    else avisos.push("Total de estabelecimentos não encontrado nos dados.");
+    if (d.atualizado_em) ok.push("Dados atualizados em " + dataBR(d.atualizado_em) + ".");
+    else avisos.push("Campo atualizado_em ausente.");
+    var vistos = {}, dup = [];
+    lista.forEach(function (e) {
+      var chave = (e.empresa + "|" + e.cidade_uf).toLowerCase();
+      if (vistos[chave]) dup.push(e.empresa + " (" + e.cidade_uf + ")");
+      vistos[chave] = true;
+    });
+    if (dup.length) avisos.push("Possível duplicado: " + dup.join("; ") + ".");
+    else ok.push("Nenhum duplicado empresa+cidade na lista.");
+    return { ok: ok, avisos: avisos };
+  }
+
+  /* Divide a lista em 3 partes equilibradas. A parte 1 e a 3 levam
+     caixas extras, então recebem um pouco menos de itens. */
+  function dividirLista(lista) {
+    var n = lista.length;
+    var a = Math.max(1, Math.round(n / 3));
+    var b = Math.max(1, Math.round(n / 3));
+    if (a + b >= n) { b = Math.max(1, n - a - 1); }
+    return [lista.slice(0, a), lista.slice(a, a + b), lista.slice(a + b)];
+  }
+
+  function ultimas(d, qtd) {
+    var lista = Array.isArray(d.empresas) ? d.empresas : [];
+    return lista.slice(-(qtd || 5)).reverse();
+  }
+
+  function gerarLegendas(d, opcoes) {
+    opcoes = opcoes || {};
+    var total = d.total_empresas, vagas = fmt(d.vagas_afetadas_aprox);
+    var est = (d.estabelecimentos_fechados || {}).total;
+    var caged = d.caged || {};
+    var manchete = opcoes.manchete ||
+      ("Notícia ruim para o trabalhador: já são " + total +
+       " empresas fechando ou cortando vagas no Brasil, com cerca de " +
+       vagas + " vagas afetadas.");
+    var pergunta = opcoes.pergunta ||
+      "Na tua cidade, alguma empresa fechou ou cortou vaga nos últimos meses?";
+    var novas = ultimas(d, 3).map(function (e) {
+      return "• " + e.empresa + " (" + e.cidade_uf + ") — " + vagasCurto(e.vagas);
+    }).join("\n");
+    var facebook = manchete + "\n\n" +
+      "Últimos casos da lista:\n" + novas + "\n\n" +
+      "Além das empresas, são " + est + " pequenos estabelecimentos fechados, contados separados.\n" +
+      "Novo CAGED de " + mesBR(caged.mes) + ": saldo de " + fmt(caged.saldo) +
+      " vagas formais no mês.\n\n" + pergunta + "\n\n" +
+      "Dados completos e fontes: " + URL_SITE;
+    var instagram = manchete + "\n\n" + pergunta + "\n\n" +
+      "Lista completa, mapa e fontes no link da bio.\n" +
+      "#emprego #trabalho #brasil #caged #empresas";
+    var x = total + " empresas fechando ou cortando vagas no Brasil, ~" + vagas +
+      " vagas afetadas. Lista completa e fontes: " + URL_SITE;
+    if (x.length > 280) x = x.slice(0, 277) + "…";
+    return { facebook: facebook, x: x, instagram: instagram,
+             manchete: manchete, pergunta: pergunta };
+  }
+
+  var CHECKLIST = [
+    "Fonte de cada caso novo conferida na matéria original",
+    "Empresa nova não é duplicada (empresa + cidade) e é no Brasil",
+    "Estabelecimento pequeno ficou na contagem separada",
+    "Vagas sem número na fonte ficaram como “não informado” (nunca estimar)",
+    "Totais conferidos: empresas, vagas, estados somando o total, data",
+    "Imagens em 3 partes com lista em 30px, legíveis no celular",
+    "Legenda do X com até 280 caracteres",
+    "Matheus autorizou publicar",
+    "Publicar: Facebook, X, Instagram, YouTube (TikTok/Kwai ficam com o Matheus)",
+    "Sites e dados.json sincronizados e verificados ao vivo com link novo (?v=)",
+    "Fonte arquivada no arquivo de fontes no mesmo dia"
+  ];
+
+  var api = { FONTE_LISTA_PX: FONTE_LISTA_PX, URL_DADOS: URL_DADOS, URL_SITE: URL_SITE,
+    fmt: fmt, dataBR: dataBR, mesBR: mesBR, vagasCurto: vagasCurto, vagasImagem: vagasImagem,
+    linhaEmpresa: linhaEmpresa, validar: validar, dividirLista: dividirLista,
+    ultimas: ultimas, gerarLegendas: gerarLegendas, CHECKLIST: CHECKLIST };
+  global.EmpregoFerramenta = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
