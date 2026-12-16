@@ -27,6 +27,7 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
   essenciais de Python em português simples, com exemplo copiável, o que
   sai na tela e quando usar, para quem não sabe escrever código
   ([página com busca](https://matheusfs92.github.io/fabrica-de-scripts/dicionario.html)).
+- **[dicionario-javascript.md](dicionario-javascript.md)** — dicionário de JavaScript: 119 comandos, igual ao de Python, só que da linguagem das páginas de site ([página com busca](https://matheusfs92.github.io/fabrica-de-scripts/dicionario-javascript.html)).
 - **[guiado.md](guiado.md)** — meu primeiro script guiado: assistente
   passo a passo, uma pergunta por vez, monta o script pronto para
   baixar ([página](https://matheusfs92.github.io/fabrica-de-scripts/guiado.html)
