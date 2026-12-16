@@ -6,70 +6,93 @@
 <title>Criador de Aplicativos Profissional — Fábrica de JavaScript</title>
 <meta name="description" content="Crie aplicativos para celular e Windows desenhando telas e blocos, sem escrever código. Baixe PWA instalável e código Electron, Tauri e Capacitor.">
 <style>
-:root{--fundo:#10130a;--painel:#1d2410;--painel2:#28331a;--texto:#f7f9ee;--suave:#d6ddba;--destaque:#f7df1e;--campo:#0b0e05;--borda:#4a571f;--erro:#ff8a80;--ok:#9be15d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
-a{color:var(--destaque)}header.topo{position:sticky;top:0;z-index:50;background:#0b0e05ee;backdrop-filter:blur(6px);border-bottom:2px solid var(--borda);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-header.topo strong{font-size:1.05rem;margin-right:auto}
-main{max-width:1240px;margin:0 auto;padding:20px 16px 70px}
-h1{font-size:2.2rem;margin:.15em 0}h2{color:var(--destaque);margin:1.6em 0 .5em}h3{margin:.4em 0}
-p{color:var(--suave)} .aviso{background:#3a2f05;border-left:6px solid var(--destaque);padding:13px;border-radius:10px;color:var(--texto)}
-.botao{display:inline-block;background:var(--destaque);color:#1a1600;font-weight:bold;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;margin:5px 5px 5px 0;font-size:1rem;text-decoration:none;min-height:48px}
-.botao.sec{background:var(--painel2);color:var(--texto);border:2px solid var(--destaque)}
-.botao.mini{padding:8px 13px;min-height:42px;font-size:.95rem}
+:root{color-scheme:light dark;--fundo:#f6f7f9;--painel:#fff;--painel2:#eef1f5;--texto:#17202b;--suave:#5b6877;--destaque:#b58900;--acento:#f7df1e;--campo:#fff;--borda:#d9dee6;--erro:#c0392b;--ok:#1e7d32;--topo:rgba(255,255,255,.92);--sombra:0 1px 3px rgba(16,24,40,.08),0 8px 24px rgba(16,24,40,.05)}
+@media(prefers-color-scheme:dark){:root{--fundo:#0f141b;--painel:#171f29;--painel2:#202b38;--texto:#eef3f8;--suave:#a9b6c4;--destaque:#f7df1e;--campo:#101720;--borda:#2b3948;--erro:#ff9a8a;--ok:#8fe388;--topo:rgba(15,20,27,.92);--sombra:0 1px 3px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55;font-size:16px}
+a{color:var(--destaque);text-underline-offset:3px}
+header.topo{position:sticky;top:0;z-index:50;background:var(--topo);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda);padding:8px 14px;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-height:52px}
+header.topo strong{font-size:.98rem;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 64px}
+.voltar{font-size:.9rem;margin:0 0 6px}
+h1{font-size:clamp(1.55rem,4.5vw,2.35rem);line-height:1.15;letter-spacing:-.025em;margin:.1em 0 .35em;font-weight:750}
+.subtitulo{font-size:1rem;max-width:720px;margin:0 0 14px}
+h2{font-size:1.22rem;letter-spacing:-.015em;margin:1.9em 0 .55em;display:flex;align-items:center;gap:9px}
+h3{margin:.4em 0;font-size:1.02rem}p{color:var(--suave)}
+.aviso{background:var(--painel);border:1px solid var(--borda);border-left:4px solid var(--acento);padding:11px 13px;border-radius:12px;color:var(--suave);font-size:.93rem;box-shadow:var(--sombra)}
+.aviso strong{color:var(--texto)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acento);color:#1a1600;font-weight:650;padding:9px 15px;border-radius:10px;border:1px solid transparent;cursor:pointer;margin:4px 4px 4px 0;font-size:.95rem;text-decoration:none;min-height:42px;line-height:1.2}
+.botao.sec{background:var(--painel);color:var(--texto);border-color:var(--borda)}
+.botao.mini{padding:7px 11px;min-height:38px;font-size:.9rem;margin:0}
 .botao:disabled{opacity:.45;cursor:not-allowed}
 .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.cartao{background:var(--painel);border:1px solid var(--borda);border-radius:16px;padding:17px}
-label{display:block;font-weight:bold;margin:13px 0 5px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid var(--borda);background:var(--campo);color:var(--texto);font-size:1rem}
-input[type=color]{height:52px;padding:4px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal;background:var(--campo);padding:11px;border-radius:10px;margin:8px 0;cursor:pointer}
-.check input{width:auto;margin-top:4px;transform:scale(1.35)}
-.passo{display:inline-block;background:var(--destaque);color:#1a1600;border-radius:999px;padding:2px 12px;font-weight:bold}
+.cartao{background:var(--painel);border:1px solid var(--borda);border-radius:16px;padding:16px;box-shadow:var(--sombra)}
+label{display:block;font-weight:650;margin:12px 0 5px;font-size:.95rem}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--borda);background:var(--campo);color:var(--texto);font-size:1rem;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acento);outline-offset:1px;border-color:transparent}
+input[type=color]{height:48px;padding:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal;background:var(--painel2);padding:10px 11px;border-radius:10px;margin:8px 0;cursor:pointer}
+.check input{width:auto;margin-top:4px;transform:scale(1.25)}
+.passo{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--acento);color:#1a1600;border-radius:50%;font-weight:750;font-size:.92rem;flex:0 0 auto}
 .modelos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
-.modelo{background:var(--painel);border:2px solid var(--borda);border-radius:16px;padding:16px 12px;color:var(--texto);cursor:pointer;text-align:left;font-size:1rem;min-height:112px}
+.modelo{background:var(--painel);border:1px solid var(--borda);border-radius:16px;padding:15px 12px;color:var(--texto);cursor:pointer;text-align:left;font-size:.98rem;min-height:104px;box-shadow:var(--sombra);font-family:inherit}
 .modelo:hover,.modelo.ativo{border-color:var(--destaque);background:var(--painel2)}
-.modelo .em{font-size:2rem;display:block}.modelo small{color:var(--suave);display:block;margin-top:5px}
-.abas{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.aba{background:var(--painel2);color:var(--texto);border:2px solid var(--borda);border-radius:999px;padding:10px 16px;font-weight:bold;cursor:pointer;min-height:46px}
-.aba.ativa{background:var(--destaque);color:#1a1600;border-color:var(--destaque)}
+.modelo .em{font-size:1.7rem;display:block;margin-bottom:4px}.modelo small{color:var(--suave);display:block;margin-top:4px;line-height:1.4}
+.abas{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.aba{background:var(--painel);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:8px 14px;font-weight:650;cursor:pointer;min-height:40px;font-family:inherit}
+.aba.ativa{background:var(--acento);color:#1a1600;border-color:var(--acento)}
 .editor{display:grid;grid-template-columns:minmax(300px,1.15fr) minmax(300px,.85fr);gap:16px;align-items:start}
 @media(max-width:860px){.editor{grid-template-columns:1fr}}
-.bloco{background:var(--painel);border:2px solid var(--borda);border-radius:14px;padding:13px;margin:10px 0;cursor:grab}
-.bloco.sel{border-color:var(--destaque)} .bloco.arrastando{opacity:.45} .bloco.oculto{opacity:.55}
-.bloco .cab{display:flex;gap:8px;align-items:center}.bloco .cab strong{margin-right:auto}
-.iconebtn{background:var(--campo);color:var(--texto);border:1px solid var(--borda);border-radius:9px;min-width:42px;min-height:42px;cursor:pointer;font-size:1rem}
-.paleta{display:flex;flex-wrap:wrap;gap:8px}.paleta button{background:var(--painel2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:10px 14px;cursor:pointer;min-height:46px;font-weight:bold}
-.gradefundo{background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:24px 24px;border-radius:14px;padding:4px 12px}
-.prevwrap{position:sticky;top:76px}
-.aparelho{margin:0 auto;border:10px solid #000;border-radius:36px;overflow:hidden;background:#fff;transition:width .25s;max-width:100%}
-.aparelho.celular{width:320px}.aparelho.tablet{width:560px;border-radius:22px}.aparelho.windows{width:100%;border:3px solid #000;border-radius:12px}
+.bloco{background:var(--painel);border:1px solid var(--borda);border-radius:14px;padding:12px;margin:9px 0;cursor:grab;box-shadow:var(--sombra)}
+.bloco.sel{border-color:var(--destaque);outline:1px solid var(--destaque)} .bloco.arrastando{opacity:.45} .bloco.oculto{opacity:.55}
+.bloco .cab{display:flex;gap:7px;align-items:center}.bloco .cab strong{margin-right:auto}
+.iconebtn{background:var(--painel2);color:var(--texto);border:1px solid var(--borda);border-radius:9px;min-width:40px;min-height:40px;cursor:pointer;font-size:.95rem}
+.paleta{display:flex;flex-wrap:wrap;gap:7px}.paleta button{background:var(--painel2);color:var(--texto);border:1px solid var(--borda);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px;font-weight:600;font-family:inherit}
+.gradefundo{background-image:linear-gradient(color-mix(in srgb,var(--texto) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--texto) 7%,transparent) 1px,transparent 1px);background-size:24px 24px;border-radius:14px;padding:4px 12px}
+.prevwrap{position:sticky;top:64px}
+.aparelho{margin:0 auto;border:9px solid #111;border-radius:34px;overflow:hidden;background:#fff;transition:width .25s;max-width:100%;box-shadow:var(--sombra)}
+.aparelho.celular{width:320px}.aparelho.tablet{width:560px;border-radius:22px}.aparelho.windows{width:100%;border:3px solid #111;border-radius:12px}
 .aparelho .barra{background:#222;color:#fff;padding:8px 12px;font-size:.92rem;display:none}
 .aparelho.windows .barra{display:block}
 .aparelho iframe{width:100%;height:560px;border:0;display:block;background:#fff}
 .aparelho.windows iframe{height:500px}
-.checklist{list-style:none;padding:0}.checklist li{padding:9px 11px;background:var(--campo);border-radius:10px;margin:7px 0}
-.ok{color:var(--ok);font-weight:bold}.falta{color:var(--erro);font-weight:bold}
-.nota{font-size:2.4rem;font-weight:bold;color:var(--destaque)}
-#msg{font-weight:bold;color:var(--destaque);min-height:1.5em}
-code{background:var(--campo);padding:2px 7px;border-radius:6px;word-break:break-word}
-details{background:var(--painel);border:1px solid var(--borda);border-radius:14px;padding:14px 17px;margin:11px 0}
-summary{font-weight:bold;cursor:pointer;font-size:1.05rem;min-height:40px}
+.checklist{list-style:none;padding:0}.checklist li{padding:9px 11px;background:var(--painel2);border-radius:10px;margin:7px 0}
+.ok{color:var(--ok);font-weight:700}.falta{color:var(--erro);font-weight:700}
+.nota{font-size:2.2rem;font-weight:750;color:var(--destaque)}
+#msg{font-weight:650;color:var(--destaque);min-height:1.5em}
+code{background:var(--painel2);padding:1px 6px;border-radius:6px;word-break:break-word;font-size:.92em}
+details{background:var(--painel);border:1px solid var(--borda);border-radius:14px;padding:13px 16px;margin:10px 0;box-shadow:var(--sombra)}
+summary{font-weight:650;cursor:pointer;font-size:1rem;min-height:36px}
 .linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .linha>*{flex:1}.linha>.botao{flex:0 1 auto}
+@media(max-width:640px){
+ header.topo{padding:7px 10px;gap:5px}
+ header.topo strong{font-size:.92rem}
+ header.topo .rotulo{display:none}
+ .botao.mini{padding:7px 9px;font-size:.88rem}
+ main{padding:14px 13px 56px}
+ h1{font-size:1.62rem}
+ .subtitulo{font-size:.97rem}
+ h2{font-size:1.13rem;margin-top:1.6em}
+ .modelos{grid-template-columns:repeat(2,1fr)}
+ .modelo{min-height:96px;padding:13px 11px}
+ .aparelho.celular{width:min(320px,100%)}
+ .aparelho iframe{height:500px}
+ .prevwrap{position:static}
+}
 </style>
 </head>
 <body>
 <header class="topo">
 <strong>📱💻 Criador de Aplicativos</strong>
-<button class="botao sec mini" id="desfazer" title="Desfazer (Ctrl+Z)">↩️ Desfazer</button>
-<button class="botao sec mini" id="refazer" title="Refazer (Ctrl+Y)">↪️ Refazer</button>
-<a class="botao sec mini" href="#publicar">🚀 Publicar</a>
-<button class="botao mini" id="baixarZipTopo">⬇️ Baixar app</button>
+<button class="botao sec mini" id="desfazer" title="Desfazer (Ctrl+Z)">↩️<span class="rotulo"> Desfazer</span></button>
+<button class="botao sec mini" id="refazer" title="Refazer (Ctrl+Y)">↪️<span class="rotulo"> Refazer</span></button>
+<a class="botao sec mini" href="#publicar">🚀<span class="rotulo"> Publicar</span></a>
+<button class="botao mini" id="baixarZipTopo">⬇️ Baixar</button>
 </header>
 <main>
-<p><a href="javascript.html">← Fábrica de JavaScript</a></p>
+<p class="voltar"><a href="javascript.html">← Fábrica de JavaScript</a></p>
 <h1>Criador de Aplicativos Profissional</h1>
-<p>Uma página só para criar aplicativo: escolha um modelo, desenhe as telas
+<p class="subtitulo">Uma página só para criar aplicativo: escolha um modelo, desenhe as telas
 arrastando blocos, ajuste todos os parâmetros, confira a qualidade e baixe o
 <strong>aplicativo instalável (PWA)</strong> para celular e Windows — com código
 pronto de <strong>Electron, Tauri e Capacitor</strong> no pacote.</p>
@@ -274,7 +297,7 @@ num bloco para editar. Camadas ficam na ordem da lista: o primeiro bloco é o to
 <button class="botao sec" id="baixarHtml">Só o index.html</button>
 <button class="botao sec" id="copiarCodigo">📋 Copiar código</button>
 </div>
-<div class="cartao"><strong>🚀 Publicar no GitHub Pages</strong>
+<div class="cartao"><strong>🚀<span class="rotulo"> Publicar</span> no GitHub Pages</strong>
 <p>Jeito guiado: <a href="publicar-site.html">guia de publicar grátis</a>.
 Jeito direto: crie o repositório público e ligue Settings → Pages uma vez;
 depois envie os arquivos aqui. O token é <strong>digitado na hora e nunca guardado</strong> —
