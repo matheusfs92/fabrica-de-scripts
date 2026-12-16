@@ -1,59 +1,166 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meus sites — Matheus Farias</title>
-<meta name="description" content="Todos os sites do Matheus num lugar só: Emprego no Brasil, Memorial Neiva, Fábrica de Scripts, Fábrica de JavaScript, Criador de Sites e Criador de Aplicativos.">
+<meta name="description" content="Portfólio do Matheus Farias: Emprego no Brasil, Memorial Neiva, Fábrica de Scripts, Fábrica de JavaScript, Criador de Sites e Criador de Aplicativos.">
+<meta property="og:title" content="Meus sites — Matheus Farias">
+<meta property="og:description" content="Tudo que eu construí, num lugar só.">
 <style>
-:root{--fundo:#111318;--cartao:#1b1e26;--texto:#f5f2e9;--suave:#b9b4a6;--amarelo:#ffd23f;--borda:#2c303c}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto)}
-header{padding:40px 20px 10px;text-align:center}h1{margin:0;font-size:clamp(28px,6vw,44px)}h1 span{color:var(--amarelo)}
-header p{color:var(--suave);font-size:17px;max-width:560px;margin:12px auto 0;line-height:1.5}
-main{max-width:920px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-a.cartao{display:block;background:var(--cartao);border:1px solid var(--borda);border-radius:18px;padding:22px;text-decoration:none;color:var(--texto);transition:transform .15s,border-color .15s}
-a.cartao:hover,a.cartao:focus{transform:translateY(-3px);border-color:var(--amarelo)}
-.emoji{font-size:36px}.cartao h2{margin:10px 0 6px;font-size:21px}.cartao p{margin:0;color:var(--suave);line-height:1.55;font-size:15px}
-.abrir{display:inline-block;margin-top:16px;background:var(--amarelo);color:#17130a;font-weight:700;padding:9px 16px;border-radius:999px;font-size:15px}
-footer{text-align:center;color:var(--suave);padding:0 20px 36px;font-size:14px;line-height:1.6}
+:root{--fundo:#0d0f14;--superficie:#161a22;--superficie2:#1c212c;--texto:#f4f1e8;--suave:#a8a294;--linha:#262c38;--amarelo:#ffd23f;--sombra:0 18px 40px rgba(0,0,0,.35)}
+html[data-tema="claro"]{--fundo:#f6f4ee;--superficie:#ffffff;--superficie2:#fbf9f3;--texto:#1c1a14;--suave:#5d594d;--linha:#e4ddcd;--sombra:0 18px 40px rgba(60,50,20,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 420px at 50% -120px,rgba(255,210,63,.14),transparent 60%),var(--fundo);color:var(--texto);line-height:1.55}
+a{color:inherit}
+.topo{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--fundo) 82%,transparent);border-bottom:1px solid var(--linha)}
+.topo-dentro{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.marca{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:18px}
+.marca .selo{width:36px;height:36px;border-radius:11px;background:var(--amarelo);color:#17130a;display:grid;place-items:center;font-size:19px}
+.topo nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.botao{border:1px solid var(--linha);background:var(--superficie);color:var(--texto);border-radius:999px;padding:9px 15px;font-size:15px;font-weight:650;cursor:pointer;text-decoration:none}
+.botao:hover{border-color:var(--amarelo)}
+.hero{max-width:1080px;margin:0 auto;padding:56px 18px 8px;text-align:center}
+.etiqueta{display:inline-block;border:1px solid var(--linha);background:var(--superficie);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+h1{margin:18px 0 10px;font-size:clamp(38px,7vw,64px);line-height:1.04;letter-spacing:-.035em}
+h1 span{color:var(--amarelo)}
+.hero p{margin:0 auto;max-width:620px;color:var(--suave);font-size:clamp(16.5px,2.4vw,19px)}
+.numeros{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0 6px}
+.numero{background:var(--superficie);border:1px solid var(--linha);border-radius:16px;padding:12px 20px;min-width:128px}
+.numero b{display:block;font-size:24px;letter-spacing:-.02em}
+.numero small{color:var(--suave);font-size:13.5px}
+.ferramentas{max-width:1080px;margin:0 auto;padding:26px 18px 4px}
+.busca{display:flex;align-items:center;gap:10px;background:var(--superficie);border:1px solid var(--linha);border-radius:16px;padding:6px 8px 6px 18px}
+.busca input{flex:1;border:0;background:transparent;color:var(--texto);font-size:17px;padding:11px 0;outline:none;min-width:0}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filtro{border:1px solid var(--linha);background:transparent;color:var(--suave);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:650;cursor:pointer}
+.filtro.ativo{background:var(--amarelo);border-color:var(--amarelo);color:#17130a}
+main{max-width:1080px;margin:0 auto;padding:22px 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.cartao{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--superficie2),var(--superficie));border:1px solid var(--linha);border-radius:22px;padding:24px;text-decoration:none;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--cor,var(--amarelo))}
+.cartao:hover,.cartao:focus-visible{transform:translateY(-4px);border-color:var(--cor,var(--amarelo));box-shadow:var(--sombra)}
+.linha{display:flex;align-items:flex-start;gap:14px}
+.icone{width:54px;height:54px;flex:0 0 54px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:color-mix(in srgb,var(--cor,var(--amarelo)) 16%,transparent);border:1px solid color-mix(in srgb,var(--cor,var(--amarelo)) 35%,transparent)}
+.estado{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--suave);white-space:nowrap;padding-top:4px}
+.estado i{width:9px;height:9px;border-radius:50%;background:#35c759;box-shadow:0 0 0 4px rgba(53,199,89,.16)}
+.cartao h2{margin:16px 0 7px;font-size:22px;letter-spacing:-.02em}
+.cartao p{margin:0;color:var(--suave);font-size:15.5px;flex:1}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.meta span{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--suave);border:1px solid var(--linha);border-radius:999px;padding:4px 10px}
+.abrir{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--cor,var(--amarelo))}
+.vazio{display:none;max-width:1080px;margin:0 auto;padding:10px 18px 30px;color:var(--suave);font-size:17px;text-align:center}
+footer{border-top:1px solid var(--linha);margin-top:26px}
+.rodape{max-width:1080px;margin:0 auto;padding:26px 18px 40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--suave);font-size:14.5px}
+.rodape a{font-weight:700;text-decoration:none}
+.rodape a:hover{color:var(--amarelo)}
+@media(max-width:560px){.hero{padding-top:38px}main{grid-template-columns:1fr}.topo nav .botao:first-child{display:none}}
 </style>
 </head>
 <body>
-<header>
+<div class="topo"><div class="topo-dentro">
+<div class="marca"><span class="selo">M</span> Matheus Farias</div>
+<nav>
+<a class="botao" href="https://github.com/matheusfs92">GitHub</a>
+<button class="botao" id="tema" type="button" aria-label="Trocar tema">☀️ Claro</button>
+</nav>
+</div></div>
+
+<header class="hero">
+<span class="etiqueta">Portfólio</span>
 <h1>Meus <span>sites</span></h1>
-<p>Tudo que eu construí, num lugar só. Toque num cartão para abrir.</p>
+<p>Tudo que eu construí, num lugar só: dados do emprego no Brasil, memória da minha mãe e ferramentas para criar scripts, sites e aplicativos sem saber código.</p>
+<div class="numeros">
+<div class="numero"><b>6</b><small>projetos no ar</small></div>
+<div class="numero"><b>100%</b><small>grátis e aberto</small></div>
+<div class="numero"><b>RS</b><small>São Leopoldo</small></div>
+</div>
 </header>
-<main>
-<a class="cartao" href="https://matheusfs92.github.io/emprego-no-brasil/">
-<div class="emoji">📊</div><h2>Emprego no Brasil</h2>
-<p>Empresas fechando ou demitindo, Novo CAGED, quem investiu, promessas e dados completos com fontes.</p>
-<span class="abrir">Abrir site →</span></a>
 
-<a class="cartao" href="https://matheusfs92.github.io/memorial-neiva/">
-<div class="emoji">🕊️</div><h2>Memorial Neiva</h2>
-<p>Fotos, vídeos e áudios da minha mãe, guardados para sempre.</p>
-<span class="abrir">Abrir site →</span></a>
+<section class="ferramentas" aria-label="Buscar e filtrar">
+<label class="busca">🔎 <input id="busca" type="search" placeholder="Buscar projeto… ex.: emprego, python, aplicativo" autocomplete="off"></label>
+<div class="filtros" role="group" aria-label="Filtrar por tipo">
+<button class="filtro ativo" data-filtro="todos" type="button">Todos</button>
+<button class="filtro" data-filtro="dados" type="button">Dados</button>
+<button class="filtro" data-filtro="memoria" type="button">Memória</button>
+<button class="filtro" data-filtro="aprender" type="button">Aprender</button>
+<button class="filtro" data-filtro="criar" type="button">Criar</button>
+</div>
+</section>
 
-<a class="cartao" href="https://matheusfs92.github.io/fabrica-de-scripts/">
-<div class="emoji">🐍</div><h2>Fábrica de Scripts</h2>
-<p>Modelos prontos em Python, aprender do zero, dicionário de comandos e testador — sem precisar saber código.</p>
-<span class="abrir">Abrir site →</span></a>
+<main id="grade">
+<a class="cartao" style="--cor:#ff7a59" data-cat="dados" data-busca="emprego brasil empresas fechando demitindo caged vagas dados economia" href="https://matheusfs92.github.io/emprego-no-brasil/">
+<div class="linha"><div class="icone">📊</div><span class="estado"><i></i>No ar</span></div>
+<h2>Emprego no Brasil</h2>
+<p>Empresas fechando ou demitindo, Novo CAGED, quem investiu, promessas e dados completos com fontes, atualizados todo dia.</p>
+<div class="meta"><span>Dados abertos</span><span>Atualização diária</span></div>
+<span class="abrir">Abrir projeto →</span></a>
 
-<a class="cartao" href="https://matheusfs92.github.io/fabrica-de-scripts/javascript.html">
-<div class="emoji">🟨</div><h2>Fábrica de JavaScript</h2>
-<p>Modelos, dicionário, testador e o Criador de Sites desenhando blocos.</p>
-<span class="abrir">Abrir site →</span></a>
+<a class="cartao" style="--cor:#c9a7eb" data-cat="memoria" data-busca="memorial neiva mae fotos videos audios familia" href="https://matheusfs92.github.io/memorial-neiva/">
+<div class="linha"><div class="icone">🕊️</div><span class="estado"><i></i>No ar</span></div>
+<h2>Memorial Neiva</h2>
+<p>Fotos, vídeos e áudios da minha mãe, guardados para sempre num lugar só, para a família visitar quando quiser.</p>
+<div class="meta"><span>Fotos</span><span>Vídeos</span><span>Áudios</span></div>
+<span class="abrir">Abrir memorial →</span></a>
 
-<a class="cartao" href="https://matheusfs92.github.io/fabrica-de-scripts/criador-de-sites.html">
-<div class="emoji">🎨</div><h2>Criador de Sites</h2>
-<p>Desenha o site arrastando blocos, vê a prévia e baixa pronto num arquivo só. Grátis, no navegador.</p>
+<a class="cartao" style="--cor:#4da3ff" data-cat="aprender criar" data-busca="fabrica scripts python modelos aprender dicionario testador automatizar" href="https://matheusfs92.github.io/fabrica-de-scripts/">
+<div class="linha"><div class="icone">🐍</div><span class="estado"><i></i>No ar</span></div>
+<h2>Fábrica de Scripts</h2>
+<p>Modelos prontos em Python, aprender do zero, dicionário de comandos e testador. Criar script sem precisar saber código.</p>
+<div class="meta"><span>Python</span><span>Do zero</span><span>Vídeo-aulas</span></div>
+<span class="abrir">Abrir fábrica →</span></a>
+
+<a class="cartao" style="--cor:#ffd23f" data-cat="aprender criar" data-busca="fabrica javascript modelos dicionario testador site pagina web" href="https://matheusfs92.github.io/fabrica-de-scripts/javascript.html">
+<div class="linha"><div class="icone">🟨</div><span class="estado"><i></i>No ar</span></div>
+<h2>Fábrica de JavaScript</h2>
+<p>A mesma fábrica, só de JavaScript: modelos, dicionário, testador e aprendizado para fazer páginas e ferramentas web.</p>
+<div class="meta"><span>JavaScript</span><span>Do zero</span><span>Web</span></div>
+<span class="abrir">Abrir fábrica →</span></a>
+
+<a class="cartao" style="--cor:#ff5d8f" data-cat="criar" data-busca="criador sites desenhar blocos pagina loja memorial baixar html" href="https://matheusfs92.github.io/fabrica-de-scripts/criador-de-sites.html">
+<div class="linha"><div class="icone">🎨</div><span class="estado"><i></i>No ar</span></div>
+<h2>Criador de Sites</h2>
+<p>Desenha o site arrastando blocos, escolhe tema e modelo, vê a prévia e baixa pronto num arquivo só. Grátis, no navegador.</p>
+<div class="meta"><span>Visual</span><span>Modelos</span><span>Publicar grátis</span></div>
 <span class="abrir">Criar um site →</span></a>
 
-<a class="cartao" href="https://matheusfs92.github.io/fabrica-de-scripts/criador-de-aplicativos.html">
-<div class="emoji">📱💻</div><h2>Criador de Aplicativos</h2>
+<a class="cartao" style="--cor:#35c759" data-cat="criar" data-busca="criador aplicativos app celular windows android pwa conversa parametros" href="https://matheusfs92.github.io/fabrica-de-scripts/criador-de-aplicativos.html">
+<div class="linha"><div class="icone">📱</div><span class="estado"><i></i>No ar</span></div>
+<h2>Criador de Aplicativos</h2>
 <p>Conversa, escolhe os parâmetros, desenha as telas e baixa o aplicativo instalável para celular e Windows.</p>
+<div class="meta"><span>Celular</span><span>Windows</span><span>Instalável</span></div>
 <span class="abrir">Criar um aplicativo →</span></a>
 </main>
-<footer>Feito pelo Matheus, de São Leopoldo/RS.<br>Dados do Emprego no Brasil abertos para consulta, com crédito.</footer>
+<p class="vazio" id="vazio">Nenhum projeto com esse nome. Limpa a busca para ver todos.</p>
+
+<footer><div class="rodape">
+<span>Feito pelo Matheus, de São Leopoldo/RS.</span>
+<a href="https://github.com/matheusfs92">GitHub</a>
+<a href="https://matheusfs92.github.io/emprego-no-brasil/">Dados do emprego</a>
+<span style="margin-left:auto">Dados abertos para consulta, com crédito.</span>
+</div></footer>
+
+<script>
+const busca=document.getElementById('busca'),cartoes=[...document.querySelectorAll('.cartao')],vazio=document.getElementById('vazio');
+let filtro='todos';
+const semAcento=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function aplicar(){
+  const q=semAcento(busca.value.trim());let visiveis=0;
+  cartoes.forEach(c=>{
+    const okCat=filtro==='todos'||c.dataset.cat.split(' ').includes(filtro);
+    const okBusca=!q||semAcento(c.textContent+' '+c.dataset.busca).includes(q);
+    const mostrar=okCat&&okBusca;c.style.display=mostrar?'':'none';if(mostrar)visiveis++;
+  });
+  vazio.style.display=visiveis?'none':'block';
+}
+busca.addEventListener('input',aplicar);
+document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filtro').forEach(x=>x.classList.remove('ativo'));
+  b.classList.add('ativo');filtro=b.dataset.filtro;aplicar();
+}));
+const botaoTema=document.getElementById('tema');
+function tema(t){document.documentElement.dataset.tema=t;botaoTema.textContent=t==='escuro'?'☀️ Claro':'🌙 Escuro';try{localStorage.setItem('meus-sites-tema',t)}catch(e){}}
+botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro'));
+try{const salvo=localStorage.getItem('meus-sites-tema');if(salvo)tema(salvo)}catch(e){}
+</script>
 </body>
 </html>
