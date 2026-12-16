@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depois de baixar: publicar teu site grátis — Criador de Sites</title>
+<meta name="description" content="Passo a passo em português simples para publicar grátis, no GitHub Pages, o site feito no Criador de Sites.">
+<style>
+:root{--bg:#0f1115;--painel:#191d24;--linha:#333a46;--texto:#f2f4f8;--suave:#aab3c2;--acento:#f7df1e;--ok:#4ade80;--perigo:#fb7185}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--texto);line-height:1.55;font-size:18px}
+main{max-width:780px;margin:0 auto;padding:22px 16px 56px}h1{font-size:2rem;line-height:1.15;margin:.2em 0}
+.sub{color:var(--suave);font-size:1.08rem}a{color:var(--acento);font-weight:700}
+.card{background:var(--painel);border:1px solid var(--linha);border-radius:16px;padding:18px;margin:16px 0}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acento);color:#191600;font-weight:800;margin-right:8px;vertical-align:middle}
+h2{font-size:1.3rem;margin:0 0 10px}code{background:#000;color:#ffe95c;padding:2px 7px;border-radius:7px;font-size:.92em;word-break:break-all}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+input[type=checkbox]{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--acento)}
+.warn{border-color:var(--perigo)}.ok{border-color:var(--ok)}
+.btn{display:inline-block;background:var(--acento);color:#191600;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 18px;margin:6px 6px 6px 0}
+.btn.sec{background:var(--painel);color:var(--texto);border:1px solid var(--linha)}
+</style></head><body><main>
+<p><a href="criador-de-sites.html">← Voltar para o Criador de Sites</a></p>
+<div style="font-size:44px">🚀</div>
+<h1>Depois de baixar, como publicar teu site grátis</h1>
+<p class="sub">Tu desenhou no Criador de Sites e baixou o arquivo. Agora falta só pôr ele no GitHub Pages — o mesmo lugar gratuito dos teus outros sites. Marca cada passo quando fizeres.</p>
+<p><a class="btn" href="criador-de-sites.html">🎨 Abrir o Criador de Sites</a>
+<a class="btn sec" href="javascript.html">Fábrica de JavaScript</a></p>
+
+<section class="card"><h2><span class="num">1</span>Renomeia o arquivo</h2>
+<label><input type="checkbox"><span>O arquivo baixado precisa se chamar exatamente <code>index.html</code>, tudo em letra minúscula. Se ele veio com outro nome, renomeia.</span></label></section>
+
+<section class="card"><h2><span class="num">2</span>Cria o repositório no GitHub</h2>
+<label><input type="checkbox"><span>Entra no GitHub e toca em <b>New repository</b>.</span></label>
+<label><input type="checkbox"><span>Nome curto, sem espaço e sem acento — por exemplo <code>meu-site</code>. Esse nome vai virar parte do endereço.</span></label>
+<label><input type="checkbox"><span>Deixa <b>Public</b> marcado e cria o repositório.</span></label></section>
+
+<section class="card"><h2><span class="num">3</span>Envia o arquivo</h2>
+<label><input type="checkbox"><span>Dentro do repositório novo, toca em <b>Add file → Upload files</b>.</span></label>
+<label><input type="checkbox"><span>Escolhe o <code>index.html</code> e confirma em <b>Commit changes</b>.</span></label></section>
+
+<section class="card"><h2><span class="num">4</span>Liga o site</h2>
+<label><input type="checkbox"><span>No repositório, abre <b>Settings → Pages</b>.</span></label>
+<label><input type="checkbox"><span>Em <b>Source</b>, escolhe <b>Deploy from a branch</b>.</span></label>
+<label><input type="checkbox"><span>Escolhe a branch <code>main</code>, a pasta <code>/ (root)</code> e toca em <b>Save</b>.</span></label>
+<label><input type="checkbox"><span>Espera alguns minutos — pode levar até 10 na primeira vez.</span></label></section>
+
+<section class="card ok"><h2>✅ Teu endereço fica assim</h2>
+<p><code>https://matheusfs92.github.io/meu-site/</code></p>
+<p>Troca <code>meu-site</code> pelo nome que tu escolheste no passo 2. É esse link que tu mandas para as pessoas.</p></section>
+
+<section class="card"><h2>🔁 Para atualizar depois</h2>
+<p>Desenha de novo no Criador, baixa o arquivo novo, renomeia para <code>index.html</code> e envia por cima do antigo no mesmo repositório (<b>Add file → Upload files → Commit changes</b>). Espera uns minutos.</p>
+<p>Se o celular mostrar a página velha, é a memória guardada dele: abre o endereço com <code>?v=2</code> no fim — por exemplo <code>.../meu-site/?v=2</code> — e muda o número a cada atualização.</p></section>
+
+<section class="card"><h2>⚡ Jeito rápido: publicar direto do Criador</h2>
+<p>No <a href="criador-de-sites.html">Criador de Sites</a>, na parte <b>“Publicar no GitHub Pages”</b>, dá para publicar sem baixar arquivo: preenche teu usuário, o nome do repositório e um token do GitHub criado só para aquele repositório.</p>
+<p>O token é digitado na hora, <b>não fica guardado</b> no navegador nem vai dentro do site, e o campo é apagado depois de publicar. Mesmo assim, trata ele como senha: nunca cola token em site de outra pessoa e apaga o token no GitHub quando não for usar de novo.</p></section>
+
+<section class="card warn"><h2>⚠️ Antes de publicar, confere</h2>
+<p>O site fica <b>público</b>: qualquer pessoa com o link vê. Não coloca senha, token, teu telefone nem dado privado na página.</p>
+<p>Imagem e vídeo entram por link de outro site. Se aquele link sair do ar, a imagem some do teu site também.</p></section>
+
+<section class="card"><h2>🙋 Não queres fazer na mão?</h2>
+<p>Me manda o arquivo baixado aqui na conversa, diz o nome que queres para o site e autoriza — eu publico no teu GitHub e te devolvo o link conferido ao vivo.</p></section>
+
+<p><a href="criador-de-sites.html">← Voltar para o Criador de Sites</a></p>
+</main></body></html>
