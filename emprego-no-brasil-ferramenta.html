@@ -39,7 +39,7 @@ video{width:100%;max-height:520px;border-radius:14px;background:#000}
 <p class="sub">Esta ferramenta lê o <b>dados.json oficial</b> do Emprego no Brasil e gera aqui no navegador:
 imagem resumo, as <b>3 partes</b> com a lista completa em <b>30px</b> (item longo quebra de linha, a letra nunca encolhe),
 <b>capa pronta automática</b> nos 4 tamanhos (vídeo, Story, post e Facebook/X) com total, vagas e data,
-legendas de Facebook, X e Instagram, vídeo curto de prévia e o checklist de publicação.
+legendas de Facebook, X e Instagram, vídeo curto de prévia, checklist e <b>pacote ZIP “tudo pronto”</b> com imagens, capas, legendas, checklist, fontes e dados.
 Tudo por script, sem gastar crédito.
 Ela <b>não posta nada</b> e <b>não altera os dados oficiais</b>: o site gera, a Muse confere a fonte e o Matheus autoriza.</p>
 
@@ -60,7 +60,9 @@ Ela <b>não posta nada</b> e <b>não altera os dados oficiais</b>: o site gera, 
 <textarea id="manchete" rows="3"></textarea>
 <label for="pergunta">Pergunta para engajar</label>
 <input id="pergunta" value="Na tua cidade, alguma empresa fechou ou cortou vaga nos últimos meses?">
-<div class="acoes"><button class="botao primario" onclick="gerarTudo()">⚙️ Gerar imagens e legendas</button></div>
+<div class="acoes"><button class="botao primario" onclick="gerarTudo()">⚙️ Gerar imagens e legendas</button>
+<button class="botao primario" id="btnTudoPronto" onclick="baixarTudoPronto()">🎁 Tudo pronto — baixar pacote ZIP</button></div>
+<p class="nota" id="estadoZip">Um toque gera e baixa um ZIP com resumo, 3 partes, 4 capas, legendas Facebook/X/Instagram, checklist, fontes e dados JSON. Tudo no navegador, sem servidor e sem postar nada.</p>
 </section>
 
 <section class="painel"><h2>3. Imagem resumo (Story / Instagram)</h2>
@@ -562,6 +564,118 @@ function baixarPacote(){
     checklist: marcados,
     aviso: "Pacote gerado no navegador. Não posta nada; publicar só com fonte conferida e autorização do Matheus."
   }, null, 2), "application/json");
+}
+
+
+/* ---------- pacote ZIP tudo pronto (sem servidor, método store) ---------- */
+var CRC_TABELA=null;
+function crc32(bytes){
+  if(!CRC_TABELA){CRC_TABELA=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC_TABELA[n]=c>>>0;}}
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++)crc=CRC_TABELA[(crc^bytes[i])&255]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function dosDataHora(d){
+  d=d||new Date();
+  var hora=((d.getHours()&31)<<11)|((d.getMinutes()&63)<<5)|((Math.floor(d.getSeconds()/2))&31);
+  var data=(((Math.max(1980,d.getFullYear())-1980)&127)<<9)|(((d.getMonth()+1)&15)<<5)|(d.getDate()&31);
+  return {hora:hora,data:data};
+}
+function montarZip(arquivos){
+  var enc=new TextEncoder(), partes=[], central=[], deslocamento=0, dh=dosDataHora();
+  arquivos.forEach(function(a){
+    var nome=enc.encode(a.nome), dados=a.bytes, crc=crc32(dados);
+    var local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,0x0800,true);
+    local.setUint16(8,0,true);local.setUint16(10,dh.hora,true);local.setUint16(12,dh.data,true);
+    local.setUint32(14,crc,true);local.setUint32(18,dados.length,true);local.setUint32(22,dados.length,true);
+    local.setUint16(26,nome.length,true);local.setUint16(28,0,true);
+    partes.push(new Uint8Array(local.buffer),nome,dados);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint16(12,dh.hora,true);
+    cen.setUint16(14,dh.data,true);cen.setUint32(16,crc,true);cen.setUint32(20,dados.length,true);
+    cen.setUint32(24,dados.length,true);cen.setUint16(28,nome.length,true);
+    cen.setUint32(42,deslocamento,true);
+    central.push(new Uint8Array(cen.buffer),nome);
+    deslocamento+=30+nome.length+dados.length;
+  });
+  var tamanhoCentral=central.reduce(function(a,b){return a+b.length;},0);
+  var fim=new DataView(new ArrayBuffer(22));
+  fim.setUint32(0,0x06054b50,true);fim.setUint16(8,arquivos.length,true);fim.setUint16(10,arquivos.length,true);
+  fim.setUint32(12,tamanhoCentral,true);fim.setUint32(16,deslocamento,true);
+  return new Blob(partes.concat(central,[new Uint8Array(fim.buffer)]),{type:"application/zip"});
+}
+function canvasBytes(id){
+  return new Promise(function(resolve,reject){
+    var cv=$(id);
+    if(cv.toBlob)cv.toBlob(function(b){if(!b)return reject(new Error("PNG vazio: "+id));
+      b.arrayBuffer().then(function(ab){resolve(new Uint8Array(ab));},reject);},"image/png");
+    else{try{var bin=atob(cv.toDataURL("image/png").split(",")[1]);var bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);resolve(bytes);}catch(e){reject(e);}}
+  });
+}
+function textoBytes(t){return new TextEncoder().encode(t);}
+function checklistTexto(){
+  return F.CHECKLIST.map(function(item,i){
+    return "["+(($("chk"+i)&&$("chk"+i).checked)?"x":" ")+"] "+item;
+  }).join("\n")+"\n";
+}
+function fontesTexto(){
+  var linhas=["FONTES E DADOS — Emprego no Brasil","Dados oficiais: "+F.URL_DADOS,
+    "Site: https://"+F.URL_SITE,"Atualizado em: "+F.dataBR(DADOS.atualizado_em),""];
+  if(DADOS.fontes)linhas.push("FONTES REGISTRADAS NOS DADOS",JSON.stringify(DADOS.fontes,null,2),"");
+  linhas.push("EMPRESAS DA LISTA ("+(DADOS.empresas||[]).length+")");
+  (DADOS.empresas||[]).forEach(function(e){
+    linhas.push(e.n+". "+e.empresa+" — "+e.cidade_uf+" — "+e.vagas+
+      (e.fonte?" — fonte: "+e.fonte:"")+(e.url?" — "+e.url:""));
+  });
+  return linhas.join("\n")+"\n";
+}
+function pacoteJsonTexto(){
+  var marcados=F.CHECKLIST.map(function(item,i){return{item:item,feito:!!($("chk"+i)&&$("chk"+i).checked)};});
+  return JSON.stringify({gerado_em:new Date().toISOString(),fonte:F.URL_DADOS,
+    atualizado_em:DADOS.atualizado_em,total_empresas:DADOS.total_empresas,
+    vagas_afetadas_aprox:DADOS.vagas_afetadas_aprox,
+    estabelecimentos:(DADOS.estabelecimentos_fechados||{}).total,
+    conferencia:F.validar(DADOS),capa_automatica:{texto:F.gerarTextoCapa(DADOS),
+    tamanhos:F.CAPAS.map(function(c){return c.nome;})},
+    legendas:{facebook:$("legFb").value,x:$("legX").value,instagram:$("legIg").value},
+    checklist:marcados,
+    aviso:"Pacote gerado no navegador. Nao posta nada; publicar so com fonte conferida e autorizacao do Matheus."},null,2);
+}
+async function baixarTudoPronto(){
+  var btn=$("btnTudoPronto"), estado=$("estadoZip");
+  if(!DADOS){estado.innerHTML="<span class='erro'>Carrega os dados primeiro; nada foi gerado.</span>";return;}
+  btn.disabled=true;btn.textContent="⏳ Gerando pacote…";estado.textContent="Gerando imagens, capas, legendas, checklist, fontes e dados…";
+  try{
+    gerarTudo();
+    var imagens=[["imagens/emprego-resumo.png","cvResumo"],["imagens/emprego-parte-1.png","cvP1"],
+      ["imagens/emprego-parte-2.png","cvP2"],["imagens/emprego-parte-3.png","cvP3"]]
+      .concat(F.CAPAS.map(function(c){return["capas/"+c.nome,c.id];}));
+    var arquivos=[];
+    for(var i=0;i<imagens.length;i++)arquivos.push({nome:imagens[i][0],bytes:await canvasBytes(imagens[i][1])});
+    arquivos.push(
+      {nome:"legendas/facebook.txt",bytes:textoBytes($("legFb").value+"\n")},
+      {nome:"legendas/x.txt",bytes:textoBytes($("legX").value+"\n")},
+      {nome:"legendas/instagram.txt",bytes:textoBytes($("legIg").value+"\n")},
+      {nome:"legendas/todas.txt",bytes:textoBytes("FACEBOOK\n"+$("legFb").value+"\n\nX\n"+$("legX").value+"\n\nINSTAGRAM\n"+$("legIg").value+"\n")},
+      {nome:"checklist.txt",bytes:textoBytes(checklistTexto())},
+      {nome:"fontes.txt",bytes:textoBytes(fontesTexto())},
+      {nome:"dados.json",bytes:textoBytes(JSON.stringify(DADOS,null,2))},
+      {nome:"pacote.json",bytes:textoBytes(pacoteJsonTexto())},
+      {nome:"LEIA-ME.txt",bytes:textoBytes("PACOTE TUDO PRONTO — Emprego no Brasil\n\n"+
+        DADOS.total_empresas+" empresas, ~"+F.fmt(DADOS.vagas_afetadas_aprox)+" vagas afetadas, atualizado em "+F.dataBR(DADOS.atualizado_em)+".\n"+
+        "Contem resumo, 3 partes, 4 capas, legendas Facebook/X/Instagram, checklist, fontes e dados JSON.\n"+
+        "Gerado por script no navegador, sem gastar credito. Nao posta nada: conferir fonte e pedir autorizacao do Matheus antes de publicar.\n")}
+    );
+    var zip=montarZip(arquivos), nome="emprego-tudo-pronto-"+String(DADOS.atualizado_em||"").slice(0,10)+".zip";
+    var a=document.createElement("a");a.href=URL.createObjectURL(zip);a.download=nome;a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    estado.innerHTML="<span class='ok'>✓ Pacote pronto:</span> "+esc(nome)+" com "+arquivos.length+" arquivos ("+Math.max(1,Math.round(zip.size/1024))+" KB).";
+  }catch(e){
+    estado.innerHTML="<span class='erro'>Não consegui gerar o ZIP ("+esc(e.message)+").</span> Usa os botões separados de imagens, capas e legendas.";
+  }finally{btn.disabled=false;btn.textContent="🎁 Tudo pronto — baixar pacote ZIP";}
 }
 
 /* ---------- vídeo de prévia ---------- */
