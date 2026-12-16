@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emprego no Brasil — ferramenta de atualização</title>
-<meta name="description" content="Gera no navegador as imagens em 3 partes, o resumo, as legendas e o checklist do Emprego no Brasil a partir do dados.json oficial. Não posta nada.">
+<meta name="description" content="Gera no navegador as imagens em 3 partes, o resumo, a capa pronta nos 4 tamanhos, as legendas e o checklist do Emprego no Brasil a partir do dados.json oficial. Não posta nada.">
 <link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 <style>
 :root{--fundo:#f6f7f9;--painel:#fff;--painel2:#eef1f5;--texto:#17202b;--suave:#5b6877;--linha:#dde3ea;--acento:#f5c518;--teal:#0f766e;--ok:#15803d;--erro:#b91c1c;--sombra:0 1px 3px rgba(16,24,40,.07),0 10px 28px rgba(16,24,40,.06)}
@@ -38,7 +38,9 @@ video{width:100%;max-height:520px;border-radius:14px;background:#000}
 <h1>Atualização pronta no próprio site</h1>
 <p class="sub">Esta ferramenta lê o <b>dados.json oficial</b> do Emprego no Brasil e gera aqui no navegador:
 imagem resumo, as <b>3 partes</b> com a lista completa em <b>30px</b> (item longo quebra de linha, a letra nunca encolhe),
+<b>capa pronta automática</b> nos 4 tamanhos (vídeo, Story, post e Facebook/X) com total, vagas e data,
 legendas de Facebook, X e Instagram, vídeo curto de prévia e o checklist de publicação.
+Tudo por script, sem gastar crédito.
 Ela <b>não posta nada</b> e <b>não altera os dados oficiais</b>: o site gera, a Muse confere a fonte e o Matheus autoriza.</p>
 
 <section class="painel"><h2>1. Dados oficiais ao vivo</h2>
@@ -77,10 +79,27 @@ Parte 3: fim da lista + situação de rua + serviços + o que isso mostra.</p>
 <div><h3>Parte 3 de 3</h3><canvas class="arte" id="cvP3" width="1200" height="1800"></canvas>
 <div class="acoes"><button class="botao" onclick="baixarPng('cvP3','emprego-parte-3.png')">⬇ Parte 3 PNG</button></div></div>
 </div>
-<div class="acoes"><button class="botao primario" onclick="baixarTodas()">⬇ Baixar as 4 imagens</button></div>
+<div class="acoes"><button class="botao primario" onclick="baixarTodas()">⬇ Baixar imagens + capas (8 PNG)</button></div>
 </section>
 
-<section class="painel"><h2>5. Legendas prontas</h2>
+<section class="painel"><h2>5. Capa pronta automática — já sai com a atualização</h2>
+<p class="nota">Gerada por script a partir do dados.json, com o total de empresas, as vagas e a data.
+Não precisa montar na mão nem gastar crédito: toda atualização futura já sai com capa nos 4 tamanhos.
+Para ajustar texto ou foto manualmente, use o <a href="gerador-de-capa.html">Gerador de Capa</a>.</p>
+<div class="grade">
+<div><h3>Vídeo / YouTube — 1280×720</h3><canvas class="arte" id="cvCapaVideo" width="1280" height="720"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvCapaVideo','capa-video-1280x720.png')">⬇ Capa vídeo PNG</button></div></div>
+<div><h3>Story / Reels / Shorts — 1080×1920</h3><canvas class="arte" id="cvCapaStory" width="1080" height="1920" style="max-width:300px;margin:auto"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvCapaStory','capa-story-1080x1920.png')">⬇ Capa Story PNG</button></div></div>
+<div><h3>Post quadrado — 1080×1080</h3><canvas class="arte" id="cvCapaPost" width="1080" height="1080"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvCapaPost','capa-post-1080x1080.png')">⬇ Capa post PNG</button></div></div>
+<div><h3>Facebook / X — 1200×630</h3><canvas class="arte" id="cvCapaSocial" width="1200" height="630"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvCapaSocial','capa-facebook-x-1200x630.png')">⬇ Capa Facebook/X PNG</button></div></div>
+</div>
+<div class="acoes"><button class="botao primario" onclick="baixarCapas()">⬇ Baixar as 4 capas</button></div>
+</section>
+
+<section class="painel"><h2>6. Legendas prontas</h2>
 <label for="legFb">Facebook (texto completo)</label><textarea id="legFb" rows="9"></textarea>
 <div class="acoes"><button class="botao" onclick="copiar('legFb')">Copiar Facebook</button></div>
 <label for="legX">X (até 280 caracteres) <span class="contador" id="contX"></span></label><textarea id="legX" rows="3" maxlength="280"></textarea>
@@ -91,7 +110,7 @@ Parte 3: fim da lista + situação de rua + serviços + o que isso mostra.</p>
 <button class="botao" onclick="baixarPacote()">⬇ Baixar pacote .json</button></div>
 </section>
 
-<section class="painel"><h2>6. Vídeo curto de prévia</h2>
+<section class="painel"><h2>7. Vídeo curto de prévia</h2>
 <p class="nota">Animação de ~6 segundos com os números, gravada no navegador (WebM).
 É prévia para conferir o visual; o vídeo narrado oficial continua sendo gerado no fluxo da Muse.</p>
 <canvas class="arte" id="cvVideo" width="720" height="1280" style="max-width:360px;margin:auto"></canvas>
@@ -100,7 +119,7 @@ Parte 3: fim da lista + situação de rua + serviços + o que isso mostra.</p>
 <video id="videoPronto" controls style="display:none;margin-top:12px"></video>
 </section>
 
-<section class="painel"><h2>7. Checklist de conferência e publicação</h2>
+<section class="painel"><h2>8. Checklist de conferência e publicação</h2>
 <p class="nota" id="progresso"></p><div id="checklist"></div>
 <div class="acoes"><button class="botao" onclick="limparChecklist()">Limpar marcações</button></div>
 </section>
@@ -109,7 +128,7 @@ Parte 3: fim da lista + situação de rua + serviços + o que isso mostra.</p>
 <ol>
 <li>Os vigias/scripts pegam o sinal; a Muse confirma cada caso na fonte original.</li>
 <li>Com o caso confirmado, os dados oficiais são atualizados (dados.json + sites) — nunca por esta página.</li>
-<li>Esta ferramenta gera imagens, legendas, prévia e checklist a partir dos dados oficiais.</li>
+<li>Esta ferramenta gera imagens, <b>capa pronta nos 4 tamanhos</b>, legendas, prévia e checklist a partir dos dados oficiais — capa automática por script, sem gastar crédito.</li>
 <li>A Muse mostra o pacote ao Matheus e só publica com a autorização dele.</li>
 <li>Depois de publicar: sincronizar sites/API, verificar ao vivo com link novo e arquivar a fonte.</li>
 </ol>
@@ -118,7 +137,7 @@ o vídeo de prévia depende do navegador gravar WebM e não tem narração;
 caso ainda não confirmado/autorizado não entra, porque só entra o que já está no dados.json oficial.</p>
 </section>
 </main>
-<script src="emprego-ferramenta.js?v=202612161545"></script>
+<script src="emprego-ferramenta.js?v=202612161600"></script>
 <script>
 "use strict";
 var F = window.EmpregoFerramenta, DADOS = null;
@@ -414,9 +433,72 @@ function desenharParte(num){
 }
 
 
+/* ---------- capa pronta automática (mesmo modelo Emprego do Gerador de Capa) ---------- */
+function desenharCapa(cv, w, h, t){
+  cv.width = w; cv.height = h;
+  var ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,"#0b2a4a"); g.addColorStop(1,"#0f766e");
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  var margem = Math.round(w*0.07), largura = w - margem*2;
+  ctx.fillStyle = AMARELO;
+  ctx.fillRect(0, h - Math.max(10, h*0.016), w, Math.max(10, h*0.016));
+  var y = margem;
+  if(t.selo){
+    ctx.font = "800 " + Math.round(w*0.028) + "px system-ui, Arial, sans-serif";
+    var sw = ctx.measureText(t.selo).width + Math.round(w*0.05), sh = Math.round(w*0.055);
+    ctx.fillStyle = AMARELO; rr(ctx, margem, y, sw, sh, sh/2); ctx.fill();
+    ctx.fillStyle = "#17130a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(t.selo, margem + sw/2, y + sh/2 + 1);
+    y += sh + Math.round(h*0.05);
+  }
+  var fonteTitulo = Math.round(Math.min(w*0.085, h*0.15)), linhas, linhasApoio = [];
+  var alturaLivre = h - y - margem*1.6;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  do {
+    ctx.font = "800 " + fonteTitulo + "px system-ui, Arial, sans-serif";
+    linhas = quebrar(ctx, t.titulo, largura);
+    ctx.font = "600 " + Math.round(fonteTitulo*0.42) + "px system-ui, Arial, sans-serif";
+    linhasApoio = t.apoio ? quebrar(ctx, t.apoio, largura).slice(0,3) : [];
+    var blocoTeste = linhas.length*fonteTitulo*1.12 + linhasApoio.length*fonteTitulo*0.7;
+    if((linhas.length > 5 || blocoTeste > alturaLivre) && fonteTitulo > 24)
+      fonteTitulo = Math.round(fonteTitulo*0.9);
+    else break;
+  } while(fonteTitulo > 24);
+  ctx.font = "800 " + fonteTitulo + "px system-ui, Arial, sans-serif";
+  ctx.fillStyle = "#ffffff";
+  var alturaLinha = fonteTitulo*1.12;
+  var blocoAlt = linhas.length*alturaLinha + linhasApoio.length*fonteTitulo*0.7;
+  var ty = Math.max(y + fonteTitulo, (h - blocoAlt)/2 + fonteTitulo*0.85);
+  linhas.forEach(function(l){ ctx.fillText(l, margem, ty); ty += alturaLinha; });
+  if(t.apoio){
+    ctx.font = "600 " + Math.round(fonteTitulo*0.42) + "px system-ui, Arial, sans-serif";
+    ctx.fillStyle = "#dbeafe";
+    linhasApoio.forEach(function(l){
+      ty += fonteTitulo*0.15; ctx.fillText(l, margem, ty); ty += fonteTitulo*0.55;
+    });
+  }
+  if(t.assinatura){
+    var fonteAss = Math.round(w*0.026);
+    do {
+      ctx.font = "700 " + fonteAss + "px system-ui, Arial, sans-serif";
+      if(ctx.measureText(t.assinatura).width <= largura || fonteAss <= 16) break;
+      fonteAss = Math.round(fonteAss*0.92);
+    } while(fonteAss > 16);
+    ctx.fillStyle = "#dbeafe";
+    ctx.fillText(t.assinatura, margem, h - margem*0.8);
+  }
+}
+function desenharCapas(){
+  if(!DADOS) return;
+  var t = F.gerarTextoCapa(DADOS);
+  F.CAPAS.forEach(function(c){ desenharCapa($(c.id), c.largura, c.altura, t); });
+}
+
 function gerarTudo(){
   if(!DADOS) return;
   desenharResumo(); desenharParte(1); desenharParte(2); desenharParte(3);
+  desenharCapas();
   desenharQuadroVideo(1);
   var leg = F.gerarLegendas(DADOS, {manchete:$("manchete").value || undefined,
                                     pergunta:$("pergunta").value});
@@ -437,10 +519,16 @@ function baixarPng(id, nome){
   var a = document.createElement("a");
   a.href = $(id).toDataURL("image/png"); a.download = nome; a.click();
 }
+function baixarCapas(){
+  F.CAPAS.forEach(function(c,i){
+    setTimeout(function(){ baixarPng(c.id, c.nome); }, i*450);
+  });
+}
 function baixarTodas(){
-  [["cvResumo","emprego-resumo.png"],["cvP1","emprego-parte-1.png"],
+  var arquivos = [["cvResumo","emprego-resumo.png"],["cvP1","emprego-parte-1.png"],
    ["cvP2","emprego-parte-2.png"],["cvP3","emprego-parte-3.png"]]
-   .forEach(function(p,i){ setTimeout(function(){ baixarPng(p[0],p[1]); }, i*450); });
+   .concat(F.CAPAS.map(function(c){ return [c.id, c.nome]; }));
+  arquivos.forEach(function(p,i){ setTimeout(function(){ baixarPng(p[0],p[1]); }, i*450); });
 }
 function copiar(id){
   var el = $(id); el.select();
@@ -468,6 +556,8 @@ function baixarPacote(){
     vagas_afetadas_aprox: DADOS && DADOS.vagas_afetadas_aprox,
     estabelecimentos: DADOS && (DADOS.estabelecimentos_fechados||{}).total,
     conferencia: DADOS && F.validar(DADOS),
+    capa_automatica: DADOS ? {texto: F.gerarTextoCapa(DADOS),
+      tamanhos: F.CAPAS.map(function(c){ return c.nome; })} : null,
     legendas: {facebook:$("legFb").value, x:$("legX").value, instagram:$("legIg").value},
     checklist: marcados,
     aviso: "Pacote gerado no navegador. Não posta nada; publicar só com fonte conferida e autorização do Matheus."
