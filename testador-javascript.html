@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Testador de JavaScript — Fábrica de Scripts</title>
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0e1b2c;color:#f2f6fb;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{color:#ffb020}
+.cartao{background:#16283f;border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;margin:12px 0 4px;font-weight:bold}
+textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #35506f;background:#0a141f;color:#f2f6fb;font-size:1rem;font-family:Consolas,monospace}
+button{background:#ffb020;color:#1a1200;font-weight:bold;padding:13px 22px;border:0;border-radius:999px;font-size:1rem;cursor:pointer;margin:10px 8px 0 0;min-height:44px}
+button.secundario{background:#35506f;color:#f2f6fb}
+pre{white-space:pre-wrap;background:#0a141f;padding:14px;border-radius:10px}a{color:#ffb020}
+.aviso{background:#3a2a08;border:1px solid #ffb020;border-radius:10px;padding:12px 14px}
+.botao{display:inline-block;background:#ffb020;color:#1a1200;font-weight:bold;padding:12px 20px;border-radius:999px;text-decoration:none;margin:6px 6px 0 0}</style></head><body><main>
+<p><a href="index.html">← Fábrica de Scripts</a></p>
+<h1>🧪 Testador de JavaScript</h1>
+<p>Cole o código JavaScript e aperte <strong>Testar</strong>. A página confere a
+escrita (sintaxe), aponta a linha do problema e explica em português simples,
+com sugestão de correção. Igual ao <a href="testador.html">testador de Python</a>,
+só que para a linguagem das páginas de site.</p>
+<p class="aviso">🔒 <strong>Segurança:</strong> nada é executado aqui e nada sai
+do seu aparelho. O código é só <strong>compilado para conferir a escrita</strong>
+(o navegador lê e monta, mas não roda nenhuma linha) e passado por regras de
+aviso. Sintaxe certa não quer dizer script certo: leia o código antes de usar.
+Nunca rode código de desconhecido sem entender o que ele faz.</p>
+<a class="botao" href="dicionario-javascript.html">📒 Dicionário de JavaScript</a>
+<a class="botao" href="testador.html">🧪 Testador de Python</a>
+<div class="cartao"><label for="codigo">Código JavaScript</label>
+<textarea id="codigo" rows="12" placeholder="Cole o código aqui…"></textarea>
+<button onclick="testar()">Testar</button>
+<button class="secundario" onclick="exemploCerto()">Exemplo certo</button>
+<button class="secundario" onclick="exemploErrado()">Exemplo com erro</button>
+<button class="secundario" onclick="exemploEngano()">Exemplo de engano e perigo</button>
+<pre id="saida">Esperando o código…</pre></div>
+<div class="cartao"><h2>O que ele confere</h2>
+<p>Erro de escrita (faltou fechar chave, parêntese ou aspas, nome declarado
+duas vezes, <code>const</code> sem valor…), engano comum que o navegador
+aceita mas quase sempre é erro (<code>=</code> dentro do <code>if</code> em vez
+de <code>===</code>, <code>return</code> fora de função, costume de Python tipo
+<code>print()</code>, <code>True</code>, <code>elif</code>) e trecho perigoso
+para conferir antes de rodar: <code>eval</code>, apagar coisa da página ou do
+guardado, senha/token escrito no código, <code>fetch</code> para endereço de
+fora, mudar de página sozinho.</p>
+<p>Código com <code>import</code>/<code>export</code> (módulo) e
+<code>await</code> no topo também é conferido, com aviso do que foi adaptado
+só para a conferência.</p></div>
+<p><a href="index.html">← Voltar para a Fábrica</a> ·
+<a href="dicionario-javascript.html">Dicionário de JavaScript</a> ·
+<a href="testador.html">Testador de Python</a> ·
+<a href="corretor-erro.html">Corretor de erro</a></p></main><script>
+// Testador de JavaScript: compila SEM executar + regras, tudo no aparelho.
+// Compilar = o navegador lê a escrita e monta a função, sem rodar nenhuma
+// linha do código colado. Só chamamos a compilação, nunca a função montada.
+
+// ---------- varredura: tira textos/comentários e acha o que ficou aberto --
+function varrer(codigo){
+  const limpo=codigo.split("");
+  let estado="normal", linha=1, linhaAbriu=0, pilhaModelo=[], abertoGuardado=null;
+  const apaga=i=>{ if(codigo[i]!=="\n") limpo[i]=" "; };
+  let anterior=""; // último caractere que importa (para separar / de divisão)
+  for(let i=0;i<codigo.length;i++){
+    const c=codigo[i], d=codigo[i+1]||"";
+    if(c==="\n"){ linha++; if(estado==="comentarioLinha") estado="normal"; }
+    if(estado==="normal"){
+      if(c==="/"&&d==="/"){ estado="comentarioLinha"; apaga(i); }
+      else if(c==="/"&&d==="*"){ estado="comentarioBloco"; linhaAbriu=linha; apaga(i); }
+      else if(c==='"'||c==="'"){ estado=c; linhaAbriu=linha; apaga(i); }
+      else if(c==="`"){ estado="modelo"; linhaAbriu=linha; apaga(i); }
+      else if(c==="/"&&"=(,:[!&|?{};+-*%<>^~".includes(anterior)){
+        estado="regex"; linhaAbriu=linha; apaga(i); // /texto/ de busca, não divisão
+      }
+      else if(!/\s/.test(c)) anterior=c;
+    } else if(estado==="comentarioLinha"||estado==="comentarioBloco"){
+      apaga(i);
+      if(estado==="comentarioBloco"&&c==="*"&&d==="/"){ apaga(i+1); i++; estado="normal"; }
+    } else if(estado==='"'||estado==="'"){
+      apaga(i);
+      if(c==="\\"){ apaga(i+1); i++; }
+      else if(c===estado) estado="normal";
+      else if(c==="\n"){ if(!abertoGuardado) abertoGuardado={tipo:estado,linha:linhaAbriu}; estado="normal"; }
+    } else if(estado==="modelo"){ // `texto ${valor} texto`
+      if(c==="\\"){ apaga(i); apaga(i+1); i++; }
+      else if(c==="`"){ apaga(i); estado="normal"; }
+      else if(c==="$"&&d==="{"){ pilhaModelo.push(linha); estado="normal"; anterior="{"; i++; }
+      else apaga(i);
+    } else if(estado==="regex"){
+      apaga(i);
+      if(c==="\\"){ apaga(i+1); i++; }
+      else if(c==="["){ while(i<codigo.length&&codigo[i]!=="]"){ apaga(i); i++; } apaga(i); }
+      else if(c==="/") estado="normal";
+      else if(c==="\n"){ if(!abertoGuardado) abertoGuardado={tipo:"regex",linha:linhaAbriu}; estado="normal"; }
+    }
+    if(estado==="normal"&&c==="}"&&pilhaModelo.length){
+      // fechou o ${ } : volta para dentro do texto-modelo
+      pilhaModelo.pop(); estado="modelo";
+    }
+  }
+  const texto=limpo.join("");
+  const pilha=[], extras=[], fecha={")":"(","]":"[","}":"{"};
+  let l=1;
+  for(const c of texto){
+    if(c==="\n") l++;
+    else if(c==="("||c==="["||c==="{") pilha.push({c:c,linha:l});
+    else if(c in fecha){
+      if(pilha.length&&pilha[pilha.length-1].c===fecha[c]) pilha.pop();
+      else extras.push({c:c,linha:l});
+    }
+  }
+  const aberto=abertoGuardado||
+    ((estado==='"'||estado==="'"||estado==="modelo"||
+      estado==="comentarioBloco"||estado==="regex")
+     ? {tipo:estado,linha:linhaAbriu} : null);
+  return {limpo:texto,pilha:pilha,extras:extras,aberto:aberto};
+}
+
+// ---------- compilar sem executar -----------------------------------------
+function compilar(codigo){
+  try{ new Function(codigo); return {erro:null,nota:null}; }
+  catch(e){
+    // Módulo: import/export não entra na compilação comum. Tira só essas
+    // linhas (mantendo a numeração) e confere o resto.
+    if(/^\s*(import|export)\b/m.test(codigo)){
+      const semModulo=codigo.split("\n").map(linha=>{
+        if(/^\s*import\b/.test(linha)) return "";
+        return linha.replace(/^\s*export\s+default\s+/,"")
+                    .replace(/^\s*export\s+/,"");
+      }).join("\n");
+      try{ new Function(semModulo);
+        return {erro:null,nota:"O código usa import/export (módulo). Conferi o resto sem essas linhas; elas só funcionam em arquivo de módulo ou página com type=\"module\"."}; }
+      catch(e2){ return {erro:e2,nota:null}; }
+    }
+    // await no topo: confere dentro de uma função async, sem rodar.
+    if(/\bawait\b/.test(codigo)){
+      try{ new Function("return async function(){\n"+codigo+"\n}");
+        return {erro:null,nota:"O código usa await no topo. Isso só funciona em módulo (type=\"module\") ou dentro de função async — a escrita em si está certa."}; }
+      catch(e3){ return {erro:e3,nota:null}; }
+    }
+    return {erro:e,nota:null};
+  }
+}
+
+// ---------- traduzir a mensagem do navegador -------------------------------
+function traduzir(msg){
+  let m;
+  if(m=msg.match(/Unexpected token '([^']+)'/))
+    return "apareceu \""+m[1]+"\" onde não devia. Quase sempre faltou alguma coisa antes dele: um valor, uma vírgula ou fechar parêntese/chave na linha de cima.";
+  if(/Unexpected end of input/.test(msg))
+    return "o código acabou no meio. Faltou fechar alguma coisa: chave }, parêntese ) ou aspas.";
+  if(m=msg.match(/missing (.) after/))
+    return "faltou fechar com \""+m[1]+"\" o que foi aberto antes.";
+  if(m=msg.match(/Identifier '(.+)' has already been declared/))
+    return "o nome \""+m[1]+"\" foi declarado duas vezes com let/const. Declare uma vez só; depois é só usar o nome, sem let/const de novo.";
+  if(/Invalid or unexpected token/.test(msg))
+    return "tem um caractere que o JavaScript não aceita aí — geralmente aspas sem fechar ou aspa curva (“ ”) colada do WhatsApp/Word. Use aspa reta.";
+  if(/Unexpected identifier/.test(msg))
+    return "apareceu uma palavra onde não devia. Confira se faltou parêntese, vírgula ou sinal antes dela — exemplo: console.log precisa de parênteses, console.log(\"oi\").";
+  if(m=msg.match(/Missing initializer in const declaration/))
+    return "const precisa nascer com valor. Exemplo: const nome = \"Matheus\"; Se o valor vem depois, use let.";
+  if(/Unexpected reserved word/.test(msg))
+    return "usou uma palavra reservada do JavaScript como se fosse nome comum. Troque o nome da variável/função.";
+  if(/Illegal break statement/.test(msg))
+    return "break só funciona dentro de repetição (for/while) ou switch.";
+  if(/Illegal continue statement/.test(msg))
+    return "continue só funciona dentro de repetição (for/while).";
+  if(/Invalid left-hand side/.test(msg))
+    return "o lado esquerdo do = não pode receber valor. Quem recebe é nome de variável ou posição de lista/objeto — número e texto não recebem.";
+  if(/Unexpected string/.test(msg))
+    return "apareceu um texto onde não devia. Confira se faltou vírgula, sinal ou parêntese antes dele.";
+  if(/Unexpected number/.test(msg))
+    return "apareceu um número onde não devia. Confira se faltou sinal ou vírgula antes dele — e nome de variável não começa com número.";
+  return "o navegador leu assim: \""+msg+"\". Arrume a linha apontada e teste de novo.";
+}
+
+// ---------- achar a linha do erro ------------------------------------------
+function acharLinha(erro,codigo,varredura){
+  const msg=erro.message, linhas=codigo.split("\n");
+  const limpas=varredura.limpo.split("\n");
+  const procura=(regex,emLimpo)=>{
+    const fonte=emLimpo?limpas:linhas;
+    for(let i=0;i<fonte.length;i++) if(regex.test(fonte[i])) return i+1;
+    return null;
+  };
+  let m;
+  if(varredura.aberto) return varredura.aberto.linha;
+  if(varredura.extras.length) return varredura.extras[0].linha;
+  if(m=msg.match(/Identifier '(.+)' has already been declared/)){
+    const decl=new RegExp("\\b(let|const|var|function|class)\\s+"+m[1]+"\\b");
+    let achou=0;
+    for(let i=0;i<limpas.length;i++)
+      if(decl.test(limpas[i])&&++achou===2) return i+1;
+  }
+  if(/Missing initializer in const/.test(msg))
+    return procura(/\bconst\s+\w+\s*(;|$)/,true);
+  if(/Illegal break/.test(msg)) return procura(/\bbreak\b/,true);
+  if(/Illegal continue/.test(msg)) return procura(/\bcontinue\b/,true);
+  if(/Invalid left-hand side/.test(msg))
+    return procura(/^\s*(\d|"|'|`)[^=]*=[^=]/,false);
+  if(/Invalid or unexpected token/.test(msg)){
+    const curva=procura(/[“”‘’]/,true);
+    if(curva) return curva;
+  }
+  // = sem valor depois, ( ; , nome começando com número, console.log sem ()
+  const padroes=[/=\s*[;)]/,/\(\s*;/,/\b(let|const|var)\s+\d/,
+                 /\bconsole\.log\s*[^(]/,/\bfunction\s+\w+\s*\{/,
+                 /^\s*(if|while|for)\s+[^(]/,/\)\s*:\s*$/,
+                 /\w+\s*:\s+\w+\s*:/,/\s*,\s*\)/];
+  for(const p of padroes){ const l=procura(p,true); if(l) return l; }
+  if(varredura.pilha.length)
+    return varredura.pilha[varredura.pilha.length-1].linha;
+  if(m=msg.match(/Unexpected token '([^']+)'/)){
+    const alvo=m[1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    return procura(new RegExp("^\\s*"+alvo+"\\b"),true)||
+           procura(new RegExp("[=(,:]\\s*"+alvo),true);
+  }
+  return null;
+}
+
+function igualSolto(texto){ // um = sozinho, que guarda valor
+  for(let i=0;i<texto.length;i++)
+    if(texto[i]==="="&&!"=!<>+-*/%&|".includes(texto[i-1]||"")&&
+       !"=>".includes(texto[i+1]||"")) return true;
+  return false;
+}
+function comparacaoFrouxa(texto){ // == ou != sem o terceiro =
+  for(let i=0;i<texto.length-1;i++){
+    const par=texto.slice(i,i+2);
+    if((par==="=="||par==="!=")&&texto[i+2]!=="="&&texto[i-1]!=="="&&
+       texto[i-1]!=="!") return true;
+  }
+  return false;
+}
+// ---------- enganos que compilam, mas quase sempre são erro ----------------
+function enganos(codigo,varredura){
+  const achados=[], limpas=varredura.limpo.split("\n");
+  const consts={};
+  let profundidade=0;
+  limpas.forEach((linha,i)=>{
+    const n=i+1, t=linha.trim();
+    const profAntes=profundidade;
+    for(const c of linha){ if(c==="{") profundidade++; if(c==="}") profundidade--; }
+    // = dentro do if/while: comparar é ===, um = só guarda valor
+    const cond=linha.match(/\b(if|while)\s*\((.*)\)/);
+    if(cond&&igualSolto(cond[2]))
+      achados.push("Linha "+n+": dentro do "+cond[1]+", comparar é com três iguais (===). Um = só guarda valor — aqui ele guarda e o "+cond[1]+" quase sempre entra. Troque por ===.");
+    else if(comparacaoFrouxa(linha))
+      achados.push("Linha "+n+": == e != comparam convertendo o tipo e enganam (\"5\" == 5 é verdade). Prefira === e !==, que comparam valor e tipo.");
+    if(/\breturn\b/.test(linha)&&profAntes===0&&!linha.slice(0,linha.indexOf("return")).includes("{"))
+      achados.push("Linha "+n+": return fora de função não funciona em script comum. Coloque dentro de uma function, ou tire o return.");
+    const decl=linha.match(/\bconst\s+([A-Za-z_$][\w$]*)\s*=/);
+    if(decl) consts[decl[1]]=n;
+    else{
+      const troca=linha.match(/^\s*([A-Za-z_$][\w$]*)\s*=(?![=>])/);
+      if(troca&&consts[troca[1]])
+        achados.push("Linha "+n+": \""+troca[1]+"\" nasceu const na linha "+consts[troca[1]]+" e const não troca de valor — vai dar erro ao rodar. Se precisa trocar, declare com let.");
+    }
+    if(/\belseif\b/.test(linha))
+      achados.push("Linha "+n+": elseif não existe em JavaScript. O certo é else if, separado.");
+    if(/\belif\b/.test(linha))
+      achados.push("Linha "+n+": elif é de Python. Em JavaScript é else if.");
+    if(/\bdef\s+\w+\s*\(/.test(linha))
+      achados.push("Linha "+n+": def é de Python. Em JavaScript é function nome() { ... }.");
+    if(/\bprint\s*\(/.test(linha))
+      achados.push("Linha "+n+": print() é costume de Python (no navegador, print abre a janela de imprimir). Para mostrar na tela/console, use console.log(...).");
+    if(/\b(True|False|None)\b/.test(linha))
+      achados.push("Linha "+n+": True/False/None são de Python. Em JavaScript é true, false e null, tudo minúsculo.");
+    if(/\.length\s*\(/.test(linha))
+      achados.push("Linha "+n+": length não leva parênteses em JavaScript. É lista.length, sem ().");
+    if(/[“”‘’]/.test(linha))
+      achados.push("Linha "+n+": tem aspa curva (“ ”) fora de texto, que o JavaScript não aceita. Troque por aspa reta.");
+    if(t==="") return;
+  });
+  return achados;
+}
+
+// ---------- trechos perigosos: avisar, nunca rodar -------------------------
+const PERIGOS=[
+  [/\beval\s*\(/,"eval executa texto como código — muito perigoso, quase nunca precisa"],
+  [/\bnew\s+Function\s*\(/,"new Function executa texto como código — perigoso, igual ao eval"],
+  [/\.innerHTML\s*=/,"innerHTML troca o conteúdo da página — se vier texto de fora, pode injetar código na página; prefira textContent"],
+  [/\.outerHTML\s*=/,"outerHTML troca o elemento inteiro da página — confira de onde vem o texto"],
+  [/insertAdjacentHTML\s*\(/,"insertAdjacentHTML coloca HTML na página — se vier texto de fora, pode injetar código; prefira textContent"],
+  [/document\.write\s*\(/,"document.write reescreve a página e pode apagar o que já tinha"],
+  [/location\.(href\s*=|assign\s*\(|replace\s*\()/,"muda de página sozinho — confira para onde está mandando a pessoa"],
+  [/window\.open\s*\(/,"abre outra janela/aba — confira o endereço"],
+  [/(localStorage|sessionStorage)\.(clear|removeItem)\s*\(/,"apaga coisa guardada no navegador — confira se é isso mesmo"],
+  [/indexedDB\.deleteDatabase\s*\(/,"apaga um banco de dados guardado no navegador — sem volta"],
+  [/\.remove\s*\(\s*\)|removeChild\s*\(/,"remove elemento da página — confira se é o elemento certo"],
+  [/\b(unlinkSync|unlink|rmSync|rmdirSync|rmdir)\s*\(/,"apaga arquivo/pasta (Node) — confira o caminho, sem volta"],
+  [/child_process|\b(execSync|spawnSync|spawn|exec)\s*\(/,"roda comando do sistema (Node) — só rode se entender cada palavra"],
+  [/navigator\.sendBeacon\s*\(/,"manda dados para um endereço sem mostrar nada — confira para onde"],
+  [/new\s+XMLHttpRequest\s*\(/,"fala com um endereço da internet — confira para onde e o que manda"],
+  [/process\.env\b/,"lê chave/segredo do ambiente (Node) — nunca mostre nem mande esse valor para fora"]
+];
+function avisos(codigo){
+  const achados=[], linhas=codigo.split("\n");
+  linhas.forEach((linha,i)=>{
+    const n=i+1;
+    if(linha.trim().startsWith("//")) return;
+    for(const [regex,aviso] of PERIGOS)
+      if(regex.test(linha)) achados.push("⚠️ Linha "+n+": "+aviso+".");
+    if(/\b(senha|password|token|api_?key|secret|chave)\b\s*[:=]\s*["'`][^"'`]{3,}/i.test(linha))
+      achados.push("⚠️ Linha "+n+": parece ter senha/token/chave escrito no código. Segredo fica fora do código — veja o cofre de senhas da Fábrica.");
+    const busca=linha.match(/\bfetch\s*\(\s*["'`]([^"'`]+)["'`]/);
+    if(busca){
+      const url=busca[1];
+      const host=url.match(/^https?:\/\/([^\/]+)/);
+      const perto=linhas.slice(i,i+4).join(" ");
+      const envia=/method\s*:\s*["'`](POST|PUT|PATCH|DELETE)/i.test(perto);
+      achados.push("⚠️ Linha "+n+": fetch "+(envia?"manda dados para":"fala com")+" "+
+        (host?"o endereço de fora "+host[1]:"um endereço do próprio site")+
+        " — confira se você confia nesse endereço"+(envia?" e no que está sendo mandado":"")+".");
+    }
+  });
+  return achados;
+}
+
+// ---------- juntar tudo -----------------------------------------------------
+function analisar(codigo){
+  if(!codigo.trim()) return "Cole um código primeiro.";
+  const linhas=codigo.split("\n");
+  const varredura=varrer(codigo);
+  const {erro,nota}=compilar(codigo);
+  const partes=[];
+  if(erro){
+    const linha=acharLinha(erro,codigo,varredura);
+    let explicacao=traduzir(erro.message), jaExplicou=false;
+    if(varredura.aberto){
+      const nome={modelo:"texto-modelo (crase `)",comentarioBloco:"comentário /*",
+                  regex:"busca /texto/"}[varredura.aberto.tipo]||
+                 ("aspas "+varredura.aberto.tipo);
+      explicacao="tem "+nome+" aberto na linha "+varredura.aberto.linha+
+        " sem fechar. Abra e feche com o mesmo sinal — texto comum não pode "+
+        "quebrar de linha no meio; para texto grande use crase `.";
+      jaExplicou=true;
+    } else if(varredura.pilha.length){
+      const aberto=varredura.pilha[varredura.pilha.length-1];
+      explicacao="ficou um \""+aberto.c+"\" aberto na linha "+aberto.linha+
+        " sem fechar. Conte: abriu, tem que fechar — cada { pede um }, "+
+        "cada ( pede um ).";
+      jaExplicou=true;
+    } else if(varredura.extras.length){
+      const extra=varredura.extras[0];
+      explicacao="tem um \""+extra.c+"\" fechando na linha "+extra.linha+
+        " sem ter aberto. Tire ele ou confira a linha de cima.";
+      jaExplicou=true;
+    }
+    let texto="❌ Erro de escrita"+(linha?" na linha "+linha:"")+": "+explicacao;
+    if(linha) texto+="\n> "+(linhas[linha-1]||"").trim();
+    if(!linha&&!jaExplicou)
+      texto+="\n\nNão consegui cravar a linha; confira de cima para baixo.";
+    texto+="\n\nArrume um problema de cada vez, de cima para baixo, e teste de novo.";
+    partes.push(texto);
+  } else {
+    partes.push("✅ A escrita está certa ("+linhas.length+(linhas.length===1?" linha)":" linhas)")+" — compilou sem erro de sintaxe."+
+      (nota?"\n\nℹ️ "+nota:"")+
+      "\n\nLembrete: nada foi executado aqui. Escrita certa não garante lógica certa — leia o código e, se for de desconhecido, só rode depois de entender o que ele faz.");
+  }
+  const eng=enganos(codigo,varredura);
+  if(eng.length)
+    partes.push("🟡 Engano provável (o navegador aceita, mas quase sempre é erro):\n"+eng.join("\n\n"));
+  const avi=avisos(codigo);
+  if(avi.length)
+    partes.push("Avisos para conferir antes de rodar:\n"+avi.join("\n"));
+  return partes.join("\n\n");
+}
+function testar(){
+  document.getElementById('saida').textContent=
+    analisar(document.getElementById('codigo').value);
+}
+function exemploCerto(){document.getElementById('codigo').value=
+  'const nome = "Matheus";\nlet idade = 20;\nif (idade >= 18) {\n  console.log(`Oi, ${nome}!`);\n}';testar();}
+function exemploErrado(){document.getElementById('codigo').value=
+  'let preco = 10;\nif (preco > 5) {\n  console.log("caro");';testar();}
+function exemploEngano(){document.getElementById('codigo').value=
+  'let idade = 20;\nif (idade = 20) {\n  console.log("vinte");\n}\nconst token = "abc123segredo";\neval("console.log(1)");';testar();}
+</script></body></html>
