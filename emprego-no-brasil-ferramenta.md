@@ -12,6 +12,13 @@ a ferramenta lê o `dados.json` oficial do Emprego no Brasil
   - Parte 1: CAGED + resumo + começo da lista;
   - Parte 2: lista continua + rotatividade;
   - Parte 3: fim da lista + situação de rua + serviços + “o que isso mostra”;
+- **Capa pronta automática** nos 4 tamanhos — vídeo/YouTube 1280×720,
+  Story/Reels/Shorts 1080×1920, post quadrado 1080×1080 e
+  Facebook/X 1200×630 — com total de empresas, vagas e data do
+  `dados.json`, gerada por script sem gastar crédito. **Toda atualização
+  futura já sai com capa pronta**, baixando junto no pacote
+  (botão “Baixar imagens + capas”); ajuste manual continua no
+  Gerador de Capa (`gerador-de-capa.html`);
 - **Legendas prontas**: Facebook (texto completo), X (até 280 caracteres,
   com contador) e Instagram;
 - **Vídeo curto de prévia** (~6s, WebM gravado no navegador, sem narração);
@@ -24,7 +31,8 @@ a ferramenta lê o `dados.json` oficial do Emprego no Brasil
 2. A Muse confirma cada caso na fonte original (script não confirma fonte).
 3. Caso confirmado entra nos dados oficiais (`dados.json` + sites) —
    **nunca por esta página**.
-4. A ferramenta gera imagens, legendas, prévia e checklist a partir dos
+4. A ferramenta gera imagens, **capa pronta nos 4 tamanhos**, legendas,
+   prévia e checklist a partir dos
    dados oficiais, já com conferência automática (total × lista, estados
    somando o total, duplicados, estabelecimentos separados).
 5. A Muse mostra o pacote ao Matheus e **só publica com a autorização dele**.
