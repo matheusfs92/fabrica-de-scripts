@@ -24,3 +24,8 @@ repositório do projeto: https://github.com/matheusfs92/emprego-no-brasil
 
 Regra do projeto: script vigia e prepara; quem confirma a fonte é a Muse
 (ou o Matheus), e publicar só com autorização do Matheus.
+
+
+## Ferramenta no site
+
+- [Emprego no Brasil — ferramenta de atualização](https://matheusfs92.github.io/fabrica-de-scripts/emprego-no-brasil-ferramenta.html): gera imagens (resumo + 3 partes, lista em 30px), legendas, vídeo de prévia e checklist a partir do dados.json oficial. Guia: `emprego-no-brasil-ferramenta.md`. O site gera; a Muse confere a fonte e o Matheus autoriza publicar.
