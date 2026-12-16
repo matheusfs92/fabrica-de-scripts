@@ -23,6 +23,10 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
   preço de mercado, vaga na região, edital, conta vencendo.
 - **[corretor-erro.md](corretor-erro.md)** — erro de Python explicado em
   português simples ([página](https://matheusfs92.github.io/fabrica-de-scripts/corretor-erro.html)).
+- **[dicionario.md](dicionario.md)** — dicionário de comandos: 38 comandos
+  essenciais de Python em português simples, com exemplo copiável, o que
+  sai na tela e quando usar, para quem não sabe escrever código
+  ([página com busca](https://matheusfs92.github.io/fabrica-de-scripts/dicionario.html)).
 - **[guiado.md](guiado.md)** — meu primeiro script guiado: assistente
   passo a passo, uma pergunta por vez, monta o script pronto para
   baixar ([página](https://matheusfs92.github.io/fabrica-de-scripts/guiado.html)
