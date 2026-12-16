@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tradutor de código JavaScript</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#0e1b2c;color:#f2f6fb;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 18px 56px}textarea{width:100%;min-height:160px;padding:14px;border-radius:10px;font-size:1rem}
+button{background:#f7df1e;border:0;font-weight:bold;padding:14px 22px;border-radius:999px;font-size:1.05rem;margin-top:14px;cursor:pointer}
+pre{background:#0a141f;padding:16px;border-radius:12px;white-space:pre-wrap}a{color:#f7df1e}</style></head>
+<body><main><p><a href="javascript.html">← Fábrica de JavaScript</a></p>
+<h1>🔤 Tradutor de código JavaScript</h1>
+<p>Explicação linha por linha, por regras simples — não é IA.</p>
+<textarea id="codigo">let nome = "Matheus";
+if (nome) { console.log("Oi, " + nome); }</textarea>
+<button onclick="traduzir()">Traduzir</button>
+<pre id="saida">A explicação aparece aqui.</pre>
+<script>
+function explica(l){
+ if(/console\.log/.test(l))return"mostra algo no console/tela";
+ if(/^\s*(let|const|var)\b/.test(l))return"guarda um valor num nome";
+ if(/^\s*if\b/.test(l))return"decide: se for verdade, faz o bloco";
+ if(/^\s*else\b/.test(l))return"senão, faz este outro bloco";
+ if(/^\s*for\b/.test(l))return"repete um tanto de vezes";
+ if(/^\s*while\b/.test(l))return"repete enquanto for verdade";
+ if(/function|=>/.test(l))return"cria uma função (receita reutilizável)";
+ if(/return\b/.test(l))return"devolve um valor e encerra a função";
+ if(/fetch\(/.test(l))return"busca algo na internet";
+ if(/querySelector/.test(l))return"acha um elemento da página";
+ if(/addEventListener/.test(l))return"espera um clique/toque";
+ if(/^\s*\/\//.test(l))return"comentário, o computador ignora";
+ if(/^\s*[{}]\s*$/.test(l))return"abre/fecha um bloco";
+ return"linha de código (veja no dicionário)";
+}
+function traduzir(){
+ const linhas=document.getElementById("codigo").value.split("\n");
+ document.getElementById("saida").textContent=linhas.map((l,i)=>`${i+1}. ${l.trim()}  →  ${explica(l)}`).join("\n");
+}
+traduzir();
+</script></main></body></html>
