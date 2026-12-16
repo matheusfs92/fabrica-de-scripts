@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Corretor de erro — Fábrica de Scripts</title>
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0e1b2c;color:#f2f6fb;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{color:#ffb020}
+.cartao{background:#16283f;border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;margin:12px 0 4px;font-weight:bold}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #35506f;background:#0a141f;color:#f2f6fb;font-size:1rem}
+button{background:#ffb020;color:#1a1200;font-weight:bold;padding:13px 22px;border:0;border-radius:999px;font-size:1rem;cursor:pointer;margin:10px 8px 0 0}
+pre{white-space:pre-wrap;background:#0a141f;padding:14px;border-radius:10px}a{color:#ffb020}</style></head><body><main><h1>🩹 Corretor de erro</h1>
+<p>Cole a mensagem de erro. A página explica em português simples. Nada é executado.</p>
+<div class="cartao"><label>Mensagem de erro</label><textarea id="erro" rows="6" placeholder="Cole aqui a última linha do erro"></textarea>
+<button onclick="explicar()">Explicar</button><pre id="saida">Esperando o erro…</pre></div>
+<p><a href="index.html">← Voltar para a Fábrica</a></p></main><script>
+const REGRAS=[["ModuleNotFoundError","Falta instalar uma biblioteca, ou o nome está escrito errado.","Confira a escrita; se for biblioteca de fora, instale com pip. Os modelos da Fábrica usam só biblioteca padrão, então esse erro costuma ser nome trocado."],
+["NameError","Você usou um nome que o Python não conhece (variável não criada ou escrita diferente).","Confira se criou a variável antes e se escreveu igual, letra por letra."],
+["IndentationError","Espaço no começo da linha errado. Python é chato com isso.","Use 4 espaços por nível e não misture tab com espaço."],
+["SyntaxError","Faltou fechar parêntese, aspas ou dois-pontos.","Olhe a linha indicada e a de cima; conte parênteses e aspas."],
+["FileNotFoundError","O arquivo ou pasta não existe naquele caminho.","Confira o nome e a pasta; rode o script de dentro da pasta certa."],
+["TypeError","Misturou tipos, tipo somar texto com número.","Transforme com str() para texto ou int()/float() para número."],
+["KeyError","Pediu uma chave que não existe no dicionário.","Confira as chaves ou use .get('chave') para não quebrar."],
+["PermissionError","Sem permissão para ler/escrever ali.","Feche o arquivo aberto em outro programa e evite pasta do sistema."],
+["UnicodeDecodeError","Arquivo com acento lido na codificação errada.","Abra com encoding='utf-8'."],
+["ZeroDivisionError","Dividiu por zero.","Confira o divisor antes de dividir."]];
+function explicar(){const t=document.getElementById('erro').value;
+ for(const [n,o,a] of REGRAS) if(t.includes(n)){document.getElementById('saida').textContent=n+"\n\nO que é: "+o+"\n\nComo arrumar: "+a;return;}
+ document.getElementById('saida').textContent="Não reconheci esse erro pelas regras. Leia a última linha: ela diz o tipo do erro e a linha do código. Cole essa linha para a Muse que ela explica.";}
+</script></body></html>
