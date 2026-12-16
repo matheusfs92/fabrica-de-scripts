@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criador de Aplicativos — Fábrica de JavaScript</title>
+<style>
+:root{--fundo:#141a08;--cartao:#232b10;--texto:#f7f9ee;--suave:#d6ddba;--destaque:#f7df1e;--campo:#0d1005}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:2.1rem;margin:.2em 0}h2{color:var(--destaque);margin-top:1.7em}
+p{color:var(--suave);font-size:1.05rem}a{color:var(--destaque)}
+.botao{display:inline-block;background:var(--destaque);color:#1a1600;font-weight:bold;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;margin:6px 6px 0 0;font-size:1rem;text-decoration:none;min-height:48px}
+.botao.sec{background:var(--cartao);color:var(--texto);border:2px solid var(--destaque)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cartao{background:var(--cartao);border-radius:14px;padding:18px}
+label{display:block;font-weight:bold;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid #4a571f;background:var(--campo);color:var(--texto);font-size:1rem}
+input[type=color]{height:52px;padding:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal;background:var(--campo);padding:11px;border-radius:10px;margin:8px 0}
+.check input{width:auto;margin-top:4px;transform:scale(1.35)}
+.passo{display:inline-block;background:var(--destaque);color:#1a1600;border-radius:999px;padding:2px 12px;font-weight:bold}
+.previas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start}
+.celular{width:300px;max-width:100%;margin:0 auto;border:10px solid #000;border-radius:36px;overflow:hidden;background:#fff}
+.celular iframe{width:100%;height:540px;border:0;display:block}
+.janela{border:3px solid #000;border-radius:12px;overflow:hidden;background:#fff}
+.janela .barra{background:#222;color:#fff;padding:8px 12px;font-size:.92rem}
+.janela iframe{width:100%;height:440px;border:0;display:block}
+.aviso{background:#3a2f05;border-left:6px solid var(--destaque);padding:14px;border-radius:10px;color:var(--texto)}
+code{background:var(--campo);padding:2px 7px;border-radius:6px}
+#msg{font-weight:bold;color:var(--destaque);min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+<p><a href="javascript.html">← Fábrica de JavaScript</a></p>
+<h1>📱💻 Criador de Aplicativos</h1>
+<p>Responda os parâmetros, como se estivesse pedindo para uma IA, e baixe um
+<strong>aplicativo web instalável (PWA)</strong> pronto: funciona no celular e no
+Windows pelo navegador, pode instalar na tela inicial e abrir sem internet.
+Depois, o pacote traz o passo seguinte para virar programa de Windows
+(Electron/Tauri) e aplicativo de celular (Capacitor/PWABuilder).</p>
+<p class="aviso"><strong>Limite honesto:</strong> esta página não compila
+<code>.exe</code> nem <code>.apk</code> aqui no navegador. O que sai pronto é o
+aplicativo PWA completo; para loja de aplicativos ou instalador, siga as
+instruções que vão dentro do pacote.</p>
+
+<h2><span class="passo">1</span> O que é o aplicativo?</h2>
+<div class="grade">
+<div class="cartao">
+<label for="nome">Nome do aplicativo</label>
+<input id="nome" value="Meu Aplicativo">
+<label for="descricao">Descrição curta</label>
+<input id="descricao" value="Feito na Fábrica de JavaScript">
+<label for="tipo">Tipo de aplicativo</label>
+<select id="tipo">
+<option value="lista">📋 Lista / tarefas</option>
+<option value="loja">🛒 Loja simples</option>
+<option value="noticias">📰 Notícias</option>
+<option value="dados">📊 Dados e gráfico</option>
+<option value="memorial">🕊️ Memorial / fotos</option>
+<option value="formulario">📝 Formulário</option>
+<option value="calculadora">🧮 Calculadora</option>
+<option value="chat">💬 Chat simples</option>
+<option value="agenda">🗓️ Agenda / lembretes</option>
+</select>
+<label for="idioma">Idioma</label>
+<select id="idioma"><option>pt-BR</option><option>pt-PT</option><option>en</option><option>es</option></select>
+<label for="dados">Dados de exemplo (um por linha)</label>
+<textarea id="dados" rows="5">Primeiro item
+Segundo item
+Terceiro item</textarea>
+</div>
+<div class="cartao">
+<label for="emoji">Ícone (emoji)</label>
+<input id="emoji" value="📱" maxlength="4">
+<label for="cor">Cor principal</label>
+<input id="cor" type="color" value="#f7df1e">
+<label for="tema">Tema</label>
+<select id="tema"><option value="escuro">Escuro</option><option value="claro">Claro</option></select>
+<label for="fonte">Fonte</label>
+<select id="fonte">
+<option value="Arial,Helvetica,sans-serif">Arial (simples)</option>
+<option value="Georgia,serif">Georgia (clássica)</option>
+<option value="'Courier New',monospace">Courier (máquina)</option>
+<option value="Verdana,sans-serif">Verdana (larga)</option>
+</select>
+<label for="botaoTexto">Texto do botão principal</label>
+<input id="botaoTexto" value="Começar">
+<label for="botaoLink">Link do botão principal</label>
+<input id="botaoLink" placeholder="https://... (pode deixar vazio)">
+</div>
+</div>
+
+<h2><span class="passo">2</span> Telas e blocos</h2>
+<div class="grade">
+<div class="cartao"><strong>Telas / abas</strong>
+<label class="check"><input type="checkbox" class="tela" value="Início" checked> Início</label>
+<label class="check"><input type="checkbox" class="tela" value="Lista" checked> Lista</label>
+<label class="check"><input type="checkbox" class="tela" value="Sobre"> Sobre</label>
+<label class="check"><input type="checkbox" class="tela" value="Contato"> Contato</label>
+<label class="check"><input type="checkbox" class="tela" value="Configurações"> Configurações</label>
+</div>
+<div class="cartao"><strong>Blocos extras</strong>
+<label for="whats">WhatsApp (número com DDD, só números)</label>
+<input id="whats" placeholder="Ex.: 5551999999999">
+<label for="pix">Chave Pix (para botão copiar)</label>
+<input id="pix" placeholder="Pode deixar vazio">
+<label for="mapa">Link de mapa</label>
+<input id="mapa" placeholder="Link do Google Maps (pode deixar vazio)">
+<label for="video">Link de vídeo (YouTube)</label>
+<input id="video" placeholder="https://www.youtube.com/watch?v=...">
+</div>
+</div>
+
+<h2><span class="passo">3</span> Como ele se comporta?</h2>
+<div class="grade">
+<div class="cartao">
+<label class="check"><input type="checkbox" id="offline" checked> Funcionar sem internet (offline)</label>
+<label class="check"><input type="checkbox" id="salvar" checked> Salvar dados no aparelho</label>
+<label class="check"><input type="checkbox" id="instalar" checked> Botão “Instalar aplicativo”</label>
+<label class="check"><input type="checkbox" id="notificacoes"> Pedir permissão de notificações</label>
+<p>Notificação de verdade, chegando com o app fechado, precisa de servidor.
+Sem servidor, o app só avisa com ele aberto. Não prometo o que não dá.</p>
+</div>
+<div class="cartao"><strong>Acessibilidade</strong>
+<label class="check"><input type="checkbox" id="letraGrande"> Letra grande</label>
+<label class="check"><input type="checkbox" id="contraste"> Alto contraste</label>
+<label class="check"><input type="checkbox" id="leitor"> Botão “Ouvir a tela” (leitura em voz alta)</label>
+<label class="check"><input type="checkbox" id="botoesGrandes" checked> Botões grandes de tocar</label>
+</div>
+</div>
+
+<h2><span class="passo">4</span> Prévia ao vivo</h2>
+<div class="previas">
+<div><p><strong>📱 No celular</strong></p><div class="celular"><iframe id="previaCelular" title="Prévia no celular"></iframe></div></div>
+<div><p><strong>💻 No Windows</strong></p><div class="janela"><div class="barra" id="barraJanela">Meu Aplicativo</div><iframe id="previaWindows" title="Prévia no Windows"></iframe></div></div>
+</div>
+
+<h2><span class="passo">5</span> Baixar e guardar</h2>
+<p>O pacote <code>.zip</code> vem com <code>index.html</code>,
+<code>manifest.json</code>, <code>sw.js</code> (offline), <code>icone.svg</code>,
+<code>README.md</code> e as instruções de Windows e celular.</p>
+<button class="botao" id="baixarZip">⬇️ Baixar aplicativo (.zip)</button>
+<button class="botao sec" id="baixarHtml">Baixar só o index.html</button>
+<button class="botao sec" id="salvarProjeto">💾 Salvar projeto neste navegador</button>
+<button class="botao sec" id="abrirProjeto">📂 Abrir projeto salvo</button>
+<p id="msg" role="status"></p>
+
+<h2>Depois de baixar</h2>
+<p><strong>Usar já:</strong> publique os arquivos numa hospedagem grátis
+(GitHub Pages, por exemplo), abra o endereço no celular ou no Windows e use
+“Instalar aplicativo”. <strong>Virar programa:</strong> siga
+<code>empacotar-windows.md</code> (Electron ou Tauri) e
+<code>empacotar-celular.md</code> (Capacitor ou PWABuilder) dentro do pacote.</p>
+<p><a href="javascript.html">← Voltar para a Fábrica de JavaScript</a></p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ler(){
+  return {
+    nome:$("nome").value.trim()||"Meu Aplicativo",
+    descricao:$("descricao").value.trim(),
+    tipo:$("tipo").value, idioma:$("idioma").value,
+    dados:$("dados").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    emoji:$("emoji").value.trim()||"📱", cor:$("cor").value,
+    tema:$("tema").value, fonte:$("fonte").value,
+    botaoTexto:$("botaoTexto").value.trim()||"Começar",
+    botaoLink:$("botaoLink").value.trim(),
+    telas:[...document.querySelectorAll(".tela:checked")].map(c=>c.value),
+    whats:$("whats").value.replace(/\D/g,""), pix:$("pix").value.trim(),
+    mapa:$("mapa").value.trim(), video:$("video").value.trim(),
+    offline:$("offline").checked, salvar:$("salvar").checked,
+    instalar:$("instalar").checked, notificacoes:$("notificacoes").checked,
+    letraGrande:$("letraGrande").checked, contraste:$("contraste").checked,
+    leitor:$("leitor").checked, botoesGrandes:$("botoesGrandes").checked
+  };
+}
+function aplicar(p){
+  $("nome").value=p.nome;$("descricao").value=p.descricao;$("tipo").value=p.tipo;
+  $("idioma").value=p.idioma;$("dados").value=(p.dados||[]).join("\n");
+  $("emoji").value=p.emoji;$("cor").value=p.cor;$("tema").value=p.tema;$("fonte").value=p.fonte;
+  $("botaoTexto").value=p.botaoTexto;$("botaoLink").value=p.botaoLink;
+  document.querySelectorAll(".tela").forEach(c=>c.checked=(p.telas||[]).includes(c.value));
+  $("whats").value=p.whats;$("pix").value=p.pix;$("mapa").value=p.mapa;$("video").value=p.video;
+  ["offline","salvar","instalar","notificacoes","letraGrande","contraste","leitor","botoesGrandes"]
+    .forEach(k=>$(k).checked=!!p[k]);
+  atualizar();
+}
+function conteudoTipo(p){
+  const itens=p.dados.map(d=>"<li>"+esc(d)+"</li>").join("");
+  const cartoes=p.dados.map(d=>'<article class="card"><h3>'+esc(d)+'</h3><p>'+esc(p.descricao)+"</p></article>").join("");
+  switch(p.tipo){
+    case "loja": return "<h2>Produtos</h2>"+p.dados.map(d=>'<article class="card"><h3>'+esc(d)+'</h3><p>Preço: R$ 0,00 — ajuste no código.</p>'+(p.whats?'<a class="btn" href="https://wa.me/'+p.whats+"?text="+encodeURIComponent("Quero: "+d)+'">Pedir no WhatsApp</a>':"")+"</article>").join("");
+    case "noticias": return "<h2>Notícias</h2>"+cartoes;
+    case "dados": return '<h2>Dados</h2><canvas id="grafico" width="640" height="320" style="width:100%;background:#fff;border-radius:12px"></canvas><ul>'+itens+"</ul>";
+    case "memorial": return "<h2>Memórias</h2>"+cartoes+"<p>Troque os textos por fotos e lembranças no código.</p>";
+    case "formulario": return '<h2>Formulário</h2><form id="form"><label>Nome<input required name="nome"></label><label>Mensagem<textarea required name="msg"></textarea></label><button class="btn">Enviar</button></form><p id="formMsg"></p>';
+    case "calculadora": return '<h2>Calculadora</h2><label>Número 1<input id="n1" type="number" value="0"></label><label>Número 2<input id="n2" type="number" value="0"></label><button class="btn" id="somar">Somar</button> <button class="btn" id="subtrair">Subtrair</button><p id="resultado" style="font-size:1.6em;font-weight:bold"></p>';
+    case "chat": return '<h2>Chat simples</h2><div id="chatLog" class="card">Olá! Pergunte preço, horário ou endereço.</div><label>Sua mensagem<input id="chatIn"></label><button class="btn" id="chatBtn">Enviar</button>';
+    case "agenda": return '<h2>Agenda</h2><ul id="listaItens">'+itens+'</ul><label>Novo lembrete<input id="novoItem"></label><button class="btn" id="addItem">Adicionar lembrete</button>';
+    default: return '<h2>Lista</h2><ul id="listaItens">'+itens+'</ul><label>Novo item<input id="novoItem"></label><button class="btn" id="addItem">Adicionar</button>';
+  }
+}
+function gerarApp(p){
+  const escuro=p.tema==="escuro";
+  const fundo=p.contraste?"#000":(escuro?"#141a08":"#f7f9ee");
+  const texto=p.contraste?"#fff":(escuro?"#f7f9ee":"#141a08");
+  const cartao=escuro?"#232b10":"#ffffff";
+  const telas=p.telas.length?p.telas:["Início"];
+  const secoes=telas.map((t,i)=>{
+    let corpo="";
+    if(i===0) corpo="<p>"+esc(p.descricao)+"</p>"+conteudoTipo(p)
+      +(p.botaoLink?'<p><a class="btn" href="'+esc(p.botaoLink)+'">'+esc(p.botaoTexto)+"</a></p>":"")
+      +(p.whats?'<p><a class="btn" href="https://wa.me/'+p.whats+'">💬 WhatsApp</a></p>':"")
+      +(p.pix?'<p><button class="btn" id="copiarPix">Copiar chave Pix</button></p>':"")
+      +(p.mapa?'<p><a class="btn" href="'+esc(p.mapa)+'">📍 Ver no mapa</a></p>':"")
+      +(p.video?'<p><a class="btn" href="'+esc(p.video)+'">▶️ Ver vídeo</a></p>':"");
+    else if(t==="Sobre") corpo="<p>"+esc(p.descricao)+"</p><p>Feito com o Criador de Aplicativos da Fábrica de JavaScript.</p>";
+    else if(t==="Contato") corpo=(p.whats?'<p><a class="btn" href="https://wa.me/'+p.whats+'">💬 WhatsApp</a></p>':"<p>Coloque seu contato aqui.</p>");
+    else if(t==="Configurações") corpo='<p><button class="btn" id="alternarTema">Alternar tema claro/escuro</button></p>';
+    else corpo="<ul>"+p.dados.map(d=>"<li>"+esc(d)+"</li>").join("")+"</ul>";
+    return '<section class="tela" data-tela="'+esc(t)+'"'+(i?" hidden":"")+"><h2>"+esc(t)+"</h2>"+corpo+"</section>";
+  }).join("\n");
+  const nav=telas.map((t,i)=>'<button data-ir="'+esc(t)+'"'+(i?'':' class="ativo"')+">"+esc(t)+"</button>").join("");
+  return "<!DOCTYPE html>\n<html lang=\""+esc(p.idioma)+"\">\n<head>\n<meta charset=\"utf-8\">\n"
+  +'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+  +"<title>"+esc(p.emoji)+" "+esc(p.nome)+"</title>\n"
+  +'<meta name="description" content="'+esc(p.descricao)+'">\n'
+  +'<meta name="theme-color" content="'+esc(p.cor)+'">\n'
+  +'<link rel="manifest" href="manifest.json">\n<link rel="icon" href="icone.svg">\n<style>\n'
+  +"body{margin:0;font-family:"+p.fonte+";background:"+fundo+";color:"+texto+";font-size:"+(p.letraGrande?"20px":"17px")+";line-height:1.55}\n"
+  +"header{background:"+p.cor+";color:#111;padding:20px}header h1{margin:0;font-size:1.7em}\n"
+  +"main{max-width:760px;margin:0 auto;padding:18px 16px 96px}\n"
+  +".card{background:"+cartao+";border-radius:14px;padding:16px;margin:12px 0}\n"
+  +".btn{display:inline-block;background:"+p.cor+";color:#111;font-weight:bold;border:0;border-radius:999px;padding:"+(p.botoesGrandes?"15px 24px":"10px 18px")+";cursor:pointer;text-decoration:none;font-size:1em;margin:4px 4px 4px 0}\n"
+  +"label{display:block;margin:12px 0}input,textarea{width:100%;padding:12px;border-radius:10px;font-size:1em;box-sizing:border-box}\n"
+  +"nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:"+cartao+";border-top:2px solid "+p.cor+"}\n"
+  +"nav button{flex:1;background:none;border:0;color:"+texto+";padding:16px 4px;font-weight:bold;cursor:pointer}\n"
+  +"nav button.ativo{background:"+p.cor+";color:#111}\n</style>\n</head>\n<body>\n"
+  +"<header><h1>"+esc(p.emoji)+" "+esc(p.nome)+"</h1><p>"+esc(p.descricao)+"</p>"
+  +(p.instalar?'<button class="btn" id="instalarBtn" hidden>📲 Instalar aplicativo</button>':"")
+  +(p.leitor?'<button class="btn" id="ouvirBtn">🔊 Ouvir a tela</button>':"")
+  +(p.notificacoes?'<button class="btn" id="notifBtn">🔔 Permitir notificações</button>':"")
+  +"</header>\n<main>\n"+secoes+"\n</main>\n<nav>"+nav+"</nav>\n<script>\n"
+  +"const DADOS="+JSON.stringify(p.dados)+";\n"
+  +"document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tela').forEach(s=>s.hidden=s.dataset.tela!==b.dataset.ir);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));});\n"
+  +(p.salvar?"const chave='app-itens';let itens=JSON.parse(localStorage.getItem(chave)||'null')||DADOS.slice();function desenhar(){const ul=document.getElementById('listaItens');if(ul)ul.innerHTML=itens.map(i=>'<li>'+i.replace(/</g,'&lt;')+'</li>').join('');}desenhar();const add=document.getElementById('addItem');if(add)add.onclick=()=>{const v=document.getElementById('novoItem').value.trim();if(!v)return;itens.push(v);localStorage.setItem(chave,JSON.stringify(itens));desenhar();};\n":"")
+  +"const somar=document.getElementById('somar');if(somar){const calc=s=>document.getElementById('resultado').textContent=(+document.getElementById('n1').value)+s*(+document.getElementById('n2').value);somar.onclick=()=>calc(1);document.getElementById('subtrair').onclick=()=>calc(-1);}\n"
+  +"const form=document.getElementById('form');if(form)form.onsubmit=e=>{e.preventDefault();document.getElementById('formMsg').textContent='Recebido neste aparelho. Para guardar de verdade, ligue um serviço de formulário.';};\n"
+  +"const chatBtn=document.getElementById('chatBtn');if(chatBtn)chatBtn.onclick=()=>{const v=document.getElementById('chatIn').value.toLowerCase();const r=v.includes('preço')||v.includes('preco')?'Consulte a lista de preços.':v.includes('horário')||v.includes('horario')?'Funcionamos em horário comercial.':v.includes('endereço')||v.includes('endereco')?'Veja o botão do mapa.':'Recebi! Respondo já.';document.getElementById('chatLog').innerHTML+='<p><b>Você:</b> '+v.replace(/</g,'&lt;')+'</p><p><b>App:</b> '+r+'</p>';};\n"
+  +"const g=document.getElementById('grafico');if(g){const c=g.getContext('2d');const vals=DADOS.map((_,i)=>20+((i*37)%70));vals.forEach((v,i)=>{c.fillStyle='"+p.cor+"';c.fillRect(30+i*90,300-v*3,56,v*3);c.fillStyle='#111';c.fillText(DADOS[i].slice(0,10),30+i*90,315);});}\n"
+  +(p.pix?"const cp=document.getElementById('copiarPix');if(cp)cp.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText("+JSON.stringify(p.pix)+").then(()=>cp.textContent='Pix copiado!');\n":"")
+  +"const temaBtn=document.getElementById('alternarTema');if(temaBtn)temaBtn.onclick=()=>{const d=document.body.style;const escuro=d.background!=='rgb(247, 249, 238)';d.background=escuro?'#f7f9ee':'#141a08';d.color=escuro?'#141a08':'#f7f9ee';};\n"
+  +(p.leitor?"const ouvir=document.getElementById('ouvirBtn');if(ouvir)ouvir.onclick=()=>speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('main').innerText));\n":"")
+  +(p.notificacoes?"const nb=document.getElementById('notifBtn');if(nb)nb.onclick=async()=>{const r=await Notification.requestPermission();nb.textContent='Notificações: '+r;if(r==='granted')new Notification('"+esc(p.nome)+"',{body:'Funciona com o app aberto. Com ele fechado, precisa de servidor.'});};\n":"")
+  +"let promptInstalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;const b=document.getElementById('instalarBtn');if(b)b.hidden=false;});const ib=document.getElementById('instalarBtn');if(ib)ib.onclick=()=>promptInstalar&&promptInstalar.prompt();\n"
+  +(p.offline?"if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');\n":"")
+  +"<\/script>\n</body>\n</html>\n";
+}
+function gerarArquivos(p){
+  const manifest={name:p.nome,short_name:p.nome.slice(0,12),description:p.descricao,
+    lang:p.idioma,start_url:".",scope:".",display:"standalone",
+    background_color:p.tema==="escuro"?"#141a08":"#f7f9ee",theme_color:p.cor,
+    icons:[{src:"icone.svg",sizes:"any",type:"image/svg+xml",purpose:"any"}]};
+  const sw="const CACHE='app-v1';const ARQUIVOS=['./','index.html','manifest.json','icone.svg'];\n"
+    +"self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS))));\n"
+    +"self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));\n"
+    +"self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));\n";
+  const icone='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="'+p.cor+'"/><text x="256" y="340" font-size="260" text-anchor="middle">'+esc(p.emoji)+"</text></svg>\n";
+  const readme="# "+p.emoji+" "+p.nome+"\n\n"+p.descricao+"\n\nAplicativo web instalável (PWA) feito no Criador de Aplicativos da Fábrica de JavaScript.\n\n## Usar já\n\nPublique estes arquivos numa hospedagem (GitHub Pages, por exemplo), abra o endereço no celular ou no Windows e toque em **Instalar aplicativo**.\n\n## Arquivos\n\n- `index.html` — o aplicativo\n- `manifest.json` — nome, ícone e cor para instalar\n- `sw.js` — funcionamento sem internet\n- `icone.svg` — ícone\n- `empacotar-windows.md` — virar programa de Windows\n- `empacotar-celular.md` — virar aplicativo de celular\n\n## Limites honestos\n\nNotificação com o app fechado precisa de servidor. Formulário sem serviço por trás não guarda mensagens. Dados salvos ficam no aparelho de quem usa.\n";
+  const win="# Virar programa de Windows\n\nO PWA já instala no Windows pelo Edge/Chrome. Para instalador `.exe`, escolha um caminho:\n\n## Electron (mais simples)\n\n1. Instale o Node.js.\n2. Na pasta do app: `npm init -y` e `npm install electron --save-dev`.\n3. Crie `main.js` abrindo `index.html` numa janela.\n4. Empacote com `electron-builder`.\n\n## Tauri (mais leve)\n\n1. Instale Rust e Node.js.\n2. `npm create tauri-app@latest` e aponte para estes arquivos.\n3. `npm run tauri build` gera o instalador.\n\nNenhum dos dois roda dentro do navegador: é um passo no computador, com as ferramentas instaladas.\n";
+  const cel="# Virar aplicativo de celular\n\nO PWA já instala na tela inicial pelo Chrome. Para loja de aplicativos:\n\n## PWABuilder (sem código)\n\n1. Publique o app num endereço público (GitHub Pages).\n2. Abra pwabuilder.com, cole o endereço e baixe o pacote Android/Windows.\n\n## Capacitor (com código)\n\n1. Instale o Node.js.\n2. `npm install @capacitor/core @capacitor/cli` e `npx cap init`.\n3. Copie estes arquivos para a pasta `www`, rode `npx cap add android`.\n4. Abra no Android Studio e gere o `.aab` para a Play Store.\n\nPublicar na loja exige conta de desenvolvedor e revisão da loja.\n";
+  return {"index.html":gerarApp(p),"manifest.json":JSON.stringify(manifest,null,2)+"\n",
+    "sw.js":sw,"icone.svg":icone,"README.md":readme,
+    "empacotar-windows.md":win,"empacotar-celular.md":cel};
+}
+/* ZIP simples (sem compressão), para baixar o pacote num arquivo só */
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=CRC[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zip(arquivos){
+  const enc=new TextEncoder();const partes=[];const central=[];let offset=0;
+  for(const [nome,conteudo] of Object.entries(arquivos)){
+    const nomeB=enc.encode(nome),dados=enc.encode(conteudo),crc=crc32(dados);
+    const cab=new DataView(new ArrayBuffer(30));
+    cab.setUint32(0,0x04034b50,true);cab.setUint16(4,20,true);cab.setUint16(6,0x0800,true);cab.setUint16(8,0,true);
+    cab.setUint32(14,crc,true);cab.setUint32(18,dados.length,true);cab.setUint32(22,dados.length,true);
+    cab.setUint16(26,nomeB.length,true);
+    partes.push(new Uint8Array(cab.buffer),nomeB,dados);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint32(16,crc,true);
+    cen.setUint32(20,dados.length,true);cen.setUint32(24,dados.length,true);
+    cen.setUint16(28,nomeB.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nomeB);
+    offset+=30+nomeB.length+dados.length;
+  }
+  const tamCentral=central.reduce((s,a)=>s+a.length,0);
+  const fim=new DataView(new ArrayBuffer(22));
+  fim.setUint32(0,0x06054b50,true);
+  fim.setUint16(8,Object.keys(arquivos).length,true);
+  fim.setUint16(10,Object.keys(arquivos).length,true);
+  fim.setUint32(12,tamCentral,true);fim.setUint32(16,offset,true);
+  return new Blob([...partes,...central,new Uint8Array(fim.buffer)],{type:"application/zip"});
+}
+function baixar(blob,nome){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"meu-aplicativo";}
+function atualizar(){
+  const p=ler();const html=gerarApp(p);
+  $("previaCelular").srcdoc=html;$("previaWindows").srcdoc=html;
+  $("barraJanela").textContent=p.emoji+" "+p.nome+" — Windows";
+}
+document.addEventListener("input",atualizar);
+document.addEventListener("change",atualizar);
+$("baixarZip").onclick=()=>{const p=ler();baixar(zip(gerarArquivos(p)),slug(p.nome)+".zip");$("msg").textContent="Pacote baixado! Publique os arquivos e instale pelo navegador.";};
+$("baixarHtml").onclick=()=>{baixar(new Blob([gerarApp(ler())],{type:"text/html"}),"index.html");};
+$("salvarProjeto").onclick=()=>{localStorage.setItem("criador-aplicativos-projeto",JSON.stringify(ler()));$("msg").textContent="Projeto salvo neste navegador.";};
+$("abrirProjeto").onclick=()=>{const s=localStorage.getItem("criador-aplicativos-projeto");if(!s){$("msg").textContent="Nenhum projeto salvo ainda.";return;}aplicar(JSON.parse(s));$("msg").textContent="Projeto aberto.";};
+atualizar();
+</script>
+</body>
+</html>
