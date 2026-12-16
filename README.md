@@ -16,6 +16,23 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
 - **[CATALOGO-EMPREGO.md](CATALOGO-EMPREGO.md)** — os scripts que já rodam
   no projeto Emprego no Brasil, com links.
 - **[index.html](index.html)** — a página da Fábrica (GitHub Pages).
+- **[automatizar.md](automatizar.md)** — "Quero automatizar isso": monte o
+  pedido pronto para a Muse ([página](https://matheusfs92.github.io/fabrica-de-scripts/automatizar.html)).
+- **[script-da-semana/](script-da-semana/)** — um script por semana:
+  preço de mercado, vaga na região, edital, conta vencendo.
+- **[corretor-erro.md](corretor-erro.md)** — erro de Python explicado em
+  português simples ([página](https://matheusfs92.github.io/fabrica-de-scripts/corretor-erro.html)).
+- **[meus-scripts-rodando.md](meus-scripts-rodando.md)** — onde ver se os
+  scripts automáticos rodaram (GitHub Actions).
+- **[desafio-7-dias/](desafio-7-dias/)** — um mini script por dia, 10 minutos.
+- **[tradutor-codigo.md](tradutor-codigo.md)** — código explicado linha por
+  linha ([página por regras](https://matheusfs92.github.io/fabrica-de-scripts/tradutor-codigo.html)).
+- **[receitas/](receitas/)** — receitas prontas: avisar notícia, baixar foto,
+  renomear arquivos, lembrete de conta.
+- **[cofre-senhas.md](cofre-senhas.md)** — senha fora do código: variável de
+  ambiente e GitHub Secrets.
+- **[termux-celular.md](termux-celular.md)** — script no Android com Termux.
+- **[galeria/](galeria/)** — exemplos da comunidade para adaptar.
 
 ## Como usar (Windows)
 
