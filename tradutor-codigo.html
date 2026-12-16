@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Tradutor de código — Fábrica de Scripts</title>
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0e1b2c;color:#f2f6fb;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 18px 56px}h1{color:#ffb020}
+.cartao{background:#16283f;border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;margin:12px 0 4px;font-weight:bold}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #35506f;background:#0a141f;color:#f2f6fb;font-size:1rem}
+button{background:#ffb020;color:#1a1200;font-weight:bold;padding:13px 22px;border:0;border-radius:999px;font-size:1rem;cursor:pointer;margin:10px 8px 0 0}
+pre{white-space:pre-wrap;background:#0a141f;padding:14px;border-radius:10px}a{color:#ffb020}</style></head><body><main><h1>🔤 Tradutor de código</h1>
+<p>Cole um trecho de Python. A explicação é <strong>por regras simples</strong> (começo de cada linha), não é IA.</p>
+<div class="cartao"><label>Código</label><textarea id="cod" rows="8">nome = "Matheus"
+for dia in ["seg", "ter"]:
+    print("Oi", nome, dia)</textarea>
+<button onclick="traduzir()">Explicar linha por linha</button><pre id="saida"></pre></div>
+<p><a href="index.html">← Voltar para a Fábrica</a></p></main><script>
+function explica(l){const s=l.trim();
+ if(!s)return"(linha vazia)";
+ if(s.startsWith("#"))return"comentário, recado para humano";
+ if(s.startsWith("print("))return"mostra na tela o que está entre parênteses";
+ if(s.startsWith("for "))return"repete o bloco de baixo para cada item";
+ if(s.startsWith("if "))return"só faz o bloco de baixo se for verdade";
+ if(s.startsWith("else"))return"senão: faz isto quando o if foi falso";
+ if(s.startsWith("def "))return"cria uma função, bloco com nome para reusar";
+ if(s.startsWith("import")||s.startsWith("from "))return"traz uma ferramenta pronta do Python";
+ if(s.startsWith("with open"))return"abre arquivo e fecha sozinho no fim";
+ if(s.includes("=")&&!s.includes("=="))return"guarda um valor numa variável";
+ if(s.startsWith("return"))return"devolve um resultado da função";
+ return"linha de código (regra simples não reconheceu; pergunte para a Muse)";}
+function traduzir(){const linhas=document.getElementById('cod').value.split("\n");
+ document.getElementById('saida').textContent=linhas.map((l,i)=>(i+1)+". "+l+"\n   → "+explica(l)).join("\n");}
+</script></body></html>
