@@ -36,6 +36,10 @@ Página: https://matheusfs92.github.io/fabrica-de-scripts/
   antes de rodar, sem executar o código, aponta a linha e explica em
   português simples ([página](https://matheusfs92.github.io/fabrica-de-scripts/testador.html)
   ou `python testador.py meu_script.py`).
+- **[testador-javascript.md](testador-javascript.md)** — testador de
+  JavaScript: igual ao de Python, só que para a linguagem das páginas de
+  site; compila sem executar, aponta a linha, explica o erro e avisa de
+  trecho perigoso ([página](https://matheusfs92.github.io/fabrica-de-scripts/testador-javascript.html)).
 - **[meus-scripts-rodando.md](meus-scripts-rodando.md)** — onde ver se os
   scripts automáticos rodaram (GitHub Actions).
 - **[desafio-7-dias/](desafio-7-dias/)** — um mini script por dia, 10 minutos.
