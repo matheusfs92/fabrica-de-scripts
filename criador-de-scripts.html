@@ -29,6 +29,22 @@ pre{background:#0d1520;color:#dbeafe;border-radius:14px;padding:16px;overflow:au
 .chat{display:grid;gap:8px}.msg{background:var(--painel2);border-radius:14px;padding:11px 13px}
 .msg.eu{background:color-mix(in srgb,var(--acento) 28%,var(--painel));justify-self:end}
 .check{color:var(--suave)} .check b{color:var(--ok)}
+.nota{color:var(--suave);font-size:.92rem;margin:0 0 12px}
+.visual{display:grid;gap:10px}
+.vcard{background:var(--painel2);border:1px solid var(--linha);border-radius:14px;padding:14px}
+.vcard h3{margin:0 0 6px;font-size:1rem}.vcard p{margin:4px 0;color:var(--suave)}
+.vcard ul{margin:6px 0;padding-left:20px}.vcard li{margin:5px 0;overflow-wrap:anywhere}
+.selo{display:inline-block;background:color-mix(in srgb,var(--acento) 30%,var(--painel));border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+canvas.cardimg{width:100%;height:auto;border-radius:14px;display:block;box-shadow:var(--sombra)}
+.barras{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:10px}
+.barras i{flex:1;background:var(--azul);border-radius:6px 6px 0 0;min-height:8px}
+.barras i.ultima{background:var(--ok)}
+.arvore{font-family:Consolas,monospace;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.post{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px}
+.post b.cab{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--azul);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.duas{grid-template-columns:1fr}}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700}
 a{color:#8a5f00}@media(prefers-color-scheme:dark){a{color:var(--acento)}}
 </style>
 <link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
@@ -54,7 +70,10 @@ a{color:#8a5f00}@media(prefers-color-scheme:dark){a{color:var(--acento)}}
 <div class="acoes"><button class="botao primario" onclick="gerar()">⚙️ Gerar script</button><button class="botao" onclick="copiar()">Copiar código</button><button class="botao" onclick="salvar()">Salvar projeto</button></div>
 <p class="check" id="qualidade"></p></section>
 
-<section class="painel"><h2>3. Prévia do resultado</h2><div class="terminal" id="previa">Aperta “Gerar script” para ver como ele se comporta.</div>
+<section class="painel"><h2>3. Resultado pronto — vê como vai ficar</h2>
+<p class="nota"><span class="selo">Prévia de exemplo</span> Isto é uma simulação com os parâmetros que tu escolheste, para veres o resultado antes de baixar. O script baixado faz o trabalho de verdade no teu computador, com os dados reais da hora em que rodar.</p>
+<div class="visual" id="visual"></div>
+<details><summary>Como aparece no computador (terminal)</summary><div class="terminal" id="previa" style="margin-top:10px">Aperta “Gerar script” para ver como ele se comporta.</div></details>
 <h2 style="margin-top:20px">Código pronto</h2><pre id="codigo"># Teu script aparece aqui, comentado em português.</pre>
 <h2 style="margin-top:20px">Meus projetos</h2><div id="projetos"></div></section>
 </div>
@@ -101,7 +120,69 @@ function codigo(){const alvo=$("alvo").value.replace(/"/g,'\\"'),lim=+$("limite"
  backup:`import pathlib, shutil, datetime\n\ndef main():\n    origem = pathlib.Path(ALVO).expanduser()\n    destino = pathlib.Path(PASTA_SAIDA) / datetime.datetime.now().strftime("%Y-%m-%d-%H%M")\n    shutil.copytree(origem, destino)\n    print("Backup criado em", destino)\n\nif __name__ == "__main__":\n    main()\n`,
  vagas:`import urllib.request, urllib.parse, xml.etree.ElementTree as ET\n\ndef main():\n    busca = urllib.parse.quote(ALVO)\n    url = f"https://news.google.com/rss/search?q={busca}&hl=pt-BR&gl=BR&ceid=BR:pt-419"\n    itens = ET.fromstring(urllib.request.urlopen(url, timeout=20).read()).findall(".//item")[:LIMITE]\n    for i in itens:\n        print("-", i.findtext("title"))\n\nif __name__ == "__main__":\n    main()\n`};
  return cab+(corpos[atual.id]||corpos.noticias)}
-function gerar(){const c=codigo();$("codigo").textContent=c;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function desenharCard(texto){const cv=$("cardCanvas");if(!cv)return;const x=cv.getContext("2d");
+ const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#0f766e");g.addColorStop(1,"#134e4a");
+ x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.fillStyle="rgba(245,197,24,.92)";x.fillRect(80,120,120,14);
+ x.fillStyle="#fff";x.font="800 76px system-ui,Arial";x.textBaseline="top";
+ const palavras=(texto||"Atualização importante").split(/\s+/);let linha="",linhas=[];
+ for(const p of palavras){if(x.measureText(linha+" "+p).width>920&&linha){linhas.push(linha);linha=p}else linha=linha?linha+" "+p:p}
+ if(linha)linhas.push(linha);
+ linhas.slice(0,7).forEach((l,i)=>x.fillText(l,80,190+i*96));
+ x.font="500 40px system-ui,Arial";x.fillStyle="rgba(255,255,255,.85)";
+ x.fillText("Dados completos e fontes no site",80,950)}
+function baixarImagem(){const cv=$("cardCanvas");if(!cv)return;const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download="imagem-pronta.png";a.click()}
+function previaVisual(){const alvo=$("alvo").value.trim(),lim=Math.max(1,Math.min(10,+$("limite").value||10)),pasta=$("pasta").value||"resultados",hora=$("horario").value;
+ const hoje=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+ const lista=(itens)=>`<ul>${itens.slice(0,lim).map(i=>`<li>${i}</li>`).join("")}</ul>`;
+ const v={
+ imagem:`<canvas class="cardimg" id="cardCanvas" width="1080" height="1080" aria-label="Imagem pronta de exemplo"></canvas>
+   <div class="acoes"><button class="botao primario" onclick="baixarImagem()">⬇ Baixar esta imagem (PNG)</button></div>
+   <p class="nota">Esta imagem já é de verdade: podes baixar e postar. O script baixado cria a mesma arte em SVG na pasta <b>${esc(pasta)}/</b>, ${esc(hora)}, sem precisares abrir esta página.</p>`,
+ legenda:(()=>{const fb=`${alvo}\n\nConfira os detalhes completos e as fontes no site. O que você acha?`;
+   const xx=(alvo+" — detalhes e fontes no site.").slice(0,280);
+   return `<div class="post"><b class="cab"><span class="avatar">M</span> Matheus Farias · Facebook</b><p style="white-space:pre-wrap">${esc(fb)}</p></div>
+   <div class="post"><b class="cab"><span class="avatar">M</span> Matheus · X <span class="selo">${xx.length}/280</span></b><p>${esc(xx)}</p></div>
+   <p class="nota">Post pronto nos dois tamanhos. O script baixado gera os dois textos no computador, prontos para copiar.</p>`})(),
+ noticias:`<div class="vcard"><h3>🔔 Alertas de exemplo — “${esc(alvo)}”</h3>${lista([
+   "Empresa anuncia fechamento de unidade e demissões — portal regional, hoje cedo",
+   "Fábrica suspende produção e sindicato cobra reunião — jornal da região",
+   "Rede de lojas confirma encerramento de filial — imprensa local"])}
+   <p>Só entra o que é novo desde a última rodada (${esc(hora)}), até ${lim} resultado(s), salvo em <b>${esc(pasta)}/noticias.txt</b>.</p></div>`,
+ preco:`<div class="vcard"><h3>💲 Produto vigiado</h3><p style="overflow-wrap:anywhere">${esc(alvo)}</p>
+   <p>Preço de exemplo: <b style="color:var(--ok);font-size:1.3rem">R$ 189,90</b> <span class="selo">baixou 24%</span></p>
+   <div class="barras" aria-hidden="true"><i style="height:100%"></i><i style="height:94%"></i><i style="height:96%"></i><i style="height:88%"></i><i class="ultima" style="height:76%"></i></div>
+   <p>R$ 249,90 → R$ 189,90 nos últimos dias (exemplo). O script baixado lê o preço real da página ${esc(hora)} e avisa quando baixar.</p></div>`,
+ resumo:`<div class="vcard"><h3>🌅 Resumo de ${esc(hoje)}</h3><p><b>${esc(alvo)}</b></p>${lista([
+   "📰 Notícias: o principal do dia na tua região",
+   "💼 Vagas: oportunidades novas perto de ti",
+   "🌦️ Tempo: previsão para sair de casa preparado",
+   "📌 Compromissos: o que não podes esquecer hoje"])}
+   <p>Texto pronto de manhã (${esc(hora)}), salvo em <b>${esc(pasta)}/resumo.txt</b> para copiar e mandar.</p></div>`,
+ links:`<div class="vcard"><h3>🔗 Links encontrados (exemplo)</h3><p style="overflow-wrap:anywhere">${esc(alvo)}</p>${lista([
+   esc(alvo.replace(/\/?$/,"/"))+"index.html",
+   esc(alvo.replace(/\/?$/,"/"))+"javascript.html",
+   esc(alvo.replace(/\/?$/,"/"))+"meus-sites.html",
+   esc(alvo.replace(/\/?$/,"/"))+"criador-de-sites.html"])}
+   <p>Até ${lim} link(s), sem repetir. O script baixado lê a página de verdade e lista todos.</p></div>`,
+ organizar:`<div class="duas"><div class="vcard"><h3>Antes — ${esc(alvo)}/</h3>${lista(["foto-da-familia.jpg","boleto.pdf","musica.mp3","curriculo.docx","video.mp4"])}</div>
+   <div class="vcard"><h3>Depois</h3><div class="arvore">${esc(alvo)}/\n├─ jpg/ foto-da-familia.jpg\n├─ pdf/ boleto.pdf\n├─ mp3/ musica.mp3\n├─ docx/ curriculo.docx\n└─ mp4/ video.mp4</div></div></div>
+   <p class="nota">Seguro: o script baixado primeiro só mostra o que faria (simulação). Nada é apagado.</p>`,
+ clonar:`<div class="vcard"><h3>🧬 Cópia offline (estrutura de exemplo)</h3><p style="overflow-wrap:anywhere">${esc(alvo)}</p>
+   <div class="arvore">${esc(pasta)}/\n├─ index.html\n├─ estilo.css\n├─ imagens/\n│  └─ capa.jpg\n└─ relatorio.txt</div>
+   <p>Só site próprio ou com permissão, respeitando robots.txt, sem login nem paywall. O script baixado salva a página inicial; o clonador completo da Fábrica baixa o site inteiro.</p></div>`,
+ backup:`<div class="vcard"><h3>💾 Backup criado (exemplo)</h3>
+   <div class="arvore">${esc(pasta)}/${new Date().toISOString().slice(0,10)}-0700/\n├─ documentos/\n├─ fotos/\n└─ planilhas/</div>
+   <p>Cópia de <b>${esc(alvo)}</b> com data e hora no nome (${esc(hora)}), sem apagar o original. O script baixado copia os arquivos de verdade.</p></div>`,
+ vagas:`<div class="vcard"><h3>💼 Vagas de exemplo — “${esc(alvo)}”</h3>${lista([
+   "Operador de produção — São Leopoldo/RS · turno da manhã",
+   "Auxiliar de logística — Novo Hamburgo/RS · carteira assinada",
+   "Atendente de loja — São Leopoldo/RS · escala 5x2"])}
+   <p>Até ${lim} vaga(s) por rodada (${esc(hora)}). O script baixado busca as vagas reais e lista só as novas.</p></div>`};
+ $("visual").innerHTML=v[atual.id]||v.noticias;
+ if(atual.id==="imagem")desenharCard(alvo)}
+function gerar(){const c=codigo();$("codigo").textContent=c;previaVisual();
  $("previa").textContent=`$ python ${$("nome").value||"meu_script"}.py\n${atual.em} ${atual.nome} rodando (${$("horario").value})...\nAlvo: ${$("alvo").value}\nLimite: ${$("limite").value} resultado(s)\n✓ Pronto. Saída salva em ${$("pasta").value}/`;
  const nota=70+($("alvo").value.trim()?15:0)+($("nome").value.trim()?15:0);
  $("qualidade").innerHTML=`<b>Qualidade ${nota}/100</b> — modelo profissional, comentado, só biblioteca padrão, saída organizada.`}
@@ -110,5 +191,6 @@ async function copiar(){gerar();await navigator.clipboard.writeText(codigo());al
 function salvar(){const lista=JSON.parse(localStorage.getItem("criador-scripts")||"[]");lista.push({nome:$("nome").value,modelo:atual.id,alvo:$("alvo").value});localStorage.setItem("criador-scripts",JSON.stringify(lista));projetos()}
 function projetos(){const lista=JSON.parse(localStorage.getItem("criador-scripts")||"[]");$("projetos").innerHTML=lista.length?lista.map((p,i)=>`<p><b>${p.nome}</b> · ${p.modelo} <button class="botao" onclick="abrir(${i})">Abrir</button></p>`).join(""):"<p>Nenhum projeto salvo neste aparelho ainda.</p>"}
 function abrir(i){const p=JSON.parse(localStorage.getItem("criador-scripts")||"[]")[i];if(!p)return;escolher(p.modelo);$("nome").value=p.nome;$("alvo").value=p.alvo;gerar()}
+["nome","alvo","limite","horario","pasta"].forEach(id=>$(id).addEventListener("input",gerar));
 desenharModelos();gerar();projetos();
 </script></body></html>
