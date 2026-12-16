@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imagem com texto — Canvas JavaScript</title>
+<style>body{font-family:Arial,sans-serif;background:#0e1b2c;color:#f2f6fb;margin:0;padding:20px}canvas{width:100%;max-width:720px;border-radius:12px}a{color:#ffb020}</style>
+</head><body>
+<h1>Imagem com texto (Canvas)</h1>
+<p>AJUSTE o título e o texto no código desta página. Toque e segure na imagem para salvar.</p>
+<canvas id="arte" width="1080" height="1080"></canvas>
+<p><a href="../javascript.html">← Fábrica de JavaScript</a></p>
+<script>
+// AJUSTE AQUI
+const TITULO = "Fábrica de JavaScript";
+const TEXTO = "Imagem feita com código, sem programa pago.";
+const c = document.getElementById("arte").getContext("2d");
+c.fillStyle = "#16283f"; c.fillRect(0,0,1080,1080);
+c.fillStyle = "#ffb020"; c.font = "bold 72px Arial";
+c.fillText(TITULO, 60, 180, 960);
+c.fillStyle = "#f2f6fb"; c.font = "44px Arial";
+c.fillText(TEXTO, 60, 300, 960);
+</script></body></html>
