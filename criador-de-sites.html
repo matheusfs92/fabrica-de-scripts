@@ -56,6 +56,18 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 .rodape{max-width:1600px;margin:0 auto;padding:0 12px 40px;color:var(--suave)}
 @media(max-width:1100px){.layout{grid-template-columns:260px minmax(0,1fr)}.colunaDir{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}}
 @media(max-width:720px){.layout{grid-template-columns:1fr;padding:8px}.barra{gap:4px}.btn{padding:8px 9px}#palcoWrap{min-height:520px;padding:8px}.marca small{display:none}}
+
+.intro{max-width:1600px;margin:0 auto;padding:18px 12px 0}
+.intro h1{font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 6px}
+.intro p{color:var(--suave);margin:0;max-width:760px}
+.conversa{display:grid;gap:8px}.conversa .bolha{background:var(--painel2);border:1px solid var(--linha);border-radius:14px;padding:10px 12px;font-size:.94rem}
+.conversa .bolha.eu{justify-self:end;background:var(--acento);color:#191600;border-color:var(--acento);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips .btn{padding:7px 10px;font-size:.88rem}
+.nota{font-size:2rem;font-weight:800;letter-spacing:-.03em}.nota small{font-size:1rem;color:var(--suave)}
+.checklist{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;font-size:.93rem}
+.checklist li{display:flex;gap:8px;align-items:flex-start}
+#previa.tablet{width:768px;max-width:100%;height:640px;border:10px solid #2b3038;border-radius:24px}
+@media(max-width:720px){.barra{flex-wrap:nowrap;overflow-x:auto;padding:7px 8px}.barra .btn{white-space:nowrap;padding:7px 9px}.barra .sep{display:none}.intro{padding:14px 10px 0}}
 </style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head><body>
 <header class="barra">
@@ -74,8 +86,23 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
   <button class="btn primario" onclick="baixar()">⬇ Baixar site</button>
 </header>
 
+<section class="intro"><h1>🎨 Criador de Sites Profissional</h1>
+<p>Converse, escolha um modelo ou desenhe os blocos. Confira a prévia no celular, tablet e computador, veja a nota de qualidade e baixe o site pronto ou publique grátis.</p></section>
 <div class="layout">
 <aside>
+  <section class="painel"><h2>💬 Conversar para criar</h2>
+    <div class="conversa" id="conversa"><div class="bolha">Oi! Me conta o site que tu queres. Ex.: “quero um site de loja chamado Loja da Ana, com Pix e WhatsApp”.</div></div>
+    <label for="pedido">Seu pedido</label>
+    <textarea id="pedido" rows="2" placeholder="Ex.: site de restaurante com cardápio, mapa e WhatsApp, tema verde"></textarea>
+    <button class="btn primario" onclick="conversar()">Montar para mim</button>
+    <div class="chips" style="margin-top:8px">
+      <button class="btn" onclick="pedidoRapido('Quero um site de loja com Pix e WhatsApp')">🛍️ Loja</button>
+      <button class="btn" onclick="pedidoRapido('Quero um site de restaurante com cardápio e mapa')">🍽️ Restaurante</button>
+      <button class="btn" onclick="pedidoRapido('Quero um site de notícias com dados e gráfico')">📰 Notícias</button>
+      <button class="btn" onclick="pedidoRapido('Quero um memorial bonito com fotos')">🕊️ Memorial</button>
+    </div>
+    <p>Assistente por regras, aqui no navegador: nada sai do aparelho. Ele monta sites legítimos e não ajuda a burlar login, roubar dados ou criar spam.</p>
+  </section>
   <section class="painel"><h2>Adicionar</h2>
     <div class="abas">
       <button class="btn ativo" data-aba="blocos" onclick="mostrarAba('blocos')">Blocos</button>
@@ -129,10 +156,16 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 <main>
   <div id="palcoWrap"><div id="tela"><div id="mundo"><img id="referencia" alt="Desenho de referência"><div id="gradeFundo"></div><div class="guia" id="guiaV"></div><div class="guia" id="guiaH"></div><canvas id="desenho" style="position:absolute;inset:0;display:none;touch-action:none;z-index:998"></canvas></div></div></div>
   <section class="painel" style="margin-top:12px"><h2>Prévia ao vivo</h2>
-    <div class="abas"><button class="btn ativo" id="prevComp" onclick="previaModo(false)">🖥️ Computador</button>
-    <button class="btn" id="prevCel" onclick="previaModo(true)">📱 Celular</button></div>
+    <div class="abas"><button class="btn ativo" id="prevComp" onclick="previaModo('comp')">🖥️ Computador</button>
+    <button class="btn" id="prevTab" onclick="previaModo('tablet')">📱 Tablet</button>
+    <button class="btn" id="prevCel" onclick="previaModo('celular')">📱 Celular</button></div>
     <div id="previaWrap"><iframe id="previa" title="Prévia do site"></iframe></div>
     <p>No celular, o site exportado empilha os blocos um embaixo do outro, na ordem de cima para baixo. Confira aqui antes de baixar.</p>
+  </section>
+  <section class="painel" style="margin-top:12px"><h2>✅ Qualidade do site gerado</h2>
+    <div class="nota"><span id="notaQualidade">–</span><small> / 100</small></div>
+    <ul class="checklist" id="checklistQualidade"></ul>
+    <p id="dicaQualidade"></p>
   </section>
 </main>
 
@@ -304,7 +337,8 @@ function mudarZoom(d){zoom=Math.min(1.6,Math.max(.25,Math.round((zoom+d)*100)/10
 function zoomAjustar(){zoom=Math.min(1,($("palcoWrap").clientWidth-30)/LARGURA);render()}
 function alternarGrade(){grade=!grade;$("btnGrade").classList.toggle("ativo",grade);render()}
 function alternarEncaixe(){encaixe=!encaixe;$("btnEncaixe").classList.toggle("ativo",encaixe)}
-function previaModo(cel){$("previa").classList.toggle("celular",cel);$("prevCel").classList.toggle("ativo",cel);$("prevComp").classList.toggle("ativo",!cel)}
+function previaModo(modo){const p=$("previa");p.classList.toggle("celular",modo==="celular");p.classList.toggle("tablet",modo==="tablet");
+ $("prevCel").classList.toggle("ativo",modo==="celular");$("prevTab").classList.toggle("ativo",modo==="tablet");$("prevComp").classList.toggle("ativo",modo==="comp")}
 function aplicarTema(t){site.fundo=t.fundo;blocos.forEach(b=>{if(b.tipo==="menu"||b.tipo==="rodape"){b.fundo=t.menu;b.cor="#ffffff"}
  else if(b.tipo==="botao"){b.fundo=t.destaque;b.cor="#ffffff"}else if(b.tipo==="card"){b.fundo=t.card;b.cor=t.texto}
  else if(b.tipo!=="imagem"&&b.tipo!=="video"&&b.tipo!=="mapa")b.cor=t.texto});
@@ -327,6 +361,7 @@ function gerarHTML(){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);
 <meta property="og:title" content="${esc(site.nome||"Meu site")}">
 <meta property="og:description" content="${esc(site.descricao||"")}">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="${esc(site.fundo||"#ffffff")}">${(()=>{const im=blocos.find(b=>(b.tipo==="imagem"||b.tipo==="galeria")&&/^https?:/.test(b.link||""));return im?`\n<meta property="og:image" content="${esc(String(im.link).split(/[\n,]/)[0].trim())}">`:""})()}
 ${faviconHTML()}
 <style>
 *{box-sizing:border-box}body{margin:0;background:${site.fundo};color:#16202a;font-family:${site.fonte};line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -347,7 +382,60 @@ ${corpo}
 
 </body>
 </html>`}
-function atualizarPrevia(){$("previa").srcdoc=gerarHTML()}
+function atualizarPrevia(){$("previa").srcdoc=gerarHTML();try{qualidadeSite()}catch(e){}}
+function qualidadeSite(){const html=gerarHTML();const texto=blocos.map(b=>b.texto||"").join(" ");
+ const tem=t=>blocos.some(b=>b.tipo===t);
+ const placeholder=/Produto 1|Item 1|Título do meu site|Escreva aqui|Descrição curta|R\$ 00/.test(texto);
+ const itens=[
+  ["Nome do site preenchido",!!(site.nome&&site.nome!=="Meu site")],
+  ["Descrição para o Google (50+ letras)",(site.descricao||"").length>=50],
+  ["Ícone da aba definido",!!(site.favicon||"").trim()],
+  ["Título principal na página",tem("titulo")],
+  ["Texto de verdade, sem exemplo genérico",!placeholder&&texto.length>60],
+  ["Jeito de falar com você (WhatsApp, formulário ou botão)",tem("whatsapp")||tem("formulario")||tem("botao")],
+  ["Foto ou galeria",tem("imagem")||tem("galeria")],
+  ["Rodapé profissional",tem("rodape")],
+  ["Pelo menos 5 blocos montados",blocos.length>=5],
+  ["Sem texto técnico na tela do visitante",!/Permitir:|clipboard|precisa de servidor|coloque o link no bloco/i.test(html)],
+  ["Responsivo no celular (empilha os blocos)",html.includes("@media(max-width:700px)")],
+  ["SEO: título, descrição e compartilhamento",html.includes('property="og:title"')&&html.includes('name="description"')]
+ ];
+ const nota=Math.round(itens.filter(i=>i[1]).length/itens.length*100);
+ const faltam=itens.filter(i=>!i[1]).map(i=>i[0].toLowerCase());
+ $("notaQualidade").textContent=nota;
+ $("checklistQualidade").innerHTML=itens.map(i=>`<li><span>${i[1]?"✅":"⬜"}</span><span>${esc(i[0])}</span></li>`).join("");
+ $("dicaQualidade").textContent=faltam.length?"Para melhorar: "+faltam.slice(0,3).join("; ")+".":"Tudo certo nos itens conferidos. Baixe ou publique e teste no celular.";
+ return nota}
+function falarConversa(quem,texto){const d=document.createElement("div");d.className="bolha"+(quem==="eu"?" eu":"");
+ d.textContent=(quem==="eu"?"":"🤖 ")+texto;$("conversa").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function pedidoRapido(t){$("pedido").value=t;conversar()}
+function conversar(){const pedido=$("pedido").value.trim();if(!pedido){falarConversa("bot","Me conta o que tu queres: loja, restaurante, notícias, memorial…");return}
+ falarConversa("eu",pedido);$("pedido").value="";
+ const m=pedido.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ if(/roubar|senha de outra|burlar|login de outra|malware|virus|spam|clonar site de outra|paywall/.test(m)){
+  falarConversa("bot","Isso eu não faço. Mas monto na hora um site legítimo teu: loja, restaurante, notícias, memorial, portfólio… É só pedir.");return}
+ const tipos=[[/loja|vender|produto|ecommerce|e-commerce/,"loja","loja com produtos, Pix e WhatsApp"],
+  [/restaurante|delivery|cardapio|lanche|pizza|comida/,"restaurante","restaurante com cardápio e mapa"],
+  [/memorial|homenagem|lembranca/,"memorial","memorial bonito"],
+  [/noticia|dados|grafico|emprego/,"dados","página de dados com número e gráfico"],
+  [/igreja|comunidade|culto/,"igreja","igreja/comunidade"],
+  [/curriculo|emprego|trabalho pessoal/,"curriculo","currículo"],
+  [/portfolio|trabalhos|fotografo|designer/,"portfolio","portfólio"],
+  [/contato|formulario/,"contato","página de contato"]];
+ const achado=tipos.find(t=>t[0].test(m));
+ if(achado)modelo(achado[1]);
+ const nomeM=pedido.match(/(?:chamado|chamada|nome(?: do site)?(?: é|:)?)\s+["“]?([^",.]{2,40})/i);
+ if(nomeM){site.nome=nomeM[1].trim();const tit=blocos.find(b=>b.tipo==="titulo");if(tit)tit.texto=site.nome}
+ const temas=[[/verde/,"Verde natureza"],[/rosa/,"Rosa suave"],[/azul/,"Azul confiança"],[/escuro|preto/,"Escuro elegante"],[/laranja|terra|quente/,"Terra quente"],[/claro|branco|limpo/,"Claro limpo"]];
+ const tema=temas.find(t=>t[0].test(m));if(tema){const t=TEMAS.find(x=>x.nome===tema[1]);if(t)aplicarTema(t)}
+ const extras=[[/whatsapp/,"whatsapp"],[/\bpix\b/,"pix"],[/mapa|endereco|onde fica/,"mapa"],[/formulario|mensagem/,"formulario"],[/galeria|fotos/,"galeria"],[/video|youtube/,"video"],[/contagem|regressiva/,"contagem"]];
+ const feitos=[];
+ extras.forEach(([re,tipo])=>{if(re.test(m)&&!blocos.some(b=>b.tipo===tipo)){
+   novo(tipo,40,alturaTotal()-20,tipo==="formulario"||tipo==="mapa"||tipo==="galeria"||tipo==="video"?560:420,tipo==="formulario"?320:tipo==="mapa"||tipo==="galeria"||tipo==="video"?280:90);
+   feitos.push(TIPOS[tipo][0])}});
+ sincronizarSite();registrar();render();
+ falarConversa("bot","Pronto! Montei "+(achado?"um site de "+achado[2]:"o site")+(site.nome&&site.nome!=="Meu site"?' chamado "'+site.nome+'"':"")+(feitos.length?", com "+feitos.join(", "):"")+". Olha a prévia, arrasta os blocos para ajustar e, quando gostar, baixa ou publica. Quer mudar cor, nome ou colocar mais alguma coisa?")}
+
 function nomeArquivo(ext){return(site.nome||"meu-site").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"."+ext}
 function baixarArquivo(conteudo,nome,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function baixar(){baixarArquivo(gerarHTML(),nomeArquivo("html"),"text/html");$("msg").textContent="Site baixado. Abra o arquivo no navegador ou publique onde quiser."}
@@ -365,8 +453,8 @@ function exportarProjeto(){baixarArquivo(JSON.stringify(projeto(),null,2),nomeAr
 async function importarProjeto(input){const f=input.files[0];if(!f)return;try{aplicarProjeto(JSON.parse(await f.text()));$("msg").textContent="Projeto importado: "+f.name}catch(e){$("msg").textContent="Esse arquivo não é um projeto válido."}input.value=""}
 function autosalvar(){try{localStorage.setItem("criador-sites:rascunho",JSON.stringify(projeto()))}catch(e){}}
 function modelo(m){blocos=[];sel=null;const W=LARGURA-80,add=(t,x,y,w,h,txt,extra)=>{const b=novo(t,x,y,w,h,txt,extra);return b};
- if(m==="simples"){site.nome="Minha página";site.descricao="Bem-vindo! Conheça meu trabalho e fale comigo.";add("menu",40,20,W,54);add("titulo",40,110,W,84,"Bem-vindo ao meu site");add("texto",40,220,W,120,"Conte aqui quem você é, o que faz e como podem falar com você.");add("botao",340,380,280,58,"Falar comigo");add("rodape",40,500,W,54)}
- if(m==="loja"){site.nome="Minha loja";site.descricao="Produtos selecionados com carinho. Peça pelo WhatsApp e pague com Pix.";add("menu",40,20,W,54,"Início | Produtos | Pedidos");add("titulo",40,100,W,80,"Minha loja");add("produto",40,210,270,220,"Camiseta básica premium\nR$ 49,90\nAlgodão macio, vários tamanhos.");add("produto",345,210,270,220,"Boné bordado\nR$ 39,90\nAjuste regulável,00\nDescrição curta.");add("produto",650,210,270,220,"Ecobag de algodão\nR$ 34,90\nResistente e reutilizável.");add("whatsapp",40,470,420,62);add("pix",500,470,420,150);add("rodape",40,660,W,54)}
+ if(m==="simples"){site.nome="Minha página";site.descricao="Bem-vindo! Conheça meu trabalho e fale comigo.";add("menu",40,20,W,54);add("titulo",40,110,W,84,"Bem-vindo ao meu site");add("subtitulo",40,205,W,52,"Trabalho bem feito, preço justo e atendimento de verdade");add("texto",40,275,W,110,"Atendo São Leopoldo e região, com horário marcado e retorno rápido no WhatsApp. Conheça meu trabalho e peça um orçamento sem compromisso.");add("whatsapp",300,410,360,62,"Pedir orçamento no WhatsApp");add("rodape",40,500,W,54)}
+ if(m==="loja"){site.nome="Minha loja";site.descricao="Produtos selecionados com carinho. Peça pelo WhatsApp e pague com Pix.";add("menu",40,20,W,54,"Início | Produtos | Pedidos");add("titulo",40,100,W,80,"Minha loja");add("produto",40,210,270,220,"Camiseta básica premium\nR$ 49,90\nAlgodão macio, vários tamanhos.");add("produto",345,210,270,220,"Boné bordado\nR$ 39,90\nAjuste regulável, bordado caprichado.");add("produto",650,210,270,220,"Ecobag de algodão\nR$ 34,90\nResistente e reutilizável.");add("whatsapp",40,470,420,62);add("pix",500,470,420,150);add("rodape",40,660,W,54)}
  if(m==="memorial"){site.nome="Memorial";site.descricao="Página de memória e homenagem.";site.fundo="#fffaf0";add("titulo",40,40,W,88,"Em memória");add("imagem",40,160,380,340);add("texto",460,160,460,340,"Nome, datas e uma lembrança bonita escrita aqui.\n\nConte uma história, uma frase que a pessoa dizia, o que ela deixou.");add("botao",40,540,260,58,"Ver fotos");add("rodape",40,650,W,54,"Com carinho, da família.")}
  if(m==="noticias"){site.nome="Notícias e dados";site.descricao="Manchetes, números e fontes.";add("menu",40,20,W,54);add("titulo",40,100,W,86,"Manchete principal");add("card",40,220,420,180,"Número importante\nExplique o dado aqui, com fonte e data.");add("lista",500,220,420,180,"Notícia 1\nNotícia 2\nNotícia 3");add("texto",40,440,W,130,"Resumo da notícia com fonte, data e o que isso muda para o leitor.");add("rodape",40,620,W,54)}
  if(m==="portfolio"){site.nome="Meu portfólio";site.descricao="Trabalhos e contato.";add("titulo",40,40,W,88,"Meu nome");add("subtitulo",40,140,W,56,"O que eu faço, em uma frase");add("card",40,240,270,190,"Trabalho 1\nO que foi feito.");add("card",345,240,270,190,"Trabalho 2\nO que foi feito.");add("card",650,240,270,190,"Trabalho 3\nO que foi feito.");add("botao",350,490,260,60,"Meu contato");add("rodape",40,610,W,54)}
@@ -425,11 +513,16 @@ async function publicarGitHub(){const usuario=$("ghUsuario").value.trim(),repo=$
  msg.textContent="Publicando…";
  const api="https://api.github.com/repos/"+encodeURIComponent(usuario)+"/"+encodeURIComponent(repo)+"/contents/index.html";
  const cab={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"};
- try{let sha=null;const atual=await fetch(api,{headers:cab});
-  if(atual.ok)sha=(await atual.json()).sha;else if(atual.status!==404)throw new Error("Não achei o repositório ("+atual.status+"). Confira usuário, nome e se ele já existe.");
+ try{let sha=null;let atual=await fetch(api,{headers:cab});
+  if(atual.status===404){msg.textContent="Criando o repositório público…";
+   const criar=await fetch("https://api.github.com/user/repos",{method:"POST",headers:cab,body:JSON.stringify({name:repo,public:true,description:site.nome||"Site do Criador de Sites",auto_init:true})});
+   if(!criar.ok)throw new Error("Não deu para criar o repositório ("+criar.status+"). Confira se o nome está livre e se o token permite criar repositório.");
+   await new Promise(r=>setTimeout(r,1500));atual=await fetch(api,{headers:cab})}
+  if(atual.ok)sha=(await atual.json()).sha;else if(atual.status!==404)throw new Error("Não achei o repositório ("+atual.status+"). Confira usuário e nome.");
   const conteudo=btoa(unescape(encodeURIComponent(gerarHTML())));
   const r=await fetch(api,{method:"PUT",headers:cab,body:JSON.stringify({message:"Publicar site do Criador de Sites",content:conteudo,...(sha?{sha}:{})})});
   if(!r.ok)throw new Error("O GitHub recusou ("+r.status+"). Confira se o token tem permissão de conteúdo neste repositório.");
+  try{await fetch("https://api.github.com/repos/"+encodeURIComponent(usuario)+"/"+encodeURIComponent(repo)+"/pages",{method:"POST",headers:cab,body:JSON.stringify({source:{branch:"main",path:"/"}})})}catch(e){}
   msg.innerHTML='✅ Publicado! Se o Pages já estiver ligado, o endereço é <a href="https://'+esc(usuario)+'.github.io/'+esc(repo)+'/" target="_blank" rel="noopener">https://'+esc(usuario)+'.github.io/'+esc(repo)+'/</a> (pode levar alguns minutos). Se ainda não ligou: Settings → Pages → branch main → Save.'}
  catch(e){msg.textContent="Não deu para publicar: "+e.message}
  finally{$("ghToken").value=""}}
@@ -446,5 +539,5 @@ ligarEditor();sincronizarSite();
 try{const r=localStorage.getItem("criador-sites:rascunho");if(r&&JSON.parse(r).blocos?.length)aplicarProjeto(JSON.parse(r));else modelo("simples")}
 catch(e){modelo("simples")}
 historico=[];futuro=[];registrar();zoomAjustar();
-window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,get blocos(){return blocos},get site(){return site}};
+window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,get blocos(){return blocos},get site(){return site}};
 </script></body></html>
