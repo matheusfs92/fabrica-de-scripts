@@ -9,8 +9,10 @@ Página só para criar aplicativos, completa e profissional, em português simpl
   modelos no navegador**, não IA na nuvem: nada sai do aparelho. Desenvolve
   livremente aplicativos legítimos; não ajuda a burlar login/paywall, roubar
   dados, criar malware/spam nem executar código perigoso.
-- **12 modelos completos** — lista, loja, notícias, dados, memorial,
-  formulário, agenda, restaurante, igreja, currículo, calculadora e chat.
+- **24 modelos completos** — lista, loja, notícias, dados, memorial,
+  formulário, agenda, restaurante, igreja, currículo, calculadora, chat,
+  barbearia, escola, oficina, delivery, loja completa, agenda com horário,
+  entrega/mapa, vídeo e música, jogo, dados ao vivo, assinatura e atendimento.
 - **Editor visual de telas** — arrastar blocos, camadas, mostrar/ocultar,
   duplicar, grade de encaixe, desfazer/refazer (Ctrl+Z/Y) e propriedades.
 - **Parâmetros avançados** — navegação inferior/superior/lateral, temas e
@@ -67,3 +69,35 @@ sendo por regras.
 11. **Teste de qualidade** — nota, checklist expandido e dica do que melhorar.
 12. **Acessibilidade** — no app gerado e nesta página: letra grande, alto
     contraste, botões grandes e ouvir a tela/página.
+
+## Novas 12 ideias (16/12/2026, segunda rodada)
+
+1. **App por voz** — botão 🎙️ Falar usa o reconhecimento de voz do navegador
+   quando existe; sem ele, digitar funciona igual.
+2. **Foto/print de referência** — imagem de um app que você gostou fica no
+   editor com transparência ajustável para olhar o estilo. Não é IA copiando
+   o app e a foto não vai no aplicativo baixado.
+3. **Loja completa** — bloco 🛍️ com carrinho, total, Pix, pedido no WhatsApp
+   e estoque controlado no aparelho (linhas `Produto | preço | estoque`;
+   link do bloco: `WhatsApp | chave Pix`).
+4. **Agenda com horário** — bloco 📅: serviço, nome, dia e hora, confirmação
+   pelo WhatsApp.
+5. **Mapa e entrega** — bloco 🛵: taxa por bairro, endereço, total com
+   entrega, rota no mapa e envio pelo WhatsApp.
+6. **Vídeo e música** — bloco 🎬: playlist de YouTube, .mp3, .mp4 e imagem,
+   um link por linha.
+7. **Jogo simples** — bloco 🎮 personalizável: quiz, jogo da memória e
+   caça-palavra.
+8. **Dados ao vivo** — bloco 📡 lê um `dados.json` configurável, mostra o
+   campo escolhido (ex.: `total_empresas`) e atualiza sozinho no intervalo
+   definido, com hora da última atualização.
+9. **Vários idiomas** — botão Português/English/Español no app gerado traduz
+   a interface; o texto escrito por você continua como está.
+10. **Assinatura mensal** — bloco ⭐ com planos, Pix e WhatsApp; pagamento e
+    liberação de verdade precisam de servidor/serviço de pagamento.
+11. **Chat com clientes** — bloco 🤝 com respostas prontas por palavra-chave,
+    perguntas rápidas e botão para falar com pessoa no WhatsApp.
+12. **Publicar na loja** — guia na página e no README do pacote: Google Play
+    (conta US$ 25, .aab, ficha, privacidade, revisão/teste fechado) e
+    Microsoft Store (conta, pacote, certificação). Loja não é obrigatória:
+    o PWA instala direto, grátis e sem revisão.
