@@ -1,0 +1,57 @@
+# 🏭 Fábrica de Scripts
+
+Site e repositório do **Matheus Farias** (@matheusfs1992) para criar scripts
+que facilitam a vida — sem depender de ninguém. Tudo em português simples,
+só com a biblioteca padrão do Python.
+
+Página: https://matheusfs92.github.io/fabrica-de-scripts/
+
+## O que tem aqui
+
+- **[modelos/](modelos/)** — scripts prontos para copiar e ajustar:
+  vigia de notícias, vigia de preço, resumo diário, coletor de links,
+  organizador de arquivos, gerador de imagem com texto, legenda automática.
+- **[aprendizado/](aprendizado/)** — trilha do zero, 10 lições curtas,
+  de "o que é um script" até agendar para rodar sozinho.
+- **[CATALOGO-EMPREGO.md](CATALOGO-EMPREGO.md)** — os scripts que já rodam
+  no projeto Emprego no Brasil, com links.
+- **[index.html](index.html)** — a página da Fábrica (GitHub Pages).
+
+## Como usar (Windows)
+
+1. Instale o Python: https://www.python.org/downloads/
+   (marque **"Add python.exe to PATH"**).
+2. Baixe este repositório (botão verde **Code → Download ZIP**) e descompacte.
+3. Abra o Prompt de Comando na pasta e rode um modelo, por exemplo:
+   `python modelos\legenda_automatica.py`
+4. Ajuste o bloco **AJUSTE AQUI** no topo do modelo e rode de novo.
+
+## Como rodar no GitHub Actions (grátis, na nuvem)
+
+Crie `.github/workflows/vigia.yml` no seu repositório (exemplo completo na
+[lição 9](aprendizado/09-agendar-windows-github.md)). O script roda sozinho
+no horário marcado, mesmo com o computador desligado. Horário é UTC
+(Brasília = UTC-3).
+
+## Como testar os modelos
+
+Todos foram testados em 16/12/2026. Para testar você mesmo:
+
+```
+python modelos/vigia_noticias.py --teste
+python modelos/vigia_preco.py --teste
+python modelos/resumo_diario.py
+python modelos/coletor_links.py --teste
+python modelos/organizador_arquivos.py
+python modelos/gerador_imagem_texto.py
+python modelos/legenda_automatica.py
+```
+
+O organizador **não move nada** sem `--mover`. Comece sempre sem.
+
+## Regras de ouro
+
+- Script vigia e prepara; **confirmar fonte e publicar é decisão humana**.
+- Nunca cole senha ou token em código, print ou chat.
+- Comece pelo `--teste` e pelo modo que só mostra, sem mover/apagar.
+- Erro faz parte: leia a última linha da mensagem (lição 10).
