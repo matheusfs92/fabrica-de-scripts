@@ -108,12 +108,28 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
  #relatorioImpressao .avisoPrint{margin-top:12px;border:1px solid #fed7aa;background:#fff7ed;color:#7c2d12;border-radius:9px;padding:8px;font-size:10.5px}
  #relatorioImpressao .rodape{margin-top:8px;color:#64748b;font-size:10px}
 }
+
+/* Telas separadas 17/12: nao e pagina gigante */
+.navTelas{position:sticky;top:0;z-index:50;background:#082a63f2;backdrop-filter:blur(8px);padding:8px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.navTelas::-webkit-scrollbar{display:none}
+.navTelas button{flex:1 0 auto;border:1px solid #ffffff44;background:#ffffff18;color:#fff;border-radius:999px;padding:10px 13px;font-weight:800;cursor:pointer;font-size:14px}
+.navTelas button.ativa{background:#0ea5a4;border-color:#0ea5a4}
+.tituloTela{max-width:1180px;margin:14px auto 0;padding:0 16px}
+.tituloTela h2{margin:0;font-size:24px}.tituloTela p{margin:4px 0 0;color:#5b6b82}
+[data-tela].oculta{display:none!important}
+main.grid.telaUnica{grid-template-columns:minmax(0,860px);justify-content:center}
+.voltarInicio{display:inline-block;margin:6px 0 0;font-weight:800}
+@media(max-width:640px){.hero{padding:20px 14px 16px}.hero h1{font-size:27px}.navTelas{position:fixed;left:8px;right:8px;bottom:8px;top:auto;border-radius:18px;box-shadow:0 12px 34px #0005}body{padding-bottom:76px}.navTelas button{padding:9px 10px;font-size:13px}}
+@media print{.navTelas,.tituloTela{display:none!important}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
 <p>Clientes por dia, consumo, funcionários e compras: veja quanto sai de tributo emitindo nota de tudo, quanto guardar por dia para as guias e qual regime pesa menos.</p>
 <p style="font-size:14px">Método da taxa efetiva inspirado no vídeo <a style="color:#bfdbfe" href="https://youtu.be/iD3sBwG7bCk" target="_blank" rel="noopener">“Pagamos Isso Tudo de IMPOSTOS em 2026 na Nossa Hamburgueria” — Fábio Braga / Bunker Hamburgueria</a>: somar as guias e descobrir quantos reais vão para imposto a cada R$ 100 vendidos.</p>
 </div></header>
+<nav class="navTelas" aria-label="Telas da calculadora">
+<button data-ir="inicio">🏠 Início</button><button data-ir="operacao">🏪 Operação</button><button data-ir="resultado">📊 Resultado</button><button data-ir="nota">🧾 Nota</button><button data-ir="ferramentas">🧰 Ferramentas</button><button data-ir="aprenda">🎓 Aprenda</button></nav>
+<div class="tituloTela" id="tituloTela"></div>
 <section class="wrap" style="padding-top:18px"><div class="card" id="modelos">
 <h2>🏪 Exemplos de negócio prontos — toque e edite</h2>
 <p class="mut">Modelos realistas para começar: clientes, ticket, compras do mês, funcionários, aluguel, contas, contador, cartão/delivery, imposto e lucro. <b>São estimativas editáveis, não média oficial nem promessa.</b> Ao tocar, a calculadora inteira é preenchida.</p>
@@ -481,7 +497,7 @@ $('modeloDetalhe').innerHTML=`<div class="aviso"><b>${m.nome} aplicado.</b> ${m.
 Operação detalhada: aluguel ${BRL(m.aluguel)} + contas ${BRL(m.contas)} + contador ${BRL(m.contador)} + cartão/delivery/marketing ${BRL(m.canal)}  + outros ${BRL(m.outros)} + benefícios da equipe ${BRL(m.func*400)} = <b>${BRL(s.operacao)}/mês</b>.
 Compras ${BRL(m.compras)}/mês (${(m.compras/s.r.fat*100).toFixed(0)}% da venda). Tudo editável nos campos abaixo.</div>`;
 $('msg').textContent='Modelo aplicado: '+m.nome+'. Ajuste os números para a sua realidade.';
-document.querySelector('#kpis').scrollIntoView({behavior:'smooth',block:'center'})}
+if(window.irTela)irTela('resultado')}
 renderModelos();
 
 function transporteCalc(){const g=id=>+$(id).value||0;const litros=g('trConsumo')?g('trKm')/g('trConsumo'):0;
@@ -870,5 +886,39 @@ render();
 <script>
 function respostaQuiz(btn,certa){document.getElementById('quizMsg').textContent=certa?'✅ Isso! Lucro é o que sobra depois de pagar tudo.':'❌ Não. Lucro é só o que sobra depois de compras, equipe, operação e impostos.';btn.style.outline=certa?'4px solid #16a34a':'4px solid #dc2626'}
 function tourRapido(){const alvos=['modelos','entradas','graficoPizza','painelNF','ferramentas'];let i=0;const passo=()=>{document.querySelectorAll('.tour-destaque').forEach(e=>e.classList.remove('tour-destaque'));if(i>=alvos.length)return;const el=document.getElementById(alvos[i++]);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('tour-destaque')}setTimeout(passo,2200)};passo()}
+</script>
+
+<script>
+// Telas separadas: cada etapa numa tela, voltar do navegador funciona pelo hash.
+(function(){
+const telas={inicio:['🏠 Escolha o negócio','Toque num exemplo pronto ou monte do zero. Depois você cai direto no resultado.'],
+operacao:['🏪 Operação','Clientes, consumo, funcionários, compras e custos do negócio escolhido.'],
+resultado:['📊 Resultado','Faturamento, regimes, pizza custo/lucro, imposto e lucro.'],
+nota:['🧾 Nota fiscal simulada','Emita notas/CT-e e veja tributo, líquido e lucro de cada uma.'],
+ferramentas:['🧰 Ferramentas','Equilíbrio, preço certo, delivery, transportadora, demissão, rotas e mais.'],
+aprenda:['🎓 Aprenda passo a passo','Custo, imposto e lucro sem complicação, com historinha.']};
+function marcar(el,tela){if(el)el.dataset.tela=tela}
+const modelos=document.getElementById('modelos');marcar(modelos&&modelos.closest('section'),'inicio');
+const aprenda=document.getElementById('aprenda');marcar(aprenda&&aprenda.closest('section'),'aprenda');
+document.querySelectorAll('#entradas > .card').forEach(c=>marcar(c,c.id==='transporteFerramentas'?'ferramentas':'operacao'));
+document.querySelectorAll('main.grid > section:last-child > .card').forEach(c=>{
+ const h=(c.querySelector('h2')||{}).textContent||'';
+ let tela='resultado';
+ if(c.id==='painelNF')tela='nota';
+ else if(['ferramentas','mais','varredura','novasIdeias'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
+ marcar(c,tela)});
+const main=document.querySelector('main.grid');if(main)main.classList.add('telaUnica');
+function atual(){const h=(location.hash||'#inicio').replace('#','');return telas[h]?h:'inicio'}
+window.irTela=function(tela){if(location.hash==='#'+tela)mostrar();else location.hash=tela};
+function mostrar(){const tela=atual();
+ document.querySelectorAll('[data-tela]').forEach(el=>el.classList.toggle('oculta',el.dataset.tela!==tela));
+ document.querySelector('.hero').style.display=tela==='inicio'?'':'none';
+ document.querySelectorAll('.navTelas button').forEach(b=>b.classList.toggle('ativa',b.dataset.ir===tela));
+ const tt=document.getElementById('tituloTela');
+ tt.innerHTML='<h2>'+telas[tela][0]+'</h2><p>'+telas[tela][1]+'</p>'+(tela!=='inicio'?'<a class="voltarInicio" href="#inicio">← Voltar e escolher outro negócio</a>':'<p><button class="btn" onclick="irTela(\'operacao\')">✏️ Montar do zero</button> <button class="btn sec" onclick="irTela(\'aprenda\')">🎓 Aprender antes</button></p>');
+ window.scrollTo({top:0,behavior:'instant'})}
+document.querySelectorAll('.navTelas button').forEach(b=>b.onclick=()=>irTela(b.dataset.ir));
+window.addEventListener('hashchange',mostrar);mostrar();
+})();
 </script>
 </body></html>
