@@ -283,6 +283,20 @@ html[data-tema=escuro] #aprenda .quadro .fala,html[data-tema=escuro] #aprenda .q
  html:not([data-tema]) #aprenda .legenda100,html:not([data-tema]) #aprenda .legenda100 span{color:#e8eef8!important}
  html:not([data-tema]) #aprenda .quadro .fala,html:not([data-tema]) #aprenda .quadro .fala b{color:#e8eef8!important}
 }
+
+/* Cenarios lucro possivel 17/12 */
+.cenariosGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:12px}
+.cenario{border:1.5px solid #cbd8ea;border-radius:16px;padding:14px;background:#f8fbff;color:#10233f;text-align:left;width:100%;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.cenario:hover{border-color:#0ea5a4;box-shadow:0 10px 24px #0b3d9118}.cenario:active{transform:scale(.985)}
+.cenario b.titulo{display:block;font-size:16px;line-height:1.25}.cenario .lucroCen{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em;margin:6px 0 2px}
+.cenario .detalhe{display:block;font-size:13.5px;line-height:1.45;color:#42566f}.cenario .delta{font-weight:900}.cenario .delta.pos{color:#15803d}.cenario .delta.neg{color:#dc2626}
+.cenario.atual{border-color:#0b3d91;background:#eaf2ff;cursor:default}.cenario.combinado{border-color:#0ea5a4;background:#ecfdf8}
+.cenario .aplicar{display:inline-block;margin-top:9px;font-weight:900;color:#0b6bcb}
+html[data-tema=escuro] .cenario{background:#101a2c!important;border-color:#334a6b!important;color:#e8eef8!important}
+html[data-tema=escuro] .cenario .detalhe{color:#b7c7dd!important}html[data-tema=escuro] .cenario.atual{background:#12294d!important}
+html[data-tema=escuro] .cenario.combinado{background:#07332f!important}html[data-tema=escuro] .cenario .aplicar{color:#7dd3fc}
+html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] .cenario .delta.neg{color:#f87171}
+@media(prefers-color-scheme:dark){html:not([data-tema]) .cenario{background:#101a2c;border-color:#334a6b;color:#e8eef8}html:not([data-tema]) .cenario .detalhe{color:#b7c7dd}html:not([data-tema]) .cenario.atual{background:#12294d}html:not([data-tema]) .cenario.combinado{background:#07332f}html:not([data-tema]) .cenario .aplicar{color:#7dd3fc}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
@@ -382,6 +396,9 @@ html[data-tema=escuro] #aprenda .quadro .fala,html[data-tema=escuro] #aprenda .q
 <label>% de bebidas/produtos monofásicos</label><div class="row"><input type="range" id="monoR" min="0" max="80" value="15"><input type="number" id="mono" value="15" min="0" max="100"></div>
 <p class="mut">Monofásico: PIS/Cofins já recolhido na indústria, não recolhe de novo na venda (ex.: muitas bebidas). Só para produtos enquadrados.</p>
 <label style="font-weight:500"><input type="checkbox" id="especialSP" checked style="width:auto"> Regime especial de restaurante em SP (ICMS guia ≈ 3,2% das vendas)</label></div>
+<div class="card" id="cenariosLucro"><h2>Lucro possível se mudar os números</h2>
+<p class="mut">Compare com a simulação atual no regime escolhido. <b>Toque num cenário para aplicar</b> — preço, clientes e custo mudam nos campos e imposto, pizza, nota e lucro recalculam. Clientes a mais fazem as compras subirem junto; equipe e custos fixos ficam iguais (se precisar contratar, ajuste depois).</p>
+<div id="cenariosBox"></div></div>
 <div class="card" id="transporteBox"><h2>🚚 Transportadora de carga fracionada</h2>
 <p class="mut">Modelo tipo coleta → galpão/transferência → entrega, como operações fracionadas B2B. <b>Estimativa editável</b>: diesel costuma ser o maior custo; ICMS interestadual geralmente 12% ou 7% conforme origem/destino, com regras e créditos por estado.</p>
 <div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:8px">
@@ -951,6 +968,41 @@ $('hqEquipe').textContent='Equipe '+BRL(equipe)+'/mês';
 $('hqImposto').textContent='Imposto '+BRL(x.total)+'/mês · '+x.nome;
 $('hqLucro').textContent=(x.sobra>=0?'Lucro ':'Prejuízo ')+BRL(x.sobra)+'/mês';
 $('hqResumo').innerHTML='Resumo da história: entrou <b>'+BRL(r.fat)+'</b>, saiu <b>'+BRL(e.compras+equipe+e.fixos+x.trib)+'</b> em compras, equipe, operação e impostos, e sobrou <b>'+BRL(x.sobra)+'</b> ('+(r.fat?(x.sobra/r.fat*100).toFixed(1).replace('.',','):0)+'% do faturamento).';}
+
+// Cenarios de lucro possivel: preco/clientes/custo/combinado, aplicar com um toque.
+const CENARIOS=[
+ {id:'atual',titulo:'Como está agora',preco:1,clientes:1,custo:1},
+ {id:'preco10',titulo:'Preço +10%',preco:1.10,clientes:1,custo:1},
+ {id:'preco20',titulo:'Preço +20%',preco:1.20,clientes:1,custo:1},
+ {id:'clientes10',titulo:'Clientes +10%',preco:1,clientes:1.10,custo:1},
+ {id:'clientes20',titulo:'Clientes +20%',preco:1,clientes:1.20,custo:1},
+ {id:'custo10',titulo:'Custo das compras −10%',preco:1,clientes:1,custo:.90},
+ {id:'combinado',titulo:'Combinado: preço +10%, clientes +10% e custo −10%',preco:1.10,clientes:1.10,custo:.90}];
+function cenarioEntrada(e,c){return Object.assign({},e,{ticket:e.ticket*c.preco,clientes:e.clientes*c.clientes,compras:e.compras*c.clientes*c.custo})}
+function renderCenarios(){const box=$('cenariosBox');if(!box||!window._ultimo)return;const{e,x}=window._ultimo;
+const pct=v=>(v>=0?'+':'')+v.toFixed(1).replace('.',',')+'%';
+box.innerHTML='<div class="cenariosGrid">'+CENARIOS.map(c=>{const ee=cenarioEntrada(e,c),rr=calcular(ee),y=rr.regimes[sel];
+const margem=rr.fat?y.sobra/rr.fat*100:0,delta=y.sobra-x.sobra;
+const detalhe=c.id==='atual'?'Base da comparação · faturamento '+BRL(rr.fat)+'/mês'
+:'Faturamento '+BRL(rr.fat)+' · imposto '+BRL(y.total)+'/mês<br><span class="delta '+(delta>=0?'pos':'neg')+'">'+(delta>=0?'▲ ':'▼ ')+BRL(Math.abs(delta))+'/mês vs. agora</span>';
+return '<button type="button" class="cenario '+(c.id==='atual'?'atual':c.id==='combinado'?'combinado':'')+'" data-cenario="'+c.id+'" '+(c.id==='atual'?'disabled aria-current="true"':'')+'>'+
+'<b class="titulo">'+c.titulo+'</b><span class="lucroCen">'+(y.sobra>=0?'Lucro ':'Prejuízo ')+BRL(y.sobra)+'/mês</span>'+
+'<span class="detalhe">Margem <b>'+margem.toFixed(1).replace('.',',')+'%</b> do faturamento<br>'+detalhe+'</span>'+
+(c.id==='atual'?'<span class="aplicar">Cenário atual</span>':'<span class="aplicar">Toque para aplicar →</span>')+'</button>'}).join('')+'</div>'+
+'<p class="mut" style="margin-bottom:0">Aplicar muda os números de verdade; para voltar, toque num exemplo no Início ou ajuste os campos. Preço maior pode espantar cliente e cliente a mais pode exigir equipe — a calculadora mostra a conta, quem decide é você.</p>';
+box.querySelectorAll('[data-cenario]').forEach(b=>b.onclick=()=>aplicarCenario(b.dataset.cenario))}
+function aplicarCenario(id){const c=CENARIOS.find(z=>z.id===id);if(!c||id==='atual')return;
+if(c.preco!==1){itens.forEach(i=>i.preco=Math.round(i.preco*c.preco*100)/100);
+ $('ticket').value=( (+$('ticket').value||0)*c.preco).toFixed(2);
+ if($('recTicket').value)$('recTicket').value=((+$('recTicket').value||0)*c.preco).toFixed(2)}
+if(c.custo!==1){itens.forEach(i=>i.custo=Math.round(i.custo*c.custo*100)/100);baseComprasItens*=c.custo;
+ if($('modoManual').checked)$('compras').value=Math.round((+$('compras').value||0)*c.custo*100)/100;
+ if($('recCusto').value)$('recCusto').value=((+$('recCusto').value||0)*c.custo).toFixed(2)}
+if(c.clientes!==1){const novo=Math.round((+$('clientes').value||0)*c.clientes*100)/100;
+ $('clientes').value=novo;$('clientesR').value=Math.max(1,Math.min(1000,Math.round(novo)))}
+desenharItens();render();
+$('msg').textContent='Cenário aplicado: '+c.titulo+'. Lucro, imposto, pizza e nota recalculados.';
+const el=$('cenariosLucro');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function escolherRegime(i){sel=i;render();const el=$('regimes');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function render(){const e=entradas(),r=calcular(e),x=r.regimes[sel];
 const soma=somaItens(itens),custo=custoItens(itens);
@@ -987,7 +1039,7 @@ $('reserva').innerHTML=`<div class="kpis"><div class="kpi alt"><span>Guardar por
 <div class="kpi"><span>Por cliente</span><b>${BRL2(x.porCliente)}</b><span>já embutir no preço</span></div></div>
 <p class="mut">Vendeu hoje, já separa ${BRL2(x.reservaDia)}. A guia não vira surpresa.</p>`;
 $('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto <b>${BRL(r.reforma.debito)}</b>, menos crédito das compras com nota <b>${BRL(r.reforma.credito)}</b> = <b>${BRL(r.reforma.liquido)}/mês</b> (R$ ${r.fat?(r.reforma.liquido/r.fat*100).toFixed(2).replace('.',','):0} a cada R$ 100, só essa parte).</p>`;
-window._ultimo={e,r,x};renderQuadrinhos();renderPizza();renderNF();renderExtras();renderTransporte();renderTransporteFerramentas()}
+window._ultimo={e,r,x};renderCenarios();renderQuadrinhos();renderPizza();renderNF();renderExtras();renderTransporte();renderTransporteFerramentas()}
 
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 $('sazonal').innerHTML=MESES.map((m,i)=>`<label style="margin:0;font-size:11px">${m}<input type="number" id="saz${i}" value="${[0.85,0.9,1,1,1.05,1.05,1,1,1,1.05,1.15,1.25][i]}" step="0.05" min="0"></label>`).join('');
