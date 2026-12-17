@@ -153,6 +153,44 @@ html[data-tema=claro] body{background:#eef4fb;color:#10233f}
 @keyframes pulso{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}.pulso{animation:pulso .45s ease}
 .temaBtn{position:absolute;top:14px;right:14px;background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.hero{position:relative}
 .icone{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0ea5a41f;color:#0f766e;align-items:center;justify-content:center;vertical-align:-6px;margin-right:7px}
+
+/* Correcao celular 17/12: nada estoura a largura */
+html,body{max-width:100%;overflow-x:clip}
+body *,body *::before,body *::after{min-width:0}
+.wrap,section,main,.card,.didatica,.nf,details{max-width:100%}
+img,svg,video,canvas{max-width:100%;height:auto}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.kpi,.regime,.modelo,.passo,.quadro{overflow:hidden;overflow-wrap:anywhere}
+.kpi b,.regime b,.soma b,.nf .total{font-size:clamp(17px,5.2vw,22px);line-height:1.15;overflow-wrap:anywhere}
+.tabela-wrap,#compBox,.extrato{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+td,th{overflow-wrap:anywhere}
+.btn{max-width:100%;white-space:normal;text-align:center}
+select,input{max-width:100%}
+@media(max-width:640px){
+ .wrap{width:100%;padding-left:10px;padding-right:10px}
+ .card,.didatica{padding:15px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kpi{padding:12px}
+ .kpi b{font-size:clamp(15px,4.6vw,19px)}
+ .row{grid-template-columns:minmax(0,1fr) 92px}
+ #comparar2 .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .item{grid-template-columns:minmax(0,1fr) 46px 64px 64px 30px;gap:4px}
+ .linha-bolo{grid-template-columns:82px minmax(0,1fr) 86px;gap:6px;font-size:12.5px}
+ .pizza{width:min(230px,78vw);height:min(230px,78vw)}
+ .legenda-pizza td:first-child{white-space:normal}
+ .navTelas{max-width:calc(100vw - 16px);overflow-x:auto}
+ .navTelas button{flex:0 0 auto}
+ .resumoFixo{max-width:calc(100vw - 20px);font-size:13px;padding:8px 12px}
+ .temaBtn{top:10px;right:10px;padding:7px 10px;font-size:13px}
+ table{font-size:13px}td,th{padding:7px 5px}
+ .tabela-wrap table{min-width:680px}
+}
+@media(max-width:380px){
+ .kpis{grid-template-columns:minmax(0,1fr)}
+ .item{grid-template-columns:minmax(0,1fr) 42px 58px 58px 28px}
+ .linha-bolo{grid-template-columns:72px minmax(0,1fr) 78px}
+}
 </style></head><body>
 <header class="hero"><button type="button" class="temaBtn" id="temaBtn">Tema escuro</button><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
