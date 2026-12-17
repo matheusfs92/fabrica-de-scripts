@@ -1,11 +1,12 @@
 /* Emprego no Brasil — ferramenta dos criadores
-   Gera, no navegador, imagens (resumo + 3 partes), legendas e checklist
+   Gera, no navegador, imagens (resumo + 4 partes), legendas e checklist
    a partir do dados.json oficial. Não posta nada e não altera dados.
    Regra do Matheus: lista sempre em 30px; item longo quebra de linha,
    a imagem cresce — a letra nunca encolhe. */
 (function (global) {
   "use strict";
   var FONTE_LISTA_PX = 30;
+  var PARTES = 4; // Matheus, 17/12/2026: 4 partes (em 3 ficava muito longa)
   var URL_DADOS = "https://matheusfs92.github.io/emprego-no-brasil/dados.json";
   var URL_SITE = "matheusfs92.github.io/emprego-no-brasil";
 
@@ -68,14 +69,20 @@
     return { ok: ok, avisos: avisos };
   }
 
-  /* Divide a lista em 3 partes equilibradas. A parte 1 e a 3 levam
-     caixas extras, então recebem um pouco menos de itens. */
   function dividirLista(lista) {
-    var n = lista.length;
-    var a = Math.max(1, Math.round(n / 3));
-    var b = Math.max(1, Math.round(n / 3));
-    if (a + b >= n) { b = Math.max(1, n - a - 1); }
-    return [lista.slice(0, a), lista.slice(a, a + b), lista.slice(a + b)];
+    // 4 partes equilibrando a altura: parte 1 (CAGED+resumo) e parte 4
+    // (servicos+conclusao) recebem menos itens. 67 -> 12/21/21/13.
+    // Mesmos pesos do gerador Python (gerador-imagens/gerar_imagens.py).
+    var n = lista.length, pesos = [0.18, 0.31, 0.31, 0.20];
+    var fatias = [], inicio = 0, acumulado = 0;
+    for (var i = 0; i < 3; i++) {
+      acumulado += Math.max(1, Math.round(n * pesos[i]));
+      var corte = Math.min(acumulado, n);
+      fatias.push(lista.slice(inicio, corte));
+      inicio = corte;
+    }
+    fatias.push(lista.slice(inicio));
+    return fatias;
   }
 
   function ultimas(d, qtd) {
@@ -139,7 +146,7 @@
     "Estabelecimento pequeno ficou na contagem separada",
     "Vagas sem número na fonte ficaram como “não informado” (nunca estimar)",
     "Totais conferidos: empresas, vagas, estados somando o total, data",
-    "Imagens em 3 partes com lista em 30px, legíveis no celular",
+    "Imagens em 4 partes com lista em 30px, legíveis no celular",
     "Capa pronta automática conferida nos 4 tamanhos (vídeo, Story, post, Facebook/X)",
     "Legenda do X com até 280 caracteres",
     "Matheus autorizou publicar",
@@ -148,7 +155,7 @@
     "Fonte arquivada no arquivo de fontes no mesmo dia"
   ];
 
-  var api = { FONTE_LISTA_PX: FONTE_LISTA_PX, URL_DADOS: URL_DADOS, URL_SITE: URL_SITE,
+  var api = { FONTE_LISTA_PX: FONTE_LISTA_PX, PARTES: PARTES, URL_DADOS: URL_DADOS, URL_SITE: URL_SITE,
     fmt: fmt, dataBR: dataBR, mesBR: mesBR, vagasCurto: vagasCurto, vagasImagem: vagasImagem,
     linhaEmpresa: linhaEmpresa, validar: validar, dividirLista: dividirLista,
     ultimas: ultimas, gerarLegendas: gerarLegendas, CAPAS: CAPAS,
