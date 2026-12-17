@@ -1157,6 +1157,30 @@ aplicar({atividade:'servicos',clientes:+$('ubCorridas').value,dias:+$('ubDias').
 render();if(window.irTela)irTela('resultado')};
 })();
 </script>
+
+<script>
+(function(){
+const status=' <b>Status:</b> regra já publicada para 2027, não é só proposta: nanoempreendedor em atividade permitida ao MEI, não optante pelo MEI e receita anual inferior a R$ 55 mil em 2027 fica dispensado do CNPJ técnico e, em regra, não é contribuinte de IBS/CBS; acima disso pode ser MEI até o teto ou, como pessoa física contribuinte, entrar no cadastro. CNPJ técnico é cadastro, não cria imposto sozinho. Fontes: <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Lupa/Receita</a> · <a href="https://padrao.cnt.br/noticias/tecnicas/2026/12/15/cnpj-tecnico-tudo-o-que-voce-precisa-saber-sobre-regras-e-impactos-em-2027.html" target="_blank" rel="noopener">CNT</a> · <a href="https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13140.htm" target="_blank" rel="noopener">Decreto 13.140/2026</a>. Valores abaixo são modelo editável de custo/lucro, não média oficial.';
+const base={regime:0,atividade:'servicos',uf:'RS',nota:100,mono:0,especialSP:false,func:0,salario:0,prolabore:0,compraNota:100,embCompra:10,icms:17,iss:5,margem:25,pctDelivery:0,taxaApp:0,pctCartao:40,taxaCartao:2.5,desperdicio:2,embalagem:0,contador:0};
+const M=(nome,clientes,dias,preco,custo,compras,aluguel,contas,canal,outros,extra)=>({...base,nome,clientes,dias,aluguel,contas,canal,outros,compras,notaFonte:(extra||'')+status,itens:[['Serviço médio',1,preco,custo]]});
+MODELOS.push(
+M('🛵 Entregador de aplicativo',28,24,9,3.2,1500,900,300,1512,500,'Para entregador/motorista de app, no teste do nano só 25% do bruto conta: limite econômico inferior a R$ 220 mil/ano em 2027. Taxa da plataforma estimada em canal.'),
+M('🧹 Diarista',1,18,220,25,350,0,250,150,200),
+M('🧱 Pedreiro autônomo',1,20,300,45,700,0,300,250,500),
+M('⚡ Eletricista autônomo',2,20,180,35,900,0,350,400,450),
+M('🔧 Encanador autônomo',2,20,170,32,800,0,300,400,400),
+M('🎨 Pintor autônomo',1,20,280,55,1100,0,300,300,500),
+M('🌿 Jardineiro autônomo',2,20,150,25,600,0,250,500,350),
+M('🤲 Cuidador autônomo',1,22,200,15,250,0,250,200,250,'Confira se a ocupação específica e o vínculo atendem às regras do MEI/nano; cuidador contínuo pode gerar vínculo conforme o caso.'),
+M('💅 Manicure autônoma',6,22,55,8,650,700,350,250,250),
+M('💈 Barbeiro autônomo',8,24,45,5,500,1200,600,300,300),
+M('🧵 Costureira autônoma',3,22,90,18,700,500,300,250,250),
+M('🛠️ Técnico de manutenção',2,20,220,45,1000,600,350,500,500),
+M('🚕 Motorista app — nano/CNPJ técnico',22,24,18,5.6,2976,1800,450,2376,900,'Para motorista de app, no teste do nano só 25% do bruto conta: limite econômico inferior a R$ 220 mil/ano em 2027. Veja também a ferramenta Uber em Ferramentas.')
+);
+renderModelos();
+})();
+</script>
 <script>
 // Telas separadas: cada etapa numa tela, voltar do navegador funciona pelo hash.
 (function(){
