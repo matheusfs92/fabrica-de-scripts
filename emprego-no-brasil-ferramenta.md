@@ -7,7 +7,7 @@ a ferramenta lê o `dados.json` oficial do Emprego no Brasil
 (https://matheusfs92.github.io/emprego-no-brasil/dados.json) e gera no navegador:
 
 - **Imagem resumo** (1080×1350) para Story/Instagram;
-- **As 3 partes** com a lista completa de empresas em **30px** — item longo
+- **As 4 partes** com a lista completa de empresas em **30px** — item longo
   quebra de linha e a imagem cresce; a letra **nunca encolhe**;
   - Parte 1: CAGED + resumo + começo da lista;
   - Parte 2: lista continua + rotatividade;
