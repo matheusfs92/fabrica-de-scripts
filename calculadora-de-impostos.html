@@ -141,19 +141,31 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6b82}
 @media(max-width:640px){.wrap{padding:0 12px}.card{padding:17px;border-radius:18px}.hero{padding:26px 14px 20px}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:19px}.regimes,.modelos{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Profissional completo: tema, resumo fixo, assistente */
+html[data-tema=escuro] body{background:#0b1220;color:#e8eef8}
+html[data-tema=escuro] .card,html[data-tema=escuro] .regime,html[data-tema=escuro] .modelo{background:#141e30!important;border-color:#263650!important;color:#e8eef8}
+html[data-tema=escuro] input,html[data-tema=escuro] select{background:#0d1626;color:#e8eef8;border-color:#334a6b!important}
+html[data-tema=escuro] .mut,html[data-tema=escuro] .tituloTela p{color:#a9bad2!important}
+html[data-tema=claro] body{background:#eef4fb;color:#10233f}
+.resumoFixo{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:49;background:#082a63;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:0 12px 30px #0006;font-size:14px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:641px){.resumoFixo{bottom:16px}}
+@keyframes pulso{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}.pulso{animation:pulso .45s ease}
+.temaBtn{position:absolute;top:14px;right:14px;background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.hero{position:relative}
+.icone{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0ea5a41f;color:#0f766e;align-items:center;justify-content:center;vertical-align:-6px;margin-right:7px}
 </style></head><body>
-<header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
+<header class="hero"><button type="button" class="temaBtn" id="temaBtn">Tema escuro</button><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
 <p>Clientes por dia, consumo, funcionários e compras: veja quanto sai de tributo emitindo nota de tudo, quanto guardar por dia para as guias e qual regime pesa menos.</p>
 <p style="font-size:14px">Método da taxa efetiva inspirado no vídeo <a style="color:#bfdbfe" href="https://youtu.be/iD3sBwG7bCk" target="_blank" rel="noopener">“Pagamos Isso Tudo de IMPOSTOS em 2026 na Nossa Hamburgueria” — Fábio Braga / Bunker Hamburgueria</a>: somar as guias e descobrir quantos reais vão para imposto a cada R$ 100 vendidos.</p>
 </div></header>
 <nav class="navTelas" aria-label="Telas da calculadora">
-<button data-ir="inicio">🏠 Início</button><button data-ir="operacao">🏪 Operação</button><button data-ir="resultado">📊 Resultado</button><button data-ir="nota">🧾 Nota</button><button data-ir="ferramentas">🧰 Ferramentas</button><button data-ir="aprenda">🎓 Aprenda</button></nav>
-<div class="tituloTela" id="tituloTela"></div>
+<button data-ir="inicio">Início</button><button data-ir="operacao">Operação</button><button data-ir="resultado">Resultado</button><button data-ir="nota">Nota</button><button data-ir="ferramentas">Ferramentas</button><button data-ir="aprenda">Aprenda</button></nav>
+<div class="tituloTela" id="tituloTela"></div><div class="resumoFixo" id="resumoFixo">Lucro —</div>
 <section class="wrap" style="padding-top:18px"><div class="card" id="modelos">
-<h2>🏪 Exemplos de negócio prontos — toque e edite</h2>
+<h2>Exemplos de negócio prontos — toque e edite</h2>
 <p class="mut">Modelos realistas para começar: clientes, ticket, compras do mês, funcionários, aluguel, contas, contador, cartão/delivery, imposto e lucro. <b>São estimativas editáveis, não média oficial nem promessa.</b> Ao tocar, a calculadora inteira é preenchida.</p>
-<p><a class="btn" style="display:inline-block;text-decoration:none" href="planilha-empresa-impostos-lucro.xlsx" download>📥 Baixar planilha Excel profissional</a>
+<p><a class="btn" style="display:inline-block;text-decoration:none" href="planilha-empresa-impostos-lucro.xlsx" download>Baixar planilha Excel profissional</a>
 <button type="button" class="btn sec" id="baixarCSV">Baixar CSV da simulação atual</button></p>
 <p class="mut">Planilha com abas Instruções, Resumo, Vendas, Compras, Funcionários, Custos fixos, Impostos e Exemplos: cores, campos amarelos para digitar e fórmulas automáticas. Abre no Excel e no Google Planilhas.</p>
 <div class="modelos" id="modelosBotoes"></div>
@@ -164,8 +176,10 @@ table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6
 <p class="mut">Referências usadas nas faixas (consulta em 17/12/2026): <a href="https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia" target="_blank" rel="noopener">Sebrae PR — CMV de restaurante</a> · <a href="https://blog-parceiros.ifood.com.br/ticket-medio/" target="_blank" rel="noopener">iFood/Abrasel — ticket médio</a> · <a href="https://apogeu.tech/blog/margem-de-lucro-de-supermercado" target="_blank" rel="noopener">IBGE/ABRAS via Apogeu — mercado</a> · <a href="https://linqui.app/blog/margem-de-lucro-como-calcular" target="_blank" rel="noopener">IBGE via Linqui — roupas e varejo</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/ad3172da8bf1c86b74e4f4cae8c42608/%24File/31695.pdf" target="_blank" rel="noopener">Sebrae — custos em beleza</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/435e804612f22b9358a1ef7971836408/$File/6045.pdf" target="_blank" rel="noopener">Sebrae/Propan — padaria</a> · <a href="https://www.mercadopago.com.br/blog/vender-online-quanto-custa-operar-um-dropshipping" target="_blank" rel="noopener">Mercado Pago — custos online</a> · <a href="https://agathosagencia.com.br/quanto-lucra-uma-oficina-mecanica/" target="_blank" rel="noopener">Agathos — oficina</a> · <a href="https://www.kubocontabilidade.com.br/especialidades/contabilidade-para-transportadoras/" target="_blank" rel="noopener">Kubo — transportadoras, diesel e créditos</a> · <a href="https://brudam.com.br/impostos-sobre-frete/" target="_blank" rel="noopener">Brudam — impostos sobre frete/CT-e</a> · <a href="https://blog.caminhoesecarretas.com.br/2026/06/custo-operacional-caminhao/" target="_blank" rel="noopener">Caminhões e Carretas — custo por km</a> · <a href="https://expressosaomiguel.com.br/quem-somos/" target="_blank" rel="noopener">Expresso São Miguel — Quem somos (dados oficiais de escala)</a> · <a href="https://www.totvs.com/blog/gestao-logistica/empresas-de-logistica/" target="_blank" rel="noopener">TOTVS — maiores logísticas</a> · <a href="https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/premio-exportacao-2026" target="_blank" rel="noopener">STIHL — faturamento e colaboradores</a> · <a href="https://investidor10.com.br/acoes/link_comunicado/tasa3/35276/" target="_blank" rel="noopener">Taurus — resultados 2025</a> · <a href="https://xmnews.com.br/havan-inaugura-loja-200-em-boa-vista-e-acelera-expansao-nacional/" target="_blank" rel="noopener">Havan — faturamento, lojas e lucro divulgados</a> · <a href="https://imprensa.mercedes-benz.com.br/releases/mercedes-benz-avanca-na-eletrificacao-logistica-com-a-venda-de-30-esprinter-a-braspress" target="_blank" rel="noopener">Braspress — filiais, frota e colaboradores</a> · <a href="https://www.braspress.com/noticias/urubatan-helou-diretor-presidente-da-braspress-concede-entrevista-para-o-show-business/" target="_blank" rel="noopener">Braspress — entregas por minuto</a>. Cidade, ponto, mix e regime mudam tudo: ajuste os campos.</p>
 </div></section>
 
+<div class="card" id="assistente"><h2><span class="icone">1</span>Assistente passo a passo</h2><p class="mut" id="assistTxt">Passo 1 de 4: escolha um exemplo acima ou monte do zero.</p><div class="bar"><i id="assistBar" style="width:25%"></i></div><p><button type="button" class="btn" id="assistNext">Continuar</button></p></div>
+<div class="card" id="comparar2"><h2>Comparar 2 negócios</h2><div class="row"><select id="compA"></select><select id="compB"></select></div><div id="compBox" style="margin-top:12px"></div></div>
 <section class="wrap"><div class="didatica" id="aprenda">
-<span class="pill">🎓 Aprenda passo a passo</span>
+<span class="pill">Aprenda passo a passo</span>
 <h2>Entenda custo, imposto e lucro sem complicação</h2>
 <p class="mut">Pensa assim: <b>entrou dinheiro não é lucro</b>. Primeiro pagam-se compras, equipe, operação e impostos. O que sobrar no fim é o lucro.</p>
 <div class="passos">
@@ -281,21 +295,22 @@ table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6
 <label>ICMS da venda % (sem regime especial)</label><input type="number" id="icms" value="12" min="0" max="30" step="0.1">
 <label>ISS do serviço %</label><input type="number" id="iss" value="5" min="0" max="10" step="0.1">
 <label>Margem de lucro para Lucro Real %</label><input type="number" id="margem" value="10" min="-50" max="80" step="0.1"></div>
-<div class="card botoes"><h2>💾 Guardar e compartilhar</h2>
-<a class="btn" style="display:inline-block;text-decoration:none" href="planilha-empresa-impostos-lucro.xlsx" download>📥 Baixar planilha Excel</a><button class="btn" id="salvar">Salvar simulação</button><button class="btn sec" id="compartilhar">Copiar link com os números</button>
+<div class="card botoes"><h2>Guardar e compartilhar</h2>
+<a class="btn" style="display:inline-block;text-decoration:none" href="planilha-empresa-impostos-lucro.xlsx" download>Baixar planilha Excel</a><button class="btn" id="salvar">Salvar simulação</button><button class="btn sec" id="compartilhar">Copiar link com os números</button>
 <button class="btn sec" id="exportar">Baixar texto</button><button class="btn sec" onclick="imprimirRelatorio('simulacao')">Imprimir / PDF desta simulação</button>
-<p class="mut" id="msg"></p>
+<label>Nome da empresa para salvar</label><div class="row"><input id="nomeEmpresa" placeholder="Ex.: Minha transportadora"><button type="button" class="btn sec" id="salvarEmpresa">Salvar empresa</button></div><div id="empresasSalvas"></div>
+<label>Foto/logo para o PDF</label><input type="file" id="logoPdf" accept="image/*"><p class="mut" id="msg"></p>
 <p class="mut">Integração: <a href="meus-sites.html">Meus sites</a> · <a href="https://matheusfs92.github.io/emprego-no-brasil/">Emprego no Brasil</a> · <a href="emprego-no-brasil-ferramenta.html">Ferramenta do emprego</a></p></div>
 </section>
 <section>
-<div class="card"><h2>📊 O mês da empresa</h2><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
-<div class="card"><h2>⚖️ Regimes comparados</h2><p class="mut">👉 Toque num card para ESCOLHER o regime. Lucro, pizza, nota, ferramentas e PDF recalculam com ele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
-<div class="card" id="graficoPizza"><h2>🥧 Gráfico pizza — custo e lucro</h2>
+<div class="card"><h2>O mês da empresa</h2><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
+<div class="card"><h2>Regimes comparados</h2><p class="mut">👉 Toque num card para ESCOLHER o regime. Lucro, pizza, nota, ferramentas e PDF recalculam com ele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
+<div class="card" id="graficoPizza"><h2>Gráfico pizza — custo e lucro</h2>
 <p class="mut">Para onde vai cada real vendido no regime escolhido. Atualiza ao vivo ao mexer nos campos ou tocar num exemplo.</p>
 <div id="pizzaBox"></div></div>
-<div class="card"><h2>🍰 Para onde vai o imposto — <span id="nomeRegime"></span></h2><div id="bolo"></div>
+<div class="card"><h2>Para onde vai o imposto — <span id="nomeRegime"></span></h2><div id="bolo"></div>
 <p class="mut">No vídeo da hamburgueria, a folha foi a maior fatia do bolo. Aqui você vê a sua divisão.</p></div>
-<div class="card" id="painelNF"><h2 id="nfTitulo">🧾 Painel de emissão de nota fiscal simulada</h2>
+<div class="card" id="painelNF"><h2 id="nfTitulo">Painel de emissão de nota fiscal simulada</h2>
 <p class="mut" id="nfDescricao">Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.</p>
 <div class="aviso"><b>Simulação sem validade fiscal.</b> Não emite NF-e/NFS-e real, não envia nada para prefeitura/SEFAZ e não substitui contador.</div>
 <p><button class="btn" id="emitirNota">🧾 Emitir 1 nota</button>
@@ -310,7 +325,7 @@ table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6
 <p class="mut">Regra do vídeo: precifique já contando o imposto e reserve durante o mês a guia do mês seguinte. Vencimentos variam por tributo e estado.</p></div>
 <div class="card"><h2>🔮 Cenário reforma 2027 — CBS/IBS</h2><div id="reforma"></div>
 <p class="mut">Simulação separada: CBS 10,4% + IBS 0,1% em 2027 sobre a nota, menos crédito das compras com nota.</p></div>
-<div class="card" id="ferramentas"><h2>🧰 Ferramentas da empresa</h2>
+<div class="card" id="ferramentas"><h2>Ferramentas da empresa</h2>
 <p class="mut">Tudo usando os números acima e o regime escolhido.</p>
 <div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:10px">
 <div><label>Lucro desejado % do faturamento</label><input type="number" id="lucroDesejado" value="15" min="0" max="80"></div>
@@ -561,7 +576,7 @@ for(const[k,v]of Object.entries(n.tribItens))a.guias[k]=(a.guias[k]||0)+v;return
 {qtd:0,total:0,trib:0,enc:0,liquido:0,lucro:0,credito:0,guias:{}})}
 function renderNF(){const{e,r,x}=window._ultimo||{};if(!e)return;
 const ehTransporte=e.atividade==='transporte',doc=ehTransporte?'CT-e':'nota',docs=ehTransporte?'CT-e':'notas';
-$('nfTitulo').textContent=ehTransporte?'🚚 Painel de emissão de CT-e simulado':'🧾 Painel de emissão de nota fiscal simulada';
+$('nfTitulo').textContent=ehTransporte?'🚚 Painel de emissão de CT-e simulado':'Painel de emissão de nota fiscal simulada';
 $('nfDescricao').textContent=ehTransporte?'Emita CT-e como se fosse de verdade: cada conhecimento usa o frete por cliente, coletas/entregas, ICMS do transporte e o regime escolhido. Veja tributo, líquido e lucro por CT-e.':'Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.';
 $('emitirNota').textContent=ehTransporte?'🚚 Emitir 1 CT-e':'🧾 Emitir 1 nota';
 const uma=snapshotNota(1),tot=totaisNF();
@@ -659,7 +674,7 @@ $('kpis').innerHTML=`<div class="kpi"><span>Faturamento/mês</span><b>${BRL(r.fa
 <div class="kpi alt"><span>Imposto do regime escolhido</span><b>${BRL(x.total)}/mês</b><span>${BRL(x.total*12)}/ano</span></div>
 <div class="kpi alt"><span>Taxa efetiva</span><b>R$ ${x.taxa100.toFixed(2).replace('.',',')}</b><span>a cada R$ 100 vendidos</span></div>
 <div class="kpi"><span>Imposto por cliente</span><b>${BRL2(x.porCliente)}</b><span>num ticket de ${BRL2(e.ticket)}: ${BRL2(x.porProduto)}</span></div>
-<div class="kpi verde"><span>💰 LUCRO (o que sobra) por mês</span><b>${BRL(x.sobra)}</b><span>${BRL(x.sobra*12)}/ano · ${r.fat?(x.sobra/r.fat*100).toFixed(1).replace('.',','):0}% do faturamento, depois de compras, folha, fixos e tributos</span></div>`;
+<div class="kpi verde"><span>LUCRO (o que sobra) por mês</span><b>${BRL(x.sobra)}</b><span>${BRL(x.sobra*12)}/ano · ${r.fat?(x.sobra/r.fat*100).toFixed(1).replace('.',','):0}% do faturamento, depois de compras, folha, fixos e tributos</span></div>`;
 $('resumoNota').textContent=r.semNota>0?`Atenção: ${BRL(r.semNota)}/mês ficariam sem nota. O tributo usa só a parte com nota; o padrão é 100%.`
 :'Cenário com nota de tudo: 100% das vendas com nota emitida.';
 const valido=(y,i)=>!(i===0&&r.fat*12>81000)&&!(i===1&&r.fat*12>4800000);
@@ -827,7 +842,7 @@ function gerarRelatorioImpressao(tipo){
   ${window._extras?`<p>Ponto de equilíbrio estimado: <b>${window._extras.be.toLocaleString('pt-BR')} clientes/dia</b>.</p>`:''}
   <p>${esc(x.obs)}</p>`:'';
  $('relatorioImpressao').innerHTML=`
- <h1>${titulo}</h1>
+ ${window._logo?`<img src="${window._logo}" alt="Logo" style="max-height:64px;max-width:220px;object-fit:contain">`:''}<h1>${titulo}</h1>
  <p><b>${esc(negocioAtual)}</b> · ${esc(e.atividade)} (${esc(e.uf)}) · regime escolhido: <b>${x.nome}</b> · ${new Date().toLocaleDateString('pt-BR')}</p>
  <p class="sub">${e.clientes.toLocaleString('pt-BR')} clientes/dia × ${e.dias} dias × ticket ${BRL2(e.ticket)} · nota em ${e.nota}% das vendas · ${e.func.toLocaleString('pt-BR')} funcionários · salário médio ${BRL(e.salario)} · pró-labore ${BRL(e.prolabore)}</p>
  <p class="sub">Consumo por cliente: ${itensTxt}</p>
@@ -835,9 +850,9 @@ function gerarRelatorioImpressao(tipo){
   <div class="kpiPrint"><span>Faturamento/mês</span><b>${BRL(r.fat)}</b><br>${BRL(r.fat*12)}/ano</div>
   <div class="kpiPrint"><span>Nota emitida/mês</span><b>${BRL(r.nota)}</b><br>${e.nota}% das vendas</div>
   <div class="kpiPrint imposto"><span>Imposto total/mês</span><b>${BRL(x.total)}</b><br>R$ ${x.taxa100.toFixed(2).replace('.',',')} a cada R$ 100</div>
-  <div class="kpiPrint lucro"><span>${x.sobra>=0?'💰 Lucro/mês':'Prejuízo/mês'}</span><b>${BRL(x.sobra)}</b><br>${pct(x.sobra)} do faturamento</div>
+  <div class="kpiPrint lucro"><span>${x.sobra>=0?'Lucro/mês':'Prejuízo/mês'}</span><b>${BRL(x.sobra)}</b><br>${pct(x.sobra)} do faturamento</div>
  </div>
- <h2>🥧 Custo e lucro — para onde vai o faturamento</h2>
+ <h2>Custo e lucro — para onde vai o faturamento</h2>
  <div class="pizzaPrint">
   <div class="pizza" data-centro="${x.sobra>=0?'Lucro '+BRL(x.sobra):'Prejuízo '+BRL(x.sobra)}" style="background:conic-gradient(${grad})"></div>
   <table><tr><th>Fatia</th><th>R$/mês</th><th>% faturamento</th></tr>
@@ -906,6 +921,42 @@ desenharItens();
 render();
 </script>
 <script>
+// Tema, resumo fixo animado, comparar, empresas salvas, logo, assistente
+(function(){
+const temaSalvo=localStorage.getItem('calcTema');if(temaSalvo)document.documentElement.dataset.tema=temaSalvo;
+const tb=document.getElementById('temaBtn');const rotulo=()=>tb.textContent=document.documentElement.dataset.tema==='escuro'?'Tema claro':'Tema escuro';rotulo();
+tb.onclick=()=>{document.documentElement.dataset.tema=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';localStorage.setItem('calcTema',document.documentElement.dataset.tema);rotulo()};
+let ultimoLucro=null;
+setInterval(()=>{if(!window._ultimo)return;const x=window._ultimo.x,el=document.getElementById('resumoFixo');
+ el.textContent=(x.sobra>=0?'Lucro ':'Prejuízo ')+BRL(x.sobra)+'/mês · '+x.nome;
+ if(ultimoLucro!==null&&Math.round(ultimoLucro)!==Math.round(x.sobra)){el.classList.remove('pulso');void el.offsetWidth;el.classList.add('pulso')}
+ ultimoLucro=x.sobra},400);
+const A=document.getElementById('compA'),B=document.getElementById('compB');
+if(A&&typeof MODELOS!=='undefined'){const opts=MODELOS.map((m,i)=>`<option value="${i}">${m.nome.replace(/^[^A-Za-zÀ-ÿ]+/,'')}</option>`).join('');A.innerHTML=opts;B.innerHTML=opts;A.value=0;B.value=Math.min(11,MODELOS.length-1);
+ const cmp=()=>{const a=modeloResumo(MODELOS[+A.value]),b=modeloResumo(MODELOS[+B.value]);
+ document.getElementById('compBox').innerHTML=`<table><tr><th></th><th>${MODELOS[+A.value].nome}</th><th>${MODELOS[+B.value].nome}</th></tr>
+ <tr><td>Faturamento</td><td>${BRL(a.r.fat)}</td><td>${BRL(b.r.fat)}</td></tr><tr><td>Imposto</td><td>${BRL(a.x.total)}</td><td>${BRL(b.x.total)}</td></tr>
+ <tr><td><b>Lucro</b></td><td><b>${BRL(a.x.sobra)}</b></td><td><b>${BRL(b.x.sobra)}</b></td></tr></table>`};
+ A.onchange=B.onchange=cmp;cmp()}
+function listarEmpresas(){const lista=JSON.parse(localStorage.getItem('calcEmpresas')||'[]');const box=document.getElementById('empresasSalvas');
+ box.innerHTML=lista.length?'<p class="mut">Empresas salvas:</p>'+lista.map((e,i)=>`<p><button type="button" class="btn sec" data-abrir="${i}">${e.nome}</button> <button type="button" class="btn" data-apagar="${i}">Apagar</button></p>`).join(''):'';
+ box.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>{const e=lista[+b.dataset.abrir];negocioAtual=e.nome;aplicar(e.dados);render();if(window.irTela)irTela('resultado')});
+ box.querySelectorAll('[data-apagar]').forEach(b=>b.onclick=()=>{lista.splice(+b.dataset.apagar,1);localStorage.setItem('calcEmpresas',JSON.stringify(lista));listarEmpresas()})}
+const se=document.getElementById('salvarEmpresa');
+if(se)se.onclick=()=>{const nome=document.getElementById('nomeEmpresa').value.trim()||'Minha empresa';const lista=JSON.parse(localStorage.getItem('calcEmpresas')||'[]');
+ lista.push({nome,dados:entradas()});localStorage.setItem('calcEmpresas',JSON.stringify(lista));negocioAtual=nome;listarEmpresas();document.getElementById('msg').textContent='Empresa salva: '+nome};
+listarEmpresas();
+window._logo=localStorage.getItem('calcLogo')||'';
+const lg=document.getElementById('logoPdf');
+if(lg)lg.onchange=()=>{const f=lg.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{window._logo=rd.result;try{localStorage.setItem('calcLogo',rd.result)}catch(_){}document.getElementById('msg').textContent='Logo pronta para o PDF.'};rd.readAsDataURL(f)};
+let passo=1;const passos=['Passo 1 de 4: escolha um exemplo ou monte do zero.','Passo 2 de 4: ajuste clientes, consumo, funcionários e compras na tela Operação.','Passo 3 de 4: toque no regime tributário e veja lucro e pizza no Resultado.','Passo 4 de 4: emita a nota simulada e baixe o PDF só deste negócio.'];
+const telasAssist=['inicio','operacao','resultado','nota'];
+const an=document.getElementById('assistNext');
+if(an)an.onclick=()=>{passo=passo%4+1;document.getElementById('assistTxt').textContent=passos[passo-1];
+ document.getElementById('assistBar').style.width=(passo*25)+'%';if(window.irTela)irTela(telasAssist[passo-1])};
+})();
+</script>
+<script>
 function respostaQuiz(btn,certa){document.getElementById('quizMsg').textContent=certa?'✅ Isso! Lucro é o que sobra depois de pagar tudo.':'❌ Não. Lucro é só o que sobra depois de compras, equipe, operação e impostos.';btn.style.outline=certa?'4px solid #16a34a':'4px solid #dc2626'}
 function tourRapido(){const alvos=[['inicio','modelos'],['operacao','entradas'],['resultado','graficoPizza'],['nota','painelNF'],['ferramentas','ferramentas']];let i=0;const passo=()=>{document.querySelectorAll('.tour-destaque').forEach(e=>e.classList.remove('tour-destaque'));if(i>=alvos.length)return;const [tela,id]=alvos[i++];if(window.irTela)irTela(tela);setTimeout(()=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('tour-destaque')}},200);setTimeout(passo,2400)};passo()}
 </script>
@@ -914,11 +965,11 @@ function tourRapido(){const alvos=[['inicio','modelos'],['operacao','entradas'],
 // Telas separadas: cada etapa numa tela, voltar do navegador funciona pelo hash.
 (function(){
 const telas={inicio:['🏠 Escolha o negócio','Toque num exemplo pronto ou monte do zero. Depois você cai direto no resultado.'],
-operacao:['🏪 Operação','Clientes, consumo, funcionários, compras e custos do negócio escolhido.'],
-resultado:['📊 Resultado','Faturamento, regimes, pizza custo/lucro, imposto e lucro.'],
-nota:['🧾 Nota fiscal simulada','Emita notas/CT-e e veja tributo, líquido e lucro de cada uma.'],
-ferramentas:['🧰 Ferramentas','Equilíbrio, preço certo, delivery, transportadora, demissão, rotas e mais.'],
-aprenda:['🎓 Aprenda passo a passo','Custo, imposto e lucro sem complicação, com historinha.']};
+operacao:['Operação','Clientes, consumo, funcionários, compras e custos do negócio escolhido.'],
+resultado:['Resultado','Faturamento, regimes, pizza custo/lucro, imposto e lucro.'],
+nota:['Nota fiscal simulada','Emita notas/CT-e e veja tributo, líquido e lucro de cada uma.'],
+ferramentas:['Ferramentas','Equilíbrio, preço certo, delivery, transportadora, demissão, rotas e mais.'],
+aprenda:['Aprenda passo a passo','Custo, imposto e lucro sem complicação, com historinha.']};
 function marcar(el,tela){if(el)el.dataset.tela=tela}
 const modelos=document.getElementById('modelos');marcar(modelos&&modelos.closest('section'),'inicio');
 const aprenda=document.getElementById('aprenda');marcar(aprenda&&aprenda.closest('section'),'aprenda');
