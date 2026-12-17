@@ -44,6 +44,18 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 @media(prefers-color-scheme:dark){.pizza{--pizza-centro:#141e30}}
 .legenda-pizza{width:100%}.legenda-pizza td:first-child{white-space:nowrap}.ponto{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
+
+.didatica{background:linear-gradient(160deg,#082a63,#0b3d91 60%,#0ea5a4);color:#fff;border-radius:18px;padding:22px;margin-bottom:16px}
+.didatica h2{font-size:26px;margin:0 0 8px}.didatica .mut{color:#dbeafe}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.passo{background:#ffffff18;border:1px solid #ffffff44;border-radius:15px;padding:14px}.passo b{display:block;font-size:17px;margin-bottom:6px}
+.passo .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#fff;color:#0b3d91;align-items:center;justify-content:center;font-weight:900;margin-bottom:8px}
+.cem{display:flex;height:34px;border-radius:999px;overflow:hidden;margin:8px 0;font-size:12px;font-weight:800;color:#fff}
+.cem span{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap}
+.exemplo100{background:#fff;color:#10233f;border-radius:15px;padding:14px;margin:10px 0}
+@media(prefers-color-scheme:dark){.exemplo100{background:#141e30;color:#e8eef8}}
+.tour-destaque{outline:4px solid #f59e0b!important;outline-offset:3px;transition:outline .2s}
+.quiz-op{display:block;width:100%;text-align:left;margin:6px 0}
 @media(max-width:560px){.item{grid-template-columns:1fr 54px 74px 74px 32px}}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
@@ -64,6 +76,44 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <div class="tabela-wrap" id="modelosTabela"></div></details>
 <p class="mut">Referências usadas nas faixas (consulta em 17/12/2026): <a href="https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia" target="_blank" rel="noopener">Sebrae PR — CMV de restaurante</a> · <a href="https://blog-parceiros.ifood.com.br/ticket-medio/" target="_blank" rel="noopener">iFood/Abrasel — ticket médio</a> · <a href="https://apogeu.tech/blog/margem-de-lucro-de-supermercado" target="_blank" rel="noopener">IBGE/ABRAS via Apogeu — mercado</a> · <a href="https://linqui.app/blog/margem-de-lucro-como-calcular" target="_blank" rel="noopener">IBGE via Linqui — roupas e varejo</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/ad3172da8bf1c86b74e4f4cae8c42608/%24File/31695.pdf" target="_blank" rel="noopener">Sebrae — custos em beleza</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/435e804612f22b9358a1ef7971836408/$File/6045.pdf" target="_blank" rel="noopener">Sebrae/Propan — padaria</a> · <a href="https://www.mercadopago.com.br/blog/vender-online-quanto-custa-operar-um-dropshipping" target="_blank" rel="noopener">Mercado Pago — custos online</a> · <a href="https://agathosagencia.com.br/quanto-lucra-uma-oficina-mecanica/" target="_blank" rel="noopener">Agathos — oficina</a> · <a href="https://www.kubocontabilidade.com.br/especialidades/contabilidade-para-transportadoras/" target="_blank" rel="noopener">Kubo — transportadoras, diesel e créditos</a> · <a href="https://brudam.com.br/impostos-sobre-frete/" target="_blank" rel="noopener">Brudam — impostos sobre frete/CT-e</a> · <a href="https://blog.caminhoesecarretas.com.br/2026/06/custo-operacional-caminhao/" target="_blank" rel="noopener">Caminhões e Carretas — custo por km</a> · <a href="https://expressosaomiguel.com.br/quem-somos/" target="_blank" rel="noopener">Expresso São Miguel — Quem somos (dados oficiais de escala)</a> · <a href="https://www.totvs.com/blog/gestao-logistica/empresas-de-logistica/" target="_blank" rel="noopener">TOTVS — maiores logísticas</a> · <a href="https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/premio-exportacao-2026" target="_blank" rel="noopener">STIHL — faturamento e colaboradores</a> · <a href="https://investidor10.com.br/acoes/link_comunicado/tasa3/35276/" target="_blank" rel="noopener">Taurus — resultados 2025</a> · <a href="https://xmnews.com.br/havan-inaugura-loja-200-em-boa-vista-e-acelera-expansao-nacional/" target="_blank" rel="noopener">Havan — faturamento, lojas e lucro divulgados</a> · <a href="https://imprensa.mercedes-benz.com.br/releases/mercedes-benz-avanca-na-eletrificacao-logistica-com-a-venda-de-30-esprinter-a-braspress" target="_blank" rel="noopener">Braspress — filiais, frota e colaboradores</a> · <a href="https://www.braspress.com/noticias/urubatan-helou-diretor-presidente-da-braspress-concede-entrevista-para-o-show-business/" target="_blank" rel="noopener">Braspress — entregas por minuto</a>. Cidade, ponto, mix e regime mudam tudo: ajuste os campos.</p>
 </div></section>
+
+<section class="wrap"><div class="didatica" id="aprenda">
+<span class="pill">🎓 Aprenda passo a passo</span>
+<h2>Entenda custo, imposto e lucro sem complicação</h2>
+<p class="mut">Pensa assim: <b>entrou dinheiro não é lucro</b>. Primeiro pagam-se compras, equipe, operação e impostos. O que sobrar no fim é o lucro.</p>
+<div class="passos">
+<div class="passo"><span class="num">1</span><b>Quanto vende?</b>Clientes por dia × dias abertos × consumo de cada cliente = faturamento.</div>
+<div class="passo"><span class="num">2</span><b>Quanto compra?</b>Ingrediente, mercadoria, diesel e material para conseguir vender.</div>
+<div class="passo"><span class="num">3</span><b>Quem trabalha?</b>Salário não é só o salário: tem encargos, férias, 13º e benefícios.</div>
+<div class="passo"><span class="num">4</span><b>Quanto é imposto?</b>Depende da atividade e do regime: MEI, Simples, Presumido ou Real.</div>
+<div class="passo"><span class="num">5</span><b>O que sobra?</b>Faturamento − compras − equipe − operação − impostos = <b>lucro</b>.</div>
+</div>
+<p><button type="button" class="btn" onclick="tourRapido()">▶ Tour rápido pela calculadora</button>
+<button type="button" class="btn sec" onclick="document.getElementById('graficoPizza').scrollIntoView({behavior:'smooth'})">🥧 Ver minha pizza custo/lucro</button></p>
+<div class="exemplo100"><h3>🍔 Hamburgueria — de cada R$ 100 que entram</h3>
+<div class="cem"><span style="width:36%;background:#f59e0b">Compras 36</span><span style="width:27%;background:#0b3d91">Equipe 27</span><span style="width:22%;background:#64748b">Operação 22</span><span style="width:9%;background:#dc2626">Imposto 9</span><span style="width:6%;background:#16a34a">Lucro 6</span></div>
+<p class="mut">Exemplo arredondado do modelo: vende muito, mas sobram só uns <b>R$ 6 de cada R$ 100</b>. Por isso preço errado quebra a empresa mesmo cheia de cliente.</p></div>
+<div class="exemplo100"><h3>🚚 Expresso São Miguel — margem fina</h3>
+<div class="cem"><span style="width:98%;background:#64748b">Custos + impostos ≈ 98</span><span style="width:2%;background:#16a34a"></span></div>
+<p class="mut">Na média estimada, sobram só <b>uns R$ 2 de cada R$ 100</b>. Empresa gigante também vive de margem pequena: diesel, equipe, galpão, avaria e imposto comem quase tudo.</p></div>
+<div class="exemplo100"><h3>🏭 STIHL — margem maior</h3>
+<div class="cem"><span style="width:83%;background:#64748b">Custos + impostos ≈ 83</span><span style="width:17%;background:#16a34a">Lucro 17</span></div>
+<p class="mut">No modelo estimado sobram <b>uns R$ 17 de cada R$ 100</b>. Produto forte e exportação ajudam, mas continua sendo estimativa — dado real e estimativa estão separados no modelo.</p></div>
+<div class="exemplo100"><h3>🥧 Como ler o gráfico pizza</h3>
+<p>Cada fatia é um pedaço do faturamento. <b>Fatia verde grande = sobra mais. Fatia de imposto ou compras crescendo = lucro apertando.</b> Mexe nos números abaixo e volta na pizza: ela muda na hora.</p>
+<h3>❓ Pergunta guiada</h3><p>Uma empresa fatura R$ 100 mil e gasta R$ 92 mil com tudo, incluindo imposto. Qual é o lucro?</p>
+<button type="button" class="btn sec quiz-op" onclick="respostaQuiz(this,false)">R$ 100 mil, porque faturou isso</button>
+<button type="button" class="btn sec quiz-op" onclick="respostaQuiz(this,true)">R$ 8 mil, porque é o que sobrou</button>
+<button type="button" class="btn sec quiz-op" onclick="respostaQuiz(this,false)">R$ 92 mil, porque foi o gasto</button>
+<p id="quizMsg" style="font-weight:800"></p></div>
+<div class="exemplo100"><h3>📖 Glossário simples</h3>
+<details><summary>O que é imposto?</summary><p>Dinheiro recolhido para o governo sobre venda, lucro ou folha. Emitindo nota de tudo, ele aparece na conta de verdade.</p></details>
+<details><summary>O que é folha?</summary><p>Salários + encargos + benefícios + férias + 13º. Contratar por R$ 2.200 custa bem mais que R$ 2.200.</p></details>
+<details><summary>O que é CMV?</summary><p>Custo da mercadoria vendida: ingrediente do hambúrguer, produto da loja, diesel do frete. Se o CMV sobe e o preço não, o lucro some.</p></details>
+<details><summary>O que é margem?</summary><p>Quanto sobra de cada R$ 100. Margem de 6% = sobram R$ 6. Margem negativa = prejuízo.</p></details>
+<details><summary>Faturar muito é lucrar muito?</summary><p>Não. Minimercado pode faturar R$ 277 mil e sobrar menos que um salão que fatura R$ 70 mil. Quem manda é a sobra.</p></details>
+<details><summary>Qual regime é melhor?</summary><p>Depende de atividade, folha, compras e faturamento. Por isso a calculadora compara MEI, Simples, Presumido e Real lado a lado.</p></details>
+</div></div></section>
 <main class="wrap grid"><section id="entradas">
 <div class="card"><h2>🏪 A operação</h2><p class="mut">Mexa nos controles: tudo recalcula ao vivo.</p>
 <label>Atividade</label><select id="atividade">
@@ -692,4 +742,9 @@ if(q){try{aplicar(JSON.parse(decodeURIComponent(escape(atob(q)))))}catch(_){}}
 else{try{const s=localStorage.getItem('calcImpostos');if(s)aplicar(JSON.parse(s))}catch(_){}}
 desenharItens();
 render();
-</script></body></html>
+</script>
+<script>
+function respostaQuiz(btn,certa){document.getElementById('quizMsg').textContent=certa?'✅ Isso! Lucro é o que sobra depois de pagar tudo.':'❌ Não. Lucro é só o que sobra depois de compras, equipe, operação e impostos.';btn.style.outline=certa?'4px solid #16a34a':'4px solid #dc2626'}
+function tourRapido(){const alvos=['modelos','entradas','graficoPizza','painelNF','ferramentas'];let i=0;const passo=()=>{document.querySelectorAll('.tour-destaque').forEach(e=>e.classList.remove('tour-destaque'));if(i>=alvos.length)return;const el=document.getElementById(alvos[i++]);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('tour-destaque')}setTimeout(passo,2200)};passo()}
+</script>
+</body></html>
