@@ -5,7 +5,7 @@
 :root{--azul:#0b3d91;--teal:#0ea5a4;--verde:#16a34a}*{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4fb;color:#10233f}
 @media(prefers-color-scheme:dark){body{background:#0b1220;color:#e8eef8}.card{background:#141e30!important;border-color:#263650!important}input,select{background:#0d1626;color:#e8eef8;border-color:#334a6b!important}.mut{color:#a9bad2!important}.aviso{background:#2a1a08!important;color:#fed7aa!important}}
-.hero{background:linear-gradient(135deg,#082a63,#0b3d91 55%,#0ea5a4);color:#fff;padding:34px 18px 26px}
+.hero{background:linear-gradient(135deg,#082a63,#0b3d91 55%,#0f766e);color:#fff;padding:34px 18px 26px}
 .wrap{max-width:1180px;margin:auto;padding:0 16px}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px);line-height:1.05}
 .pill{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:5px 11px;border-radius:999px;font-size:13px}
 .grid{display:grid;grid-template-columns:400px 1fr;gap:16px;padding:18px 0 40px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
@@ -15,11 +15,11 @@ label{display:block;font-weight:650;margin:14px 0 5px;font-size:14px}
 input,select{width:100%;padding:11px;border:1px solid #cbd8ea;border-radius:11px;font-size:16px}
 .row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center}input[type=range]{padding:0;accent-color:var(--teal)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kpi{background:linear-gradient(160deg,#0b3d91,#0ea5a4);color:#fff;border-radius:15px;padding:14px}.kpi b{font-size:22px;display:block}.kpi span{font-size:13px;opacity:.92}
-.kpi.alt{background:linear-gradient(160deg,#7c2d12,#f59e0b)}.kpi.verde{background:linear-gradient(160deg,#14532d,#16a34a)}
+.kpi{background:linear-gradient(160deg,#0b3d91,#0f766e);color:#fff;border-radius:15px;padding:14px}.kpi b{font-size:22px;display:block}.kpi span{font-size:13px;opacity:.92}
+.kpi.alt{background:linear-gradient(160deg,#7c2d12,#b45309)}.kpi.verde{background:linear-gradient(160deg,#14532d,#16a34a)}
 .regimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .regime{border:2px solid #d7e3f2;border-radius:15px;padding:14px;cursor:pointer;background:transparent;color:inherit;text-align:left;width:100%}
-.regime.sel{border-color:var(--teal);background:#0ea5a41f;box-shadow:0 0 0 4px #0ea5a455}.regime.menor{border-color:var(--verde)}.regime.invalido{border-style:dashed;border-color:#dc2626;opacity:.82}.regime b{font-size:20px}.regime .usando{background:var(--teal);color:#fff}.regime .tocar{display:inline-block;margin-top:8px;font-weight:800;color:var(--teal)}
+.regime.sel{border-color:var(--teal);background:#0ea5a41f;box-shadow:0 0 0 4px #0ea5a455}.regime.menor{border-color:var(--verde)}.regime.invalido{border-style:dashed;border-color:#dc2626;opacity:.82}.regime b{font-size:20px}.regime .usando{background:#0f766e;color:#fff}.regime .tocar{display:inline-block;margin-top:8px;font-weight:800;color:#0f766e}html[data-tema=escuro] .regime .tocar{color:#5eead4}@media(prefers-color-scheme:dark){html:not([data-tema]) .regime .tocar{color:#5eead4}}
 .badge{font-size:11px;background:var(--verde);color:#fff;border-radius:999px;padding:2px 8px}
 .bar{height:14px;background:#dbe7f5;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--teal));transition:width .25s}
 .linha-bolo{display:grid;grid-template-columns:150px 1fr 115px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px;gap:6px;margin:8px 0;align-items:end}
 .item label{margin:0;font-size:11px}.item input{padding:9px 7px;font-size:14px}.remover{background:#fee2e2;color:#991b1b;border:0;border-radius:10px;padding:10px 0;font-weight:800;cursor:pointer}
 .modo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.modo label{margin:0;border:2px solid #d7e3f2;border-radius:999px;padding:8px 12px;cursor:pointer}
-.modo input{width:auto}.soma{background:linear-gradient(160deg,#14532d,#16a34a);color:#fff;border-radius:14px;padding:13px;margin:12px 0}.soma b{font-size:24px}
+.modo input{width:auto}.soma{background:linear-gradient(160deg,#14532d,#15803d);color:#fff;border-radius:14px;padding:13px;margin:12px 0}.soma b{font-size:24px}
 .nf{background:linear-gradient(180deg,#fff,#f8fbff);border:2px dashed #0b3d9155;border-radius:16px;padding:16px;color:#10233f}
 @media(prefers-color-scheme:dark){.nf{background:#101a2c;color:#e8eef8}}
 .nf h3{margin:0}.nf .total{font-size:26px;font-weight:800}.extrato{max-height:320px;overflow:auto}
@@ -113,7 +113,7 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 .navTelas{position:sticky;top:0;z-index:50;background:#082a63f2;backdrop-filter:blur(8px);padding:8px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .navTelas::-webkit-scrollbar{display:none}
 .navTelas button{flex:1 0 auto;border:1px solid #ffffff44;background:#ffffff18;color:#fff;border-radius:999px;padding:10px 13px;font-weight:800;cursor:pointer;font-size:14px}
-.navTelas button.ativa{background:#0ea5a4;border-color:#0ea5a4}
+.navTelas button.ativa{background:#0f766e;border-color:#0f766e}
 .tituloTela{max-width:1180px;margin:14px auto 0;padding:0 16px}
 .tituloTela h2{margin:0;font-size:24px}.tituloTela p{margin:4px 0 0;color:#5b6b82}
 [data-tela].oculta{display:none!important}
@@ -149,7 +149,7 @@ html[data-tema=escuro] input,html[data-tema=escuro] select{background:#0d1626;co
 html[data-tema=escuro] .mut,html[data-tema=escuro] .tituloTela p{color:#a9bad2!important}
 html[data-tema=claro] body{background:#eef4fb;color:#10233f}
 .resumoFixo{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:49;background:#082a63;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:0 12px 30px #0006;font-size:14px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
-@media(min-width:641px){.resumoFixo{bottom:16px}}
+@media(min-width:641px){.resumoFixo{bottom:16px}body{padding-bottom:92px}}.card,.didatica{scroll-margin-top:84px}
 @keyframes pulso{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(1)}}.pulso{animation:pulso .45s ease}
 .temaBtn{margin-left:auto;flex:0 0 auto;background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer;min-height:44px}.hero{position:relative}
 .icone{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0ea5a41f;color:#0f766e;align-items:center;justify-content:center;vertical-align:-6px;margin-right:7px}
@@ -320,17 +320,17 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <h2>Exemplos de negócio prontos — toque e edite</h2>
 <p class="mut">Modelos realistas para começar: clientes, ticket, compras do mês, funcionários, aluguel, contas, contador, cartão/delivery, imposto e lucro. <b>São estimativas editáveis, não média oficial nem promessa.</b> Ao tocar, a calculadora inteira é preenchida.</p>
 <p><a class="btn" style="display:inline-block;text-decoration:none" href="planilha-empresa-impostos-lucro.xlsx" download>Baixar planilha Excel profissional</a>
-<button type="button" class="btn sec" id="baixarCSV">Baixar CSV da simulação atual</button></p>
+<button type="button" class="btn sec" id="baixarCSV">Baixar CSV da simulação atual</button> <span id="csvMsg" aria-live="polite" style="font-weight:700"></span></p>
 <p class="mut">Planilha com abas Instruções, Resumo, Vendas, Compras, Funcionários, Custos fixos, Impostos e Exemplos: cores, campos amarelos para digitar e fórmulas automáticas. Abre no Excel e no Google Planilhas.</p>
 <div class="modelos" id="modelosBotoes"></div>
 <div id="modeloDetalhe"></div>
-<details><summary>Ver tabela comparando os 12 exemplos</summary>
+<details><summary>Ver tabela comparando todos os exemplos</summary>
 <p class="mut">*Operação = aluguel + contas + contador + cartão/delivery/marketing + outros fixos. Imposto inclui tributos e encargos da folha no regime indicado. Lucro é depois de compras, equipe, pró-labore, operação e imposto.</p>
 <div class="tabela-wrap" id="modelosTabela"></div></details>
 <p class="mut">Referências usadas nas faixas (consulta em 17/12/2026): <a href="https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia" target="_blank" rel="noopener">Sebrae PR — CMV de restaurante</a> · <a href="https://blog-parceiros.ifood.com.br/ticket-medio/" target="_blank" rel="noopener">iFood/Abrasel — ticket médio</a> · <a href="https://apogeu.tech/blog/margem-de-lucro-de-supermercado" target="_blank" rel="noopener">IBGE/ABRAS via Apogeu — mercado</a> · <a href="https://linqui.app/blog/margem-de-lucro-como-calcular" target="_blank" rel="noopener">IBGE via Linqui — roupas e varejo</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/ad3172da8bf1c86b74e4f4cae8c42608/%24File/31695.pdf" target="_blank" rel="noopener">Sebrae — custos em beleza</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/435e804612f22b9358a1ef7971836408/$File/6045.pdf" target="_blank" rel="noopener">Sebrae/Propan — padaria</a> · <a href="https://www.mercadopago.com.br/blog/vender-online-quanto-custa-operar-um-dropshipping" target="_blank" rel="noopener">Mercado Pago — custos online</a> · <a href="https://agathosagencia.com.br/quanto-lucra-uma-oficina-mecanica/" target="_blank" rel="noopener">Agathos — oficina</a> · <a href="https://www.kubocontabilidade.com.br/especialidades/contabilidade-para-transportadoras/" target="_blank" rel="noopener">Kubo — transportadoras, diesel e créditos</a> · <a href="https://brudam.com.br/impostos-sobre-frete/" target="_blank" rel="noopener">Brudam — impostos sobre frete/CT-e</a> · <a href="https://blog.caminhoesecarretas.com.br/2026/06/custo-operacional-caminhao/" target="_blank" rel="noopener">Caminhões e Carretas — custo por km</a> · <a href="https://expressosaomiguel.com.br/quem-somos/" target="_blank" rel="noopener">Expresso São Miguel — Quem somos (dados oficiais de escala)</a> · <a href="https://www.totvs.com/blog/gestao-logistica/empresas-de-logistica/" target="_blank" rel="noopener">TOTVS — maiores logísticas</a> · <a href="https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/premio-exportacao-2026" target="_blank" rel="noopener">STIHL — faturamento e colaboradores</a> · <a href="https://investidor10.com.br/acoes/link_comunicado/tasa3/35276/" target="_blank" rel="noopener">Taurus — resultados 2025</a> · <a href="https://xmnews.com.br/havan-inaugura-loja-200-em-boa-vista-e-acelera-expansao-nacional/" target="_blank" rel="noopener">Havan — faturamento, lojas e lucro divulgados</a> · <a href="https://imprensa.mercedes-benz.com.br/releases/mercedes-benz-avanca-na-eletrificacao-logistica-com-a-venda-de-30-esprinter-a-braspress" target="_blank" rel="noopener">Braspress — filiais, frota e colaboradores</a> · <a href="https://www.braspress.com/noticias/urubatan-helou-diretor-presidente-da-braspress-concede-entrevista-para-o-show-business/" target="_blank" rel="noopener">Braspress — entregas por minuto</a>. Cidade, ponto, mix e regime mudam tudo: ajuste os campos.</p>
 </div></section>
 
-<section class="wrap" id="assistenteWrap" style="padding-top:14px"><div class="card" id="assistente"><h2><span class="icone">1</span>Assistente passo a passo</h2><p class="mut" id="assistTxt">Passo 1 de 4: escolha um exemplo acima ou monte do zero.</p><div class="bar"><i id="assistBar" style="width:25%"></i></div><p><button type="button" class="btn" id="assistNext">Continuar</button> <button type="button" class="btn sec" id="assistFechar">Fechar assistente</button></p></div></section>
+<section class="wrap" id="assistenteWrap" style="padding-top:14px"><div class="card" id="assistente"><h2><span class="icone">1</span>Assistente passo a passo</h2><p class="mut" id="assistTxt">Passo 1 de 4: escolha um exemplo no Início ou monte do zero.</p><div class="bar"><i id="assistBar" style="width:25%"></i></div><p><button type="button" class="btn" id="assistNext">Continuar</button> <button type="button" class="btn sec" id="assistFechar">Fechar assistente</button></p></div></section>
 <section class="wrap"><div class="didatica" id="aprenda">
 <span class="pill">Aprenda passo a passo</span>
 <h2>Entenda custo, imposto e lucro sem complicação</h2>
@@ -374,7 +374,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <option value="restaurante">Restaurante / hamburgueria / alimentação</option><option value="comercio">Comércio / loja</option>
 <option value="ecommerce">E-commerce</option><option value="industria">Indústria</option><option value="servicos">Serviços em geral</option>
 <option value="software">Software / SaaS</option><option value="consultoria">Consultoria</option><option value="saude">Saúde / clínica</option>
-<option value="construcao">Construção</option><option value="transporte">Transporte de carga fracionada / transportadora</option></select>
+<option value="construcao">Construção</option><option value="transporte">Transporte de carga fracionada / transportadora</option><option value="farmacia">Farmácia</option><option value="academia">Academia</option><option value="petshop">Pet shop</option><option value="igreja">Igreja / entidade sem fins lucrativos</option><option value="lavagem">Lavagem de carros / estética automotiva</option></select>
 <label>Estado</label><select id="uf"><option>SP</option><option selected>RS</option><option>SC</option><option>PR</option><option>MG</option><option>RJ</option><option>BA</option><option>GO</option><option>Outro</option></select>
 <label>Cidade de referência</label><select id="cidadeRef">
 <option value="sao-leopoldo" selected>São Leopoldo/RS</option><option value="porto-alegre">Porto Alegre/RS</option>
@@ -444,7 +444,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <div id="transporteResumo"></div>
 <p class="mut">Ao aplicar: clientes/dia viram CT-e/dia, ticket vira valor médio por CT-e, compras viram diesel + pedágio + manutenção/pneus e fixos viram galpão, seguro, rastreamento, contas e benefícios. No Lucro Real, compras com nota geram crédito de PIS/Cofins e ICMS nesta simulação; no Presumido, PIS/Cofins é cumulativo e o ICMS usa crédito presumido de 20% quando aplicável.</p></div>
 <div class="card" id="transporteFerramentas"><h2>🚛 Ferramentas da transportadora</h2>
-<p class="mut">Cenários usando a operação e o regime escolhidos acima. Tudo estimativa editável.</p>
+<p class="mut">Cenários usando a operação da tela Operação e o regime escolhido na tela Resultado. Tudo estimativa editável.</p>
 <div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:8px">
 <div><label>% km rodado vazio</label><input type="number" id="trVazio" value="25"></div>
 <div><label>Parcela comprar caminhão R$/mês</label><input type="number" id="trParcela" value="18000"></div>
@@ -482,7 +482,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <p class="mut">Integração: <a href="meus-sites.html">Meus sites</a> · <a href="https://matheusfs92.github.io/emprego-no-brasil/">Emprego no Brasil</a> · <a href="emprego-no-brasil-ferramenta.html">Ferramenta do emprego</a></p></div>
 </section>
 <section>
-<div class="card"><h2>O mês da empresa</h2><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
+<div class="card"><h2>O mês da empresa</h2><div id="modeloDetalheResultado"></div><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
 <div class="card"><h2>Regimes comparados</h2><p class="mut">👉 Toque num card para ESCOLHER o regime. Lucro, pizza, nota, ferramentas e PDF recalculam com ele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
 <div class="card" id="graficoPizza"><h2>Gráfico pizza — custo e lucro</h2>
 <p class="mut">Para onde vai cada real vendido no regime escolhido. Atualiza ao vivo ao mexer nos campos ou tocar num exemplo.</p>
@@ -490,7 +490,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <div class="card"><h2>Para onde vai o imposto — <span id="nomeRegime"></span></h2><div id="bolo"></div>
 <p class="mut">No vídeo da hamburgueria, a folha foi a maior fatia do bolo. Aqui você vê a sua divisão.</p></div>
 <div class="card" id="painelNF"><h2 id="nfTitulo">Painel de emissão de nota fiscal simulada</h2>
-<p class="mut" id="nfDescricao">Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.</p>
+<p class="mut" id="nfDescricao">Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido na tela Resultado. Veja tributo destacado, líquido e lucro da nota.</p>
 <div class="aviso"><b>Simulação sem validade fiscal.</b> Não emite NF-e/NFS-e real, não envia nada para prefeitura/SEFAZ e não substitui contador.</div>
 <p><button class="btn" id="emitirNota">🧾 Emitir 1 nota</button>
 <button class="btn sec" id="emitirDia">Emitir dia inteiro</button>
@@ -535,7 +535,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <div class="card"><h2>🔮 Cenário reforma 2027 — CBS/IBS</h2><div id="reforma"></div>
 <p class="mut">Simulação separada: CBS 10,4% + IBS 0,1% em 2027 sobre a nota, menos crédito das compras com nota.</p></div>
 <div class="card" id="ferramentas"><h2>Ferramentas da empresa</h2>
-<p class="mut">Tudo usando os números acima e o regime escolhido.</p>
+<p class="mut">Tudo usando os números da tela Operação e o regime escolhido na tela Resultado.</p>
 <div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:10px">
 <div><label>Lucro desejado % do faturamento</label><input type="number" id="lucroDesejado" value="15" min="0" max="80"></div>
 <div><label>Salário do novo funcionário R$</label><input type="number" id="novoSalario" value="2200" min="0"></div>
@@ -581,7 +581,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 </div><div id="varreduraBox"></div>
 <p class="mut">Fontes da varredura (17/12/2026): <a href="https://www.cora.com.br/blog/ferramentas/calculadora-simples-nacional-x-lucro-presumido/" target="_blank" rel="noopener">Cora</a> · <a href="https://www.calculadoracontabil.com.br/calculadoras/planejamento-tributario" target="_blank" rel="noopener">Calculadora Contábil</a> · <a href="https://adviaas.com/comparador-regimes-tributarios" target="_blank" rel="noopener">Adviaas</a> · <a href="https://escritoriorealcontabil.com.br/custo-do-funcionario/" target="_blank" rel="noopener">Real Contabilidade</a> · <a href="https://www.foodrec.com.br/calculadora-mobile.html?modo=simples" target="_blank" rel="noopener">FoodRec</a>. Regras 2027 em regulamentação: confira com contador.</p></div>
 <div class="card" id="novasIdeias"><h2>🧭 Empresas reais, dono, demissão, reforma no frete e rotas</h2>
-<p class="mut">STIHL, Taurus, Havan e Braspress estão nos exemplos prontos acima, com dado público separado da estimativa. Aqui ficam as ferramentas novas.</p>
+<p class="mut">STIHL, Taurus, Havan e Braspress estão nos exemplos prontos da tela Início, com dado público separado da estimativa. Aqui ficam as ferramentas novas.</p>
 <div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:10px">
 <div><label>Salário de referência para comparar R$/mês (edite)</label><input type="number" id="salarioReferencia" value="2500" min="0"></div>
 <div><label>Demissão: salário do funcionário R$</label><input type="number" id="demSalario" value="2500" min="0"></div>
@@ -671,7 +671,10 @@ const ATIV={restaurante:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},comerc
 ecommerce:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},industria:{anexo:'II',baseIR:8,baseCS:12,tipo:'icms',mei:82},
 servicos:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},software:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},
 consultoria:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},saude:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},
-construcao:{anexo:'IV',baseIR:32,baseCS:32,tipo:'iss',mei:86},transporte:{anexo:'III',baseIR:8,baseCS:12,tipo:'icms',mei:82}};
+construcao:{anexo:'IV',baseIR:32,baseCS:32,tipo:'iss',mei:86},transporte:{anexo:'III',baseIR:8,baseCS:12,tipo:'icms',mei:82},
+farmacia:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},academia:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},
+petshop:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},igreja:{anexo:'III',baseIR:32,baseCS:32,tipo:'iss',mei:86},
+lavagem:{anexo:'III',baseIR:32,baseCS:32,tipo:'iss',mei:86}};
 function aliquotaSimples(anexo,receita12){const tab=SIMPLES[anexo];let f=tab[tab.length-1];
 for(const x of tab){if(receita12<=x[0]){f=x;break}} if(receita12<=0)return tab[0][1];
 return Math.max(0,(receita12*f[1]/100-f[2])/receita12*100)}
@@ -727,7 +730,10 @@ const PRESETS={restaurante:[['Hambúrguer',1,32,12],['Bebida',1,8,2],['Sobremesa
 comercio:[['Produto principal',1,80,45],['Item extra',1,20,9]],ecommerce:[['Pedido',1,120,70],['Frete cobrado',1,20,15]],
 industria:[['Unidade vendida',10,25,14]],servicos:[['Hora de serviço',1,150,30]],software:[['Assinatura mensal',1,99,10]],
 consultoria:[['Hora de consultoria',1,250,40]],saude:[['Consulta',1,200,50]],construcao:[['Diária/serviço',1,400,180]],
-transporte:[['Frete-peso fracionado',1,150,58],['Coleta/entrega',1,25,14],['Seguro/GRIS e taxas',1,10,6],['Pedágio repassado',1,5,4]]};
+transporte:[['Frete-peso fracionado',1,150,58],['Coleta/entrega',1,25,14],['Seguro/GRIS e taxas',1,10,6],['Pedágio repassado',1,5,4]],
+farmacia:[['Medicamento',1,55,34],['Perfumaria',1,25,12]],academia:[['Mensalidade rateada/dia',1,7,1]],
+petshop:[['Ração/produto',1,90,55],['Banho/serviço',1,50,15]],igreja:[['Doação média por pessoa/dia',1,5,0]],
+lavagem:[['Lavagem completa',1,50,12],['Polimento/estética (rateado)',0.1,250,60]]};
 let itens=[['Hambúrguer',1,32,12],['Bebida',1,8,2],['Sobremesa',1,8,3]].map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));
 // Compras do mês ligadas ao custo dos itens: compras = base + custo/cliente × clientes × dias × fator.
 // O fator é calibrado ao aplicar modelo/atividade para preservar o total daquele modelo;
@@ -813,7 +819,7 @@ if(Number.isFinite(e.fatorComprasItens)&&Number.isFinite(e.baseComprasItens)){fa
 else calibrarComprasItens(e.compras!==undefined?e.compras:+$('compras').value||0);
 const cidRef=REGIAO_REF[$('cidadeRef').value];
 if(cidRef&&cidRef.uf&&cidRef.uf!==$('uf').value)$('cidadeRef').value='';
-desenharItens();if(e.recTicket===undefined)atualizarRecomendado()}
+desenharItens();if(e.recTicket===undefined)atualizarRecomendado();else if($('recInfo'))$('recInfo').innerHTML='Valor recomendado salvo nesta simulação: ticket <b>'+BRL2(e.recTicket)+'</b> e custo <b>'+BRL2(e.recCusto||0)+'</b> por cliente. Trocar atividade, cidade ou estado recalcula o recomendado da região.'}
 
 // Modelos prontos: estimativas editáveis, não são médias oficiais nem promessa de lucro.
 // Compras = CMV/insumos do mês. Operação = aluguel + contas + contador + cartão/delivery/marketing + outros.
@@ -835,7 +841,7 @@ const MODELOS=[
 {nome:'🗽 Havan (média estimada)',regime:3,atividade:'comercio',uf:'SC',clientes:186000,dias:30,nota:100,mono:0,especialSP:false,func:23000,salario:3800,prolabore:2000000,aluguel:60000000,contas:35000000,contador:2000000,canal:35000000,outros:8800000,compras:750000000,compraNota:100,embCompra:18,icms:12,iss:5,margem:18,pctDelivery:5,taxaApp:15,pctCartao:65,taxaCartao:2.5,desperdicio:2,embalagem:1,notaFonte:'<b>Dado real público divulgado:</b> faturamento de R$ 18,5 bilhões em 2025, lucro líquido de cerca de R$ 3,4 bilhões, 184 lojas no fim de 2025, ticket médio de R$ 275 e cerca de 190 milhões de visitas; imprensa também cita receita líquida de R$ 13,7 bilhões e cerca de 23 mil funcionários em 2026. <b>Estimativa calculada:</b> usa o faturamento bruto/12 e ticket público para estimar compradores/dia; compras, salários, operação e impostos são hipóteses do modelo, não balanço interno detalhado.',itens:[['Compra média do cliente',1,275,135]]},
 {nome:'📦 Braspress (média estimada)',regime:3,atividade:'transporte',uf:'SP',clientes:54545,dias:22,nota:100,mono:0,especialSP:false,func:8876,salario:3200,prolabore:800000,aluguel:22000000,contas:10000000,contador:1200000,canal:18000000,outros:45250000,compras:150000000,compraNota:100,embCompra:18,icms:12,iss:5,margem:4,pctDelivery:0,taxaApp:0,pctCartao:5,taxaCartao:2,desperdicio:1,embalagem:0,notaFonte:'<b>Dado real público:</b> fundada em 1977, sede em Guarulhos/SP; divulgação recente cita 111 filiais, frota própria de 3.500 veículos, 3 aviões cargueiros, 8.876 colaboradores diretos e mais de 5.077 terceirizados; outra entrevista cita 113 unidades, cerca de 3,1 mil veículos, quase 14 mil profissionais e 150 entregas por minuto. <b>Estimativa calculada:</b> faturamento não tratado como aberto; modelo usa 54.545 CT-e/dia × 22 dias × ticket estimado de R$ 300, custos e margem hipotéticos para comparar escala com a Expresso São Miguel.',itens:[['Frete encomenda fracionada',1,225,95],['Coleta/entrega',1,35,16],['Seguro/GRIS e taxas',1,22,8],['Pedágio repassado',1,18,12]],transporte:{trColetas:109090,trCtes:54545,trVeiculos:3500,trKm:16000000,trDieselPreco:6.3,trConsumo:3.4,trPedagio:5000000,trManutencao:7000000,trMotoristas:3200,trSalMotorista:3700,trAjudantes:2200,trSalAjudante:2400,trGalpaoQtd:3476,trSalGalpao:2900,trGalpao:22000000,trSeguro:3000000,trRastreamento:600000,trOutros:20000000}}
 ];
-function modeloEntrada(m){return{atividade:m.atividade,uf:m.uf,clientes:m.clientes,dias:m.dias,modoConsumo:'itens',
+function modeloEntrada(m){return{atividade:m.atividade,uf:m.uf,cidadeRef:m.uf==='RS'?'sao-leopoldo':'',clientes:m.clientes,dias:m.dias,modoConsumo:'itens',
 itens:m.itens.map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]})),
 ticket:m.itens.reduce((s,a)=>s+a[1]*a[2],0),ticketManual:m.itens.reduce((s,a)=>s+a[1]*a[2],0),
 nota:m.nota,mono:m.mono,especialSP:m.especialSP,func:m.func,salario:m.salario,prolabore:m.prolabore,
@@ -861,9 +867,10 @@ ${MODELOS.map(m=>{const s=modeloResumo(m);return `<tr><td><b>${m.nome}</b><br><s
 <td><b>${BRL(s.x.sobra)}</b><br><span class="mut">${(s.x.sobra/s.r.fat*100).toFixed(1).replace('.',',')}% da venda</span></td></tr>`}).join('')}</table>`}
 function aplicarModelo(i){const m=MODELOS[i],s=modeloResumo(m);negocioAtual=m.nome;sel=m.regime;aplicar(modeloEntrada(m));
 notas=[];seqNF=1;render();
-$('modeloDetalhe').innerHTML=`<div class="aviso"><b>${m.nome} aplicado.</b> ${m.notaFonte}<br>
+const detalheModelo=`<div class="aviso" style="margin-bottom:14px"><b>${m.nome} aplicado.</b> ${m.notaFonte}<br>
 Operação detalhada: aluguel ${BRL(m.aluguel)} + contas ${BRL(m.contas)} + contador ${BRL(m.contador)} + cartão/delivery/marketing ${BRL(m.canal)}  + outros ${BRL(m.outros)} + benefícios da equipe ${BRL(m.func*400)} = <b>${BRL(s.operacao)}/mês</b>.
-Compras ${BRL(m.compras)}/mês (${(m.compras/s.r.fat*100).toFixed(0)}% da venda). Tudo editável nos campos abaixo.</div>`;
+Compras ${BRL(m.compras)}/mês (${(m.compras/s.r.fat*100).toFixed(0)}% da venda). Tudo editável na tela Operação.</div>`;
+$('modeloDetalhe').innerHTML=detalheModelo;const mdr=$('modeloDetalheResultado');if(mdr)mdr.innerHTML=detalheModelo;
 $('msg').textContent='Modelo aplicado: '+m.nome+'. Ajuste os números para a sua realidade.';
 if(window.irTela)irTela('resultado')}
 renderModelos();
@@ -888,8 +895,8 @@ $('clientes').value=+$('trCtes').value||0;$('func').value=t.func;$('salario').va
 $('compras').value=Math.round(t.compras);$('compraNota').value=100;$('fixos').value=Math.round(t.fixos);
 $('icms').value=12;$('mono').value=0;usarItensDaAtividade();calibrarComprasItens(t.compras);$('compras').value=Math.round(comprasDosItens())
 for(const[a,b]of pares)$(a).value=$(b).value;notas=[];seqNF=1;render();
-$('msg').textContent='Operação de transportadora aplicada: CT-e/dia, diesel, pedágio, manutenção, equipe e galpão.'}
-document.addEventListener('DOMContentLoaded',()=>{const b=$('aplicarTransporte');if(b)b.onclick=aplicarTransporte;document.querySelectorAll('#transporteBox input').forEach(el=>el.addEventListener('input',renderTransporte))});
+$('msg').textContent='✓ Operação de transportadora aplicada: CT-e/dia, diesel, pedágio, manutenção, equipe e galpão. Veja o Resultado.';const tr=$('transporteResumo');if(tr)tr.scrollIntoView({behavior:'smooth',block:'nearest'})}
+{const b=$('aplicarTransporte');if(b)b.onclick=aplicarTransporte;document.querySelectorAll('#transporteBox input').forEach(el=>el.addEventListener('input',renderTransporte))}
 
 let notas=[],seqNF=1;
 function snapshotNota(qtd){const{e,r,x}=window._ultimo||{};if(!e)return null;
@@ -908,32 +915,32 @@ a.liquido+=n.liquido;a.lucro+=n.lucro;a.credito+=n.credito;
 for(const[k,v]of Object.entries(n.tribItens))a.guias[k]=(a.guias[k]||0)+v;return a},
 {qtd:0,total:0,trib:0,enc:0,liquido:0,lucro:0,credito:0,guias:{}})}
 function renderNF(){const{e,r,x}=window._ultimo||{};if(!e)return;
-const ehTransporte=e.atividade==='transporte',doc=ehTransporte?'CT-e':'nota',docs=ehTransporte?'CT-e':'notas';
+const ehTransporte=e.atividade==='transporte',doc=ehTransporte?'CT-e':'nota',docs=ehTransporte?'CT-e':'notas',doDoc=ehTransporte?'do CT-e':'da nota',dosDocs=ehTransporte?'dos CT-e':'das notas',rotuloAtiv=($('atividade').selectedOptions[0]||{}).textContent||e.atividade;
 $('nfTitulo').textContent=ehTransporte?'🚚 Painel de emissão de CT-e simulado':'Painel de emissão de nota fiscal simulada';
 $('nfDescricao').textContent=ehTransporte?'Emita CT-e como se fosse de verdade: cada conhecimento usa o frete por cliente, coletas/entregas, ICMS do transporte e o regime escolhido. Veja tributo, líquido e lucro por CT-e.':'Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.';
 $('emitirNota').textContent=ehTransporte?'🚚 Emitir 1 CT-e':'🧾 Emitir 1 nota';
 const uma=snapshotNota(1),tot=totaisNF();
 $('notaAtual').innerHTML=`<div class="nf"><h3>${ehTransporte?'CT-e simulado':'Nota simulada'} nº ${String(seqNF).padStart(6,'0')} — próximo</h3>
-<p class="mut">${ehTransporte?'carga fracionada · coleta/entrega':e.atividade} · ${e.uf} · regime ${x.nome} · 1 ${ehTransporte?'CT-e':'cliente'}</p>
+<p class="mut">${ehTransporte?'carga fracionada · coleta/entrega':rotuloAtiv} · ${e.uf} · regime ${x.nome} · 1 ${ehTransporte?'CT-e':'cliente'}</p>
 <table><tr><th>Item</th><th>Qtd</th><th>Preço</th><th>Total</th></tr>
 ${(itens.length?itens:[{nome:'Venda/serviço',qtd:1,preco:e.ticket,custo:0}]).map(i=>`<tr><td>${esc(i.nome)}</td><td>${i.qtd}</td><td>${BRL2(i.preco)}</td><td>${BRL2(i.qtd*i.preco)}</td></tr>`).join('')}
-<tr><td><b>Total do ${doc}</b></td><td></td><td></td><td class="total">${BRL2(uma.total)}</td></tr></table>
+<tr><td><b>Total ${doDoc}</b></td><td></td><td></td><td class="total">${BRL2(uma.total)}</td></tr></table>
 <p>Tributos destacados estimados: <b>${BRL2(uma.trib)}</b> (${Object.entries(uma.tribItens).filter(([,v])=>v>0.004).map(([k,v])=>k.replaceAll('_',' ')+' '+BRL2(v)).join(' · ')||'sem tributo de venda neste regime'})<br>
-Valor líquido após impostos do ${doc}: <b>${BRL2(uma.liquido)}</b><br>
+Valor líquido após impostos ${doDoc}: <b>${BRL2(uma.liquido)}</b><br>
 Custo/compras rateado: ${BRL2(uma.custo)} · encargos folha rateados: ${BRL2(uma.enc)}<br>
-<b>Lucro estimado do ${doc}: ${BRL2(uma.lucro)}</b> <span class="mut">(após custo, tributos, folha e fixos rateados)</span></p></div>`;
+<b>Lucro estimado ${doDoc}: ${BRL2(uma.lucro)}</b> <span class="mut">(após custo, tributos, folha e fixos rateados)</span></p></div>`;
 const venc=new Date();venc.setMonth(venc.getMonth()+1);
-$('extratoNF').innerHTML=notas.length?`<h3>Extrato de ${docs} emitidos (simulação)</h3>
+$('extratoNF').innerHTML=notas.length?`<h3>Extrato ${ehTransporte?'de CT-e emitidos':'de notas emitidas'} (simulação)</h3>
 <div class="kpis"><div class="kpi"><span>${ehTransporte?'CT-e emitidos':'Notas emitidas'}</span><b>${tot.qtd.toLocaleString('pt-BR')}</b><span>numeração simulada</span></div>
 <div class="kpi"><span>Faturado com nota</span><b>${BRL(tot.total)}</b><span>líquido ${BRL(tot.liquido)}</span></div>
 <div class="kpi alt"><span>Imposto a recolher</span><b>${BRL(tot.trib+tot.enc)}</b><span>tributos ${BRL(tot.trib)} + folha ${BRL(tot.enc)}</span></div>
-<div class="kpi verde"><span>Lucro dos ${docs}</span><b>${BRL(tot.lucro)}</b><span>crédito compras rateado ${BRL(tot.credito)}</span></div></div>
+<div class="kpi verde"><span>Lucro ${dosDocs}</span><b>${BRL(tot.lucro)}</b><span>crédito compras rateado ${BRL(tot.credito)}</span></div></div>
 <h4>Guias estimadas por tributo</h4><table><tr><th>Guia/tributo</th><th>Valor</th><th>Reserva/vencimento</th></tr>
 ${Object.entries(tot.guias).filter(([,v])=>v>0.004).map(([k,v])=>`<tr><td>${k.replaceAll('_',' ')}</td><td>${BRL2(v)}</td><td>reservar já · guia no mês seguinte (${venc.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})})</td></tr>`).join('')}
 <tr><td>Encargos da folha</td><td>${BRL2(tot.enc)}</td><td>reservar já · mês seguinte</td></tr></table>
 <div class="extrato"><table><tr><th>${ehTransporte?'CT-e':'Nota(s)'}</th><th>Regime</th><th>Total</th><th>Imposto</th><th>Líquido</th><th>Lucro</th></tr>
 ${notas.slice(-60).reverse().map(n=>`<tr><td>${n.qtd>1?String(n.seqIni).padStart(6,'0')+'–'+String(n.seqFim).padStart(6,'0')+' ('+n.qtd+')':String(n.seqIni).padStart(6,'0')}</td><td>${n.regime}</td><td>${BRL2(n.total)}</td><td>${BRL2(n.trib+n.enc)}</td><td>${BRL2(n.liquido)}</td><td>${BRL2(n.lucro)}</td></tr>`).join('')}
-</table></div>`:`<p class="mut">Nenhum ${doc} emitido ainda. Toque em “Emitir 1 ${doc}” ou “Emitir dia inteiro”.</p>`}
+</table></div>`:`<p class="mut">${ehTransporte?'Nenhum CT-e emitido':'Nenhuma nota emitida'} ainda. Toque em “Emitir 1 ${doc}” ou “Emitir dia inteiro”.</p>`}
 function renderTransporteFerramentas(){const box=$('transporteFerramentasBox');if(!box||!window._ultimo)return;
 const{e,r,x}=window._ultimo,t=transporteCalc(),g=id=>+$(id).value||0;
 const km=g('trKm'),vazio=Math.min(95,g('trVazio'))/100,kmCheio=km*(1-vazio),kmVazio=km*vazio;
@@ -1124,8 +1131,8 @@ const payback=sobraCont>0?inv/sobraCont:Infinity;
 const taxaPag=r.fat*(v('pctCartao')/100*v('taxaCartao')/100+v('pctPix')/100*v('taxaPix')/100);
 const preso=r.fat*v('pctCartao')/100*v('prazoCartao')/30;
 const perda=e.compras*v('desperdicio')/100;
-const promo=calcular(Object.assign({},e,{ticket:e.ticket*(1-v('promoDesc')/100),clientes:e.clientes*(1+v('promoClientes')/100)})).regimes[sel];
-const filial=calcular(Object.assign({},e,{clientes:v('filialClientes'),fixos:e.fixos+v('filialFixos')})).regimes[sel];
+const promo=calcular(Object.assign({},e,{ticket:e.ticket*(1-v('promoDesc')/100),clientes:e.clientes*(1+v('promoClientes')/100),compras:e.compras*(1+v('promoClientes')/100)})).regimes[sel];
+const filial=calcular(Object.assign({},e,{clientes:v('filialClientes'),compras:e.clientes?e.compras*v('filialClientes')/e.clientes:e.compras,fixos:e.fixos+v('filialFixos')})).regimes[sel];
 const sobraFilial=filial.sobra-x.sobra, paybackFilial=sobraFilial>0?v('filialInv')/sobraFilial:Infinity;
 const ruim=calcular(Object.assign({},e,{clientes:e.clientes*(1-v('queda')/100)})).regimes[sel];
 const diasCaixa=ruim.sobra<0?Math.floor(v('caixaInicial')/(-ruim.sobra/30)):Infinity;
@@ -1159,7 +1166,7 @@ $('varreduraBox').innerHTML=`
 <h3>Markup divisor — preço por canal</h3><p>Custo ajustado por cliente ${BRL2(custoItem)} (itens + desperdício + embalagem). Para lucrar ${(meta*100).toFixed(0)}%: balcão <b>${BRL2(precoBalcao)}</b> · cartão <b>${BRL2(precoCartao)}</b> · app/delivery <b>${BRL2(precoApp)}</b>.</p>
 <h3>Engenharia de cardápio</h3><table><tr><th>Item</th><th>Margem</th><th>Classe</th></tr>
 ${itens.map(i=>`<tr><td>${esc(i.nome)}</td><td>${i.preco?((i.preco-i.custo)/i.preco*100).toFixed(0):0}%</td><td>${classifica(i)}</td></tr>`).join('')}</table>
-<p class="mut">Memória de cálculo: cada tributo do regime escolhido está aberto no bolo acima, com base no faturamento com nota de ${BRL(r.nota)}/mês.</p>`}
+<p class="mut">Memória de cálculo: cada tributo do regime escolhido está aberto no bolo da tela Resultado, com base no faturamento com nota de ${BRL(r.nota)}/mês.</p>`}
 
 function renderNovas(){const{e,r,x}=window._ultimo;if(!e)return;const v=id=>+$(id).value||0;
 const sm=MODELOS.find(m=>m.nome.includes('Expresso São Miguel')),br=MODELOS.find(m=>m.nome.includes('Braspress'));
@@ -1173,7 +1180,7 @@ const atualFrete=Object.entries(x.itens).filter(([k])=>/ICMS|PIS_Cofins/.test(k)
 const rotas=[['Porto Alegre/RS',35],['Caxias do Sul/RS',125],['Santa Maria/RS',290],['Passo Fundo/RS',290],['Florianópolis/SC',470],['Chapecó/SC',550],['Curitiba/PR',710],['São Paulo/SP',1100]];
 const custoKm=v('rotaCustoKm')+v('rotaPedagioKm'),freteKm=v('rotaFreteKm'),vazia=v('rotaVazia')/100;
 $('novasBox').innerHTML=`
-<h3>1) Empresas reais nos exemplos</h3><p>Toque em <b>STIHL</b>, <b>Taurus</b>, <b>Havan</b> ou <b>Braspress</b> nos exemplos prontos: cada um separa <b>dado real público</b> de <b>estimativa calculada</b>.</p>
+<h3>1) Empresas reais nos exemplos</h3><p>Toque em <b>STIHL</b>, <b>Taurus</b>, <b>Havan</b> ou <b>Braspress</b> nos exemplos prontos da tela Início: cada um separa <b>dado real público</b> de <b>estimativa calculada</b>.</p>
 <h3>2) Transportadoras: Expresso São Miguel × Braspress</h3>
 <div class="tabela-wrap"><table style="min-width:760px"><tr><th>Modelo estimado</th><th>CT-e/dia</th><th>Ticket</th><th>Faturamento/mês</th><th>Equipe</th><th>Imposto+encargos</th><th>Lucro estimado</th><th>Margem</th></tr>
 ${comp.map(({m,s})=>`<tr><td><b>${m.nome}</b></td><td>${m.clientes.toLocaleString('pt-BR')}</td><td>${BRL2(s.e.ticket)}</td><td>${BRL(s.r.fat)}</td><td>${m.func.toLocaleString('pt-BR')}</td><td>${BRL(s.x.total)}<br><span class="mut">R$ ${s.x.taxa100.toFixed(2).replace('.',',')}/100</span></td><td><b>${BRL(s.x.sobra)}</b></td><td>${(s.x.sobra/s.r.fat*100).toFixed(1).replace('.',',')}%</td></tr>`).join('')}</table></div>
@@ -1184,9 +1191,9 @@ ${comp.map(({m,s})=>`<tr><td><b>${m.nome}</b></td><td>${m.clientes.toLocaleStrin
 <h3>6) Rotas saindo de São Leopoldo — vale rodar?</h3>
 <div class="tabela-wrap"><table style="min-width:760px"><tr><th>Destino</th><th>Distância aprox.</th><th>Pedágio estimado ida</th><th>Custo ida+volta</th><th>Frete ida no preço/km</th><th>Resultado com volta vazia em ${v('rotaVazia')}%</th></tr>
 ${rotas.map(([nome,km])=>{const custo=2*km*custoKm,frete=km*freteKm,extra=vazia?0:frete*.85,resultado=frete+extra-custo;return `<tr><td><b>${nome}</b></td><td>${km} km</td><td>${BRL(km*v('rotaPedagioKm'))}</td><td>${BRL(custo)}</td><td>${BRL(frete)}</td><td><b>${BRL(resultado)}</b> ${resultado>=0?'✅':'❌'}</td></tr>`}).join('')}</table></div>
-<p class="mut">Conta simples: ida carregada + volta carregada em ${(100-v('rotaVazia')).toFixed(0)}% das viagens a 85% do frete da ida, menos custo e pedágio dos dois sentidos. Imposto do frete entra no regime acima.</p>`}
+<p class="mut">Conta simples: ida carregada + volta carregada em ${(100-v('rotaVazia')).toFixed(0)}% das viagens a 85% do frete da ida, menos custo e pedágio dos dois sentidos. Imposto do frete entra no regime escolhido na tela Resultado.</p>`}
 
-$('modoSL').onclick=()=>{$('uf').value='RS';$('iss').value=$('slIss').value;$('fixos').value=$('slAluguel').value;$('salario').value=$('slSalario').value;render()};
+$('modoSL').onclick=()=>{$('uf').value='RS';if($('cidadeRef'))$('cidadeRef').value='sao-leopoldo';$('iss').value=$('slIss').value;$('fixos').value=$('slAluguel').value;$('salario').value=$('slSalario').value;atualizarRecomendado();render();$('msg').textContent='✓ Modo São Leopoldo/RS aplicado: ISS, aluguel, salário e valor recomendado da região atualizados.';const mb=$('maisBox');if(mb)mb.scrollIntoView({behavior:'smooth',block:'nearest'})};
 
 // PDF curto: monta relatório só do negócio/simulação atual, sem exemplos nem página inteira.
 function gerarRelatorioImpressao(tipo){
@@ -1194,7 +1201,8 @@ function gerarRelatorioImpressao(tipo){
  if(!window._ultimo)render();
  const{e,r,x}=window._ultimo,tot=totaisNF(),uma=snapshotNota(1);
  const doc=e.atividade==='transporte'?'CT-e':'nota',docs=e.atividade==='transporte'?'CT-e':'notas';
- const titulo=tipo==='contador'?'Relatório para o contador':tipo==='extrato'?'Extrato de '+docs+' simulados':'Simulação de impostos e lucro';
+ const titulo=tipo==='contador'?'Relatório para o contador':tipo==='extrato'?(doc==='CT-e'?'Extrato de CT-e simulados':'Extrato de notas simuladas'):'Simulação de impostos e lucro';
+ const doDoc=doc==='CT-e'?'do CT-e':'da nota',dasDocs=doc==='CT-e'?'dos CT-e':'das notas',rotuloAtiv=($('atividade').selectedOptions[0]||{}).textContent||e.atividade;
  const pct=v=>r.fat?(v/r.fat*100).toFixed(1).replace('.',',')+'%':'—';
  const fatias=[
   {nome:'Compras / insumos',valor:e.compras,cor:'#f59e0b'},
@@ -1211,13 +1219,13 @@ function gerarRelatorioImpressao(tipo){
   <tr><td>Faturado com nota</td><td>${BRL2(tot.total)}</td></tr>
   <tr><td>Imposto a recolher</td><td><b>${BRL2(tot.trib+tot.enc)}</b></td></tr>
   <tr><td>Líquido após impostos</td><td>${BRL2(tot.liquido)}</td></tr>
-  <tr><td>Lucro estimado das ${docs}</td><td><b>${BRL2(tot.lucro)}</b></td></tr></table>`
+  <tr><td>Lucro estimado ${dasDocs}</td><td><b>${BRL2(tot.lucro)}</b></td></tr></table>`
  :`<table><tr><th>${doc==='CT-e'?'CT-e simulado':'Nota simulada'} de 1 cliente</th><th>Valor</th></tr>
-  <tr><td>Total do ${doc}</td><td>${BRL2(uma.total)}</td></tr>
+  <tr><td>Total ${doDoc}</td><td>${BRL2(uma.total)}</td></tr>
   <tr><td>Tributos destacados</td><td>${BRL2(uma.trib)}</td></tr>
   <tr><td>Líquido após impostos</td><td>${BRL2(uma.liquido)}</td></tr>
-  <tr><td>Lucro estimado do ${doc}</td><td><b>${BRL2(uma.lucro)}</b></td></tr></table>
-  <p class="sub">Nenhuma ${doc} foi emitida no painel ainda; acima vai a ${doc} de 1 cliente no cenário atual.</p>`;
+  <tr><td>Lucro estimado ${doDoc}</td><td><b>${BRL2(uma.lucro)}</b></td></tr></table>
+  <p class="sub">${doc==='CT-e'?'Nenhum CT-e foi emitido':'Nenhuma nota foi emitida'} no painel ainda; acima vai ${doc==='CT-e'?'o CT-e':'a nota'} de 1 cliente no cenário atual.</p>`;
  const contadorExtra=tipo==='contador'?`<h2>Observações para conferência</h2>
   <p>Faturamento anual projetado: <b>${BRL(r.fat*12)}</b> · nota anual projetada: <b>${BRL(r.nota*12)}</b> · compras com nota: <b>${BRL(r.comprasNota)}/mês</b> (${e.compraNota}%).</p>
   <p>Crédito considerado no regime escolhido: <b>${BRL(x.credito)}/mês</b>. Reforma 2027 CBS/IBS líquido estimado: <b>${BRL(r.reforma.liquido)}/mês</b>.</p>
@@ -1225,7 +1233,7 @@ function gerarRelatorioImpressao(tipo){
   <p>${esc(x.obs)}</p>`:'';
  $('relatorioImpressao').innerHTML=`
  ${window._logo?`<img src="${window._logo}" alt="Logo" style="max-height:64px;max-width:220px;object-fit:contain">`:''}<h1>${titulo}</h1>
- <p><b>${esc(negocioAtual)}</b> · ${esc(e.atividade)} (${esc(e.uf)}) · regime escolhido: <b>${x.nome}</b> · ${new Date().toLocaleDateString('pt-BR')}</p>
+ <p><b>${esc(negocioAtual)}</b> · ${esc(rotuloAtiv)} (${esc(e.uf)}) · regime escolhido: <b>${x.nome}</b> · ${new Date().toLocaleDateString('pt-BR')}</p>
  <p class="sub">${e.clientes.toLocaleString('pt-BR')} clientes/dia × ${e.dias} dias × ticket ${BRL2(e.ticket)} · nota em ${e.nota}% das vendas · ${e.func.toLocaleString('pt-BR')} funcionários · salário médio ${BRL(e.salario)} · pró-labore ${BRL(e.prolabore)}</p>
  <p class="sub">Consumo por cliente: ${itensTxt}</p>
  <div class="kpisPrint">
@@ -1266,7 +1274,7 @@ for(const[a,b]of pares){$(a).addEventListener('input',()=>{$(b).value=$(a).value
 $(b).addEventListener('input',()=>{$(a).value=$(b).value;render()})}
 document.querySelectorAll('input,select').forEach(el=>{if(!el.closest('#itens'))el.addEventListener('input',render)});
 // Trocar a atividade carrega os itens dela (não mistura hambúrguer com transportadora).
-$('atividade').addEventListener('change',()=>{usarItensDaAtividade();atualizarRecomendado();negocioAtual='Simulação atual';notas=[];seqNF=1;render();
+$('atividade').addEventListener('change',()=>{usarItensDaAtividade();atualizarRecomendado();negocioAtual='Simulação atual';notas=[];seqNF=1;const md=$('modeloDetalhe'),mdr=$('modeloDetalheResultado');if(md)md.innerHTML='';if(mdr)mdr.innerHTML='';render();
 $('msg').textContent='Atividade trocada: itens, ticket, compras e valor recomendado da região recalculados.'});
 $('cidadeRef').addEventListener('change',()=>{const c=REGIAO_REF[$('cidadeRef').value];
 if(c&&c.uf)$('uf').value=c.uf;atualizarRecomendado();render()});
@@ -1280,7 +1288,7 @@ el.addEventListener('input',()=>{const st=$('recStatus');if(st){st.style.display
 clearTimeout(recTimer);recTimer=setTimeout(usarRecomendado,800)});
 el.addEventListener('change',()=>{clearTimeout(recTimer);usarRecomendado()})});
 // Editar compras na mão recalibra a proporção; depois o custo dos itens continua mandando.
-$('compras').addEventListener('input',()=>{if($('modoItens').checked)calibrarComprasItens(+$('compras').value||0)});
+$('compras').addEventListener('input',()=>{if($('modoItens').checked){calibrarComprasItens(+$('compras').value||0);render()}});
 $('addItem').onclick=()=>{itens.push({nome:'Novo item',qtd:1,preco:10,custo:0});$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();render()};
 $('presetItens').onclick=()=>{usarItensDaAtividade();atualizarRecomendado();render()};
 $('emitirNota').onclick=()=>emitir(1);
@@ -1305,12 +1313,12 @@ const linhas=[['Secao','Item','Valor'],
 ['Instrucoes','Preencha os valores e confira na planilha Excel completa','']];
 const csv='\ufeff'+linhas.map(l=>l.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-a.download='simulacao-empresa-impostos-lucro.csv';a.click();$('msg').textContent='CSV baixado. Para abas e formulas, baixe a planilha Excel.'};
+a.download='simulacao-empresa-impostos-lucro.csv';a.click();$('msg').textContent='CSV baixado. Para abas e fórmulas, baixe a planilha Excel.';const cm=$('csvMsg');if(cm)cm.textContent='✓ CSV baixado.'};
 $('salvar').onclick=()=>{localStorage.setItem('calcImpostos',JSON.stringify(entradas()));$('msg').textContent='Simulação salva neste aparelho.'};
-$('compartilhar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+btoa(unescape(encodeURIComponent(JSON.stringify(entradas()))));
+$('compartilhar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+btoa(unescape(encodeURIComponent(JSON.stringify(entradas()))))+'#resultado';
 try{await navigator.clipboard.writeText(u);$('msg').textContent='Link copiado com os números.'}catch(_){$('msg').textContent=u}};
 $('exportar').onclick=()=>{const{e,r,x}=window._ultimo;
-const txt=`Calculadora de Impostos — simulação\nAtividade: ${e.atividade} (${e.uf})\nClientes/dia: ${e.clientes} · dias: ${e.dias} · ticket: ${BRL2(e.ticket)}\nConsumo por cliente: ${itens.map(i=>i.nome+' x'+i.qtd+' '+BRL2(i.qtd*i.preco)).join(' + ')} = ${BRL2(somaItens(itens))}\nFaturamento/mês: ${BRL(r.fat)} · nota: ${BRL(r.nota)}\nRegime: ${x.nome} — ${BRL(x.total)}/mês (R$ ${x.taxa100.toFixed(2)} a cada R$ 100, ${BRL2(x.porCliente)}/cliente)\nGuardar por dia: ${BRL2(x.reservaDia)}\nComparativo: ${r.regimes.map(y=>y.nome+' '+BRL(y.total)).join(' · ')}\nEstimativa — consulte um contador.`;
+const txt=`Calculadora de Impostos — simulação\nAtividade: ${e.atividade} (${e.uf})\nClientes/dia: ${e.clientes} · dias: ${e.dias} · ticket: ${BRL2(e.ticket)}\nConsumo por cliente: ${itens.map(i=>i.nome+' x'+i.qtd+' '+BRL2(i.qtd*i.preco)).join(' + ')} = ${BRL2(somaItens(itens))}\nFaturamento/mês: ${BRL(r.fat)} · nota: ${BRL(r.nota)}\nRegime: ${x.nome} — ${BRL(x.total)}/mês (R$ ${x.taxa100.toFixed(2).replace('.',',')} a cada R$ 100, ${BRL2(x.porCliente)}/cliente)\nGuardar por dia: ${BRL2(x.reservaDia)}\nComparativo: ${r.regimes.map(y=>y.nome+' '+BRL(y.total)).join(' · ')}\nEstimativa — consulte um contador.`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='simulacao-impostos.txt';a.click()};
 const q=new URLSearchParams(location.search).get('s');
 if(q){try{aplicar(JSON.parse(decodeURIComponent(escape(atob(q)))))}catch(_){}}
@@ -1339,7 +1347,7 @@ if(A&&typeof MODELOS!=='undefined'){const opts=MODELOS.map((m,i)=>`<option value
  <tr><td><b>Lucro</b></td><td><b>${BRL(a.x.sobra)}</b></td><td><b>${BRL(b.x.sobra)}</b></td></tr></table>`};
  A.onchange=B.onchange=cmp;cmp()}
 function listarEmpresas(){const lista=JSON.parse(localStorage.getItem('calcEmpresas')||'[]');const box=document.getElementById('empresasSalvas');
- box.innerHTML=lista.length?'<p class="mut">Empresas salvas:</p>'+lista.map((e,i)=>`<p><button type="button" class="btn sec" data-abrir="${i}">${e.nome}</button> <button type="button" class="btn" data-apagar="${i}">Apagar</button></p>`).join(''):'';
+ box.innerHTML=lista.length?'<p class="mut">Empresas salvas:</p>'+lista.map((e,i)=>`<p><button type="button" class="btn sec" data-abrir="${i}">${esc(e.nome)}</button> <button type="button" class="btn" data-apagar="${i}">Apagar</button></p>`).join(''):'';
  box.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>{const e=lista[+b.dataset.abrir];negocioAtual=e.nome;aplicar(e.dados);render();if(window.irTela)irTela('resultado')});
  box.querySelectorAll('[data-apagar]').forEach(b=>b.onclick=()=>{lista.splice(+b.dataset.apagar,1);localStorage.setItem('calcEmpresas',JSON.stringify(lista));listarEmpresas()})}
 const se=document.getElementById('salvarEmpresa');
@@ -1351,9 +1359,9 @@ const lg=document.getElementById('logoPdf');
 if(lg)lg.onchange=()=>{const f=lg.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{window._logo=rd.result;try{localStorage.setItem('calcLogo',rd.result)}catch(_){}document.getElementById('msg').textContent='Logo pronta para o PDF.'};rd.readAsDataURL(f)};
 let passo=1;const passos=['Passo 1 de 4: escolha um exemplo ou monte do zero.','Passo 2 de 4: ajuste clientes, consumo, funcionários e compras na tela Operação.','Passo 3 de 4: toque no regime tributário e veja lucro e pizza no Resultado.','Passo 4 de 4: emita a nota simulada e baixe o PDF só deste negócio.'];
 const telasAssist=['inicio','operacao','resultado','nota'];
-const af=document.getElementById('assistFechar');if(af)af.onclick=()=>{document.getElementById('assistenteWrap').style.display='none'};
+const af=document.getElementById('assistFechar');if(af)af.onclick=()=>{const wrap=document.getElementById('assistenteWrap');wrap.dataset.fechado='1';wrap.style.display='none'};
 const an=document.getElementById('assistNext');
-if(an)an.onclick=()=>{passo=passo%4+1;document.getElementById('assistTxt').textContent=passos[passo-1];
+if(an)an.onclick=()=>{const atualAssist=telasAssist.indexOf((location.hash||'#inicio').replace('#',''));if(atualAssist>=0)passo=atualAssist+1;passo=passo%4+1;document.getElementById('assistTxt').textContent=passos[passo-1];
  document.getElementById('assistBar').style.width=(passo*25)+'%';if(window.irTela)irTela(telasAssist[passo-1])};
 })();
 </script>
@@ -1422,10 +1430,14 @@ $('importarCSV').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;con
 const linhas=txt.split(/\r?\n/).filter(l=>l.trim());if(!linhas.length)return;
 const sep=linhas[0].includes(';')?';':',',num=v=>{v=String(v||'').replace(/R\$|\s/g,'');if(v.includes(',')&&v.includes('.'))v=v.replaceAll('.','').replace(',','.');else v=v.replace(',','.');return parseFloat(v)||0};
 const mapa={clientes:'clientes',dias:'dias',ticket:'ticket',compras:'compras',funcionarios:'func',func:'func',salario:'salario',prolabore:'prolabore',fixos:'fixos',aluguel:null,nota:'nota',icms:'icms',iss:'iss',margem:'margem'};
-let aplicados=0;const aplicarCampo=(k,v)=>{const id=mapa[k.trim().toLowerCase()];if(id&&$(id)){$(id).value=num(v);aplicados++}};
-const cab=linhas[0].split(sep).map(s=>s.trim().toLowerCase());
-if(cab.some(c=>mapa[c])&&linhas[1]){const vals=linhas[1].split(sep);cab.forEach((c,i)=>aplicarCampo(c,vals[i]))}
+let aplicados=0,ticketImportado=false;const aplicarCampo=(k,v)=>{const id=mapa[k.trim().toLowerCase()];if(id&&$(id)){$(id).value=num(v);aplicados++;if(id==='ticket')ticketImportado=true}};
+const cab=linhas[0].split(sep).map(s=>s.trim().toLowerCase().replaceAll('"',''));
+const mapaItem={'clientes por dia':'clientes','dias abertos no mes':'dias','ticket medio':'ticket','compras do mes':'compras','quantidade':'func','salario medio':'salario','pro-labore':'prolabore','operacao total':'fixos'};
+if(cab.includes('item')&&cab.includes('valor')){const ii=cab.indexOf('item'),iv=cab.indexOf('valor');
+ linhas.slice(1).forEach(l=>{const cols=l.split(sep).map(s=>s.trim().replace(/^"|"$/g,''));const campo=mapaItem[(cols[ii]||'').toLowerCase()];if(campo)aplicarCampo(campo,cols[iv])})}
+else if(cab.some(c=>mapa[c])&&linhas[1]){const vals=linhas[1].split(sep);cab.forEach((c,i)=>aplicarCampo(c,vals[i]))}
 else linhas.forEach(l=>{const[a,b]=l.split(sep);if(a&&b!==undefined)aplicarCampo(a,b)});
+if(ticketImportado){$('modoManual').checked=true;$('modoItens').checked=false}
 for(const[a,b]of pares)if($(a)&&$(b))$(a).value=$(b).value;
 if(typeof calibrarComprasItens==='function')calibrarComprasItens(+$('compras').value||0);
 negocioAtual='Importado de '+f.name;render();atualizarPlus();
@@ -1522,6 +1534,12 @@ function atual(){const h=(location.hash||'#inicio').replace('#','');return telas
 window.irTela=function(tela){if(location.hash==='#'+tela)mostrar();else location.hash=tela};
 function mostrar(){const tela=atual();
  document.querySelectorAll('[data-tela]').forEach(el=>el.classList.toggle('oculta',el.dataset.tela!==tela));
+ const aw=document.getElementById('assistenteWrap');
+ if(aw){const fluxo={inicio:1,operacao:2,resultado:3,nota:4};const passoAtual=fluxo[tela];
+  aw.style.display=(!aw.dataset.fechado&&passoAtual)?'':'none';
+  if(passoAtual){const textos=['Passo 1 de 4: escolha um exemplo no Início ou monte do zero.','Passo 2 de 4: ajuste clientes, consumo, funcionários e compras na tela Operação.','Passo 3 de 4: toque no regime tributário e veja lucro e pizza no Resultado.','Passo 4 de 4: emita a nota simulada e baixe o PDF só deste negócio.'];
+   const at=document.getElementById('assistTxt'),ab=document.getElementById('assistBar');
+   if(at)at.textContent=textos[passoAtual-1];if(ab)ab.style.width=(passoAtual*25)+'%'}}
  document.querySelector('.hero').style.display=tela==='inicio'?'':'none';
  const rf=document.getElementById('resumoFixo');if(rf)rf.style.display=(tela==='inicio'||tela==='aprenda')?'none':'';
  document.querySelectorAll('.navTelas button').forEach(b=>b.classList.toggle('ativa',b.dataset.ir===tela));
@@ -1529,6 +1547,16 @@ function mostrar(){const tela=atual();
  tt.innerHTML='<h2>'+telas[tela][0]+'</h2><p>'+telas[tela][1]+'</p>'+(tela!=='inicio'?'<a class="voltarInicio" href="#inicio">← Voltar e escolher outro negócio</a>':'<p><button class="btn" onclick="irTela(\'operacao\')">✏️ Montar do zero</button> <button class="btn sec" onclick="irTela(\'aprenda\')">🎓 Aprender antes</button></p>');
  window.scrollTo({top:0,behavior:'instant'})}
 document.querySelectorAll('.navTelas button[data-ir]').forEach(b=>b.onclick=()=>irTela(b.dataset.ir));
+// Comparar 2 negócios: lista completa (modelos entram em scripts depois do comparador)
+(function(){const A=document.getElementById('compA'),B=document.getElementById('compB');
+if(!A||!B||typeof MODELOS==='undefined'||typeof modeloResumo==='undefined')return;
+const va=A.value,vb=B.value,opts=MODELOS.map((m,i)=>'<option value="'+i+'">'+m.nome.replace(/^[^A-Za-zÀ-ÿ]+/,'')+'</option>').join('');
+A.innerHTML=opts;B.innerHTML=opts;A.value=MODELOS[+va]?va:0;B.value=MODELOS[+vb]?vb:Math.min(11,MODELOS.length-1);
+const cmp=()=>{const a=modeloResumo(MODELOS[+A.value]),b=modeloResumo(MODELOS[+B.value]);
+document.getElementById('compBox').innerHTML='<table><tr><th></th><th>'+MODELOS[+A.value].nome+'</th><th>'+MODELOS[+B.value].nome+'</th></tr>'+
+'<tr><td>Faturamento</td><td>'+BRL(a.r.fat)+'</td><td>'+BRL(b.r.fat)+'</td></tr><tr><td>Imposto</td><td>'+BRL(a.x.total)+'</td><td>'+BRL(b.x.total)+'</td></tr>'+
+'<tr><td><b>Lucro</b></td><td><b>'+BRL(a.x.sobra)+'</b></td><td><b>'+BRL(b.x.sobra)+'</b></td></tr></table>'};
+A.onchange=B.onchange=cmp;cmp()})();
 window.addEventListener('hashchange',mostrar);mostrar();
 })();
 </script>
