@@ -103,6 +103,20 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 <p class="mut">Regra do vídeo: precifique já contando o imposto e reserve durante o mês a guia do mês seguinte. Vencimentos variam por tributo e estado.</p></div>
 <div class="card"><h2>🔮 Cenário reforma 2027 — CBS/IBS</h2><div id="reforma"></div>
 <p class="mut">Simulação separada: CBS 10,4% + IBS 0,1% em 2027 sobre a nota, menos crédito das compras com nota.</p></div>
+<div class="card" id="ferramentas"><h2>🧰 Ferramentas da empresa</h2>
+<p class="mut">Tudo usando os números acima e o regime escolhido.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:10px">
+<div><label>Lucro desejado % do faturamento</label><input type="number" id="lucroDesejado" value="15" min="0" max="80"></div>
+<div><label>Salário do novo funcionário R$</label><input type="number" id="novoSalario" value="2200" min="0"></div>
+<div><label>Vale/benefícios por funcionário R$</label><input type="number" id="beneficios" value="400" min="0"></div>
+<div><label>% das vendas por delivery</label><input type="number" id="pctDelivery" value="30" min="0" max="100"></div>
+<div><label>Taxa do aplicativo delivery %</label><input type="number" id="taxaApp" value="23" min="0" max="60"></div>
+<div><label>Custo extra delivery por pedido R$</label><input type="number" id="custoDelivery" value="3" min="0" step="0.01"></div></div>
+<label>Sazonalidade do ano — fator de cada mês (1 = mês normal)</label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px" id="sazonal"></div>
+<div id="extras"></div>
+<p><button class="btn" id="relatorioContador">📄 Gerar relatório para o contador (PDF)</button></p>
+<div id="relatorio" class="nf" style="display:none"></div></div>
 <div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
 </section></main>
 <script id="core">
@@ -268,7 +282,58 @@ $('reserva').innerHTML=`<div class="kpis"><div class="kpi alt"><span>Guardar por
 <div class="kpi"><span>Por cliente</span><b>${BRL2(x.porCliente)}</b><span>já embutir no preço</span></div></div>
 <p class="mut">Vendeu hoje, já separa ${BRL2(x.reservaDia)}. A guia não vira surpresa.</p>`;
 $('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto <b>${BRL(r.reforma.debito)}</b>, menos crédito das compras com nota <b>${BRL(r.reforma.credito)}</b> = <b>${BRL(r.reforma.liquido)}/mês</b> (R$ ${r.fat?(r.reforma.liquido/r.fat*100).toFixed(2).replace('.',','):0} a cada R$ 100, só essa parte).</p>`;
-window._ultimo={e,r,x};renderNF()}
+window._ultimo={e,r,x};renderNF();renderExtras()}
+
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+$('sazonal').innerHTML=MESES.map((m,i)=>`<label style="margin:0;font-size:11px">${m}<input type="number" id="saz${i}" value="${[0.85,0.9,1,1,1.05,1.05,1,1,1,1.05,1.15,1.25][i]}" step="0.05" min="0"></label>`).join('');
+function busca(fn,alvo,lo,hi){for(let i=0;i<50;i++){const m=(lo+hi)/2;if(fn(m)<alvo)lo=m;else hi=m}return hi}
+function renderExtras(){const{e,r,x}=window._ultimo;const clone=o=>calcular(Object.assign({},e,o)).regimes[sel];
+const be=Math.ceil(busca(c=>clone({clientes:c}).sobra,0,0,20000));
+const ld=(+$('lucroDesejado').value||0)/100;
+const fatorPreco=busca(f=>{const y=clone({ticket:e.ticket*f});return y.sobra-Math.max(1,e.clientes*e.dias*e.ticket*f)*ld},0,0.1,5);
+const encRate=x.nome==='Simples Nacional'&&r.anexo!=='IV'?0.08:x.nome==='MEI'?0.08:0.31;
+const custoFunc=(+$('novoSalario').value||0)*(1+encRate)+(+$('beneficios').value||0);
+const margemCliente=e.ticket-custoItens(itens)-x.porCliente;
+const clientesExtra=margemCliente>0?Math.ceil(custoFunc/(margemCliente*e.dias)):0;
+const ICMS_UF={SP:12,RS:17,SC:17,PR:19.5,MG:18,RJ:20,BA:20.5,GO:19};
+const cidades=Object.entries(ICMS_UF).map(([uf,ic])=>({uf,ic,total:clone({uf,icms:ic}).total})).sort((a,b)=>a.total-b.total);
+const ano=MESES.map((m,i)=>{const f=+$('saz'+i).value||0,y=clone({clientes:e.clientes*f});
+return{m,f,fat:e.clientes*f*e.dias*e.ticket,trib:y.total,sobra:y.sobra}});
+const anoTot=ano.reduce((a,y)=>({fat:a.fat+y.fat,trib:a.trib+y.trib,sobra:a.sobra+y.sobra}),{fat:0,trib:0,sobra:0});
+const fatAno=r.fat*12,limMEI=81000,limSimples=4800000;
+const alerta=fatAno>limSimples?'🚨 Acima do limite do Simples (R$ 4,8 mi/ano): sairia do regime.'
+:fatAno>limMEI?`⚠️ Acima do MEI (${BRL(fatAno)}/ano > ${BRL(limMEI)}). No Simples faltam ${BRL(limSimples-fatAno)} para o teto; no ritmo atual estoura em ${fatAno?Math.floor(limSimples/(fatAno/12)):'—'} meses.`
+:`✅ Dentro do MEI por enquanto: faltam ${BRL(limMEI-fatAno)}/ano para o limite.`;
+const pd=(+$('pctDelivery').value||0)/100,taxa=(+$('taxaApp').value||0)/100,cd=+$('custoDelivery').value||0;
+const pedidos=e.clientes*e.dias,pedDel=pedidos*pd;
+const lucroSalao=margemCliente, lucroDel=margemCliente-e.ticket*taxa-cd;
+$('extras').innerHTML=`
+<h3>1) Ponto de equilíbrio</h3><p>Precisa de <b>${be} clientes/dia</b> para empatar no ${x.nome} (hoje: ${e.clientes}). ${e.clientes>=be?'Você está acima: sobra estimada '+BRL(x.sobra)+'/mês.':'Faltam '+(be-e.clientes)+' clientes/dia.'}</p>
+<h3>2) Preço certo para o lucro desejado</h3><p>Para lucrar <b>${(ld*100).toFixed(0)}%</b> do faturamento, o ticket médio precisa ser <b>${BRL2(e.ticket*fatorPreco)}</b> (hoje ${BRL2(e.ticket)}, ajuste de ${((fatorPreco-1)*100).toFixed(1).replace('.',',')}%).</p>
+<h3>3) Contratar funcionário: custo real</h3><p>Salário ${BRL(+$('novoSalario').value||0)} custa <b>${BRL(custoFunc)}/mês</b> com encargos estimados (${(encRate*100).toFixed(0)}%) + benefícios. Precisa de <b>${clientesExtra} clientes/dia a mais</b> para pagar esse funcionário.</p>
+<h3>4) Comparar estados (ICMS/ISS)</h3><table><tr><th>Estado</th><th>ICMS ref.</th><th>Imposto/mês no ${x.nome}</th></tr>
+${cidades.map(c=>`<tr><td>${c.uf}${c.uf===e.uf?' (atual)':''}</td><td>${String(c.ic).replace('.',',')}%</td><td>${BRL(c.total)}</td></tr>`).join('')}</table>
+<p class="mut">Alíquotas de referência editáveis no campo ICMS; regra real varia por produto, benefício e cidade (ISS).</p>
+<h3>5) Ano mês a mês</h3><div class="extrato"><table><tr><th>Mês</th><th>Fator</th><th>Faturamento</th><th>Imposto</th><th>Sobra</th></tr>
+${ano.map(y=>`<tr><td>${y.m}</td><td>${y.f}</td><td>${BRL(y.fat)}</td><td>${BRL(y.trib)}</td><td>${BRL(y.sobra)}</td></tr>`).join('')}
+<tr><td><b>Ano</b></td><td></td><td><b>${BRL(anoTot.fat)}</b></td><td><b>${BRL(anoTot.trib)}</b></td><td><b>${BRL(anoTot.sobra)}</b></td></tr></table></div>
+<h3>6) Alerta de limite MEI/Simples</h3><p>${alerta}</p>
+<h3>7) Delivery × salão</h3><p>Salão: margem de <b>${BRL2(lucroSalao)}/cliente</b> após custo e imposto. Delivery: <b>${BRL2(lucroDel)}/pedido</b> depois da taxa do app (${(taxa*100).toFixed(0)}%) e custo extra. Com ${Math.round(pedDel)} pedidos delivery/mês, a taxa do app leva <b>${BRL(pedDel*e.ticket*taxa)}/mês</b>.</p>
+<h3>8) Relatório para o contador</h3><p class="mut">Botão abaixo gera o resumo completo para imprimir/salvar em PDF e mandar ao contador.</p>`;
+window._extras={be,fatorPreco,custoFunc,clientesExtra,anoTot,alerta}}
+$('relatorioContador').onclick=()=>{const{e,r,x}=window._ultimo,ex=window._extras,tot=totaisNF();
+const el=$('relatorio');el.style.display='block';
+el.innerHTML=`<h3>Relatório para o contador — simulação ${new Date().toLocaleDateString('pt-BR')}</h3>
+<p>Atividade ${e.atividade} (${e.uf}) · ${e.clientes} clientes/dia × ${e.dias} dias · ticket ${BRL2(e.ticket)} · nota ${e.nota}%<br>
+Consumo por cliente: ${itens.map(i=>esc(i.nome)+' x'+i.qtd+' '+BRL2(i.qtd*i.preco)).join(' + ')} = ${BRL2(somaItens(itens))}<br>
+Faturamento ${BRL(r.fat)}/mês · nota emitida ${BRL(r.nota)}/mês · funcionários ${e.func} · compras ${BRL(e.compras)}/mês</p>
+<table><tr><th>Regime</th><th>Imposto/mês</th><th>A cada R$100</th><th>Sobra/mês</th></tr>
+${r.regimes.map(y=>`<tr><td>${y.nome}</td><td>${BRL(y.total)}</td><td>R$ ${y.taxa100.toFixed(2).replace('.',',')}</td><td>${BRL(y.sobra)}</td></tr>`).join('')}</table>
+<p>Regime escolhido: <b>${x.nome}</b> · guardar ${BRL2(x.reservaDia)}/dia para guias · ponto de equilíbrio ${ex.be} clientes/dia<br>
+Notas simuladas emitidas no painel: ${tot.qtd} · faturado ${BRL(tot.total)} · imposto a recolher ${BRL(tot.trib+tot.enc)}<br>
+Ano com sazonalidade: faturamento ${BRL(ex.anoTot.fat)} · imposto ${BRL(ex.anoTot.trib)} · sobra ${BRL(ex.anoTot.sobra)}<br>
+${ex.alerta}</p><p class="mut">Estimativa para planejamento, sem validade fiscal. Confirmar CNAE, benefícios e créditos reais.</p>`;
+el.scrollIntoView({behavior:'smooth'});setTimeout(()=>window.print(),400)};
 for(const[a,b]of pares){$(a).addEventListener('input',()=>{$(b).value=$(a).value;render()});
 $(b).addEventListener('input',()=>{$(a).value=$(b).value;render()})}
 document.querySelectorAll('input,select').forEach(el=>{if(!el.closest('#itens'))el.addEventListener('input',render)});
