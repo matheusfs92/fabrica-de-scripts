@@ -410,6 +410,36 @@ html[data-tema=escuro] .kpi span,html[data-tema=claro] .kpi span{color:#fff}
 <div id="notaAtual"></div><div id="extratoNF"></div>
 <p><button class="btn sec" id="baixarExtrato">Baixar extrato texto</button>
 <button class="btn sec" onclick="imprimirRelatorio('extrato')">Baixar extrato PDF / imprimir</button></p></div>
+<div class="card" id="ondeContratar"><h2>Onde contratar emissão de notas fiscais de verdade</h2>
+<p class="mut">Guia rápido, sem link de afiliado. Preços pesquisados em dezembro de 2026 — <b>confira sempre no site oficial antes de contratar</b>, porque plano e regra mudam.</p>
+<h3>1. Serviço (NFS-e) — comece pelo grátis</h3>
+<ul>
+<li><b>MEI e Simples Nacional:</b> Emissor Nacional da NFS-e, gratuito, com conta gov.br prata/ouro (MEI sem certificado). <a href="https://www.nfse.gov.br/EmissorNacional" target="_blank" rel="noopener">nfse.gov.br/EmissorNacional</a> · portal: <a href="https://www.gov.br/nfse/pt-br" target="_blank" rel="noopener">gov.br/nfse</a></li>
+<li><b>Prefeitura:</b> muitas cidades migraram pro padrão nacional; se a tua ainda tem emissor próprio, ele fica no site da prefeitura (busca “NFS-e + nome da cidade”). Inscrição municipal costuma ser exigida.</li>
+</ul>
+<h3>2. Produto (NF-e/NFC-e) — SEFAZ do estado</h3>
+<ul>
+<li><b>Emissor gratuito do Sebrae</b> (NF-e e CT-e na nuvem, precisa certificado A1/A3 e credenciamento na SEFAZ): <a href="https://emissornfe.sebrae.com.br" target="_blank" rel="noopener">emissornfe.sebrae.com.br</a></li>
+<li><b>Nota Fiscal Fácil (NFF)</b> e <b>nota avulsa</b>: app/portal da SEFAZ do teu estado, conforme perfil (MEI, produtor rural, transportador autônomo). No RS, MEI emite pelo Portal MEI da SEFAZ-RS. Confira no site da SEFAZ da tua UF.</li>
+<li>Portal nacional NF-e (consulta/orientação): <a href="https://www.nfe.fazenda.gov.br/portal/principal.aspx" target="_blank" rel="noopener">nfe.fazenda.gov.br</a></li>
+</ul>
+<h3>3. Sistemas pagos (exemplos, preço de entrada pesquisado)</h3>
+<ul>
+<li><b>Bling</b> — ERP com nota, estoque e vendas: a partir de <b>R$ 60/mês</b> (Cobalto). <a href="https://www.bling.com.br/planos-e-precos" target="_blank" rel="noopener">bling.com.br/planos-e-precos</a></li>
+<li><b>Conta Azul</b> — nota + financeiro: a partir de <b>R$ 179,90/mês</b> no plano anual. <a href="https://contaazul.com/planos/" target="_blank" rel="noopener">contaazul.com/planos</a></li>
+<li><b>eNotas</b> — nota automática venda online: <b>R$ 137/mês</b> (Basic, 60 notas) ou R$ 1.227/ano. <a href="https://enotas.com.br/" target="_blank" rel="noopener">enotas.com.br</a></li>
+<li><b>NFE.io</b> — API/automação: <b>R$ 190/mês</b> (Base, até 250 notas). <a href="https://nfe.io/" target="_blank" rel="noopener">nfe.io</a></li>
+<li><b>Focus NFe</b> — API NF-e/NFS-e/NFC-e/CT-e/MDF-e: <b>R$ 94,90/mês</b> (Solo, 100 documentos, +R$ 0,11 extra). <a href="https://focusnfe.com.br/precos/" target="_blank" rel="noopener">focusnfe.com.br/precos</a></li>
+</ul>
+<h3>4. Transportadora (CT-e/MDF-e)</h3>
+<ul><li>Grátis: emissor CT-e do Sebrae (acima) ou NFF para transportador autônomo. Pago/integrado: Focus NFe e ERPs de transporte. Portal CT-e: <a href="https://www.cte.fazenda.gov.br/portal/principal.aspx" target="_blank" rel="noopener">cte.fazenda.gov.br</a>. Precisa RNTRC/ANTT, inscrição estadual e certificado.</li></ul>
+<h3>5. Certificado digital e contador</h3>
+<ul>
+<li><b>Certificado e-CNPJ A1</b> (arquivo, 1 ano): faixa pesquisada <b>R$ 140 a R$ 250</b> em certificadoras ICP-Brasil (Certisign, Soluti, Valid, Safeweb). MEI de serviço no Emissor Nacional não precisa.</li>
+<li><b>Contador:</b> quem configura regime, CNAE, inscrição estadual/municipal, credenciamento SEFAZ/prefeitura e confere imposto. Peça orçamento em 2–3 escritórios da tua cidade e confirme se emissão de nota entra no mensal.</li>
+</ul>
+<div class="aviso"><b>Alerta:</b> nunca pague “taxa” pra site que imita gov.br/SEFAZ. Emissor oficial é gratuito; confira o endereço antes de digitar senha ou certificado.</div>
+</div>
 <div class="card"><h2>🛒 Compras: imposto embutido e crédito</h2><div id="comprasBox"></div></div>
 <div class="card"><h2>🗓️ Reserva para as guias</h2><div id="reserva"></div>
 <p class="mut">Regra do vídeo: precifique já contando o imposto e reserve durante o mês a guia do mês seguinte. Vencimentos variam por tributo e estado.</p></div>
@@ -1264,7 +1294,7 @@ document.querySelectorAll('#entradas > .card').forEach(c=>marcar(c,c.id==='trans
 document.querySelectorAll('main.grid > section:last-child > .card').forEach(c=>{
  const h=(c.querySelector('h2')||{}).textContent||'';
  let tela='resultado';
- if(c.id==='painelNF')tela='nota';
+ if(c.id==='painelNF'||c.id==='ondeContratar')tela='nota';
  else if(['ferramentas','mais','varredura','novasIdeias','plusIdeias','uberBox'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
  marcar(c,tela)});
 const main=document.querySelector('main.grid');if(main)main.classList.add('telaUnica');
