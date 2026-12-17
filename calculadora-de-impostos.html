@@ -38,6 +38,11 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 .modelo{border:2px solid #d7e3f2;border-radius:15px;padding:14px;background:transparent;color:inherit;text-align:left;cursor:pointer}
 .modelo:hover{border-color:var(--teal);box-shadow:0 0 0 3px #0ea5a433}.modelo b{display:block;font-size:16px;margin-bottom:6px}
 .modelo span{display:block;font-size:13px;margin:3px 0}.tabela-wrap{overflow-x:auto}.tabela-wrap table{min-width:1080px}
+.pizza-wrap{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center}@media(max-width:640px){.pizza-wrap{grid-template-columns:1fr;justify-items:center}}
+.pizza{width:230px;height:230px;border-radius:50%;box-shadow:0 10px 28px #0b3d9126;position:relative}
+.pizza:after{content:attr(data-centro);position:absolute;inset:62px;background:var(--pizza-centro,#fff);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:10px;font-size:14px}
+@media(prefers-color-scheme:dark){.pizza{--pizza-centro:#141e30}}
+.legenda-pizza{width:100%}.legenda-pizza td:first-child{white-space:nowrap}.ponto{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 @media(max-width:560px){.item{grid-template-columns:1fr 54px 74px 74px 32px}}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-template-columns:1fr}}
 </style></head><body>
@@ -54,10 +59,10 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <p class="mut">Planilha com abas Instruções, Resumo, Vendas, Compras, Funcionários, Custos fixos, Impostos e Exemplos: cores, campos amarelos para digitar e fórmulas automáticas. Abre no Excel e no Google Planilhas.</p>
 <div class="modelos" id="modelosBotoes"></div>
 <div id="modeloDetalhe"></div>
-<details><summary>Ver tabela comparando os 10 exemplos</summary>
+<details><summary>Ver tabela comparando os 11 exemplos</summary>
 <p class="mut">*Operação = aluguel + contas + contador + cartão/delivery/marketing + outros fixos. Imposto inclui tributos e encargos da folha no regime indicado. Lucro é depois de compras, equipe, pró-labore, operação e imposto.</p>
 <div class="tabela-wrap" id="modelosTabela"></div></details>
-<p class="mut">Referências usadas nas faixas (consulta em 17/12/2026): <a href="https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia" target="_blank" rel="noopener">Sebrae PR — CMV de restaurante</a> · <a href="https://blog-parceiros.ifood.com.br/ticket-medio/" target="_blank" rel="noopener">iFood/Abrasel — ticket médio</a> · <a href="https://apogeu.tech/blog/margem-de-lucro-de-supermercado" target="_blank" rel="noopener">IBGE/ABRAS via Apogeu — mercado</a> · <a href="https://linqui.app/blog/margem-de-lucro-como-calcular" target="_blank" rel="noopener">IBGE via Linqui — roupas e varejo</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/ad3172da8bf1c86b74e4f4cae8c42608/%24File/31695.pdf" target="_blank" rel="noopener">Sebrae — custos em beleza</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/435e804612f22b9358a1ef7971836408/$File/6045.pdf" target="_blank" rel="noopener">Sebrae/Propan — padaria</a> · <a href="https://www.mercadopago.com.br/blog/vender-online-quanto-custa-operar-um-dropshipping" target="_blank" rel="noopener">Mercado Pago — custos online</a> · <a href="https://agathosagencia.com.br/quanto-lucra-uma-oficina-mecanica/" target="_blank" rel="noopener">Agathos — oficina</a>. Cidade, ponto, mix e regime mudam tudo: ajuste os campos.</p>
+<p class="mut">Referências usadas nas faixas (consulta em 17/12/2026): <a href="https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia" target="_blank" rel="noopener">Sebrae PR — CMV de restaurante</a> · <a href="https://blog-parceiros.ifood.com.br/ticket-medio/" target="_blank" rel="noopener">iFood/Abrasel — ticket médio</a> · <a href="https://apogeu.tech/blog/margem-de-lucro-de-supermercado" target="_blank" rel="noopener">IBGE/ABRAS via Apogeu — mercado</a> · <a href="https://linqui.app/blog/margem-de-lucro-como-calcular" target="_blank" rel="noopener">IBGE via Linqui — roupas e varejo</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/ad3172da8bf1c86b74e4f4cae8c42608/%24File/31695.pdf" target="_blank" rel="noopener">Sebrae — custos em beleza</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/435e804612f22b9358a1ef7971836408/$File/6045.pdf" target="_blank" rel="noopener">Sebrae/Propan — padaria</a> · <a href="https://www.mercadopago.com.br/blog/vender-online-quanto-custa-operar-um-dropshipping" target="_blank" rel="noopener">Mercado Pago — custos online</a> · <a href="https://agathosagencia.com.br/quanto-lucra-uma-oficina-mecanica/" target="_blank" rel="noopener">Agathos — oficina</a> · <a href="https://www.kubocontabilidade.com.br/especialidades/contabilidade-para-transportadoras/" target="_blank" rel="noopener">Kubo — transportadoras, diesel e créditos</a> · <a href="https://brudam.com.br/impostos-sobre-frete/" target="_blank" rel="noopener">Brudam — impostos sobre frete/CT-e</a> · <a href="https://blog.caminhoesecarretas.com.br/2026/06/custo-operacional-caminhao/" target="_blank" rel="noopener">Caminhões e Carretas — custo por km</a>. Cidade, ponto, mix e regime mudam tudo: ajuste os campos.</p>
 </div></section>
 <main class="wrap grid"><section id="entradas">
 <div class="card"><h2>🏪 A operação</h2><p class="mut">Mexa nos controles: tudo recalcula ao vivo.</p>
@@ -65,7 +70,7 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <option value="restaurante">Restaurante / hamburgueria / alimentação</option><option value="comercio">Comércio / loja</option>
 <option value="ecommerce">E-commerce</option><option value="industria">Indústria</option><option value="servicos">Serviços em geral</option>
 <option value="software">Software / SaaS</option><option value="consultoria">Consultoria</option><option value="saude">Saúde / clínica</option>
-<option value="construcao">Construção</option><option value="transporte">Transporte</option></select>
+<option value="construcao">Construção</option><option value="transporte">Transporte de carga fracionada / transportadora</option></select>
 <label>Estado</label><select id="uf"><option>SP</option><option>RS</option><option>SC</option><option>PR</option><option>MG</option><option>RJ</option><option>BA</option><option>GO</option><option>Outro</option></select>
 <label>Clientes por dia</label><div class="row"><input type="range" id="clientesR" min="1" max="1000" value="120"><input type="number" id="clientes" value="120" min="0"></div>
 <label>Dias abertos no mês</label><div class="row"><input type="range" id="diasR" min="1" max="31" value="26"><input type="number" id="dias" value="26" min="1" max="31"></div>
@@ -83,6 +88,31 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <label>% de bebidas/produtos monofásicos</label><div class="row"><input type="range" id="monoR" min="0" max="80" value="15"><input type="number" id="mono" value="15" min="0" max="100"></div>
 <p class="mut">Monofásico: PIS/Cofins já recolhido na indústria, não recolhe de novo na venda (ex.: muitas bebidas). Só para produtos enquadrados.</p>
 <label style="font-weight:500"><input type="checkbox" id="especialSP" checked style="width:auto"> Regime especial de restaurante em SP (ICMS guia ≈ 3,2% das vendas)</label></div>
+<div class="card" id="transporteBox"><h2>🚚 Transportadora de carga fracionada</h2>
+<p class="mut">Modelo tipo coleta → galpão/transferência → entrega, como operações fracionadas B2B. <b>Estimativa editável</b>: diesel costuma ser o maior custo; ICMS interestadual geralmente 12% ou 7% conforme origem/destino, com regras e créditos por estado.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:8px">
+<div><label>Coletas + entregas por dia</label><input type="number" id="trColetas" value="900"></div>
+<div><label>CT-e emitidos por dia</label><input type="number" id="trCtes" value="450"></div>
+<div><label>Veículos na operação</label><input type="number" id="trVeiculos" value="55"></div>
+<div><label>Km rodados no mês (frota)</label><input type="number" id="trKm" value="300000"></div>
+<div><label>Diesel R$/litro</label><input type="number" id="trDieselPreco" value="6.30" step="0.01"></div>
+<div><label>Consumo médio km/litro</label><input type="number" id="trConsumo" value="3.2" step="0.1"></div>
+<div><label>Pedágio no mês R$</label><input type="number" id="trPedagio" value="90000"></div>
+<div><label>Manutenção + pneus + Arla R$/mês</label><input type="number" id="trManutencao" value="130000"></div>
+<div><label>Motoristas (qtd)</label><input type="number" id="trMotoristas" value="45"></div>
+<div><label>Salário motorista R$</label><input type="number" id="trSalMotorista" value="3700"></div>
+<div><label>Ajudantes (qtd)</label><input type="number" id="trAjudantes" value="25"></div>
+<div><label>Salário ajudante R$</label><input type="number" id="trSalAjudante" value="2400"></div>
+<div><label>Galpão/conferência/admin (qtd)</label><input type="number" id="trGalpaoQtd" value="15"></div>
+<div><label>Salário galpão/admin R$</label><input type="number" id="trSalGalpao" value="3000"></div>
+<div><label>Aluguel do galpão/CD R$/mês</label><input type="number" id="trGalpao" value="90000"></div>
+<div><label>Seguro de carga + frota R$/mês</label><input type="number" id="trSeguro" value="42000"></div>
+<div><label>Rastreamento/TMS/sistemas R$/mês</label><input type="number" id="trRastreamento" value="18000"></div>
+<div><label>Contas + contador + outros R$/mês</label><input type="number" id="trOutros" value="82000"></div>
+</div>
+<p><button type="button" class="btn" id="aplicarTransporte">Aplicar operação de transportadora</button></p>
+<div id="transporteResumo"></div>
+<p class="mut">Ao aplicar: clientes/dia viram CT-e/dia, ticket vira valor médio por CT-e, compras viram diesel + pedágio + manutenção/pneus e fixos viram galpão, seguro, rastreamento, contas e benefícios. No Lucro Real, compras com nota geram crédito de PIS/Cofins e ICMS nesta simulação; no Presumido, PIS/Cofins é cumulativo e o ICMS usa crédito presumido de 20% quando aplicável.</p></div>
 <div class="card"><h2>👥 Funcionários e custos</h2>
 <label>Número de funcionários</label><div class="row"><input type="range" id="funcR" min="0" max="200" value="12"><input type="number" id="func" value="12" min="0"></div>
 <label>Salário médio mensal R$</label><input type="number" id="salario" value="2200" min="0">
@@ -104,10 +134,13 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <section>
 <div class="card"><h2>📊 O mês da empresa</h2><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
 <div class="card"><h2>⚖️ Regimes comparados</h2><p class="mut">Toque num regime para ver o bolo dele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
+<div class="card" id="graficoPizza"><h2>🥧 Gráfico pizza — custo e lucro</h2>
+<p class="mut">Para onde vai cada real vendido no regime escolhido. Atualiza ao vivo ao mexer nos campos ou tocar num exemplo.</p>
+<div id="pizzaBox"></div></div>
 <div class="card"><h2>🍰 Para onde vai o imposto — <span id="nomeRegime"></span></h2><div id="bolo"></div>
 <p class="mut">No vídeo da hamburgueria, a folha foi a maior fatia do bolo. Aqui você vê a sua divisão.</p></div>
-<div class="card" id="painelNF"><h2>🧾 Painel de emissão de nota fiscal simulada</h2>
-<p class="mut">Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.</p>
+<div class="card" id="painelNF"><h2 id="nfTitulo">🧾 Painel de emissão de nota fiscal simulada</h2>
+<p class="mut" id="nfDescricao">Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.</p>
 <div class="aviso"><b>Simulação sem validade fiscal.</b> Não emite NF-e/NFS-e real, não envia nada para prefeitura/SEFAZ e não substitui contador.</div>
 <p><button class="btn" id="emitirNota">🧾 Emitir 1 nota</button>
 <button class="btn sec" id="emitirDia">Emitir dia inteiro</button>
@@ -180,7 +213,7 @@ const ATIV={restaurante:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},comerc
 ecommerce:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},industria:{anexo:'II',baseIR:8,baseCS:12,tipo:'icms',mei:82},
 servicos:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},software:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},
 consultoria:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},saude:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},
-construcao:{anexo:'IV',baseIR:32,baseCS:32,tipo:'iss',mei:86},transporte:{anexo:'III',baseIR:16,baseCS:12,tipo:'icms',mei:82}};
+construcao:{anexo:'IV',baseIR:32,baseCS:32,tipo:'iss',mei:86},transporte:{anexo:'III',baseIR:8,baseCS:12,tipo:'icms',mei:82}};
 function aliquotaSimples(anexo,receita12){const tab=SIMPLES[anexo];let f=tab[tab.length-1];
 for(const x of tab){if(receita12<=x[0]){f=x;break}} if(receita12<=0)return tab[0][1];
 return Math.max(0,(receita12*f[1]/100-f[2])/receita12*100)}
@@ -204,22 +237,23 @@ const aliq=aliquotaSimples(anexo,nota*12);
 const encSimples=anexo==='IV'?{INSS_patronal:salarios*.20,FGTS:salarios*.08,INSS_prolabore:e.prolabore*.20}
 :{FGTS:salarios*.08,INSS_prolabore:e.prolabore*.11};
 regimes.push(regime('Simples Nacional',{['DAS_Anexo_'+anexo]:nota*aliq/100},encSimples,0,
-'Anexo '+anexo+', alíquota efetiva '+aliq.toFixed(2).replace('.',',')+'%'+(at.anexo==='FATORR'?' (Fator R '+fatorR.toFixed(1).replace('.',',')+'%)':'')+'. Sem crédito de PIS/Cofins.'));
+'Anexo '+anexo+', alíquota efetiva '+aliq.toFixed(2).replace('.',',')+'%'+(at.anexo==='FATORR'?' (Fator R '+fatorR.toFixed(1).replace('.',',')+'%)':'')+(e.atividade==='transporte'?'. Transporte intermunicipal/interestadual no Anexo III com parcela de ICMS; confira sublimite.':'. Sem crédito de PIS/Cofins.')));
 const irBase=nota*at.baseIR/100,csBase=nota*at.baseCS/100;
 let icmsIss={},credPres=0;
 if(at.tipo==='icms'){if(especial)icmsIss={ICMS_regime_especial_SP:nota*.032};
+else if(e.atividade==='transporte'){credPres=nota*e.icms/100*.20;icmsIss={ICMS_frete_credito_presumido_20:Math.max(0,nota*e.icms/100-credPres)}}
 else{credPres=comprasNota*e.icms/100;icmsIss={ICMS:Math.max(0,nota*e.icms/100-credPres)}}}
 else icmsIss={ISS:nota*e.iss/100};
 regimes.push(regime('Lucro Presumido',Object.assign({PIS_Cofins_3_65:nota*(1-e.mono/100)*.0365,
 IRPJ:irBase*.15+Math.max(0,irBase-20000)*.10,CSLL:csBase*.09},icmsIss),encCheio,credPres,
-'PIS/Cofins cumulativo 3,65%'+(e.mono?' fora a parte monofásica':'')+(especial?'; ICMS especial SP ≈3,2% sem crédito.':'; crédito de ICMS das compras com nota.')));
+'PIS/Cofins cumulativo 3,65%'+(e.mono?' fora a parte monofásica':'')+(especial?'; ICMS especial SP ≈3,2% sem crédito.':e.atividade==='transporte'?'; ICMS do frete com crédito presumido de 20% (Convênio 106/96, se o estado/opção permitir), sem crédito PIS/Cofins do diesel.':'; crédito de ICMS das compras com nota.')));
 const credPisCof=comprasNota*.0925,lucro=Math.max(0,fat*e.margem/100);
 let icmsIssReal={},credReal=credPisCof;
 if(at.tipo==='icms'&&!especial){const c=comprasNota*e.icms/100;credReal+=c;icmsIssReal={ICMS:Math.max(0,nota*e.icms/100-c)}}
 else if(at.tipo==='icms')icmsIssReal={ICMS_regime_especial_SP:nota*.032}; else icmsIssReal={ISS:nota*e.iss/100};
 regimes.push(regime('Lucro Real',Object.assign({PIS_Cofins_com_credito:Math.max(0,nota*.0925-credPisCof),
 IRPJ:lucro*.15+Math.max(0,lucro-20000)*.10,CSLL:lucro*.09},icmsIssReal),encCheio,credReal,
-'PIS/Cofins não cumulativo com crédito das compras com nota; IR/CSLL sobre a margem.'));
+e.atividade==='transporte'?'PIS/Cofins 9,25% com crédito de diesel, pedágio e manutenção com nota; ICMS do frete menos crédito dos insumos; IR/CSLL sobre a margem.':'PIS/Cofins não cumulativo com crédito das compras com nota; IR/CSLL sobre a margem.'));
 const reforma={debito:nota*.105,credito:comprasNota*.105}; reforma.liquido=Math.max(0,reforma.debito-reforma.credito);
 return{fat,nota,semNota:fat-nota,salarios,fatorR,anexo,aliq,comprasNota,especial,regimes,reforma,
 impostoEmbutidoCompras:e.compras*e.embCompra/100}}
@@ -235,7 +269,7 @@ const PRESETS={restaurante:[['Hambúrguer',1,32,12],['Bebida',1,8,2],['Sobremesa
 comercio:[['Produto principal',1,80,45],['Item extra',1,20,9]],ecommerce:[['Pedido',1,120,70],['Frete cobrado',1,20,15]],
 industria:[['Unidade vendida',10,25,14]],servicos:[['Hora de serviço',1,150,30]],software:[['Assinatura mensal',1,99,10]],
 consultoria:[['Hora de consultoria',1,250,40]],saude:[['Consulta',1,200,50]],construcao:[['Diária/serviço',1,400,180]],
-transporte:[['Corrida/entrega',1,60,25]]};
+transporte:[['Frete-peso fracionado',1,150,58],['Coleta/entrega',1,25,14],['Seguro/GRIS e taxas',1,10,6],['Pedágio repassado',1,5,4]]};
 let itens=[['Hambúrguer',1,32,12],['Bebida',1,8,2],['Sobremesa',1,8,3]].map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));
 function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}
 function desenharItens(){$('itens').innerHTML=itens.map((i,n)=>`<div class="item">
@@ -271,7 +305,8 @@ const MODELOS=[
 {nome:'📦 E-commerce',regime:1,atividade:'ecommerce',uf:'RS',clientes:80,dias:30,nota:100,mono:0,especialSP:false,func:6,salario:2800,prolabore:8000,aluguel:6000,contas:3000,contador:1200,canal:62000,outros:2000,compras:184800,compraNota:100,embCompra:18,icms:17,iss:5,margem:6,pctDelivery:100,taxaApp:15,pctCartao:80,taxaCartao:3,desperdicio:2,embalagem:3,notaFonte:'Compras de 55%; “canal” reúne marketing, plataforma/marketplace, frete subsidiado e pagamento — costuma decidir o lucro.',itens:[['Produto',1,120,66],['Frete cobrado',1,20,14]]},
 {nome:'🔧 Oficina mecânica',regime:2,atividade:'servicos',uf:'RS',clientes:12,dias:22,nota:100,mono:0,especialSP:false,func:6,salario:3200,prolabore:8000,aluguel:7000,contas:3000,contador:900,canal:2500,outros:1000,compras:60060,compraNota:100,embCompra:18,icms:17,iss:5,margem:18,pctDelivery:0,taxaApp:0,pctCartao:60,taxaCartao:2.5,desperdicio:2,embalagem:0,notaFonte:'Peças de 35% da venda e lucro perto da faixa de 15–20% citada para oficinas bem geridas; mistura peça e mão de obra é simplificada.',itens:[['Peças',1,390,228],['Mão de obra',1,260,40]]},
 {nome:'🥖 Padaria',regime:1,atividade:'restaurante',uf:'RS',clientes:300,dias:30,nota:100,mono:15,especialSP:false,func:18,salario:2300,prolabore:7000,aluguel:8000,contas:8000,contador:1100,canal:2500,outros:1200,compras:97200,compraNota:100,embCompra:18,icms:17,iss:5,margem:10,pctDelivery:10,taxaApp:20,pctCartao:55,taxaCartao:2,desperdicio:6,embalagem:.5,notaFonte:'CMV de 45% com produção + revenda, referência clássica do Sebrae/Propan; energia, gás e equipe pesam muito.',itens:[['Pães e salgados',1,14,6],['Café/bebida',1,6,2],['Revenda',1,4,2.8]]},
-{nome:'💻 Consultoria / software',regime:1,atividade:'software',uf:'RS',clientes:2,dias:20,nota:100,mono:0,especialSP:false,func:5,salario:7000,prolabore:12000,aluguel:3000,contas:1800,contador:1500,canal:1000,outros:1200,compras:8000,compraNota:100,embCompra:10,icms:17,iss:5,margem:20,pctDelivery:0,taxaApp:0,pctCartao:20,taxaCartao:3,desperdicio:0,embalagem:0,notaFonte:'2 clientes/dia × 20 dias = 40 contratos/mês. Compras são nuvem/ferramentas (8%); o custo grande é a equipe.',itens:[['Contrato mensal rateado',1,2500,200]]}
+{nome:'💻 Consultoria / software',regime:1,atividade:'software',uf:'RS',clientes:2,dias:20,nota:100,mono:0,especialSP:false,func:5,salario:7000,prolabore:12000,aluguel:3000,contas:1800,contador:1500,canal:1000,outros:1200,compras:8000,compraNota:100,embCompra:10,icms:17,iss:5,margem:20,pctDelivery:0,taxaApp:0,pctCartao:20,taxaCartao:3,desperdicio:0,embalagem:0,notaFonte:'2 clientes/dia × 20 dias = 40 contratos/mês. Compras são nuvem/ferramentas (8%); o custo grande é a equipe.',itens:[['Contrato mensal rateado',1,2500,200]]},
+{nome:'🚚 Transportadora carga fracionada',regime:2,atividade:'transporte',uf:'RS',clientes:450,dias:22,nota:100,mono:0,especialSP:false,func:85,salario:3194,prolabore:30000,aluguel:90000,contas:35000,contador:12000,canal:60000,outros:35000,compras:810625,compraNota:100,embCompra:18,icms:12,iss:5,margem:3,pctDelivery:0,taxaApp:0,pctCartao:5,taxaCartao:2,desperdicio:1,embalagem:0,notaFonte:'Filial/operação média fracionada estimada: 450 CT-e/dia, 900 coletas+entregas/dia, 55 veículos, 300 mil km/mês. Diesel 93.750 litros a R$ 6,30 = R$ 590.625 (maior custo), pedágio R$ 90 mil, manutenção/pneus/Arla R$ 130 mil. Equipe: 45 motoristas, 25 ajudantes e 15 galpão/admin. ICMS interestadual de 12% no modelo; 7% em rotas Sul/Sudeste para Norte/Nordeste/Centro-Oeste/ES. Não são números da Expresso São Miguel, só o tipo de operação.',itens:[['Frete-peso fracionado',1,150,58],['Coleta/entrega',1,25,14],['Seguro/GRIS e taxas',1,10,6],['Pedágio repassado',1,5,4]],transporte:{trColetas:900,trCtes:450,trVeiculos:55,trKm:300000,trDieselPreco:6.3,trConsumo:3.2,trPedagio:90000,trManutencao:130000,trMotoristas:45,trSalMotorista:3700,trAjudantes:25,trSalAjudante:2400,trGalpaoQtd:15,trSalGalpao:3000,trGalpao:90000,trSeguro:42000,trRastreamento:18000,trOutros:82000}}
 ];
 function modeloEntrada(m){return{atividade:m.atividade,uf:m.uf,clientes:m.clientes,dias:m.dias,modoConsumo:'itens',
 itens:m.itens.map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]})),
@@ -280,7 +315,7 @@ nota:m.nota,mono:m.mono,especialSP:m.especialSP,func:m.func,salario:m.salario,pr
 fixos:m.aluguel+m.contas+m.contador+m.canal+m.outros+m.func*400,compras:m.compras,compraNota:m.compraNota,
 embCompra:m.embCompra,icms:m.icms,iss:m.iss,margem:m.margem,contador:m.contador,
 pctDelivery:m.pctDelivery,taxaApp:m.taxaApp,pctCartao:m.pctCartao,taxaCartao:m.taxaCartao,
-desperdicio:m.desperdicio,embalagem:m.embalagem,novoSalario:m.salario,beneficios:400}}
+desperdicio:m.desperdicio,embalagem:m.embalagem,novoSalario:m.salario,beneficios:400,...(m.transporte||{})}}
 function modeloResumo(m){const e=modeloEntrada(m),r=calcular(e),x=r.regimes[m.regime];
 return{e,r,x,operacao:e.fixos,equipe:r.salarios+e.prolabore+x.enc}}
 function renderModelos(){
@@ -306,6 +341,29 @@ $('msg').textContent='Modelo aplicado: '+m.nome+'. Ajuste os números para a sua
 document.querySelector('#kpis').scrollIntoView({behavior:'smooth',block:'center'})}
 renderModelos();
 
+function transporteCalc(){const g=id=>+$(id).value||0;const litros=g('trConsumo')?g('trKm')/g('trConsumo'):0;
+const diesel=litros*g('trDieselPreco'),compras=diesel+g('trPedagio')+g('trManutencao');
+const func=g('trMotoristas')+g('trAjudantes')+g('trGalpaoQtd');
+const salarios=g('trMotoristas')*g('trSalMotorista')+g('trAjudantes')*g('trSalAjudante')+g('trGalpaoQtd')*g('trSalGalpao');
+const fixos=g('trGalpao')+g('trSeguro')+g('trRastreamento')+g('trOutros')+func*400;
+return{litros,diesel,compras,func,salarios,salarioMedio:func?salarios/func:0,fixos,
+custoKm:g('trKm')?(compras+salarios+fixos)/g('trKm'):0,dieselKm:g('trKm')?diesel/g('trKm'):0}}
+function renderTransporte(){const t=transporteCalc(),e=window._ultimo?window._ultimo.e:entradas();
+const ctesMes=(+$('trCtes').value||0)*(+$('dias').value||22),km=+$('trKm').value||0;
+$('transporteResumo').innerHTML=`<div class="kpis">
+<div class="kpi"><span>Diesel/mês</span><b>${BRL(t.diesel)}</b><span>${Math.round(t.litros).toLocaleString('pt-BR')} litros · ${BRL2(t.dieselKm)}/km</span></div>
+<div class="kpi"><span>Compras da frota</span><b>${BRL(t.compras)}</b><span>diesel + pedágio + manutenção/pneus</span></div>
+<div class="kpi"><span>Equipe</span><b>${t.func} pessoas</b><span>salários ${BRL(t.salarios)} · média ${BRL(t.salarioMedio)}</span></div>
+<div class="kpi verde"><span>Custo operacional/km*</span><b>${BRL2(t.custoKm)}</b><span>receita/km atual ${km?BRL2(e.clientes*e.dias*e.ticket/km):'—'} · custo/CT-e ${ctesMes?BRL((t.compras+t.salarios+t.fixos)/ctesMes):'—'}</span></div></div>
+<p class="mut">*Antes de tributos, pró-labore, depreciação/financiamento da frota e avarias. Coletas+entregas por veículo/dia: ${(+$('trVeiculos').value)?((+$('trColetas').value||0)/(+$('trVeiculos').value)).toFixed(1).replace('.',','):'—'}.</p>`}
+function aplicarTransporte(){const t=transporteCalc();$('atividade').value='transporte';
+$('clientes').value=+$('trCtes').value||0;$('func').value=t.func;$('salario').value=Math.round(t.salarioMedio);
+$('compras').value=Math.round(t.compras);$('compraNota').value=100;$('fixos').value=Math.round(t.fixos);
+$('icms').value=12;$('mono').value=0;if(!$('itens').children.length||somaItens(itens)<50){itens=PRESETS.transporte.map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));desenharItens()}
+for(const[a,b]of pares)$(a).value=$(b).value;notas=[];seqNF=1;render();
+$('msg').textContent='Operação de transportadora aplicada: CT-e/dia, diesel, pedágio, manutenção, equipe e galpão.'}
+document.addEventListener('DOMContentLoaded',()=>{const b=$('aplicarTransporte');if(b)b.onclick=aplicarTransporte;document.querySelectorAll('#transporteBox input').forEach(el=>el.addEventListener('input',renderTransporte))});
+
 let notas=[],seqNF=1;
 function snapshotNota(qtd){const{e,r,x}=window._ultimo||{};if(!e)return null;
 const base=Math.max(1,e.clientes*e.dias),fator=qtd/base;
@@ -323,28 +381,48 @@ a.liquido+=n.liquido;a.lucro+=n.lucro;a.credito+=n.credito;
 for(const[k,v]of Object.entries(n.tribItens))a.guias[k]=(a.guias[k]||0)+v;return a},
 {qtd:0,total:0,trib:0,enc:0,liquido:0,lucro:0,credito:0,guias:{}})}
 function renderNF(){const{e,r,x}=window._ultimo||{};if(!e)return;
+const ehTransporte=e.atividade==='transporte',doc=ehTransporte?'CT-e':'nota',docs=ehTransporte?'CT-e':'notas';
+$('nfTitulo').textContent=ehTransporte?'🚚 Painel de emissão de CT-e simulado':'🧾 Painel de emissão de nota fiscal simulada';
+$('nfDescricao').textContent=ehTransporte?'Emita CT-e como se fosse de verdade: cada conhecimento usa o frete por cliente, coletas/entregas, ICMS do transporte e o regime escolhido. Veja tributo, líquido e lucro por CT-e.':'Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.';
+$('emitirNota').textContent=ehTransporte?'🚚 Emitir 1 CT-e':'🧾 Emitir 1 nota';
 const uma=snapshotNota(1),tot=totaisNF();
-$('notaAtual').innerHTML=`<div class="nf"><h3>Nota simulada nº ${String(seqNF).padStart(6,'0')} — próxima</h3>
-<p class="mut">${e.atividade} · ${e.uf} · regime ${x.nome} · 1 cliente</p>
+$('notaAtual').innerHTML=`<div class="nf"><h3>${ehTransporte?'CT-e simulado':'Nota simulada'} nº ${String(seqNF).padStart(6,'0')} — próximo</h3>
+<p class="mut">${ehTransporte?'carga fracionada · coleta/entrega':e.atividade} · ${e.uf} · regime ${x.nome} · 1 ${ehTransporte?'CT-e':'cliente'}</p>
 <table><tr><th>Item</th><th>Qtd</th><th>Preço</th><th>Total</th></tr>
 ${(itens.length?itens:[{nome:'Venda/serviço',qtd:1,preco:e.ticket,custo:0}]).map(i=>`<tr><td>${esc(i.nome)}</td><td>${i.qtd}</td><td>${BRL2(i.preco)}</td><td>${BRL2(i.qtd*i.preco)}</td></tr>`).join('')}
-<tr><td><b>Total da nota</b></td><td></td><td></td><td class="total">${BRL2(uma.total)}</td></tr></table>
+<tr><td><b>Total do ${doc}</b></td><td></td><td></td><td class="total">${BRL2(uma.total)}</td></tr></table>
 <p>Tributos destacados estimados: <b>${BRL2(uma.trib)}</b> (${Object.entries(uma.tribItens).filter(([,v])=>v>0.004).map(([k,v])=>k.replaceAll('_',' ')+' '+BRL2(v)).join(' · ')||'sem tributo de venda neste regime'})<br>
-Valor líquido após impostos da nota: <b>${BRL2(uma.liquido)}</b><br>
+Valor líquido após impostos do ${doc}: <b>${BRL2(uma.liquido)}</b><br>
 Custo dos itens: ${BRL2(uma.custo)} · encargos folha rateados: ${BRL2(uma.enc)}<br>
-<b>Lucro estimado da nota: ${BRL2(uma.lucro)}</b> <span class="mut">(após custo, tributos, folha e fixos rateados)</span></p></div>`;
+<b>Lucro estimado do ${doc}: ${BRL2(uma.lucro)}</b> <span class="mut">(após custo, tributos, folha e fixos rateados)</span></p></div>`;
 const venc=new Date();venc.setMonth(venc.getMonth()+1);
-$('extratoNF').innerHTML=notas.length?`<h3>Extrato de notas emitidas (simulação)</h3>
-<div class="kpis"><div class="kpi"><span>Notas emitidas</span><b>${tot.qtd.toLocaleString('pt-BR')}</b><span>numeração simulada</span></div>
+$('extratoNF').innerHTML=notas.length?`<h3>Extrato de ${docs} emitidos (simulação)</h3>
+<div class="kpis"><div class="kpi"><span>${ehTransporte?'CT-e emitidos':'Notas emitidas'}</span><b>${tot.qtd.toLocaleString('pt-BR')}</b><span>numeração simulada</span></div>
 <div class="kpi"><span>Faturado com nota</span><b>${BRL(tot.total)}</b><span>líquido ${BRL(tot.liquido)}</span></div>
 <div class="kpi alt"><span>Imposto a recolher</span><b>${BRL(tot.trib+tot.enc)}</b><span>tributos ${BRL(tot.trib)} + folha ${BRL(tot.enc)}</span></div>
-<div class="kpi verde"><span>Lucro das notas</span><b>${BRL(tot.lucro)}</b><span>crédito compras rateado ${BRL(tot.credito)}</span></div></div>
+<div class="kpi verde"><span>Lucro dos ${docs}</span><b>${BRL(tot.lucro)}</b><span>crédito compras rateado ${BRL(tot.credito)}</span></div></div>
 <h4>Guias estimadas por tributo</h4><table><tr><th>Guia/tributo</th><th>Valor</th><th>Reserva/vencimento</th></tr>
 ${Object.entries(tot.guias).filter(([,v])=>v>0.004).map(([k,v])=>`<tr><td>${k.replaceAll('_',' ')}</td><td>${BRL2(v)}</td><td>reservar já · guia no mês seguinte (${venc.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})})</td></tr>`).join('')}
 <tr><td>Encargos da folha</td><td>${BRL2(tot.enc)}</td><td>reservar já · mês seguinte</td></tr></table>
-<div class="extrato"><table><tr><th>Nota(s)</th><th>Regime</th><th>Total</th><th>Imposto</th><th>Líquido</th><th>Lucro</th></tr>
+<div class="extrato"><table><tr><th>${ehTransporte?'CT-e':'Nota(s)'}</th><th>Regime</th><th>Total</th><th>Imposto</th><th>Líquido</th><th>Lucro</th></tr>
 ${notas.slice(-60).reverse().map(n=>`<tr><td>${n.qtd>1?String(n.seqIni).padStart(6,'0')+'–'+String(n.seqFim).padStart(6,'0')+' ('+n.qtd+')':String(n.seqIni).padStart(6,'0')}</td><td>${n.regime}</td><td>${BRL2(n.total)}</td><td>${BRL2(n.trib+n.enc)}</td><td>${BRL2(n.liquido)}</td><td>${BRL2(n.lucro)}</td></tr>`).join('')}
-</table></div>`:'<p class="mut">Nenhuma nota emitida ainda. Toque em “Emitir 1 nota” ou “Emitir dia inteiro”.</p>'}
+</table></div>`:`<p class="mut">Nenhum ${doc} emitido ainda. Toque em “Emitir 1 ${doc}” ou “Emitir dia inteiro”.</p>`}
+function renderPizza(){const{e,r,x}=window._ultimo;if(!e)return;
+const fatias=[
+{nome:'Compras / insumos',valor:e.compras,cor:'#f59e0b'},
+{nome:'Equipe + pró-labore + encargos',valor:r.salarios+e.prolabore+x.enc,cor:'#0b3d91'},
+{nome:'Operação / custos fixos',valor:e.fixos,cor:'#64748b'},
+{nome:'Impostos',valor:x.trib,cor:'#dc2626'},
+{nome:x.sobra>=0?'Lucro (o que sobra)':'Prejuízo',valor:Math.max(0,x.sobra),cor:'#16a34a'}];
+const totalPizza=fatias.reduce((a,f)=>a+Math.max(0,f.valor),0)||1;let ini=0;
+const grad=fatias.map(f=>{const fim=ini+Math.max(0,f.valor)/totalPizza*360;const g=`${f.cor} ${ini.toFixed(2)}deg ${fim.toFixed(2)}deg`;ini=fim;return g}).join(',');
+$('pizzaBox').innerHTML=`<div class="pizza-wrap">
+<div class="pizza" role="img" aria-label="Gráfico pizza de custos e lucro" data-centro="${x.sobra>=0?'Lucro '+BRL(x.sobra):'Prejuízo '+BRL(x.sobra)}" style="background:conic-gradient(${grad})"></div>
+<div class="legenda-pizza"><table><tr><th>Fatia</th><th>R$/mês</th><th>% do faturamento</th></tr>
+${fatias.map(f=>`<tr><td><span class="ponto" style="background:${f.cor}"></span>${f.nome}</td><td><b>${f.nome==='Prejuízo'?BRL(x.sobra):BRL(f.valor)}</b></td><td>${r.fat?((f.nome==='Prejuízo'?x.sobra:f.valor)/r.fat*100).toFixed(1).replace('.',','):0}%</td></tr>`).join('')}
+<tr><td><b>Faturamento</b></td><td><b>${BRL(r.fat)}</b></td><td><b>100%</b></td></tr></table>
+<p class="mut">${x.sobra<0?'⚠️ Neste cenário os custos passam do faturamento: a pizza mostra a divisão dos custos e o prejuízo aparece na legenda.':'Compras + equipe + operação + impostos + lucro fecham o faturamento.'} Regime: <b>${x.nome}</b>.</p></div></div>`}
+
 function render(){const e=entradas(),r=calcular(e),x=r.regimes[sel];
 const soma=somaItens(itens),custo=custoItens(itens);
 if(e.modoConsumo==='itens'){$('ticket').value=soma.toFixed(2);$('ticketR').value=Math.min(500,soma)}
@@ -379,7 +457,7 @@ $('reserva').innerHTML=`<div class="kpis"><div class="kpi alt"><span>Guardar por
 <div class="kpi"><span>Por cliente</span><b>${BRL2(x.porCliente)}</b><span>já embutir no preço</span></div></div>
 <p class="mut">Vendeu hoje, já separa ${BRL2(x.reservaDia)}. A guia não vira surpresa.</p>`;
 $('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto <b>${BRL(r.reforma.debito)}</b>, menos crédito das compras com nota <b>${BRL(r.reforma.credito)}</b> = <b>${BRL(r.reforma.liquido)}/mês</b> (R$ ${r.fat?(r.reforma.liquido/r.fat*100).toFixed(2).replace('.',','):0} a cada R$ 100, só essa parte).</p>`;
-window._ultimo={e,r,x};renderNF();renderExtras()}
+window._ultimo={e,r,x};renderPizza();renderNF();renderExtras();renderTransporte()}
 
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 $('sazonal').innerHTML=MESES.map((m,i)=>`<label style="margin:0;font-size:11px">${m}<input type="number" id="saz${i}" value="${[0.85,0.9,1,1,1.05,1.05,1,1,1,1.05,1.15,1.25][i]}" step="0.05" min="0"></label>`).join('');
