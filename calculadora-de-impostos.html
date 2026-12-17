@@ -259,6 +259,30 @@ html[data-tema=escuro] .didatica .exemplo100 h3,html[data-tema=escuro] .didatica
 html[data-tema=escuro] .didatica .exemplo100 .mut{color:#c3d2e8!important}
 html[data-tema=escuro] .didatica .exemplo100 .mut b{color:#fff!important}
 @media(prefers-color-scheme:dark){html:not([data-tema]) .didatica .exemplo100{background:#141e30!important;color:#e8eef8!important}html:not([data-tema]) .didatica .exemplo100 h3,html:not([data-tema]) .didatica .exemplo100 p,html:not([data-tema]) .didatica .exemplo100 summary,html:not([data-tema]) .legenda100{color:#e8eef8!important}html:not([data-tema]) .didatica .exemplo100 .mut{color:#c3d2e8!important}}
+
+/* Aprenda contraste final 17/12: regra geral .didatica h3/.mut branca nao pode
+   vazar para dentro dos cards claros; seletor com #aprenda vence o tema */
+#aprenda{background:linear-gradient(160deg,#082a63,#0b3d91 70%,#075e63)}
+#aprenda>.mut,#aprenda .hq>.mut{color:#fff!important}
+#aprenda .exemplo100{background:#fff!important;color:#10233f!important}
+#aprenda .exemplo100 h3,#aprenda .exemplo100 p,#aprenda .exemplo100 summary,#aprenda .exemplo100 details,#aprenda .exemplo100 #quizMsg{color:#10233f!important}
+#aprenda .exemplo100 .mut{color:#334155!important}
+#aprenda .exemplo100 .mut b,#aprenda .exemplo100 p b{color:#10233f!important}
+#aprenda .legenda100,#aprenda .legenda100 span{color:#10233f!important}
+#aprenda .quadro .fala,#aprenda .quadro .fala b{color:#10233f!important}
+html[data-tema=escuro] #aprenda .exemplo100{background:#141e30!important;color:#e8eef8!important}
+html[data-tema=escuro] #aprenda .exemplo100 h3,html[data-tema=escuro] #aprenda .exemplo100 p,html[data-tema=escuro] #aprenda .exemplo100 summary,html[data-tema=escuro] #aprenda .exemplo100 details,html[data-tema=escuro] #aprenda .exemplo100 #quizMsg{color:#e8eef8!important}
+html[data-tema=escuro] #aprenda .exemplo100 .mut{color:#c3d2e8!important}
+html[data-tema=escuro] #aprenda .exemplo100 .mut b,html[data-tema=escuro] #aprenda .exemplo100 p b{color:#fff!important}
+html[data-tema=escuro] #aprenda .legenda100,html[data-tema=escuro] #aprenda .legenda100 span{color:#e8eef8!important}
+html[data-tema=escuro] #aprenda .quadro .fala,html[data-tema=escuro] #aprenda .quadro .fala b{color:#e8eef8!important}
+@media(prefers-color-scheme:dark){
+ html:not([data-tema]) #aprenda .exemplo100{background:#141e30!important;color:#e8eef8!important}
+ html:not([data-tema]) #aprenda .exemplo100 h3,html:not([data-tema]) #aprenda .exemplo100 p,html:not([data-tema]) #aprenda .exemplo100 summary,html:not([data-tema]) #aprenda .exemplo100 details{color:#e8eef8!important}
+ html:not([data-tema]) #aprenda .exemplo100 .mut{color:#c3d2e8!important}
+ html:not([data-tema]) #aprenda .legenda100,html:not([data-tema]) #aprenda .legenda100 span{color:#e8eef8!important}
+ html:not([data-tema]) #aprenda .quadro .fala,html:not([data-tema]) #aprenda .quadro .fala b{color:#e8eef8!important}
+}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
