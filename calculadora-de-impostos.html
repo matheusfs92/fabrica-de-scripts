@@ -469,6 +469,25 @@ select,input{max-width:100%}
 <div><label>Regime da empresa</label><select id="vfRegime"><option value="simples">Simples (sem INSS patronal na maioria dos anexos)</option><option value="cheio">Presumido/Real (encargos cheios)</option><option value="mei">MEI empregador</option></select></div>
 </div><div id="vfBox"></div>
 </div>
+
+<div class="card" id="uberBox"><h2>Motorista de aplicativo (Uber/99) — lucro de verdade</h2>
+<p class="mut">Didático: ganho bruto não é lucro. Sai taxa da plataforma, combustível/energia, manutenção, seguro, aluguel/financiamento, INSS e imposto. O que sobra é o lucro por hora e por km.</p>
+<div class="plusGrid">
+<div><label>Corridas por dia</label><input type="number" id="ubCorridas" value="22" min="0"></div>
+<div><label>Dias por mês</label><input type="number" id="ubDias" value="24" min="1" max="31"></div>
+<div><label>Ganho bruto por corrida R$</label><input type="number" id="ubGanho" value="18" min="0" step="0.5"></div>
+<div><label>Taxa da plataforma %</label><input type="number" id="ubTaxa" value="25" min="0" max="80"></div>
+<div><label>Km por dia (com e sem passageiro)</label><input type="number" id="ubKm" value="220" min="0"></div>
+<div><label>Horas por dia</label><input type="number" id="ubHoras" value="10" min="0" step="0.5"></div>
+<div><label>Consumo km por litro/kWh</label><input type="number" id="ubConsumo" value="11" min="0" step="0.5"></div>
+<div><label>Preço combustível/energia R$</label><input type="number" id="ubCombPreco" value="6.2" min="0" step="0.1"></div>
+<div><label>Manutenção + pneus + lavagem R$/mês</label><input type="number" id="ubManut" value="900" min="0"></div>
+<div><label>Seguro R$/mês</label><input type="number" id="ubSeguro" value="450" min="0"></div>
+<div><label>Aluguel/financiamento do carro R$/mês</label><input type="number" id="ubCarro" value="1800" min="0"></div>
+<div><label>INSS</label><select id="ubInss"><option value="86.05">MEI — DAS cerca de R$ 86,05/mês</option><option value="178.31">Contribuinte individual simplificado 11% — R$ 178,31</option><option value="324.20">Contribuinte individual 20% sobre mínimo — R$ 324,20</option><option value="0">Não recolher (sem proteção)</option></select></div>
+</div><div id="uberResultado"></div>
+<div class="aviso"><b>Fato atual (2026):</b> motorista pode ser MEI (CNAE 4923-0/02, limite geral R$ 81 mil/ano) ou contribuinte individual do INSS; sem MEI, IR pelo carnê-leão considera no mínimo 60% do faturamento de passageiros como rendimento tributável. <b>CNPJ técnico:</b> a partir de 01/01/2027 alguns autônomos contribuintes de CBS/IBS terão inscrição cadastral no CNPJ, mas nanoempreendedor até R$ 55 mil brutos/ano é dispensado e o cadastro sozinho não cria imposto novo. Vínculo CLT com plataforma segue em discussão judicial/legislativa, não trate proposta como lei. Fontes: <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Agência Lupa/Receita — CNPJ técnico</a> · <a href="https://vidademotorista.com.br/legislacao-trabalhista/" target="_blank" rel="noopener">MEI, INSS e direitos 2026</a>. Estimativa, confira com contador.</div>
+<p><button type="button" class="btn" id="aplicarUber">Usar estes números na calculadora</button></p></div>
 <div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
 </section></main>
 <section class="wrap" data-tela="resultado" style="padding-bottom:28px"><div class="card" id="comparar2"><h2>Comparar 2 negócios</h2><div class="row"><select id="compA"></select><select id="compB"></select></div><div id="compBox" style="margin-top:12px"></div></div></section>
@@ -1113,6 +1132,31 @@ negocioAtual='Importado de '+f.name;render();atualizarPlus();
 $('importarMsg').textContent=aplicados?`Importado: ${aplicados} campo(s) aplicados de ${f.name}. Confira na Operação e no Resultado.`:'Não achei colunas reconhecidas. Use clientes,dias,ticket,compras,func,salario,prolabore,fixos.'};
 })();
 </script>
+
+<script>
+(function(){
+MODELOS.push({nome:'🚗 Motorista Uber/99 (exemplo)',regime:0,atividade:'servicos',uf:'RS',clientes:22,dias:24,nota:100,mono:0,especialSP:false,func:0,salario:0,prolabore:0,aluguel:1800,contas:450,contador:0,canal:2376,outros:900,compras:2976,compraNota:100,embCompra:18,icms:17,iss:5,margem:20,pctDelivery:0,taxaApp:25,pctCartao:0,taxaCartao:0,desperdicio:0,embalagem:0,notaFonte:'Exemplo editável: 22 corridas/dia × 24 dias × R$ 18 bruto; taxa da plataforma de 25% entra em canal, combustível em compras, aluguel/financiamento, seguro e manutenção separados na ferramenta Uber em Ferramentas.',itens:[['Corrida média (bruto)',1,18,5.6]]});
+renderModelos();
+function irAprox(base){if(base<=2428.8)return 0;let v;if(base<=2826.65)v=base*.075-182.16;else if(base<=3751.05)v=base*.15-394.16;else if(base<=4664.68)v=base*.225-675.49;else v=base*.275-908.73;v=Math.max(0,v);if(base<=5000)return 0;if(base<7350)v*=Math.max(0,(7350-base)/2350);return v}
+function calcUber(){const g=id=>+$(id).value||0;const bruto=g('ubCorridas')*g('ubDias')*g('ubGanho'),taxa=bruto*g('ubTaxa')/100,recebido=bruto-taxa;
+const km=g('ubKm')*g('ubDias'),horas=g('ubHoras')*g('ubDias'),comb=g('ubConsumo')?km/g('ubConsumo')*g('ubCombPreco'):0;
+const inss=+$('ubInss').value||0,tributavel=recebido*.60,base=Math.max(0,tributavel-Math.max(inss,607.20)),imposto=inss<=90?0:irAprox(base);
+const custos=comb+g('ubManut')+g('ubSeguro')+g('ubCarro')+inss+imposto,lucro=recebido-custos;
+$('uberResultado').innerHTML=`<div class="kpis">
+<div class="kpi"><span>Ganho bruto/mês</span><b>${BRL(bruto)}</b><span>taxa plataforma ${BRL(taxa)}</span></div>
+<div class="kpi"><span>Recebido</span><b>${BRL(recebido)}</b><span>${km.toLocaleString('pt-BR')} km · ${horas} h</span></div>
+<div class="kpi alt"><span>Combustível/energia</span><b>${BRL(comb)}</b><span>custos totais ${BRL(custos)}</span></div>
+<div class="kpi alt"><span>INSS + imposto est.</span><b>${BRL(inss+imposto)}</b><span>tributável 60%: ${BRL(tributavel)}</span></div>
+<div class="kpi verde"><span>LUCRO líquido/mês</span><b>${BRL(lucro)}</b><span>${horas?BRL2(lucro/horas):'—'}/hora · ${km?BRL2(lucro/km):'—'}/km</span></div></div>
+<p class="mut">De cada R$ 100 brutos sobram <b>${bruto?BRL2(lucro/bruto*100):'—'}</b>. Se o lucro/hora ficar abaixo do que você aceita, aumente ganho/corrida, rode menos km vazio ou reduza custo do carro.</p>`;
+return{bruto,taxa,comb,lucro}}
+['ubCorridas','ubDias','ubGanho','ubTaxa','ubKm','ubHoras','ubConsumo','ubCombPreco','ubManut','ubSeguro','ubCarro','ubInss'].forEach(id=>$(id).addEventListener('input',calcUber));calcUber();
+$('aplicarUber').onclick=()=>{const u=calcUber();negocioAtual='🚗 Motorista Uber/99 (simulação)';sel=+$('ubInss').value<=90?0:2;
+itens=[{nome:'Corrida média (bruto)',qtd:1,preco:+$('ubGanho').value||0,custo:0}];
+aplicar({atividade:'servicos',clientes:+$('ubCorridas').value,dias:+$('ubDias').value,modoConsumo:'itens',itens,ticket:+$('ubGanho').value,ticketManual:+$('ubGanho').value,nota:100,mono:0,func:0,salario:0,prolabore:0,fixos:(+$('ubManut').value)+(+$('ubSeguro').value)+(+$('ubCarro').value)+u.taxa,compras:Math.round(u.comb),compraNota:100,regime:sel});
+render();if(window.irTela)irTela('resultado')};
+})();
+</script>
 <script>
 // Telas separadas: cada etapa numa tela, voltar do navegador funciona pelo hash.
 (function(){
@@ -1130,7 +1174,7 @@ document.querySelectorAll('main.grid > section:last-child > .card').forEach(c=>{
  const h=(c.querySelector('h2')||{}).textContent||'';
  let tela='resultado';
  if(c.id==='painelNF')tela='nota';
- else if(['ferramentas','mais','varredura','novasIdeias','plusIdeias'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
+ else if(['ferramentas','mais','varredura','novasIdeias','plusIdeias','uberBox'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
  marcar(c,tela)});
 const main=document.querySelector('main.grid');if(main)main.classList.add('telaUnica');
 function atual(){const h=(location.hash||'#inicio').replace('#','');return telas[h]?h:'inicio'}
