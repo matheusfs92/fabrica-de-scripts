@@ -1231,6 +1231,23 @@ M('🚕 Motorista app — nano/CNPJ técnico',22,24,18,5.6,2976,1800,450,2376,90
 renderModelos();
 })();
 </script>
+
+<script>
+// Lavagem de carros / estética automotiva — MEI e nanoempreendedor/CNPJ técnico
+(function(){
+ATIV.lavagem={anexo:'III',baseIR:32,baseCS:32,tipo:'iss',mei:86};
+PRESETS.lavagem=[['Lavagem completa',1,50,12],['Polimento/estética (rateado)',0.1,250,60]];
+const selAt=document.getElementById('atividade');
+if(selAt&&!selAt.querySelector('option[value="lavagem"]')){const o=document.createElement('option');o.value='lavagem';o.textContent='Lavagem de carros / estética automotiva';selAt.appendChild(o)}
+const enquadramento=' <b>Enquadramento:</b> lavador(a) e polidor(a) de carro independente é ocupação permitida ao MEI, CNAE 4520-0/05, com ISS. Em 2026 o teto do MEI é R$ 81 mil/ano, com no máximo 1 empregado e DAS de serviço estimado em R$ 86/mês. Para 2027, as fontes consultadas indicam teto de R$ 110 mil e até 2 empregados pela LC 238/2026. <b>Nanoempreendedor/CNPJ técnico:</b> quem não for MEI, não tiver impedimento, exercer essa ocupação permitida e faturar <b>menos de R$ 55 mil em 2027</b> fica dispensado do CNPJ técnico e, em regra, não é contribuinte de IBS/CBS; a partir de R$ 55 mil no CPF pode precisar do cadastro, e quem já é MEI não abre CNPJ técnico para a mesma atividade. CNPJ técnico é cadastro, não cria imposto sozinho. Confira alvará, descarte de água/óleo e caixa separadora no município. Fontes: <a href="https://anexo3contabilidade.com.br/blog/cnae-4520-0-05-lava-rapido-lavagem-polimento" target="_blank" rel="noopener">CNAE 4520-0/05 e MEI</a> · <a href="https://4ucar.app.br/blog/mei-estetica-automotiva-lava-rapido-cnae-limite-nota" target="_blank" rel="noopener">MEI estética automotiva 2026–2028</a> · <a href="https://www.virgulacontabil.com.br/2026/12/15/cnpj-tecnico-2027-quem-precisa-como-abrir/" target="_blank" rel="noopener">CNPJ técnico/nano 2027</a>. Valores são modelo editável, não média oficial.';
+const base={uf:'RS',nota:100,mono:0,especialSP:false,compraNota:100,embCompra:10,icms:17,iss:5,pctDelivery:0,taxaApp:0,pctCartao:60,taxaCartao:2.5,desperdicio:2,embalagem:0};
+MODELOS.push(
+{...base,nome:'🚿 Lavagem de carros — MEI/nano',regime:0,atividade:'lavagem',clientes:5,dias:22,func:0,salario:0,prolabore:0,aluguel:800,contas:900,contador:0,canal:150,outros:400,compras:1320,margem:20,notaFonte:'Modelo pequeno editável: 5 carros/dia × 22 dias × R$ 50 = R$ 5.500/mês (R$ 66 mil/ano). Água, luz e produtos entram em contas/compras; aluguel de box/ponto em aluguel. Nesse ritmo cabe no MEI de 2026, mas passa do nano de 2027; para ficar abaixo de R$ 55 mil/ano, a média precisa ficar abaixo de cerca de R$ 4.583/mês.'+enquadramento,itens:[['Lavagem completa',1,50,12]]},
+{...base,nome:'✨ Lava-rápido / estética automotiva',regime:1,atividade:'lavagem',clientes:18,dias:26,func:4,salario:2200,prolabore:6000,aluguel:4500,contas:3500,contador:900,canal:1200,outros:1000,compras:6084,margem:18,notaFonte:'Modelo com equipe editável: 18 carros/dia × 26 dias × ticket médio de R$ 65 = R$ 30.420/mês. Compras são shampoo, cera, panos e produtos; contas incluem água e luz; 4 funcionários e esse faturamento já não cabem no MEI, por isso o modelo abre no Simples Nacional (Anexo III).'+enquadramento,itens:[['Lavagem completa',1,55,13],['Polimento/estética (rateado)',0.1,100,30]]}
+);
+renderModelos();
+})();
+</script>
 <script>
 // Telas separadas: cada etapa numa tela, voltar do navegador funciona pelo hash.
 (function(){
