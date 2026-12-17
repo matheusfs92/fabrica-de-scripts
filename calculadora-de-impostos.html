@@ -495,7 +495,9 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <div><label>Aluguel/financiamento do carro R$/mês</label><input type="number" id="resUbCarro" min="0" step="10"></div>
 <div><label>Seguro R$/mês</label><input type="number" id="resUbSeguro" min="0" step="10"></div>
 <div><label>Manutenção + pneus + lavagem R$/mês</label><input type="number" id="resUbManut" min="0" step="10"></div>
-</div><p class="mut" id="resUbResumo"></p></div>
+</div><p class="mut" id="resUbResumo"></p>
+<div class="aviso" id="resUbNotaResumo"><b>E a nota da corrida?</b> Recibo/extrato do aplicativo comprova a corrida e o repasse, mas não é necessariamente uma NFS-e emitida pelo motorista. O ganho continua precisando ser declarado.</div>
+<p style="margin-bottom:0"><button type="button" class="btn sec" onclick="irTela('nota');setTimeout(()=>document.getElementById('uberNotaBox').scrollIntoView({behavior:'smooth',block:'start'}),150)">Ver como fica nota, recibo e declaração</button></p></div>
 <div id="resGenericoCampos"><div class="plusGrid">
 <div><label>Clientes por dia</label><input type="number" id="resClientes" min="0" step="1"></div>
 <div><label>Dias abertos no mês</label><input type="number" id="resDias" min="1" max="31" step="1"></div>
@@ -525,6 +527,33 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <div id="notaAtual"></div><div id="extratoNF"></div>
 <p><button class="btn sec" id="baixarExtrato">Baixar extrato texto</button>
 <button class="btn sec" onclick="imprimirRelatorio('extrato')">Baixar extrato PDF / imprimir</button></p></div>
+<div class="card" id="uberNotaBox"><h2>🚗 Uber/99: aplicativo não gera nota da corrida — como fica?</h2>
+<p><b>Resposta curta:</b> o passageiro fica com o <b>recibo/extrato da plataforma</b>; o motorista guarda o <b>resumo de ganhos/repasses</b> e declara o ganho conforme seu enquadramento. Recibo comprova pagamento e trajeto, mas <b>não é automaticamente uma NFS-e do motorista</b>. Também não emita outra nota da mesma corrida sem confirmar quem é o tomador e o que a plataforma já documentou, para não duplicar a operação.</p>
+<div class="plusGrid">
+<div><label>Quem está pedindo o documento?</label><select id="ubNotaPedido">
+<option value="passageiro">Passageiro da corrida pelo aplicativo</option>
+<option value="empresaApp">Empresa quer reembolsar corrida feita pelo aplicativo</option>
+<option value="direto">Cliente/empresa contratou o motorista direto, fora do aplicativo</option>
+</select></div>
+<div><label>Como o motorista está enquadrado?</label><select id="ubNotaPerfil">
+<option value="mei">MEI</option>
+<option value="cpf">Pessoa física / contribuinte individual</option>
+<option value="nano">Nanoempreendedor em 2027 (sem MEI)</option>
+<option value="tecnico">Pessoa física com CNPJ técnico em 2027</option>
+</select></div>
+</div>
+<div id="uberNotaResultado" aria-live="polite"></div>
+<h3>O fluxo sem confusão</h3>
+<ol>
+<li><b>Passageiro paga no aplicativo:</b> peça/baixe recibo, histórico ou documento fiscal disponível no perfil da plataforma. Se a plataforma não fornecer NFS-e daquela corrida, o recibo continua sendo o comprovante da viagem.</li>
+<li><b>Plataforma repassa ao motorista:</b> guarde extrato mensal, resumo fiscal anual, taxa descontada e comprovantes bancários. É com esses documentos que você confere e declara o ganho.</li>
+<li><b>Empresa pede documento:</b> primeiro use recibo/documento da plataforma para reembolso. Se a empresa contratou você diretamente, ou exige documento do prestador fora da intermediação, aí entra NFS-e do MEI, recibo/RPA ou NFS-e com CPF quando o município habilita.</li>
+<li><b>Sem nota do aplicativo não significa sem imposto:</b> INSS, carnê-leão/IRPF ou DAS/DASN do MEI continuam conforme o caso.</li>
+</ol>
+<div class="aviso"><b>Cuidado com duplicidade:</b> se a plataforma já emitiu documento da intermediação/corrida, não lance a mesma corrida de novo como se fosse uma venda direta. Valor da nota, tomador e município precisam bater com o contrato real; em caso de empresa, confirme com o contador antes de emitir.</div>
+<p class="mut">Fontes: <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/nota-fiscal?previousPage=_removed_" target="_blank" rel="noopener">gov.br — MEI e nota fiscal</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao/rendimentos" target="_blank" rel="noopener">Receita Federal — carnê-leão e transporte de passageiros</a> · <a href="https://www.gov.br/previdencia/pt-br/noticias/2025/maio/contribuicao-mensal-garante-protecao-social-para-quem-nao-tem-carteira-assinada" target="_blank" rel="noopener">Previdência — INSS do motorista de aplicativo</a> · <a href="https://www.uber.com/br/pt-br/blog/como-declarar-ganhos-com-a-uber-no-imposto-de-renda/" target="_blank" rel="noopener">Uber — resumo fiscal e Imposto de Renda</a> · <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Agência Lupa/Receita — CNPJ técnico e nanoempreendedor</a>. Regra municipal e da plataforma pode mudar: confira antes de emitir.</p>
+<p><button type="button" class="btn sec" id="baixarUberNota">Baixar resumo nota/recibo Uber (texto)</button></p>
+</div>
 <div class="card" id="ondeContratar"><h2>Onde contratar emissão de notas fiscais de verdade</h2>
 <p class="mut">Guia rápido, sem link de afiliado. Preços pesquisados em dezembro de 2026 — <b>confira sempre no site oficial antes de contratar</b>, porque plano e regra mudam.</p>
 <h3>1. Serviço (NFS-e) — comece pelo grátis</h3>
@@ -680,7 +709,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <div><label>Aluguel/financiamento do carro R$/mês</label><input type="number" id="ubCarro" value="1800" min="0"></div>
 <div><label>INSS</label><select id="ubInss"><option value="86.05">MEI — DAS cerca de R$ 86,05/mês</option><option value="178.31">Contribuinte individual simplificado 11% — R$ 178,31</option><option value="324.20">Contribuinte individual 20% sobre mínimo — R$ 324,20</option><option value="0">Não recolher (sem proteção)</option></select></div>
 </div><div id="uberResultado"></div>
-<div class="aviso"><b>Fato atual (2026):</b> motorista pode ser MEI (CNAE 4923-0/02, limite geral R$ 81 mil/ano) ou contribuinte individual do INSS; sem MEI, IR pelo carnê-leão considera no mínimo 60% do faturamento de passageiros como rendimento tributável. <b>CNPJ técnico:</b> a partir de 01/01/2027 alguns autônomos contribuintes de CBS/IBS terão inscrição cadastral no CNPJ, mas nanoempreendedor até R$ 55 mil brutos/ano é dispensado e o cadastro sozinho não cria imposto novo. Vínculo CLT com plataforma segue em discussão judicial/legislativa, não trate proposta como lei. Fontes: <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Agência Lupa/Receita — CNPJ técnico</a> · <a href="https://vidademotorista.com.br/legislacao-trabalhista/" target="_blank" rel="noopener">MEI, INSS e direitos 2026</a>. Estimativa, confira com contador.</div>
+<div class="aviso"><b>Fato atual (2026):</b> motorista pode ser MEI (CNAE 4923-0/02, limite geral R$ 81 mil/ano) ou contribuinte individual do INSS; sem MEI, IR pelo carnê-leão considera no mínimo 60% do faturamento de passageiros como rendimento tributável. <b>CNPJ técnico:</b> a partir de 01/01/2027 alguns autônomos contribuintes de CBS/IBS terão inscrição cadastral no CNPJ. Para motorista de aplicativo nanoempreendedor, só 25% do bruto conta no limite de R$ 55 mil/ano de 2027 (bruto abaixo de R$ 220 mil/ano), com dispensa do CNPJ técnico e da nota de IBS/CBS nas condições da regra; o cadastro sozinho não cria imposto novo. Vínculo CLT com plataforma segue em discussão judicial/legislativa, não trate proposta como lei. Fontes: <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Agência Lupa/Receita — CNPJ técnico</a> · <a href="https://vidademotorista.com.br/legislacao-trabalhista/" target="_blank" rel="noopener">MEI, INSS e direitos 2026</a>. Estimativa, confira com contador.</div>
 <p><button type="button" class="btn" id="aplicarUber">Usar estes números na calculadora</button></p></div>
 <div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
 </section></main>
@@ -1552,7 +1581,7 @@ document.querySelectorAll('#entradas > .card').forEach(c=>marcar(c,c.id==='trans
 document.querySelectorAll('main.grid > section:last-child > .card').forEach(c=>{
  const h=(c.querySelector('h2')||{}).textContent||'';
  let tela='resultado';
- if(c.id==='painelNF'||c.id==='ondeContratar')tela='nota';
+ if(c.id==='painelNF'||c.id==='uberNotaBox'||c.id==='ondeContratar')tela='nota';
  else if(['ferramentas','mais','varredura','novasIdeias','plusIdeias','uberBox'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
  marcar(c,tela)});
 const main=document.querySelector('main.grid');if(main)main.classList.add('telaUnica');
@@ -1607,7 +1636,7 @@ calibrarComprasItens(U.comb);$('compras').value=Math.round(U.comb*100)/100;
 $('fixos').value=Math.round((taxaMes+U.carro+U.seguro+U.manut)*100)/100;
 render();aplicando=false;
 const x=window._ultimo?window._ultimo.x:null;
-$('resUbResumo').innerHTML='Bruto <b>'+BRL(brutoMes)+'/mês</b> · taxa da plataforma <b>'+BRL(taxaMes)+'</b> · carro+seguro+manutenção <b>'+BRL(U.carro+U.seguro+U.manut)+'</b> · combustível <b>'+BRL(U.comb)+'</b>'+(x?' · <b>lucro '+BRL(x.sobra)+'/mês</b>':'')+'.'}
+$('resUbResumo').innerHTML='Bruto <b>'+BRL(brutoMes)+'/mês</b> · taxa da plataforma <b>'+BRL(taxaMes)+'</b> · carro+seguro+manutenção <b>'+BRL(U.carro+U.seguro+U.manut)+'</b> · combustível <b>'+BRL(U.comb)+'</b>'+(x?' · <b>lucro '+BRL(x.sobra)+'/mês</b>':'')+'.';if(window.renderUberNota)window.renderUberNota()}
 function lerUber(){U.corridas=+$('resUbCorridas').value||0;U.dias=+$('resUbDias').value||1;
 U.bruto=+$('resUbBruto').value||0;U.taxa=+$('resUbTaxa').value||0;U.comb=+$('resUbComb').value||0;
 U.carro=+$('resUbCarro').value||0;U.seguro=+$('resUbSeguro').value||0;U.manut=+$('resUbManut').value||0;
@@ -1651,8 +1680,67 @@ $('resUbResumo').innerHTML='Bruto <b>'+BRL(brutoMes)+'/mês</b> · taxa da plata
 }else{setVal('resClientes',e.clientes);setVal('resDias',e.dias);
 setVal('resTicket',Math.round(e.ticket*100)/100);setVal('resCompras',Math.round(e.compras*100)/100);
 setVal('resFunc',e.func);setVal('resSalario',e.salario);setVal('resProlabore',e.prolabore);
-setVal('resFixos',Math.round(e.fixos*100)/100)}};
+setVal('resFixos',Math.round(e.fixos*100)/100)}if(window.renderUberNota)window.renderUberNota()};
 mostrarCampos();
+})();
+</script>
+<script>
+// Uber/99 sem nota da corrida: recibo da plataforma, documento do motorista
+// e declaração do ganho são três coisas diferentes.
+(function(){
+const pedido=$('ubNotaPedido'),perfil=$('ubNotaPerfil'),box=$('uberNotaResultado');
+if(!pedido||!perfil||!box)return;
+let ultimoTexto='';
+function numeros(){
+ const corridas=+$('ubCorridas').value||0,dias=+$('ubDias').value||0,brutoCorrida=+$('ubGanho').value||0,taxaPct=+$('ubTaxa').value||0;
+ const bruto=corridas*dias*brutoCorrida,taxa=bruto*taxaPct/100,recebido=bruto-taxa;
+ return{corridas,dias,brutoCorrida,taxaPct,bruto,taxa,recebido,anualBruto:bruto*12,anualRecebido:recebido*12,
+ tributavel60:recebido*.60,nanoContaAno:bruto*12*.25,inss:+$('ubInss').value||0};
+}
+function documento(p,f){
+ if(p==='passageiro'){
+  if(f==='mei')return['Recibo da plataforma primeiro','Para corrida intermediada, entregue/oriente o recibo ou documento disponível no aplicativo. MEI é dispensado de nota para pessoa física, salvo se ela solicitar; se for emitir NFS-e, confirme antes que a plataforma não documentou a mesma corrida e qual valor/tomador o município aceita.'];
+  return['Recibo/extrato da plataforma','O passageiro comprova a viagem pelo recibo/histórico do aplicativo. Isso não transforma o recibo em NFS-e do motorista, e você não precisa criar uma segunda nota da mesma corrida só para “ter papel”.'];
+ }
+ if(p==='empresaApp'){
+  if(f==='mei')return['Reembolso: plataforma primeiro; NFS-e só no documento certo','Empresa que reembolsa funcionário normalmente usa recibo/documento da plataforma. MEI deve emitir NFS-e quando presta serviço para pessoa jurídica, mas uma corrida já intermediada/documentada não deve ser relançada automaticamente como venda direta. Se a empresa contratou você como prestador, emita NFS-e para o CNPJ dela pelo serviço contratado.'];
+  if(f==='cpf')return['Reembolso pelo recibo; direto com empresa pode ser RPA/recibo','Para corrida pelo aplicativo, use recibo/extrato da plataforma. Se a empresa contratar você diretamente, ela pode formalizar com recibo/RPA e retenções aplicáveis, ou você pode emitir NFS-e com CPF se estiver cadastrado/habilitado no município.'];
+  if(f==='nano')return['Recibo da plataforma; nano não cria nota de IBS/CBS','No nanoempreendedor, a dispensa é do CNPJ técnico e do documento fiscal de IBS/CBS nas condições da regra. Para reembolso, recibo/extrato da plataforma; contratação direta pode pedir recibo/RPA, sem apagar IRPF e INSS.'];
+  return['Documento fiscal conforme a operação de 2027','Com CNPJ técnico, siga o documento fiscal exigido para contribuinte de IBS/CBS e a regra da plataforma/intermediação. Para reembolso de corrida já feita no aplicativo, não duplique documento sem confirmar tomador e responsável pela emissão.'];
+ }
+ if(f==='mei')return['Contratação direta: NFS-e do MEI','Fora do aplicativo, MEI emite NFS-e para empresa/governo e para pessoa física quando ela solicitar. Use o valor do serviço contratado e guarde o comprovante de pagamento.'];
+ if(f==='cpf')return['Contratação direta: recibo/RPA ou NFS-e com CPF','Sem MEI, empresa pode pagar com recibo/RPA e retenções; NFS-e com CPF depende de cadastro/habilitação do município. Recibo simples comprova pagamento, mas não é nota fiscal.'];
+ if(f==='nano')return['Contratação direta: recibo, sem nota de IBS/CBS do nano','A dispensa do nano é cadastral/fiscal de IBS/CBS; recibo e comprovante continuam úteis para cliente, banco e declaração. IRPF e INSS não somem.'];
+ return['Contratação direta: documento fiscal do CNPJ técnico','Em 2027, pessoa física contribuinte de IBS/CBS usa o cadastro técnico e emite o documento fiscal previsto no regulamento para o serviço. Isso não vira empresa nem substitui IRPF/INSS.'];
+}
+function declaracao(f,n){
+ if(f==='mei')return['MEI: DAS + DASN-SIMEI','Pague o DAS mensal (INSS + ISS da atividade) e declare na DASN-SIMEI a receita bruta da atividade, antes de combustível e custos. Na projeção desta tela, o bruto anual é '+BRL(n.anualBruto)+'; o limite geral é R$ 81 mil em 2026 e R$ 110 mil em 2027. '+(n.anualBruto>81000?'⚠️ Nesta projeção passa do limite de 2026: confira o resumo fiscal e fale com contador antes de seguir como MEI.':'Nesta projeção fica dentro do limite de 2026.')+' IRPF da pessoa física é separado e depende do lucro/rendimentos e das regras do MEI.'];
+ if(f==='cpf')return['CPF: INSS + carnê-leão/IRPF','Contribua como contribuinte individual (nesta simulação, '+BRL2(n.inss)+'/mês no campo INSS) e apure o IR. Para transporte de passageiros como pessoa física, a Receita considera no mínimo 60% do rendimento recebido como tributável: aqui, '+BRL(n.tributavel60)+'/mês antes de deduções/outras rendas. Guarde resumo da plataforma e extratos; ISS municipal pode existir conforme a cidade.'];
+ if(f==='nano')return['Nano em 2027: dispensa de IBS/CBS, não de IR/INSS','Sem ser MEI, só 25% do bruto conta no teste: nesta projeção, '+BRL(n.nanoContaAno)+'/ano contados, contra limite inferior a R$ 55 mil (bruto abaixo de R$ 220 mil/ano). '+(n.nanoContaAno<55000?'Cabe no teste nesta projeção.':'⚠️ Não cabe no teste nesta projeção.')+' A dispensa do CNPJ técnico/nota de IBS/CBS não elimina INSS de contribuinte individual nem carnê-leão/IRPF pela regra dos 60%.'];
+ return['CNPJ técnico em 2027: cadastro para IBS/CBS','É inscrição cadastral da pessoa física contribuinte de IBS/CBS, não abertura de empresa e não cria imposto sozinho. Documento fiscal segue o regulamento e a intermediação da plataforma; INSS e carnê-leão/IRPF continuam separados.'];
+}
+window.renderUberNota=function(){
+ const n=numeros(),doc=documento(pedido.value,perfil.value),dec=declaracao(perfil.value,n);
+ box.innerHTML='<div class="kpis">'
+ +'<div class="kpi"><span>Bruto das corridas/mês</span><b>'+BRL(n.bruto)+'</b><span>'+n.corridas+' corridas × '+n.dias+' dias × '+BRL2(n.brutoCorrida)+'</span></div>'
+ +'<div class="kpi"><span>Taxa da plataforma</span><b>'+BRL(n.taxa)+'</b><span>'+n.taxaPct+'% nesta simulação</span></div>'
+ +'<div class="kpi verde"><span>Recebido pelo motorista</span><b>'+BRL(n.recebido)+'/mês</b><span>'+BRL(n.anualRecebido)+'/ano antes dos custos do carro</span></div>'
+ +'<div class="kpi alt"><span>Base IR pessoa física (60%)</span><b>'+BRL(n.tributavel60)+'/mês</b><span>antes de deduções e outras rendas</span></div></div>'
+ +'<div class="nf"><h3>'+doc[0]+'</h3><p>'+doc[1]+'</p><h3>'+dec[0]+'</h3><p>'+dec[1]+'</p>'
+ +'<p class="mut">Projeção anual simples pelos números atuais: bruto '+BRL(n.anualBruto)+' · recebido '+BRL(n.anualRecebido)+' · conta do nano (25% do bruto) '+BRL(n.nanoContaAno)+'. Confira sempre o resumo fiscal/extrato real da plataforma, porque bônus, cancelamento, gorjeta, pedágio e taxa variável mudam a base.</p></div>';
+ const mini=$('resUbNotaResumo');
+ if(mini)mini.innerHTML='<b>E a nota da corrida?</b> Recibo/extrato do aplicativo comprova corrida e repasse; não é automaticamente NFS-e do motorista. Nesta simulação: bruto <b>'+BRL(n.bruto)+'/mês</b>, recebido <b>'+BRL(n.recebido)+'/mês</b>. Sem nota do app, o ganho ainda entra na declaração conforme MEI, CPF, nano ou CNPJ técnico.';
+ ultimoTexto=['Uber/99 — nota, recibo e declaração','',
+ 'Documento: '+doc[0],doc[1],'','Declaração: '+dec[0],dec[1],'',
+ 'Números da simulação/mês: bruto '+BRL2(n.bruto)+' | taxa '+BRL2(n.taxa)+' | recebido '+BRL2(n.recebido),
+ 'Projeção anual: bruto '+BRL2(n.anualBruto)+' | recebido '+BRL2(n.anualRecebido)+' | base IR 60% '+BRL2(n.tributavel60)+'/mês | conta nano 25% '+BRL2(n.nanoContaAno)+'/ano',
+ '','Recibo da plataforma comprova a corrida/repasse, mas não é automaticamente NFS-e do motorista. Não duplique nota da mesma corrida sem confirmar tomador, valor e documento já emitido. Estimativa: confira resumo fiscal, município e contador.'].join('\n');
+};
+[pedido,perfil].forEach(el=>el.addEventListener('change',window.renderUberNota));
+['ubCorridas','ubDias','ubGanho','ubTaxa','ubInss','resUbCorridas','resUbDias','resUbBruto','resUbTaxa'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>setTimeout(window.renderUberNota,0))});
+const baixar=$('baixarUberNota');
+if(baixar)baixar.onclick=()=>{window.renderUberNota();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ultimoTexto],{type:'text/plain;charset=utf-8'}));a.download='uber-nota-recibo-declaracao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+window.renderUberNota();
 })();
 </script>
 </body></html>
