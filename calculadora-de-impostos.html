@@ -195,6 +195,48 @@ select,input{max-width:100%}
 .plusGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.plusGrid label{margin-top:4px}
 .progresso{height:20px;background:#dbe7f5;border-radius:999px;overflow:hidden}.progresso i{display:block;height:100%;background:linear-gradient(90deg,#0ea5a4,#16a34a);transition:width .3s}
 @media(max-width:640px){.plusGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Contraste temas 17/12: fabrica-visual.css fixa body/h2 pelo sistema (!important);
+   aqui o tema escolhido manda em tudo, sem misturar claro com escuro */
+html[data-tema=claro]{color-scheme:light}
+html[data-tema=escuro]{color-scheme:dark}
+html[data-tema=claro] body{background:#eef4fb!important;color:#10233f!important}
+html[data-tema=escuro] body{background:#0b1220!important;color:#e8eef8!important}
+html[data-tema=claro] .card,html[data-tema=claro] .regime,html[data-tema=claro] .modelo,html[data-tema=claro] .exemplo100{background:#fff!important;border-color:#d7e3f2!important;color:#10233f!important}
+html[data-tema=claro] .quadro{background:#fff!important;color:#10233f!important;border-color:#10233f!important}
+html[data-tema=claro] .nf{background:linear-gradient(180deg,#fff,#f8fbff)!important;color:#10233f!important}
+html[data-tema=claro] input,html[data-tema=claro] select{background:#fff!important;color:#10233f!important;border-color:#cbd8ea!important}
+html[data-tema=claro] .mut,html[data-tema=claro] .tituloTela p{color:#5b6b82!important}
+html[data-tema=claro] .aviso{background:#fff7ed!important;color:#7c2d12!important}
+html[data-tema=claro] .pizza{--pizza-centro:#fff}
+html[data-tema=claro] h2,html[data-tema=claro] h3,html[data-tema=claro] h4{color:#10233f!important}
+html[data-tema=claro] .hero h1,html[data-tema=claro] .didatica h2,html[data-tema=claro] .didatica h3,html[data-tema=claro] .didatica .mut{color:#fff!important}
+html[data-tema=claro] .didatica .mut{color:#dbeafe!important}
+html[data-tema=claro] table th{color:#5b6b82!important}
+html[data-tema=claro] a{color:#0b6bcb!important}
+html[data-tema=claro] .navTelas a,html[data-tema=claro] .hero a{color:#fff!important}
+html[data-tema=escuro] .card,html[data-tema=escuro] .regime,html[data-tema=escuro] .modelo,html[data-tema=escuro] .exemplo100{background:#141e30!important;border-color:#263650!important;color:#e8eef8!important}
+html[data-tema=escuro] .quadro{background:#141e30!important;color:#e8eef8!important;border-color:#e8eef8!important}
+html[data-tema=escuro] .quadro .valor{background:#2a1a08!important;color:#fed7aa!important;border-color:#fed7aa!important}
+html[data-tema=escuro] .nf{background:#101a2c!important;color:#e8eef8!important}
+html[data-tema=escuro] input,html[data-tema=escuro] select{background:#0d1626!important;color:#e8eef8!important;border-color:#334a6b!important}
+html[data-tema=escuro] .mut,html[data-tema=escuro] .tituloTela p{color:#a9bad2!important}
+html[data-tema=escuro] .aviso{background:#2a1a08!important;color:#fed7aa!important}
+html[data-tema=escuro] .pizza{--pizza-centro:#141e30}
+html[data-tema=escuro] h2,html[data-tema=escuro] h3,html[data-tema=escuro] h4{color:#e8eef8!important}
+html[data-tema=escuro] .hero h1,html[data-tema=escuro] .didatica h2,html[data-tema=escuro] .didatica h3{color:#fff!important}
+html[data-tema=escuro] .didatica .mut{color:#dbeafe!important}
+html[data-tema=escuro] table th{color:#a9bad2!important}
+html[data-tema=escuro] a{color:#7dd3fc!important}
+html[data-tema=escuro] .icone{background:#0ea5a433!important;color:#5eead4!important}
+@media(prefers-color-scheme:dark){
+ html:not([data-tema]) .card{color:#e8eef8}
+ html:not([data-tema]) h2,html:not([data-tema]) h3,html:not([data-tema]) h4{color:#e8eef8!important}
+ html:not([data-tema]) .hero h1,html:not([data-tema]) .didatica h2,html:not([data-tema]) .didatica h3{color:#fff!important}
+ html:not([data-tema]) .icone{background:#0ea5a433;color:#5eead4}
+ html:not([data-tema]) table th{color:#a9bad2}
+}
+#assistente h2{color:inherit!important}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
