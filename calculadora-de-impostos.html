@@ -1,302 +1,190 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora de Impostos da Empresa — Fábrica de Scripts</title>
-<meta name="description" content="Estime impostos de MEI, Simples Nacional, Lucro Presumido e Lucro Real, compare regimes e veja o cenário CBS/IBS 2027.">
-<style>
-*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);line-height:1.55}
-main{max-width:1100px;margin:0 auto;padding:22px 16px 56px}.topo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.topo a{text-decoration:none;font-weight:700}
-h1{margin:.15em 0}.sub{color:var(--suave);font-size:1.05rem;max-width:75ch}
-.painel{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;box-shadow:var(--sombra);padding:18px;margin:16px 0}
-label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.dica{color:var(--suave);font-size:.92rem;margin:4px 0 0}
-.botao{display:inline-block;background:var(--destaque);color:#17130a;font-weight:800;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;margin:6px 6px 0 0;min-height:46px}
-.botao.sec{background:var(--painel2);color:var(--texto);border:1px solid var(--linha)}
-.aviso{border-left:5px solid var(--destaque);padding:10px 14px;background:var(--painel2);border-radius:12px}
-.atividades{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
-.ativ{text-align:left;background:var(--painel2);color:var(--texto);border:2px solid var(--linha);border-radius:16px;padding:13px;cursor:pointer}
-.ativ.ativo{border-color:var(--destaque);outline:3px solid color-mix(in srgb,var(--destaque) 35%,transparent)}
-.ativ b{display:block}.ativ span{color:var(--suave);font-size:.9rem}
-.regimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.regime{background:var(--painel2);border:2px solid var(--linha);border-radius:18px;padding:16px}
-.regime.melhor{border-color:#16a34a;outline:3px solid color-mix(in srgb,#16a34a 30%,transparent)}
-.regime.indisponivel{opacity:.65}.selo{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--cartao);border:1px solid var(--linha)}
-.selo.verde{background:#16a34a;color:#fff;border-color:#16a34a}
-.valor{font-size:1.7rem;font-weight:900;letter-spacing:-.02em;margin:6px 0 0}
-table{width:100%;border-collapse:collapse;margin:10px 0}th,td{padding:8px;border-bottom:1px solid var(--linha);text-align:left}td:last-child,th:last-child{text-align:right}
-.barraLinha{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;margin:8px 0}
-.barra{height:16px;background:var(--painel2);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;background:var(--destaque);border-radius:99px}
-.barra i.verde{background:#16a34a}.destaqueNum{font-size:1.25rem;font-weight:900}
-details{border:1px solid var(--linha);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--painel2)}
-summary{font-weight:800;cursor:pointer}.salvas{display:grid;gap:8px}.salva{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;background:var(--painel2)}
-@media(max-width:640px){.botao{width:100%;text-align:center}.barraLinha{grid-template-columns:92px 1fr 92px}}
-@media print{.topo,.naoImprimir{display:none!important}body{background:#fff}.painel{box-shadow:none;break-inside:avoid}}
-</style><link rel="stylesheet" href="fabrica-visual.css?v=20261217"></head>
-<body><main>
-<nav class="topo"><a href="index.html">🏭 Fábrica Python</a> · <a href="javascript.html">🟨 JavaScript</a> · <a href="meus-sites.html">🌐 Meus sites</a> · <a href="mapa-projetos.html">🗺️ Mapa dos projetos</a></nav>
-<h1>🧾 Calculadora de Impostos da Empresa</h1>
-<p class="sub">Descubra quanto uma empresa pode pagar de imposto em cada regime, compare <b>MEI, Simples Nacional, Lucro Presumido e Lucro Real</b> e veja o cenário da reforma tributária em 2027. Resultado ao vivo, direto no celular.</p>
-<p class="aviso"><b>É uma estimativa para planejar, não é guia de imposto.</b> CNAE, cidade, folha e créditos mudam o valor real. Antes de abrir ou trocar de regime, confirme com um contador.</p>
-
-<section class="painel"><h2>1. O que a empresa faz?</h2>
-<label for="busca">Buscar atividade</label>
-<input id="busca" placeholder="Ex.: loja, restaurante, programador, salão, caminhão...">
-<div class="atividades" id="atividades"></div>
-<p class="dica" id="ativDica"></p></section>
-
-<section class="painel"><h2>2. Números da empresa</h2><div class="grade">
-<div><label>Faturamento por mês (R$)</label><input id="faturamento" type="number" min="0" step="100" value="30000"></div>
-<div><label>Folha de pagamento por mês (R$)</label><input id="folha" type="number" min="0" step="100" value="9000"><p class="dica">Salários + pró-labore + encargos. Serve para o Fator R.</p></div>
-<div><label>Estado (UF)</label><select id="uf"></select></div>
-<div><label>Cidade</label><input id="cidade" value="São Leopoldo"></div>
-<div><label>ICMS estimado (%)</label><input id="icms" type="number" min="0" max="35" step="0.5" value="17"><p class="dica">Alíquota interna aproximada do estado. Ajuste se souber a sua.</p></div>
-<div><label>ISS estimado (%)</label><input id="iss" type="number" min="0" max="5" step="0.5" value="3"><p class="dica">ISS do município costuma ficar entre 2% e 5%.</p></div>
-<div><label>Margem de lucro (%)</label><input id="margem" type="number" min="0" max="90" step="1" value="15"><p class="dica">Para o Lucro Real: quanto sobra de lucro sobre o faturamento.</p></div>
-<div><label>Créditos de PIS/COFINS e CBS/IBS (%)</label><input id="creditos" type="number" min="0" max="30" step="0.5" value="0"><p class="dica">Créditos sobre compras, em % do faturamento. Se não sabe, deixe 0.</p></div>
-</div></section>
-
-<section class="painel"><h2>3. Comparação dos regimes</h2>
-<p class="dica" id="resumoTopo"></p>
-<div class="regimes" id="regimes"></div>
-<h3>Comparando a carga mensal</h3><div id="grafico"></div>
-<p class="dica">O destaque verde é o menor valor <b>neste cenário</b>. Regime mais barato no papel nem sempre é o permitido para a atividade ou o melhor para crescer.</p></section>
-
-<section class="painel"><h2>Detalhe do regime escolhido</h2>
-<label>Ver detalhe de</label><select id="detalheRegime">
-<option value="mei">MEI</option><option value="simples" selected>Simples Nacional</option>
-<option value="presumido">Lucro Presumido</option><option value="real">Lucro Real</option></select>
-<div id="detalhe"></div></section>
-
-<section class="painel"><h2>🔮 Cenário 2027: CBS + IBS (reforma tributária)</h2>
-<div id="reforma"></div>
-<p class="dica">Simulação separada, sem misturar com o regime atual. A CBS substitui PIS/COFINS a partir de 2027 e o IBS entra aos poucos no lugar de ICMS/ISS. Alíquotas de referência ainda dependem de regulamentação.</p></section>
-
-<section class="painel"><h2>💡 Como pagar menos, dentro da lei</h2><ul id="dicas"></ul></section>
-
-<section class="painel naoImprimir"><h2>Guardar e levar</h2>
-<button class="botao" id="salvar" type="button">💾 Salvar esta simulação</button>
-<button class="botao sec" id="copiar" type="button">📋 Copiar resultado em texto</button>
-<button class="botao sec" id="imprimir" type="button">🖨️ Imprimir / salvar PDF</button>
-<p class="dica" id="msg"></p><div class="salvas" id="salvas"></div></section>
-
-<section class="painel"><h2>Perguntas frequentes</h2>
-<details><summary>MEI pode faturar quanto?</summary><p>O limite usado aqui é de R$ 81.000 por ano. Passou disso, a empresa sai do MEI e entra no Simples ou outro regime. Algumas atividades não podem ser MEI.</p></details>
-<details><summary>O que é Fator R?</summary><p>É a folha de pagamento dos últimos 12 meses dividida pelo faturamento do mesmo período. Em várias atividades de serviço, Fator R de 28% ou mais coloca a empresa no Anexo III do Simples, que costuma ser bem mais barato que o Anexo V.</p></details>
-<details><summary>Por que o Simples muda de alíquota?</summary><p>A alíquota depende do faturamento acumulado de 12 meses e do anexo da atividade. Aqui usamos a fórmula oficial: alíquota efetiva = (faturamento de 12 meses × alíquota da faixa − parcela a deduzir) ÷ faturamento de 12 meses.</p></details>
-<details><summary>Lucro Presumido ou Real?</summary><p>No Presumido, o imposto de renda incide sobre uma margem presumida pela lei. No Real, incide sobre o lucro de verdade: margem baixa pode favorecer o Real, margem alta costuma favorecer o Presumido. Créditos de PIS/COFINS também pesam.</p></details>
-<details><summary>A calculadora substitui o contador?</summary><p>Não. Ela serve para comparar cenários e chegar na conversa com o contador já sabendo as perguntas certas.</p></details>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Impostos — nota de tudo, clientes, folha e compras</title>
+<meta name="description" content="Simule emitir nota de tudo: clientes por dia, ticket, funcionários, compras com crédito, MEI, Simples, Presumido, Real e reforma 2027.">
+<link rel="stylesheet" href="fabrica-visual.css"><style>
+:root{--azul:#0b3d91;--teal:#0ea5a4;--verde:#16a34a}*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4fb;color:#10233f}
+@media(prefers-color-scheme:dark){body{background:#0b1220;color:#e8eef8}.card{background:#141e30!important;border-color:#263650!important}input,select{background:#0d1626;color:#e8eef8;border-color:#334a6b!important}.mut{color:#a9bad2!important}.aviso{background:#2a1a08!important;color:#fed7aa!important}}
+.hero{background:linear-gradient(135deg,#082a63,#0b3d91 55%,#0ea5a4);color:#fff;padding:34px 18px 26px}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px);line-height:1.05}
+.pill{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:5px 11px;border-radius:999px;font-size:13px}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:16px;padding:18px 0 40px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #d7e3f2;border-radius:18px;padding:18px;box-shadow:0 8px 28px #0b3d9112;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:20px}.mut{color:#5b6b82;font-size:14px}
+label{display:block;font-weight:650;margin:14px 0 5px;font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #cbd8ea;border-radius:11px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center}input[type=range]{padding:0;accent-color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:linear-gradient(160deg,#0b3d91,#0ea5a4);color:#fff;border-radius:15px;padding:14px}.kpi b{font-size:22px;display:block}.kpi span{font-size:13px;opacity:.92}
+.kpi.alt{background:linear-gradient(160deg,#7c2d12,#f59e0b)}.kpi.verde{background:linear-gradient(160deg,#14532d,#16a34a)}
+.regimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.regime{border:2px solid #d7e3f2;border-radius:15px;padding:14px;cursor:pointer;background:transparent;color:inherit;text-align:left;width:100%}
+.regime.sel{border-color:var(--teal);box-shadow:0 0 0 3px #0ea5a433}.regime.menor{border-color:var(--verde)}.regime b{font-size:20px}
+.badge{font-size:11px;background:var(--verde);color:#fff;border-radius:999px;padding:2px 8px}
+.bar{height:14px;background:#dbe7f5;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--teal));transition:width .25s}
+.linha-bolo{display:grid;grid-template-columns:150px 1fr 115px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+@media(max-width:560px){.linha-bolo{grid-template-columns:105px 1fr 92px}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #d7e3f255;text-align:right}td:first-child,th:first-child{text-align:left}
+.btn{background:var(--azul);color:#fff;border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+.btn.sec{background:var(--teal)}.aviso{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:13px;padding:12px;font-size:14px}
+a{color:#0b6bcb}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
+<h1>Calculadora de Impostos da empresa funcionando</h1>
+<p>Clientes por dia, consumo, funcionários e compras: veja quanto sai de tributo emitindo nota de tudo, quanto guardar por dia para as guias e qual regime pesa menos.</p>
+<p style="font-size:14px">Método da taxa efetiva inspirado no vídeo <a style="color:#bfdbfe" href="https://youtu.be/iD3sBwG7bCk" target="_blank" rel="noopener">“Pagamos Isso Tudo de IMPOSTOS em 2026 na Nossa Hamburgueria” — Fábio Braga / Bunker Hamburgueria</a>: somar as guias e descobrir quantos reais vão para imposto a cada R$ 100 vendidos.</p>
+</div></header>
+<main class="wrap grid"><section id="entradas">
+<div class="card"><h2>🏪 A operação</h2><p class="mut">Mexa nos controles: tudo recalcula ao vivo.</p>
+<label>Atividade</label><select id="atividade">
+<option value="restaurante">Restaurante / hamburgueria / alimentação</option><option value="comercio">Comércio / loja</option>
+<option value="ecommerce">E-commerce</option><option value="industria">Indústria</option><option value="servicos">Serviços em geral</option>
+<option value="software">Software / SaaS</option><option value="consultoria">Consultoria</option><option value="saude">Saúde / clínica</option>
+<option value="construcao">Construção</option><option value="transporte">Transporte</option></select>
+<label>Estado</label><select id="uf"><option>SP</option><option>RS</option><option>SC</option><option>PR</option><option>MG</option><option>RJ</option><option>BA</option><option>GO</option><option>Outro</option></select>
+<label>Clientes por dia</label><div class="row"><input type="range" id="clientesR" min="1" max="1000" value="120"><input type="number" id="clientes" value="120" min="0"></div>
+<label>Dias abertos no mês</label><div class="row"><input type="range" id="diasR" min="1" max="31" value="26"><input type="number" id="dias" value="26" min="1" max="31"></div>
+<label>Consumo médio por cliente (ticket) R$</label><div class="row"><input type="range" id="ticketR" min="5" max="500" value="48"><input type="number" id="ticket" value="48" min="0" step="0.01"></div>
+<label>% das vendas com nota emitida</label><div class="row"><input type="range" id="notaR" min="0" max="100" value="100"><input type="number" id="nota" value="100" min="0" max="100"></div>
+<label>% de bebidas/produtos monofásicos</label><div class="row"><input type="range" id="monoR" min="0" max="80" value="15"><input type="number" id="mono" value="15" min="0" max="100"></div>
+<p class="mut">Monofásico: PIS/Cofins já recolhido na indústria, não recolhe de novo na venda (ex.: muitas bebidas). Só para produtos enquadrados.</p>
+<label style="font-weight:500"><input type="checkbox" id="especialSP" checked style="width:auto"> Regime especial de restaurante em SP (ICMS guia ≈ 3,2% das vendas)</label></div>
+<div class="card"><h2>👥 Funcionários e custos</h2>
+<label>Número de funcionários</label><div class="row"><input type="range" id="funcR" min="0" max="200" value="12"><input type="number" id="func" value="12" min="0"></div>
+<label>Salário médio mensal R$</label><input type="number" id="salario" value="2200" min="0">
+<label>Pró-labore dos sócios R$/mês</label><input type="number" id="prolabore" value="5000" min="0">
+<label>Aluguel + outros custos fixos R$/mês</label><input type="number" id="fixos" value="12000" min="0"></div>
+<div class="card"><h2>🛒 Compras e insumos</h2>
+<label>Compras do mês R$</label><input type="number" id="compras" value="45000" min="0">
+<label>% das compras com nota (crédito quando o regime permite)</label><div class="row"><input type="range" id="compraNotaR" min="0" max="100" value="100"><input type="number" id="compraNota" value="100" min="0" max="100"></div>
+<label>Imposto embutido estimado nas compras %</label><input type="number" id="embCompra" value="18" min="0" max="60" step="0.1">
+<label>ICMS da venda % (sem regime especial)</label><input type="number" id="icms" value="12" min="0" max="30" step="0.1">
+<label>ISS do serviço %</label><input type="number" id="iss" value="5" min="0" max="10" step="0.1">
+<label>Margem de lucro para Lucro Real %</label><input type="number" id="margem" value="10" min="-50" max="80" step="0.1"></div>
+<div class="card botoes"><h2>💾 Guardar e compartilhar</h2>
+<button class="btn" id="salvar">Salvar simulação</button><button class="btn sec" id="compartilhar">Copiar link com os números</button>
+<button class="btn sec" id="exportar">Baixar texto</button><button class="btn sec" onclick="window.print()">Imprimir / PDF</button>
+<p class="mut" id="msg"></p>
+<p class="mut">Integração: <a href="meus-sites.html">Meus sites</a> · <a href="https://matheusfs92.github.io/emprego-no-brasil/">Emprego no Brasil</a> · <a href="emprego-no-brasil-ferramenta.html">Ferramenta do emprego</a></p></div>
 </section>
-<p class="sub">Estimativa educacional. Regras e alíquotas mudam com a legislação; confirme sempre a situação da sua empresa com um contador.</p>
-</main>
+<section>
+<div class="card"><h2>📊 O mês da empresa</h2><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
+<div class="card"><h2>⚖️ Regimes comparados</h2><p class="mut">Toque num regime para ver o bolo dele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
+<div class="card"><h2>🍰 Para onde vai o imposto — <span id="nomeRegime"></span></h2><div id="bolo"></div>
+<p class="mut">No vídeo da hamburgueria, a folha foi a maior fatia do bolo. Aqui você vê a sua divisão.</p></div>
+<div class="card"><h2>🛒 Compras: imposto embutido e crédito</h2><div id="comprasBox"></div></div>
+<div class="card"><h2>🗓️ Reserva para as guias</h2><div id="reserva"></div>
+<p class="mut">Regra do vídeo: precifique já contando o imposto e reserve durante o mês a guia do mês seguinte. Vencimentos variam por tributo e estado.</p></div>
+<div class="card"><h2>🔮 Cenário reforma 2027 — CBS/IBS</h2><div id="reforma"></div>
+<p class="mut">Simulação separada: CBS 10,4% + IBS 0,1% em 2027 sobre a nota, menos crédito das compras com nota.</p></div>
+<div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
+</section></main>
+<script id="core">
+// Tabelas editáveis: atualize aqui quando a lei mudar.
+const SIMPLES={I:[[180000,4,0],[360000,7.3,5940],[720000,9.5,13860],[1800000,10.7,22500],[3600000,14.3,87300],[4800000,19,378000]],
+II:[[180000,4.5,0],[360000,7.8,5940],[720000,10,13860],[1800000,11.2,22500],[3600000,14.7,85500],[4800000,30,720000]],
+III:[[180000,6,0],[360000,11.2,9360],[720000,13.5,17640],[1800000,16,35640],[3600000,21,125640],[4800000,33,648000]],
+IV:[[180000,4.5,0],[360000,9,8100],[720000,10.2,12420],[1800000,14,39780],[3600000,22,183780],[4800000,33,828000]],
+V:[[180000,15.5,0],[360000,18,4500],[720000,19.5,9900],[1800000,20.5,17100],[3600000,23,62100],[4800000,30.5,540000]]};
+const ATIV={restaurante:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},comercio:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},
+ecommerce:{anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82},industria:{anexo:'II',baseIR:8,baseCS:12,tipo:'icms',mei:82},
+servicos:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},software:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},
+consultoria:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},saude:{anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86},
+construcao:{anexo:'IV',baseIR:32,baseCS:32,tipo:'iss',mei:86},transporte:{anexo:'III',baseIR:16,baseCS:12,tipo:'icms',mei:82}};
+function aliquotaSimples(anexo,receita12){const tab=SIMPLES[anexo];let f=tab[tab.length-1];
+for(const x of tab){if(receita12<=x[0]){f=x;break}} if(receita12<=0)return tab[0][1];
+return Math.max(0,(receita12*f[1]/100-f[2])/receita12*100)}
+function presumido100(baseIR,baseCS){return{irpj:100*baseIR/100*0.15,csll:100*baseCS/100*0.09}}
+function calcular(e){
+const fat=e.clientes*e.dias*e.ticket, nota=fat*e.nota/100, salarios=e.func*e.salario, folhaBase=salarios+e.prolabore;
+const fatorR=fat?folhaBase/fat*100:0, at=ATIV[e.atividade];
+let anexo=at.anexo; if(anexo==='FATORR')anexo=fatorR>=28?'III':'V';
+const comprasNota=e.compras*e.compraNota/100, especial=e.atividade==='restaurante'&&e.uf==='SP'&&e.especialSP;
+const soma=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const encCheio={INSS_patronal:salarios*.20,FGTS:salarios*.08,terceiros_RAT:salarios*.03,INSS_prolabore:e.prolabore*.20};
+function regime(nome,itens,encargos,credito,obs){const trib=soma(itens),enc=soma(encargos),total=trib+enc;
+return{nome,itens,encargos,trib,enc,total,credito,obs,taxa100:fat?total/fat*100:0,
+porCliente:e.clientes&&e.dias?total/(e.clientes*e.dias):0,porProduto:fat?total/fat*e.ticket:0,
+reservaDia:e.dias?total/e.dias:0,sobra:fat-(e.compras-credito)-(salarios+e.prolabore+enc)-e.fixos-trib}}
+const regimes=[];
+regimes.push(regime('MEI',{DAS_MEI:at.mei},{FGTS:salarios*.08},0,fat*12>81000?'Acima do limite anual estimado do MEI.':'Dentro do limite anual estimado.'));
+const aliq=aliquotaSimples(anexo,nota*12);
+const encSimples=anexo==='IV'?{INSS_patronal:salarios*.20,FGTS:salarios*.08,INSS_prolabore:e.prolabore*.20}
+:{FGTS:salarios*.08,INSS_prolabore:e.prolabore*.11};
+regimes.push(regime('Simples Nacional',{['DAS_Anexo_'+anexo]:nota*aliq/100},encSimples,0,
+'Anexo '+anexo+', alíquota efetiva '+aliq.toFixed(2).replace('.',',')+'%'+(at.anexo==='FATORR'?' (Fator R '+fatorR.toFixed(1).replace('.',',')+'%)':'')+'. Sem crédito de PIS/Cofins.'));
+const irBase=nota*at.baseIR/100,csBase=nota*at.baseCS/100;
+let icmsIss={},credPres=0;
+if(at.tipo==='icms'){if(especial)icmsIss={ICMS_regime_especial_SP:nota*.032};
+else{credPres=comprasNota*e.icms/100;icmsIss={ICMS:Math.max(0,nota*e.icms/100-credPres)}}}
+else icmsIss={ISS:nota*e.iss/100};
+regimes.push(regime('Lucro Presumido',Object.assign({PIS_Cofins_3_65:nota*(1-e.mono/100)*.0365,
+IRPJ:irBase*.15+Math.max(0,irBase-20000)*.10,CSLL:csBase*.09},icmsIss),encCheio,credPres,
+'PIS/Cofins cumulativo 3,65%'+(e.mono?' fora a parte monofásica':'')+(especial?'; ICMS especial SP ≈3,2% sem crédito.':'; crédito de ICMS das compras com nota.')));
+const credPisCof=comprasNota*.0925,lucro=Math.max(0,fat*e.margem/100);
+let icmsIssReal={},credReal=credPisCof;
+if(at.tipo==='icms'&&!especial){const c=comprasNota*e.icms/100;credReal+=c;icmsIssReal={ICMS:Math.max(0,nota*e.icms/100-c)}}
+else if(at.tipo==='icms')icmsIssReal={ICMS_regime_especial_SP:nota*.032}; else icmsIssReal={ISS:nota*e.iss/100};
+regimes.push(regime('Lucro Real',Object.assign({PIS_Cofins_com_credito:Math.max(0,nota*.0925-credPisCof),
+IRPJ:lucro*.15+Math.max(0,lucro-20000)*.10,CSLL:lucro*.09},icmsIssReal),encCheio,credReal,
+'PIS/Cofins não cumulativo com crédito das compras com nota; IR/CSLL sobre a margem.'));
+const reforma={debito:nota*.105,credito:comprasNota*.105}; reforma.liquido=Math.max(0,reforma.debito-reforma.credito);
+return{fat,nota,semNota:fat-nota,salarios,fatorR,anexo,aliq,comprasNota,especial,regimes,reforma,
+impostoEmbutidoCompras:e.compras*e.embCompra/100}}
+if(typeof module!=='undefined')module.exports={calcular,presumido100,aliquotaSimples};
+</script>
 <script>
-"use strict";
-/* ============================================================
-   ONDE ATUALIZAR QUANDO A LEI MUDAR (só neste comentário):
-   - TAXAS.simples: faixas, alíquotas e parcelas dos Anexos I a V.
-   - TAXAS.mei: salário mínimo, limite anual e valores fixos.
-   - TAXAS.presumido / TAXAS.real: IRPJ, CSLL, PIS e COFINS.
-   - TAXAS.reforma2027: CBS/IBS de referência.
-   - ATIVIDADES: anexo, presunção e tipo de imposto por atividade.
-   ============================================================ */
-var TAXAS={
- simplesLimite:4800000,
- simples:{
-  I:{nome:"Anexo I — comércio",faixas:[[180000,4,0],[360000,7.3,5940],[720000,9.5,13860],[1800000,10.7,22500],[3600000,14.3,87300],[4800000,19,378000]]},
-  II:{nome:"Anexo II — indústria",faixas:[[180000,4.5,0],[360000,7.8,5940],[720000,10,13860],[1800000,11.2,22500],[3600000,14.7,85500],[4800000,30,720000]]},
-  III:{nome:"Anexo III — serviços",faixas:[[180000,6,0],[360000,11.2,9360],[720000,13.5,17640],[1800000,16,35640],[3600000,21,125640],[4800000,33,648000]]},
-  IV:{nome:"Anexo IV — serviços (CPP fora)",faixas:[[180000,4.5,0],[360000,9,8100],[720000,10.2,12420],[1800000,14,39780],[3600000,22,183780],[4800000,33,828000]]},
-  V:{nome:"Anexo V — serviços",faixas:[[180000,15.5,0],[360000,18,4500],[720000,19.5,9900],[1800000,20.5,17100],[3600000,23,62100],[4800000,30.5,540000]]}
- },
- mei:{salarioMinimo:1621,limiteAnual:81000,inssPct:5,icms:1,iss:5},
- presumido:{irpj:15,irpjAdicional:10,limiteAdicionalMes:20000,csll:9,pis:0.65,cofins:3},
- real:{irpj:15,irpjAdicional:10,limiteAdicionalMes:20000,csll:9,pis:1.65,cofins:7.6},
- encargosFolhaPct:27.8, /* INSS patronal + terceiros, estimativa fora do Simples */
- reforma2027:{cbs:10.4,ibs:0.1,referencia:10.5}
-};
-/* anexo: I-V ou "fatorR" (III se folha>=28%, senão V).
-   presuncaoIRPJ/CSLL em % do faturamento. impostoLocal: icms ou iss. */
-var ATIVIDADES=[
- {id:"comercio",nome:"🛒 Comércio / loja",desc:"Varejo, mercado, loja física",busca:"loja comercio varejo mercado venda produto",anexo:"I",presIRPJ:8,presCSLL:12,local:"icms",mei:"comercio"},
- {id:"ecommerce",nome:"📦 E-commerce",desc:"Loja virtual, marketplace",busca:"ecommerce loja virtual internet marketplace shopee mercado livre",anexo:"I",presIRPJ:8,presCSLL:12,local:"icms",mei:"comercio"},
- {id:"industria",nome:"🏭 Indústria / fábrica",desc:"Produção e fabricação",busca:"industria fabrica producao manufatura",anexo:"II",presIRPJ:8,presCSLL:12,local:"icms",mei:"industria"},
- {id:"restaurante",nome:"🍽️ Restaurante / comida",desc:"Restaurante, lanche, delivery",busca:"restaurante comida lanche delivery pizzaria bar",anexo:"I",presIRPJ:8,presCSLL:12,local:"icms",mei:"comercio"},
- {id:"software",nome:"💻 Software / SaaS / TI",desc:"Sistema, aplicativo, suporte",busca:"software saas ti programador sistema aplicativo tecnologia",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null},
- {id:"consultoria",nome:"🧠 Consultoria",desc:"Consultoria e assessoria",busca:"consultoria assessoria gestao marketing agencia",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null},
- {id:"saude",nome:"🩺 Saúde / clínica",desc:"Clínica, dentista, fisioterapia",busca:"saude clinica dentista medico fisioterapia psicologo",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null},
- {id:"beleza",nome:"💇 Beleza / salão",desc:"Salão, barbearia, estética",busca:"salao beleza barbearia estetica manicure",anexo:"III",presIRPJ:32,presCSLL:32,local:"iss",mei:"servicos"},
- {id:"servicos",nome:"🔧 Serviços em geral",desc:"Manutenção, reparo, instalação",busca:"servico manutencao reparo instalacao tecnico oficina",anexo:"III",presIRPJ:32,presCSLL:32,local:"iss",mei:"servicos"},
- {id:"construcao",nome:"🏗️ Construção / obra",desc:"Construção civil e empreitada",busca:"construcao obra pedreiro empreiteira reforma",anexo:"IV",presIRPJ:32,presCSLL:32,local:"iss",mei:"servicos"},
- {id:"transporte",nome:"🚚 Transporte",desc:"Frete e transporte de cargas",busca:"transporte frete caminhao entrega logistica",anexo:"III",presIRPJ:8,presCSLL:12,local:"icms",mei:"servicos"},
- {id:"educacao",nome:"🎓 Educação / curso",desc:"Escola, curso, treinamento",busca:"educacao escola curso treinamento aula",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null}
-];
-var ICMS_UF={AC:19,AL:19,AM:20,AP:18,BA:20.5,CE:20,DF:20,ES:17,GO:19,MA:22,MG:18,MS:17,MT:17,PA:19,PB:20,PE:20.5,PI:21,PR:19.5,RJ:22,RN:20,RO:19.5,RR:20,RS:17,SC:17,SE:19,SP:18,TO:20};
-var estado={atividade:"comercio"};
-function $(id){return document.getElementById(id);}
-function num(id){var v=parseFloat(($(id)||{}).value);return isFinite(v)&&v>0?v:0;}
-function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
-function pct(v){return v.toFixed(2).replace(".",",")+"%";}
-function semAcento(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-function atividade(){return ATIVIDADES.filter(function(a){return a.id===estado.atividade;})[0]||ATIVIDADES[0];}
-function anexoDe(a,fatorR){if(a.anexo==="fatorR")return fatorR>=28?"III":"V";return a.anexo;}
-function aliquotaEfetivaSimples(anexo,rbt12){
- var faixas=TAXAS.simples[anexo].faixas;
- for(var i=0;i<faixas.length;i++){if(rbt12<=faixas[i][0])return Math.max(0,(rbt12*faixas[i][1]/100-faixas[i][2])/rbt12*100);}
- return null;
-}
-function irpjComAdicional(baseMes){
- var t=TAXAS.presumido,valor=baseMes*t.irpj/100;
- if(baseMes>t.limiteAdicionalMes)valor+=(baseMes-t.limiteAdicionalMes)*t.irpjAdicional/100;
- return valor;
-}
-function calcular(){
- var a=atividade(),fat=num("faturamento"),folha=num("folha"),rbt12=fat*12;
- var fatorR=fat>0?folha/fat*100:0,anexo=anexoDe(a,fatorR);
- var localPct=a.local==="icms"?num("icms"):num("iss");
- var localNome=a.local==="icms"?"ICMS estimado":"ISS estimado";
- var creditos=num("creditos")/100*fat;
- var resultados={};
- /* MEI */
- var mei=TAXAS.mei,das=mei.salarioMinimo*mei.inssPct/100+(a.mei==="comercio"||a.mei==="industria"?mei.icms:0)+(a.mei==="servicos"?mei.iss:0);
- resultados.mei={nome:"MEI",ok:!!a.mei&&rbt12<=mei.limiteAnual,total:das,
-  motivo:!a.mei?"Esta atividade em geral não entra no MEI.":(rbt12>mei.limiteAnual?"Faturamento acima do limite de "+brl(mei.limiteAnual)+"/ano.":"Dentro do limite anual."),
-  linhas:[["INSS (5% do salário mínimo)",mei.salarioMinimo*mei.inssPct/100],
-   [a.mei==="servicos"?"ISS fixo":"ICMS fixo",a.mei==="servicos"?mei.iss:mei.icms]]};
- /* Simples */
- var aliq=rbt12>0?aliquotaEfetivaSimples(anexo,rbt12):0;
- var simplesOk=rbt12<=TAXAS.simplesLimite&&fat>0;
- var dasSimples=fat*(aliq||0)/100;
- var linhasSimples=[["DAS do Simples ("+TAXAS.simples[anexo].nome+", alíquota efetiva "+pct(aliq||0)+")",dasSimples]];
- if(anexo==="IV")linhasSimples.push(["INSS patronal sobre a folha (fora do DAS no Anexo IV)",folha*20/100]);
- if(rbt12>3600000)linhasSimples.push([localNome+" fora do DAS acima de R$ 3,6 mi/ano (estimado)",fat*localPct/100]);
- resultados.simples={nome:"Simples Nacional",ok:simplesOk,total:linhasSimples.reduce(function(s,l){return s+l[1];},0),
-  motivo:simplesOk?TAXAS.simples[anexo].nome+(a.anexo==="fatorR"?" pelo Fator R de "+pct(fatorR)+".":"."):"Acima do limite de R$ 4,8 milhões/ano.",
-  linhas:linhasSimples};
- /* Presumido */
- var baseIRPJ=fat*a.presIRPJ/100,baseCSLL=fat*a.presCSLL/100,p=TAXAS.presumido;
- var linhasPres=[["IRPJ (presunção de "+a.presIRPJ+"%)",irpjComAdicional(baseIRPJ)],
-  ["CSLL (presunção de "+a.presCSLL+"%)",baseCSLL*p.csll/100],
-  ["PIS (0,65%)",fat*p.pis/100],["COFINS (3%)",fat*p.cofins/100],
-  [localNome+" ("+pct(localPct)+")",fat*localPct/100],
-  ["Encargos sobre a folha (estimados)",folha*TAXAS.encargosFolhaPct/100]];
- resultados.presumido={nome:"Lucro Presumido",ok:fat>0,total:linhasPres.reduce(function(s,l){return s+l[1];},0),
-  motivo:"Imposto de renda sobre margem presumida de "+a.presIRPJ+"%.",linhas:linhasPres};
- /* Real */
- var lucro=fat*num("margem")/100,r=TAXAS.real;
- var linhasReal=[["IRPJ sobre o lucro",irpjComAdicional(lucro)],
-  ["CSLL sobre o lucro",lucro*r.csll/100],
-  ["PIS (1,65%) menos créditos",Math.max(0,fat*r.pis/100-creditos/2)],
-  ["COFINS (7,6%) menos créditos",Math.max(0,fat*r.cofins/100-creditos/2)],
-  [localNome+" ("+pct(localPct)+")",fat*localPct/100],
-  ["Encargos sobre a folha (estimados)",folha*TAXAS.encargosFolhaPct/100]];
- resultados.real={nome:"Lucro Real",ok:fat>0,total:linhasReal.reduce(function(s,l){return s+l[1];},0),
-  motivo:"Lucro estimado de "+pct(num("margem"))+" do faturamento.",linhas:linhasReal};
- return {a:a,fat:fat,folha:folha,rbt12:rbt12,fatorR:fatorR,anexo:anexo,resultados:resultados,creditos:creditos};
-}
-function renderAtividades(){
- var busca=semAcento($("busca").value);
- $("atividades").innerHTML=ATIVIDADES.filter(function(a){
-  return !busca||semAcento(a.nome+" "+a.desc+" "+a.busca).indexOf(busca)>=0;
- }).map(function(a){
-  return '<button type="button" class="ativ'+(a.id===estado.atividade?" ativo":"")+'" data-ativ="'+a.id+'"><b>'+a.nome+"</b><span>"+a.desc+"</span></button>";
- }).join("")||'<p class="dica">Nenhuma atividade encontrada. Tente outra palavra.</p>';
- Array.prototype.forEach.call(document.querySelectorAll("[data-ativ]"),function(b){
-  b.onclick=function(){estado.atividade=b.getAttribute("data-ativ");render();};
- });
-}
-function render(){
- renderAtividades();
- var c=calcular(),a=c.a;
- $("ativDica").textContent="Atividade escolhida: "+a.nome.replace(/^\S+\s/,"")+". No Simples cai no "+TAXAS.simples[c.anexo].nome+(a.anexo==="fatorR"?" (Fator R atual: "+pct(c.fatorR)+").":".");
- $("resumoTopo").textContent="Faturamento de "+brl(c.fat)+"/mês ("+brl(c.rbt12)+"/ano), folha de "+brl(c.folha)+"/mês, em "+($("cidade").value||"sua cidade")+"/"+$("uf").value+".";
- var ordem=["mei","simples","presumido","real"];
- var validos=ordem.filter(function(k){return c.resultados[k].ok;});
- var melhor=validos.sort(function(x,y){return c.resultados[x].total-c.resultados[y].total;})[0];
- $("regimes").innerHTML=ordem.map(function(k){
-  var r=c.resultados[k],carga=c.fat>0?r.total/c.fat*100:0;
-  return '<div class="regime'+(k===melhor?" melhor":"")+(r.ok?"":" indisponivel")+'">'+
-   '<span class="selo'+(k===melhor?" verde":"")+'">'+(k===melhor?"Menor neste cenário":(r.ok?"Disponível":"Não cabe aqui"))+"</span>"+
-   "<h3>"+r.nome+'</h3><p class="valor">'+brl(r.total)+'<span style="font-size:.95rem;font-weight:600"> /mês</span></p>'+
-   "<p>"+brl(r.total*12)+" por ano · carga de <b>"+pct(carga)+"</b> do faturamento</p>"+
-   '<p class="dica">'+r.motivo+"</p></div>";
- }).join("");
- var max=Math.max.apply(null,ordem.map(function(k){return c.resultados[k].total;}))||1;
- $("grafico").innerHTML=ordem.map(function(k){
-  var r=c.resultados[k];
-  return '<div class="barraLinha"><span>'+r.nome+'</span><span class="barra"><i class="'+(k===melhor?"verde":"")+'" style="width:'+Math.max(2,r.total/max*100)+'%"></i></span><b>'+brl(r.total)+"</b></div>";
- }).join("");
- var d=c.resultados[$("detalheRegime").value];
- $("detalhe").innerHTML="<h3>"+d.nome+"</h3><table><tr><th>Imposto / encargo</th><th>Por mês</th></tr>"+
-  d.linhas.map(function(l){return "<tr><td>"+l[0]+"</td><td>"+brl(l[1])+"</td></tr>";}).join("")+
-  "<tr><td><b>Total estimado</b></td><td><b>"+brl(d.total)+"</b></td></tr></table>"+
-  '<p class="dica">'+d.motivo+" Carga de "+pct(c.fat>0?d.total/c.fat*100:0)+" do faturamento.</p>";
- /* Reforma 2027 */
- var ref=TAXAS.reforma2027,bruto=c.fat*(ref.cbs+ref.ibs)/100,liquido=Math.max(0,bruto-c.creditos);
- $("reforma").innerHTML='<p class="destaqueNum">CBS '+pct(ref.cbs)+' + IBS '+pct(ref.ibs)+' = '+brl(bruto)+' por mês</p>'+
-  "<p>Com os créditos informados ("+brl(c.creditos)+"), o valor líquido estimado cai para <b>"+brl(liquido)+"/mês</b> ("+pct(c.fat>0?liquido/c.fat*100:0)+" do faturamento). "+
-  "A referência cheia da CBS é de "+pct(ref.referencia)+"; em 2027/2028 a nota usa CBS de "+pct(ref.cbs)+" + IBS de "+pct(ref.ibs)+". "+
-  "Isso substitui PIS/COFINS e, aos poucos, ICMS/ISS — não some com o imposto atual.</p>";
- /* Dicas conforme perfil */
- var dicas=[
-  "Compare o regime todo ano: faturamento e folha mudam, e o mais barato muda junto.",
-  "Emita nota correta para a atividade real. CNAE errado pode jogar a empresa num anexo mais caro e gerar multa.",
-  "Separe pró-labore de distribuição de lucros com orientação do contador: pró-labore tem INSS e imposto de renda, lucro distribuído tem regra própria."];
- if(a.anexo==="fatorR")dicas.unshift(c.fatorR>=28?
-  "Seu Fator R está em "+pct(c.fatorR)+", acima de 28%: você fica no Anexo III, o mais barato para este serviço. Manter a folha formal ajuda a segurar esse anexo.":
-  "Seu Fator R está em "+pct(c.fatorR)+", abaixo de 28%: você cai no Anexo V, bem mais caro. Folha formal de pelo menos "+brl(c.fat*0.28)+"/mês levaria ao Anexo III — compare o custo da folha com a economia no DAS.");
- if(c.rbt12<=TAXAS.mei.limiteAnual&&a.mei)dicas.push("Com este faturamento o MEI ainda cabe e costuma ser o mais barato. Fique de olho no limite anual para não ser desenquadrado de surpresa.");
- if(c.rbt12>TAXAS.mei.limiteAnual)dicas.push("Você já passou do limite do MEI. Planeje a migração antes do desenquadramento para não pagar imposto retroativo.");
- if(num("margem")<a.presIRPJ)dicas.push("Sua margem ("+pct(num("margem"))+") é menor que a presunção do Presumido ("+a.presIRPJ+"%): vale simular o Lucro Real com o contador, principalmente se tiver créditos de PIS/COFINS.");
- dicas.push("Pergunte sobre incentivo fiscal da sua cidade/estado e do seu setor antes de escolher onde abrir. Mudança de endereço pode mudar ICMS e ISS.");
- $("dicas").innerHTML=dicas.map(function(x){return "<li>"+x+"</li>";}).join("");
- window.__ultimoCalculo=c;window.__melhor=melhor;
-}
-function textoResultado(){
- var c=window.__ultimoCalculo||calcular();
- var linhas=["Calculadora de Impostos da Empresa — estimativa",
-  "Atividade: "+c.a.nome,"Faturamento: "+brl(c.fat)+"/mês · Folha: "+brl(c.folha)+"/mês",
-  "Cidade/UF: "+($("cidade").value||"")+"/"+$("uf").value,""];
- ["mei","simples","presumido","real"].forEach(function(k){
-  var r=c.resultados[k];
-  linhas.push(r.nome+": "+brl(r.total)+"/mês ("+pct(c.fat>0?r.total/c.fat*100:0)+")"+(r.ok?"":" — não cabe neste cenário"));
- });
- linhas.push("","Estimativa educacional. Confirme com um contador antes de decidir.");
- return linhas.join("\n");
-}
-function renderSalvas(){
- var lista=[];
- try{lista=JSON.parse(localStorage.getItem("calcImpostosSimulacoes")||"[]");}catch(e){}
- $("salvas").innerHTML=lista.map(function(s,i){
-  return '<div class="salva"><span><b>'+s.nome+"</b><br>"+s.resumo+'</span><button class="botao sec" type="button" data-apagar="'+i+'">Apagar</button></div>';
- }).join("");
- Array.prototype.forEach.call(document.querySelectorAll("[data-apagar]"),function(b){
-  b.onclick=function(){
-   var l=[];try{l=JSON.parse(localStorage.getItem("calcImpostosSimulacoes")||"[]");}catch(e){}
-   l.splice(parseInt(b.getAttribute("data-apagar"),10),1);
-   localStorage.setItem("calcImpostosSimulacoes",JSON.stringify(l));renderSalvas();
-  };
- });
-}
-function iniciar(){
- var uf=$("uf");
- uf.innerHTML=Object.keys(ICMS_UF).sort().map(function(k){return '<option value="'+k+'"'+(k==="RS"?" selected":"")+">"+k+"</option>";}).join("");
- uf.onchange=function(){$("icms").value=ICMS_UF[uf.value];render();};
- ["busca","faturamento","folha","cidade","icms","iss","margem","creditos","detalheRegime"].forEach(function(id){
-  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
- });
- $("salvar").onclick=function(){
-  var c=window.__ultimoCalculo||calcular(),lista=[];
-  try{lista=JSON.parse(localStorage.getItem("calcImpostosSimulacoes")||"[]");}catch(e){}
-  lista.unshift({nome:c.a.nome+" · "+brl(c.fat)+"/mês",resumo:"Simples "+brl(c.resultados.simples.total)+" · Presumido "+brl(c.resultados.presumido.total)+" · Real "+brl(c.resultados.real.total)});
-  localStorage.setItem("calcImpostosSimulacoes",JSON.stringify(lista.slice(0,10)));
-  $("msg").textContent="Simulação salva neste aparelho.";renderSalvas();
- };
- $("copiar").onclick=function(){
-  var t=textoResultado();
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){$("msg").textContent="Resultado copiado.";});
-  else $("msg").textContent=t;
- };
- $("imprimir").onclick=function(){window.print();};
- render();renderSalvas();
-}
-if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",iniciar);
+const $=id=>document.getElementById(id);
+const BRL=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const BRL2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pares=[['clientesR','clientes'],['diasR','dias'],['ticketR','ticket'],['notaR','nota'],['monoR','mono'],['funcR','func'],['compraNotaR','compraNota']];
+let sel=2;
+function entradas(){return{atividade:$('atividade').value,uf:$('uf').value,clientes:+$('clientes').value||0,dias:+$('dias').value||1,
+ticket:+$('ticket').value||0,nota:+$('nota').value||0,mono:+$('mono').value||0,especialSP:$('especialSP').checked,
+func:+$('func').value||0,salario:+$('salario').value||0,prolabore:+$('prolabore').value||0,fixos:+$('fixos').value||0,
+compras:+$('compras').value||0,compraNota:+$('compraNota').value||0,embCompra:+$('embCompra').value||0,
+icms:+$('icms').value||0,iss:+$('iss').value||0,margem:+$('margem').value||0}}
+function aplicar(e){for(const k in e){const el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=!!e[k];else el.value=e[k]}
+for(const[a,b]of pares)$(a).value=$(b).value}
+function render(){const e=entradas(),r=calcular(e),x=r.regimes[sel];
+$('kpis').innerHTML=`<div class="kpi"><span>Faturamento/mês</span><b>${BRL(r.fat)}</b><span>${e.clientes} clientes × ${e.dias} dias × ${BRL2(e.ticket)}</span></div>
+<div class="kpi"><span>Nota emitida/mês</span><b>${BRL(r.nota)}</b><span>${e.nota}% das vendas</span></div>
+<div class="kpi alt"><span>Imposto do regime escolhido</span><b>${BRL(x.total)}/mês</b><span>${BRL(x.total*12)}/ano</span></div>
+<div class="kpi alt"><span>Taxa efetiva</span><b>R$ ${x.taxa100.toFixed(2).replace('.',',')}</b><span>a cada R$ 100 vendidos</span></div>
+<div class="kpi"><span>Imposto por cliente</span><b>${BRL2(x.porCliente)}</b><span>num ticket de ${BRL2(e.ticket)}: ${BRL2(x.porProduto)}</span></div>
+<div class="kpi verde"><span>Sobra estimada/mês</span><b>${BRL(x.sobra)}</b><span>depois de compras, folha, fixos e tributos</span></div>`;
+$('resumoNota').textContent=r.semNota>0?`Atenção: ${BRL(r.semNota)}/mês ficariam sem nota. O tributo usa só a parte com nota; o padrão é 100%.`
+:'Cenário com nota de tudo: 100% das vendas com nota emitida.';
+const menor=Math.min(...r.regimes.map(y=>y.total));
+$('regimes').innerHTML=r.regimes.map((y,i)=>`<button class="regime ${i===sel?'sel':''} ${y.total===menor?'menor':''}" onclick="sel=${i};render()">
+<span>${y.nome} ${y.total===menor?'<span class="badge">menor aqui</span>':''}</span><br><b>${BRL(y.total)}/mês</b><br>
+<span class="mut">R$ ${y.taxa100.toFixed(2).replace('.',',')} a cada R$ 100 · ${BRL2(y.porCliente)}/cliente<br>${y.obs}</span></button>`).join('');
+$('nomeRegime').textContent=x.nome;
+const bolo=Object.assign({},x.itens,{'Folha (encargos)':x.enc});
+$('bolo').innerHTML=Object.entries(bolo).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+`<div class="linha-bolo"><span>${k.replaceAll('_',' ')}</span><div class="bar"><i style="width:${x.total?v/x.total*100:0}%"></i></div><b>${BRL(v)} · ${x.total?(v/x.total*100).toFixed(1).replace('.',','):0}%</b></div>`).join('')
++`<p class="mut">Folha: ${Object.entries(x.encargos).map(([k,v])=>k.replaceAll('_',' ')+' '+BRL(v)).join(' · ')}. Salários ${BRL(r.salarios)} + pró-labore ${BRL(e.prolabore)}.</p>`;
+$('comprasBox').innerHTML=`<p>Compras de <b>${BRL(e.compras)}/mês</b>, sendo <b>${BRL(r.comprasNota)}</b> com nota. Imposto embutido estimado: <b>${BRL(r.impostoEmbutidoCompras)}</b> (${e.embCompra}%).</p>
+<table><tr><th>Regime</th><th>Crédito deduzido</th><th>Custo líquido</th></tr>
+${r.regimes.map(y=>`<tr><td>${y.nome}</td><td>${BRL(y.credito)}</td><td>${BRL(e.compras-y.credito)}</td></tr>`).join('')}</table>
+<p class="mut">Simples e Presumido não têm crédito de PIS/Cofins. No Real, compra com nota gera crédito. ICMS tem crédito no regime normal, não no especial SP.</p>`;
+$('reserva').innerHTML=`<div class="kpis"><div class="kpi alt"><span>Guardar por dia aberto</span><b>${BRL2(x.reservaDia)}</b><span>para as guias do mês seguinte</span></div>
+<div class="kpi"><span>Guias do mês</span><b>${BRL(x.total)}</b><span>tributos + encargos</span></div>
+<div class="kpi"><span>Por cliente</span><b>${BRL2(x.porCliente)}</b><span>já embutir no preço</span></div></div>
+<p class="mut">Vendeu hoje, já separa ${BRL2(x.reservaDia)}. A guia não vira surpresa.</p>`;
+$('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto <b>${BRL(r.reforma.debito)}</b>, menos crédito das compras com nota <b>${BRL(r.reforma.credito)}</b> = <b>${BRL(r.reforma.liquido)}/mês</b> (R$ ${r.fat?(r.reforma.liquido/r.fat*100).toFixed(2).replace('.',','):0} a cada R$ 100, só essa parte).</p>`;
+window._ultimo={e,r,x}}
+for(const[a,b]of pares){$(a).addEventListener('input',()=>{$(b).value=$(a).value;render()});
+$(b).addEventListener('input',()=>{$(a).value=$(b).value;render()})}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',render));
+$('salvar').onclick=()=>{localStorage.setItem('calcImpostos',JSON.stringify(entradas()));$('msg').textContent='Simulação salva neste aparelho.'};
+$('compartilhar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+btoa(unescape(encodeURIComponent(JSON.stringify(entradas()))));
+try{await navigator.clipboard.writeText(u);$('msg').textContent='Link copiado com os números.'}catch(_){$('msg').textContent=u}};
+$('exportar').onclick=()=>{const{e,r,x}=window._ultimo;
+const txt=`Calculadora de Impostos — simulação\nAtividade: ${e.atividade} (${e.uf})\nClientes/dia: ${e.clientes} · dias: ${e.dias} · ticket: ${BRL2(e.ticket)}\nFaturamento/mês: ${BRL(r.fat)} · nota: ${BRL(r.nota)}\nRegime: ${x.nome} — ${BRL(x.total)}/mês (R$ ${x.taxa100.toFixed(2)} a cada R$ 100, ${BRL2(x.porCliente)}/cliente)\nGuardar por dia: ${BRL2(x.reservaDia)}\nComparativo: ${r.regimes.map(y=>y.nome+' '+BRL(y.total)).join(' · ')}\nEstimativa — consulte um contador.`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='simulacao-impostos.txt';a.click()};
+const q=new URLSearchParams(location.search).get('s');
+if(q){try{aplicar(JSON.parse(decodeURIComponent(escape(atob(q)))))}catch(_){}}
+else{try{const s=localStorage.getItem('calcImpostos');if(s)aplicar(JSON.parse(s))}catch(_){}}
+render();
 </script></body></html>
