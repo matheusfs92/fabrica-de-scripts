@@ -351,7 +351,21 @@ html[data-tema=escuro] #aprenda .quadro .fala,html[data-tema=escuro] #aprenda .q
 <option value="ecommerce">E-commerce</option><option value="industria">Indústria</option><option value="servicos">Serviços em geral</option>
 <option value="software">Software / SaaS</option><option value="consultoria">Consultoria</option><option value="saude">Saúde / clínica</option>
 <option value="construcao">Construção</option><option value="transporte">Transporte de carga fracionada / transportadora</option></select>
-<label>Estado</label><select id="uf"><option>SP</option><option>RS</option><option>SC</option><option>PR</option><option>MG</option><option>RJ</option><option>BA</option><option>GO</option><option>Outro</option></select>
+<label>Estado</label><select id="uf"><option>SP</option><option selected>RS</option><option>SC</option><option>PR</option><option>MG</option><option>RJ</option><option>BA</option><option>GO</option><option>Outro</option></select>
+<label>Cidade de referência</label><select id="cidadeRef">
+<option value="sao-leopoldo" selected>São Leopoldo/RS</option><option value="porto-alegre">Porto Alegre/RS</option>
+<option value="caxias-do-sul">Caxias do Sul/RS</option><option value="florianopolis">Florianópolis/SC</option>
+<option value="curitiba">Curitiba/PR</option><option value="sao-paulo">São Paulo/SP</option>
+<option value="rio-de-janeiro">Rio de Janeiro/RJ</option><option value="belo-horizonte">Belo Horizonte/MG</option>
+<option value="salvador">Salvador/BA</option><option value="goiania">Goiânia/GO</option>
+<option value="interior">Interior / cidade menor</option><option value="">Outra cidade (só pelo estado)</option></select>
+<div class="aviso" style="margin:12px 0"><b>Valor recomendado da região (editável)</b>
+<div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:8px;margin-top:8px">
+<div><label>Ticket recomendado R$/cliente</label><input type="number" id="recTicket" min="0" step="0.01"></div>
+<div><label>Custo recomendado R$/cliente</label><input type="number" id="recCusto" min="0" step="0.01"></div></div>
+<p id="recInfo" style="margin:8px 0"></p>
+<button type="button" class="btn" id="usarRecomendado">Usar recomendado nos itens</button>
+<p style="margin:8px 0 0"><b>Fonte/estimativa:</b> média do exemplo da atividade nesta calculadora (referências citadas nos modelos: Sebrae, iFood/Abrasel, IBGE/ABRAS e fontes setoriais) × ajuste regional estimado de preço/custo. <b>Não é média oficial da cidade</b> — confira preço, aluguel e custo reais do teu ponto e edite os dois valores se precisar.</p></div>
 <label>Clientes por dia</label><div class="row"><input type="range" id="clientesR" min="1" max="1000" value="120"><input type="number" id="clientes" value="120" min="0"></div>
 <label>Dias abertos no mês</label><div class="row"><input type="range" id="diasR" min="1" max="31" value="26"><input type="number" id="dias" value="26" min="1" max="31"></div>
 <label>Consumo médio por cliente (ticket) R$</label><div class="row"><input type="range" id="ticketR" min="5" max="500" value="48"><input type="number" id="ticket" value="48" min="0" step="0.01"></div>
@@ -679,6 +693,53 @@ industria:[['Unidade vendida',10,25,14]],servicos:[['Hora de serviço',1,150,30]
 consultoria:[['Hora de consultoria',1,250,40]],saude:[['Consulta',1,200,50]],construcao:[['Diária/serviço',1,400,180]],
 transporte:[['Frete-peso fracionado',1,150,58],['Coleta/entrega',1,25,14],['Seguro/GRIS e taxas',1,10,6],['Pedágio repassado',1,5,4]]};
 let itens=[['Hambúrguer',1,32,12],['Bebida',1,8,2],['Sobremesa',1,8,3]].map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));
+// Compras do mês ligadas ao custo dos itens: compras = base + custo/cliente × clientes × dias × fator.
+// O fator é calibrado ao aplicar modelo/atividade para preservar o total daquele modelo;
+// depois, mexer em preço/custo/qtd/clientes recalcula ticket, compras, lucro, pizza e nota ao vivo.
+let fatorComprasItens=1,baseComprasItens=0;
+function volumeMes(){return (+$('clientes').value||0)*(+$('dias').value||1)}
+function calibrarComprasItens(comprasInformadas){const custoMes=custoItens(itens)*volumeMes();
+if(custoMes>0){fatorComprasItens=(+comprasInformadas||0)/custoMes;baseComprasItens=0}
+else{fatorComprasItens=1;baseComprasItens=+comprasInformadas||0}
+return comprasDosItens()}
+function comprasDosItens(){return Math.max(0,baseComprasItens+custoItens(itens)*volumeMes()*fatorComprasItens)}
+function usarItensDaAtividade(){const preset=PRESETS[$('atividade').value]||PRESETS.servicos;
+itens=preset.map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));
+$('modoItens').checked=true;$('modoManual').checked=false;
+fatorComprasItens=1;baseComprasItens=0;desenharItens()}
+// Recomendado regional: preset da atividade × fator estimado da cidade/estado. Editável.
+const REGIAO_REF={'sao-leopoldo':{nome:'São Leopoldo/RS',uf:'RS',preco:.98,custo:.99},
+'porto-alegre':{nome:'Porto Alegre/RS',uf:'RS',preco:1.03,custo:1.02},
+'caxias-do-sul':{nome:'Caxias do Sul/RS',uf:'RS',preco:1,custo:1},
+florianopolis:{nome:'Florianópolis/SC',uf:'SC',preco:1.08,custo:1.05},
+curitiba:{nome:'Curitiba/PR',uf:'PR',preco:1.05,custo:1.03},
+'sao-paulo':{nome:'São Paulo/SP',uf:'SP',preco:1.18,custo:1.12},
+'rio-de-janeiro':{nome:'Rio de Janeiro/RJ',uf:'RJ',preco:1.12,custo:1.08},
+'belo-horizonte':{nome:'Belo Horizonte/MG',uf:'MG',preco:1.02,custo:1},
+salvador:{nome:'Salvador/BA',uf:'BA',preco:.95,custo:.97},
+goiania:{nome:'Goiânia/GO',uf:'GO',preco:.96,custo:.97},
+interior:{nome:'interior/cidade menor',uf:null,preco:.92,custo:.95}};
+const UF_REF={SP:{preco:1.12,custo:1.08},RS:{preco:1,custo:1},SC:{preco:1.05,custo:1.03},
+PR:{preco:1.03,custo:1.02},MG:{preco:1,custo:.99},RJ:{preco:1.09,custo:1.06},
+BA:{preco:.95,custo:.97},GO:{preco:.96,custo:.97},Outro:{preco:1,custo:1}};
+function recomendadoRegional(){const preset=PRESETS[$('atividade').value]||PRESETS.servicos;
+const baseTicket=preset.reduce((a,x)=>a+x[1]*x[2],0),baseCusto=preset.reduce((a,x)=>a+x[1]*x[3],0);
+const cid=REGIAO_REF[$('cidadeRef').value],f=cid||UF_REF[$('uf').value]||UF_REF.Outro;
+return{ticket:baseTicket*f.preco,custo:baseCusto*f.custo,baseTicket,baseCusto,
+local:cid?cid.nome:'estado '+$('uf').value,fatorPreco:f.preco,fatorCusto:f.custo}}
+function atualizarRecomendado(){if(!$('recTicket'))return;const r=recomendadoRegional();
+$('recTicket').value=r.ticket.toFixed(2);$('recCusto').value=r.custo.toFixed(2);
+$('recInfo').innerHTML='Para <b>'+r.local+'</b>: ticket <b>'+BRL2(r.ticket)+'</b> e custo <b>'+BRL2(r.custo)+
+'</b> por cliente (margem bruta '+BRL2(r.ticket-r.custo)+'). Base da atividade '+BRL2(r.baseTicket)+'/'+BRL2(r.baseCusto)+
+' × ajuste regional estimado '+String(r.fatorPreco).replace('.',',')+' no preço e '+String(r.fatorCusto).replace('.',',')+' no custo.'}
+function usarRecomendado(){const alvoTicket=+$('recTicket').value||0,alvoCusto=+$('recCusto').value||0;
+const atualTicket=somaItens(itens),atualCusto=custoItens(itens);
+if(atualTicket>0)itens.forEach(i=>i.preco=Math.round(i.preco*alvoTicket/atualTicket*100)/100);
+else if(itens.length)itens[0].preco=alvoTicket;
+if(atualCusto>0)itens.forEach(i=>i.custo=Math.round(i.custo*alvoCusto/atualCusto*100)/100);
+else if(itens.length)itens[0].custo=alvoCusto;
+$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();render();
+$('msg').textContent='Valor recomendado aplicado nos itens: ticket e custo recalculados com compras, lucro, pizza e nota.'}
 function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}
 function desenharItens(){$('itens').innerHTML=itens.map((i,n)=>`<div class="item">
 <label>Item<input data-i="${n}" data-k="nome" value="${esc(i.nome)}"></label>
@@ -687,19 +748,30 @@ function desenharItens(){$('itens').innerHTML=itens.map((i,n)=>`<div class="item
 <label>Custo R$<input type="number" min="0" step="0.01" data-i="${n}" data-k="custo" value="${i.custo}"></label>
 <button type="button" class="remover" data-rem="${n}" title="Remover item">×</button></div>`).join('');
 document.querySelectorAll('#itens input').forEach(el=>el.addEventListener('input',()=>{
-const i=itens[+el.dataset.i];i[el.dataset.k]=el.dataset.k==='nome'?el.value:(+el.value||0);render()}));
-document.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{itens.splice(+b.dataset.rem,1);desenharItens();render()})}
+const i=itens[+el.dataset.i];i[el.dataset.k]=el.dataset.k==='nome'?el.value:(+el.value||0);
+$('modoItens').checked=true;$('modoManual').checked=false;render()}));
+document.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{itens.splice(+b.dataset.rem,1);
+$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();render()})}
 function entradas(){const soma=somaItens(itens),modo=$('modoItens').checked?'itens':'manual';
+const compras=modo==='itens'?comprasDosItens():(+$('compras').value||0);
+if(modo==='itens'&&document.activeElement!==$('compras'))$('compras').value=Math.round(compras*100)/100;
 return{atividade:$('atividade').value,uf:$('uf').value,clientes:+$('clientes').value||0,dias:+$('dias').value||1,
 ticket:modo==='itens'?soma:(+$('ticket').value||0),ticketManual:+$('ticket').value||0,modoConsumo:modo,itens:itens.map(i=>({...i})),nota:+$('nota').value||0,mono:+$('mono').value||0,especialSP:$('especialSP').checked,
 func:+$('func').value||0,salario:+$('salario').value||0,prolabore:+$('prolabore').value||0,fixos:+$('fixos').value||0,
-compras:+$('compras').value||0,compraNota:+$('compraNota').value||0,embCompra:+$('embCompra').value||0,
-icms:+$('icms').value||0,iss:+$('iss').value||0,margem:+$('margem').value||0,regime:sel}}
+compras,compraNota:+$('compraNota').value||0,embCompra:+$('embCompra').value||0,
+icms:+$('icms').value||0,iss:+$('iss').value||0,margem:+$('margem').value||0,regime:sel,
+cidadeRef:$('cidadeRef')?$('cidadeRef').value:'',recTicket:+$('recTicket').value||0,recCusto:+$('recCusto').value||0,
+fatorComprasItens,baseComprasItens}}
 function aplicar(e){if(Number.isInteger(e.regime)&&e.regime>=0&&e.regime<4)sel=e.regime;if(Array.isArray(e.itens)&&e.itens.length)itens=e.itens;
 if(e.modoConsumo){$('modoItens').checked=e.modoConsumo==='itens';$('modoManual').checked=e.modoConsumo!=='itens'}
-for(const k in e){if(k==='itens'||k==='modoConsumo'||k==='regime')continue;const el=$(k);if(!el)continue;
+for(const k in e){if(k==='itens'||k==='modoConsumo'||k==='regime'||k==='fatorComprasItens'||k==='baseComprasItens')continue;const el=$(k);if(!el)continue;
 if(el.type==='checkbox')el.checked=!!e[k];else el.value=k==='ticket'?(e.ticketManual??e[k]):e[k]}
-for(const[a,b]of pares)$(a).value=$(b).value;desenharItens()}
+for(const[a,b]of pares)$(a).value=$(b).value;
+if(Number.isFinite(e.fatorComprasItens)&&Number.isFinite(e.baseComprasItens)){fatorComprasItens=e.fatorComprasItens;baseComprasItens=e.baseComprasItens}
+else calibrarComprasItens(e.compras!==undefined?e.compras:+$('compras').value||0);
+const cidRef=REGIAO_REF[$('cidadeRef').value];
+if(cidRef&&cidRef.uf&&cidRef.uf!==$('uf').value)$('cidadeRef').value='';
+desenharItens();if(e.recTicket===undefined)atualizarRecomendado()}
 
 // Modelos prontos: estimativas editáveis, não são médias oficiais nem promessa de lucro.
 // Compras = CMV/insumos do mês. Operação = aluguel + contas + contador + cartão/delivery/marketing + outros.
@@ -772,7 +844,7 @@ $('transporteResumo').innerHTML=`<div class="kpis">
 function aplicarTransporte(){negocioAtual='🚚 Transportadora carga fracionada (simulação)';const t=transporteCalc();$('atividade').value='transporte';
 $('clientes').value=+$('trCtes').value||0;$('func').value=t.func;$('salario').value=Math.round(t.salarioMedio);
 $('compras').value=Math.round(t.compras);$('compraNota').value=100;$('fixos').value=Math.round(t.fixos);
-$('icms').value=12;$('mono').value=0;if(!$('itens').children.length||somaItens(itens)<50){itens=PRESETS.transporte.map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));desenharItens()}
+$('icms').value=12;$('mono').value=0;usarItensDaAtividade();calibrarComprasItens(t.compras);$('compras').value=Math.round(comprasDosItens())
 for(const[a,b]of pares)$(a).value=$(b).value;notas=[];seqNF=1;render();
 $('msg').textContent='Operação de transportadora aplicada: CT-e/dia, diesel, pedágio, manutenção, equipe e galpão.'}
 document.addEventListener('DOMContentLoaded',()=>{const b=$('aplicarTransporte');if(b)b.onclick=aplicarTransporte;document.querySelectorAll('#transporteBox input').forEach(el=>el.addEventListener('input',renderTransporte))});
@@ -781,7 +853,7 @@ let notas=[],seqNF=1;
 function snapshotNota(qtd){const{e,r,x}=window._ultimo||{};if(!e)return null;
 const base=Math.max(1,e.clientes*e.dias),fator=qtd/base;
 const tribItens={};for(const[k,v]of Object.entries(x.itens))tribItens[k]=v*fator;
-const trib=x.trib*fator,enc=x.enc*fator,total=e.ticket*qtd,custo=custoItens(itens)*qtd;
+const trib=x.trib*fator,enc=x.enc*fator,total=e.ticket*qtd,custo=e.compras*fator;
 const fixosRateio=e.fixos*fator,folhaRateio=(r.salarios+e.prolabore)*fator;
 return{seqIni:seqNF,seqFim:seqNF+qtd-1,qtd,regime:x.nome,atividade:e.atividade,uf:e.uf,
 itens:itens.map(i=>({...i})),ticket:e.ticket,total,tribItens,trib,enc,liquido:total-trib,custo,
@@ -806,7 +878,7 @@ ${(itens.length?itens:[{nome:'Venda/serviço',qtd:1,preco:e.ticket,custo:0}]).ma
 <tr><td><b>Total do ${doc}</b></td><td></td><td></td><td class="total">${BRL2(uma.total)}</td></tr></table>
 <p>Tributos destacados estimados: <b>${BRL2(uma.trib)}</b> (${Object.entries(uma.tribItens).filter(([,v])=>v>0.004).map(([k,v])=>k.replaceAll('_',' ')+' '+BRL2(v)).join(' · ')||'sem tributo de venda neste regime'})<br>
 Valor líquido após impostos do ${doc}: <b>${BRL2(uma.liquido)}</b><br>
-Custo dos itens: ${BRL2(uma.custo)} · encargos folha rateados: ${BRL2(uma.enc)}<br>
+Custo/compras rateado: ${BRL2(uma.custo)} · encargos folha rateados: ${BRL2(uma.enc)}<br>
 <b>Lucro estimado do ${doc}: ${BRL2(uma.lucro)}</b> <span class="mut">(após custo, tributos, folha e fixos rateados)</span></p></div>`;
 const venc=new Date();venc.setMonth(venc.getMonth()+1);
 $('extratoNF').innerHTML=notas.length?`<h3>Extrato de ${docs} emitidos (simulação)</h3>
@@ -883,7 +955,7 @@ function escolherRegime(i){sel=i;render();const el=$('regimes');if(el)el.scrollI
 function render(){const e=entradas(),r=calcular(e),x=r.regimes[sel];
 const soma=somaItens(itens),custo=custoItens(itens);
 if(e.modoConsumo==='itens'){$('ticket').value=soma.toFixed(2);$('ticketR').value=Math.min(500,soma)}
-$('somaItens').innerHTML=`Consumo por cliente<br><b>${BRL2(soma)}</b> · custo ${BRL2(custo)} · margem bruta ${BRL2(soma-custo)} (${soma?((soma-custo)/soma*100).toFixed(1).replace('.',','):0}%)<br><span>${e.modoConsumo==='itens'?'Esta soma é o ticket usado no cálculo.':'Ticket manual em uso; a soma dos itens é só referência.'}</span>`;
+$('somaItens').innerHTML=`Consumo por cliente<br><b>${BRL2(soma)}</b> · custo ${BRL2(custo)} · margem bruta ${BRL2(soma-custo)} (${soma?((soma-custo)/soma*100).toFixed(1).replace('.',','):0}%)<br><span>${e.modoConsumo==='itens'?'Esta soma é o ticket e o custo dos itens alimenta as compras do mês ('+BRL(e.compras)+') automaticamente.':'Ticket manual em uso; editar um item volta para a soma dos itens.'}</span>`;
 $('detalheItens').innerHTML=itens.length?`<table><tr><th>Item/cliente</th><th>Total</th><th>Imposto*</th><th>Margem</th></tr>${itens.map(i=>{const tot=i.qtd*i.preco,mg=i.qtd*(i.preco-i.custo);
 return `<tr><td>${esc(i.nome)} × ${i.qtd}</td><td>${BRL2(tot)}</td><td>${BRL2(tot*x.taxa100/100)}</td><td>${BRL2(mg)}${tot?' ('+(mg/tot*100).toFixed(0)+'%)':''}</td></tr>`}).join('')}
 <tr><td><b>Por cliente</b></td><td><b>${BRL2(soma)}</b></td><td><b>${BRL2(soma*x.taxa100/100)}</b></td><td><b>${BRL2(soma-custo)}</b></td></tr></table>
@@ -920,13 +992,13 @@ window._ultimo={e,r,x};renderQuadrinhos();renderPizza();renderNF();renderExtras(
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 $('sazonal').innerHTML=MESES.map((m,i)=>`<label style="margin:0;font-size:11px">${m}<input type="number" id="saz${i}" value="${[0.85,0.9,1,1,1.05,1.05,1,1,1,1.05,1.15,1.25][i]}" step="0.05" min="0"></label>`).join('');
 function busca(fn,alvo,lo,hi){for(let i=0;i<50;i++){const m=(lo+hi)/2;if(fn(m)<alvo)lo=m;else hi=m}return hi}
-function renderExtras(){const{e,r,x}=window._ultimo;const clone=o=>calcular(Object.assign({},e,o)).regimes[sel];
+function renderExtras(){const{e,r,x}=window._ultimo;const clone=o=>{const ee=Object.assign({},e,o);if(o.clientes!==undefined&&e.clientes)ee.compras=e.compras*o.clientes/e.clientes;return calcular(ee).regimes[sel]};
 const be=Math.ceil(busca(c=>clone({clientes:c}).sobra,0,0,20000));
 const ld=(+$('lucroDesejado').value||0)/100;
 const fatorPreco=busca(f=>{const y=clone({ticket:e.ticket*f});return y.sobra-Math.max(1,e.clientes*e.dias*e.ticket*f)*ld},0,0.1,5);
 const encRate=x.nome==='Simples Nacional'&&r.anexo!=='IV'?0.08:x.nome==='MEI'?0.08:0.31;
 const custoFunc=(+$('novoSalario').value||0)*(1+encRate)+(+$('beneficios').value||0);
-const margemCliente=e.ticket-custoItens(itens)-x.porCliente;
+const margemCliente=e.ticket-(e.clientes&&e.dias?e.compras/(e.clientes*e.dias):custoItens(itens))-x.porCliente;
 const clientesExtra=margemCliente>0?Math.ceil(custoFunc/(margemCliente*e.dias)):0;
 const ICMS_UF={SP:12,RS:17,SC:17,PR:19.5,MG:18,RJ:20,BA:20.5,GO:19};
 const cidades=Object.entries(ICMS_UF).map(([uf,ic])=>({uf,ic,total:clone({uf,icms:ic}).total})).sort((a,b)=>a.total-b.total);
@@ -1102,8 +1174,18 @@ $('relatorioContador').onclick=()=>imprimirRelatorio('contador');
 for(const[a,b]of pares){$(a).addEventListener('input',()=>{$(b).value=$(a).value;render()});
 $(b).addEventListener('input',()=>{$(a).value=$(b).value;render()})}
 document.querySelectorAll('input,select').forEach(el=>{if(!el.closest('#itens'))el.addEventListener('input',render)});
-$('addItem').onclick=()=>{itens.push({nome:'Novo item',qtd:1,preco:10,custo:0});desenharItens();render()};
-$('presetItens').onclick=()=>{itens=(PRESETS[$('atividade').value]||PRESETS.servicos).map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));desenharItens();render()};
+// Trocar a atividade carrega os itens dela (não mistura hambúrguer com transportadora).
+$('atividade').addEventListener('change',()=>{usarItensDaAtividade();atualizarRecomendado();negocioAtual='Simulação atual';notas=[];seqNF=1;render();
+$('msg').textContent='Atividade trocada: itens, ticket, compras e valor recomendado da região recalculados.'});
+$('cidadeRef').addEventListener('change',()=>{const c=REGIAO_REF[$('cidadeRef').value];
+if(c&&c.uf)$('uf').value=c.uf;atualizarRecomendado();render()});
+$('uf').addEventListener('change',()=>{const c=REGIAO_REF[$('cidadeRef').value];
+if(c&&c.uf&&c.uf!==$('uf').value)$('cidadeRef').value='';atualizarRecomendado()});
+$('usarRecomendado').onclick=usarRecomendado;
+// Editar compras na mão recalibra a proporção; depois o custo dos itens continua mandando.
+$('compras').addEventListener('input',()=>{if($('modoItens').checked)calibrarComprasItens(+$('compras').value||0)});
+$('addItem').onclick=()=>{itens.push({nome:'Novo item',qtd:1,preco:10,custo:0});$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();render()};
+$('presetItens').onclick=()=>{usarItensDaAtividade();atualizarRecomendado();render()};
 $('emitirNota').onclick=()=>emitir(1);
 $('emitirDia').onclick=()=>emitir(window._ultimo.e.clientes);
 $('emitirMes').onclick=()=>emitir(window._ultimo.e.clientes*window._ultimo.e.dias);
@@ -1136,7 +1218,8 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{t
 const q=new URLSearchParams(location.search).get('s');
 if(q){try{aplicar(JSON.parse(decodeURIComponent(escape(atob(q)))))}catch(_){}}
 else{try{const s=localStorage.getItem('calcImpostos');if(s)aplicar(JSON.parse(s))}catch(_){}}
-desenharItens();
+try{if(!q&&!localStorage.getItem('calcImpostos'))calibrarComprasItens(+$('compras').value||0)}catch(_){}
+atualizarRecomendado();desenharItens();
 render();
 </script>
 <script>
@@ -1247,6 +1330,7 @@ const cab=linhas[0].split(sep).map(s=>s.trim().toLowerCase());
 if(cab.some(c=>mapa[c])&&linhas[1]){const vals=linhas[1].split(sep);cab.forEach((c,i)=>aplicarCampo(c,vals[i]))}
 else linhas.forEach(l=>{const[a,b]=l.split(sep);if(a&&b!==undefined)aplicarCampo(a,b)});
 for(const[a,b]of pares)if($(a)&&$(b))$(a).value=$(b).value;
+if(typeof calibrarComprasItens==='function')calibrarComprasItens(+$('compras').value||0);
 negocioAtual='Importado de '+f.name;render();atualizarPlus();
 $('importarMsg').textContent=aplicados?`Importado: ${aplicados} campo(s) aplicados de ${f.name}. Confira na Operação e no Resultado.`:'Não achei colunas reconhecidas. Use clientes,dias,ticket,compras,func,salario,prolabore,fixos.'};
 })();
