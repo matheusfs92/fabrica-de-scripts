@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emprego no Brasil — ferramenta de atualização</title>
-<meta name="description" content="Gera no navegador as imagens em 3 partes, o resumo, a capa pronta nos 4 tamanhos, as legendas e o checklist do Emprego no Brasil a partir do dados.json oficial. Não posta nada.">
+<meta name="description" content="Gera no navegador as imagens em 4 partes, o resumo, a capa pronta nos 4 tamanhos, as legendas e o checklist do Emprego no Brasil a partir do dados.json oficial. Não posta nada.">
 <link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 <style>
 :root{--fundo:#f6f7f9;--painel:#fff;--painel2:#eef1f5;--texto:#17202b;--suave:#5b6877;--linha:#dde3ea;--acento:#f5c518;--teal:#0f766e;--ok:#15803d;--erro:#b91c1c;--sombra:0 1px 3px rgba(16,24,40,.07),0 10px 28px rgba(16,24,40,.06)}
@@ -37,7 +37,7 @@ video{width:100%;max-height:520px;border-radius:14px;background:#000}
 <main>
 <h1>Atualização pronta no próprio site</h1>
 <p class="sub">Esta ferramenta lê o <b>dados.json oficial</b> do Emprego no Brasil e gera aqui no navegador:
-imagem resumo, as <b>3 partes</b> com a lista completa em <b>30px</b> (item longo quebra de linha, a letra nunca encolhe),
+imagem resumo, as <b>4 partes</b> com a lista completa em <b>30px</b> (item longo quebra de linha, a letra nunca encolhe),
 <b>capa pronta automática</b> nos 4 tamanhos (vídeo, Story, post e Facebook/X) com total, vagas e data,
 legendas de Facebook, X e Instagram, vídeo curto de prévia, checklist e <b>pacote ZIP “tudo pronto”</b> com imagens, capas, legendas, checklist, fontes e dados.
 Tudo por script, sem gastar crédito.
@@ -62,7 +62,7 @@ Ela <b>não posta nada</b> e <b>não altera os dados oficiais</b>: o site gera, 
 <input id="pergunta" value="Na tua cidade, alguma empresa fechou ou cortou vaga nos últimos meses?">
 <div class="acoes"><button class="botao primario" onclick="gerarTudo()">⚙️ Gerar imagens e legendas</button>
 <button class="botao primario" id="btnTudoPronto" onclick="baixarTudoPronto()">🎁 Tudo pronto — baixar pacote ZIP</button></div>
-<p class="nota" id="estadoZip">Um toque gera e baixa um ZIP com resumo, 3 partes, 4 capas, legendas Facebook/X/Instagram, checklist, fontes e dados JSON. Tudo no navegador, sem servidor e sem postar nada.</p>
+<p class="nota" id="estadoZip">Um toque gera e baixa um ZIP com resumo, 4 partes, 4 capas, legendas Facebook/X/Instagram, checklist, fontes e dados JSON. Tudo no navegador, sem servidor e sem postar nada.</p>
 </section>
 
 <section class="painel"><h2>3. Imagem resumo (Story / Instagram)</h2>
@@ -70,18 +70,21 @@ Ela <b>não posta nada</b> e <b>não altera os dados oficiais</b>: o site gera, 
 <div class="acoes"><button class="botao primario" onclick="baixarPng('cvResumo','emprego-resumo.png')">⬇ Baixar resumo PNG</button></div>
 </section>
 
-<section class="painel"><h2>4. As 3 partes — lista completa em 30px</h2>
+<section class="painel"><h2>4. As 4 partes — lista completa em 30px</h2>
 <p class="nota">Parte 1: CAGED + resumo + começo da lista. Parte 2: lista continua + rotatividade.
-Parte 3: fim da lista + situação de rua + serviços + o que isso mostra.</p>
+Parte 3: lista continua + situação de rua. Parte 4: fim da lista + serviços + o que isso mostra.
+(Desde 17/12/2026 são 4 partes: em 3 a imagem estava ficando muito longa.)</p>
 <div class="grade">
-<div><h3>Parte 1 de 3</h3><canvas class="arte" id="cvP1" width="1200" height="1800"></canvas>
+<div><h3>Parte 1 de 4</h3><canvas class="arte" id="cvP1" width="1200" height="1800"></canvas>
 <div class="acoes"><button class="botao" onclick="baixarPng('cvP1','emprego-parte-1.png')">⬇ Parte 1 PNG</button></div></div>
-<div><h3>Parte 2 de 3</h3><canvas class="arte" id="cvP2" width="1200" height="1800"></canvas>
+<div><h3>Parte 2 de 4</h3><canvas class="arte" id="cvP2" width="1200" height="1800"></canvas>
 <div class="acoes"><button class="botao" onclick="baixarPng('cvP2','emprego-parte-2.png')">⬇ Parte 2 PNG</button></div></div>
-<div><h3>Parte 3 de 3</h3><canvas class="arte" id="cvP3" width="1200" height="1800"></canvas>
+<div><h3>Parte 3 de 4</h3><canvas class="arte" id="cvP3" width="1200" height="1800"></canvas>
 <div class="acoes"><button class="botao" onclick="baixarPng('cvP3','emprego-parte-3.png')">⬇ Parte 3 PNG</button></div></div>
+<div><h3>Parte 4 de 4</h3><canvas class="arte" id="cvP4" width="1200" height="1800"></canvas>
+<div class="acoes"><button class="botao" onclick="baixarPng('cvP4','emprego-parte-4.png')">⬇ Parte 4 PNG</button></div></div>
 </div>
-<div class="acoes"><button class="botao primario" onclick="baixarTodas()">⬇ Baixar imagens + capas (8 PNG)</button></div>
+<div class="acoes"><button class="botao primario" onclick="baixarTodas()">⬇ Baixar imagens + capas (9 PNG)</button></div>
 </section>
 
 <section class="painel"><h2>5. Capa pronta automática — já sai com a atualização</h2>
@@ -139,7 +142,7 @@ o vídeo de prévia depende do navegador gravar WebM e não tem narração;
 caso ainda não confirmado/autorizado não entra, porque só entra o que já está no dados.json oficial.</p>
 </section>
 </main>
-<script src="emprego-ferramenta.js?v=202612161600"></script>
+<script src="emprego-ferramenta.js?v=202612171215"></script>
 <script>
 "use strict";
 var F = window.EmpregoFerramenta, DADOS = null;
@@ -182,7 +185,7 @@ function aplicar(d, origem){
 }
 function numero(v, rotulo){ return "<div class='numero'><b>"+esc(v)+"</b><span>"+esc(rotulo)+"</span></div>"; }
 
-/* ---------- desenho: MESMO modelo da imagem atual (3 partes + resumo) ----------
+/* ---------- desenho: MESMO modelo da imagem atual (4 partes + resumo) ----------
    Topo azul-marinho, fundo claro, caixas brancas arredondadas, verde no
    saldo, vermelho nas empresas, lista em 30px. Não inventar visual novo. */
 var NAVY = "rgb(10,30,70)", FUNDO_IMG = "rgb(240,243,248)", SUB = "rgb(180,200,230)",
@@ -334,7 +337,7 @@ function desenharParte(num){
   var partes = F.dividirLista(d.empresas), itens = partes[num-1];
   var med = document.createElement("canvas").getContext("2d");
   var hLista = 80 + listaAltura(med,itens) + 30;
-  var alturas = {1:0,2:0,3:0};
+  var alturas = {1:0,2:0,3:0,4:0};
   if(num===1){
     var hTopo = Math.max(560,
       250 + alturaBloco(med,ondeEstao(d),510,27,false) +
@@ -342,13 +345,13 @@ function desenharParte(num){
     var mostra1 = "O CAGED de "+F.mesBR(d.caged.mes).split("/")[0]+" fechou com saldo de "+
       (d.caged.saldo>=0?"+":"")+F.fmt(d.caged.saldo)+" vagas, enquanto a lista de notícias ruins já soma "+
       d.total_empresas+" empresas e ~"+F.fmt(d.vagas_afetadas_aprox)+
-      " vagas afetadas. A lista completa continua nas partes 2 e 3 — nenhuma empresa de fora.";
+      " vagas afetadas. A lista completa continua nas partes 2 a 4 — nenhuma empresa de fora.";
     alturas[1] = 150+20+hTopo+20+hLista+20+
       (80+alturaBloco(med,mostra1,1090,29,false,41)+40)+30;
     cv.width=1200; cv.height=alturas[1];
     var ctx=cv.getContext("2d");
     ctx.fillStyle=FUNDO_IMG; ctx.fillRect(0,0,1200,cv.height);
-    cabecalho(ctx,"EMPREGO NO BRASIL — PARTE 1 DE 3",
+    cabecalho(ctx,"EMPREGO NO BRASIL — PARTE 1 DE 4",
       "Novo CAGED "+F.mesBR(d.caged.mes)+"  •  Empresas fechando  •  "+F.dataBR(d.atualizado_em));
     var y=170;
     caixaBranca(ctx,20,y,560,hTopo); caixaBranca(ctx,600,y,580,hTopo);
@@ -390,14 +393,14 @@ function desenharParte(num){
     cv.width=1200; cv.height=150+20+hLista+20+hBarras+30;
     var ctx2=cv.getContext("2d");
     ctx2.fillStyle=FUNDO_IMG; ctx2.fillRect(0,0,1200,cv.height);
-    cabecalho(ctx2,"EMPREGO NO BRASIL — PARTE 2 DE 3",
+    cabecalho(ctx2,"EMPREGO NO BRASIL — PARTE 2 DE 4",
       "Empresas ("+itens[0].n+" a "+itens[itens.length-1].n+")  •  Rotatividade  •  "+F.dataBR(d.atualizado_em));
     var y2=caixaLista(ctx2,170,"TODAS AS EMPRESAS — PARTE 2 ("+itens[0].n+" a "+itens[itens.length-1].n+")",itens)+20;
     caixaBarras(ctx2,y2,"TAXA DE ROTATIVIDADE (método DIEESE — Novo CAGED)",serie,conc,nota,
       {fundo:"rgb(255,243,205)",borda:"rgb(230,190,80)",titulo:"rgb(120,80,0)",
        notaCor:"rgb(90,80,50)",escala:60});
   }
-  if(num===3){
+  if(num===3 || num===4){
     var rua=d.moradores_de_rua||{}, serv=d.volume_servicos_pct||{};
     var serieRua=Object.keys(rua).map(function(k){return{rotulo:k,valor:rua[k],texto:F.fmt(rua[k])};});
     var anosRua=Object.keys(rua), primeiro=rua[anosRua[0]], ultimo=rua[anosRua[anosRua.length-1]];
@@ -411,26 +414,36 @@ function desenharParte(num){
     var concServ="Último dado ("+F.mesBR("2026-10")+"): -1,3% na comparação anual.";
     var notaServ="Serviços é o maior setor da economia e o que segura o CAGED — e agora encolhe. Fonte: IBGE/PMS.";
     function hB(serie,conc,nota){return 80+serie.length*60+10+alturaBloco(med,conc,1090,28,true)+14+alturaBloco(med,nota,1090,24,false)+34;}
-    var mostra3="São "+d.total_empresas+" empresas fechando ou cortando vagas (~"+
-      F.fmt(d.vagas_afetadas_aprox)+" vagas afetadas) — notícias ruins, não novidades. "+
-      "Ao mesmo tempo, as pessoas em situação de rua foram de "+F.fmt(primeiro)+" ("+anosRua[0]+
-      ") para "+F.fmt(ultimo)+" ("+anosRua[anosRua.length-1]+"). "+focusTexto(d);
-    var destaque="~"+F.fmt(d.vagas_afetadas_aprox)+
-      " são os casos encontrados, não o total do Brasil. CAGED é o dado oficial nacional.";
-    cv.width=1200;
-    cv.height=150+20+hLista+20+hB(serieRua,concRua,notaRua)+20+hB(serieServ,concServ,notaServ)+20+
-      (80+alturaBloco(med,mostra3,1090,29,false,41)+16+alturaBloco(med,destaque,1090,25,true)+38)+30;
-    var ctx3=cv.getContext("2d");
-    ctx3.fillStyle=FUNDO_IMG; ctx3.fillRect(0,0,1200,cv.height);
-    cabecalho(ctx3,"EMPREGO NO BRASIL — PARTE 3 DE 3",
-      "Empresas ("+itens[0].n+" a "+itens[itens.length-1].n+")  •  Situação de rua  •  Serviços  •  "+F.dataBR(d.atualizado_em));
-    var y3=caixaLista(ctx3,170,"TODAS AS EMPRESAS — PARTE 3 ("+itens[0].n+" a "+itens[itens.length-1].n+")",itens)+20;
-    y3=caixaBarras(ctx3,y3,"PESSOAS EM SITUAÇÃO DE RUA (CadÚnico — OBPopRua/UFMG)",serieRua,concRua,notaRua,
-      {fundo:"rgb(235,240,250)",borda:"rgb(120,150,200)",titulo:NAVY,escala:400000})+20;
-    y3=caixaBarras(ctx3,y3,"VOLUME DE SERVIÇOS (PMS/IBGE) — VARIAÇÃO ANUAL",serieServ,concServ,notaServ,
-      {fundo:"rgb(255,243,230)",borda:"rgb(220,140,60)",titulo:"rgb(120,60,0)",
-       notaCor:"rgb(90,80,50)",escala:12})+20;
-    caixaMostra(ctx3,y3,"O QUE ISSO MOSTRA",mostra3,destaque);
+    if(num===3){
+      cv.width=1200;
+      cv.height=150+20+hLista+20+hB(serieRua,concRua,notaRua)+30;
+      var ctx3=cv.getContext("2d");
+      ctx3.fillStyle=FUNDO_IMG; ctx3.fillRect(0,0,1200,cv.height);
+      cabecalho(ctx3,"EMPREGO NO BRASIL — PARTE 3 DE 4",
+        "Empresas ("+itens[0].n+" a "+itens[itens.length-1].n+")  •  Situação de rua  •  "+F.dataBR(d.atualizado_em));
+      var y3=caixaLista(ctx3,170,"TODAS AS EMPRESAS — PARTE 3 ("+itens[0].n+" a "+itens[itens.length-1].n+")",itens)+20;
+      caixaBarras(ctx3,y3,"PESSOAS EM SITUAÇÃO DE RUA (CadÚnico — OBPopRua/UFMG)",serieRua,concRua,notaRua,
+        {fundo:"rgb(235,240,250)",borda:"rgb(120,150,200)",titulo:NAVY,escala:400000});
+    } else {
+      var mostra4="São "+d.total_empresas+" empresas fechando ou cortando vagas (~"+
+        F.fmt(d.vagas_afetadas_aprox)+" vagas afetadas) — notícias ruins, não novidades. "+
+        "Ao mesmo tempo, as pessoas em situação de rua foram de "+F.fmt(primeiro)+" ("+anosRua[0]+
+        ") para "+F.fmt(ultimo)+" ("+anosRua[anosRua.length-1]+"). "+focusTexto(d);
+      var destaque="~"+F.fmt(d.vagas_afetadas_aprox)+
+        " são os casos encontrados, não o total do Brasil. CAGED é o dado oficial nacional.";
+      cv.width=1200;
+      cv.height=150+20+hLista+20+hB(serieServ,concServ,notaServ)+20+
+        (80+alturaBloco(med,mostra4,1090,29,false,41)+16+alturaBloco(med,destaque,1090,25,true)+38)+30;
+      var ctx4=cv.getContext("2d");
+      ctx4.fillStyle=FUNDO_IMG; ctx4.fillRect(0,0,1200,cv.height);
+      cabecalho(ctx4,"EMPREGO NO BRASIL — PARTE 4 DE 4",
+        "Empresas ("+itens[0].n+" a "+itens[itens.length-1].n+")  •  Serviços  •  "+F.dataBR(d.atualizado_em));
+      var y4=caixaLista(ctx4,170,"TODAS AS EMPRESAS — PARTE 4 ("+itens[0].n+" a "+itens[itens.length-1].n+")",itens)+20;
+      y4=caixaBarras(ctx4,y4,"VOLUME DE SERVIÇOS (PMS/IBGE) — VARIAÇÃO ANUAL",serieServ,concServ,notaServ,
+        {fundo:"rgb(255,243,230)",borda:"rgb(220,140,60)",titulo:"rgb(120,60,0)",
+         notaCor:"rgb(90,80,50)",escala:12})+20;
+      caixaMostra(ctx4,y4,"O QUE ISSO MOSTRA",mostra4,destaque);
+    }
   }
 }
 
@@ -499,7 +512,7 @@ function desenharCapas(){
 
 function gerarTudo(){
   if(!DADOS) return;
-  desenharResumo(); desenharParte(1); desenharParte(2); desenharParte(3);
+  desenharResumo(); desenharParte(1); desenharParte(2); desenharParte(3); desenharParte(4);
   desenharCapas();
   desenharQuadroVideo(1);
   var leg = F.gerarLegendas(DADOS, {manchete:$("manchete").value || undefined,
@@ -528,7 +541,7 @@ function baixarCapas(){
 }
 function baixarTodas(){
   var arquivos = [["cvResumo","emprego-resumo.png"],["cvP1","emprego-parte-1.png"],
-   ["cvP2","emprego-parte-2.png"],["cvP3","emprego-parte-3.png"]]
+   ["cvP2","emprego-parte-2.png"],["cvP3","emprego-parte-3.png"],["cvP4","emprego-parte-4.png"]]
    .concat(F.CAPAS.map(function(c){ return [c.id, c.nome]; }));
   arquivos.forEach(function(p,i){ setTimeout(function(){ baixarPng(p[0],p[1]); }, i*450); });
 }
@@ -651,7 +664,7 @@ async function baixarTudoPronto(){
   try{
     gerarTudo();
     var imagens=[["imagens/emprego-resumo.png","cvResumo"],["imagens/emprego-parte-1.png","cvP1"],
-      ["imagens/emprego-parte-2.png","cvP2"],["imagens/emprego-parte-3.png","cvP3"]]
+      ["imagens/emprego-parte-2.png","cvP2"],["imagens/emprego-parte-3.png","cvP3"],["imagens/emprego-parte-4.png","cvP4"]]
       .concat(F.CAPAS.map(function(c){return["capas/"+c.nome,c.id];}));
     var arquivos=[];
     for(var i=0;i<imagens.length;i++)arquivos.push({nome:imagens[i][0],bytes:await canvasBytes(imagens[i][1])});
@@ -666,7 +679,7 @@ async function baixarTudoPronto(){
       {nome:"pacote.json",bytes:textoBytes(pacoteJsonTexto())},
       {nome:"LEIA-ME.txt",bytes:textoBytes("PACOTE TUDO PRONTO — Emprego no Brasil\n\n"+
         DADOS.total_empresas+" empresas, ~"+F.fmt(DADOS.vagas_afetadas_aprox)+" vagas afetadas, atualizado em "+F.dataBR(DADOS.atualizado_em)+".\n"+
-        "Contem resumo, 3 partes, 4 capas, legendas Facebook/X/Instagram, checklist, fontes e dados JSON.\n"+
+        "Contem resumo, 4 partes, 4 capas, legendas Facebook/X/Instagram, checklist, fontes e dados JSON.\n"+
         "Gerado por script no navegador, sem gastar credito. Nao posta nada: conferir fonte e pedir autorizacao do Matheus antes de publicar.\n")}
     );
     var zip=montarZip(arquivos), nome="emprego-tudo-pronto-"+String(DADOS.atualizado_em||"").slice(0,10)+".zip";
