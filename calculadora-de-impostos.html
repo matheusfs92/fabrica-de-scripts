@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Impostos da Empresa — Fábrica de Scripts</title>
+<meta name="description" content="Estime impostos de MEI, Simples Nacional, Lucro Presumido e Lucro Real, compare regimes e veja o cenário CBS/IBS 2027.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);line-height:1.55}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 56px}.topo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.topo a{text-decoration:none;font-weight:700}
+h1{margin:.15em 0}.sub{color:var(--suave);font-size:1.05rem;max-width:75ch}
+.painel{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;box-shadow:var(--sombra);padding:18px;margin:16px 0}
+label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.dica{color:var(--suave);font-size:.92rem;margin:4px 0 0}
+.botao{display:inline-block;background:var(--destaque);color:#17130a;font-weight:800;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;margin:6px 6px 0 0;min-height:46px}
+.botao.sec{background:var(--painel2);color:var(--texto);border:1px solid var(--linha)}
+.aviso{border-left:5px solid var(--destaque);padding:10px 14px;background:var(--painel2);border-radius:12px}
+.atividades{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.ativ{text-align:left;background:var(--painel2);color:var(--texto);border:2px solid var(--linha);border-radius:16px;padding:13px;cursor:pointer}
+.ativ.ativo{border-color:var(--destaque);outline:3px solid color-mix(in srgb,var(--destaque) 35%,transparent)}
+.ativ b{display:block}.ativ span{color:var(--suave);font-size:.9rem}
+.regimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.regime{background:var(--painel2);border:2px solid var(--linha);border-radius:18px;padding:16px}
+.regime.melhor{border-color:#16a34a;outline:3px solid color-mix(in srgb,#16a34a 30%,transparent)}
+.regime.indisponivel{opacity:.65}.selo{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--cartao);border:1px solid var(--linha)}
+.selo.verde{background:#16a34a;color:#fff;border-color:#16a34a}
+.valor{font-size:1.7rem;font-weight:900;letter-spacing:-.02em;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{padding:8px;border-bottom:1px solid var(--linha);text-align:left}td:last-child,th:last-child{text-align:right}
+.barraLinha{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;margin:8px 0}
+.barra{height:16px;background:var(--painel2);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;background:var(--destaque);border-radius:99px}
+.barra i.verde{background:#16a34a}.destaqueNum{font-size:1.25rem;font-weight:900}
+details{border:1px solid var(--linha);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--painel2)}
+summary{font-weight:800;cursor:pointer}.salvas{display:grid;gap:8px}.salva{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;background:var(--painel2)}
+@media(max-width:640px){.botao{width:100%;text-align:center}.barraLinha{grid-template-columns:92px 1fr 92px}}
+@media print{.topo,.naoImprimir{display:none!important}body{background:#fff}.painel{box-shadow:none;break-inside:avoid}}
+</style><link rel="stylesheet" href="fabrica-visual.css?v=20261217"></head>
+<body><main>
+<nav class="topo"><a href="index.html">🏭 Fábrica Python</a> · <a href="javascript.html">🟨 JavaScript</a> · <a href="meus-sites.html">🌐 Meus sites</a> · <a href="mapa-projetos.html">🗺️ Mapa dos projetos</a></nav>
+<h1>🧾 Calculadora de Impostos da Empresa</h1>
+<p class="sub">Descubra quanto uma empresa pode pagar de imposto em cada regime, compare <b>MEI, Simples Nacional, Lucro Presumido e Lucro Real</b> e veja o cenário da reforma tributária em 2027. Resultado ao vivo, direto no celular.</p>
+<p class="aviso"><b>É uma estimativa para planejar, não é guia de imposto.</b> CNAE, cidade, folha e créditos mudam o valor real. Antes de abrir ou trocar de regime, confirme com um contador.</p>
+
+<section class="painel"><h2>1. O que a empresa faz?</h2>
+<label for="busca">Buscar atividade</label>
+<input id="busca" placeholder="Ex.: loja, restaurante, programador, salão, caminhão...">
+<div class="atividades" id="atividades"></div>
+<p class="dica" id="ativDica"></p></section>
+
+<section class="painel"><h2>2. Números da empresa</h2><div class="grade">
+<div><label>Faturamento por mês (R$)</label><input id="faturamento" type="number" min="0" step="100" value="30000"></div>
+<div><label>Folha de pagamento por mês (R$)</label><input id="folha" type="number" min="0" step="100" value="9000"><p class="dica">Salários + pró-labore + encargos. Serve para o Fator R.</p></div>
+<div><label>Estado (UF)</label><select id="uf"></select></div>
+<div><label>Cidade</label><input id="cidade" value="São Leopoldo"></div>
+<div><label>ICMS estimado (%)</label><input id="icms" type="number" min="0" max="35" step="0.5" value="17"><p class="dica">Alíquota interna aproximada do estado. Ajuste se souber a sua.</p></div>
+<div><label>ISS estimado (%)</label><input id="iss" type="number" min="0" max="5" step="0.5" value="3"><p class="dica">ISS do município costuma ficar entre 2% e 5%.</p></div>
+<div><label>Margem de lucro (%)</label><input id="margem" type="number" min="0" max="90" step="1" value="15"><p class="dica">Para o Lucro Real: quanto sobra de lucro sobre o faturamento.</p></div>
+<div><label>Créditos de PIS/COFINS e CBS/IBS (%)</label><input id="creditos" type="number" min="0" max="30" step="0.5" value="0"><p class="dica">Créditos sobre compras, em % do faturamento. Se não sabe, deixe 0.</p></div>
+</div></section>
+
+<section class="painel"><h2>3. Comparação dos regimes</h2>
+<p class="dica" id="resumoTopo"></p>
+<div class="regimes" id="regimes"></div>
+<h3>Comparando a carga mensal</h3><div id="grafico"></div>
+<p class="dica">O destaque verde é o menor valor <b>neste cenário</b>. Regime mais barato no papel nem sempre é o permitido para a atividade ou o melhor para crescer.</p></section>
+
+<section class="painel"><h2>Detalhe do regime escolhido</h2>
+<label>Ver detalhe de</label><select id="detalheRegime">
+<option value="mei">MEI</option><option value="simples" selected>Simples Nacional</option>
+<option value="presumido">Lucro Presumido</option><option value="real">Lucro Real</option></select>
+<div id="detalhe"></div></section>
+
+<section class="painel"><h2>🔮 Cenário 2027: CBS + IBS (reforma tributária)</h2>
+<div id="reforma"></div>
+<p class="dica">Simulação separada, sem misturar com o regime atual. A CBS substitui PIS/COFINS a partir de 2027 e o IBS entra aos poucos no lugar de ICMS/ISS. Alíquotas de referência ainda dependem de regulamentação.</p></section>
+
+<section class="painel"><h2>💡 Como pagar menos, dentro da lei</h2><ul id="dicas"></ul></section>
+
+<section class="painel naoImprimir"><h2>Guardar e levar</h2>
+<button class="botao" id="salvar" type="button">💾 Salvar esta simulação</button>
+<button class="botao sec" id="copiar" type="button">📋 Copiar resultado em texto</button>
+<button class="botao sec" id="imprimir" type="button">🖨️ Imprimir / salvar PDF</button>
+<p class="dica" id="msg"></p><div class="salvas" id="salvas"></div></section>
+
+<section class="painel"><h2>Perguntas frequentes</h2>
+<details><summary>MEI pode faturar quanto?</summary><p>O limite usado aqui é de R$ 81.000 por ano. Passou disso, a empresa sai do MEI e entra no Simples ou outro regime. Algumas atividades não podem ser MEI.</p></details>
+<details><summary>O que é Fator R?</summary><p>É a folha de pagamento dos últimos 12 meses dividida pelo faturamento do mesmo período. Em várias atividades de serviço, Fator R de 28% ou mais coloca a empresa no Anexo III do Simples, que costuma ser bem mais barato que o Anexo V.</p></details>
+<details><summary>Por que o Simples muda de alíquota?</summary><p>A alíquota depende do faturamento acumulado de 12 meses e do anexo da atividade. Aqui usamos a fórmula oficial: alíquota efetiva = (faturamento de 12 meses × alíquota da faixa − parcela a deduzir) ÷ faturamento de 12 meses.</p></details>
+<details><summary>Lucro Presumido ou Real?</summary><p>No Presumido, o imposto de renda incide sobre uma margem presumida pela lei. No Real, incide sobre o lucro de verdade: margem baixa pode favorecer o Real, margem alta costuma favorecer o Presumido. Créditos de PIS/COFINS também pesam.</p></details>
+<details><summary>A calculadora substitui o contador?</summary><p>Não. Ela serve para comparar cenários e chegar na conversa com o contador já sabendo as perguntas certas.</p></details>
+</section>
+<p class="sub">Estimativa educacional. Regras e alíquotas mudam com a legislação; confirme sempre a situação da sua empresa com um contador.</p>
+</main>
+<script>
+"use strict";
+/* ============================================================
+   ONDE ATUALIZAR QUANDO A LEI MUDAR (só neste comentário):
+   - TAXAS.simples: faixas, alíquotas e parcelas dos Anexos I a V.
+   - TAXAS.mei: salário mínimo, limite anual e valores fixos.
+   - TAXAS.presumido / TAXAS.real: IRPJ, CSLL, PIS e COFINS.
+   - TAXAS.reforma2027: CBS/IBS de referência.
+   - ATIVIDADES: anexo, presunção e tipo de imposto por atividade.
+   ============================================================ */
+var TAXAS={
+ simplesLimite:4800000,
+ simples:{
+  I:{nome:"Anexo I — comércio",faixas:[[180000,4,0],[360000,7.3,5940],[720000,9.5,13860],[1800000,10.7,22500],[3600000,14.3,87300],[4800000,19,378000]]},
+  II:{nome:"Anexo II — indústria",faixas:[[180000,4.5,0],[360000,7.8,5940],[720000,10,13860],[1800000,11.2,22500],[3600000,14.7,85500],[4800000,30,720000]]},
+  III:{nome:"Anexo III — serviços",faixas:[[180000,6,0],[360000,11.2,9360],[720000,13.5,17640],[1800000,16,35640],[3600000,21,125640],[4800000,33,648000]]},
+  IV:{nome:"Anexo IV — serviços (CPP fora)",faixas:[[180000,4.5,0],[360000,9,8100],[720000,10.2,12420],[1800000,14,39780],[3600000,22,183780],[4800000,33,828000]]},
+  V:{nome:"Anexo V — serviços",faixas:[[180000,15.5,0],[360000,18,4500],[720000,19.5,9900],[1800000,20.5,17100],[3600000,23,62100],[4800000,30.5,540000]]}
+ },
+ mei:{salarioMinimo:1621,limiteAnual:81000,inssPct:5,icms:1,iss:5},
+ presumido:{irpj:15,irpjAdicional:10,limiteAdicionalMes:20000,csll:9,pis:0.65,cofins:3},
+ real:{irpj:15,irpjAdicional:10,limiteAdicionalMes:20000,csll:9,pis:1.65,cofins:7.6},
+ encargosFolhaPct:27.8, /* INSS patronal + terceiros, estimativa fora do Simples */
+ reforma2027:{cbs:10.4,ibs:0.1,referencia:10.5}
+};
+/* anexo: I-V ou "fatorR" (III se folha>=28%, senão V).
+   presuncaoIRPJ/CSLL em % do faturamento. impostoLocal: icms ou iss. */
+var ATIVIDADES=[
+ {id:"comercio",nome:"🛒 Comércio / loja",desc:"Varejo, mercado, loja física",busca:"loja comercio varejo mercado venda produto",anexo:"I",presIRPJ:8,presCSLL:12,local:"icms",mei:"comercio"},
+ {id:"ecommerce",nome:"📦 E-commerce",desc:"Loja virtual, marketplace",busca:"ecommerce loja virtual internet marketplace shopee mercado livre",anexo:"I",presIRPJ:8,presCSLL:12,local:"icms",mei:"comercio"},
+ {id:"industria",nome:"🏭 Indústria / fábrica",desc:"Produção e fabricação",busca:"industria fabrica producao manufatura",anexo:"II",presIRPJ:8,presCSLL:12,local:"icms",mei:"industria"},
+ {id:"restaurante",nome:"🍽️ Restaurante / comida",desc:"Restaurante, lanche, delivery",busca:"restaurante comida lanche delivery pizzaria bar",anexo:"I",presIRPJ:8,presCSLL:12,local:"icms",mei:"comercio"},
+ {id:"software",nome:"💻 Software / SaaS / TI",desc:"Sistema, aplicativo, suporte",busca:"software saas ti programador sistema aplicativo tecnologia",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null},
+ {id:"consultoria",nome:"🧠 Consultoria",desc:"Consultoria e assessoria",busca:"consultoria assessoria gestao marketing agencia",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null},
+ {id:"saude",nome:"🩺 Saúde / clínica",desc:"Clínica, dentista, fisioterapia",busca:"saude clinica dentista medico fisioterapia psicologo",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null},
+ {id:"beleza",nome:"💇 Beleza / salão",desc:"Salão, barbearia, estética",busca:"salao beleza barbearia estetica manicure",anexo:"III",presIRPJ:32,presCSLL:32,local:"iss",mei:"servicos"},
+ {id:"servicos",nome:"🔧 Serviços em geral",desc:"Manutenção, reparo, instalação",busca:"servico manutencao reparo instalacao tecnico oficina",anexo:"III",presIRPJ:32,presCSLL:32,local:"iss",mei:"servicos"},
+ {id:"construcao",nome:"🏗️ Construção / obra",desc:"Construção civil e empreitada",busca:"construcao obra pedreiro empreiteira reforma",anexo:"IV",presIRPJ:32,presCSLL:32,local:"iss",mei:"servicos"},
+ {id:"transporte",nome:"🚚 Transporte",desc:"Frete e transporte de cargas",busca:"transporte frete caminhao entrega logistica",anexo:"III",presIRPJ:8,presCSLL:12,local:"icms",mei:"servicos"},
+ {id:"educacao",nome:"🎓 Educação / curso",desc:"Escola, curso, treinamento",busca:"educacao escola curso treinamento aula",anexo:"fatorR",presIRPJ:32,presCSLL:32,local:"iss",mei:null}
+];
+var ICMS_UF={AC:19,AL:19,AM:20,AP:18,BA:20.5,CE:20,DF:20,ES:17,GO:19,MA:22,MG:18,MS:17,MT:17,PA:19,PB:20,PE:20.5,PI:21,PR:19.5,RJ:22,RN:20,RO:19.5,RR:20,RS:17,SC:17,SE:19,SP:18,TO:20};
+var estado={atividade:"comercio"};
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat(($(id)||{}).value);return isFinite(v)&&v>0?v:0;}
+function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function pct(v){return v.toFixed(2).replace(".",",")+"%";}
+function semAcento(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function atividade(){return ATIVIDADES.filter(function(a){return a.id===estado.atividade;})[0]||ATIVIDADES[0];}
+function anexoDe(a,fatorR){if(a.anexo==="fatorR")return fatorR>=28?"III":"V";return a.anexo;}
+function aliquotaEfetivaSimples(anexo,rbt12){
+ var faixas=TAXAS.simples[anexo].faixas;
+ for(var i=0;i<faixas.length;i++){if(rbt12<=faixas[i][0])return Math.max(0,(rbt12*faixas[i][1]/100-faixas[i][2])/rbt12*100);}
+ return null;
+}
+function irpjComAdicional(baseMes){
+ var t=TAXAS.presumido,valor=baseMes*t.irpj/100;
+ if(baseMes>t.limiteAdicionalMes)valor+=(baseMes-t.limiteAdicionalMes)*t.irpjAdicional/100;
+ return valor;
+}
+function calcular(){
+ var a=atividade(),fat=num("faturamento"),folha=num("folha"),rbt12=fat*12;
+ var fatorR=fat>0?folha/fat*100:0,anexo=anexoDe(a,fatorR);
+ var localPct=a.local==="icms"?num("icms"):num("iss");
+ var localNome=a.local==="icms"?"ICMS estimado":"ISS estimado";
+ var creditos=num("creditos")/100*fat;
+ var resultados={};
+ /* MEI */
+ var mei=TAXAS.mei,das=mei.salarioMinimo*mei.inssPct/100+(a.mei==="comercio"||a.mei==="industria"?mei.icms:0)+(a.mei==="servicos"?mei.iss:0);
+ resultados.mei={nome:"MEI",ok:!!a.mei&&rbt12<=mei.limiteAnual,total:das,
+  motivo:!a.mei?"Esta atividade em geral não entra no MEI.":(rbt12>mei.limiteAnual?"Faturamento acima do limite de "+brl(mei.limiteAnual)+"/ano.":"Dentro do limite anual."),
+  linhas:[["INSS (5% do salário mínimo)",mei.salarioMinimo*mei.inssPct/100],
+   [a.mei==="servicos"?"ISS fixo":"ICMS fixo",a.mei==="servicos"?mei.iss:mei.icms]]};
+ /* Simples */
+ var aliq=rbt12>0?aliquotaEfetivaSimples(anexo,rbt12):0;
+ var simplesOk=rbt12<=TAXAS.simplesLimite&&fat>0;
+ var dasSimples=fat*(aliq||0)/100;
+ var linhasSimples=[["DAS do Simples ("+TAXAS.simples[anexo].nome+", alíquota efetiva "+pct(aliq||0)+")",dasSimples]];
+ if(anexo==="IV")linhasSimples.push(["INSS patronal sobre a folha (fora do DAS no Anexo IV)",folha*20/100]);
+ if(rbt12>3600000)linhasSimples.push([localNome+" fora do DAS acima de R$ 3,6 mi/ano (estimado)",fat*localPct/100]);
+ resultados.simples={nome:"Simples Nacional",ok:simplesOk,total:linhasSimples.reduce(function(s,l){return s+l[1];},0),
+  motivo:simplesOk?TAXAS.simples[anexo].nome+(a.anexo==="fatorR"?" pelo Fator R de "+pct(fatorR)+".":"."):"Acima do limite de R$ 4,8 milhões/ano.",
+  linhas:linhasSimples};
+ /* Presumido */
+ var baseIRPJ=fat*a.presIRPJ/100,baseCSLL=fat*a.presCSLL/100,p=TAXAS.presumido;
+ var linhasPres=[["IRPJ (presunção de "+a.presIRPJ+"%)",irpjComAdicional(baseIRPJ)],
+  ["CSLL (presunção de "+a.presCSLL+"%)",baseCSLL*p.csll/100],
+  ["PIS (0,65%)",fat*p.pis/100],["COFINS (3%)",fat*p.cofins/100],
+  [localNome+" ("+pct(localPct)+")",fat*localPct/100],
+  ["Encargos sobre a folha (estimados)",folha*TAXAS.encargosFolhaPct/100]];
+ resultados.presumido={nome:"Lucro Presumido",ok:fat>0,total:linhasPres.reduce(function(s,l){return s+l[1];},0),
+  motivo:"Imposto de renda sobre margem presumida de "+a.presIRPJ+"%.",linhas:linhasPres};
+ /* Real */
+ var lucro=fat*num("margem")/100,r=TAXAS.real;
+ var linhasReal=[["IRPJ sobre o lucro",irpjComAdicional(lucro)],
+  ["CSLL sobre o lucro",lucro*r.csll/100],
+  ["PIS (1,65%) menos créditos",Math.max(0,fat*r.pis/100-creditos/2)],
+  ["COFINS (7,6%) menos créditos",Math.max(0,fat*r.cofins/100-creditos/2)],
+  [localNome+" ("+pct(localPct)+")",fat*localPct/100],
+  ["Encargos sobre a folha (estimados)",folha*TAXAS.encargosFolhaPct/100]];
+ resultados.real={nome:"Lucro Real",ok:fat>0,total:linhasReal.reduce(function(s,l){return s+l[1];},0),
+  motivo:"Lucro estimado de "+pct(num("margem"))+" do faturamento.",linhas:linhasReal};
+ return {a:a,fat:fat,folha:folha,rbt12:rbt12,fatorR:fatorR,anexo:anexo,resultados:resultados,creditos:creditos};
+}
+function renderAtividades(){
+ var busca=semAcento($("busca").value);
+ $("atividades").innerHTML=ATIVIDADES.filter(function(a){
+  return !busca||semAcento(a.nome+" "+a.desc+" "+a.busca).indexOf(busca)>=0;
+ }).map(function(a){
+  return '<button type="button" class="ativ'+(a.id===estado.atividade?" ativo":"")+'" data-ativ="'+a.id+'"><b>'+a.nome+"</b><span>"+a.desc+"</span></button>";
+ }).join("")||'<p class="dica">Nenhuma atividade encontrada. Tente outra palavra.</p>';
+ Array.prototype.forEach.call(document.querySelectorAll("[data-ativ]"),function(b){
+  b.onclick=function(){estado.atividade=b.getAttribute("data-ativ");render();};
+ });
+}
+function render(){
+ renderAtividades();
+ var c=calcular(),a=c.a;
+ $("ativDica").textContent="Atividade escolhida: "+a.nome.replace(/^\S+\s/,"")+". No Simples cai no "+TAXAS.simples[c.anexo].nome+(a.anexo==="fatorR"?" (Fator R atual: "+pct(c.fatorR)+").":".");
+ $("resumoTopo").textContent="Faturamento de "+brl(c.fat)+"/mês ("+brl(c.rbt12)+"/ano), folha de "+brl(c.folha)+"/mês, em "+($("cidade").value||"sua cidade")+"/"+$("uf").value+".";
+ var ordem=["mei","simples","presumido","real"];
+ var validos=ordem.filter(function(k){return c.resultados[k].ok;});
+ var melhor=validos.sort(function(x,y){return c.resultados[x].total-c.resultados[y].total;})[0];
+ $("regimes").innerHTML=ordem.map(function(k){
+  var r=c.resultados[k],carga=c.fat>0?r.total/c.fat*100:0;
+  return '<div class="regime'+(k===melhor?" melhor":"")+(r.ok?"":" indisponivel")+'">'+
+   '<span class="selo'+(k===melhor?" verde":"")+'">'+(k===melhor?"Menor neste cenário":(r.ok?"Disponível":"Não cabe aqui"))+"</span>"+
+   "<h3>"+r.nome+'</h3><p class="valor">'+brl(r.total)+'<span style="font-size:.95rem;font-weight:600"> /mês</span></p>'+
+   "<p>"+brl(r.total*12)+" por ano · carga de <b>"+pct(carga)+"</b> do faturamento</p>"+
+   '<p class="dica">'+r.motivo+"</p></div>";
+ }).join("");
+ var max=Math.max.apply(null,ordem.map(function(k){return c.resultados[k].total;}))||1;
+ $("grafico").innerHTML=ordem.map(function(k){
+  var r=c.resultados[k];
+  return '<div class="barraLinha"><span>'+r.nome+'</span><span class="barra"><i class="'+(k===melhor?"verde":"")+'" style="width:'+Math.max(2,r.total/max*100)+'%"></i></span><b>'+brl(r.total)+"</b></div>";
+ }).join("");
+ var d=c.resultados[$("detalheRegime").value];
+ $("detalhe").innerHTML="<h3>"+d.nome+"</h3><table><tr><th>Imposto / encargo</th><th>Por mês</th></tr>"+
+  d.linhas.map(function(l){return "<tr><td>"+l[0]+"</td><td>"+brl(l[1])+"</td></tr>";}).join("")+
+  "<tr><td><b>Total estimado</b></td><td><b>"+brl(d.total)+"</b></td></tr></table>"+
+  '<p class="dica">'+d.motivo+" Carga de "+pct(c.fat>0?d.total/c.fat*100:0)+" do faturamento.</p>";
+ /* Reforma 2027 */
+ var ref=TAXAS.reforma2027,bruto=c.fat*(ref.cbs+ref.ibs)/100,liquido=Math.max(0,bruto-c.creditos);
+ $("reforma").innerHTML='<p class="destaqueNum">CBS '+pct(ref.cbs)+' + IBS '+pct(ref.ibs)+' = '+brl(bruto)+' por mês</p>'+
+  "<p>Com os créditos informados ("+brl(c.creditos)+"), o valor líquido estimado cai para <b>"+brl(liquido)+"/mês</b> ("+pct(c.fat>0?liquido/c.fat*100:0)+" do faturamento). "+
+  "A referência cheia da CBS é de "+pct(ref.referencia)+"; em 2027/2028 a nota usa CBS de "+pct(ref.cbs)+" + IBS de "+pct(ref.ibs)+". "+
+  "Isso substitui PIS/COFINS e, aos poucos, ICMS/ISS — não some com o imposto atual.</p>";
+ /* Dicas conforme perfil */
+ var dicas=[
+  "Compare o regime todo ano: faturamento e folha mudam, e o mais barato muda junto.",
+  "Emita nota correta para a atividade real. CNAE errado pode jogar a empresa num anexo mais caro e gerar multa.",
+  "Separe pró-labore de distribuição de lucros com orientação do contador: pró-labore tem INSS e imposto de renda, lucro distribuído tem regra própria."];
+ if(a.anexo==="fatorR")dicas.unshift(c.fatorR>=28?
+  "Seu Fator R está em "+pct(c.fatorR)+", acima de 28%: você fica no Anexo III, o mais barato para este serviço. Manter a folha formal ajuda a segurar esse anexo.":
+  "Seu Fator R está em "+pct(c.fatorR)+", abaixo de 28%: você cai no Anexo V, bem mais caro. Folha formal de pelo menos "+brl(c.fat*0.28)+"/mês levaria ao Anexo III — compare o custo da folha com a economia no DAS.");
+ if(c.rbt12<=TAXAS.mei.limiteAnual&&a.mei)dicas.push("Com este faturamento o MEI ainda cabe e costuma ser o mais barato. Fique de olho no limite anual para não ser desenquadrado de surpresa.");
+ if(c.rbt12>TAXAS.mei.limiteAnual)dicas.push("Você já passou do limite do MEI. Planeje a migração antes do desenquadramento para não pagar imposto retroativo.");
+ if(num("margem")<a.presIRPJ)dicas.push("Sua margem ("+pct(num("margem"))+") é menor que a presunção do Presumido ("+a.presIRPJ+"%): vale simular o Lucro Real com o contador, principalmente se tiver créditos de PIS/COFINS.");
+ dicas.push("Pergunte sobre incentivo fiscal da sua cidade/estado e do seu setor antes de escolher onde abrir. Mudança de endereço pode mudar ICMS e ISS.");
+ $("dicas").innerHTML=dicas.map(function(x){return "<li>"+x+"</li>";}).join("");
+ window.__ultimoCalculo=c;window.__melhor=melhor;
+}
+function textoResultado(){
+ var c=window.__ultimoCalculo||calcular();
+ var linhas=["Calculadora de Impostos da Empresa — estimativa",
+  "Atividade: "+c.a.nome,"Faturamento: "+brl(c.fat)+"/mês · Folha: "+brl(c.folha)+"/mês",
+  "Cidade/UF: "+($("cidade").value||"")+"/"+$("uf").value,""];
+ ["mei","simples","presumido","real"].forEach(function(k){
+  var r=c.resultados[k];
+  linhas.push(r.nome+": "+brl(r.total)+"/mês ("+pct(c.fat>0?r.total/c.fat*100:0)+")"+(r.ok?"":" — não cabe neste cenário"));
+ });
+ linhas.push("","Estimativa educacional. Confirme com um contador antes de decidir.");
+ return linhas.join("\n");
+}
+function renderSalvas(){
+ var lista=[];
+ try{lista=JSON.parse(localStorage.getItem("calcImpostosSimulacoes")||"[]");}catch(e){}
+ $("salvas").innerHTML=lista.map(function(s,i){
+  return '<div class="salva"><span><b>'+s.nome+"</b><br>"+s.resumo+'</span><button class="botao sec" type="button" data-apagar="'+i+'">Apagar</button></div>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-apagar]"),function(b){
+  b.onclick=function(){
+   var l=[];try{l=JSON.parse(localStorage.getItem("calcImpostosSimulacoes")||"[]");}catch(e){}
+   l.splice(parseInt(b.getAttribute("data-apagar"),10),1);
+   localStorage.setItem("calcImpostosSimulacoes",JSON.stringify(l));renderSalvas();
+  };
+ });
+}
+function iniciar(){
+ var uf=$("uf");
+ uf.innerHTML=Object.keys(ICMS_UF).sort().map(function(k){return '<option value="'+k+'"'+(k==="RS"?" selected":"")+">"+k+"</option>";}).join("");
+ uf.onchange=function(){$("icms").value=ICMS_UF[uf.value];render();};
+ ["busca","faturamento","folha","cidade","icms","iss","margem","creditos","detalheRegime"].forEach(function(id){
+  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+ });
+ $("salvar").onclick=function(){
+  var c=window.__ultimoCalculo||calcular(),lista=[];
+  try{lista=JSON.parse(localStorage.getItem("calcImpostosSimulacoes")||"[]");}catch(e){}
+  lista.unshift({nome:c.a.nome+" · "+brl(c.fat)+"/mês",resumo:"Simples "+brl(c.resultados.simples.total)+" · Presumido "+brl(c.resultados.presumido.total)+" · Real "+brl(c.resultados.real.total)});
+  localStorage.setItem("calcImpostosSimulacoes",JSON.stringify(lista.slice(0,10)));
+  $("msg").textContent="Simulação salva neste aparelho.";renderSalvas();
+ };
+ $("copiar").onclick=function(){
+  var t=textoResultado();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){$("msg").textContent="Resultado copiado.";});
+  else $("msg").textContent=t;
+ };
+ $("imprimir").onclick=function(){window.print();};
+ render();renderSalvas();
+}
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",iniciar);
+</script></body></html>
