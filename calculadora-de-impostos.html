@@ -141,6 +141,14 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 <div><label>São Leopoldo: salário referência R$</label><input type="number" id="slSalario" value="2200"></div>
 </div><p><button class="btn" id="modoSL">📍 Aplicar modo São Leopoldo/RS</button></p>
 <div id="maisBox"></div></div>
+<div class="card" id="varredura"><h2>🔎 Melhorias da varredura em sites semelhantes</h2>
+<p class="mut">Recursos vistos em calculadoras concorrentes e trazidos pra cá: Simples híbrido 2027, sublimite, provisões completas do funcionário, markup divisor por canal e engenharia de cardápio.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:10px">
+<div><label>Embalagem por pedido R$</label><input type="number" id="embalagem" value="1.50" step="0.1"></div>
+<div><label>Horas trabalhadas/mês por funcionário</label><input type="number" id="horasMes" value="168"></div>
+<div><label>CBS/IBS híbrido editável %</label><input type="number" id="cbsHibrido" value="10.5" step="0.1"></div>
+</div><div id="varreduraBox"></div>
+<p class="mut">Fontes da varredura (17/12/2026): <a href="https://www.cora.com.br/blog/ferramentas/calculadora-simples-nacional-x-lucro-presumido/" target="_blank" rel="noopener">Cora</a> · <a href="https://www.calculadoracontabil.com.br/calculadoras/planejamento-tributario" target="_blank" rel="noopener">Calculadora Contábil</a> · <a href="https://adviaas.com/comparador-regimes-tributarios" target="_blank" rel="noopener">Adviaas</a> · <a href="https://escritoriorealcontabil.com.br/custo-do-funcionario/" target="_blank" rel="noopener">Real Contabilidade</a> · <a href="https://www.foodrec.com.br/calculadora-mobile.html?modo=simples" target="_blank" rel="noopener">FoodRec</a>. Regras 2027 em regulamentação: confira com contador.</p></div>
 <div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
 </section></main>
 <script id="core">
@@ -344,7 +352,7 @@ ${ano.map(y=>`<tr><td>${y.m}</td><td>${y.f}</td><td>${BRL(y.fat)}</td><td>${BRL(
 <h3>6) Alerta de limite MEI/Simples</h3><p>${alerta}</p>
 <h3>7) Delivery × salão</h3><p>Salão: margem de <b>${BRL2(lucroSalao)}/cliente</b> após custo e imposto. Delivery: <b>${BRL2(lucroDel)}/pedido</b> depois da taxa do app (${(taxa*100).toFixed(0)}%) e custo extra. Com ${Math.round(pedDel)} pedidos delivery/mês, a taxa do app leva <b>${BRL(pedDel*e.ticket*taxa)}/mês</b>.</p>
 <h3>8) Relatório para o contador</h3><p class="mut">Botão abaixo gera o resumo completo para imprimir/salvar em PDF e mandar ao contador.</p>`;
-window._extras={be,fatorPreco,custoFunc,clientesExtra,anoTot,alerta};renderMais()}
+window._extras={be,fatorPreco,custoFunc,clientesExtra,anoTot,alerta};renderMais();renderVarredura()}
 
 function renderMais(){const{e,r,x}=window._ultimo;const v=id=>+$(id).value||0;
 const inv=v('abertura')+v('equip')+v('capital'),sobraCont=x.sobra-v('contador');
@@ -367,6 +375,27 @@ $('maisBox').innerHTML=`
 <h3>6) Você × hamburgueria do vídeo (Bunker)</h3><p>Vídeo: ~R$ 14 a cada R$ 100, folha 35,5% do bolo, total declarado R$ 1,086 mi em 2026. Você (${x.nome}): <b>R$ ${x.taxa100.toFixed(2).replace('.',',')} a cada R$ 100</b>, folha ${x.total?(x.enc/x.total*100).toFixed(1).replace('.',','):0}% do bolo, imposto ${BRL(x.total*12)}/ano.</p>
 <h3>7) Modo São Leopoldo</h3><p>Botão acima aplica RS + ISS/aluguel/salário de referência editáveis (confirme ISS real na prefeitura e aluguel do ponto). Depois compare os regimes de novo.</p>
 <h3>8) Alerta de caixa</h3><p>Se as vendas caírem ${v('queda')}%, a sobra vira <b>${BRL(ruim.sobra)}/mês</b>. ${ruim.sobra<0?'Com caixa de '+BRL(v('caixaInicial'))+', o dinheiro acaba em cerca de <b>'+diasCaixa+' dias</b>. ⚠️':'Ainda sobra positivo neste cenário ✅'}</p>`}
+
+function renderVarredura(){const{e,r,x}=window._ultimo;const v=id=>+$(id).value||0;
+const fatAno=r.fat*12,sub=fatAno>3600000;
+const hibrido=r.regimes[1].total + Math.max(0,r.nota*v('cbsHibrido')/100 - r.comprasNota*v('cbsHibrido')/100) - r.nota*r.aliq/100*0.35;
+const sal=v('novoSalario'),encRate=x.nome==='Simples Nacional'&&r.anexo!=='IV'?0.08:x.nome==='MEI'?0.08:0.31;
+const prov=sal*(1/12+1/36+0.032),custoCompleto=sal*(1+encRate)+prov*(1+encRate)+v('beneficios');
+const custoHora=v('horasMes')?custoCompleto/v('horasMes'):0;
+const custoItem=custoItens(itens)*(1+v('desperdicio')/100)+v('embalagem');
+const taxaImp=x.taxa100/100,meta=(+$('lucroDesejado').value||0)/100;
+const precoBalcao=custoItem/Math.max(.05,1-taxaImp-meta);
+const precoApp=custoItem/Math.max(.05,1-taxaImp-meta-(+$('taxaApp').value||0)/100);
+const precoCartao=custoItem/Math.max(.05,1-taxaImp-meta-v('taxaCartao')/100);
+const classifica=i=>{const mg=i.preco?((i.preco-i.custo)/i.preco*100):0;return mg>=60?'⭐ Estrela':mg>=40?'🐄 Vaca leiteira':mg>=20?'❓ Interrogação':'🍍 Abacaxi'};
+$('varreduraBox').innerHTML=`
+<h3>Simples híbrido 2027 (estimativa)</h3><p>DAS menor + CBS/IBS por fora com crédito: cerca de <b>${BRL(hibrido)}/mês</b> contra ${BRL(r.regimes[1].total)} do Simples puro atual. Campo CBS/IBS editável porque a regulamentação pode mudar.</p>
+<h3>Sublimite do Simples</h3><p>${sub?'⚠️ Faturamento anual estimado '+BRL(fatAno)+' passa de R$ 3,6 mi: ICMS/ISS sairiam do DAS e seriam pagos por fora.':'✅ Faturamento anual estimado '+BRL(fatAno)+' abaixo do sublimite de R$ 3,6 mi (ICMS/ISS dentro do DAS).'}</p>
+<h3>Funcionário com provisões completas</h3><p>Salário ${BRL(sal)} + encargos + 13º/férias+1/3/rescisão provisionados + benefícios = <b>${BRL(custoCompleto)}/mês</b> (${(sal?custoCompleto/sal:0).toFixed(2).replace('.',',')}x o salário), <b>${BRL2(custoHora)}/hora</b>.</p>
+<h3>Markup divisor — preço por canal</h3><p>Custo ajustado por cliente ${BRL2(custoItem)} (itens + desperdício + embalagem). Para lucrar ${(meta*100).toFixed(0)}%: balcão <b>${BRL2(precoBalcao)}</b> · cartão <b>${BRL2(precoCartao)}</b> · app/delivery <b>${BRL2(precoApp)}</b>.</p>
+<h3>Engenharia de cardápio</h3><table><tr><th>Item</th><th>Margem</th><th>Classe</th></tr>
+${itens.map(i=>`<tr><td>${esc(i.nome)}</td><td>${i.preco?((i.preco-i.custo)/i.preco*100).toFixed(0):0}%</td><td>${classifica(i)}</td></tr>`).join('')}</table>
+<p class="mut">Memória de cálculo: cada tributo do regime escolhido está aberto no bolo acima, com base no faturamento com nota de ${BRL(r.nota)}/mês.</p>`}
 $('modoSL').onclick=()=>{$('uf').value='RS';$('iss').value=$('slIss').value;$('fixos').value=$('slAluguel').value;$('salario').value=$('slSalario').value;render()};
 $('relatorioContador').onclick=()=>{const{e,r,x}=window._ultimo,ex=window._extras,tot=totaisNF();
 const el=$('relatorio');el.style.display='block';
