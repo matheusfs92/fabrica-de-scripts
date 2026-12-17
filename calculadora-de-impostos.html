@@ -113,6 +113,22 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <p><button type="button" class="btn" id="aplicarTransporte">Aplicar operação de transportadora</button></p>
 <div id="transporteResumo"></div>
 <p class="mut">Ao aplicar: clientes/dia viram CT-e/dia, ticket vira valor médio por CT-e, compras viram diesel + pedágio + manutenção/pneus e fixos viram galpão, seguro, rastreamento, contas e benefícios. No Lucro Real, compras com nota geram crédito de PIS/Cofins e ICMS nesta simulação; no Presumido, PIS/Cofins é cumulativo e o ICMS usa crédito presumido de 20% quando aplicável.</p></div>
+<div class="card" id="transporteFerramentas"><h2>🚛 Ferramentas da transportadora</h2>
+<p class="mut">Cenários usando a operação e o regime escolhidos acima. Tudo estimativa editável.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:8px">
+<div><label>% km rodado vazio</label><input type="number" id="trVazio" value="25"></div>
+<div><label>Parcela comprar caminhão R$/mês</label><input type="number" id="trParcela" value="18000"></div>
+<div><label>Alugar caminhão R$/mês</label><input type="number" id="trAluguelCaminhao" value="16000"></div>
+<div><label>Agregado/terceirizado R$/km</label><input type="number" id="trAgregadoKm" value="4.20" step="0.01"></div>
+<div><label>Peso médio por CT-e kg</label><input type="number" id="trPeso" value="85"></div>
+<div><label>Distância média por CT-e km</label><input type="number" id="trDistancia" value="420"></div>
+<div><label>Cliente paga em quantos dias</label><input type="number" id="trPrazoCliente" value="45"></div>
+<div><label>Inadimplência/atraso perdido %</label><input type="number" id="trInadimplencia" value="1.5" step="0.1"></div>
+<div><label>Custo do dinheiro % ao mês</label><input type="number" id="trCustoDinheiro" value="1.8" step="0.1"></div>
+<div><label>Valor médio da carga por CT-e R$</label><input type="number" id="trValorCarga" value="6500"></div>
+<div><label>Sinistro/roubo esperado % do valor transportado</label><input type="number" id="trSinistro" value="0.08" step="0.01"></div>
+<div><label>Franquia média por ocorrência R$</label><input type="number" id="trFranquia" value="15000"></div>
+</div><div id="transporteFerramentasBox"></div></div>
 <div class="card"><h2>👥 Funcionários e custos</h2>
 <label>Número de funcionários</label><div class="row"><input type="range" id="funcR" min="0" max="200" value="12"><input type="number" id="func" value="12" min="0"></div>
 <label>Salário médio mensal R$</label><input type="number" id="salario" value="2200" min="0">
@@ -407,6 +423,36 @@ ${Object.entries(tot.guias).filter(([,v])=>v>0.004).map(([k,v])=>`<tr><td>${k.re
 <div class="extrato"><table><tr><th>${ehTransporte?'CT-e':'Nota(s)'}</th><th>Regime</th><th>Total</th><th>Imposto</th><th>Líquido</th><th>Lucro</th></tr>
 ${notas.slice(-60).reverse().map(n=>`<tr><td>${n.qtd>1?String(n.seqIni).padStart(6,'0')+'–'+String(n.seqFim).padStart(6,'0')+' ('+n.qtd+')':String(n.seqIni).padStart(6,'0')}</td><td>${n.regime}</td><td>${BRL2(n.total)}</td><td>${BRL2(n.trib+n.enc)}</td><td>${BRL2(n.liquido)}</td><td>${BRL2(n.lucro)}</td></tr>`).join('')}
 </table></div>`:`<p class="mut">Nenhum ${doc} emitido ainda. Toque em “Emitir 1 ${doc}” ou “Emitir dia inteiro”.</p>`}
+function renderTransporteFerramentas(){const box=$('transporteFerramentasBox');if(!box||!window._ultimo)return;
+const{e,r,x}=window._ultimo,t=transporteCalc(),g=id=>+$(id).value||0;
+const km=g('trKm'),vazio=Math.min(95,g('trVazio'))/100,kmCheio=km*(1-vazio),kmVazio=km*vazio;
+const custoVariavelKm=km?(t.compras)/km:0,custoVazio=kmVazio*custoVariavelKm;
+const diesel10=t.diesel*.10;
+const comprar=g('trParcela')+g('trManutencao')/Math.max(1,g('trVeiculos'));
+const alugar=g('trAluguelCaminhao');
+const kmPorMotorista=g('trMotoristas')?km/g('trMotoristas'):0;
+const proprio=g('trSalMotorista')*1.31+400,terceiro=kmPorMotorista*g('trAgregadoKm');
+const precoKg=g('trPeso')?e.ticket/g('trPeso'):0,precoKgKm=g('trPeso')&&g('trDistancia')?e.ticket/(g('trPeso')*g('trDistancia')):0;
+const ctesMes=e.clientes*e.dias,receber=r.fat*g('trPrazoCliente')/30;
+const custoAtraso=receber*g('trCustoDinheiro')/100+ r.fat*g('trInadimplencia')/100;
+const valorTransportado=ctesMes*g('trValorCarga'),sinistro=valorTransportado*g('trSinistro')/100;
+const ocorrencias=g('trValorCarga')?sinistro/g('trValorCarga'):0,franquias=ocorrencias*g('trFranquia');
+const escala=[1,2,5,10].map(n=>{const f=n/Math.max(1,g('trVeiculos'));
+const fat=r.fat*f,compras=t.compras*f,equipe=(r.salarios+e.prolabore+x.enc)*f;
+const operacao=t.fixos*(0.45+0.55*f),imposto=x.trib*f,lucro=fat-compras-equipe-operacao-imposto;
+return{n,fat,ctes:e.clientes*f,lucro,margem:fat?lucro/fat*100:0}});
+box.innerHTML=`
+<h3>Rota cheia × vazia</h3><p>De ${km.toLocaleString('pt-BR')} km/mês, <b>${Math.round(kmVazio).toLocaleString('pt-BR')} km vazios</b> custam cerca de <b>${BRL(custoVazio)}/mês</b> só em diesel, pedágio e manutenção. Receita por km cheio: <b>${kmCheio?BRL2(r.fat/kmCheio):'—'}</b>; por km total: <b>${km?BRL2(r.fat/km):'—'}</b>.</p>
+<h3>Diesel +10%</h3><p>O diesel subiria de ${BRL(t.diesel)} para <b>${BRL(t.diesel*1.1)}</b>: são <b>${BRL(diesel10)}/mês</b> a mais. Lucro cairia de ${BRL(x.sobra)} para cerca de <b>${BRL(x.sobra-diesel10)}</b>, antes de reajustar frete ou crédito.</p>
+<h3>Comprar × alugar caminhão</h3><p>Por veículo/mês: comprar ≈ <b>${BRL(comprar)}</b> (parcela + manutenção média) × alugar <b>${BRL(alugar)}</b>. ${comprar<alugar?'Comprar fica menor neste cenário, mas prende capital e risco de manutenção.':'Alugar fica menor neste cenário e preserva caixa, conferindo o que o contrato inclui.'}</p>
+<h3>Motorista próprio × agregado/terceirizado</h3><p>Próprio ≈ <b>${BRL(proprio)}/mês</b> com encargos e benefícios. Agregado a ${BRL2(g('trAgregadoKm'))}/km rodando ${Math.round(kmPorMotorista).toLocaleString('pt-BR')} km ≈ <b>${BRL(terceiro)}/mês</b>. Compare também disponibilidade, vínculo, seguro e quem paga diesel/pedágio.</p>
+<h3>Preço por kg e kg/km</h3><p>CT-e médio de ${BRL2(e.ticket)}, ${g('trPeso')} kg e ${g('trDistancia')} km: <b>${BRL2(precoKg)}/kg</b> e <b>R$ ${precoKgKm.toFixed(4).replace('.',',')}/kg·km</b>. Use para comparar tabela, rota e cliente.</p>
+<h3>Cliente atrasando</h3><p>Recebendo em ${g('trPrazoCliente')} dias, ficam cerca de <b>${BRL(receber)}</b> presos em contas a receber. Custo financeiro + inadimplência estimada: <b>${BRL(custoAtraso)}/mês</b>.</p>
+<h3>Seguro, roubo e sinistro</h3><p>Valor transportado estimado: <b>${BRL(valorTransportado)}/mês</b>. Sinistro esperado: <b>${BRL(sinistro)}/mês</b>, mais franquias médias de <b>${BRL(franquias)}</b>. Seguro atual informado: ${BRL(g('trSeguro'))}/mês.</p>
+<h3>Frota 1 / 2 / 5 / 10 caminhões</h3><div class="tabela-wrap"><table><tr><th>Frota</th><th>CT-e/dia</th><th>Faturamento/mês</th><th>Lucro estimado</th><th>Margem</th></tr>
+${escala.map(y=>`<tr><td>${y.n} caminhão${y.n>1?'ões':''}</td><td>${y.ctes.toFixed(0)}</td><td>${BRL(y.fat)}</td><td><b>${BRL(y.lucro)}</b></td><td>${y.margem.toFixed(1).replace('.',',')}%</td></tr>`).join('')}</table></div>
+<p class="mut">Escala proporcional de CT-e, km, compras e equipe; galpão/operação dilui parte do fixo. Frota pequena pode não sustentar CD próprio.</p>`}
+
 function renderPizza(){const{e,r,x}=window._ultimo;if(!e)return;
 const fatias=[
 {nome:'Compras / insumos',valor:e.compras,cor:'#f59e0b'},
@@ -457,7 +503,7 @@ $('reserva').innerHTML=`<div class="kpis"><div class="kpi alt"><span>Guardar por
 <div class="kpi"><span>Por cliente</span><b>${BRL2(x.porCliente)}</b><span>já embutir no preço</span></div></div>
 <p class="mut">Vendeu hoje, já separa ${BRL2(x.reservaDia)}. A guia não vira surpresa.</p>`;
 $('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto <b>${BRL(r.reforma.debito)}</b>, menos crédito das compras com nota <b>${BRL(r.reforma.credito)}</b> = <b>${BRL(r.reforma.liquido)}/mês</b> (R$ ${r.fat?(r.reforma.liquido/r.fat*100).toFixed(2).replace('.',','):0} a cada R$ 100, só essa parte).</p>`;
-window._ultimo={e,r,x};renderPizza();renderNF();renderExtras();renderTransporte()}
+window._ultimo={e,r,x};renderPizza();renderNF();renderExtras();renderTransporte();renderTransporteFerramentas()}
 
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 $('sazonal').innerHTML=MESES.map((m,i)=>`<label style="margin:0;font-size:11px">${m}<input type="number" id="saz${i}" value="${[0.85,0.9,1,1,1.05,1.05,1,1,1,1.05,1.15,1.25][i]}" step="0.05" min="0"></label>`).join('');
