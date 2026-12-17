@@ -117,6 +117,30 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 <div id="extras"></div>
 <p><button class="btn" id="relatorioContador">📄 Gerar relatório para o contador (PDF)</button></p>
 <div id="relatorio" class="nf" style="display:none"></div></div>
+<div class="card" id="mais"><h2>🚀 Mais ferramentas</h2><p class="mut">Abertura, cartão/Pix, desperdício, promoção, filial, comparação com o vídeo, São Leopoldo e caixa.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:10px">
+<div><label>Custo de abertura (alvará, junta, licenças) R$</label><input type="number" id="abertura" value="8000"></div>
+<div><label>Equipamentos/obra inicial R$</label><input type="number" id="equip" value="80000"></div>
+<div><label>Capital de giro inicial R$</label><input type="number" id="capital" value="30000"></div>
+<div><label>Contador R$/mês</label><input type="number" id="contador" value="800"></div>
+<div><label>% vendas no cartão</label><input type="number" id="pctCartao" value="60" min="0" max="100"></div>
+<div><label>Taxa média cartão %</label><input type="number" id="taxaCartao" value="2.5" step="0.1"></div>
+<div><label>% vendas no Pix</label><input type="number" id="pctPix" value="30" min="0" max="100"></div>
+<div><label>Taxa Pix % (se houver)</label><input type="number" id="taxaPix" value="0" step="0.1"></div>
+<div><label>Prazo recebimento cartão (dias)</label><input type="number" id="prazoCartao" value="30"></div>
+<div><label>Desperdício/perda das compras %</label><input type="number" id="desperdicio" value="5" step="0.5"></div>
+<div><label>Promoção: desconto %</label><input type="number" id="promoDesc" value="10"></div>
+<div><label>Promoção: clientes a mais %</label><input type="number" id="promoClientes" value="20"></div>
+<div><label>Filial: investimento R$</label><input type="number" id="filialInv" value="150000"></div>
+<div><label>Filial: clientes/dia esperados</label><input type="number" id="filialClientes" value="80"></div>
+<div><label>Filial: custos fixos extras R$/mês</label><input type="number" id="filialFixos" value="10000"></div>
+<div><label>Caixa inicial R$</label><input type="number" id="caixaInicial" value="20000"></div>
+<div><label>Queda de vendas no cenário ruim %</label><input type="number" id="queda" value="30"></div>
+<div><label>São Leopoldo: ISS referência editável %</label><input type="number" id="slIss" value="5" step="0.1"></div>
+<div><label>São Leopoldo: aluguel referência R$</label><input type="number" id="slAluguel" value="6000"></div>
+<div><label>São Leopoldo: salário referência R$</label><input type="number" id="slSalario" value="2200"></div>
+</div><p><button class="btn" id="modoSL">📍 Aplicar modo São Leopoldo/RS</button></p>
+<div id="maisBox"></div></div>
 <div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
 </section></main>
 <script id="core">
@@ -320,7 +344,30 @@ ${ano.map(y=>`<tr><td>${y.m}</td><td>${y.f}</td><td>${BRL(y.fat)}</td><td>${BRL(
 <h3>6) Alerta de limite MEI/Simples</h3><p>${alerta}</p>
 <h3>7) Delivery × salão</h3><p>Salão: margem de <b>${BRL2(lucroSalao)}/cliente</b> após custo e imposto. Delivery: <b>${BRL2(lucroDel)}/pedido</b> depois da taxa do app (${(taxa*100).toFixed(0)}%) e custo extra. Com ${Math.round(pedDel)} pedidos delivery/mês, a taxa do app leva <b>${BRL(pedDel*e.ticket*taxa)}/mês</b>.</p>
 <h3>8) Relatório para o contador</h3><p class="mut">Botão abaixo gera o resumo completo para imprimir/salvar em PDF e mandar ao contador.</p>`;
-window._extras={be,fatorPreco,custoFunc,clientesExtra,anoTot,alerta}}
+window._extras={be,fatorPreco,custoFunc,clientesExtra,anoTot,alerta};renderMais()}
+
+function renderMais(){const{e,r,x}=window._ultimo;const v=id=>+$(id).value||0;
+const inv=v('abertura')+v('equip')+v('capital'),sobraCont=x.sobra-v('contador');
+const payback=sobraCont>0?inv/sobraCont:Infinity;
+const taxaPag=r.fat*(v('pctCartao')/100*v('taxaCartao')/100+v('pctPix')/100*v('taxaPix')/100);
+const preso=r.fat*v('pctCartao')/100*v('prazoCartao')/30;
+const perda=e.compras*v('desperdicio')/100;
+const promo=calcular(Object.assign({},e,{ticket:e.ticket*(1-v('promoDesc')/100),clientes:e.clientes*(1+v('promoClientes')/100)})).regimes[sel];
+const filial=calcular(Object.assign({},e,{clientes:v('filialClientes'),fixos:e.fixos+v('filialFixos')})).regimes[sel];
+const sobraFilial=filial.sobra-x.sobra, paybackFilial=sobraFilial>0?v('filialInv')/sobraFilial:Infinity;
+const ruim=calcular(Object.assign({},e,{clientes:e.clientes*(1-v('queda')/100)})).regimes[sel];
+const diasCaixa=ruim.sobra<0?Math.floor(v('caixaInicial')/(-ruim.sobra/30)):Infinity;
+const fmtM=m=>isFinite(m)?m.toFixed(1).replace('.',',')+' meses':'não paga com a sobra atual';
+$('maisBox').innerHTML=`
+<h3>1) Abertura da empresa</h3><p>Investimento inicial <b>${BRL(inv)}</b> (abertura ${BRL(v('abertura'))} + equipamentos ${BRL(v('equip'))} + capital ${BRL(v('capital'))}). Sobra após contador: <b>${BRL(sobraCont)}/mês</b>. Retorno estimado: <b>${fmtM(payback)}</b>.</p>
+<h3>2) Cartão e Pix</h3><p>Taxas levam <b>${BRL(taxaPag)}/mês</b>. No cartão ficam presos em média <b>${BRL(preso)}</b> esperando ${v('prazoCartao')} dias. Pix cai na hora${v('taxaPix')?' com taxa de '+v('taxaPix')+'%':' sem taxa neste cenário'}.</p>
+<h3>3) Estoque e desperdício</h3><p>Perda de ${v('desperdicio')}% das compras = <b>${BRL(perda)}/mês</b> (${BRL(perda*12)}/ano) jogados fora. Cortar metade devolve <b>${BRL(perda/2)}/mês</b> à sobra.</p>
+<h3>4) Promoção vale a pena?</h3><p>Desconto de ${v('promoDesc')}% com ${v('promoClientes')}% clientes a mais: sobra vai de ${BRL(x.sobra)} para <b>${BRL(promo.sobra)}/mês</b> — <b>${promo.sobra>x.sobra?'vale a pena neste cenário ✅':'não compensa neste cenário ❌'}</b>.</p>
+<h3>5) Segundo ponto / filial</h3><p>Filial com ${v('filialClientes')} clientes/dia gera sobra extra estimada de <b>${BRL(sobraFilial)}/mês</b> já com fixos extras. Investimento de ${BRL(v('filialInv'))} retorna em <b>${fmtM(paybackFilial)}</b>.</p>
+<h3>6) Você × hamburgueria do vídeo (Bunker)</h3><p>Vídeo: ~R$ 14 a cada R$ 100, folha 35,5% do bolo, total declarado R$ 1,086 mi em 2026. Você (${x.nome}): <b>R$ ${x.taxa100.toFixed(2).replace('.',',')} a cada R$ 100</b>, folha ${x.total?(x.enc/x.total*100).toFixed(1).replace('.',','):0}% do bolo, imposto ${BRL(x.total*12)}/ano.</p>
+<h3>7) Modo São Leopoldo</h3><p>Botão acima aplica RS + ISS/aluguel/salário de referência editáveis (confirme ISS real na prefeitura e aluguel do ponto). Depois compare os regimes de novo.</p>
+<h3>8) Alerta de caixa</h3><p>Se as vendas caírem ${v('queda')}%, a sobra vira <b>${BRL(ruim.sobra)}/mês</b>. ${ruim.sobra<0?'Com caixa de '+BRL(v('caixaInicial'))+', o dinheiro acaba em cerca de <b>'+diasCaixa+' dias</b>. ⚠️':'Ainda sobra positivo neste cenário ✅'}</p>`}
+$('modoSL').onclick=()=>{$('uf').value='RS';$('iss').value=$('slIss').value;$('fixos').value=$('slAluguel').value;$('salario').value=$('slSalario').value;render()};
 $('relatorioContador').onclick=()=>{const{e,r,x}=window._ultimo,ex=window._extras,tot=totaisNF();
 const el=$('relatorio');el.style.display='block';
 el.innerHTML=`<h3>Relatório para o contador — simulação ${new Date().toLocaleDateString('pt-BR')}</h3>
