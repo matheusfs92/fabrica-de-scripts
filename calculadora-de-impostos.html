@@ -378,7 +378,9 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <div><label>Ticket recomendado R$/cliente</label><input type="number" id="recTicket" min="0" step="0.01"></div>
 <div><label>Custo recomendado R$/cliente</label><input type="number" id="recCusto" min="0" step="0.01"></div></div>
 <p id="recInfo" style="margin:8px 0"></p>
-<button type="button" class="btn" id="usarRecomendado">Usar recomendado nos itens</button>
+<p style="margin:10px 0 6px;font-weight:700">✏️ Mudou o valor? Ele aplica sozinho — ou toque no botão grande:</p>
+<button type="button" class="btn" id="usarRecomendado" style="display:block;width:100%;background:#059669;color:#fff;font-size:19px;font-weight:800;padding:17px 14px;border-radius:14px;margin:6px 0">▶ APLICAR MEU VALOR AGORA</button>
+<div id="recStatus" aria-live="polite" style="display:none;margin:8px 0;padding:11px 13px;border-radius:12px;background:#ecfdf5;border:2px solid #059669;color:#065f46;font-weight:700"></div>
 <p style="margin:8px 0 0"><b>Fonte/estimativa:</b> média do exemplo da atividade nesta calculadora (referências citadas nos modelos: Sebrae, iFood/Abrasel, IBGE/ABRAS e fontes setoriais) × ajuste regional estimado de preço/custo. <b>Não é média oficial da cidade</b> — confira preço, aluguel e custo reais do teu ponto e edite os dois valores se precisar.</p></div>
 <label>Clientes por dia</label><div class="row"><input type="range" id="clientesR" min="1" max="1000" value="120"><input type="number" id="clientes" value="120" min="0"></div>
 <label>Dias abertos no mês</label><div class="row"><input type="range" id="diasR" min="1" max="31" value="26"><input type="number" id="dias" value="26" min="1" max="31"></div>
@@ -750,13 +752,19 @@ $('recInfo').innerHTML='Para <b>'+r.local+'</b>: ticket <b>'+BRL2(r.ticket)+'</b
 '</b> por cliente (margem bruta '+BRL2(r.ticket-r.custo)+'). Base da atividade '+BRL2(r.baseTicket)+'/'+BRL2(r.baseCusto)+
 ' × ajuste regional estimado '+String(r.fatorPreco).replace('.',',')+' no preço e '+String(r.fatorCusto).replace('.',',')+' no custo.'}
 function usarRecomendado(){const alvoTicket=+$('recTicket').value||0,alvoCusto=+$('recCusto').value||0;
+const lucroAntes=window._ultimo?window._ultimo.x.sobra:null;
 const atualTicket=somaItens(itens),atualCusto=custoItens(itens);
 if(atualTicket>0)itens.forEach(i=>i.preco=Math.round(i.preco*alvoTicket/atualTicket*100)/100);
 else if(itens.length)itens[0].preco=alvoTicket;
 if(atualCusto>0)itens.forEach(i=>i.custo=Math.round(i.custo*alvoCusto/atualCusto*100)/100);
 else if(itens.length)itens[0].custo=alvoCusto;
 $('modoItens').checked=true;$('modoManual').checked=false;desenharItens();render();
-$('msg').textContent='Valor recomendado aplicado nos itens: ticket e custo recalculados com compras, lucro, pizza e nota.'}
+const lucroDepois=window._ultimo?window._ultimo.x.sobra:0;
+const dif=lucroAntes===null?0:lucroDepois-lucroAntes;
+const difTxt=lucroAntes===null?'':' (antes '+BRL(lucroAntes)+', '+(dif>=0?'▲ +':'▼ −')+BRL(Math.abs(dif))+'/mês)';
+const txt='✓ APLICADO! Ticket '+BRL2(alvoTicket)+' e custo '+BRL2(alvoCusto)+' por cliente. Lucro agora: '+BRL(lucroDepois)+'/mês'+difTxt+'. Imposto, pizza e nota recalculados.';
+const st=$('recStatus');if(st){st.style.display='block';st.textContent=txt}
+$('msg').textContent=txt}
 function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}
 function desenharItens(){$('itens').innerHTML=itens.map((i,n)=>`<div class="item">
 <label>Item<input data-i="${n}" data-k="nome" value="${esc(i.nome)}"></label>
@@ -1234,6 +1242,12 @@ if(c&&c.uf)$('uf').value=c.uf;atualizarRecomendado();render()});
 $('uf').addEventListener('change',()=>{const c=REGIAO_REF[$('cidadeRef').value];
 if(c&&c.uf&&c.uf!==$('uf').value)$('cidadeRef').value='';atualizarRecomendado()});
 $('usarRecomendado').onclick=usarRecomendado;
+// Editar ticket/custo recomendado aplica sozinho (espera parar de digitar).
+let recTimer=null;
+['recTicket','recCusto'].forEach(id=>{const el=$(id);if(!el)return;
+el.addEventListener('input',()=>{const st=$('recStatus');if(st){st.style.display='block';st.textContent='✏️ Valor novo digitado — aplicando sozinho em instantes… (ou toque em APLICAR MEU VALOR AGORA)'}
+clearTimeout(recTimer);recTimer=setTimeout(usarRecomendado,800)});
+el.addEventListener('change',()=>{clearTimeout(recTimer);usarRecomendado()})});
 // Editar compras na mão recalibra a proporção; depois o custo dos itens continua mandando.
 $('compras').addEventListener('input',()=>{if($('modoItens').checked)calibrarComprasItens(+$('compras').value||0)});
 $('addItem').onclick=()=>{itens.push({nome:'Novo item',qtd:1,preco:10,custo:0});$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();render()};
