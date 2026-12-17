@@ -19,7 +19,7 @@ input,select{width:100%;padding:11px;border:1px solid #cbd8ea;border-radius:11px
 .kpi.alt{background:linear-gradient(160deg,#7c2d12,#f59e0b)}.kpi.verde{background:linear-gradient(160deg,#14532d,#16a34a)}
 .regimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .regime{border:2px solid #d7e3f2;border-radius:15px;padding:14px;cursor:pointer;background:transparent;color:inherit;text-align:left;width:100%}
-.regime.sel{border-color:var(--teal);box-shadow:0 0 0 3px #0ea5a433}.regime.menor{border-color:var(--verde)}.regime b{font-size:20px}
+.regime.sel{border-color:var(--teal);background:#0ea5a41f;box-shadow:0 0 0 4px #0ea5a455}.regime.menor{border-color:var(--verde)}.regime.invalido{border-style:dashed;border-color:#dc2626;opacity:.82}.regime b{font-size:20px}.regime .usando{background:var(--teal);color:#fff}.regime .tocar{display:inline-block;margin-top:8px;font-weight:800;color:var(--teal)}
 .badge{font-size:11px;background:var(--verde);color:#fff;border-radius:999px;padding:2px 8px}
 .bar{height:14px;background:#dbe7f5;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--teal));transition:width .25s}
 .linha-bolo{display:grid;grid-template-columns:150px 1fr 115px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
@@ -269,7 +269,7 @@ main.grid.telaUnica{grid-template-columns:minmax(0,860px);justify-content:center
 </section>
 <section>
 <div class="card"><h2>📊 O mês da empresa</h2><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
-<div class="card"><h2>⚖️ Regimes comparados</h2><p class="mut">Toque num regime para ver o bolo dele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
+<div class="card"><h2>⚖️ Regimes comparados</h2><p class="mut">👉 Toque num card para ESCOLHER o regime. Lucro, pizza, nota, ferramentas e PDF recalculam com ele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
 <div class="card" id="graficoPizza"><h2>🥧 Gráfico pizza — custo e lucro</h2>
 <p class="mut">Para onde vai cada real vendido no regime escolhido. Atualiza ao vivo ao mexer nos campos ou tocar num exemplo.</p>
 <div id="pizzaBox"></div></div>
@@ -440,10 +440,10 @@ return{atividade:$('atividade').value,uf:$('uf').value,clientes:+$('clientes').v
 ticket:modo==='itens'?soma:(+$('ticket').value||0),ticketManual:+$('ticket').value||0,modoConsumo:modo,itens:itens.map(i=>({...i})),nota:+$('nota').value||0,mono:+$('mono').value||0,especialSP:$('especialSP').checked,
 func:+$('func').value||0,salario:+$('salario').value||0,prolabore:+$('prolabore').value||0,fixos:+$('fixos').value||0,
 compras:+$('compras').value||0,compraNota:+$('compraNota').value||0,embCompra:+$('embCompra').value||0,
-icms:+$('icms').value||0,iss:+$('iss').value||0,margem:+$('margem').value||0}}
-function aplicar(e){if(Array.isArray(e.itens)&&e.itens.length)itens=e.itens;
+icms:+$('icms').value||0,iss:+$('iss').value||0,margem:+$('margem').value||0,regime:sel}}
+function aplicar(e){if(Number.isInteger(e.regime)&&e.regime>=0&&e.regime<4)sel=e.regime;if(Array.isArray(e.itens)&&e.itens.length)itens=e.itens;
 if(e.modoConsumo){$('modoItens').checked=e.modoConsumo==='itens';$('modoManual').checked=e.modoConsumo!=='itens'}
-for(const k in e){if(k==='itens'||k==='modoConsumo')continue;const el=$(k);if(!el)continue;
+for(const k in e){if(k==='itens'||k==='modoConsumo'||k==='regime')continue;const el=$(k);if(!el)continue;
 if(el.type==='checkbox')el.checked=!!e[k];else el.value=k==='ticket'?(e.ticketManual??e[k]):e[k]}
 for(const[a,b]of pares)$(a).value=$(b).value;desenharItens()}
 
@@ -625,6 +625,7 @@ $('hqEquipe').textContent='Equipe '+BRL(equipe)+'/mês';
 $('hqImposto').textContent='Imposto '+BRL(x.total)+'/mês · '+x.nome;
 $('hqLucro').textContent=(x.sobra>=0?'Lucro ':'Prejuízo ')+BRL(x.sobra)+'/mês';
 $('hqResumo').innerHTML='Resumo da história: entrou <b>'+BRL(r.fat)+'</b>, saiu <b>'+BRL(e.compras+equipe+e.fixos+x.trib)+'</b> em compras, equipe, operação e impostos, e sobrou <b>'+BRL(x.sobra)+'</b> ('+(r.fat?(x.sobra/r.fat*100).toFixed(1).replace('.',','):0)+'% do faturamento).';}
+function escolherRegime(i){sel=i;render();const el=$('regimes');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function render(){const e=entradas(),r=calcular(e),x=r.regimes[sel];
 const soma=somaItens(itens),custo=custoItens(itens);
 if(e.modoConsumo==='itens'){$('ticket').value=soma.toFixed(2);$('ticketR').value=Math.min(500,soma)}
@@ -641,10 +642,11 @@ $('kpis').innerHTML=`<div class="kpi"><span>Faturamento/mês</span><b>${BRL(r.fa
 <div class="kpi verde"><span>💰 LUCRO (o que sobra) por mês</span><b>${BRL(x.sobra)}</b><span>${BRL(x.sobra*12)}/ano · ${r.fat?(x.sobra/r.fat*100).toFixed(1).replace('.',','):0}% do faturamento, depois de compras, folha, fixos e tributos</span></div>`;
 $('resumoNota').textContent=r.semNota>0?`Atenção: ${BRL(r.semNota)}/mês ficariam sem nota. O tributo usa só a parte com nota; o padrão é 100%.`
 :'Cenário com nota de tudo: 100% das vendas com nota emitida.';
-const menor=Math.min(...r.regimes.map(y=>y.total));
-$('regimes').innerHTML=r.regimes.map((y,i)=>`<button class="regime ${i===sel?'sel':''} ${y.total===menor?'menor':''}" onclick="sel=${i};render()">
-<span>${y.nome} ${y.total===menor?'<span class="badge">menor aqui</span>':''}</span><br><b>${BRL(y.total)}/mês</b><br>
-<span class="mut">R$ ${y.taxa100.toFixed(2).replace('.',',')} a cada R$ 100 · ${BRL2(y.porCliente)}/cliente<br>${y.obs}</span></button>`).join('');
+const valido=(y,i)=>!(i===0&&r.fat*12>81000)&&!(i===1&&r.fat*12>4800000);
+const menor=Math.min(...r.regimes.filter(valido).map(y=>y.total));
+$('regimes').innerHTML=r.regimes.map((y,i)=>`<button type="button" aria-pressed="${i===sel}" class="regime ${i===sel?'sel':''} ${valido(y,i)&&y.total===menor?'menor':''} ${valido(y,i)?'':'invalido'}" onclick="escolherRegime(${i})">
+<span>${y.nome} ${i===sel?'<span class="badge usando">✓ ESCOLHIDO — usando nas simulações</span>':''} ${valido(y,i)&&y.total===menor?'<span class="badge">menor válido aqui</span>':''} ${valido(y,i)?'':'<span class="badge" style="background:#dc2626;color:#fff">⚠️ acima do limite — não recomendado</span>'}</span><br><b>${BRL(y.total)}/mês</b><br>
+<span class="mut">R$ ${y.taxa100.toFixed(2).replace('.',',')} a cada R$ 100 · ${BRL2(y.porCliente)}/cliente · lucro ${BRL(y.sobra)}/mês<br>${y.obs}</span><br><span class="tocar">${i===sel?'✓ Regime ativo':'👉 Toque para usar este regime'}</span></button>`).join('');
 $('nomeRegime').textContent=x.nome;
 const bolo=Object.assign({},x.itens,{'Folha (encargos)':x.enc});
 $('bolo').innerHTML=Object.entries(bolo).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
