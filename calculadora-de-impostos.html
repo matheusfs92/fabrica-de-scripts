@@ -121,6 +121,26 @@ main.grid.telaUnica{grid-template-columns:minmax(0,860px);justify-content:center
 .voltarInicio{display:inline-block;margin:6px 0 0;font-weight:800}
 @media(max-width:640px){.hero{padding:20px 14px 16px}.hero h1{font-size:27px}.navTelas{position:fixed;left:8px;right:8px;bottom:8px;top:auto;border-radius:18px;box-shadow:0 12px 34px #0005}body{padding-bottom:76px}.navTelas button{padding:9px 10px;font-size:13px}}
 @media print{.navTelas,.tituloTela{display:none!important}}
+
+/* Visual profissional 17/12 */
+html{scroll-behavior:smooth}body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.hero{padding:44px 18px 34px}.hero h1{letter-spacing:-.03em}.hero p{max-width:760px;font-size:17px}
+.card{border-radius:20px;padding:22px;box-shadow:0 12px 34px #0b3d9114,0 2px 8px #0b3d910d}
+.card h2{font-size:21px;letter-spacing:-.015em;line-height:1.25}.mut{line-height:1.55}
+input,select{min-height:46px;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #0ea5a466;outline-offset:2px}
+.btn{min-height:46px;border-radius:12px;padding:12px 17px;box-shadow:0 6px 16px #0b3d9126;transition:transform .15s,box-shadow .15s}
+.btn:active,.regime:active,.modelo:active{transform:scale(.985)}
+.kpi{border-radius:17px;padding:17px;box-shadow:0 10px 24px #0b3d9122}.kpi b{letter-spacing:-.02em;margin:3px 0}
+.regime,.modelo{border-radius:17px;padding:17px;transition:border-color .15s,box-shadow .15s,transform .15s;background:#fff}
+@media(prefers-color-scheme:dark){.regime,.modelo{background:#141e30}}
+.regime:hover,.modelo:hover{border-color:var(--teal);box-shadow:0 10px 26px #0b3d9118}
+.regime.sel{transform:translateY(-2px)}
+.navTelas{box-shadow:0 10px 30px #082a6333}.navTelas button{min-height:44px}
+.tituloTela h2{letter-spacing:-.025em}
+table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6b82}
+@media(max-width:640px){.wrap{padding:0 12px}.card{padding:17px;border-radius:18px}.hero{padding:26px 14px 20px}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:19px}.regimes,.modelos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
