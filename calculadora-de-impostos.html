@@ -27,7 +27,11 @@ input,select{width:100%;padding:11px;border:1px solid #cbd8ea;border-radius:11px
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #d7e3f255;text-align:right}td:first-child,th:first-child{text-align:left}
 .btn{background:var(--azul);color:#fff;border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
 .btn.sec{background:var(--teal)}.aviso{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:13px;padding:12px;font-size:14px}
-a{color:#0b6bcb}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-template-columns:1fr}}
+a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px;gap:6px;margin:8px 0;align-items:end}
+.item label{margin:0;font-size:11px}.item input{padding:9px 7px;font-size:14px}.remover{background:#fee2e2;color:#991b1b;border:0;border-radius:10px;padding:10px 0;font-weight:800;cursor:pointer}
+.modo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.modo label{margin:0;border:2px solid #d7e3f2;border-radius:999px;padding:8px 12px;cursor:pointer}
+.modo input{width:auto}.soma{background:linear-gradient(160deg,#14532d,#16a34a);color:#fff;border-radius:14px;padding:13px;margin:12px 0}.soma b{font-size:24px}
+@media(max-width:560px){.item{grid-template-columns:1fr 54px 74px 74px 32px}}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
@@ -45,6 +49,15 @@ a{color:#0b6bcb}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-tem
 <label>Clientes por dia</label><div class="row"><input type="range" id="clientesR" min="1" max="1000" value="120"><input type="number" id="clientes" value="120" min="0"></div>
 <label>Dias abertos no mês</label><div class="row"><input type="range" id="diasR" min="1" max="31" value="26"><input type="number" id="dias" value="26" min="1" max="31"></div>
 <label>Consumo médio por cliente (ticket) R$</label><div class="row"><input type="range" id="ticketR" min="5" max="500" value="48"><input type="number" id="ticket" value="48" min="0" step="0.01"></div>
+<div class="modo"><label><input type="radio" name="modoConsumo" id="modoItens" checked> Usar soma dos itens</label>
+<label><input type="radio" name="modoConsumo" id="modoManual"> Ticket manual</label></div>
+<h3 style="margin:16px 0 4px">🧺 Consumo por cliente, item a item</h3>
+<p class="mut">O que cada cliente consome: nome, quantidade, preço e custo/insumo opcional. A soma vira o ticket.</p>
+<div id="itens"></div>
+<button type="button" class="btn sec" id="addItem">+ Adicionar item</button>
+<button type="button" class="btn" id="presetItens">Usar exemplo da atividade</button>
+<div class="soma" id="somaItens"></div>
+<div id="detalheItens"></div>
 <label>% das vendas com nota emitida</label><div class="row"><input type="range" id="notaR" min="0" max="100" value="100"><input type="number" id="nota" value="100" min="0" max="100"></div>
 <label>% de bebidas/produtos monofásicos</label><div class="row"><input type="range" id="monoR" min="0" max="80" value="15"><input type="number" id="mono" value="15" min="0" max="100"></div>
 <p class="mut">Monofásico: PIS/Cofins já recolhido na indústria, não recolhe de novo na venda (ex.: muitas bebidas). Só para produtos enquadrados.</p>
@@ -94,6 +107,8 @@ construcao:{anexo:'IV',baseIR:32,baseCS:32,tipo:'iss',mei:86},transporte:{anexo:
 function aliquotaSimples(anexo,receita12){const tab=SIMPLES[anexo];let f=tab[tab.length-1];
 for(const x of tab){if(receita12<=x[0]){f=x;break}} if(receita12<=0)return tab[0][1];
 return Math.max(0,(receita12*f[1]/100-f[2])/receita12*100)}
+function somaItens(itens){return (itens||[]).reduce((a,i)=>a+(+i.qtd||0)*(+i.preco||0),0)}
+function custoItens(itens){return (itens||[]).reduce((a,i)=>a+(+i.qtd||0)*(+i.custo||0),0)}
 function presumido100(baseIR,baseCS){return{irpj:100*baseIR/100*0.15,csll:100*baseCS/100*0.09}}
 function calcular(e){
 const fat=e.clientes*e.dias*e.ticket, nota=fat*e.nota/100, salarios=e.func*e.salario, folhaBase=salarios+e.prolabore;
@@ -131,7 +146,7 @@ IRPJ:lucro*.15+Math.max(0,lucro-20000)*.10,CSLL:lucro*.09},icmsIssReal),encCheio
 const reforma={debito:nota*.105,credito:comprasNota*.105}; reforma.liquido=Math.max(0,reforma.debito-reforma.credito);
 return{fat,nota,semNota:fat-nota,salarios,fatorR,anexo,aliq,comprasNota,especial,regimes,reforma,
 impostoEmbutidoCompras:e.compras*e.embCompra/100}}
-if(typeof module!=='undefined')module.exports={calcular,presumido100,aliquotaSimples};
+if(typeof module!=='undefined')module.exports={calcular,presumido100,aliquotaSimples,somaItens,custoItens};
 </script>
 <script>
 const $=id=>document.getElementById(id);
@@ -139,14 +154,41 @@ const BRL=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFr
 const BRL2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pares=[['clientesR','clientes'],['diasR','dias'],['ticketR','ticket'],['notaR','nota'],['monoR','mono'],['funcR','func'],['compraNotaR','compraNota']];
 let sel=2;
-function entradas(){return{atividade:$('atividade').value,uf:$('uf').value,clientes:+$('clientes').value||0,dias:+$('dias').value||1,
-ticket:+$('ticket').value||0,nota:+$('nota').value||0,mono:+$('mono').value||0,especialSP:$('especialSP').checked,
+const PRESETS={restaurante:[['Hambúrguer',1,32,12],['Bebida',1,8,2],['Sobremesa',1,8,3]],
+comercio:[['Produto principal',1,80,45],['Item extra',1,20,9]],ecommerce:[['Pedido',1,120,70],['Frete cobrado',1,20,15]],
+industria:[['Unidade vendida',10,25,14]],servicos:[['Hora de serviço',1,150,30]],software:[['Assinatura mensal',1,99,10]],
+consultoria:[['Hora de consultoria',1,250,40]],saude:[['Consulta',1,200,50]],construcao:[['Diária/serviço',1,400,180]],
+transporte:[['Corrida/entrega',1,60,25]]};
+let itens=[['Hambúrguer',1,32,12],['Bebida',1,8,2],['Sobremesa',1,8,3]].map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}
+function desenharItens(){$('itens').innerHTML=itens.map((i,n)=>`<div class="item">
+<label>Item<input data-i="${n}" data-k="nome" value="${esc(i.nome)}"></label>
+<label>Qtd<input type="number" min="0" step="0.1" data-i="${n}" data-k="qtd" value="${i.qtd}"></label>
+<label>Preço R$<input type="number" min="0" step="0.01" data-i="${n}" data-k="preco" value="${i.preco}"></label>
+<label>Custo R$<input type="number" min="0" step="0.01" data-i="${n}" data-k="custo" value="${i.custo}"></label>
+<button type="button" class="remover" data-rem="${n}" title="Remover item">×</button></div>`).join('');
+document.querySelectorAll('#itens input').forEach(el=>el.addEventListener('input',()=>{
+const i=itens[+el.dataset.i];i[el.dataset.k]=el.dataset.k==='nome'?el.value:(+el.value||0);render()}));
+document.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{itens.splice(+b.dataset.rem,1);desenharItens();render()})}
+function entradas(){const soma=somaItens(itens),modo=$('modoItens').checked?'itens':'manual';
+return{atividade:$('atividade').value,uf:$('uf').value,clientes:+$('clientes').value||0,dias:+$('dias').value||1,
+ticket:modo==='itens'?soma:(+$('ticket').value||0),ticketManual:+$('ticket').value||0,modoConsumo:modo,itens:itens.map(i=>({...i})),nota:+$('nota').value||0,mono:+$('mono').value||0,especialSP:$('especialSP').checked,
 func:+$('func').value||0,salario:+$('salario').value||0,prolabore:+$('prolabore').value||0,fixos:+$('fixos').value||0,
 compras:+$('compras').value||0,compraNota:+$('compraNota').value||0,embCompra:+$('embCompra').value||0,
 icms:+$('icms').value||0,iss:+$('iss').value||0,margem:+$('margem').value||0}}
-function aplicar(e){for(const k in e){const el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=!!e[k];else el.value=e[k]}
-for(const[a,b]of pares)$(a).value=$(b).value}
+function aplicar(e){if(Array.isArray(e.itens)&&e.itens.length)itens=e.itens;
+if(e.modoConsumo){$('modoItens').checked=e.modoConsumo==='itens';$('modoManual').checked=e.modoConsumo!=='itens'}
+for(const k in e){if(k==='itens'||k==='modoConsumo')continue;const el=$(k);if(!el)continue;
+if(el.type==='checkbox')el.checked=!!e[k];else el.value=k==='ticket'?(e.ticketManual??e[k]):e[k]}
+for(const[a,b]of pares)$(a).value=$(b).value;desenharItens()}
 function render(){const e=entradas(),r=calcular(e),x=r.regimes[sel];
+const soma=somaItens(itens),custo=custoItens(itens);
+if(e.modoConsumo==='itens'){$('ticket').value=soma.toFixed(2);$('ticketR').value=Math.min(500,soma)}
+$('somaItens').innerHTML=`Consumo por cliente<br><b>${BRL2(soma)}</b> · custo ${BRL2(custo)} · margem bruta ${BRL2(soma-custo)} (${soma?((soma-custo)/soma*100).toFixed(1).replace('.',','):0}%)<br><span>${e.modoConsumo==='itens'?'Esta soma é o ticket usado no cálculo.':'Ticket manual em uso; a soma dos itens é só referência.'}</span>`;
+$('detalheItens').innerHTML=itens.length?`<table><tr><th>Item/cliente</th><th>Total</th><th>Imposto*</th><th>Margem</th></tr>${itens.map(i=>{const tot=i.qtd*i.preco,mg=i.qtd*(i.preco-i.custo);
+return `<tr><td>${esc(i.nome)} × ${i.qtd}</td><td>${BRL2(tot)}</td><td>${BRL2(tot*x.taxa100/100)}</td><td>${BRL2(mg)}${tot?' ('+(mg/tot*100).toFixed(0)+'%)':''}</td></tr>`}).join('')}
+<tr><td><b>Por cliente</b></td><td><b>${BRL2(soma)}</b></td><td><b>${BRL2(soma*x.taxa100/100)}</b></td><td><b>${BRL2(soma-custo)}</b></td></tr></table>
+<p class="mut">*Imposto por item estimado pela taxa efetiva do regime escolhido (${x.nome}: R$ ${x.taxa100.toFixed(2).replace('.',',')} a cada R$ 100).</p>`:'<p class="mut">Sem itens: adicione um item ou use o ticket manual.</p>';
 $('kpis').innerHTML=`<div class="kpi"><span>Faturamento/mês</span><b>${BRL(r.fat)}</b><span>${e.clientes} clientes × ${e.dias} dias × ${BRL2(e.ticket)}</span></div>
 <div class="kpi"><span>Nota emitida/mês</span><b>${BRL(r.nota)}</b><span>${e.nota}% das vendas</span></div>
 <div class="kpi alt"><span>Imposto do regime escolhido</span><b>${BRL(x.total)}/mês</b><span>${BRL(x.total*12)}/ano</span></div>
@@ -176,15 +218,18 @@ $('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto 
 window._ultimo={e,r,x}}
 for(const[a,b]of pares){$(a).addEventListener('input',()=>{$(b).value=$(a).value;render()});
 $(b).addEventListener('input',()=>{$(a).value=$(b).value;render()})}
-document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('input,select').forEach(el=>{if(!el.closest('#itens'))el.addEventListener('input',render)});
+$('addItem').onclick=()=>{itens.push({nome:'Novo item',qtd:1,preco:10,custo:0});desenharItens();render()};
+$('presetItens').onclick=()=>{itens=(PRESETS[$('atividade').value]||PRESETS.servicos).map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));desenharItens();render()};
 $('salvar').onclick=()=>{localStorage.setItem('calcImpostos',JSON.stringify(entradas()));$('msg').textContent='Simulação salva neste aparelho.'};
 $('compartilhar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+btoa(unescape(encodeURIComponent(JSON.stringify(entradas()))));
 try{await navigator.clipboard.writeText(u);$('msg').textContent='Link copiado com os números.'}catch(_){$('msg').textContent=u}};
 $('exportar').onclick=()=>{const{e,r,x}=window._ultimo;
-const txt=`Calculadora de Impostos — simulação\nAtividade: ${e.atividade} (${e.uf})\nClientes/dia: ${e.clientes} · dias: ${e.dias} · ticket: ${BRL2(e.ticket)}\nFaturamento/mês: ${BRL(r.fat)} · nota: ${BRL(r.nota)}\nRegime: ${x.nome} — ${BRL(x.total)}/mês (R$ ${x.taxa100.toFixed(2)} a cada R$ 100, ${BRL2(x.porCliente)}/cliente)\nGuardar por dia: ${BRL2(x.reservaDia)}\nComparativo: ${r.regimes.map(y=>y.nome+' '+BRL(y.total)).join(' · ')}\nEstimativa — consulte um contador.`;
+const txt=`Calculadora de Impostos — simulação\nAtividade: ${e.atividade} (${e.uf})\nClientes/dia: ${e.clientes} · dias: ${e.dias} · ticket: ${BRL2(e.ticket)}\nConsumo por cliente: ${itens.map(i=>i.nome+' x'+i.qtd+' '+BRL2(i.qtd*i.preco)).join(' + ')} = ${BRL2(somaItens(itens))}\nFaturamento/mês: ${BRL(r.fat)} · nota: ${BRL(r.nota)}\nRegime: ${x.nome} — ${BRL(x.total)}/mês (R$ ${x.taxa100.toFixed(2)} a cada R$ 100, ${BRL2(x.porCliente)}/cliente)\nGuardar por dia: ${BRL2(x.reservaDia)}\nComparativo: ${r.regimes.map(y=>y.nome+' '+BRL(y.total)).join(' · ')}\nEstimativa — consulte um contador.`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='simulacao-impostos.txt';a.click()};
 const q=new URLSearchParams(location.search).get('s');
 if(q){try{aplicar(JSON.parse(decodeURIComponent(escape(atob(q)))))}catch(_){}}
 else{try{const s=localStorage.getItem('calcImpostos');if(s)aplicar(JSON.parse(s))}catch(_){}}
+desenharItens();
 render();
 </script></body></html>
