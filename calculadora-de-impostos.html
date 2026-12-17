@@ -49,6 +49,9 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <section class="wrap" style="padding-top:18px"><div class="card" id="modelos">
 <h2>🏪 Exemplos de negócio prontos — toque e edite</h2>
 <p class="mut">Modelos realistas para começar: clientes, ticket, compras do mês, funcionários, aluguel, contas, contador, cartão/delivery, imposto e lucro. <b>São estimativas editáveis, não média oficial nem promessa.</b> Ao tocar, a calculadora inteira é preenchida.</p>
+<p><a class="btn" style="display:inline-block;text-decoration:none" href="planilha-empresa-impostos-lucro.xlsx" download>📥 Baixar planilha Excel profissional</a>
+<button type="button" class="btn sec" id="baixarCSV">Baixar CSV da simulação atual</button></p>
+<p class="mut">Planilha com abas Instruções, Resumo, Vendas, Compras, Funcionários, Custos fixos, Impostos e Exemplos: cores, campos amarelos para digitar e fórmulas automáticas. Abre no Excel e no Google Planilhas.</p>
 <div class="modelos" id="modelosBotoes"></div>
 <div id="modeloDetalhe"></div>
 <details><summary>Ver tabela comparando os 10 exemplos</summary>
@@ -93,7 +96,7 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <label>ISS do serviço %</label><input type="number" id="iss" value="5" min="0" max="10" step="0.1">
 <label>Margem de lucro para Lucro Real %</label><input type="number" id="margem" value="10" min="-50" max="80" step="0.1"></div>
 <div class="card botoes"><h2>💾 Guardar e compartilhar</h2>
-<button class="btn" id="salvar">Salvar simulação</button><button class="btn sec" id="compartilhar">Copiar link com os números</button>
+<a class="btn" style="display:inline-block;text-decoration:none" href="planilha-empresa-impostos-lucro.xlsx" download>📥 Baixar planilha Excel</a><button class="btn" id="salvar">Salvar simulação</button><button class="btn sec" id="compartilhar">Copiar link com os números</button>
 <button class="btn sec" id="exportar">Baixar texto</button><button class="btn sec" onclick="window.print()">Imprimir / PDF</button>
 <p class="mut" id="msg"></p>
 <p class="mut">Integração: <a href="meus-sites.html">Meus sites</a> · <a href="https://matheusfs92.github.io/emprego-no-brasil/">Emprego no Brasil</a> · <a href="emprego-no-brasil-ferramenta.html">Ferramenta do emprego</a></p></div>
@@ -274,7 +277,7 @@ function modeloEntrada(m){return{atividade:m.atividade,uf:m.uf,clientes:m.client
 itens:m.itens.map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]})),
 ticket:m.itens.reduce((s,a)=>s+a[1]*a[2],0),ticketManual:m.itens.reduce((s,a)=>s+a[1]*a[2],0),
 nota:m.nota,mono:m.mono,especialSP:m.especialSP,func:m.func,salario:m.salario,prolabore:m.prolabore,
-fixos:m.aluguel+m.contas+m.contador+m.canal+m.outros,compras:m.compras,compraNota:m.compraNota,
+fixos:m.aluguel+m.contas+m.contador+m.canal+m.outros+m.func*400,compras:m.compras,compraNota:m.compraNota,
 embCompra:m.embCompra,icms:m.icms,iss:m.iss,margem:m.margem,contador:m.contador,
 pctDelivery:m.pctDelivery,taxaApp:m.taxaApp,pctCartao:m.pctCartao,taxaCartao:m.taxaCartao,
 desperdicio:m.desperdicio,embalagem:m.embalagem,novoSalario:m.salario,beneficios:400}}
@@ -297,7 +300,7 @@ ${MODELOS.map(m=>{const s=modeloResumo(m);return `<tr><td><b>${m.nome}</b><br><s
 function aplicarModelo(i){const m=MODELOS[i],s=modeloResumo(m);sel=m.regime;aplicar(modeloEntrada(m));
 notas=[];seqNF=1;render();
 $('modeloDetalhe').innerHTML=`<div class="aviso"><b>${m.nome} aplicado.</b> ${m.notaFonte}<br>
-Operação detalhada: aluguel ${BRL(m.aluguel)} + contas ${BRL(m.contas)} + contador ${BRL(m.contador)} + cartão/delivery/marketing ${BRL(m.canal)} + outros ${BRL(m.outros)} = <b>${BRL(s.operacao)}/mês</b>.
+Operação detalhada: aluguel ${BRL(m.aluguel)} + contas ${BRL(m.contas)} + contador ${BRL(m.contador)} + cartão/delivery/marketing ${BRL(m.canal)}  + outros ${BRL(m.outros)} + benefícios da equipe ${BRL(m.func*400)} = <b>${BRL(s.operacao)}/mês</b>.
 Compras ${BRL(m.compras)}/mês (${(m.compras/s.r.fat*100).toFixed(0)}% da venda). Tudo editável nos campos abaixo.</div>`;
 $('msg').textContent='Modelo aplicado: '+m.nome+'. Ajuste os números para a sua realidade.';
 document.querySelector('#kpis').scrollIntoView({behavior:'smooth',block:'center'})}
@@ -486,6 +489,20 @@ const txt=`Extrato de notas fiscais SIMULADAS — sem validade fiscal\nNotas: ${
 notas.map(n=>`Nota ${n.seqIni}${n.qtd>1?'-'+n.seqFim+' ('+n.qtd+' notas)':''} ${n.regime} total ${BRL2(n.total)} imposto ${BRL2(n.trib+n.enc)} líquido ${BRL2(n.liquido)} lucro ${BRL2(n.lucro)}`).join('\n')+
 `\nSimulação — não emite NF-e real. Consulte um contador.`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='extrato-notas-simuladas.txt';a.click()};
+
+$('baixarCSV').onclick=()=>{const{e,r,x}=window._ultimo;
+const linhas=[['Secao','Item','Valor'],
+['Vendas','Clientes por dia',e.clientes],['Vendas','Dias abertos no mes',e.dias],['Vendas','Ticket medio',e.ticket.toFixed(2)],
+['Vendas','Faturamento mes',r.fat.toFixed(2)],['Vendas','Faturamento com nota',r.nota.toFixed(2)],
+['Compras','Compras do mes',e.compras],['Compras','Compras com nota',r.comprasNota.toFixed(2)],
+['Funcionarios','Quantidade',e.func],['Funcionarios','Salario medio',e.salario],['Funcionarios','Salarios',r.salarios],
+['Funcionarios','Pro-labore',e.prolabore],['Custos fixos','Operacao total',e.fixos],
+['Impostos','Regime',x.nome],['Impostos','Tributos mes',x.trib.toFixed(2)],['Impostos','Encargos folha',x.enc.toFixed(2)],
+['Impostos','Total impostos e encargos',x.total.toFixed(2)],['Lucro','Lucro estimado mes',x.sobra.toFixed(2)],
+['Instrucoes','Preencha os valores e confira na planilha Excel completa','']];
+const csv='\ufeff'+linhas.map(l=>l.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+a.download='simulacao-empresa-impostos-lucro.csv';a.click();$('msg').textContent='CSV baixado. Para abas e formulas, baixe a planilha Excel.'};
 $('salvar').onclick=()=>{localStorage.setItem('calcImpostos',JSON.stringify(entradas()));$('msg').textContent='Simulação salva neste aparelho.'};
 $('compartilhar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+btoa(unescape(encodeURIComponent(JSON.stringify(entradas()))));
 try{await navigator.clipboard.writeText(u);$('msg').textContent='Link copiado com os números.'}catch(_){$('msg').textContent=u}};
