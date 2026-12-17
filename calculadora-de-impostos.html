@@ -482,7 +482,33 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <p class="mut">Integração: <a href="meus-sites.html">Meus sites</a> · <a href="https://matheusfs92.github.io/emprego-no-brasil/">Emprego no Brasil</a> · <a href="emprego-no-brasil-ferramenta.html">Ferramenta do emprego</a></p></div>
 </section>
 <section>
-<div class="card"><h2>O mês da empresa</h2><div id="modeloDetalheResultado"></div><div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
+<div class="card"><h2>O mês da empresa</h2><div id="modeloDetalheResultado"></div>
+<div id="editarResultado" style="border:1px solid var(--line,#dbe3ef);border-radius:13px;padding:12px;margin-bottom:14px">
+<h3 style="margin-top:0">✏️ Editar aqui mesmo</h3>
+<p class="mut" id="editarResultadoTxt">Mudou um número, o lucro recalcula na hora. Vale para qualquer exemplo aplicado.</p>
+<div id="resUberCampos" style="display:none"><div class="plusGrid">
+<div><label>Corridas por dia</label><input type="number" id="resUbCorridas" min="0" step="1"></div>
+<div><label>Dias por mês</label><input type="number" id="resUbDias" min="1" max="31" step="1"></div>
+<div><label>Bruto por corrida R$</label><input type="number" id="resUbBruto" min="0" step="0.5"></div>
+<div><label>Taxa da plataforma %</label><input type="number" id="resUbTaxa" min="0" max="80" step="1"></div>
+<div><label>Combustível/energia R$/mês</label><input type="number" id="resUbComb" min="0" step="10"></div>
+<div><label>Aluguel/financiamento do carro R$/mês</label><input type="number" id="resUbCarro" min="0" step="10"></div>
+<div><label>Seguro R$/mês</label><input type="number" id="resUbSeguro" min="0" step="10"></div>
+<div><label>Manutenção + pneus + lavagem R$/mês</label><input type="number" id="resUbManut" min="0" step="10"></div>
+</div><p class="mut" id="resUbResumo"></p></div>
+<div id="resGenericoCampos"><div class="plusGrid">
+<div><label>Clientes por dia</label><input type="number" id="resClientes" min="0" step="1"></div>
+<div><label>Dias abertos no mês</label><input type="number" id="resDias" min="1" max="31" step="1"></div>
+<div><label>Ticket médio R$</label><input type="number" id="resTicket" min="0" step="0.01"></div>
+<div><label>Compras do mês R$</label><input type="number" id="resCompras" min="0" step="10"></div>
+<div><label>Funcionários</label><input type="number" id="resFunc" min="0" step="1"></div>
+<div><label>Salário médio R$</label><input type="number" id="resSalario" min="0" step="10"></div>
+<div><label>Pró-labore R$/mês</label><input type="number" id="resProlabore" min="0" step="10"></div>
+<div><label>Custos fixos/operação R$/mês</label><input type="number" id="resFixos" min="0" step="10"></div>
+</div></div>
+<p style="margin-bottom:0"><button type="button" class="btn sec" onclick="irTela('operacao')">Editar todos os campos na Operação</button></p>
+</div>
+<div class="kpis" id="kpis"></div><p class="mut" id="resumoNota"></p></div>
 <div class="card"><h2>Regimes comparados</h2><p class="mut">👉 Toque num card para ESCOLHER o regime. Lucro, pizza, nota, ferramentas e PDF recalculam com ele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
 <div class="card" id="graficoPizza"><h2>Gráfico pizza — custo e lucro</h2>
 <p class="mut">Para onde vai cada real vendido no regime escolhido. Atualiza ao vivo ao mexer nos campos ou tocar num exemplo.</p>
@@ -872,7 +898,7 @@ Operação detalhada: aluguel ${BRL(m.aluguel)} + contas ${BRL(m.contas)} + cont
 Compras ${BRL(m.compras)}/mês (${(m.compras/s.r.fat*100).toFixed(0)}% da venda). Tudo editável na tela Operação.</div>`;
 $('modeloDetalhe').innerHTML=detalheModelo;const mdr=$('modeloDetalheResultado');if(mdr)mdr.innerHTML=detalheModelo;
 $('msg').textContent='Modelo aplicado: '+m.nome+'. Ajuste os números para a sua realidade.';
-if(window.irTela)irTela('resultado')}
+if(window.aoAplicarModelo)window.aoAplicarModelo(m);if(window.irTela)irTela('resultado')}
 renderModelos();
 
 function transporteCalc(){const g=id=>+$(id).value||0;const litros=g('trConsumo')?g('trKm')/g('trConsumo'):0;
@@ -1085,7 +1111,7 @@ $('reserva').innerHTML=`<div class="kpis"><div class="kpi alt"><span>Guardar por
 <div class="kpi"><span>Por cliente</span><b>${BRL2(x.porCliente)}</b><span>já embutir no preço</span></div></div>
 <p class="mut">Vendeu hoje, já separa ${BRL2(x.reservaDia)}. A guia não vira surpresa.</p>`;
 $('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto <b>${BRL(r.reforma.debito)}</b>, menos crédito das compras com nota <b>${BRL(r.reforma.credito)}</b> = <b>${BRL(r.reforma.liquido)}/mês</b> (R$ ${r.fat?(r.reforma.liquido/r.fat*100).toFixed(2).replace('.',','):0} a cada R$ 100, só essa parte).</p>`;
-window._ultimo={e,r,x};renderCenarios();renderQuadrinhos();renderPizza();renderNF();renderExtras();renderTransporte();renderTransporteFerramentas()}
+window._ultimo={e,r,x};renderCenarios();renderQuadrinhos();renderPizza();renderNF();renderExtras();renderTransporte();renderTransporteFerramentas();if(window.sincronizarEditorResultado)window.sincronizarEditorResultado(e,x)}
 
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 $('sazonal').innerHTML=MESES.map((m,i)=>`<label style="margin:0;font-size:11px">${m}<input type="number" id="saz${i}" value="${[0.85,0.9,1,1,1.05,1.05,1,1,1,1.05,1.15,1.25][i]}" step="0.05" min="0"></label>`).join('');
@@ -1274,7 +1300,7 @@ for(const[a,b]of pares){$(a).addEventListener('input',()=>{$(b).value=$(a).value
 $(b).addEventListener('input',()=>{$(a).value=$(b).value;render()})}
 document.querySelectorAll('input,select').forEach(el=>{if(!el.closest('#itens'))el.addEventListener('input',render)});
 // Trocar a atividade carrega os itens dela (não mistura hambúrguer com transportadora).
-$('atividade').addEventListener('change',()=>{usarItensDaAtividade();atualizarRecomendado();negocioAtual='Simulação atual';notas=[];seqNF=1;const md=$('modeloDetalhe'),mdr=$('modeloDetalheResultado');if(md)md.innerHTML='';if(mdr)mdr.innerHTML='';render();
+$('atividade').addEventListener('change',()=>{if(window.uberResultado)window.uberResultado.ativo=false;usarItensDaAtividade();atualizarRecomendado();negocioAtual='Simulação atual';notas=[];seqNF=1;const md=$('modeloDetalhe'),mdr=$('modeloDetalheResultado');if(md)md.innerHTML='';if(mdr)mdr.innerHTML='';render();
 $('msg').textContent='Atividade trocada: itens, ticket, compras e valor recomendado da região recalculados.'});
 $('cidadeRef').addEventListener('change',()=>{const c=REGIAO_REF[$('cidadeRef').value];
 if(c&&c.uf)$('uf').value=c.uf;atualizarRecomendado();render()});
@@ -1466,7 +1492,7 @@ return{bruto,taxa,comb,lucro}}
 $('aplicarUber').onclick=()=>{const u=calcUber();negocioAtual='🚗 Motorista Uber/99 (simulação)';sel=+$('ubInss').value<=90?0:2;
 itens=[{nome:'Corrida média (bruto)',qtd:1,preco:+$('ubGanho').value||0,custo:0}];
 aplicar({atividade:'servicos',clientes:+$('ubCorridas').value,dias:+$('ubDias').value,modoConsumo:'itens',itens,ticket:+$('ubGanho').value,ticketManual:+$('ubGanho').value,nota:100,mono:0,func:0,salario:0,prolabore:0,fixos:(+$('ubManut').value)+(+$('ubSeguro').value)+(+$('ubCarro').value)+u.taxa,compras:Math.round(u.comb),compraNota:100,regime:sel});
-render();if(window.irTela)irTela('resultado')};
+render();if(window.uberResultado){Object.assign(window.uberResultado,{ativo:true,corridas:+$('ubCorridas').value||0,dias:+$('ubDias').value||1,bruto:+$('ubGanho').value||0,taxa:+$('ubTaxa').value||0,comb:Math.round(u.comb*100)/100,carro:+$('ubCarro').value||0,seguro:+$('ubSeguro').value||0,manut:+$('ubManut').value||0});if(window.sincronizarEditorResultado)window.sincronizarEditorResultado(window._ultimo.e,window._ultimo.x)}if(window.irTela)irTela('resultado')};
 })();
 </script>
 
@@ -1558,6 +1584,75 @@ document.getElementById('compBox').innerHTML='<table><tr><th></th><th>'+MODELOS[
 '<tr><td><b>Lucro</b></td><td><b>'+BRL(a.x.sobra)+'</b></td><td><b>'+BRL(b.x.sobra)+'</b></td></tr></table>'};
 A.onchange=B.onchange=cmp;cmp()})();
 window.addEventListener('hashchange',mostrar);mostrar();
+})();
+</script>
+<script>
+// Editor rápido na tela Resultado: qualquer exemplo aplicado pode ser editado aqui,
+// sem voltar para a Operação. Uber tem campos próprios (taxa % e custos do carro
+// recalculam sozinhos); os demais exemplos usam os campos gerais do negócio.
+(function(){
+const U=window.uberResultado={ativo:false,corridas:22,dias:24,bruto:18,taxa:25,comb:2976,carro:1800,seguro:450,manut:900};
+let aplicando=false;
+function setVal(id,v){const el=$(id);if(el&&document.activeElement!==el)el.value=v}
+function mostrarCampos(){const u=$('resUberCampos'),g=$('resGenericoCampos');if(!u||!g)return;
+u.style.display=U.ativo?'block':'none';g.style.display=U.ativo?'none':'block';
+$('editarResultadoTxt').textContent=U.ativo?'Motorista de aplicativo: mude corridas, bruto, taxa ou custo do carro e o lucro recalcula na hora.':'Mudou um número, o lucro recalcula na hora. Vale para qualquer exemplo aplicado.'}
+function aplicarUber(){if(aplicando)return;aplicando=true;
+const brutoMes=U.corridas*U.dias*U.bruto,taxaMes=brutoMes*U.taxa/100;
+$('clientes').value=U.corridas;$('clientesR').value=Math.max(1,Math.min(1000,U.corridas||1));
+$('dias').value=U.dias;$('diasR').value=Math.max(1,Math.min(31,U.dias||1));
+itens=[{nome:'Corrida média (bruto)',qtd:1,preco:U.bruto,custo:0}];
+$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();
+calibrarComprasItens(U.comb);$('compras').value=Math.round(U.comb*100)/100;
+$('fixos').value=Math.round((taxaMes+U.carro+U.seguro+U.manut)*100)/100;
+render();aplicando=false;
+const x=window._ultimo?window._ultimo.x:null;
+$('resUbResumo').innerHTML='Bruto <b>'+BRL(brutoMes)+'/mês</b> · taxa da plataforma <b>'+BRL(taxaMes)+'</b> · carro+seguro+manutenção <b>'+BRL(U.carro+U.seguro+U.manut)+'</b> · combustível <b>'+BRL(U.comb)+'</b>'+(x?' · <b>lucro '+BRL(x.sobra)+'/mês</b>':'')+'.'}
+function lerUber(){U.corridas=+$('resUbCorridas').value||0;U.dias=+$('resUbDias').value||1;
+U.bruto=+$('resUbBruto').value||0;U.taxa=+$('resUbTaxa').value||0;U.comb=+$('resUbComb').value||0;
+U.carro=+$('resUbCarro').value||0;U.seguro=+$('resUbSeguro').value||0;U.manut=+$('resUbManut').value||0;
+// mantém a ferramenta Uber (Ferramentas) com os mesmos números
+if($('ubCorridas')){$('ubCorridas').value=U.corridas;$('ubDias').value=U.dias;$('ubGanho').value=U.bruto;
+$('ubTaxa').value=U.taxa;$('ubManut').value=U.manut;$('ubSeguro').value=U.seguro;$('ubCarro').value=U.carro}
+aplicarUber()}
+['resUbCorridas','resUbDias','resUbBruto','resUbTaxa','resUbComb','resUbCarro','resUbSeguro','resUbManut']
+.forEach(id=>{const el=$(id);if(el)el.addEventListener('input',lerUber)});
+// Campos gerais (todos os outros exemplos)
+function campoGeral(id,fn){const el=$(id);if(el)el.addEventListener('input',()=>fn(+el.value||0))}
+campoGeral('resClientes',v=>{$('clientes').value=v;$('clientesR').value=Math.max(1,Math.min(1000,v||1));render()});
+campoGeral('resDias',v=>{$('dias').value=v;$('diasR').value=Math.max(1,Math.min(31,v||1));render()});
+campoGeral('resTicket',v=>{const atual=somaItens(itens);
+if(atual>0)itens.forEach(i=>i.preco=Math.round(i.preco*v/atual*10000)/10000);
+else if(itens.length)itens[0].preco=v;
+$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();render()});
+campoGeral('resCompras',v=>{$('compras').value=v;calibrarComprasItens(v);render()});
+campoGeral('resFunc',v=>{$('func').value=v;$('funcR').value=Math.max(0,Math.min(200,v));render()});
+campoGeral('resSalario',v=>{$('salario').value=v;render()});
+campoGeral('resProlabore',v=>{$('prolabore').value=v;render()});
+campoGeral('resFixos',v=>{$('fixos').value=v;render()});
+window.aoAplicarModelo=function(m){U.ativo=/Uber\/99/.test(m.nome);
+if(U.ativo){U.corridas=m.clientes;U.dias=m.dias;U.bruto=m.itens.reduce((s,a)=>s+a[1]*a[2],0);
+U.taxa=m.taxaApp||25;U.comb=m.compras;U.carro=m.aluguel;U.seguro=m.contas;U.manut=m.outros;
+if($('ubCorridas')){$('ubCorridas').value=U.corridas;$('ubDias').value=U.dias;$('ubGanho').value=U.bruto;
+$('ubTaxa').value=U.taxa;$('ubManut').value=U.manut;$('ubSeguro').value=U.seguro;$('ubCarro').value=U.carro}
+aplicarUber()}
+mostrarCampos();if(window._ultimo)window.sincronizarEditorResultado(window._ultimo.e,window._ultimo.x)};
+window.sincronizarEditorResultado=function(e,x){if(aplicando)return;
+if(U.ativo&&!/Uber\/99/.test(negocioAtual))U.ativo=false;
+mostrarCampos();
+if(U.ativo){// edição feita na Operação (clientes/dias/ticket) também recalcula taxa e lucro
+if(e.clientes!==U.corridas||e.dias!==U.dias||Math.abs(e.ticket-U.bruto)>0.001){
+U.corridas=e.clientes;U.dias=e.dias;U.bruto=e.ticket;aplicarUber();return}
+setVal('resUbCorridas',U.corridas);setVal('resUbDias',U.dias);setVal('resUbBruto',U.bruto);
+setVal('resUbTaxa',U.taxa);setVal('resUbComb',U.comb);setVal('resUbCarro',U.carro);
+setVal('resUbSeguro',U.seguro);setVal('resUbManut',U.manut);
+const brutoMes=U.corridas*U.dias*U.bruto;
+$('resUbResumo').innerHTML='Bruto <b>'+BRL(brutoMes)+'/mês</b> · taxa da plataforma <b>'+BRL(brutoMes*U.taxa/100)+'</b> · carro+seguro+manutenção <b>'+BRL(U.carro+U.seguro+U.manut)+'</b> · combustível <b>'+BRL(U.comb)+'</b>'+(x?' · <b>lucro '+BRL(x.sobra)+'/mês</b>':'')+'.';
+}else{setVal('resClientes',e.clientes);setVal('resDias',e.dias);
+setVal('resTicket',Math.round(e.ticket*100)/100);setVal('resCompras',Math.round(e.compras*100)/100);
+setVal('resFunc',e.func);setVal('resSalario',e.salario);setVal('resProlabore',e.prolabore);
+setVal('resFixos',Math.round(e.fixos*100)/100)}};
+mostrarCampos();
 })();
 </script>
 </body></html>
