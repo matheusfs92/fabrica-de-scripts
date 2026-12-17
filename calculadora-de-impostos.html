@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora de Impostos — nota de tudo, clientes, folha e compras</title>
 <meta name="description" content="Simule emitir nota de tudo: clientes por dia, ticket, funcionários, compras com crédito, MEI, Simples, Presumido, Real e reforma 2027.">
-<link rel="stylesheet" href="fabrica-visual.css"><style>
+<link rel="manifest" href="calculadora-manifest.json"><meta name="theme-color" content="#082a63"><link rel="icon" href="calculadora-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="calculadora-icon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="fabrica-visual.css"><style>
 :root{--azul:#0b3d91;--teal:#0ea5a4;--verde:#16a34a}*{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef4fb;color:#10233f}
 @media(prefers-color-scheme:dark){body{background:#0b1220;color:#e8eef8}.card{background:#141e30!important;border-color:#263650!important}input,select{background:#0d1626;color:#e8eef8;border-color:#334a6b!important}.mut{color:#a9bad2!important}.aviso{background:#2a1a08!important;color:#fed7aa!important}}
@@ -119,7 +119,7 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 [data-tela].oculta{display:none!important}
 main.grid.telaUnica{grid-template-columns:minmax(0,860px);justify-content:center}
 .voltarInicio{display:inline-block;margin:6px 0 0;font-weight:800}
-@media(max-width:640px){.hero{padding:20px 14px 16px}.hero h1{font-size:27px}.navTelas{position:fixed;left:8px;right:8px;bottom:8px;top:auto;border-radius:18px;box-shadow:0 12px 34px #0005}body{padding-bottom:76px}.navTelas button{padding:9px 10px;font-size:13px}}
+@media(max-width:640px){.hero{padding:20px 14px 16px}.hero h1{font-size:27px}.navTelas{position:fixed;left:8px;right:8px;bottom:8px;top:auto;border-radius:18px;box-shadow:0 12px 34px #0005}body{padding-bottom:150px}.navTelas button{padding:9px 10px;font-size:13px}}
 @media print{.navTelas,.tituloTela{display:none!important}}
 
 /* Visual profissional 17/12 */
@@ -150,8 +150,8 @@ html[data-tema=escuro] .mut,html[data-tema=escuro] .tituloTela p{color:#a9bad2!i
 html[data-tema=claro] body{background:#eef4fb;color:#10233f}
 .resumoFixo{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:49;background:#082a63;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:0 12px 30px #0006;font-size:14px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:641px){.resumoFixo{bottom:16px}}
-@keyframes pulso{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}.pulso{animation:pulso .45s ease}
-.temaBtn{position:absolute;top:14px;right:14px;background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.hero{position:relative}
+@keyframes pulso{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(1)}}.pulso{animation:pulso .45s ease}
+.temaBtn{margin-left:auto;flex:0 0 auto;background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer;min-height:44px}.hero{position:relative}
 .icone{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#0ea5a41f;color:#0f766e;align-items:center;justify-content:center;vertical-align:-6px;margin-right:7px}
 
 /* Correcao celular 17/12: nada estoura a largura */
@@ -182,7 +182,7 @@ select,input{max-width:100%}
  .navTelas{max-width:calc(100vw - 16px);overflow-x:auto}
  .navTelas button{flex:0 0 auto}
  .resumoFixo{max-width:calc(100vw - 20px);font-size:13px;padding:8px 12px}
- .temaBtn{top:10px;right:10px;padding:7px 10px;font-size:13px}
+ .temaBtn{padding:7px 10px;font-size:13px}
  table{font-size:13px}td,th{padding:7px 5px}
  .tabela-wrap table{min-width:680px}
 }
@@ -191,14 +191,18 @@ select,input{max-width:100%}
  .item{grid-template-columns:minmax(0,1fr) 42px 58px 58px 28px}
  .linha-bolo{grid-template-columns:72px minmax(0,1fr) 78px}
 }
+
+.plusGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.plusGrid label{margin-top:4px}
+.progresso{height:20px;background:#dbe7f5;border-radius:999px;overflow:hidden}.progresso i{display:block;height:100%;background:linear-gradient(90deg,#0ea5a4,#16a34a);transition:width .3s}
+@media(max-width:640px){.plusGrid{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header class="hero"><button type="button" class="temaBtn" id="temaBtn">Tema escuro</button><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
+<header class="hero"><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
 <p>Clientes por dia, consumo, funcionários e compras: veja quanto sai de tributo emitindo nota de tudo, quanto guardar por dia para as guias e qual regime pesa menos.</p>
 <p style="font-size:14px">Método da taxa efetiva inspirado no vídeo <a style="color:#bfdbfe" href="https://youtu.be/iD3sBwG7bCk" target="_blank" rel="noopener">“Pagamos Isso Tudo de IMPOSTOS em 2026 na Nossa Hamburgueria” — Fábio Braga / Bunker Hamburgueria</a>: somar as guias e descobrir quantos reais vão para imposto a cada R$ 100 vendidos.</p>
 </div></header>
 <nav class="navTelas" aria-label="Telas da calculadora">
-<button data-ir="inicio">Início</button><button data-ir="operacao">Operação</button><button data-ir="resultado">Resultado</button><button data-ir="nota">Nota</button><button data-ir="ferramentas">Ferramentas</button><button data-ir="aprenda">Aprenda</button></nav>
+<button data-ir="inicio">Início</button><button data-ir="operacao">Operação</button><button data-ir="resultado">Resultado</button><button data-ir="nota">Nota</button><button data-ir="ferramentas">Ferramentas</button><button data-ir="aprenda">Aprenda</button><button type="button" class="temaBtn" id="temaBtn">Tema escuro</button></nav>
 <div class="tituloTela" id="tituloTela"></div><div class="resumoFixo" id="resumoFixo">Lucro —</div>
 <section class="wrap" style="padding-top:18px"><div class="card" id="modelos">
 <h2>Exemplos de negócio prontos — toque e edite</h2>
@@ -214,8 +218,7 @@ select,input{max-width:100%}
 <p class="mut">Referências usadas nas faixas (consulta em 17/12/2026): <a href="https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia" target="_blank" rel="noopener">Sebrae PR — CMV de restaurante</a> · <a href="https://blog-parceiros.ifood.com.br/ticket-medio/" target="_blank" rel="noopener">iFood/Abrasel — ticket médio</a> · <a href="https://apogeu.tech/blog/margem-de-lucro-de-supermercado" target="_blank" rel="noopener">IBGE/ABRAS via Apogeu — mercado</a> · <a href="https://linqui.app/blog/margem-de-lucro-como-calcular" target="_blank" rel="noopener">IBGE via Linqui — roupas e varejo</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/ad3172da8bf1c86b74e4f4cae8c42608/%24File/31695.pdf" target="_blank" rel="noopener">Sebrae — custos em beleza</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/435e804612f22b9358a1ef7971836408/$File/6045.pdf" target="_blank" rel="noopener">Sebrae/Propan — padaria</a> · <a href="https://www.mercadopago.com.br/blog/vender-online-quanto-custa-operar-um-dropshipping" target="_blank" rel="noopener">Mercado Pago — custos online</a> · <a href="https://agathosagencia.com.br/quanto-lucra-uma-oficina-mecanica/" target="_blank" rel="noopener">Agathos — oficina</a> · <a href="https://www.kubocontabilidade.com.br/especialidades/contabilidade-para-transportadoras/" target="_blank" rel="noopener">Kubo — transportadoras, diesel e créditos</a> · <a href="https://brudam.com.br/impostos-sobre-frete/" target="_blank" rel="noopener">Brudam — impostos sobre frete/CT-e</a> · <a href="https://blog.caminhoesecarretas.com.br/2026/06/custo-operacional-caminhao/" target="_blank" rel="noopener">Caminhões e Carretas — custo por km</a> · <a href="https://expressosaomiguel.com.br/quem-somos/" target="_blank" rel="noopener">Expresso São Miguel — Quem somos (dados oficiais de escala)</a> · <a href="https://www.totvs.com/blog/gestao-logistica/empresas-de-logistica/" target="_blank" rel="noopener">TOTVS — maiores logísticas</a> · <a href="https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/premio-exportacao-2026" target="_blank" rel="noopener">STIHL — faturamento e colaboradores</a> · <a href="https://investidor10.com.br/acoes/link_comunicado/tasa3/35276/" target="_blank" rel="noopener">Taurus — resultados 2025</a> · <a href="https://xmnews.com.br/havan-inaugura-loja-200-em-boa-vista-e-acelera-expansao-nacional/" target="_blank" rel="noopener">Havan — faturamento, lojas e lucro divulgados</a> · <a href="https://imprensa.mercedes-benz.com.br/releases/mercedes-benz-avanca-na-eletrificacao-logistica-com-a-venda-de-30-esprinter-a-braspress" target="_blank" rel="noopener">Braspress — filiais, frota e colaboradores</a> · <a href="https://www.braspress.com/noticias/urubatan-helou-diretor-presidente-da-braspress-concede-entrevista-para-o-show-business/" target="_blank" rel="noopener">Braspress — entregas por minuto</a>. Cidade, ponto, mix e regime mudam tudo: ajuste os campos.</p>
 </div></section>
 
-<div class="card" id="assistente"><h2><span class="icone">1</span>Assistente passo a passo</h2><p class="mut" id="assistTxt">Passo 1 de 4: escolha um exemplo acima ou monte do zero.</p><div class="bar"><i id="assistBar" style="width:25%"></i></div><p><button type="button" class="btn" id="assistNext">Continuar</button></p></div>
-<div class="card" id="comparar2"><h2>Comparar 2 negócios</h2><div class="row"><select id="compA"></select><select id="compB"></select></div><div id="compBox" style="margin-top:12px"></div></div>
+<section class="wrap" id="assistenteWrap" style="padding-top:14px"><div class="card" id="assistente"><h2><span class="icone">1</span>Assistente passo a passo</h2><p class="mut" id="assistTxt">Passo 1 de 4: escolha um exemplo acima ou monte do zero.</p><div class="bar"><i id="assistBar" style="width:25%"></i></div><p><button type="button" class="btn" id="assistNext">Continuar</button> <button type="button" class="btn sec" id="assistFechar">Fechar assistente</button></p></div></section>
 <section class="wrap"><div class="didatica" id="aprenda">
 <span class="pill">Aprenda passo a passo</span>
 <h2>Entenda custo, imposto e lucro sem complicação</h2>
@@ -426,8 +429,49 @@ select,input{max-width:100%}
 <div><label>Rota: volta vazia % das viagens</label><input type="number" id="rotaVazia" value="35" min="0" max="100"></div>
 </div><div id="novasBox"></div>
 <p class="mut">Distâncias rodoviárias aproximadas a partir de São Leopoldo/RS e pedágio médio editável: confira rota, praças, eixo, ICMS/CBS/IBS e contrato antes de fechar frete. Demissão é estimativa sem justa causa, sem estabilidade, acordo, férias vencidas antigas ou verbas específicas.</p></div>
+
+<div class="card" id="plusIdeias"><h2>Novidades: app, alertas, importar, meta e funcionário</h2>
+<p class="mut">Tudo usando a simulação e o regime escolhidos. Nada é enviado sozinho: WhatsApp só abre o compartilhamento para você confirmar.</p>
+<h3>1. Instalar no celular (app)</h3>
+<p><button type="button" class="btn" id="instalarApp">Instalar calculadora</button></p>
+<p class="mut" id="instalarMsg">No Android/Chrome, toque em Instalar. No iPhone/Safari: Compartilhar → Adicionar à Tela de Início.</p>
+<h3>2. Alerta de guia no WhatsApp</h3>
+<div class="plusGrid">
+<div><label>Dia de vencimento da guia</label><input type="number" id="guiaDia" value="20" min="1" max="31"></div>
+<div><label>Avisar quantos dias antes</label><input type="number" id="guiaAviso" value="3" min="0" max="30"></div>
+</div>
+<div id="guiaBox"></div>
+<p><a class="btn sec" id="whatsGuia" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Compartilhar alerta no WhatsApp</a>
+<button type="button" class="btn" id="baixarLembrete">Baixar lembrete no calendário (.ics)</button></p>
+<h3>3. Importar planilha de gastos (CSV)</h3>
+<p class="mut">Use o CSV baixado daqui ou um CSV com colunas como <b>clientes,dias,ticket,compras,func,salario,prolabore,fixos</b> (aceita ; ou , e também linhas campo;valor).</p>
+<p><input type="file" id="importarCSV" accept=".csv,text/csv"></p><p class="mut" id="importarMsg"></p>
+<h3>4. Ano passado × ano atual</h3>
+<div class="plusGrid">
+<div><label>Faturamento/mês ano passado R$</label><input type="number" id="anoFat" value="90000" min="0"></div>
+<div><label>Lucro/mês ano passado R$</label><input type="number" id="anoLucro" value="5000"></div>
+<div><label>Imposto/mês ano passado R$</label><input type="number" id="anoImposto" value="10000" min="0"></div>
+</div><div id="anoBox"></div>
+<h3>5. Meta de lucro</h3>
+<label>Meta de lucro por mês R$</label><input type="number" id="metaLucro" value="10000" min="1">
+<div class="progresso" aria-label="Progresso da meta"><i id="metaBar" style="width:0%"></i></div><div id="metaBox"></div>
+<h3>6. Relatório mensal automático</h3>
+<p class="mut">Gera o resumo do mês atual da simulação para baixar, copiar ou imprimir em PDF.</p>
+<p><button type="button" class="btn" id="relatorioMensalTxt">Baixar relatório mensal (texto)</button>
+<button type="button" class="btn sec" onclick="imprimirRelatorio('simulacao')">Relatório mensal em PDF</button></p>
+<h3>7. Outros setores</h3>
+<p class="mut">Farmácia, academia, pet shop e igreja/entidade entraram nos exemplos prontos da tela Início. Igreja aqui é modelo de entidade sem fins lucrativos: dízimo/doação não é venda; confira imunidade e obrigações com contador.</p>
+<p><button type="button" class="btn sec" onclick="irTela('inicio')">Ver novos exemplos</button></p>
+<h3>8. Versão funcionário: quanto custa para a empresa</h3>
+<div class="plusGrid">
+<div><label>Salário bruto do funcionário R$</label><input type="number" id="vfSalario" value="2500" min="0"></div>
+<div><label>Benefícios/mês R$</label><input type="number" id="vfBeneficios" value="400" min="0"></div>
+<div><label>Regime da empresa</label><select id="vfRegime"><option value="simples">Simples (sem INSS patronal na maioria dos anexos)</option><option value="cheio">Presumido/Real (encargos cheios)</option><option value="mei">MEI empregador</option></select></div>
+</div><div id="vfBox"></div>
+</div>
 <div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
 </section></main>
+<section class="wrap" data-tela="resultado" style="padding-bottom:28px"><div class="card" id="comparar2"><h2>Comparar 2 negócios</h2><div class="row"><select id="compA"></select><select id="compB"></select></div><div id="compBox" style="margin-top:12px"></div></div></section>
 <section id="relatorioImpressao" aria-hidden="true"></section>
 <script id="core">
 // Tabelas editáveis: atualize aqui quando a lei mudar.
@@ -989,6 +1033,7 @@ const lg=document.getElementById('logoPdf');
 if(lg)lg.onchange=()=>{const f=lg.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{window._logo=rd.result;try{localStorage.setItem('calcLogo',rd.result)}catch(_){}document.getElementById('msg').textContent='Logo pronta para o PDF.'};rd.readAsDataURL(f)};
 let passo=1;const passos=['Passo 1 de 4: escolha um exemplo ou monte do zero.','Passo 2 de 4: ajuste clientes, consumo, funcionários e compras na tela Operação.','Passo 3 de 4: toque no regime tributário e veja lucro e pizza no Resultado.','Passo 4 de 4: emita a nota simulada e baixe o PDF só deste negócio.'];
 const telasAssist=['inicio','operacao','resultado','nota'];
+const af=document.getElementById('assistFechar');if(af)af.onclick=()=>{document.getElementById('assistenteWrap').style.display='none'};
 const an=document.getElementById('assistNext');
 if(an)an.onclick=()=>{passo=passo%4+1;document.getElementById('assistTxt').textContent=passos[passo-1];
  document.getElementById('assistBar').style.width=(passo*25)+'%';if(window.irTela)irTela(telasAssist[passo-1])};
@@ -999,6 +1044,75 @@ function respostaQuiz(btn,certa){document.getElementById('quizMsg').textContent=
 function tourRapido(){const alvos=[['inicio','modelos'],['operacao','entradas'],['resultado','graficoPizza'],['nota','painelNF'],['ferramentas','ferramentas']];let i=0;const passo=()=>{document.querySelectorAll('.tour-destaque').forEach(e=>e.classList.remove('tour-destaque'));if(i>=alvos.length)return;const [tela,id]=alvos[i++];if(window.irTela)irTela(tela);setTimeout(()=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('tour-destaque')}},200);setTimeout(passo,2400)};passo()}
 </script>
 
+
+<script>
+// Novidades 17/12: PWA, WhatsApp, importar CSV, ano x ano, meta, relatorio, setores, funcionario
+(function(){
+ATIV.farmacia={anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82};
+ATIV.academia={anexo:'FATORR',baseIR:32,baseCS:32,tipo:'iss',mei:86};
+ATIV.petshop={anexo:'I',baseIR:8,baseCS:12,tipo:'icms',mei:82};
+ATIV.igreja={anexo:'III',baseIR:32,baseCS:32,tipo:'iss',mei:86};
+Object.assign(PRESETS,{farmacia:[['Medicamento',1,55,34],['Perfumaria',1,25,12]],academia:[['Mensalidade rateada/dia',1,7,1]],petshop:[['Ração/produto',1,90,55],['Banho/serviço',1,50,15]],igreja:[['Doação média por pessoa/dia',1,5,0]]});
+const selAt=document.getElementById('atividade');
+[['farmacia','Farmácia'],['academia','Academia'],['petshop','Pet shop'],['igreja','Igreja / entidade sem fins lucrativos']].forEach(([v,n])=>{if(!selAt.querySelector(`option[value="${v}"]`)){const o=document.createElement('option');o.value=v;o.textContent=n;selAt.appendChild(o)}});
+const base={regime:1,uf:'RS',nota:100,mono:0,especialSP:false,compraNota:100,embCompra:18,icms:17,iss:5,pctDelivery:0,taxaApp:0,pctCartao:60,taxaCartao:2.5,desperdicio:2,embalagem:0};
+MODELOS.push(
+{...base,nome:'💊 Farmácia de bairro',atividade:'farmacia',clientes:140,dias:30,func:6,salario:2600,prolabore:7000,aluguel:6000,contas:3500,contador:1100,canal:3000,outros:1000,compras:201600,mono:45,margem:6,notaFonte:'Modelo estimado: compras de 60% da venda e parte monofásica alta em medicamentos; confira ST, convênios e mix.',itens:PRESETS.farmacia},
+{...base,nome:'🏋️ Academia',atividade:'academia',clientes:500,dias:30,func:8,salario:2800,prolabore:8000,aluguel:12000,contas:6000,contador:900,canal:4000,outros:2000,compras:8400,margem:15,notaFonte:'500 alunos pagando média de R$ 210/mês, rateado para R$ 7/dia. Equipamento e aluguel decidem o lucro.',itens:[['Mensalidade rateada/dia',1,7,1]]},
+{...base,nome:'🐾 Pet shop',atividade:'petshop',clientes:55,dias:26,func:5,salario:2300,prolabore:6000,aluguel:5500,contas:2500,contador:850,canal:3500,outros:800,compras:114400,margem:10,notaFonte:'Modelo estimado misturando produto e serviço; serviço pode ter ISS e produto ICMS conforme CNAE/mix.',itens:PRESETS.petshop},
+{...base,nome:'⛪ Igreja / entidade (modelo)',regime:1,atividade:'igreja',clientes:300,dias:30,func:4,salario:2500,prolabore:0,aluguel:4000,contas:3500,contador:900,canal:0,outros:2500,compras:9000,margem:0,notaFonte:'Modelo apenas de custos: doações/dízimos não são venda comum e entidades podem ter imunidade sobre patrimônio/renda/serviços ligados às finalidades essenciais, com obrigações acessórias. O imposto calculado é cenário conservador; confirme com contador/advogado.',itens:PRESETS.igreja});
+renderModelos();
+let promptInstalar=null;
+window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();promptInstalar=ev;document.getElementById('instalarMsg').textContent='Pronto para instalar neste aparelho.'});
+document.getElementById('instalarApp').onclick=async()=>{if(promptInstalar){promptInstalar.prompt();const r=await promptInstalar.userChoice;document.getElementById('instalarMsg').textContent=r.outcome==='accepted'?'Instalando a calculadora.':'Instalação cancelada; pode tentar pelo menu do navegador.';promptInstalar=null}else document.getElementById('instalarMsg').textContent='Use o menu do navegador: Instalar app / Adicionar à tela inicial. No iPhone: Compartilhar → Adicionar à Tela de Início.'};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('calculadora-sw.js').catch(()=>{}))}
+function baixar(nome,texto,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo||'text/plain;charset=utf-8'}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function dados(){return window._ultimo||null}
+function atualizarPlus(){const u=dados();if(!u)return;const{e,r,x}=u;
+const dia=Math.min(31,Math.max(1,+$('guiaDia').value||20)),aviso=Math.max(0,+$('guiaAviso').value||0);
+const hoje=new Date();let venc=new Date(hoje.getFullYear(),hoje.getMonth(),dia);if(venc<hoje)venc=new Date(hoje.getFullYear(),hoje.getMonth()+1,dia);
+const alerta=new Date(venc);alerta.setDate(alerta.getDate()-aviso);
+const texto=`Alerta de guia: ${negocioAtual} (${x.nome}) vence em ${venc.toLocaleDateString('pt-BR')}. Valor estimado ${BRL(x.total)}/mês. Guardar ${BRL(x.reservaDia)} por dia aberto. Simulação: ${location.href}`;
+$('guiaBox').innerHTML=`<p>Próximo vencimento estimado: <b>${venc.toLocaleDateString('pt-BR')}</b> · lembrar em <b>${alerta.toLocaleDateString('pt-BR')}</b> · guia estimada <b>${BRL(x.total)}</b> · guardar <b>${BRL(x.reservaDia)}/dia aberto</b>.</p>`;
+$('whatsGuia').href='https://wa.me/?text='+encodeURIComponent(texto);
+const pct=(a,b)=>b?((a-b)/Math.abs(b)*100):0,fmtPct=v=>(v>=0?'+':'')+v.toFixed(1).replace('.',',')+'%';
+$('anoBox').innerHTML=`<table><tr><th></th><th>Ano passado</th><th>Atual</th><th>Mudança</th></tr>
+<tr><td>Faturamento</td><td>${BRL(+$('anoFat').value||0)}</td><td>${BRL(r.fat)}</td><td>${fmtPct(pct(r.fat,+$('anoFat').value||0))}</td></tr>
+<tr><td>Imposto</td><td>${BRL(+$('anoImposto').value||0)}</td><td>${BRL(x.total)}</td><td>${fmtPct(pct(x.total,+$('anoImposto').value||0))}</td></tr>
+<tr><td><b>Lucro</b></td><td>${BRL(+$('anoLucro').value||0)}</td><td><b>${BRL(x.sobra)}</b></td><td>${fmtPct(pct(x.sobra,+$('anoLucro').value||0))}</td></tr></table>`;
+const meta=Math.max(1,+$('metaLucro').value||1),prog=Math.max(0,Math.min(100,x.sobra/meta*100));
+$('metaBar').style.width=prog+'%';
+$('metaBox').innerHTML=`<p><b>${prog.toFixed(0)}% da meta</b> — lucro atual ${BRL(x.sobra)} de ${BRL(meta)}.${x.sobra>=meta?' Meta batida.':' Faltam '+BRL(meta-x.sobra)+' por mês.'}</p>`;
+const sal=+$('vfSalario').value||0,ben=+$('vfBeneficios').value||0,reg=$('vfRegime').value;
+let enc=0,detalhe='';
+if(reg==='cheio'){enc=sal*.20+sal*.08+sal*.03;detalhe='INSS patronal 20% + FGTS 8% + terceiros/RAT 3%'}
+else if(reg==='mei'){enc=sal*.11+sal*.08;detalhe='INSS do MEI empregador 3% + segurado 8% + FGTS 8% (estimativa)'}
+else{enc=sal*.08;detalhe='FGTS 8%; INSS patronal geralmente dentro do DAS, conforme anexo'}
+const provisao=sal/12+sal/12*4/3+sal*.08;
+const custo=sal+ben+enc+provisao;
+$('vfBox').innerHTML=`<div class="kpis"><div class="kpi"><span>Salário bruto</span><b>${BRL(sal)}</b></div><div class="kpi alt"><span>Encargos/mês</span><b>${BRL(enc)}</b><span>${detalhe}</span></div><div class="kpi"><span>Provisões 13º/férias/FGTS</span><b>${BRL(provisao)}</b></div><div class="kpi verde"><span>Custo real/mês</span><b>${BRL(custo)}</b><span>${sal?(custo/sal).toFixed(2).replace('.',',')+'× o salário':''} · ${BRL(custo*12)}/ano</span></div></div><p class="mut">Estimativa sem horas extras, adicional, vale-transporte detalhado, plano de saúde e rescisão.</p>`;
+}
+['guiaDia','guiaAviso','anoFat','anoLucro','anoImposto','metaLucro','vfSalario','vfBeneficios','vfRegime'].forEach(id=>$(id).addEventListener('input',atualizarPlus));
+setInterval(atualizarPlus,700);atualizarPlus();
+$('baixarLembrete').onclick=()=>{const u=dados();if(!u)return;const dia=Math.min(31,Math.max(1,+$('guiaDia').value||20)),aviso=Math.max(0,+$('guiaAviso').value||0);
+const hoje=new Date();let venc=new Date(hoje.getFullYear(),hoje.getMonth(),dia);if(venc<hoje)venc=new Date(hoje.getFullYear(),hoje.getMonth()+1,dia);
+const d=venc.toISOString().slice(0,10).replaceAll('-','');
+baixar('lembrete-guia.ics',`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:guia-${Date.now()}@calculadora\r\nDTSTART;VALUE=DATE:${d}\r\nSUMMARY:Pagar guia estimada ${BRL(u.x.total)} - ${negocioAtual}\r\nDESCRIPTION:Guardar ${BRL(u.x.reservaDia)} por dia aberto. Estimativa, confira o vencimento real.\r\nBEGIN:VALARM\r\nTRIGGER:-P${aviso}D\r\nACTION:DISPLAY\r\nDESCRIPTION:Lembrete de guia\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`,'text/calendar')};
+$('relatorioMensalTxt').onclick=()=>{const u=dados();if(!u)return;const{e,r,x}=u;const mes=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+baixar('relatorio-mensal.txt',`RELATÓRIO MENSAL — ${negocioAtual}\nMês: ${mes}\nRegime: ${x.nome}\nFaturamento: ${BRL(r.fat)}\nNota emitida: ${BRL(r.nota)}\nCompras: ${BRL(e.compras)}\nEquipe + pró-labore + encargos: ${BRL(r.salarios+e.prolabore+x.enc)}\nOperação/fixos: ${BRL(e.fixos)}\nImposto total estimado: ${BRL(x.total)} (${BRL(x.reservaDia)}/dia aberto)\nLUCRO estimado: ${BRL(x.sobra)} (${r.fat?(x.sobra/r.fat*100).toFixed(1).replace('.',','):0}% do faturamento)\n\nEstimativa para planejar, não substitui contador.`)};
+$('importarCSV').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const txt=await f.text();
+const linhas=txt.split(/\r?\n/).filter(l=>l.trim());if(!linhas.length)return;
+const sep=linhas[0].includes(';')?';':',',num=v=>{v=String(v||'').replace(/R\$|\s/g,'');if(v.includes(',')&&v.includes('.'))v=v.replaceAll('.','').replace(',','.');else v=v.replace(',','.');return parseFloat(v)||0};
+const mapa={clientes:'clientes',dias:'dias',ticket:'ticket',compras:'compras',funcionarios:'func',func:'func',salario:'salario',prolabore:'prolabore',fixos:'fixos',aluguel:null,nota:'nota',icms:'icms',iss:'iss',margem:'margem'};
+let aplicados=0;const aplicarCampo=(k,v)=>{const id=mapa[k.trim().toLowerCase()];if(id&&$(id)){$(id).value=num(v);aplicados++}};
+const cab=linhas[0].split(sep).map(s=>s.trim().toLowerCase());
+if(cab.some(c=>mapa[c])&&linhas[1]){const vals=linhas[1].split(sep);cab.forEach((c,i)=>aplicarCampo(c,vals[i]))}
+else linhas.forEach(l=>{const[a,b]=l.split(sep);if(a&&b!==undefined)aplicarCampo(a,b)});
+for(const[a,b]of pares)if($(a)&&$(b))$(a).value=$(b).value;
+negocioAtual='Importado de '+f.name;render();atualizarPlus();
+$('importarMsg').textContent=aplicados?`Importado: ${aplicados} campo(s) aplicados de ${f.name}. Confira na Operação e no Resultado.`:'Não achei colunas reconhecidas. Use clientes,dias,ticket,compras,func,salario,prolabore,fixos.'};
+})();
+</script>
 <script>
 // Telas separadas: cada etapa numa tela, voltar do navegador funciona pelo hash.
 (function(){
@@ -1016,7 +1130,7 @@ document.querySelectorAll('main.grid > section:last-child > .card').forEach(c=>{
  const h=(c.querySelector('h2')||{}).textContent||'';
  let tela='resultado';
  if(c.id==='painelNF')tela='nota';
- else if(['ferramentas','mais','varredura','novasIdeias'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
+ else if(['ferramentas','mais','varredura','novasIdeias','plusIdeias'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
  marcar(c,tela)});
 const main=document.querySelector('main.grid');if(main)main.classList.add('telaUnica');
 function atual(){const h=(location.hash||'#inicio').replace('#','');return telas[h]?h:'inicio'}
@@ -1024,11 +1138,12 @@ window.irTela=function(tela){if(location.hash==='#'+tela)mostrar();else location
 function mostrar(){const tela=atual();
  document.querySelectorAll('[data-tela]').forEach(el=>el.classList.toggle('oculta',el.dataset.tela!==tela));
  document.querySelector('.hero').style.display=tela==='inicio'?'':'none';
+ const rf=document.getElementById('resumoFixo');if(rf)rf.style.display=(tela==='inicio'||tela==='aprenda')?'none':'';
  document.querySelectorAll('.navTelas button').forEach(b=>b.classList.toggle('ativa',b.dataset.ir===tela));
  const tt=document.getElementById('tituloTela');
  tt.innerHTML='<h2>'+telas[tela][0]+'</h2><p>'+telas[tela][1]+'</p>'+(tela!=='inicio'?'<a class="voltarInicio" href="#inicio">← Voltar e escolher outro negócio</a>':'<p><button class="btn" onclick="irTela(\'operacao\')">✏️ Montar do zero</button> <button class="btn sec" onclick="irTela(\'aprenda\')">🎓 Aprender antes</button></p>');
  window.scrollTo({top:0,behavior:'instant'})}
-document.querySelectorAll('.navTelas button').forEach(b=>b.onclick=()=>irTela(b.dataset.ir));
+document.querySelectorAll('.navTelas button[data-ir]').forEach(b=>b.onclick=()=>irTela(b.dataset.ir));
 window.addEventListener('hashchange',mostrar);mostrar();
 })();
 </script>
