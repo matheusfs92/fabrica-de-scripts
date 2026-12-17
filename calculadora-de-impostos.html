@@ -293,7 +293,7 @@ $('kpis').innerHTML=`<div class="kpi"><span>Faturamento/mês</span><b>${BRL(r.fa
 <div class="kpi alt"><span>Imposto do regime escolhido</span><b>${BRL(x.total)}/mês</b><span>${BRL(x.total*12)}/ano</span></div>
 <div class="kpi alt"><span>Taxa efetiva</span><b>R$ ${x.taxa100.toFixed(2).replace('.',',')}</b><span>a cada R$ 100 vendidos</span></div>
 <div class="kpi"><span>Imposto por cliente</span><b>${BRL2(x.porCliente)}</b><span>num ticket de ${BRL2(e.ticket)}: ${BRL2(x.porProduto)}</span></div>
-<div class="kpi verde"><span>Sobra estimada/mês</span><b>${BRL(x.sobra)}</b><span>depois de compras, folha, fixos e tributos</span></div>`;
+<div class="kpi verde"><span>💰 LUCRO (o que sobra) por mês</span><b>${BRL(x.sobra)}</b><span>${BRL(x.sobra*12)}/ano · ${r.fat?(x.sobra/r.fat*100).toFixed(1).replace('.',','):0}% do faturamento, depois de compras, folha, fixos e tributos</span></div>`;
 $('resumoNota').textContent=r.semNota>0?`Atenção: ${BRL(r.semNota)}/mês ficariam sem nota. O tributo usa só a parte com nota; o padrão é 100%.`
 :'Cenário com nota de tudo: 100% das vendas com nota emitida.';
 const menor=Math.min(...r.regimes.map(y=>y.total));
