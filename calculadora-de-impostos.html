@@ -31,6 +31,9 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 .item label{margin:0;font-size:11px}.item input{padding:9px 7px;font-size:14px}.remover{background:#fee2e2;color:#991b1b;border:0;border-radius:10px;padding:10px 0;font-weight:800;cursor:pointer}
 .modo{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.modo label{margin:0;border:2px solid #d7e3f2;border-radius:999px;padding:8px 12px;cursor:pointer}
 .modo input{width:auto}.soma{background:linear-gradient(160deg,#14532d,#16a34a);color:#fff;border-radius:14px;padding:13px;margin:12px 0}.soma b{font-size:24px}
+.nf{background:linear-gradient(180deg,#fff,#f8fbff);border:2px dashed #0b3d9155;border-radius:16px;padding:16px;color:#10233f}
+@media(prefers-color-scheme:dark){.nf{background:#101a2c;color:#e8eef8}}
+.nf h3{margin:0}.nf .total{font-size:26px;font-weight:800}.extrato{max-height:320px;overflow:auto}
 @media(max-width:560px){.item{grid-template-columns:1fr 54px 74px 74px 32px}}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
@@ -85,6 +88,16 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 <div class="card"><h2>⚖️ Regimes comparados</h2><p class="mut">Toque num regime para ver o bolo dele. Total = tributos sobre venda/lucro + encargos da folha.</p><div class="regimes" id="regimes"></div></div>
 <div class="card"><h2>🍰 Para onde vai o imposto — <span id="nomeRegime"></span></h2><div id="bolo"></div>
 <p class="mut">No vídeo da hamburgueria, a folha foi a maior fatia do bolo. Aqui você vê a sua divisão.</p></div>
+<div class="card" id="painelNF"><h2>🧾 Painel de emissão de nota fiscal simulada</h2>
+<p class="mut">Emita como se fosse de verdade: cada nota usa o consumo por cliente, a atividade e o regime escolhido acima. Veja tributo destacado, líquido e lucro da nota.</p>
+<div class="aviso"><b>Simulação sem validade fiscal.</b> Não emite NF-e/NFS-e real, não envia nada para prefeitura/SEFAZ e não substitui contador.</div>
+<p><button class="btn" id="emitirNota">🧾 Emitir 1 nota</button>
+<button class="btn sec" id="emitirDia">Emitir dia inteiro</button>
+<button class="btn sec" id="emitirMes">Emitir mês inteiro</button>
+<button class="btn" id="limparNotas" style="background:#991b1b">Limpar notas</button></p>
+<div id="notaAtual"></div><div id="extratoNF"></div>
+<p><button class="btn sec" id="baixarExtrato">Baixar extrato texto</button>
+<button class="btn sec" onclick="window.print()">Baixar extrato PDF / imprimir</button></p></div>
 <div class="card"><h2>🛒 Compras: imposto embutido e crédito</h2><div id="comprasBox"></div></div>
 <div class="card"><h2>🗓️ Reserva para as guias</h2><div id="reserva"></div>
 <p class="mut">Regra do vídeo: precifique já contando o imposto e reserve durante o mês a guia do mês seguinte. Vencimentos variam por tributo e estado.</p></div>
@@ -181,6 +194,46 @@ if(e.modoConsumo){$('modoItens').checked=e.modoConsumo==='itens';$('modoManual')
 for(const k in e){if(k==='itens'||k==='modoConsumo')continue;const el=$(k);if(!el)continue;
 if(el.type==='checkbox')el.checked=!!e[k];else el.value=k==='ticket'?(e.ticketManual??e[k]):e[k]}
 for(const[a,b]of pares)$(a).value=$(b).value;desenharItens()}
+
+let notas=[],seqNF=1;
+function snapshotNota(qtd){const{e,r,x}=window._ultimo||{};if(!e)return null;
+const base=Math.max(1,e.clientes*e.dias),fator=qtd/base;
+const tribItens={};for(const[k,v]of Object.entries(x.itens))tribItens[k]=v*fator;
+const trib=x.trib*fator,enc=x.enc*fator,total=e.ticket*qtd,custo=custoItens(itens)*qtd;
+const fixosRateio=e.fixos*fator,folhaRateio=(r.salarios+e.prolabore)*fator;
+return{seqIni:seqNF,seqFim:seqNF+qtd-1,qtd,regime:x.nome,atividade:e.atividade,uf:e.uf,
+itens:itens.map(i=>({...i})),ticket:e.ticket,total,tribItens,trib,enc,liquido:total-trib,custo,
+lucro:total-custo-trib-enc-folhaRateio-fixosRateio,credito:x.credito*fator,
+data:new Date().toLocaleString('pt-BR')}}
+function emitir(qtd){qtd=Math.max(0,Math.round(qtd));if(!qtd)return;const n=snapshotNota(qtd);if(!n)return;
+notas.push(n);seqNF+=qtd;renderNF()}
+function totaisNF(){return notas.reduce((a,n)=>{a.qtd+=n.qtd;a.total+=n.total;a.trib+=n.trib;a.enc+=n.enc;
+a.liquido+=n.liquido;a.lucro+=n.lucro;a.credito+=n.credito;
+for(const[k,v]of Object.entries(n.tribItens))a.guias[k]=(a.guias[k]||0)+v;return a},
+{qtd:0,total:0,trib:0,enc:0,liquido:0,lucro:0,credito:0,guias:{}})}
+function renderNF(){const{e,r,x}=window._ultimo||{};if(!e)return;
+const uma=snapshotNota(1),tot=totaisNF();
+$('notaAtual').innerHTML=`<div class="nf"><h3>Nota simulada nº ${String(seqNF).padStart(6,'0')} — próxima</h3>
+<p class="mut">${e.atividade} · ${e.uf} · regime ${x.nome} · 1 cliente</p>
+<table><tr><th>Item</th><th>Qtd</th><th>Preço</th><th>Total</th></tr>
+${(itens.length?itens:[{nome:'Venda/serviço',qtd:1,preco:e.ticket,custo:0}]).map(i=>`<tr><td>${esc(i.nome)}</td><td>${i.qtd}</td><td>${BRL2(i.preco)}</td><td>${BRL2(i.qtd*i.preco)}</td></tr>`).join('')}
+<tr><td><b>Total da nota</b></td><td></td><td></td><td class="total">${BRL2(uma.total)}</td></tr></table>
+<p>Tributos destacados estimados: <b>${BRL2(uma.trib)}</b> (${Object.entries(uma.tribItens).filter(([,v])=>v>0.004).map(([k,v])=>k.replaceAll('_',' ')+' '+BRL2(v)).join(' · ')||'sem tributo de venda neste regime'})<br>
+Valor líquido após impostos da nota: <b>${BRL2(uma.liquido)}</b><br>
+Custo dos itens: ${BRL2(uma.custo)} · encargos folha rateados: ${BRL2(uma.enc)}<br>
+<b>Lucro estimado da nota: ${BRL2(uma.lucro)}</b> <span class="mut">(após custo, tributos, folha e fixos rateados)</span></p></div>`;
+const venc=new Date();venc.setMonth(venc.getMonth()+1);
+$('extratoNF').innerHTML=notas.length?`<h3>Extrato de notas emitidas (simulação)</h3>
+<div class="kpis"><div class="kpi"><span>Notas emitidas</span><b>${tot.qtd.toLocaleString('pt-BR')}</b><span>numeração simulada</span></div>
+<div class="kpi"><span>Faturado com nota</span><b>${BRL(tot.total)}</b><span>líquido ${BRL(tot.liquido)}</span></div>
+<div class="kpi alt"><span>Imposto a recolher</span><b>${BRL(tot.trib+tot.enc)}</b><span>tributos ${BRL(tot.trib)} + folha ${BRL(tot.enc)}</span></div>
+<div class="kpi verde"><span>Lucro das notas</span><b>${BRL(tot.lucro)}</b><span>crédito compras rateado ${BRL(tot.credito)}</span></div></div>
+<h4>Guias estimadas por tributo</h4><table><tr><th>Guia/tributo</th><th>Valor</th><th>Reserva/vencimento</th></tr>
+${Object.entries(tot.guias).filter(([,v])=>v>0.004).map(([k,v])=>`<tr><td>${k.replaceAll('_',' ')}</td><td>${BRL2(v)}</td><td>reservar já · guia no mês seguinte (${venc.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})})</td></tr>`).join('')}
+<tr><td>Encargos da folha</td><td>${BRL2(tot.enc)}</td><td>reservar já · mês seguinte</td></tr></table>
+<div class="extrato"><table><tr><th>Nota(s)</th><th>Regime</th><th>Total</th><th>Imposto</th><th>Líquido</th><th>Lucro</th></tr>
+${notas.slice(-60).reverse().map(n=>`<tr><td>${n.qtd>1?String(n.seqIni).padStart(6,'0')+'–'+String(n.seqFim).padStart(6,'0')+' ('+n.qtd+')':String(n.seqIni).padStart(6,'0')}</td><td>${n.regime}</td><td>${BRL2(n.total)}</td><td>${BRL2(n.trib+n.enc)}</td><td>${BRL2(n.liquido)}</td><td>${BRL2(n.lucro)}</td></tr>`).join('')}
+</table></div>`:'<p class="mut">Nenhuma nota emitida ainda. Toque em “Emitir 1 nota” ou “Emitir dia inteiro”.</p>'}
 function render(){const e=entradas(),r=calcular(e),x=r.regimes[sel];
 const soma=somaItens(itens),custo=custoItens(itens);
 if(e.modoConsumo==='itens'){$('ticket').value=soma.toFixed(2);$('ticketR').value=Math.min(500,soma)}
@@ -215,12 +268,21 @@ $('reserva').innerHTML=`<div class="kpis"><div class="kpi alt"><span>Guardar por
 <div class="kpi"><span>Por cliente</span><b>${BRL2(x.porCliente)}</b><span>já embutir no preço</span></div></div>
 <p class="mut">Vendeu hoje, já separa ${BRL2(x.reservaDia)}. A guia não vira surpresa.</p>`;
 $('reforma').innerHTML=`<p>Sobre a nota de <b>${BRL(r.nota)}</b>: CBS/IBS bruto <b>${BRL(r.reforma.debito)}</b>, menos crédito das compras com nota <b>${BRL(r.reforma.credito)}</b> = <b>${BRL(r.reforma.liquido)}/mês</b> (R$ ${r.fat?(r.reforma.liquido/r.fat*100).toFixed(2).replace('.',','):0} a cada R$ 100, só essa parte).</p>`;
-window._ultimo={e,r,x}}
+window._ultimo={e,r,x};renderNF()}
 for(const[a,b]of pares){$(a).addEventListener('input',()=>{$(b).value=$(a).value;render()});
 $(b).addEventListener('input',()=>{$(a).value=$(b).value;render()})}
 document.querySelectorAll('input,select').forEach(el=>{if(!el.closest('#itens'))el.addEventListener('input',render)});
 $('addItem').onclick=()=>{itens.push({nome:'Novo item',qtd:1,preco:10,custo:0});desenharItens();render()};
 $('presetItens').onclick=()=>{itens=(PRESETS[$('atividade').value]||PRESETS.servicos).map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]}));desenharItens();render()};
+$('emitirNota').onclick=()=>emitir(1);
+$('emitirDia').onclick=()=>emitir(window._ultimo.e.clientes);
+$('emitirMes').onclick=()=>emitir(window._ultimo.e.clientes*window._ultimo.e.dias);
+$('limparNotas').onclick=()=>{notas=[];seqNF=1;renderNF()};
+$('baixarExtrato').onclick=()=>{const tot=totaisNF();
+const txt=`Extrato de notas fiscais SIMULADAS — sem validade fiscal\nNotas: ${tot.qtd}\nFaturado com nota: ${BRL2(tot.total)}\nImposto a recolher: ${BRL2(tot.trib+tot.enc)} (tributos ${BRL2(tot.trib)} + folha ${BRL2(tot.enc)})\nGuias: ${Object.entries(tot.guias).map(([k,v])=>k.replaceAll('_',' ')+' '+BRL2(v)).join(' · ')}\nLíquido: ${BRL2(tot.liquido)} · Lucro estimado: ${BRL2(tot.lucro)}\n`+
+notas.map(n=>`Nota ${n.seqIni}${n.qtd>1?'-'+n.seqFim+' ('+n.qtd+' notas)':''} ${n.regime} total ${BRL2(n.total)} imposto ${BRL2(n.trib+n.enc)} líquido ${BRL2(n.liquido)} lucro ${BRL2(n.lucro)}`).join('\n')+
+`\nSimulação — não emite NF-e real. Consulte um contador.`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='extrato-notas-simuladas.txt';a.click()};
 $('salvar').onclick=()=>{localStorage.setItem('calcImpostos',JSON.stringify(entradas()));$('msg').textContent='Simulação salva neste aparelho.'};
 $('compartilhar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+btoa(unescape(encodeURIComponent(JSON.stringify(entradas()))));
 try{await navigator.clipboard.writeText(u);$('msg').textContent='Link copiado com os números.'}catch(_){$('msg').textContent=u}};
