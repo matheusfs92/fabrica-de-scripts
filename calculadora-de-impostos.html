@@ -237,6 +237,13 @@ html[data-tema=escuro] .icone{background:#0ea5a433!important;color:#5eead4!impor
  html:not([data-tema]) table th{color:#a9bad2}
 }
 #assistente h2{color:inherit!important}
+
+html[data-tema=escuro] .bar,html[data-tema=escuro] .progresso{background:#263650!important}
+html[data-tema=claro] .bar,html[data-tema=claro] .progresso{background:#dbe7f5!important}
+html[data-tema=escuro] summary,html[data-tema=escuro] label,html[data-tema=escuro] td{color:#e8eef8}
+html[data-tema=claro] summary,html[data-tema=claro] label,html[data-tema=claro] td{color:#10233f}
+html[data-tema=escuro] .didatica summary,html[data-tema=claro] .didatica summary{color:#fff}
+html[data-tema=escuro] .kpi span,html[data-tema=claro] .kpi span{color:#fff}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">Nota de tudo · operação real</span>
 <h1>Calculadora de Impostos da empresa funcionando</h1>
@@ -1066,9 +1073,10 @@ render();
 <script>
 // Tema, resumo fixo animado, comparar, empresas salvas, logo, assistente
 (function(){
-const temaSalvo=localStorage.getItem('calcTema');if(temaSalvo)document.documentElement.dataset.tema=temaSalvo;
-const tb=document.getElementById('temaBtn');const rotulo=()=>tb.textContent=document.documentElement.dataset.tema==='escuro'?'Tema claro':'Tema escuro';rotulo();
-tb.onclick=()=>{document.documentElement.dataset.tema=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';localStorage.setItem('calcTema',document.documentElement.dataset.tema);rotulo()};
+const temaEfetivo=()=>document.documentElement.dataset.tema||(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro');
+const temaSalvo=localStorage.getItem('calcTema');if(temaSalvo==='claro'||temaSalvo==='escuro')document.documentElement.dataset.tema=temaSalvo;
+const tb=document.getElementById('temaBtn');const rotulo=()=>tb.textContent=temaEfetivo()==='escuro'?'Tema claro':'Tema escuro';rotulo();
+tb.onclick=()=>{document.documentElement.dataset.tema=temaEfetivo()==='escuro'?'claro':'escuro';localStorage.setItem('calcTema',document.documentElement.dataset.tema);rotulo()};
 let ultimoLucro=null;
 setInterval(()=>{if(!window._ultimo)return;const x=window._ultimo.x,el=document.getElementById('resumoFixo');
  el.textContent=(x.sobra>=0?'Lucro ':'Prejuízo ')+BRL(x.sobra)+'/mês · '+x.nome;
