@@ -128,6 +128,9 @@ details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 <div><label>Valor médio da carga por CT-e R$</label><input type="number" id="trValorCarga" value="6500"></div>
 <div><label>Sinistro/roubo esperado % do valor transportado</label><input type="number" id="trSinistro" value="0.08" step="0.01"></div>
 <div><label>Franquia média por ocorrência R$</label><input type="number" id="trFranquia" value="15000"></div>
+<div><label>Cargas avariadas % dos CT-e</label><input type="number" id="trAvariasPct" value="0.8" step="0.1"></div>
+<div><label>Indenização média por avaria R$</label><input type="number" id="trIndenizacaoAvaria" value="850"></div>
+<div><label>Franquia seguro por avaria R$</label><input type="number" id="trFranquiaAvaria" value="600"></div>
 </div><div id="transporteFerramentasBox"></div></div>
 <div class="card"><h2>👥 Funcionários e custos</h2>
 <label>Número de funcionários</label><div class="row"><input type="range" id="funcR" min="0" max="200" value="12"><input type="number" id="func" value="12" min="0"></div>
@@ -437,6 +440,8 @@ const ctesMes=e.clientes*e.dias,receber=r.fat*g('trPrazoCliente')/30;
 const custoAtraso=receber*g('trCustoDinheiro')/100+ r.fat*g('trInadimplencia')/100;
 const valorTransportado=ctesMes*g('trValorCarga'),sinistro=valorTransportado*g('trSinistro')/100;
 const ocorrencias=g('trValorCarga')?sinistro/g('trValorCarga'):0,franquias=ocorrencias*g('trFranquia');
+const avariasQtd=ctesMes*g('trAvariasPct')/100,indenizacoes=avariasQtd*g('trIndenizacaoAvaria');
+const custoAvarias=avariasQtd*Math.min(g('trIndenizacaoAvaria'),g('trFranquiaAvaria'));
 const escala=[1,2,5,10].map(n=>{const f=n/Math.max(1,g('trVeiculos'));
 const fat=r.fat*f,compras=t.compras*f,equipe=(r.salarios+e.prolabore+x.enc)*f;
 const operacao=t.fixos*(0.45+0.55*f),imposto=x.trib*f,lucro=fat-compras-equipe-operacao-imposto;
@@ -449,6 +454,7 @@ box.innerHTML=`
 <h3>Preço por kg e kg/km</h3><p>CT-e médio de ${BRL2(e.ticket)}, ${g('trPeso')} kg e ${g('trDistancia')} km: <b>${BRL2(precoKg)}/kg</b> e <b>R$ ${precoKgKm.toFixed(4).replace('.',',')}/kg·km</b>. Use para comparar tabela, rota e cliente.</p>
 <h3>Cliente atrasando</h3><p>Recebendo em ${g('trPrazoCliente')} dias, ficam cerca de <b>${BRL(receber)}</b> presos em contas a receber. Custo financeiro + inadimplência estimada: <b>${BRL(custoAtraso)}/mês</b>.</p>
 <h3>Seguro, roubo e sinistro</h3><p>Valor transportado estimado: <b>${BRL(valorTransportado)}/mês</b>. Sinistro esperado: <b>${BRL(sinistro)}/mês</b>, mais franquias médias de <b>${BRL(franquias)}</b>. Seguro atual informado: ${BRL(g('trSeguro'))}/mês.</p>
+<h3>Avarias no carregamento e no percurso</h3><p>Com ${g('trAvariasPct').toFixed(1).replace('.',',')}% dos CT-e avariados: cerca de <b>${avariasQtd.toFixed(1).replace('.',',')} avarias/mês</b> (${Math.round(avariasQtd*12).toLocaleString('pt-BR')}/ano). Indenizações brutas de <b>${BRL(indenizacoes)}/mês</b> (${BRL(indenizacoes*12)}/ano); pagando a franquia de ${BRL(g('trFranquiaAvaria'))} por ocorrência e o seguro cobrindo o excedente, o custo da empresa fica em <b>${BRL(custoAvarias)}/mês</b> (${BRL(custoAvarias*12)}/ano). Lucro cairia de ${BRL(x.sobra)} para cerca de <b>${BRL(x.sobra-custoAvarias)}</b>, sem contar retrabalho, reentrega e cliente perdido.</p>
 <h3>Frota 1 / 2 / 5 / 10 caminhões</h3><div class="tabela-wrap"><table><tr><th>Frota</th><th>CT-e/dia</th><th>Faturamento/mês</th><th>Lucro estimado</th><th>Margem</th></tr>
 ${escala.map(y=>`<tr><td>${y.n} caminhão${y.n>1?'ões':''}</td><td>${y.ctes.toFixed(0)}</td><td>${BRL(y.fat)}</td><td><b>${BRL(y.lucro)}</b></td><td>${y.margem.toFixed(1).replace('.',',')}%</td></tr>`).join('')}</table></div>
 <p class="mut">Escala proporcional de CT-e, km, compras e equipe; galpão/operação dilui parte do fixo. Frota pequena pode não sustentar CD próprio.</p>`}
