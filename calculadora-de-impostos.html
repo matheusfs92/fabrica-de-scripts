@@ -34,6 +34,11 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 .nf{background:linear-gradient(180deg,#fff,#f8fbff);border:2px dashed #0b3d9155;border-radius:16px;padding:16px;color:#10233f}
 @media(prefers-color-scheme:dark){.nf{background:#101a2c;color:#e8eef8}}
 .nf h3{margin:0}.nf .total{font-size:26px;font-weight:800}.extrato{max-height:320px;overflow:auto}
+.modelos{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin:14px 0}
+.modelo{border:2px solid #d7e3f2;border-radius:15px;padding:14px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.modelo:hover{border-color:var(--teal);box-shadow:0 0 0 3px #0ea5a433}.modelo b{display:block;font-size:16px;margin-bottom:6px}
+.modelo span{display:block;font-size:13px;margin:3px 0}.tabela-wrap{overflow-x:auto}.tabela-wrap table{min-width:1080px}
+details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 @media(max-width:560px){.item{grid-template-columns:1fr 54px 74px 74px 32px}}@media print{.hero,.botoes,#entradas{display:none}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header class="hero"><div class="wrap"><span class="pill">🧾 Nota de tudo · operação real</span>
@@ -41,6 +46,16 @@ a{color:#0b6bcb}.item{display:grid;grid-template-columns:1fr 62px 82px 82px 36px
 <p>Clientes por dia, consumo, funcionários e compras: veja quanto sai de tributo emitindo nota de tudo, quanto guardar por dia para as guias e qual regime pesa menos.</p>
 <p style="font-size:14px">Método da taxa efetiva inspirado no vídeo <a style="color:#bfdbfe" href="https://youtu.be/iD3sBwG7bCk" target="_blank" rel="noopener">“Pagamos Isso Tudo de IMPOSTOS em 2026 na Nossa Hamburgueria” — Fábio Braga / Bunker Hamburgueria</a>: somar as guias e descobrir quantos reais vão para imposto a cada R$ 100 vendidos.</p>
 </div></header>
+<section class="wrap" style="padding-top:18px"><div class="card" id="modelos">
+<h2>🏪 Exemplos de negócio prontos — toque e edite</h2>
+<p class="mut">Modelos realistas para começar: clientes, ticket, compras do mês, funcionários, aluguel, contas, contador, cartão/delivery, imposto e lucro. <b>São estimativas editáveis, não média oficial nem promessa.</b> Ao tocar, a calculadora inteira é preenchida.</p>
+<div class="modelos" id="modelosBotoes"></div>
+<div id="modeloDetalhe"></div>
+<details><summary>Ver tabela comparando os 10 exemplos</summary>
+<p class="mut">*Operação = aluguel + contas + contador + cartão/delivery/marketing + outros fixos. Imposto inclui tributos e encargos da folha no regime indicado. Lucro é depois de compras, equipe, pró-labore, operação e imposto.</p>
+<div class="tabela-wrap" id="modelosTabela"></div></details>
+<p class="mut">Referências usadas nas faixas (consulta em 17/12/2026): <a href="https://sebraepr.com.br/comunidade/artigo/entendendo-o-cmv-de-restaurante-como-fazer-o-calculo-e-sua-importancia" target="_blank" rel="noopener">Sebrae PR — CMV de restaurante</a> · <a href="https://blog-parceiros.ifood.com.br/ticket-medio/" target="_blank" rel="noopener">iFood/Abrasel — ticket médio</a> · <a href="https://apogeu.tech/blog/margem-de-lucro-de-supermercado" target="_blank" rel="noopener">IBGE/ABRAS via Apogeu — mercado</a> · <a href="https://linqui.app/blog/margem-de-lucro-como-calcular" target="_blank" rel="noopener">IBGE via Linqui — roupas e varejo</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/ad3172da8bf1c86b74e4f4cae8c42608/%24File/31695.pdf" target="_blank" rel="noopener">Sebrae — custos em beleza</a> · <a href="https://bibliotecas.sebrae.com.br/chronus/ARQUIVOS_CHRONUS/bds/bds.nsf/435e804612f22b9358a1ef7971836408/$File/6045.pdf" target="_blank" rel="noopener">Sebrae/Propan — padaria</a> · <a href="https://www.mercadopago.com.br/blog/vender-online-quanto-custa-operar-um-dropshipping" target="_blank" rel="noopener">Mercado Pago — custos online</a> · <a href="https://agathosagencia.com.br/quanto-lucra-uma-oficina-mecanica/" target="_blank" rel="noopener">Agathos — oficina</a>. Cidade, ponto, mix e regime mudam tudo: ajuste os campos.</p>
+</div></section>
 <main class="wrap grid"><section id="entradas">
 <div class="card"><h2>🏪 A operação</h2><p class="mut">Mexa nos controles: tudo recalcula ao vivo.</p>
 <label>Atividade</label><select id="atividade">
@@ -179,7 +194,7 @@ const encCheio={INSS_patronal:salarios*.20,FGTS:salarios*.08,terceiros_RAT:salar
 function regime(nome,itens,encargos,credito,obs){const trib=soma(itens),enc=soma(encargos),total=trib+enc;
 return{nome,itens,encargos,trib,enc,total,credito,obs,taxa100:fat?total/fat*100:0,
 porCliente:e.clientes&&e.dias?total/(e.clientes*e.dias):0,porProduto:fat?total/fat*e.ticket:0,
-reservaDia:e.dias?total/e.dias:0,sobra:fat-(e.compras-credito)-(salarios+e.prolabore+enc)-e.fixos-trib}}
+reservaDia:e.dias?total/e.dias:0,sobra:fat-e.compras-(salarios+e.prolabore+enc)-e.fixos-trib}}
 const regimes=[];
 regimes.push(regime('MEI',{DAS_MEI:at.mei},{FGTS:salarios*.08},0,fat*12>81000?'Acima do limite anual estimado do MEI.':'Dentro do limite anual estimado.'));
 const aliq=aliquotaSimples(anexo,nota*12);
@@ -240,6 +255,53 @@ if(e.modoConsumo){$('modoItens').checked=e.modoConsumo==='itens';$('modoManual')
 for(const k in e){if(k==='itens'||k==='modoConsumo')continue;const el=$(k);if(!el)continue;
 if(el.type==='checkbox')el.checked=!!e[k];else el.value=k==='ticket'?(e.ticketManual??e[k]):e[k]}
 for(const[a,b]of pares)$(a).value=$(b).value;desenharItens()}
+
+// Modelos prontos: estimativas editáveis, não são médias oficiais nem promessa de lucro.
+// Compras = CMV/insumos do mês. Operação = aluguel + contas + contador + cartão/delivery/marketing + outros.
+const MODELOS=[
+{nome:'🍔 Hamburgueria de bairro',regime:1,atividade:'restaurante',uf:'SP',clientes:90,dias:26,nota:100,mono:15,especialSP:true,func:10,salario:2200,prolabore:6000,aluguel:7000,contas:3500,contador:900,canal:8500,outros:1000,compras:40435,compraNota:100,embCompra:18,icms:12,iss:5,margem:10,pctDelivery:35,taxaApp:23,pctCartao:55,taxaCartao:2.5,desperdicio:5,embalagem:1.5,notaFonte:'CMV de 36% do faturamento, dentro da faixa de referência de 30–36% para hamburgueria; delivery e cartão entram em “canal”.',itens:[['Hambúrguer',1,32,11],['Bebida',1,8,2],['Sobremesa',1,8,2.5]]},
+{nome:'🍽️ Restaurante casual',regime:1,atividade:'restaurante',uf:'RS',clientes:110,dias:26,nota:100,mono:12,especialSP:false,func:16,salario:2400,prolabore:7000,aluguel:10000,contas:5500,contador:1100,canal:6000,outros:1500,compras:59717,compraNota:100,embCompra:18,icms:17,iss:5,margem:10,pctDelivery:25,taxaApp:23,pctCartao:65,taxaCartao:2.5,desperdicio:5,embalagem:1.5,notaFonte:'CMV de 36%, faixa de referência de restaurante casual; equipe maior porque salão e cozinha funcionam juntos.',itens:[['Prato principal',1,42,15],['Bebida',1,10,3],['Sobremesa',1,6,2]]},
+{nome:'🍕 Pizzaria delivery',regime:1,atividade:'restaurante',uf:'RS',clientes:70,dias:26,nota:100,mono:10,especialSP:false,func:11,salario:2200,prolabore:6000,aluguel:5500,contas:3200,contador:900,canal:18000,outros:800,compras:41933,compraNota:100,embCompra:18,icms:17,iss:5,margem:10,pctDelivery:75,taxaApp:18,pctCartao:70,taxaCartao:2.5,desperdicio:4,embalagem:2,notaFonte:'CMV de 32%; “canal” mistura aplicativo, entregadores, embalagem e cartão. Taxa do app editável abaixo.',itens:[['Pizza grande',1,58,18],['Refrigerante',1,14,5]]},
+{nome:'🛒 Mercado / minimercado',regime:2,atividade:'comercio',uf:'RS',clientes:220,dias:30,nota:100,mono:55,especialSP:false,func:7,salario:2000,prolabore:5000,aluguel:3500,contas:5000,contador:1000,canal:2500,outros:500,compras:207900,compraNota:100,embCompra:18,icms:17,iss:5,margem:4,pctDelivery:5,taxaApp:15,pctCartao:55,taxaCartao:2,desperdicio:2,embalagem:.3,notaFonte:'Compras de 75% da venda: margem bruta perto de 25%, referência IBGE para minimercados; lucro final costuma ser fino.',itens:[['Cesta média do cliente',1,42,31.5]]},
+{nome:'💇 Salão de beleza',regime:1,atividade:'servicos',uf:'RS',clientes:30,dias:26,nota:100,mono:0,especialSP:false,func:6,salario:4200,prolabore:5000,aluguel:4500,contas:2000,contador:800,canal:1800,outros:700,compras:7020,compraNota:100,embCompra:18,icms:17,iss:5,margem:15,pctDelivery:0,taxaApp:0,pctCartao:70,taxaCartao:2.5,desperdicio:3,embalagem:0,notaFonte:'Insumos de 10%; “salário médio” representa repasse/comissão média dos profissionais. Se forem parceiros, ajuste encargos e pró-labore.',itens:[['Serviço principal',1,75,7],['Produto extra',1,15,3]]},
+{nome:'👕 Loja de roupas',regime:1,atividade:'comercio',uf:'RS',clientes:45,dias:26,nota:100,mono:0,especialSP:false,func:5,salario:2300,prolabore:7000,aluguel:9000,contas:2500,contador:900,canal:3500,outros:1000,compras:101088,compraNota:100,embCompra:18,icms:17,iss:5,margem:12,pctDelivery:10,taxaApp:15,pctCartao:65,taxaCartao:2.5,desperdicio:2,embalagem:1,notaFonte:'Compras de 54% da venda, perto da margem bruta de 46,3% do varejo de roupas calculada com dados IBGE.',itens:[['Peça principal',1,130,70],['Acessório',1,30,16]]},
+{nome:'📦 E-commerce',regime:1,atividade:'ecommerce',uf:'RS',clientes:80,dias:30,nota:100,mono:0,especialSP:false,func:6,salario:2800,prolabore:8000,aluguel:6000,contas:3000,contador:1200,canal:62000,outros:2000,compras:184800,compraNota:100,embCompra:18,icms:17,iss:5,margem:6,pctDelivery:100,taxaApp:15,pctCartao:80,taxaCartao:3,desperdicio:2,embalagem:3,notaFonte:'Compras de 55%; “canal” reúne marketing, plataforma/marketplace, frete subsidiado e pagamento — costuma decidir o lucro.',itens:[['Produto',1,120,66],['Frete cobrado',1,20,14]]},
+{nome:'🔧 Oficina mecânica',regime:2,atividade:'servicos',uf:'RS',clientes:12,dias:22,nota:100,mono:0,especialSP:false,func:6,salario:3200,prolabore:8000,aluguel:7000,contas:3000,contador:900,canal:2500,outros:1000,compras:60060,compraNota:100,embCompra:18,icms:17,iss:5,margem:18,pctDelivery:0,taxaApp:0,pctCartao:60,taxaCartao:2.5,desperdicio:2,embalagem:0,notaFonte:'Peças de 35% da venda e lucro perto da faixa de 15–20% citada para oficinas bem geridas; mistura peça e mão de obra é simplificada.',itens:[['Peças',1,390,228],['Mão de obra',1,260,40]]},
+{nome:'🥖 Padaria',regime:1,atividade:'restaurante',uf:'RS',clientes:300,dias:30,nota:100,mono:15,especialSP:false,func:18,salario:2300,prolabore:7000,aluguel:8000,contas:8000,contador:1100,canal:2500,outros:1200,compras:97200,compraNota:100,embCompra:18,icms:17,iss:5,margem:10,pctDelivery:10,taxaApp:20,pctCartao:55,taxaCartao:2,desperdicio:6,embalagem:.5,notaFonte:'CMV de 45% com produção + revenda, referência clássica do Sebrae/Propan; energia, gás e equipe pesam muito.',itens:[['Pães e salgados',1,14,6],['Café/bebida',1,6,2],['Revenda',1,4,2.8]]},
+{nome:'💻 Consultoria / software',regime:1,atividade:'software',uf:'RS',clientes:2,dias:20,nota:100,mono:0,especialSP:false,func:5,salario:7000,prolabore:12000,aluguel:3000,contas:1800,contador:1500,canal:1000,outros:1200,compras:8000,compraNota:100,embCompra:10,icms:17,iss:5,margem:20,pctDelivery:0,taxaApp:0,pctCartao:20,taxaCartao:3,desperdicio:0,embalagem:0,notaFonte:'2 clientes/dia × 20 dias = 40 contratos/mês. Compras são nuvem/ferramentas (8%); o custo grande é a equipe.',itens:[['Contrato mensal rateado',1,2500,200]]}
+];
+function modeloEntrada(m){return{atividade:m.atividade,uf:m.uf,clientes:m.clientes,dias:m.dias,modoConsumo:'itens',
+itens:m.itens.map(a=>({nome:a[0],qtd:a[1],preco:a[2],custo:a[3]})),
+ticket:m.itens.reduce((s,a)=>s+a[1]*a[2],0),ticketManual:m.itens.reduce((s,a)=>s+a[1]*a[2],0),
+nota:m.nota,mono:m.mono,especialSP:m.especialSP,func:m.func,salario:m.salario,prolabore:m.prolabore,
+fixos:m.aluguel+m.contas+m.contador+m.canal+m.outros,compras:m.compras,compraNota:m.compraNota,
+embCompra:m.embCompra,icms:m.icms,iss:m.iss,margem:m.margem,contador:m.contador,
+pctDelivery:m.pctDelivery,taxaApp:m.taxaApp,pctCartao:m.pctCartao,taxaCartao:m.taxaCartao,
+desperdicio:m.desperdicio,embalagem:m.embalagem,novoSalario:m.salario,beneficios:400}}
+function modeloResumo(m){const e=modeloEntrada(m),r=calcular(e),x=r.regimes[m.regime];
+return{e,r,x,operacao:e.fixos,equipe:r.salarios+e.prolabore+x.enc}}
+function renderModelos(){
+$('modelosBotoes').innerHTML=MODELOS.map((m,i)=>{const s=modeloResumo(m);
+return `<button type="button" class="modelo" onclick="aplicarModelo(${i})"><b>${m.nome}</b>
+<span>${m.clientes} clientes/dia · ticket ${BRL2(s.e.ticket)}</span>
+<span>Fatura ${BRL(s.r.fat)}/mês · compras ${BRL(m.compras)}</span>
+<span>Lucro estimado <b>${BRL(s.x.sobra)}/mês</b></span></button>`}).join('');
+$('modelosTabela').innerHTML=`<table><tr><th>Negócio (modelo)</th><th>Clientes/dia</th><th>Ticket</th><th>Faturamento/mês</th><th>Compras/mês</th><th>Equipe + pró-labore + encargos</th><th>Operação*</th><th>Imposto estimado</th><th>Lucro estimado</th></tr>
+${MODELOS.map(m=>{const s=modeloResumo(m);return `<tr><td><b>${m.nome}</b><br><span class="mut">${s.x.nome}</span></td>
+<td>${m.clientes}</td><td>${BRL2(s.e.ticket)}</td><td>${BRL(s.r.fat)}</td>
+<td>${BRL(m.compras)}<br><span class="mut">${(m.compras/s.r.fat*100).toFixed(0)}% da venda</span></td>
+<td>${BRL(s.equipe)}<br><span class="mut">${m.func} × ${BRL(m.salario)} + pró-labore ${BRL(m.prolabore)}</span></td>
+<td>${BRL(s.operacao)}<br><span class="mut">aluguel ${BRL(m.aluguel)} · contas ${BRL(m.contas)} · contador ${BRL(m.contador)} · canal ${BRL(m.canal)}</span></td>
+<td>${BRL(s.x.total)}<br><span class="mut">R$ ${s.x.taxa100.toFixed(2).replace('.',',')} / R$ 100</span></td>
+<td><b>${BRL(s.x.sobra)}</b><br><span class="mut">${(s.x.sobra/s.r.fat*100).toFixed(1).replace('.',',')}% da venda</span></td></tr>`}).join('')}</table>`}
+function aplicarModelo(i){const m=MODELOS[i],s=modeloResumo(m);sel=m.regime;aplicar(modeloEntrada(m));
+notas=[];seqNF=1;render();
+$('modeloDetalhe').innerHTML=`<div class="aviso"><b>${m.nome} aplicado.</b> ${m.notaFonte}<br>
+Operação detalhada: aluguel ${BRL(m.aluguel)} + contas ${BRL(m.contas)} + contador ${BRL(m.contador)} + cartão/delivery/marketing ${BRL(m.canal)} + outros ${BRL(m.outros)} = <b>${BRL(s.operacao)}/mês</b>.
+Compras ${BRL(m.compras)}/mês (${(m.compras/s.r.fat*100).toFixed(0)}% da venda). Tudo editável nos campos abaixo.</div>`;
+$('msg').textContent='Modelo aplicado: '+m.nome+'. Ajuste os números para a sua realidade.';
+document.querySelector('#kpis').scrollIntoView({behavior:'smooth',block:'center'})}
+renderModelos();
 
 let notas=[],seqNF=1;
 function snapshotNota(qtd){const{e,r,x}=window._ultimo||{};if(!e)return null;
