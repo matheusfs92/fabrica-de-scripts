@@ -498,6 +498,21 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 </div><p class="mut" id="resUbResumo"></p>
 <div class="aviso" id="resUbNotaResumo"><b>E a nota da corrida?</b> Recibo/extrato do aplicativo comprova a corrida e o repasse, mas não é necessariamente uma NFS-e emitida pelo motorista. O ganho continua precisando ser declarado.</div>
 <p style="margin-bottom:0"><button type="button" class="btn sec" onclick="irTela('nota');setTimeout(()=>document.getElementById('uberNotaBox').scrollIntoView({behavior:'smooth',block:'start'}),150)">Ver como fica nota, recibo e declaração</button></p></div>
+<div id="resIfoodCampos" style="display:none"><div class="plusGrid">
+<div><label>Veículo</label><select id="resIfVeiculo"><option value="moto">🏍️ Moto</option><option value="bike">🚲 Bike / e-bike</option></select></div>
+<div><label>Entregas por dia</label><input type="number" id="resIfEntregas" min="0" step="1"></div>
+<div><label>Dias por mês</label><input type="number" id="resIfDias" min="1" max="31" step="1"></div>
+<div><label>Ganho por entrega R$</label><input type="number" id="resIfGanho" min="0" step="0.5"></div>
+<div><label>Taxa/desconto da plataforma ou OL %</label><input type="number" id="resIfTaxa" min="0" max="80" step="1"></div>
+<div><label>Combustível/energia R$/mês</label><input type="number" id="resIfComb" min="0" step="10"></div>
+<div><label>Manutenção + pneus R$/mês</label><input type="number" id="resIfManut" min="0" step="10"></div>
+<div><label>Aluguel/financiamento moto/bike R$/mês</label><input type="number" id="resIfAluguel" min="0" step="10"></div>
+<div><label>Seguro R$/mês</label><input type="number" id="resIfSeguro" min="0" step="10"></div>
+<div><label>Horas por dia</label><input type="number" id="resIfHoras" min="0" step="0.5"></div>
+<div><label>Km por dia</label><input type="number" id="resIfKm" min="0" step="1"></div>
+</div><p class="mut" id="resIfResumo"></p>
+<div class="aviso" id="resIfNotaResumo"><b>E a nota da entrega?</b> O iFood informa que não desconta taxa do entregador direto; por isso a taxa começa em 0% e só deve ser preenchida se houver desconto de operadora logística (OL) ou outra plataforma. Recibo/extrato comprova repasse, mas não é automaticamente NFS-e do entregador.</div>
+<p style="margin-bottom:0"><button type="button" class="btn sec" onclick="irTela('nota');setTimeout(()=>document.getElementById('ifoodNotaBox').scrollIntoView({behavior:'smooth',block:'start'}),150)">Ver nota, MEI e CNPJ técnico do entregador</button></p></div>
 <div id="resGenericoCampos"><div class="plusGrid">
 <div><label>Clientes por dia</label><input type="number" id="resClientes" min="0" step="1"></div>
 <div><label>Dias abertos no mês</label><input type="number" id="resDias" min="1" max="31" step="1"></div>
@@ -554,6 +569,15 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <p class="mut">Fontes: <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/nota-fiscal?previousPage=_removed_" target="_blank" rel="noopener">gov.br — MEI e nota fiscal</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao/rendimentos" target="_blank" rel="noopener">Receita Federal — carnê-leão e transporte de passageiros</a> · <a href="https://www.gov.br/previdencia/pt-br/noticias/2025/maio/contribuicao-mensal-garante-protecao-social-para-quem-nao-tem-carteira-assinada" target="_blank" rel="noopener">Previdência — INSS do motorista de aplicativo</a> · <a href="https://www.uber.com/br/pt-br/blog/como-declarar-ganhos-com-a-uber-no-imposto-de-renda/" target="_blank" rel="noopener">Uber — resumo fiscal e Imposto de Renda</a> · <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Agência Lupa/Receita — CNPJ técnico e nanoempreendedor</a>. Regra municipal e da plataforma pode mudar: confira antes de emitir.</p>
 <p><button type="button" class="btn sec" id="baixarUberNota">Baixar resumo nota/recibo Uber (texto)</button></p>
 </div>
+<div class="card" id="ifoodNotaBox"><h2>🛵 Entregador iFood: nota, MEI e CNPJ técnico — como fica?</h2>
+<p><b>Resposta curta:</b> guarde o <b>extrato/relatório de ganhos</b> da plataforma: ele comprova entregas, gorjetas, incentivos e repasses, mas <b>não é automaticamente uma NFS-e emitida pelo entregador</b>. Não emita uma segunda nota da mesma entrega sem confirmar quem contratou, quem pagou e o que a plataforma/operadora já documentou.</p>
+<div class="plusGrid"><div><label>Como você está enquadrado?</label><select id="ifNotaPerfil">
+<option value="mei">MEI</option><option value="cpf">Pessoa física / contribuinte individual</option>
+<option value="nano">Nanoempreendedor em 2027 (sem MEI)</option><option value="tecnico">Pessoa física com CNPJ técnico em 2027</option>
+</select></div></div><div id="ifoodNotaResultado" aria-live="polite"></div>
+<div class="aviso"><b>Taxa:</b> o iFood diz que não desconta percentual do ganho do entregador direto e que gorjeta é repassada integralmente. A taxa da calculadora começa em <b>0%</b>; preencha apenas desconto real de operadora logística (OL), aluguel de conta/equipamento ou outra plataforma. A taxa de entrega cobrada do cliente não é necessariamente o ganho do entregador.</div>
+<p class="mut">Fontes: <a href="https://entregador.ifood.com.br/informacao/quanto-o-ifood-paga-por-rota/" target="_blank" rel="noopener">iFood — quanto paga por rota e taxa do entregador</a> · <a href="https://blog-parceiros.ifood.com.br/reforma-tributaria-2027" target="_blank" rel="noopener">iFood — reforma tributária e entregadores</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao/rendimentos" target="_blank" rel="noopener">Receita Federal — carnê-leão e transporte de cargas</a> · <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Agência Lupa/Receita — CNPJ técnico</a>. Confira contrato, município e contador.</p>
+<p><button type="button" class="btn sec" id="baixarIfoodNota">Baixar resumo nota/CNPJ iFood (texto)</button></p></div>
 <div class="card" id="ondeContratar"><h2>Onde contratar emissão de notas fiscais de verdade</h2>
 <p class="mut">Guia rápido, sem link de afiliado. Preços pesquisados em dezembro de 2026 — <b>confira sempre no site oficial antes de contratar</b>, porque plano e regra mudam.</p>
 <h3>1. Serviço (NFS-e) — comece pelo grátis</h3>
@@ -711,6 +735,24 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 </div><div id="uberResultado"></div>
 <div class="aviso"><b>Fato atual (2026):</b> motorista pode ser MEI (CNAE 4923-0/02, limite geral R$ 81 mil/ano) ou contribuinte individual do INSS; sem MEI, IR pelo carnê-leão considera no mínimo 60% do faturamento de passageiros como rendimento tributável. <b>CNPJ técnico:</b> a partir de 01/01/2027 alguns autônomos contribuintes de CBS/IBS terão inscrição cadastral no CNPJ. Para motorista de aplicativo nanoempreendedor, só 25% do bruto conta no limite de R$ 55 mil/ano de 2027 (bruto abaixo de R$ 220 mil/ano), com dispensa do CNPJ técnico e da nota de IBS/CBS nas condições da regra; o cadastro sozinho não cria imposto novo. Vínculo CLT com plataforma segue em discussão judicial/legislativa, não trate proposta como lei. Fontes: <a href="https://www.agencialupa.org/verificacao/2026/12/11/cnpj-tecnico-nao-sera-obrigatorio-para-todos-os-autonomos/" target="_blank" rel="noopener">Agência Lupa/Receita — CNPJ técnico</a> · <a href="https://vidademotorista.com.br/legislacao-trabalhista/" target="_blank" rel="noopener">MEI, INSS e direitos 2026</a>. Estimativa, confira com contador.</div>
 <p><button type="button" class="btn" id="aplicarUber">Usar estes números na calculadora</button></p></div>
+<div class="card" id="ifoodBox"><h2>Entregador iFood — moto x bike, lucro de verdade</h2>
+<p class="mut">Modelos separados e comparáveis. Ganho por entrega não é lucro: sai combustível/energia, manutenção, aluguel/financiamento, seguro, INSS/imposto e qualquer desconto real de OL/plataforma.</p>
+<div class="plusGrid">
+<div><label>Veículo</label><select id="ifVeiculo"><option value="moto">🏍️ Moto</option><option value="bike">🚲 Bike / e-bike</option></select></div>
+<div><label>Entregas por dia</label><input type="number" id="ifEntregas" value="28" min="0"></div>
+<div><label>Dias por mês</label><input type="number" id="ifDias" value="24" min="1" max="31"></div>
+<div><label>Ganho por entrega R$</label><input type="number" id="ifGanho" value="9" min="0" step="0.5"></div>
+<div><label>Taxa/desconto OL/plataforma %</label><input type="number" id="ifTaxa" value="0" min="0" max="80"></div>
+<div><label>Km por dia</label><input type="number" id="ifKm" value="140" min="0"></div>
+<div><label>Horas por dia</label><input type="number" id="ifHoras" value="9" min="0" step="0.5"></div>
+<div><label>Combustível/energia R$/mês</label><input type="number" id="ifComb" value="595" min="0"></div>
+<div><label>Manutenção + pneus R$/mês</label><input type="number" id="ifManut" value="450" min="0"></div>
+<div><label>Aluguel/financiamento R$/mês</label><input type="number" id="ifAluguel" value="900" min="0"></div>
+<div><label>Seguro R$/mês</label><input type="number" id="ifSeguro" value="180" min="0"></div>
+<div><label>INSS</label><select id="ifInss"><option value="86.05">MEI — DAS cerca de R$ 86,05/mês</option><option value="178.31">Contribuinte individual simplificado 11% — R$ 178,31</option><option value="324.20">Contribuinte individual 20% sobre mínimo — R$ 324,20</option><option value="0">Não recolher (sem proteção)</option></select></div>
+</div><div id="ifoodResultado"></div><h3>Comparar moto x bike com os mesmos dias</h3><div id="ifoodComparativo"></div>
+<div class="aviso"><b>Referência, não promessa:</b> o iFood publica mínimos por rota/km e diz não descontar taxa do entregador direto; ganho real varia por cidade, horário, distância, agrupamento, gorjeta e incentivos. Para nanoempreendedor em 2027, entregador conta só <b>25% do bruto</b> no limite: abaixo de R$ 55 mil contados, ou bruto abaixo de R$ 220 mil/ano, fica dispensado do CNPJ técnico e da nota de IBS/CBS nas condições da regra. Isso não elimina INSS nem IRPF.</div>
+<p><button type="button" class="btn" id="aplicarIfood">Usar estes números na calculadora</button></p></div>
 <div class="card"><div class="aviso"><b>Estimativa para planejar, não substitui contador.</b> CNAE exato, benefícios, substituição tributária, créditos reais e regras do estado/cidade mudam o valor. Emitir nota de tudo é o cenário calculado; vender sem nota é irregular e não é “economia” considerada.</div></div>
 </section></main>
 <section class="wrap" data-tela="resultado" style="padding-bottom:28px"><div class="card" id="comparar2"><h2>Comparar 2 negócios</h2><div class="row"><select id="compA"></select><select id="compB"></select></div><div id="compBox" style="margin-top:12px"></div></div></section>
@@ -1581,8 +1623,8 @@ document.querySelectorAll('#entradas > .card').forEach(c=>marcar(c,c.id==='trans
 document.querySelectorAll('main.grid > section:last-child > .card').forEach(c=>{
  const h=(c.querySelector('h2')||{}).textContent||'';
  let tela='resultado';
- if(c.id==='painelNF'||c.id==='uberNotaBox'||c.id==='ondeContratar')tela='nota';
- else if(['ferramentas','mais','varredura','novasIdeias','plusIdeias','uberBox'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
+ if(c.id==='painelNF'||c.id==='uberNotaBox'||c.id==='ifoodNotaBox'||c.id==='ondeContratar')tela='nota';
+ else if(['ferramentas','mais','varredura','novasIdeias','plusIdeias','uberBox','ifoodBox'].includes(c.id)||/Ferramentas|Mais ferramentas|varredura|Empresas reais/.test(h))tela='ferramentas';
  marcar(c,tela)});
 const main=document.querySelector('main.grid');if(main)main.classList.add('telaUnica');
 function atual(){const h=(location.hash||'#inicio').replace('#','');return telas[h]?h:'inicio'}
@@ -1741,6 +1783,117 @@ window.renderUberNota=function(){
 const baixar=$('baixarUberNota');
 if(baixar)baixar.onclick=()=>{window.renderUberNota();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ultimoTexto],{type:'text/plain;charset=utf-8'}));a.download='uber-nota-recibo-declaracao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 window.renderUberNota();
+})();
+</script>
+
+<script>
+// Entregador iFood: moto e bike separados, editáveis no Resultado e comparáveis.
+(function(){
+const PRESET={
+ moto:{veiculo:'moto',entregas:28,dias:24,ganho:9,taxa:0,comb:595,manut:450,aluguel:900,seguro:180,horas:9,km:140},
+ bike:{veiculo:'bike',entregas:24,dias:24,ganho:7.5,taxa:0,comb:50,manut:180,aluguel:250,seguro:60,horas:8,km:70}};
+const F=window.ifoodResultado={ativo:false,...PRESET.moto};
+let aplicando=false,ultimoTexto='';
+const base={regime:0,atividade:'servicos',uf:'RS',nota:100,mono:0,especialSP:false,func:0,salario:0,prolabore:0,contador:0,canal:0,compraNota:100,embCompra:10,icms:17,iss:5,margem:25,pctDelivery:0,taxaApp:0,pctCartao:0,taxaCartao:0,desperdicio:0,embalagem:0};
+const fonte=' <b>Taxa:</b> o iFood informa que não desconta percentual do entregador direto; a taxa começa em 0% e deve ser preenchida só se houver desconto de operadora logística (OL) ou outra plataforma. <b>Nota/CNPJ técnico:</b> extrato da plataforma comprova repasse, mas não é automaticamente NFS-e do entregador. Em 2027, nanoempreendedor entregador conta só 25% do bruto no limite (abaixo de R$ 55 mil contados / bruto abaixo de R$ 220 mil por ano), com dispensa do CNPJ técnico e da nota de IBS/CBS nas condições da regra; INSS e IRPF continuam. Valores editáveis, não média oficial.';
+MODELOS.push(
+ {...base,nome:'🛵 Entregador iFood — moto (exemplo)',clientes:28,dias:24,aluguel:900,contas:180,outros:450,compras:595,notaFonte:'Exemplo editável: 28 entregas/dia × 24 dias × R$ 9 = R$ 6.048/mês. Combustível estimado em R$ 595, manutenção/pneus R$ 450, aluguel/financiamento R$ 900 e seguro R$ 180; 9 h e 140 km por dia.'+fonte,itens:[['Entrega média (ganho)',1,9,0.89]],ifood:{...PRESET.moto}},
+ {...base,nome:'🚲 Entregador iFood — bike (exemplo)',clientes:24,dias:24,aluguel:250,contas:60,outros:180,compras:50,notaFonte:'Exemplo editável: 24 entregas/dia × 24 dias × R$ 7,50 = R$ 4.320/mês. Energia/carregamento R$ 50, manutenção/pneus R$ 180, aluguel/financiamento R$ 250 e seguro R$ 60; 8 h e 70 km por dia.'+fonte,itens:[['Entrega média (ganho)',1,7.5,0.07]],ifood:{...PRESET.bike}}
+);
+renderModelos();
+// incluir novos modelos no comparar 2 negócios, preservando escolhas
+(function(){const A=$('compA'),B=$('compB');if(!A||!B)return;const va=A.value,vb=B.value;
+const opts=MODELOS.map((m,i)=>'<option value="'+i+'">'+m.nome.replace(/^[^A-Za-zÀ-ÿ]+/,'')+'</option>').join('');
+A.innerHTML=opts;B.innerHTML=opts;if(MODELOS[+va])A.value=va;if(MODELOS[+vb])B.value=vb;A.dispatchEvent(new Event('change'))})();
+function setVal(id,v){const el=$(id);if(el&&document.activeElement!==el)el.value=v}
+function calc(v,inss){const bruto=v.entregas*v.dias*v.ganho,taxa=bruto*v.taxa/100,recebido=bruto-taxa;
+const custos=v.comb+v.manut+v.aluguel+v.seguro+taxa+(inss||0),lucro=recebido-(custos-taxa);
+const horas=v.horas*v.dias,km=v.km*v.dias;
+return{bruto,taxa,recebido,custos,lucro,horas,km,porHora:horas?lucro/horas:0,porKm:km?lucro/km:0}}
+function syncCampos(){setVal('resIfVeiculo',F.veiculo);setVal('resIfEntregas',F.entregas);setVal('resIfDias',F.dias);
+setVal('resIfGanho',F.ganho);setVal('resIfTaxa',F.taxa);setVal('resIfComb',F.comb);setVal('resIfManut',F.manut);
+setVal('resIfAluguel',F.aluguel);setVal('resIfSeguro',F.seguro);setVal('resIfHoras',F.horas);setVal('resIfKm',F.km);
+setVal('ifVeiculo',F.veiculo);setVal('ifEntregas',F.entregas);setVal('ifDias',F.dias);setVal('ifGanho',F.ganho);
+setVal('ifTaxa',F.taxa);setVal('ifComb',F.comb);setVal('ifManut',F.manut);setVal('ifAluguel',F.aluguel);
+setVal('ifSeguro',F.seguro);setVal('ifHoras',F.horas);setVal('ifKm',F.km)}
+function mostrar(){const box=$('resIfoodCampos'),g=$('resGenericoCampos'),u=$('resUberCampos');if(!box)return;
+box.style.display=F.ativo?'block':'none';if(F.ativo){if(g)g.style.display='none';if(u)u.style.display='none';
+$('editarResultadoTxt').textContent='Entregador iFood ('+(F.veiculo==='moto'?'moto':'bike')+'): mude entregas, ganho, taxa ou custo do veículo e lucro, hora e km recalculam na hora.'}}
+function resumo(x){const c=calc(F,0),lucro=x?x.sobra:c.lucro-86.05,horas=c.horas,km=c.km;
+$('resIfResumo').innerHTML='Bruto <b>'+BRL(c.bruto)+'/mês</b> · taxa/desconto <b>'+BRL(c.taxa)+'</b> · combustível/energia <b>'+BRL(F.comb)+'</b> · manutenção+aluguel+seguro <b>'+BRL(F.manut+F.aluguel+F.seguro)+'</b> · <b>lucro '+BRL(lucro)+'/mês</b> · <b>'+(horas?BRL2(lucro/horas):'—')+'/hora</b> · <b>'+(km?BRL2(lucro/km):'—')+'/km</b>.'}
+function aplicarIfood(){if(aplicando)return;aplicando=true;const c=calc(F,0);
+$('atividade').value='servicos';$('clientes').value=F.entregas;$('clientesR').value=Math.max(1,Math.min(1000,F.entregas||1));
+$('dias').value=F.dias;$('diasR').value=Math.max(1,Math.min(31,F.dias||1));
+itens=[{nome:'Entrega média (ganho)',qtd:1,preco:F.ganho,custo:0}];
+$('modoItens').checked=true;$('modoManual').checked=false;desenharItens();
+calibrarComprasItens(F.comb);$('compras').value=Math.round(F.comb*100)/100;
+$('fixos').value=Math.round((c.taxa+F.manut+F.aluguel+F.seguro)*100)/100;
+render();aplicando=false;mostrar();syncCampos();resumo(window._ultimo?window._ultimo.x:null);calcFerramenta();renderNota()}
+function ler(prefix){const g=id=>+$(prefix+id).value||0;
+const novoVeiculo=$(prefix+'Veiculo').value;
+if(novoVeiculo!==F.veiculo){Object.assign(F,PRESET[novoVeiculo],{dias:F.dias});}
+else Object.assign(F,{veiculo:novoVeiculo,entregas:g('Entregas'),dias:g('Dias')||1,ganho:g('Ganho'),taxa:g('Taxa'),
+comb:g('Comb'),manut:g('Manut'),aluguel:g('Aluguel'),seguro:g('Seguro'),horas:g('Horas'),km:g('Km')});
+if(F.ativo){negocioAtual=F.veiculo==='moto'?'🛵 Entregador iFood — moto (simulação)':'🚲 Entregador iFood — bike (simulação)';aplicarIfood()}
+else{syncCampos();calcFerramenta();renderNota()}}
+['resIfVeiculo','resIfEntregas','resIfDias','resIfGanho','resIfTaxa','resIfComb','resIfManut','resIfAluguel','resIfSeguro','resIfHoras','resIfKm']
+.forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>ler('resIf'))});
+['ifVeiculo','ifEntregas','ifDias','ifGanho','ifTaxa','ifComb','ifManut','ifAluguel','ifSeguro','ifHoras','ifKm','ifInss']
+.forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{if(id==='ifInss')calcFerramenta();else ler('if')})});
+function calcFerramenta(){const inss=+$('ifInss').value||0,c=calc(F,inss);
+$('ifoodResultado').innerHTML='<div class="kpis">'
++'<div class="kpi"><span>Ganho bruto/mês</span><b>'+BRL(c.bruto)+'</b><span>taxa/desconto '+BRL(c.taxa)+'</span></div>'
++'<div class="kpi"><span>Recebido</span><b>'+BRL(c.recebido)+'</b><span>'+c.km.toLocaleString('pt-BR')+' km · '+c.horas+' h</span></div>'
++'<div class="kpi alt"><span>Custos + INSS</span><b>'+BRL(c.custos)+'</b><span>combustível/energia '+BRL(F.comb)+'</span></div>'
++'<div class="kpi verde"><span>LUCRO líquido/mês</span><b>'+BRL(c.lucro)+'</b><span>'+(c.horas?BRL2(c.porHora):'—')+'/hora · '+(c.km?BRL2(c.porKm):'—')+'/km</span></div></div>'
++'<p class="mut">De cada R$ 100 brutos sobram <b>'+(c.bruto?BRL2(c.lucro/c.bruto*100):'—')+'</b>. IRPF não está somado aqui: depende de MEI/CPF e da natureza do serviço; veja a tela Nota.</p>';
+const m=calc({...PRESET.moto,dias:F.dias},inss),b=calc({...PRESET.bike,dias:F.dias},inss);
+$('ifoodComparativo').innerHTML='<table><tr><th></th><th>🏍️ Moto</th><th>🚲 Bike/e-bike</th></tr>'
++'<tr><td>Entregas/dia × ganho</td><td>'+PRESET.moto.entregas+' × '+BRL2(PRESET.moto.ganho)+'</td><td>'+PRESET.bike.entregas+' × '+BRL2(PRESET.bike.ganho)+'</td></tr>'
++'<tr><td>Bruto/mês</td><td>'+BRL(m.bruto)+'</td><td>'+BRL(b.bruto)+'</td></tr>'
++'<tr><td>Custos + INSS</td><td>'+BRL(m.custos)+'</td><td>'+BRL(b.custos)+'</td></tr>'
++'<tr><td><b>Lucro/mês</b></td><td><b>'+BRL(m.lucro)+'</b></td><td><b>'+BRL(b.lucro)+'</b></td></tr>'
++'<tr><td>Lucro/hora</td><td>'+BRL2(m.porHora)+'</td><td>'+BRL2(b.porHora)+'</td></tr>'
++'<tr><td>Lucro/km</td><td>'+BRL2(m.porKm)+'</td><td>'+BRL2(b.porKm)+'</td></tr></table>'
++'<p class="mut">Comparação com os presets editáveis acima; tocar num exemplo no Início aplica moto ou bike separadamente.</p>'}
+$('aplicarIfood').onclick=()=>{F.ativo=true;sel=+$('ifInss').value<=90?0:2;
+negocioAtual=F.veiculo==='moto'?'🛵 Entregador iFood — moto (simulação)':'🚲 Entregador iFood — bike (simulação)';
+if(window.uberResultado)window.uberResultado.ativo=false;aplicarIfood();if(window.irTela)irTela('resultado')};
+function renderNota(){const perfil=$('ifNotaPerfil'),box=$('ifoodNotaResultado');if(!perfil||!box)return;
+const c=calc(F,0),anual=c.bruto*12,contado=anual*.25;let titulo,texto;
+if(perfil.value==='mei'){titulo='MEI: DAS, DASN-SIMEI e nota quando o tomador exige';
+texto='Pague o DAS mensal e declare a receita bruta na DASN-SIMEI. Para empresa/governo, emita NFS-e do serviço contratado; para pessoa física, a dispensa e a solicitação seguem a regra vigente, com mudança prevista em 2027. Não duplique nota de entrega já documentada pela plataforma/OL. Projeção bruta: '+BRL(anual)+'/ano; limite geral do MEI é R$ 81 mil em 2026 e R$ 110 mil em 2027.'}
+else if(perfil.value==='cpf'){titulo='CPF: INSS + IRPF/carnê-leão conforme a fonte';
+texto='Contribua como contribuinte individual e apure o IR. A Receita prevê parcela mínima tributável de 10% para transporte de cargas em veículo próprio/locado, mas entrega de refeição/encomenda pode ter enquadramento diferente conforme contrato e fonte pagadora; não aplique os 10% automaticamente sem confirmar. Guarde extrato da plataforma e comprovantes.'}
+else if(perfil.value==='nano'){titulo='Nano em 2027: sem CNPJ técnico/nota de IBS/CBS, com IR e INSS';
+texto='Sem ser MEI, só 25% do bruto conta: nesta projeção são '+BRL(contado)+'/ano contados, contra limite inferior a R$ 55 mil (bruto abaixo de R$ 220 mil/ano). '+(contado<55000?'Cabe no teste nesta projeção.':'⚠️ Não cabe no teste nesta projeção.')+' A dispensa não elimina INSS nem IRPF.'}
+else{titulo='CNPJ técnico em 2027: cadastro para IBS/CBS';
+texto='É inscrição da pessoa física contribuinte de IBS/CBS, não abertura de empresa e não cria imposto sozinho. Documento fiscal segue o regulamento e a intermediação da plataforma/OL; INSS e IRPF continuam separados.'}
+box.innerHTML='<div class="kpis"><div class="kpi"><span>Bruto/mês</span><b>'+BRL(c.bruto)+'</b><span>'+F.entregas+' entregas × '+F.dias+' dias × '+BRL2(F.ganho)+'</span></div>'
++'<div class="kpi"><span>Taxa/desconto</span><b>'+BRL(c.taxa)+'</b><span>'+F.taxa+'% nesta simulação</span></div>'
++'<div class="kpi verde"><span>Recebido</span><b>'+BRL(c.recebido)+'/mês</b><span>antes dos custos do veículo</span></div>'
++'<div class="kpi alt"><span>Conta do nano (25%)</span><b>'+BRL(contado)+'/ano</b><span>bruto anual '+BRL(anual)+'</span></div></div>'
++'<div class="nf"><h3>'+titulo+'</h3><p>'+texto+'</p><p class="mut">Recibo/extrato comprova entrega e repasse; não é automaticamente NFS-e do entregador. Bônus, gorjeta, cancelamento e desconto de OL mudam a base: confira o relatório real.</p></div>';
+const mini=$('resIfNotaResumo');if(mini)mini.innerHTML='<b>E a nota da entrega?</b> Extrato do aplicativo comprova repasse, mas não é automaticamente NFS-e do entregador. Nesta simulação: bruto <b>'+BRL(c.bruto)+'/mês</b>, recebido <b>'+BRL(c.recebido)+'/mês</b>, conta do nano <b>'+BRL(contado)+'/ano</b>. Sem nota do app, o ganho ainda entra na declaração conforme MEI, CPF, nano ou CNPJ técnico.';
+ultimoTexto=['Entregador iFood — nota, MEI e CNPJ técnico','',titulo,texto,'',
+'Números/mês: bruto '+BRL2(c.bruto)+' | taxa/desconto '+BRL2(c.taxa)+' | recebido '+BRL2(c.recebido),
+'Projeção anual: bruto '+BRL2(anual)+' | conta nano 25% '+BRL2(contado),
+'','Extrato da plataforma comprova repasse, mas não é automaticamente NFS-e do entregador. Não duplique nota sem confirmar tomador e documento já emitido.'].join('\n')}
+window.renderIfoodNota=renderNota;
+$('ifNotaPerfil').addEventListener('change',renderNota);
+$('baixarIfoodNota').onclick=()=>{renderNota();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ultimoTexto],{type:'text/plain;charset=utf-8'}));a.download='ifood-nota-cnpj-tecnico.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+// integra com editor existente sem quebrar Uber/genérico
+const aoModeloAnterior=window.aoAplicarModelo,syncAnterior=window.sincronizarEditorResultado;
+window.aoAplicarModelo=function(m){if(m.ifood){F.ativo=true;Object.assign(F,m.ifood);
+if(window.uberResultado)window.uberResultado.ativo=false;aplicarIfood();return}
+F.ativo=false;if(aoModeloAnterior)aoModeloAnterior(m);mostrar()};
+window.sincronizarEditorResultado=function(e,x){if(aplicando)return;
+if(F.ativo&&!/Entregador iFood/.test(negocioAtual))F.ativo=false;
+if(F.ativo){if(e.clientes!==F.entregas||e.dias!==F.dias||Math.abs(e.ticket-F.ganho)>0.001){
+F.entregas=e.clientes;F.dias=e.dias;F.ganho=e.ticket;aplicarIfood();return}
+mostrar();syncCampos();resumo(x);calcFerramenta();renderNota();return}
+if(syncAnterior)syncAnterior(e,x);mostrar()};
+syncCampos();calcFerramenta();renderNota();mostrar();
 })();
 </script>
 </body></html>
