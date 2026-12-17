@@ -292,6 +292,16 @@ html[data-tema=escuro] #aprenda .quadro .fala,html[data-tema=escuro] #aprenda .q
 .cenario .detalhe{display:block;font-size:13.5px;line-height:1.45;color:#42566f}.cenario .delta{font-weight:900}.cenario .delta.pos{color:#15803d}.cenario .delta.neg{color:#dc2626}
 .cenario.atual{border-color:#0b3d91;background:#eaf2ff;cursor:default}.cenario.combinado{border-color:#0ea5a4;background:#ecfdf8}
 .cenario .aplicar{display:inline-block;margin-top:9px;font-weight:900;color:#0b6bcb}
+.cenario .gastosCen{display:block;margin-top:10px;padding-top:10px;border-top:1px solid #d7e3f2;font-size:13.5px;line-height:1.5;color:#33475f}
+.cenario .gastosCen .linhaGasto{display:flex;justify-content:space-between;gap:10px}
+.cenario .gastosCen .linhaGasto b{white-space:nowrap;color:#10233f}
+.cenario .gastosCen .totalGasto{margin-top:6px;padding-top:6px;border-top:1px dashed #b9cbe2;font-weight:900}
+.cenario .gastosCen .totalGasto b{color:#b91c1c}
+html[data-tema=escuro] .cenario .gastosCen{border-top-color:#334a6b;color:#b7c7dd}
+html[data-tema=escuro] .cenario .gastosCen .linhaGasto b{color:#e8eef8}
+html[data-tema=escuro] .cenario .gastosCen .totalGasto{border-top-color:#334a6b}
+html[data-tema=escuro] .cenario .gastosCen .totalGasto b{color:#f87171}
+@media(prefers-color-scheme:dark){html:not([data-tema]) .cenario .gastosCen{border-top-color:#334a6b;color:#b7c7dd}html:not([data-tema]) .cenario .gastosCen .linhaGasto b{color:#e8eef8}html:not([data-tema]) .cenario .gastosCen .totalGasto{border-top-color:#334a6b}html:not([data-tema]) .cenario .gastosCen .totalGasto b{color:#f87171}}
 html[data-tema=escuro] .cenario{background:#101a2c!important;border-color:#334a6b!important;color:#e8eef8!important}
 html[data-tema=escuro] .cenario .detalhe{color:#b7c7dd!important}html[data-tema=escuro] .cenario.atual{background:#12294d!important}
 html[data-tema=escuro] .cenario.combinado{background:#07332f!important}html[data-tema=escuro] .cenario .aplicar{color:#7dd3fc}
@@ -406,7 +416,7 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <p class="mut">Monofásico: PIS/Cofins já recolhido na indústria, não recolhe de novo na venda (ex.: muitas bebidas). Só para produtos enquadrados.</p>
 <label style="font-weight:500"><input type="checkbox" id="especialSP" checked style="width:auto"> Regime especial de restaurante em SP (ICMS guia ≈ 3,2% das vendas)</label></div>
 <div class="card" id="cenariosLucro"><h2>Lucro possível se mudar os números</h2>
-<p class="mut">Compare com a simulação atual no regime escolhido. <b>Toque num cenário para aplicar</b> — preço, clientes e custo mudam nos campos e imposto, pizza, nota e lucro recalculam. Clientes a mais fazem as compras subirem junto; equipe e custos fixos ficam iguais (se precisar contratar, ajuste depois).</p>
+<p class="mut">Compare com a simulação atual no regime escolhido. Cada card mostra <b>todos os gastos</b>: compras, equipe (com pró-labore e encargos), operação, impostos e o <b>total de gastos</b> — faturamento menos total de gastos é o lucro. <b>Toque num cenário para aplicar</b> — preço, clientes e custo mudam nos campos e imposto, pizza, nota e lucro recalculam. Clientes a mais fazem as compras subirem junto; equipe e custos fixos ficam iguais (se precisar contratar, ajuste depois).</p>
 <div id="cenariosBox"></div></div>
 <div class="card" id="transporteBox"><h2>🚚 Transportadora de carga fracionada</h2>
 <p class="mut">Modelo tipo coleta → galpão/transferência → entrega, como operações fracionadas B2B. <b>Estimativa editável</b>: diesel costuma ser o maior custo; ICMS interestadual geralmente 12% ou 7% conforme origem/destino, com regras e créditos por estado.</p>
@@ -998,11 +1008,25 @@ function renderCenarios(){const box=$('cenariosBox');if(!box||!window._ultimo)re
 const pct=v=>(v>=0?'+':'')+v.toFixed(1).replace('.',',')+'%';
 box.innerHTML='<div class="cenariosGrid">'+CENARIOS.map(c=>{const ee=cenarioEntrada(e,c),rr=calcular(ee),y=rr.regimes[sel];
 const margem=rr.fat?y.sobra/rr.fat*100:0,delta=y.sobra-x.sobra;
+// Gastos completos, mesma divisao da pizza: encargos dentro da equipe,
+// imposto = tributos (y.trib), sem contar encargo duas vezes.
+// compras + equipe + operacao + imposto + lucro = faturamento.
+const gCompras=ee.compras,gEquipe=rr.salarios+ee.prolabore+y.enc,gOperacao=ee.fixos,gImposto=y.trib;
+const gTotal=gCompras+gEquipe+gOperacao+gImposto;
+const pc=v=>rr.fat?' ('+(v/rr.fat*100).toFixed(1).replace('.',',')+'%)':'';
+const linha=(nome,v)=>'<span class="linhaGasto"><span>'+nome+pc(v)+'</span><b>'+BRL(v)+'</b></span>';
+const gastos='<span class="gastosCen">'+
+linha('🛒 Compras',gCompras)+
+linha('👥 Equipe + pró-labore + encargos',gEquipe)+
+linha('🏢 Operação / fixos',gOperacao)+
+linha('🧾 Impostos',gImposto)+
+'<span class="linhaGasto totalGasto"><span>Total de gastos'+pc(gTotal)+'</span><b>'+BRL(gTotal)+'/mês</b></span>'+
+'<span class="linhaGasto"><span>'+(y.sobra>=0?'💰 Lucro (sobra)':'⚠️ Prejuízo')+pc(y.sobra)+'</span><b>'+BRL(y.sobra)+'/mês</b></span></span>';
 const detalhe=c.id==='atual'?'Base da comparação · faturamento '+BRL(rr.fat)+'/mês'
-:'Faturamento '+BRL(rr.fat)+' · imposto '+BRL(y.total)+'/mês<br><span class="delta '+(delta>=0?'pos':'neg')+'">'+(delta>=0?'▲ ':'▼ ')+BRL(Math.abs(delta))+'/mês vs. agora</span>';
+:'Faturamento '+BRL(rr.fat)+'/mês<br><span class="delta '+(delta>=0?'pos':'neg')+'">'+(delta>=0?'▲ ':'▼ ')+BRL(Math.abs(delta))+'/mês vs. agora</span>';
 return '<button type="button" class="cenario '+(c.id==='atual'?'atual':c.id==='combinado'?'combinado':'')+'" data-cenario="'+c.id+'" '+(c.id==='atual'?'disabled aria-current="true"':'')+'>'+
 '<b class="titulo">'+c.titulo+'</b><span class="lucroCen">'+(y.sobra>=0?'Lucro ':'Prejuízo ')+BRL(y.sobra)+'/mês</span>'+
-'<span class="detalhe">Margem <b>'+margem.toFixed(1).replace('.',',')+'%</b> do faturamento<br>'+detalhe+'</span>'+
+'<span class="detalhe">Margem <b>'+margem.toFixed(1).replace('.',',')+'%</b> do faturamento<br>'+detalhe+'</span>'+gastos+
 (c.id==='atual'?'<span class="aplicar">Cenário atual</span>':'<span class="aplicar">Toque para aplicar →</span>')+'</button>'}).join('')+'</div>'+
 '<p class="mut" style="margin-bottom:0">Aplicar muda os números de verdade; para voltar, toque num exemplo no Início ou ajuste os campos. Preço maior pode espantar cliente e cliente a mais pode exigir equipe — a calculadora mostra a conta, quem decide é você.</p>';
 box.querySelectorAll('[data-cenario]').forEach(b=>b.onclick=()=>aplicarCenario(b.dataset.cenario))}
