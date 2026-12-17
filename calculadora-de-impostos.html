@@ -374,12 +374,19 @@ html[data-tema=escuro] .cenario .delta.pos{color:#4ade80}html[data-tema=escuro] 
 <option value="salvador">Salvador/BA</option><option value="goiania">Goiânia/GO</option>
 <option value="interior">Interior / cidade menor</option><option value="">Outra cidade (só pelo estado)</option></select>
 <div class="aviso" style="margin:12px 0"><b>Valor recomendado da região (editável)</b>
-<div class="grid" style="grid-template-columns:1fr 1fr;padding:0;gap:8px;margin-top:8px">
+<style>
+.recLinha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 98px;gap:7px;margin-top:8px;align-items:end}
+.recLinha label{margin:0 0 5px;font-size:13px;line-height:1.25}
+.recLinha input{padding:11px 8px;min-width:0}
+.recLinha .btnAplicarLado{align-self:end;width:100%;min-height:52px;margin:0;padding:10px 4px;background:#059669;color:#fff;font-size:16px;font-weight:900;border-radius:13px;box-shadow:0 6px 16px #05966940}
+@media(max-width:380px){.recLinha{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 86px;gap:6px}.recLinha .btnAplicarLado{font-size:15px}}
+</style>
+<div class="recLinha">
 <div><label>Ticket recomendado R$/cliente</label><input type="number" id="recTicket" min="0" step="0.01"></div>
-<div><label>Custo recomendado R$/cliente</label><input type="number" id="recCusto" min="0" step="0.01"></div></div>
+<div><label>Custo recomendado R$/cliente</label><input type="number" id="recCusto" min="0" step="0.01"></div>
+<button type="button" class="btn btnAplicarLado" id="usarRecomendado" aria-label="Aplicar ticket e custo recomendados agora">▶ Aplicar</button></div>
 <p id="recInfo" style="margin:8px 0"></p>
-<p style="margin:10px 0 6px;font-weight:700">✏️ Mudou o valor? Ele aplica sozinho — ou toque no botão grande:</p>
-<button type="button" class="btn" id="usarRecomendado" style="display:block;width:100%;background:#059669;color:#fff;font-size:19px;font-weight:800;padding:17px 14px;border-radius:14px;margin:6px 0">▶ APLICAR MEU VALOR AGORA</button>
+<p style="margin:10px 0 6px;font-weight:700">✏️ Mudou o valor? Ele aplica sozinho — ou toque em <b>Aplicar</b>, ao lado dos campos.</p>
 <div id="recStatus" aria-live="polite" style="display:none;margin:8px 0;padding:11px 13px;border-radius:12px;background:#ecfdf5;border:2px solid #059669;color:#065f46;font-weight:700"></div>
 <p style="margin:8px 0 0"><b>Fonte/estimativa:</b> média do exemplo da atividade nesta calculadora (referências citadas nos modelos: Sebrae, iFood/Abrasel, IBGE/ABRAS e fontes setoriais) × ajuste regional estimado de preço/custo. <b>Não é média oficial da cidade</b> — confira preço, aluguel e custo reais do teu ponto e edite os dois valores se precisar.</p></div>
 <label>Clientes por dia</label><div class="row"><input type="range" id="clientesR" min="1" max="1000" value="120"><input type="number" id="clientes" value="120" min="0"></div>
@@ -1241,11 +1248,11 @@ $('cidadeRef').addEventListener('change',()=>{const c=REGIAO_REF[$('cidadeRef').
 if(c&&c.uf)$('uf').value=c.uf;atualizarRecomendado();render()});
 $('uf').addEventListener('change',()=>{const c=REGIAO_REF[$('cidadeRef').value];
 if(c&&c.uf&&c.uf!==$('uf').value)$('cidadeRef').value='';atualizarRecomendado()});
-$('usarRecomendado').onclick=usarRecomendado;
+$('usarRecomendado').onclick=()=>{clearTimeout(recTimer);usarRecomendado()};
 // Editar ticket/custo recomendado aplica sozinho (espera parar de digitar).
 let recTimer=null;
 ['recTicket','recCusto'].forEach(id=>{const el=$(id);if(!el)return;
-el.addEventListener('input',()=>{const st=$('recStatus');if(st){st.style.display='block';st.textContent='✏️ Valor novo digitado — aplicando sozinho em instantes… (ou toque em APLICAR MEU VALOR AGORA)'}
+el.addEventListener('input',()=>{const st=$('recStatus');if(st){st.style.display='block';st.textContent='✏️ Valor novo digitado — aplicando sozinho em instantes… (ou toque em ▶ Aplicar, ao lado dos campos)'}
 clearTimeout(recTimer);recTimer=setTimeout(usarRecomendado,800)});
 el.addEventListener('change',()=>{clearTimeout(recTimer);usarRecomendado()})});
 // Editar compras na mão recalibra a proporção; depois o custo dos itens continua mandando.
