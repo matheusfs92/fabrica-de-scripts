@@ -352,6 +352,12 @@ html[data-tema=escuro] .bp-var.desce{color:var(--lima)}
 html[data-tema=escuro] .bp-tabela tr.menor td{background:#173b25}
 .bp-vazio{color:var(--suave);padding:14px 4px}
 .menu a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* toque no celular: o cartão inteiro abre o folheador, sem a imagem ou o trilho segurar o toque */
+.trilho{scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+a.encarte,a.mercado-card,a.cartao,.salvo>a,.salvo .acoes a,.salvo .paginas a,.loja-card .links a{touch-action:manipulation;cursor:pointer}
+a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.folhear{display:block}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
@@ -734,7 +740,7 @@ const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.len
 /* pagina separada de cada mercado/loja para folhear os encartes dele */
 const linkFolhear=(nome,encarte,pagina,tipo)=>'encartes-mercado.html?'+new URLSearchParams(
   Object.assign(tipo==='loja'?{tipo:'loja'}:{},{mercado:nome},
-    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{})).toString();
+    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219folhear'})).toString();
 function renderMercados(){
   const grade=document.querySelector('#grade-mercados'); if(!grade)return;
   const lista=arquivosSalvos.encartes.filter(e=>e.tipo==='mercado');
@@ -1442,5 +1448,16 @@ try{
   addEventListener('hashchange',mostrar);
   mostrar();
 })();
+</script>
+
+<script>
+/* toque no celular: garante que tocar no encarte abre o folheador (mesmo se algo segurar o clique do link) */
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href*="encartes-mercado.html"]');
+  if(!a||a.target==='_blank')return;
+  e.preventDefault();
+  location.href=a.href;
+});
 </script>
 </body></html>
