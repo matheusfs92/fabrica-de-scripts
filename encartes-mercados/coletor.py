@@ -10,6 +10,17 @@ Fontes reais, sem precisar da Muse:
     oferta está dentro da validade).
  2. Rissul Online: páginas de categoria com preços publicados
     (JSON-LD) — arroz, papel higiênico e ofertas.
+ 3. Rede Ávila Supermercados: página oficial de ofertas
+    (redeavila.com.br/ofertas) — o encarte é imagem (Wix), então o
+    script baixa e guarda as páginas do encarte dentro do site e
+    arquiva no histórico; preço de dentro da imagem não vira número
+    automático (preço conferido entra em precos-conferidos.json).
+    Em 19/12/2026 a página oficial ainda mostrava encarte de
+    11 a 14/04/2024: ele entra vencido/referência, nunca vigente.
+ 4. Supermercado Nunes (Campina): não tem site próprio; as ofertas
+    saem no Facebook/Instagram. O script olha a página pública todo
+    dia, tenta achar imagem de encarte e avisa quando a rede social
+    bloqueia o robô — sem inventar oferta.
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -35,8 +46,18 @@ RISSUL_PAGINAS = [
     ("higiene", "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico"),
     ("cesta", "https://www.rissul.com.br/ofertas-nestle"),
 ]
+REDE_AVILA_URL = "https://www.redeavila.com.br/ofertas"
+# Validade conferida NA IMAGEM do encarte (o script não lê texto de
+# imagem): impressão das páginas -> (início, fim). Encarte novo, sem
+# validade conferida, entra como "conferir", nunca como vigente.
+REDE_AVILA_VALIDADE_CONFERIDA = {"45ef114d": ("11/04/2024", "14/04/2024")}
+NUNES_FACEBOOK = "https://www.facebook.com/ComercialNunesLTDA"
+NUNES_INSTAGRAM = "https://www.instagram.com/comercial.nunes/"
 OUTRAS_FONTES = [
     {"mercado": "Macromix Atacado (ofertas)", "url": "https://macromixatacado.com.br/ofertas"},
+    {"mercado": "Rede Ávila Supermercados (ofertas)", "url": REDE_AVILA_URL},
+    {"mercado": "Supermercado Nunes — Campina (Facebook)", "url": NUNES_FACEBOOK},
+    {"mercado": "Supermercado Nunes — Campina (Instagram)", "url": NUNES_INSTAGRAM},
     {"mercado": "Atacadão São Leopoldo", "url": "https://ofertas.seusfolhetos.com.br/lojas/sao-leopoldo/atacadao/av-arnaldo-pereira-da-silva-1223"},
     {"mercado": "Rissul Online", "url": "https://www.rissul.com.br/"},
     {"mercado": "Zaffari", "url": "https://www.zaffari.com.br/ofertas"},
@@ -189,6 +210,123 @@ def coletar_rissul(saida):
                 "validade": "conferir na loja", "fonte": url, "imagem": ""})
 
 
+def paginas_rede_avila(html):
+    """Páginas do encarte na página oficial de ofertas da Rede Ávila.
+    O site é Wix: cada imagem mora em static.wixstatic.com/media/ e a
+    URL traz o tamanho pedido (w_984,h_984). Página de encarte é a
+    imagem grande (largura e altura de folheto); banner fino, logo e
+    ícone ficam fora. Devolve as URLs originais, na ordem da página,
+    sem repetir a mesma imagem em tamanhos diferentes."""
+    paginas, vistas = [], set()
+    padrao = re.compile(
+        r"https://static\.wixstatic\.com/media/([A-Za-z0-9_]+~mv2\.(?:jpe?g|png|webp))"
+        r"(?:/v1/fill/w_(\d+),h_(\d+)[^\"' ]*)?")
+    for m in padrao.finditer(html.replace("\\/", "/")):
+        arquivo, largura, altura = m.group(1), m.group(2), m.group(3)
+        if arquivo in vistas:
+            continue
+        if largura and altura:
+            largura, altura = int(largura), int(altura)
+            # folheto: grande nos dois lados; banner de topo é fino
+            # (ex.: 932x232) e logo/ícone é pequeno.
+            if largura < 700 or altura < 500:
+                continue
+        vistas.add(arquivo)
+        paginas.append(f"https://static.wixstatic.com/media/{arquivo}")
+    return paginas[:20]
+
+
+def coletar_rede_avila(saida):
+    """Rede Ávila: encarte em imagem na página oficial de ofertas.
+    A página não publica validade em texto, então o encarte entra como
+    'na página oficial' (vigente na coleta) com validade a conferir —
+    nunca inventa data. As páginas da imagem são baixadas e guardadas
+    dentro do site por arquivar_arquivos(); quando o encarte troca,
+    o id muda (impressão das páginas) e o antigo fica no histórico."""
+    try:
+        html = baixar(REDE_AVILA_URL)
+    except Exception as e:
+        saida["avisos"].append(f"Rede Ávila ofertas: página não abriu ({e})")
+        return
+    paginas = paginas_rede_avila(html)
+    if not paginas:
+        saida["avisos"].append("Rede Ávila: nenhuma página de encarte achada "
+                                "na página oficial de ofertas — conferir se o "
+                                "site mudou de formato.")
+        return
+    impressao = hashlib.sha256("\n".join(paginas).encode()).hexdigest()[:8]
+    inicio, fim = REDE_AVILA_VALIDADE_CONFERIDA.get(impressao, ("", ""))
+    hoje = (datetime.now(timezone.utc) - timedelta(hours=3)).date()
+    vigente, estado = False, "conferir"
+    if fim:
+        dia, mes, ano = (int(x) for x in fim.split("/"))
+        vigente = hoje.isoformat() <= f"{ano:04d}-{mes:02d}-{dia:02d}"
+        estado = "vigente" if vigente else "vencido"
+    saida["encartes"].append({
+        "mercado": "Rede Ávila Supermercados",
+        "titulo": "Ofertas Rede Ávila — encarte da página oficial",
+        "inicio": inicio, "fim": fim, "vigente": vigente, "estado": estado,
+        "link": REDE_AVILA_URL, "capa": paginas[0], "paginas": paginas,
+        "id": f"rede-avila-ofertas-{impressao}",
+        "fonte": REDE_AVILA_URL})
+    if estado == "vencido":
+        saida["avisos"].append(
+            f"Rede Ávila: a página oficial de ofertas está desatualizada — "
+            f"o encarte guardado é de {inicio} a {fim} (vencido, só "
+            "referência/histórico). Oferta atual da rede sai nas redes "
+            "sociais; preço conferido de lá entra na comparação.")
+    else:
+        saida["avisos"].append(
+            "Rede Ávila: encarte novo em imagem, sem validade publicada em "
+            "texto — páginas salvas neste site e marcadas 'conferir a "
+            "validade'; preço de dentro da imagem não vira número sozinho.")
+
+
+
+def coletar_nunes(saida):
+    """Supermercado Nunes (Av. Henrique Bier, Campina): sem site
+    próprio, oferta sai no Facebook/Instagram. O script olha a página
+    pública todo dia: se achar imagem grande de encarte publicada,
+    guarda como as outras; se a rede social entregar só a tela de
+    login/bloquear o robô, registra o aviso e não inventa oferta.
+    O link oficial fica em 'Mercados acompanhados' para conferir."""
+    try:
+        html = baixar(NUNES_FACEBOOK).replace("&amp;", "&")
+    except Exception as e:
+        saida["avisos"].append(
+            f"Supermercado Nunes: Facebook não abriu para o robô ({e}); "
+            "oferta conferir no link oficial em Mercados acompanhados.")
+        return
+    imagens, vistas = [], set()
+    for url in re.findall(r"https://scontent[^\"' ]+\.(?:jpg|png)(?:\?[^\"' ]*)?", html):
+        chave = url.split("?")[0]
+        # t39.30808-1 = foto de perfil, t39.30808-6 = capa/foto solta,
+        # ctp=s160x160 = miniatura ilegível. Encarte de verdade precisa
+        # vir grande (s720 ou mais) para dar para ler preço e validade.
+        grande = any(t in url for t in ("ctp=s720", "ctp=s1080", "mx1080", "mx1440x1440&ctp=s720"))
+        if chave in vistas or not grande or "t39.30808-1" in chave:
+            continue
+        vistas.add(chave); imagens.append(url)
+    if len(imagens) < 2:
+        saida["avisos"].append(
+            "Supermercado Nunes (Campina): sem site de ofertas; o Facebook "
+            "não entrega o encarte legível para o robô (só miniatura/"
+            "tela de login). "
+            "O script olha todo dia e guarda se um dia publicar aberto; "
+            "por enquanto, conferir no Facebook/Instagram oficial.")
+        return
+    paginas = imagens[:10]
+    impressao = hashlib.sha256("\n".join(paginas).encode()).hexdigest()[:8]
+    saida["encartes"].append({
+        "mercado": "Supermercado Nunes — Campina",
+        "titulo": "Ofertas Supermercado Nunes — Facebook oficial",
+        "inicio": "", "fim": "", "vigente": False, "estado": "conferir",
+        "link": NUNES_FACEBOOK, "capa": paginas[0], "paginas": paginas,
+        "id": f"supermercado-nunes-{impressao}", "fonte": NUNES_FACEBOOK})
+    saida["avisos"].append(
+        "Supermercado Nunes: imagens achadas no Facebook oficial e "
+        "salvas neste site; validade conferir no encarte.")
+
 def arquivar_historico(saida):
     """Guarda a coleta de hoje no historico.json (preços + encartes).
     É isso que alimenta o gráfico de aumentos da página: cada vez que o
@@ -230,10 +368,15 @@ def arquivar_historico(saida):
                 "mercado": p["mercado"], "categoria": p["categoria"],
                 "fonte": p.get("fonte", ""), "origem": p.get("encarte", "")})
             vistos.add(k); novos += 1
-    enc_guardados = {(sem_acento(e["titulo"]), e["inicio"]): e
-                     for e in hist.get("encartes", [])}
+    # chave com mercado + id: encarte de imagem sem data (Rede Ávila)
+    # troca de id quando as páginas trocam, então a versão nova entra
+    # no histórico sem apagar nem sobrescrever a antiga.
+    def chave_encarte(e):
+        return ("id", e["id"]) if e.get("id") else \
+            (e.get("mercado", ""), sem_acento(e["titulo"]), e["inicio"])
+    enc_guardados = {chave_encarte(e): e for e in hist.get("encartes", [])}
     for e in saida["encartes"]:
-        k = (sem_acento(e["titulo"]), e["inicio"])
+        k = chave_encarte(e)
         if k in enc_guardados:
             # mesmo encarte: atualiza fim/vigente/link/capa com a coleta
             # de hoje (corrige validade gravada errada), sem duplicar
@@ -646,18 +789,29 @@ def arquivar_arquivos(saida):
 
     novos = 0
     for e in saida.get("encartes", []):
-        id_encarte = slug(f"macromix-{e['titulo']}-{e['inicio']}")
+        # Macromix mantém o id antigo (arquivo já guardado não duplica);
+        # encarte com id próprio (Rede Ávila) usa o id da coleta, que
+        # muda quando as páginas do encarte trocam.
+        id_encarte = e.get("id") or slug(f"macromix-{e['titulo']}-{e['inicio']}")
         urls, rotulos = [], []
-        if e.get("capa"):
-            urls.append(e["capa"]); rotulos.append("capa")
-        paginas = paginas_issuu(e.get("link", ""))
-        if e.get("capa"):
-            paginas = paginas[1:]
-        for n, url in enumerate(paginas, 2 if e.get("capa") else 1):
-            urls.append(url); rotulos.append(f"pagina-{n:02d}")
+        if e.get("paginas"):
+            # páginas já achadas na coleta (ex.: Rede Ávila/Wix)
+            for n, url in enumerate(e["paginas"], 1):
+                urls.append(url)
+                rotulos.append("capa" if n == 1 else f"pagina-{n:02d}")
+        else:
+            if e.get("capa"):
+                urls.append(e["capa"]); rotulos.append("capa")
+            paginas = paginas_issuu(e.get("link", ""))
+            if e.get("capa"):
+                paginas = paginas[1:]
+            for n, url in enumerate(paginas, 2 if e.get("capa") else 1):
+                urls.append(url); rotulos.append(f"pagina-{n:02d}")
+        validade = (f"{e['inicio']} a {e['fim']}" if e.get("inicio")
+                    else "validade não publicada — conferir na loja")
         novos += registrar(id_encarte, {
             "tipo": "mercado", "nome": e["mercado"], "titulo": e["titulo"],
-            "validade": f"{e['inicio']} a {e['fim']}", "vigente": e["vigente"],
+            "validade": validade, "vigente": e["vigente"],
             "fonte_url": e.get("link", "")}, urls, rotulos)
 
     try:
@@ -700,6 +854,8 @@ def main():
              "outras_fontes": OUTRAS_FONTES, "avisos": []}
     coletar_macromix(saida)
     coletar_rissul(saida)
+    coletar_rede_avila(saida)
+    coletar_nunes(saida)
     vistos, unicos = set(), []
     for p in saida["produtos"]:
         k = (p["mercado"], sem_acento(p["produto"]), p["preco"])
