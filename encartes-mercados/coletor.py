@@ -45,7 +45,10 @@ Fontes reais, sem precisar da Muse:
     post público/share, imagem principal em tamanho cheio copiada
     para dentro do site (Rede Ávila, São Jorge, Diehl Atacadista;
     Nunes é vigiado na página pública e entra aqui quando houver
-    post de encarte).
+    post de encarte). Carrossel do Facebook só entrega a capa ao
+    robô; quando o mesmo post existe no Instagram, o item traz
+    "instagram_url" e TODAS as páginas são copiadas de lá, sem
+    duplicar o encarte (ex.: Monaco, 6 páginas).
 10. Diehl Atacadista (Av. Arnaldo Pereira da Silva, 05, Santos
     Dumont; facebook.com/diehlatacadista, link share enviado pelo
     Matheus em 19/12/2026): oferta sai no Facebook (Segunda do
@@ -58,7 +61,9 @@ Fontes reais, sem precisar da Muse:
     facebook.com/monacoatacadoevarejo, link share enviado pelo
     Matheus em 19/12/2026): mesmo esquema do Diehl — vigia diário
     do perfil + posts de encarte copiados de encartes-facebook.json
-    (Carrinho Cheio Natal Monaco 18–20/12/2026).
+    (Carrinho Cheio Natal Monaco 18–20/12/2026, 6 páginas: capa +
+    5 internas de preço, copiadas do post igual no Instagram
+    @monacoatacado porque o carrossel do Facebook só entrega a capa).
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -577,7 +582,7 @@ def coletar_monaco(saida):
             "sem duplicar.")
 
 
-def imagens_post_instagram(url_post):
+def imagens_post_instagram(url_post, item=None):
     """Páginas do encarte de um post público do Instagram, pela
     página de incorporação (/embed/): ela publica a display_url de
     cada página do carrossel. Devolve as URLs na ordem, sem repetir
@@ -612,11 +617,16 @@ def imagens_post_instagram(url_post):
     return urls[:20]
 
 
-def imagens_post_facebook(url_post):
-    """Imagem principal de um post público/share do Facebook, em
-    tamanho cheio: o og:image vem cortado (ctp=p600x600); tirando
-    o corte, baixa a imagem inteira do encarte. Foto de perfil
-    (t39.30808-1) nunca entra. Bloqueio -> [] e tenta amanhã."""
+def imagens_post_facebook(url_post, item=None):
+    """Páginas de um post público/share do Facebook. Carrossel só
+    entrega a imagem principal (og:image sem o corte ctp=p600x600);
+    se o item traz "instagram_url" (mesmo post no Instagram), copia
+    TODAS as páginas de lá. Foto de perfil (t39.30808-1) nunca
+    entra. Bloqueio -> [] e tenta amanhã."""
+    if item and item.get("instagram_url"):
+        paginas = imagens_post_instagram(item["instagram_url"])
+        if paginas:
+            return paginas
     try:
         html = baixar(url_post).replace("&amp;", "&")
     except Exception:
@@ -640,7 +650,7 @@ def _coletar_encartes_posts(saida, arquivo_config, extrator, rede):
         return
     hoje = (datetime.now(timezone.utc) - timedelta(hours=3)).date()
     for item in config.get("encartes", []):
-        paginas = extrator(item.get("url", ""))
+        paginas = extrator(item.get("url", ""), item)
         vigente = False
         try:
             ini = datetime.strptime(item["inicio"], "%d/%m/%Y").date()
@@ -1116,7 +1126,16 @@ def arquivar_arquivos(saida):
                 if rotulo.startswith("pagina-") and falhas >= 2:
                     break          # acabou o folheto do Issuu
         antigo = por_id.get(id_encarte, {})
-        juntos = {a["sha256"]: a for a in antigo.get("arquivos", [])}
+        # mesma página baixada de outra rede (ex.: capa do Facebook e
+        # do Instagram) tem sha diferente mas é a MESMA página: o
+        # rótulo novo (capa/pagina-NN) substitui o antigo, sem
+        # duplicar; página que falhou hoje mantém a guardada.
+        def rotulo(a):
+            nome = a["arquivo"].rsplit("/", 1)[-1]
+            return nome.rsplit("-", 1)[0]
+        rotulos_novos = {rotulo(a) for a in arquivos}
+        juntos = {a["sha256"]: a for a in antigo.get("arquivos", [])
+                  if rotulo(a) not in rotulos_novos}
         for a in arquivos:
             juntos[a["sha256"]] = a
         entrada = {**antigo, **dados, "id": id_encarte,
