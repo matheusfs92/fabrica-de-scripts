@@ -269,6 +269,20 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 <p class="nota" id="nota-lojas" style="margin-top:12px"></p>
 </section>
 
+<section id="historico-lojas">
+<div class="cab"><div><h2>🗂️ Histórico arquivado</h2><p>Um script baixa e guarda encartes, promoções e preços todo dia, com data e fonte — mesmo depois que a promoção acabar, fica aqui para comparar.</p></div></div>
+<div class="cartao-hist">
+<div class="stats-hist">
+<div class="stat-hist"><b id="hl-encartes">–</b><small>encartes guardados</small></div>
+<div class="stat-hist"><b id="hl-promos">–</b><small>promoções guardadas</small></div>
+<div class="stat-hist"><b id="hl-precos">–</b><small>preços guardados</small></div>
+<div class="stat-hist"><b id="hl-paginas">–</b><small>páginas baixadas</small></div>
+</div>
+<div id="hl-lista"><p class="nota">Carregando histórico…</p></div>
+<p class="nota" id="hl-nota" style="margin:12px 0 0"></p>
+</div>
+</section>
+
 <section>
 <div class="aviso"><b>⚠️ Antes de ir:</b> encarte de rede pode variar por loja e oferta vale enquanto durar o estoque. Confere a validade e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
 <p class="nota" style="margin-top:14px">🤖+⚙️ A busca da IA confere loja, endereço, encarte e validade em fonte real; o script coletor confere se os links continuam vivos. Sem fonte, a loja não entra. <a href="encartes-mercados.html"><b>Ver mercados e comparar preços →</b></a></p>
@@ -359,7 +373,24 @@ function tema(t,salvar){document.documentElement.dataset.tema=t;botaoTema.textCo
   if(salvar)localStorage.setItem('encartes-tema',t)}
 botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
 tema(document.documentElement.dataset.tema||'claro',false);
-carregarLojas();
+
+async function carregarHistoricoLojas(){
+  try{
+    const d=await fetch('encartes-mercados/historico-lojas.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+    $('#hl-encartes').textContent=(d.encartes||[]).length;
+    $('#hl-promos').textContent=(d.promocoes||[]).length;
+    $('#hl-precos').textContent=(d.produtos||[]).length;
+    $('#hl-paginas').textContent=(d.paginas_baixadas||[]).length;
+    const recentes=[...(d.produtos||[])].sort((a,b)=>b.data.localeCompare(a.data)||a.preco-b.preco).slice(0,10);
+    $('#hl-lista').innerHTML=recentes.length?recentes.map(pr=>`
+     <div class="produto-loja"><div class="pinfo"><b>${esc(pr.produto)}</b>
+      <small>${esc(pr.loja)} · guardado em ${esc(pr.data.split('-').reverse().join('/'))} ${pr.fonte?`· <a href="${esc(pr.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+      <div class="p-preco">${pr.preco_anterior?`<span class="de">${dinheiro(pr.preco_anterior)}</span>`:''}<span class="por">${dinheiro(pr.preco)}</span></div></div>`).join('')
+     :'<p class="nota">Nenhum preço arquivado ainda.</p>';
+    $('#hl-nota').textContent='⚙️ '+(d.nota||'')+' Última rodada do script: '+new Date(d.atualizado_em).toLocaleDateString('pt-BR')+'.';
+  }catch(e){$('#hl-lista').innerHTML='<p class="nota">Não consegui carregar o histórico agora.</p>'}
+}
+carregarLojas();carregarHistoricoLojas();
 </script>
 </body>
 </html>
