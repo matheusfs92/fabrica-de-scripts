@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T16:13:44.332504+00:00",
+ "atualizado_em": "2026-12-19T16:30:09.644383+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -8,7 +8,7 @@
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
  ],
- "total_precos_mercados": 102,
+ "total_precos_mercados": 106,
  "total_precos_lojas": 26,
  "precos_mercados": [
   {
@@ -415,6 +415,42 @@
    "categoria": "cesta",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
    "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-14",
+   "produto": "Carne moída (kg)",
+   "preco": 28.99,
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "origem": "Segunda do Frango 14/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-14",
+   "produto": "Coração de frango congelado (kg)",
+   "preco": 36.99,
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "origem": "Segunda do Frango 14/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-14",
+   "produto": "Filé de peito de frango congelado (kg)",
+   "preco": 15.99,
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "origem": "Segunda do Frango 14/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-14",
+   "produto": "Galinha caipira congelada (kg)",
+   "preco": 5.99,
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "origem": "Segunda do Frango 14/12/2026 (vencido, referência)"
   },
   {
    "data": "2026-12-15",
@@ -1036,17 +1072,17 @@
    "fim": "20/12/2026",
    "vigente": true,
    "link": "https://www.instagram.com/p/DhDKnZ5Fexc/",
-   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwFjkukN&_nc_oc=Adpco1V8roO7OjLFClygymJYZpGcH3XMhUvecd_PeGwVlafFcukTiiSnjhGZZZ0bsCY&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQU0I3VIHXuwhnj_HYh-BDNfE8j2MbIzwAFUUlgaOsUMbQ&oe=6B2C8C00",
+   "capa": "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGUp4Fw&_nc_oc=AdqSaJDMc1jkkZYkf_O8CkCgqITWq3F4609yw8G6LP0VBnsuzOFkcI2wjdPicOoRViTqUypKvNcoLDrMWWGZYvhg&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQViIZsWeyf4t8MUaUIPtgjTOIgqUDfuVauxzUALkPGboQ&oe=6B2C8C00",
    "paginas": [
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwFjkukN&_nc_oc=Adpco1V8roO7OjLFClygymJYZpGcH3XMhUvecd_PeGwVlafFcukTiiSnjhGZZZ0bsCY&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQU0I3VIHXuwhnj_HYh-BDNfE8j2MbIzwAFUUlgaOsUMbQ&oe=6B2C8C00",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/954542533_1802917157440387_8992132694745525853_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTMyNTc1NTEzMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=9vXAGTRQw7IQ7kNvwEjEl1W&_nc_oc=Adr9b8yWiS0MJGGcLpQPeK1u-iGeguCe79q9xZPW5Gs8FXVKq7llAilF6eWNrKz387k&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUyR1DDJF_taRkoWJs33Hu5ZIn9yOOq34Q-N97oxBzJwQ&oe=6B2C8313",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958724978_3136072706731971_4135429243639100516_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTk1NDgwNDEzMQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=gfvnmOLBJG8Q7kNvwGoGmWP&_nc_oc=Adq0u55o_bMs_OD5OnoJqh7w1WFBLHrv1qVyTu41WPi1EfgpuAIbCEnX-H-6hCF8NAk&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVLjhTaz74Tz1cjlUQ7pTgCv4qCpzkfteWa--lghnq2JA&oe=6B2C971C",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/966320707_1192216356498278_4451555481856025862_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMzEyOTM0MjI2MQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=gllnkzXKCV0Q7kNvwGIMOdQ&_nc_oc=AdpmkrtnSBLl6nUd2fr1jvC-sU0yT3YdISU3WQlxgTw5ycOzvVT2w3bj_7IGYsuoYqk&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXv-MQ3eVKh3srMZXG0LuQ1CzUvpVSoovEwKjOwEt_6HA&oe=6B2C8DA7",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958141101_1100873116304644_7190221884431586663_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc5NjgwMzcxNwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=grJHal_84LoQ7kNvwEKEEQ2&_nc_oc=AdqgP43FBNKXQ3fJw0OOFHnOqlM-rFdiC0oXX603G1hGjzjFqfUnzb4RpmmMX1MG7fw&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVIqFkCM-T-47tJgvw7eajfv83lUgG4ZSwxihzlFbCCnw&oe=6B2C6424",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958182384_2366169000839585_5297921835963564884_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc4MDA4NzU2Mwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=zawvGGyTpSYQ7kNvwEf-zXS&_nc_oc=AdqGcmm-2FkY40DZd7t7t8L_HzJJZwfNp2AzeWGgDZKd9T5oPejZTA72_eYMx934o1Y&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVCNMoyXREKKFnQCIPV8hXLPFfrGThomokmdElTs8VJrg&oe=6B2C6690",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958232174_1718137523295536_6657390233982183215_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNjUxODExNjI4Nwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=OeyzES7buZQQ7kNvwEthjAo&_nc_oc=AdrHuzVWf91KdngKoczhNl_NUSF1mbEI8GLzPlQwuvXKkeInUqKVcCMcpasEYf2B3B4&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQW5YTtkqm0LlPitAtiVWapYEbgBEjGWooWm-gLKSflFgA&oe=6B2C82DE",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/955525350_4230394357095662_2681813246934135794_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNzUzMzM2MzQwMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=mYZMPGgsSNQQ7kNvwFNDltI&_nc_oc=AdrKfCglnC-bfw9wbjIO2cp5odf9btWSOx2CbqGXM0Iu-NjYYx0RPVybqy3fkzExxoE&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQU-wV8i2_j5lB0hQuHCuFUG5XW-uMHqNrejI-nLMWpcHg&oe=6B2C8CA0",
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/953858474_1006406295467381_5703533713176225124_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwODA3ODUwNjY3OAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=v9o_EN3SZ_QQ7kNvwGJlqtO&_nc_oc=AdqV7jhRW4HWlcbrDbsnb1jib_UkqFO-CgfmoQ6Z6yISWEZeNIN0-NBN_RC1F1fxbE0&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXCO_9LxZSVHY6SAEawJGGq83ApmObKGIiuny2EuxaFGQ&oe=6B2C7D74"
+    "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGUp4Fw&_nc_oc=AdqSaJDMc1jkkZYkf_O8CkCgqITWq3F4609yw8G6LP0VBnsuzOFkcI2wjdPicOoRViTqUypKvNcoLDrMWWGZYvhg&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQViIZsWeyf4t8MUaUIPtgjTOIgqUDfuVauxzUALkPGboQ&oe=6B2C8C00",
+    "https://scontent-iad3-1.cdninstagram.com/v/t51.71878-15/954542533_1802917157440387_8992132694745525853_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTMyNTc1NTEzMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=9vXAGTRQw7IQ7kNvwEZ-hha&_nc_oc=Ado5yCl-nU5WZ83WSzFCTzI_pGiEu5YMAsc3mAaDVAJypGpps03UqeVFAgsiCA8mc5oJ1OSQcdyJbwWbsvsitiPb&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXvztZy8x8t_j7tJl0b9QRrJPa7UT7KrSCaos_622nMow&oe=6B2C8313",
+    "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/958724978_3136072706731971_4135429243639100516_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTk1NDgwNDEzMQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=gfvnmOLBJG8Q7kNvwE9fNAF&_nc_oc=AdoT1CzBXViCT1b6im2zcbrIiifks11BTT0eI5CpBg8e2Z3fKor9l36r_N7stR1JSUEGI_VTgWSp2E8kuSdZFKwp&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWdzU-FnqshDdzgr6ofh98s46L0ndn1cVvorNUkX-9V2g&oe=6B2C971C",
+    "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/966320707_1192216356498278_4451555481856025862_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMzEyOTM0MjI2MQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=gllnkzXKCV0Q7kNvwFcx9JD&_nc_oc=AdpMXpSA9skN5JFIqbgQz7k6dfegwrMH6AspEWj09xCrrEm2jc3ZtmNVCfxJyiSYPFqmeEZRiP2kUZvOqAUpyWz8&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUUutYbXppMRdH75UN2YFR_KBQKmBZmvTBbbo8VfMKdQg&oe=6B2C8DA7",
+    "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/958141101_1100873116304644_7190221884431586663_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc5NjgwMzcxNwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=grJHal_84LoQ7kNvwEiZ6RL&_nc_oc=Ado2qqr6ohCobloBYbu0PkNI_g-y_NeFZgcc5_ofSWO5OwjWoImrCm-nyVG5KzZFcRzNIG9pfaNRF6c1hbmZVXcY&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXsBzdLHuC1KMZzASpCs3FZ54DbrERco9MUTxuTMP0gXg&oe=6B2C9C64",
+    "https://scontent-iad3-1.cdninstagram.com/v/t51.71878-15/958182384_2366169000839585_5297921835963564884_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc4MDA4NzU2Mwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=zawvGGyTpSYQ7kNvwGuSHqt&_nc_oc=AdpYTdOTpRlxwX97X4tInOJwlK76MEEj3PI1N4G5D46i2eOF6tS6M4-TbxKDZAM2HRm6_exbnQCW-sbWLyspirOf&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXJrmV6GkEWIaIdSlWi2ynsHJF6-h_q1ljapyW-kBIPTA&oe=6B2C9ED0",
+    "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/958232174_1718137523295536_6657390233982183215_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNjUxODExNjI4Nwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=OeyzES7buZQQ7kNvwGGz8g7&_nc_oc=AdrF9ZJr5RkHYKz3lJflkYFLNQvlLLoqrfF8_dXu7zvpsx0fy_kG8-cd6w2PXIFUvkKjWpQw71KYDsFKHvpai3_w&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUVTtHfWdzgSqL1cdXX_r1vlya4gZ-Ezw-6rpZHOXi_fw&oe=6B2C82DE",
+    "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/955525350_4230394357095662_2681813246934135794_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNzUzMzM2MzQwMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=mYZMPGgsSNQQ7kNvwHmoDcG&_nc_oc=AdrDE9o37R-6cJL76GvJcZisSxq5-HKjss5RXmkwYDD9dlfstfWIBvxW0JDgl7KGL4uQZo5OuEyKidZzP-63px7f&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUalrisjBW2T2I5Q5PLlyhiaZNQTIU94GHceXXW5Zxplw&oe=6B2C8CA0",
+    "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/953858474_1006406295467381_5703533713176225124_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwODA3ODUwNjY3OAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=v9o_EN3SZ_QQ7kNvwGaM0OL&_nc_oc=AdpC3RcVePgWfiAQWY7qk8fkcpOyr8Qea5rRPEz8QnTXlRlTcs_kFp6oa5vlloO1oXSonFmrgxMPzoSi9-7ClOZO&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWqBs-zrrmwRhd5X7Lwe-inBaL-xTFuJxv_L7ab0xFFLQ&oe=6B2C7D74"
    ],
    "fonte": "https://www.instagram.com/p/DhDKnZ5Fexc/",
    "id": "grupo-economix-super-economix-eco-atacadista-natal-encantado"
@@ -1058,9 +1094,9 @@
    "fim": "",
    "vigente": false,
    "link": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
-   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=r-zMI5_5MScQ7kNvwFpqDZ-&_nc_oc=Adpnb2XbDtejVIM2k0DmtB2OUHOfyvCmXRPMShKKlmqrBFUdvlwvfd9J-gakE7icYpM&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=xWW7EKBO_MbbTuRe8cE91g&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQW3zVV_F4OKJQ-nTBU2X-al0o2gqcNs9J-uw8RpPCfYJA&oe=6B2C865F",
+   "capa": "https://scontent-ord5-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=r-zMI5_5MScQ7kNvwEqlMsb&_nc_oc=AdrcH_iiPoOTMkWZf8uYhJ8VHvdvrImptZeEuU-yb5y2siW30aNinhAQ8gzVSwJ1N6m8fasETxORIxP0CGgrrgpI&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=KgLwgP4rYSkwTZrB0nTPsw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUM1fEDIqWjewAHYcD17NiCWsgEXjDXdlMyMlBsg9i6sg&oe=6B2C865F",
    "paginas": [
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=r-zMI5_5MScQ7kNvwFpqDZ-&_nc_oc=Adpnb2XbDtejVIM2k0DmtB2OUHOfyvCmXRPMShKKlmqrBFUdvlwvfd9J-gakE7icYpM&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=xWW7EKBO_MbbTuRe8cE91g&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQW3zVV_F4OKJQ-nTBU2X-al0o2gqcNs9J-uw8RpPCfYJA&oe=6B2C865F"
+    "https://scontent-ord5-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=r-zMI5_5MScQ7kNvwEqlMsb&_nc_oc=AdrcH_iiPoOTMkWZf8uYhJ8VHvdvrImptZeEuU-yb5y2siW30aNinhAQ8gzVSwJ1N6m8fasETxORIxP0CGgrrgpI&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=KgLwgP4rYSkwTZrB0nTPsw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUM1fEDIqWjewAHYcD17NiCWsgEXjDXdlMyMlBsg9i6sg&oe=6B2C865F"
    ],
    "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
    "id": "sao-jorge-vicentina-rua-principal-85-fim-de-ano-natal-video",
@@ -1073,9 +1109,9 @@
    "fim": "08/12/2026",
    "vigente": false,
    "link": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwEKuQaw&_nc_oc=AdrmkOkZaZM9P87X2zHQwrEkJ83yCw0iaCXe-ihDgRuRQDOAH-kdhtCRwhNTv7Lr7n8&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=HghiWzzSwkSbH63uZQC27A&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWK_9QIW_1O4og3stnoDFIXOiIQmS2UBbRXNh1EKIR_VA&oe=6B2C8052",
+   "capa": "https://scontent-iad3-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwFYFUbr&_nc_oc=AdpGQqCRwUMUtyj-9J4atKxvzNiPKne7A1Wu_NS6PmRpqHu2y3QylyuuY-g74njDCOIHFfVaq9n00Y1MWOw07HDW&_nc_zt=14&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=MpcnlpfJzraMojS_umAEYg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQW74I-60K_CrbiTpl6266MsJBWEVU_Xjz8I4jYNyOcatw&oe=6B2C8052",
    "paginas": [
-    "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwEKuQaw&_nc_oc=AdrmkOkZaZM9P87X2zHQwrEkJ83yCw0iaCXe-ihDgRuRQDOAH-kdhtCRwhNTv7Lr7n8&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=HghiWzzSwkSbH63uZQC27A&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWK_9QIW_1O4og3stnoDFIXOiIQmS2UBbRXNh1EKIR_VA&oe=6B2C8052"
+    "https://scontent-iad3-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwFYFUbr&_nc_oc=AdpGQqCRwUMUtyj-9J4atKxvzNiPKne7A1Wu_NS6PmRpqHu2y3QylyuuY-g74njDCOIHFfVaq9n00Y1MWOw07HDW&_nc_zt=14&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=MpcnlpfJzraMojS_umAEYg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQW74I-60K_CrbiTpl6266MsJBWEVU_Xjz8I4jYNyOcatw&oe=6B2C8052"
    ],
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
    "id": "mercado-vandeco-scharlau-oferta-terca-feira-08-12-2026"
@@ -1087,9 +1123,9 @@
    "fim": "10/12/2026",
    "vigente": false,
    "link": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHPn-67&_nc_oc=AdqLYbZRRASn4HmxlqxeAu43ErlF-sMYW68j6wzt8D_VuqHd2hf0dofYdmnS_l9jUWg&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=ywuhVm8wYYZbi5H5IW8C1g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQX3iZlfcPAcHeUNbGSsmo1XsQz3l-mnODyrPWYjgdBPxw&oe=6B2C97B3",
+   "capa": "https://scontent-sjc6-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwGJW99r&_nc_oc=Adqb_a75tIn8ivob6XZAUym06pqVgHc3zfSCiJD2lcc0U6hx1-yITzb45Ovk7JRrDg70YSvpX9wLFZi1gUvDUrUb&_nc_zt=14&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=WcHiqn0U0sS0Tqr8-9LNFA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQXqNWPF1TkjxSX4Zz12ppEwgR1cvikS1xdwxgDpptMnbw&oe=6B2C97B3",
    "paginas": [
-    "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHPn-67&_nc_oc=AdqLYbZRRASn4HmxlqxeAu43ErlF-sMYW68j6wzt8D_VuqHd2hf0dofYdmnS_l9jUWg&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=ywuhVm8wYYZbi5H5IW8C1g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQX3iZlfcPAcHeUNbGSsmo1XsQz3l-mnODyrPWYjgdBPxw&oe=6B2C97B3"
+    "https://scontent-sjc6-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwGJW99r&_nc_oc=Adqb_a75tIn8ivob6XZAUym06pqVgHc3zfSCiJD2lcc0U6hx1-yITzb45Ovk7JRrDg70YSvpX9wLFZi1gUvDUrUb&_nc_zt=14&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=WcHiqn0U0sS0Tqr8-9LNFA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQXqNWPF1TkjxSX4Zz12ppEwgR1cvikS1xdwxgDpptMnbw&oe=6B2C97B3"
    ],
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
    "id": "mercado-vandeco-scharlau-oferta-quinta-feira-10-12-2026"
@@ -1101,9 +1137,9 @@
    "fim": "15/12/2026",
    "vigente": false,
    "link": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwHe8BRL&_nc_oc=Adrh1sZBdydsHFbOneNZFvLmo0mmNASU6xRF6aB4AriqO2eABcue0yzC6ekTwK9Fi30&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=Nhe6lT84wT2fnPvdimKe-g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVv0wqo8C_CS5KsuoIqS5K8RfloPsOY8NLLmyHlU0jfRA&oe=6B2C6A45",
+   "capa": "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFaeSDv&_nc_oc=AdoZ2RIvC1D33Fq3Cff8foEkd-k0wPKoC-zzdAD4-NUe55yP8A3zdknNoAfnB0W9nUM8Dcmsvp-w08_PWF9agHOD&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=0MmoEkJkl1VmvUwvz9bsqg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV4g1LBO67sb7Fi4RgbtLF7UpNGa_Se1g9s8wBQxw6ObQ&oe=6B2C6A45",
    "paginas": [
-    "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwHe8BRL&_nc_oc=Adrh1sZBdydsHFbOneNZFvLmo0mmNASU6xRF6aB4AriqO2eABcue0yzC6ekTwK9Fi30&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=Nhe6lT84wT2fnPvdimKe-g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVv0wqo8C_CS5KsuoIqS5K8RfloPsOY8NLLmyHlU0jfRA&oe=6B2C6A45"
+    "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFaeSDv&_nc_oc=AdoZ2RIvC1D33Fq3Cff8foEkd-k0wPKoC-zzdAD4-NUe55yP8A3zdknNoAfnB0W9nUM8Dcmsvp-w08_PWF9agHOD&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=0MmoEkJkl1VmvUwvz9bsqg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV4g1LBO67sb7Fi4RgbtLF7UpNGa_Se1g9s8wBQxw6ObQ&oe=6B2C6A45"
    ],
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
    "id": "mercado-vandeco-scharlau-oferta-terca-feira-15-12-2026"
@@ -1115,9 +1151,9 @@
    "fim": "27/11/2026",
    "vigente": false,
    "link": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=3mIhlTPjYLkQ7kNvwGgjYsT&_nc_oc=AdpsKJSr3JHE-TZ9tbbaTefcBsJ3mE6Q7zH4VMlb1Kggsh7nkxVywEG35OgDExkXZ_M&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=-ROyJpibMBDedBfNOiBAag&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQV7qx7HIsBDkPISnLrpg424op1aoxaWh99KM1ekNjf_iQ&oe=6B2C721F",
+   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=3mIhlTPjYLkQ7kNvwEEzhUC&_nc_oc=Adolbj0vmPhfW014WLTxgIlx2Fvs8KFnlDvH2vve-8xrHv6Pblb7kCzBLg4yM_N-g71JiXUlMlCTekN4Et4yTJXa&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=Bhp3Y9HYjzLILaRxwLXSoA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQU7aWpv7B85SyZX2faKZB9ZI7MZb0sBHU2_CoMeflHp6w&oe=6B2C721F",
    "paginas": [
-    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=3mIhlTPjYLkQ7kNvwGgjYsT&_nc_oc=AdpsKJSr3JHE-TZ9tbbaTefcBsJ3mE6Q7zH4VMlb1Kggsh7nkxVywEG35OgDExkXZ_M&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=-ROyJpibMBDedBfNOiBAag&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQV7qx7HIsBDkPISnLrpg424op1aoxaWh99KM1ekNjf_iQ&oe=6B2C721F"
+    "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=3mIhlTPjYLkQ7kNvwEEzhUC&_nc_oc=Adolbj0vmPhfW014WLTxgIlx2Fvs8KFnlDvH2vve-8xrHv6Pblb7kCzBLg4yM_N-g71JiXUlMlCTekN4Et4yTJXa&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=Bhp3Y9HYjzLILaRxwLXSoA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQU7aWpv7B85SyZX2faKZB9ZI7MZb0sBHU2_CoMeflHp6w&oe=6B2C721F"
    ],
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
    "id": "sao-jorge-vicentina-rua-principal-85-black-friday-2627-11-20"
@@ -1129,9 +1165,9 @@
    "fim": "11/12/2026",
    "vigente": false,
    "link": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "capa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwEf221D&_nc_oc=AdqWhPsCpe3aXh6lMDx4QKDzLBiGyiiVl_5r5_r7pUyCtaOP3qlm-7HsBuHBh8nXl4Q&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=yRl2AW-ZZzZ-Xuf5cjeKCw&_nc_ss=7b30f&oh=00_AQWLtE4HWmotWxIg1qeXf6o7khWJRTROavtHcgHDlSg7Mg&oe=6B2C66A2",
+   "capa": "https://scontent-atl3-2.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwEnkTXh&_nc_oc=Adrr9YSNsTumtBTLTIE25oIwg7Y4vaYjbm9W65Mpyjt1SRuusoNqJY8XLTi2ELB7TzMUu6iki1AJV5Kvbwu5LJFv&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=DsGzThrdWruAnGRtUohpFA&_nc_ss=7b30f&oh=00_AQUWxv9n1OCxXdMdl4TkSdwmd0JU05WQcxKpT1WAKsjL6g&oe=6B2C9EE2",
    "paginas": [
-    "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwEf221D&_nc_oc=AdqWhPsCpe3aXh6lMDx4QKDzLBiGyiiVl_5r5_r7pUyCtaOP3qlm-7HsBuHBh8nXl4Q&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=yRl2AW-ZZzZ-Xuf5cjeKCw&_nc_ss=7b30f&oh=00_AQWLtE4HWmotWxIg1qeXf6o7khWJRTROavtHcgHDlSg7Mg&oe=6B2C66A2"
+    "https://scontent-atl3-2.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwEnkTXh&_nc_oc=Adrr9YSNsTumtBTLTIE25oIwg7Y4vaYjbm9W65Mpyjt1SRuusoNqJY8XLTi2ELB7TzMUu6iki1AJV5Kvbwu5LJFv&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=DsGzThrdWruAnGRtUohpFA&_nc_ss=7b30f&oh=00_AQUWxv9n1OCxXdMdl4TkSdwmd0JU05WQcxKpT1WAKsjL6g&oe=6B2C9EE2"
    ],
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
    "id": "rede-avila-supermercados-sexta-da-carne-11-12-2026"
@@ -1143,9 +1179,9 @@
    "fim": "16/12/2026",
    "vigente": false,
    "link": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "capa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwGz_U6W&_nc_oc=AdqBSA9QSIYVaos1eZfv7ZMLyp69HssqO_d4PZu2qI-3i7XReBXNNb8LUUI6cH-FFaw&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=y33i125mMEI5jr4Y7Sj3Wg&_nc_ss=7b30f&oh=00_AQXtjv7_uaVpnPusB6y2XfxzTzsmulycv7lKixLvAqvqxQ&oe=6B2C9919",
+   "capa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwHiU56q&_nc_oc=AdrAJhMZ7hcAmLnjfYfsTSGUMRp0fdzzE0vhe5XhHpkhyzPcUhIVAsQH95q2Tp49XNsWr_KXOneMepxNvL6yDHWg&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=sng7i6pASlFEieUpu-94Sg&_nc_ss=7b30f&oh=00_AQWw0gDDHurcVBriaQ4r-IdtjfQehZcT7oLMpjGNaseHpQ&oe=6B2C9919",
    "paginas": [
-    "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwGz_U6W&_nc_oc=AdqBSA9QSIYVaos1eZfv7ZMLyp69HssqO_d4PZu2qI-3i7XReBXNNb8LUUI6cH-FFaw&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=y33i125mMEI5jr4Y7Sj3Wg&_nc_ss=7b30f&oh=00_AQXtjv7_uaVpnPusB6y2XfxzTzsmulycv7lKixLvAqvqxQ&oe=6B2C9919"
+    "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwHiU56q&_nc_oc=AdrAJhMZ7hcAmLnjfYfsTSGUMRp0fdzzE0vhe5XhHpkhyzPcUhIVAsQH95q2Tp49XNsWr_KXOneMepxNvL6yDHWg&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=sng7i6pASlFEieUpu-94Sg&_nc_ss=7b30f&oh=00_AQWw0gDDHurcVBriaQ4r-IdtjfQehZcT7oLMpjGNaseHpQ&oe=6B2C9919"
    ],
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
    "id": "rede-avila-supermercados-terca-e-quarta-do-horti-1516-12-202"
@@ -1157,12 +1193,54 @@
    "fim": "29/11/2026",
    "vigente": false,
    "link": "https://www.facebook.com/reel/1991012211871677/",
-   "capa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=5yLaBp5DlQsQ7kNvwHi6hkj&_nc_oc=AdpM8bfoBeHnnrGysUSBnCnACB-aURK0ELB3CyNmZWz54SM8W97hit4SQkDU9TW_sOE&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=nxT19_IWqjqzZnqtu5-QJA&_nc_ss=7b30f&oh=00_AQV9OyhPqQAx85C8NKZzp0t5jvDuit2JtUADuuqk6hLenQ&oe=6B2C6554",
+   "capa": "https://scontent-den2-1.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=5yLaBp5DlQsQ7kNvwGeV0jH&_nc_oc=AdroycFZUvQXeAEcC44kRnDkKQ77D27JDAr7TstS1i78_iT0Vf6xCicNKcAxoeMTvYVcGejqCmxgAdcdehNGRoBR&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=PeY8v-sUYl45xLTvHw0_5g&_nc_ss=7b30f&oh=00_AQVgql2j0uqnjubjJ1EkrW7LVdFWl74SSxzw78N7b2Tmog&oe=6B2C9D94",
    "paginas": [
-    "https://scontent-dfw5-1.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=5yLaBp5DlQsQ7kNvwHi6hkj&_nc_oc=AdpM8bfoBeHnnrGysUSBnCnACB-aURK0ELB3CyNmZWz54SM8W97hit4SQkDU9TW_sOE&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=nxT19_IWqjqzZnqtu5-QJA&_nc_ss=7b30f&oh=00_AQV9OyhPqQAx85C8NKZzp0t5jvDuit2JtUADuuqk6hLenQ&oe=6B2C6554"
+    "https://scontent-den2-1.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=5yLaBp5DlQsQ7kNvwGeV0jH&_nc_oc=AdroycFZUvQXeAEcC44kRnDkKQ77D27JDAr7TstS1i78_iT0Vf6xCicNKcAxoeMTvYVcGejqCmxgAdcdehNGRoBR&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=PeY8v-sUYl45xLTvHw0_5g&_nc_ss=7b30f&oh=00_AQVgql2j0uqnjubjJ1EkrW7LVdFWl74SSxzw78N7b2Tmog&oe=6B2C9D94"
    ],
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
    "id": "sao-jorge-vicentina-rua-principal-85-fecha-mes-ate-29-11-202"
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Terça e Quarta do Hortifruti 01–02/12/2026",
+   "inicio": "01/12/2026",
+   "fim": "02/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
+   "capa": "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwHUmaAX&_nc_oc=Adp8OcxD0sen_zWjmNTB79jnX6VCKi2QAIW4GH9x8TRZ9aiACy3PAYWa_OgGw3b9EhGgBvpOfeXAY1oGiSdL4fWO&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=4GNc_7RdKw-s3SR_Gsx2bQ&_nc_ss=7b30f&oh=00_AQXFRp_m2gUTJ_ffQ4FW_M0KE3a4TPPL-v7M9KS0lYRlBA&oe=6B2C8932",
+   "paginas": [
+    "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwHUmaAX&_nc_oc=Adp8OcxD0sen_zWjmNTB79jnX6VCKi2QAIW4GH9x8TRZ9aiACy3PAYWa_OgGw3b9EhGgBvpOfeXAY1oGiSdL4fWO&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=4GNc_7RdKw-s3SR_Gsx2bQ&_nc_ss=7b30f&oh=00_AQXFRp_m2gUTJ_ffQ4FW_M0KE3a4TPPL-v7M9KS0lYRlBA&oe=6B2C8932"
+   ],
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
+   "id": "diehl-atacadista-santos-dumont-terca-e-quarta-do-hortifruti"
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 07/12/2026",
+   "inicio": "07/12/2026",
+   "fim": "07/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
+   "capa": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwEEcymT&_nc_oc=AdqRuzjGDaimhzecjG2EBSfQN1EoFeDaUU4_Nor-sxHwWGqadn1usvbCZMBfsiaYUVhkr4VzB7bq6jPHqjKJAUjA&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=orYiHfoLTNrlF25TKwa6aQ&_nc_ss=7b30f&oh=00_AQWGxIsdwijXObjciC03yYJZpeMKAbWXUEVh-ktRX6da_w&oe=6B2C7F1E",
+   "paginas": [
+    "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwEEcymT&_nc_oc=AdqRuzjGDaimhzecjG2EBSfQN1EoFeDaUU4_Nor-sxHwWGqadn1usvbCZMBfsiaYUVhkr4VzB7bq6jPHqjKJAUjA&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=orYiHfoLTNrlF25TKwa6aQ&_nc_ss=7b30f&oh=00_AQWGxIsdwijXObjciC03yYJZpeMKAbWXUEVh-ktRX6da_w&oe=6B2C7F1E"
+   ],
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
+   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-07-12-2026"
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 14/12/2026",
+   "inicio": "14/12/2026",
+   "fim": "14/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "capa": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwGm3T8N&_nc_oc=AdpvpY5TbuFX0UKvK6Rw7Kv5y73rI7TuhqbU1QqHlPVK8lEGBf2hbFGoYUGIklYxsOQSw9AEXskx8_JbFKjsupw0&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=I3W9NaAFOIxtf4eBe7ylOw&_nc_ss=7b30f&oh=00_AQVrAzLPVKE6zT9mXV9GPrD2coAgYEZcakRc2aWrBhHUCQ&oe=6B2C990E",
+   "paginas": [
+    "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwGm3T8N&_nc_oc=AdpvpY5TbuFX0UKvK6Rw7Kv5y73rI7TuhqbU1QqHlPVK8lEGBf2hbFGoYUGIklYxsOQSw9AEXskx8_JbFKjsupw0&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=I3W9NaAFOIxtf4eBe7ylOw&_nc_ss=7b30f&oh=00_AQVrAzLPVKE6zT9mXV9GPrD2coAgYEZcakRc2aWrBhHUCQ&oe=6B2C990E"
+   ],
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-14-12-2026"
   }
  ],
  "precos_lojas": [
