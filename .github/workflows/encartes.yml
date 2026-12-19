@@ -1,5 +1,6 @@
 # Coletor de encartes São Leopoldo — roda sozinho todo dia.
-# Baixa encartes/promoções/preços (mercados + lojas), arquiva no
+# Baixa encartes/promoções/preços (mercados + lojas) E os arquivos
+# dos encartes (imagens/PDFs) para dentro do site, arquiva no
 # histórico e commita só se algo mudou. Sem a Muse, sem crédito.
 name: Encartes São Leopoldo (coletor diário)
 on:
@@ -22,7 +23,7 @@ jobs:
         run: |
           git config user.name "coletor-encartes"
           git config user.email "actions@github.com"
-          git add encartes-mercados/dados.json encartes-mercados/historico.json encartes-mercados/historico-lojas.json
+          git add encartes-mercados/dados.json encartes-mercados/historico.json encartes-mercados/historico-lojas.json encartes-mercados/arquivos.json encartes-mercados/arquivos
           if git diff --cached --quiet; then
             echo "Nada novo hoje — nenhum commit."
           else

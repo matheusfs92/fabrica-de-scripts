@@ -1,0 +1,675 @@
+{
+ "encartes": [
+  {
+   "tipo": "loja",
+   "nome": "Farmácias São João",
+   "titulo": "Natal de Ofertas + ofertas exclusivas site/app",
+   "validade": "15 a 31/12/2026 (cupom da campanha)",
+   "vigente": true,
+   "fonte_url": "https://www.instagram.com/p/DhD8VijmKls/",
+   "id": "farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site/arquivo-01-98dcad8a.jpg",
+     "tipo": "jpg",
+     "bytes": 47022,
+     "sha256": "98dcad8a70fdc8255dac8c3442e7633c3e98520fab2f000cff3cd22b26f83fa8",
+     "url_original": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/958367828_18511753060107372_7014233574543864844_n.jpg?stp=c216.0.648.648a_dst-jpg_e35_s640x640_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fCyeLldBxlkQ7kNvwG_41z7&_nc_oc=Adr9DLDxSsNxX6pkYdhh9l__YpRBHc4vtzpsXDt0rC9U7gwJnqzyz44D3nQE4QQ9aJkF_3W2CI99f9CKNnQgzbrp&_nc_zt=23&_nc_ht=scontent-lax3-1.cdninstagram.com&_nc_gid=EXVoN5mpVU_lH-XCm6lSKA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUdZNCr-UPuX5eZVNUMf8jZLRKJ2-6BYbHGf9tpKktFBA&oe=6B2C13A6",
+     "url_final": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/958367828_18511753060107372_7014233574543864844_n.jpg?stp=c216.0.648.648a_dst-jpg_e35_s640x640_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fCyeLldBxlkQ7kNvwG_41z7&_nc_oc=Adr9DLDxSsNxX6pkYdhh9l__YpRBHc4vtzpsXDt0rC9U7gwJnqzyz44D3nQE4QQ9aJkF_3W2CI99f9CKNnQgzbrp&_nc_zt=23&_nc_ht=scontent-lax3-1.cdninstagram.com&_nc_gid=EXVoN5mpVU_lH-XCm6lSKA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUdZNCr-UPuX5eZVNUMf8jZLRKJ2-6BYbHGf9tpKktFBA&oe=6B2C13A6",
+     "baixado_em": "2026-12-19T07:15:40.731980+00:00"
+    }
+   ],
+   "total_bytes": 47022,
+   "conferido_em": "2026-12-19T07:15:40.732080+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Lojas Colombo",
+   "titulo": "Natal Colombo — amigo secreto",
+   "validade": "01 a 31/12/2026",
+   "vigente": true,
+   "fonte_url": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4",
+   "id": "lojas-colombo-natal-colombo-amigo-secreto",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/arquivo-01-7eefa30d.png",
+     "tipo": "png",
+     "bytes": 7108,
+     "sha256": "7eefa30d4a7859ac4d3dd9a387236e13dbc43782c4c85ca727fdbf92721134af",
+     "url_original": "https://images.colombo.com.br/selo-sobreposto-produto/6511/selo_oferta_destaque.png?ims=50x50",
+     "url_final": "https://images.colombo.com.br/selo-sobreposto-produto/6511/selo_oferta_destaque.png?ims=50x50",
+     "baixado_em": "2026-12-19T07:12:45.537434+00:00"
+    }
+   ],
+   "total_bytes": 7108,
+   "conferido_em": "2026-12-19T07:15:33.472898+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Lojas Lebes",
+   "titulo": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
+   "validade": "01 a 31/12/2026",
+   "vigente": true,
+   "fonte_url": "https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/",
+   "id": "lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-01-4f358b36.webp",
+     "tipo": "webp",
+     "bytes": 290470,
+     "sha256": "4f358b369bb6ab46ff4e877b490cbd51c2070711435ada62e8d6e2e9c2cac846",
+     "url_original": "https://na.leafletscdn.com/thumbor/Glo-bit0pZixX4ZmNlYxbWfrIB0=/0x0/filters:format(webp):quality(65)/com.br/data/229/485775/0.jpg?t=1796159120",
+     "url_final": "https://na.leafletscdn.com/thumbor/Glo-bit0pZixX4ZmNlYxbWfrIB0=/0x0/filters:format(webp):quality(65)/com.br/data/229/485775/0.jpg?t=1796159120",
+     "baixado_em": "2026-12-19T07:12:38.790380+00:00"
+    }
+   ],
+   "total_bytes": 290470,
+   "conferido_em": "2026-12-19T07:15:29.952107+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Lojas Quero-Quero",
+   "titulo": "Folheto de Natal + Grande Feira de Natal",
+   "validade": "folheto 01 a 31/12/2026 · feira prorrogada até 19/12/2026",
+   "vigente": true,
+   "fonte_url": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
+   "id": "lojas-quero-quero-folheto-de-natal-grande-feira-de-natal",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-quero-quero-folheto-de-natal-grande-feira-de-natal/arquivo-01-a798126b.webp",
+     "tipo": "webp",
+     "bytes": 193564,
+     "sha256": "a798126b67f5a456985beedbbaaa3dda962d961cdc560bbe27fc1476c42f7abd",
+     "url_original": "https://na.leafletscdn.com/thumbor/GXhtGTdpGMG1xoxXjlHMpp6K8v0=/0x0/filters:format(webp):quality(65)/com.br/data/157/485508/0.jpg?t=1796053444",
+     "url_final": "https://na.leafletscdn.com/thumbor/GXhtGTdpGMG1xoxXjlHMpp6K8v0=/0x0/filters:format(webp):quality(65)/com.br/data/157/485508/0.jpg?t=1796053444",
+     "baixado_em": "2026-12-19T07:12:41.900244+00:00"
+    }
+   ],
+   "total_bytes": 193564,
+   "conferido_em": "2026-12-19T07:15:30.415676+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Lojas Renner",
+   "titulo": "Ofertas de moda no site oficial",
+   "validade": "conferir no site",
+   "vigente": true,
+   "fonte_url": "https://www.lojasrenner.com.br/",
+   "id": "lojas-renner-ofertas-de-moda-no-site-oficial",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-01-7c39eb24.jpg",
+     "tipo": "jpg",
+     "bytes": 81834,
+     "sha256": "7c39eb2478c3875ce29fed112e74b13e1c8c917c31bdf693685b03fa124ed99e",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/261203_HOME_FININHO_BAIXEOAPP_DESK.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/261203_HOME_FININHO_BAIXEOAPP_DESK.jpg",
+     "baixado_em": "2026-12-19T07:12:50.689747+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-02-4429167b.jpg",
+     "tipo": "jpg",
+     "bytes": 86424,
+     "sha256": "4429167beac366a186c6c076a243600514c60427f046025d0b63655c733850b6",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/261203_HOME_FININHO_BAIXEOAPP_MOB.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/261203_HOME_FININHO_BAIXEOAPP_MOB.jpg",
+     "baixado_em": "2026-12-19T07:12:51.429723+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-03-d5d3913a.jpg",
+     "tipo": "jpg",
+     "bytes": 8078,
+     "sha256": "d5d3913a34fcc9de3acf35135e21d2b70c83dc6882fb5f1d30c6a32e9c0637c6",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/260429_HOME_STORIES_ALAMEDA_NEWBALANCE.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/260429_HOME_STORIES_ALAMEDA_NEWBALANCE.jpg",
+     "baixado_em": "2026-12-19T07:12:52.316734+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-04-256920dd.jpg",
+     "tipo": "jpg",
+     "bytes": 12942,
+     "sha256": "256920dd7f48c59e646259835daa3bdcc48241f9adcc4f341b659d04065d6706",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/MARCA_WELLA_DESK.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/MARCA_WELLA_DESK.jpg",
+     "baixado_em": "2026-12-19T07:12:52.825531+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-05-6f50d87e.jpg",
+     "tipo": "jpg",
+     "bytes": 9165,
+     "sha256": "6f50d87e3cfbfded8ac4fe423bae54e3db8d7b9fbf57bb14a16b6ad5822bff2d",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/MARCA_MIZUNO_DESK.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/MARCA_MIZUNO_DESK.jpg",
+     "baixado_em": "2026-12-19T07:12:53.549638+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-06-8a2d6471.jpg",
+     "tipo": "jpg",
+     "bytes": 6400,
+     "sha256": "8a2d6471966fd58f9676f3d5c2915d8289f0cdcdd36bc608ae357b246024da61",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/HOME_STORIESALAMEDA_MAC.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/HOME_STORIESALAMEDA_MAC.jpg",
+     "baixado_em": "2026-12-19T07:12:54.125237+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-07-bb5de387.jpg",
+     "tipo": "jpg",
+     "bytes": 11202,
+     "sha256": "bb5de387b101df5f72af3c97fbe0522017a16a6424ca2f1125f6d64d2f469418",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/STORIESALAMEDA_OLK_RESP.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/STORIESALAMEDA_OLK_RESP.jpg",
+     "baixado_em": "2026-12-19T07:12:55.024368+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-08-b8b1b80e.jpg",
+     "tipo": "jpg",
+     "bytes": 4029,
+     "sha256": "b8b1b80e64e074c5fd8cdc757d0a48e11fdd96a9dcc2810d9c43b50747b62eec",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/260611_HOME_STORIES3P_LOREAL.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/260611_HOME_STORIES3P_LOREAL.jpg",
+     "baixado_em": "2026-12-19T07:12:55.781817+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-09-b5503dcf.jpg",
+     "tipo": "jpg",
+     "bytes": 4465,
+     "sha256": "b5503dcfa0603e3710ed0c8f2d3a9f0ec6effce5dddb62ce67b41bf967e19dad",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/260611_HOME_STORIES3P_CONVERSE.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/260611_HOME_STORIES3P_CONVERSE.jpg",
+     "baixado_em": "2026-12-19T07:12:56.376593+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-10-00efd2df.jpg",
+     "tipo": "jpg",
+     "bytes": 7348,
+     "sha256": "00efd2df0dc315ff072451e9e02e30278c3ef85187274f929c188a34566e146b",
+     "url_original": "https://img.lojasrenner.com.br/banner/01-home/261124_STORIES_JBL.jpg",
+     "url_final": "https://img.lojasrenner.com.br/banner/01-home/261124_STORIES_JBL.jpg",
+     "baixado_em": "2026-12-19T07:12:56.915189+00:00"
+    }
+   ],
+   "total_bytes": 231887,
+   "conferido_em": "2026-12-19T07:15:36.725748+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Magazine Luiza",
+   "titulo": "Achadinhos da Lu — Natal",
+   "validade": "anunciado em dezembro/2026, conferir na loja",
+   "vigente": true,
+   "fonte_url": "https://www.facebook.com/reel/2605712276608776/",
+   "id": "magazine-luiza-achadinhos-da-lu-natal",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/magazine-luiza-achadinhos-da-lu-natal/arquivo-01-e28a6105.jpg",
+     "tipo": "jpg",
+     "bytes": 427746,
+     "sha256": "e28a61050a501e5faeeb7e4fdc5130955f99b9c0c2b957a0382d5ccd2bc663fc",
+     "url_original": "https://scontent-dfw5-1.xx.fbcdn.net/v/t15.5256-10/896799170_2605712309942106_7492340893791911869_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=596eb7&_nc_ohc=KdivO8Xr9eoQ7kNvwG-Pfm6&_nc_oc=AdqXMHxpFfJpCa1XVpapvPuGzkPB4aboiz-ALrZ5H6ERenhun7gooKJuTBU3TUAw5c84JPmKR3Hn9iFuFAjPL5dl&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=KlkxgmzUZ49hBGfG9zO3hg&_nc_ss=7b30f&oh=00_AQW31Gjokxkq-oNI2g-3DoShZ6TVDv_veoXvopzh9JefeQ&oe=6B2BE9A7",
+     "url_final": "https://scontent-dfw5-1.xx.fbcdn.net/v/t15.5256-10/896799170_2605712309942106_7492340893791911869_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=596eb7&_nc_ohc=KdivO8Xr9eoQ7kNvwG-Pfm6&_nc_oc=AdqXMHxpFfJpCa1XVpapvPuGzkPB4aboiz-ALrZ5H6ERenhun7gooKJuTBU3TUAw5c84JPmKR3Hn9iFuFAjPL5dl&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=KlkxgmzUZ49hBGfG9zO3hg&_nc_ss=7b30f&oh=00_AQW31Gjokxkq-oNI2g-3DoShZ6TVDv_veoXvopzh9JefeQ&oe=6B2BE9A7",
+     "baixado_em": "2026-12-19T07:15:35.492152+00:00"
+    }
+   ],
+   "total_bytes": 427746,
+   "conferido_em": "2026-12-19T07:15:35.492214+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Panvel Farmácias",
+   "titulo": "Natal Panvel — ofertas no site",
+   "validade": "conferir no site",
+   "vigente": true,
+   "fonte_url": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml",
+   "id": "panvel-farmacias-natal-panvel-ofertas-no-site",
+   "arquivos": [],
+   "total_bytes": 0,
+   "conferido_em": "2026-12-19T07:15:39.207468+00:00",
+   "status": "não deu para baixar — só o link da fonte"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Tumelero",
+   "titulo": "Temporada de Fim de Ano + Quinzena Renova Tudo",
+   "validade": "até 25/12/2026 · quinzena até 27/12/2026",
+   "vigente": true,
+   "fonte_url": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
+   "id": "tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo/arquivo-01-532475f1.jpg",
+     "tipo": "jpg",
+     "bytes": 44648,
+     "sha256": "532475f14448f85192615e54b74d0cd509e7602a35f901e5483afdfcb7287043",
+     "url_original": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958141645_18650228047025432_3817581841758714934_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=vY2CuL_QBh8Q7kNvwHKO9Tl&_nc_oc=AdqDBeJHpDNOtW-EkM_0qYPQXIFQAq64GVor1q5xxUMwf4n3JEyk5sVayNih0v6Ekr3aC3gnBnmc84GXAWzs982G&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=lyDTuh4oNhmAh-LwCWv3Ew&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWOF4Tde7aQ6Gol7Hs6X9vaQvVji9XEcA1Y6LPXjepjjA&oe=6B2BF0B9",
+     "url_final": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958141645_18650228047025432_3817581841758714934_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=vY2CuL_QBh8Q7kNvwHKO9Tl&_nc_oc=AdqDBeJHpDNOtW-EkM_0qYPQXIFQAq64GVor1q5xxUMwf4n3JEyk5sVayNih0v6Ekr3aC3gnBnmc84GXAWzs982G&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=lyDTuh4oNhmAh-LwCWv3Ew&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWOF4Tde7aQ6Gol7Hs6X9vaQvVji9XEcA1Y6LPXjepjjA&oe=6B2BF0B9",
+     "baixado_em": "2026-12-19T07:15:38.414964+00:00"
+    }
+   ],
+   "total_bytes": 44648,
+   "conferido_em": "2026-12-19T07:15:38.415015+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "loja",
+   "nome": "Agafarma São Miguel",
+   "titulo": "Promoções nas redes da loja",
+   "validade": "sem encarte vigente confirmado em 19/12/2026",
+   "vigente": false,
+   "fonte_url": "https://www.instagram.com/reel/DgAMfejEsrB/",
+   "id": "agafarma-sao-miguel-promocoes-nas-redes-da-loja",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/agafarma-sao-miguel-promocoes-nas-redes-da-loja/arquivo-01-abdd6277.jpg",
+     "tipo": "jpg",
+     "bytes": 70946,
+     "sha256": "abdd6277d7977209000ffc6b535f4d8afda19cca6e3c817e9cd7de77b42751a2",
+     "url_original": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/918032885_18132506519485327_1216513595979478628_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=oM1UrIPCNnMQ7kNvwHYixNS&_nc_oc=AdrwRm9Nn8K0fE-UXT5r6nP2Y5M3x2i-DAVMga8w_KE9hWkHAeRu0vqNxJiVsZ6D4JE0Z42u7G2pBRMmtXtwEvw0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=VDpT4ZkRkVxkcGvJKFNydw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVP3QG-2l3gq73AnWVwY_E-1gZhl-x1hTGDJzcNSqz-DA&oe=6B2BE97A",
+     "url_final": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/918032885_18132506519485327_1216513595979478628_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=oM1UrIPCNnMQ7kNvwHYixNS&_nc_oc=AdrwRm9Nn8K0fE-UXT5r6nP2Y5M3x2i-DAVMga8w_KE9hWkHAeRu0vqNxJiVsZ6D4JE0Z42u7G2pBRMmtXtwEvw0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=VDpT4ZkRkVxkcGvJKFNydw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVP3QG-2l3gq73AnWVwY_E-1gZhl-x1hTGDJzcNSqz-DA&oe=6B2BE97A",
+     "baixado_em": "2026-12-19T07:15:42.346071+00:00"
+    }
+   ],
+   "total_bytes": 70946,
+   "conferido_em": "2026-12-19T07:15:42.346129+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Cooperado | OCERGS 10 a 19/12",
+   "validade": "10/12/2026 a 20/12/2026",
+   "vigente": true,
+   "fonte_url": "https://e.issuu.com/embed.html?d=macromix_cooperado_ocergs_10_a_19_dez&u=macromix",
+   "id": "macromix-cooperado-ocergs-10-a-19-12-10-12-2026",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-cooperado-ocergs-10-a-19-12-10-12-2026/capa-ee631852.png",
+     "tipo": "png",
+     "bytes": 2326839,
+     "sha256": "ee6318522259c32fa74be3ad6d871821b4c9f8e5486ef2962f7feeb86cc5a418",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2378_cluster_1_pagina_1_a252f8ebf6.png",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2378_cluster_1_pagina_1_a252f8ebf6.png",
+     "baixado_em": "2026-12-19T07:12:13.877215+00:00"
+    }
+   ],
+   "total_bytes": 2326839,
+   "conferido_em": "2026-12-19T07:15:03.365098+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Fim de Semana Natal | O melhor mix pra celebrar | 18 a 19/12",
+   "validade": "18/12/2026 a 20/12/2026",
+   "vigente": true,
+   "fonte_url": "https://e.issuu.com/embed.html?d=vale_a_pena_vir_no_f_ndi_natal_macromix_18_a_19_de&u=macromix",
+   "id": "macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a/capa-fef08a78.png",
+     "tipo": "png",
+     "bytes": 1257357,
+     "sha256": "fef08a781f46c653331d0db2c83f8d7ce69a6fee2cbefa3cf7f62588f8b15b35",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vale_a_Pena_Vir_no_Findi_Natal_Macromix_18_a_19_dez_2f86967e43.png",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vale_a_Pena_Vir_no_Findi_Natal_Macromix_18_a_19_dez_2f86967e43.png",
+     "baixado_em": "2026-12-19T07:12:16.741065+00:00"
+    }
+   ],
+   "total_bytes": 1257357,
+   "conferido_em": "2026-12-19T07:15:03.852531+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Macromix | Vem Fazer Negócio | 21/12",
+   "validade": "21/12/2026 a 22/12/2026",
+   "vigente": true,
+   "fonte_url": "https://e.issuu.com/embed.html?d=vem_fazer_neg_cio_macromix_21_dez&u=macromix",
+   "id": "macromix-macromix-vem-fazer-negocio-21-12-21-12-2026",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-fazer-negocio-21-12-21-12-2026/capa-73ef1480.jpg",
+     "tipo": "jpg",
+     "bytes": 903598,
+     "sha256": "73ef14807ec6c6edd0ef6768050011ac74dffa006ee5f400b219f0c58c2508cc",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vem_Fazer_Negocio_Macromix_21_dez_page_0001_640fdedc51.jpg",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vem_Fazer_Negocio_Macromix_21_dez_page_0001_640fdedc51.jpg",
+     "baixado_em": "2026-12-19T07:12:22.490555+00:00"
+    }
+   ],
+   "total_bytes": 903598,
+   "conferido_em": "2026-12-19T07:15:05.725902+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Macromix | Vem Que Tem Natal Macromix 17 a 23/12",
+   "validade": "17/12/2026 a 24/12/2026",
+   "vigente": true,
+   "fonte_url": "https://e.issuu.com/embed.html?d=ofertas_semanais_macromix_natal_5_ed_17_a_23_dez&u=macromix",
+   "id": "macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/capa-060a6140.png",
+     "tipo": "png",
+     "bytes": 1692938,
+     "sha256": "060a61406708abc4b6d8c34a555dbcd5316d1f792424054b11c7013c1dc247da",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Ofertas_Semanais_Macromix_Natal_5_ed_17_a_23_dez_pagina_1_1c65546c21.png",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Ofertas_Semanais_Macromix_Natal_5_ed_17_a_23_dez_pagina_1_1c65546c21.png",
+     "baixado_em": "2026-12-19T07:12:29.244938+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-02-706d1c6e.jpg",
+     "tipo": "jpg",
+     "bytes": 778406,
+     "sha256": "706d1c6e1bad47ae1a4f8c7859aa6be78000e886dec678ef767a67067b49edca",
+     "url_original": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_2.jpg",
+     "url_final": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_2.jpg",
+     "baixado_em": "2026-12-19T07:15:14.018363+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-03-a26d62d6.jpg",
+     "tipo": "jpg",
+     "bytes": 663198,
+     "sha256": "a26d62d69ba66cb5d38c7487d23121a853201b26ea183bb13ef8f2eb55a7b69b",
+     "url_original": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_3.jpg",
+     "url_final": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_3.jpg",
+     "baixado_em": "2026-12-19T07:15:15.065851+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-04-02b18580.jpg",
+     "tipo": "jpg",
+     "bytes": 654651,
+     "sha256": "02b1858033b8ebb2883b0fc93ab884a1f230155e0f3d1499571e3f16e7d2d4d4",
+     "url_original": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_4.jpg",
+     "url_final": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_4.jpg",
+     "baixado_em": "2026-12-19T07:15:15.860169+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-05-360f616d.jpg",
+     "tipo": "jpg",
+     "bytes": 638799,
+     "sha256": "360f616d294bdd41fe03fc88fd868d4f464b5c98fd87c5dda340ee1c3bc13ebe",
+     "url_original": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_5.jpg",
+     "url_final": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_5.jpg",
+     "baixado_em": "2026-12-19T07:15:16.919524+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-06-f6fb5f5a.jpg",
+     "tipo": "jpg",
+     "bytes": 643279,
+     "sha256": "f6fb5f5a1775136a8f451980017362b66dd5f2bb3621aabb9c6eec9938dab659",
+     "url_original": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_6.jpg",
+     "url_final": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_6.jpg",
+     "baixado_em": "2026-12-19T07:15:17.675555+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-07-cceaf416.jpg",
+     "tipo": "jpg",
+     "bytes": 645956,
+     "sha256": "cceaf4161df80da6ff60de8adee6a66f9f867a097a1f6bdf74d449c570d620c4",
+     "url_original": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_7.jpg",
+     "url_final": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_7.jpg",
+     "baixado_em": "2026-12-19T07:15:18.448178+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-08-3358b8ac.jpg",
+     "tipo": "jpg",
+     "bytes": 811059,
+     "sha256": "3358b8ac1850260ddbd7a38b5d1dbd1c95f7589835aee4427a4523ee39e7db21",
+     "url_original": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_8.jpg",
+     "url_final": "https://image.isu.pub/261216122617-bc1285c60d1a8c60880dc8f68d880556/jpg/page_8.jpg",
+     "baixado_em": "2026-12-19T07:15:19.552769+00:00"
+    }
+   ],
+   "total_bytes": 6528286,
+   "conferido_em": "2026-12-19T07:15:19.552832+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Natal Macromix | Especial Presentes | 14 a 23/12",
+   "validade": "14/12/2026 a 24/12/2026",
+   "vigente": true,
+   "fonte_url": "https://e.issuu.com/embed.html?d=especial_presentes_de_natal_14_a_23_dez&u=macromix",
+   "id": "macromix-natal-macromix-especial-presentes-14-a-23-12-14-12",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/capa-14267c6a.png",
+     "tipo": "png",
+     "bytes": 2281283,
+     "sha256": "14267c6a666b834d4324155bb13ff1a05a1fa408038f824b2a16fca5fe188d93",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Especial_Presentes_de_Natal_Macromix_14_a_23_dez_pagina_1_da7b0e8248.png",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Especial_Presentes_de_Natal_Macromix_14_a_23_dez_pagina_1_da7b0e8248.png",
+     "baixado_em": "2026-12-19T07:12:25.852339+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-02-6e2d51a0.jpg",
+     "tipo": "jpg",
+     "bytes": 597986,
+     "sha256": "6e2d51a049230c7afc3e7c50adff7d3463c2684dc29f8a451eb5d4e341c16da7",
+     "url_original": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_2.jpg",
+     "url_final": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_2.jpg",
+     "baixado_em": "2026-12-19T07:15:07.111352+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-03-70267620.jpg",
+     "tipo": "jpg",
+     "bytes": 607265,
+     "sha256": "702676209ea91a3f5d3218a58b5045e5e1c84f76169f99c56f62c5702ad0b254",
+     "url_original": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_3.jpg",
+     "url_final": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_3.jpg",
+     "baixado_em": "2026-12-19T07:15:08.230944+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-04-74000129.jpg",
+     "tipo": "jpg",
+     "bytes": 455158,
+     "sha256": "74000129c4a56ee8af67fbc6086fc61432251a30b76be8250390e7b16a9910ca",
+     "url_original": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_4.jpg",
+     "url_final": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_4.jpg",
+     "baixado_em": "2026-12-19T07:15:09.758348+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-05-2055cb85.jpg",
+     "tipo": "jpg",
+     "bytes": 393835,
+     "sha256": "2055cb85847a6b7b73bc70a07265e51825a90cf54365a7f5815481896de88dc8",
+     "url_original": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_5.jpg",
+     "url_final": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_5.jpg",
+     "baixado_em": "2026-12-19T07:15:10.422387+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-06-a13f9700.jpg",
+     "tipo": "jpg",
+     "bytes": 458154,
+     "sha256": "a13f9700aede25e9bafb0dc13967c5df9d1d5acdb4a28b783f7dbf05201c6a0e",
+     "url_original": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_6.jpg",
+     "url_final": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_6.jpg",
+     "baixado_em": "2026-12-19T07:15:11.067656+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-07-389513d6.jpg",
+     "tipo": "jpg",
+     "bytes": 617023,
+     "sha256": "389513d64a14a6a0e4c01f71e80edac28169ca56eff7173a7ebde4de8288676d",
+     "url_original": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_7.jpg",
+     "url_final": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_7.jpg",
+     "baixado_em": "2026-12-19T07:15:11.924266+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-08-b8ddc179.jpg",
+     "tipo": "jpg",
+     "bytes": 400069,
+     "sha256": "b8ddc179624ff98f27b3a2cb692ce44cd4292d968b4796d956189f37b0915ff2",
+     "url_original": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_8.jpg",
+     "url_final": "https://image.isu.pub/261214194724-baa968d1e2e27f4a09f45ac42c31a2f1/jpg/page_8.jpg",
+     "baixado_em": "2026-12-19T07:15:12.555884+00:00"
+    }
+   ],
+   "total_bytes": 5810773,
+   "conferido_em": "2026-12-19T07:15:12.555946+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Verão Macromix | Cooperado | 14 a 19/12",
+   "validade": "14/12/2026 a 20/12/2026",
+   "vigente": true,
+   "fonte_url": "https://e.issuu.com/embed.html?d=cooperado_ver_o_14_a_19_dez&u=macromix",
+   "id": "macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/capa-734a7617.png",
+     "tipo": "png",
+     "bytes": 2073069,
+     "sha256": "734a7617969191b2235be086844d83d76140e04a6b161e2f73c9f570e1b7b728",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Macromix_Cooperado_Verao_14_a_19_dez_pagina_1_07fc2cc455.png",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Macromix_Cooperado_Verao_14_a_19_dez_pagina_1_07fc2cc455.png",
+     "baixado_em": "2026-12-19T07:12:20.053761+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/pagina-02-b31be42b.jpg",
+     "tipo": "jpg",
+     "bytes": 660932,
+     "sha256": "b31be42b06d4f9a307b49cc12a96ecfc1d7b39398884f13033758be920b900c7",
+     "url_original": "https://image.isu.pub/261214123544-33bea27c35498358cba81bbb6942accc/jpg/page_2.jpg",
+     "url_final": "https://image.isu.pub/261214123544-33bea27c35498358cba81bbb6942accc/jpg/page_2.jpg",
+     "baixado_em": "2026-12-19T07:15:05.270981+00:00"
+    }
+   ],
+   "total_bytes": 2734001,
+   "conferido_em": "2026-12-19T07:15:05.271058+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Dia do Feirão | Produtos Fresquinhos na Quarta do Feirão Especial Natal  16/12",
+   "validade": "16/12/2026 a 17/12/2026",
+   "vigente": false,
+   "fonte_url": "https://e.issuu.com/embed.html?d=dia_do_feir_o_natal_16_dez&u=macromix",
+   "id": "macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/capa-1d10b669.png",
+     "tipo": "png",
+     "bytes": 5368192,
+     "sha256": "1d10b66966b88472e0cae77b1f61522180d3c1607f7b6af13d15de98fabace37",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Dia_do_Feirao_Natal_Macromix_16_dez_pagina_1_b91ec05c30.png",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Dia_do_Feirao_Natal_Macromix_16_dez_pagina_1_b91ec05c30.png",
+     "baixado_em": "2026-12-19T07:12:33.881161+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/pagina-02-d0d700d4.jpg",
+     "tipo": "jpg",
+     "bytes": 782744,
+     "sha256": "d0d700d4856242b70dde823ecb3a6cc3167f5f52805bfc91e9b440f93cd6f8f3",
+     "url_original": "https://image.isu.pub/261215182502-7ccb170a883024d2427c56fec7339b80/jpg/page_2.jpg",
+     "url_final": "https://image.isu.pub/261215182502-7ccb170a883024d2427c56fec7339b80/jpg/page_2.jpg",
+     "baixado_em": "2026-12-19T07:15:21.114879+00:00"
+    }
+   ],
+   "total_bytes": 6150936,
+   "conferido_em": "2026-12-19T07:15:21.114938+00:00",
+   "status": "salvo neste site"
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Macromix Atacado",
+   "titulo": "Macromix | Vem Que Tem Natal Macromix  10 a 16/12",
+   "validade": "10/12/2026 a 17/12/2026",
+   "vigente": false,
+   "fonte_url": "https://e.issuu.com/embed.html?d=semanal_natal_4_ed_10_a_16_dez&u=macromix",
+   "id": "macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/capa-4963c0b0.png",
+     "tipo": "png",
+     "bytes": 1610889,
+     "sha256": "4963c0b0270d7ef7094ded8f1d97c20310e9b35ee6ff08887731c79a22e2b996",
+     "url_original": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2371_pagina_1_3efd813a33.png",
+     "url_final": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2371_pagina_1_3efd813a33.png",
+     "baixado_em": "2026-12-19T07:12:37.101092+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-02-d996598f.jpg",
+     "tipo": "jpg",
+     "bytes": 776651,
+     "sha256": "d996598fc99f6621d4da017f762f939b76afa6fbdb25aec90390b7fc58cd01a8",
+     "url_original": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_2.jpg",
+     "url_final": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_2.jpg",
+     "baixado_em": "2026-12-19T07:15:22.958477+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-03-8baf1e5d.jpg",
+     "tipo": "jpg",
+     "bytes": 710963,
+     "sha256": "8baf1e5d69eb67aaca20f601f50f120287a139cd4dc12f2c5ac5891cc89d1e96",
+     "url_original": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_3.jpg",
+     "url_final": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_3.jpg",
+     "baixado_em": "2026-12-19T07:15:23.884037+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-04-151ab2f3.jpg",
+     "tipo": "jpg",
+     "bytes": 630744,
+     "sha256": "151ab2f3a1086cff7f8add734a911d70ef44a6f5e503d80c2a33374c6d1407d9",
+     "url_original": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_4.jpg",
+     "url_final": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_4.jpg",
+     "baixado_em": "2026-12-19T07:15:24.745525+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-05-fe0ed89d.jpg",
+     "tipo": "jpg",
+     "bytes": 649875,
+     "sha256": "fe0ed89d9e7b066337907d67324866aa5ef08eae30e154c912fb92642b337200",
+     "url_original": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_5.jpg",
+     "url_final": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_5.jpg",
+     "baixado_em": "2026-12-19T07:15:26.396960+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-06-b6e2e2e3.jpg",
+     "tipo": "jpg",
+     "bytes": 674649,
+     "sha256": "b6e2e2e388eddfcb60297424bc09338967404b398b2f37768fc79a1237dff100",
+     "url_original": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_6.jpg",
+     "url_final": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_6.jpg",
+     "baixado_em": "2026-12-19T07:15:27.301499+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-07-b74b968b.jpg",
+     "tipo": "jpg",
+     "bytes": 669441,
+     "sha256": "b74b968b8a008fc1338dbde7e06745ad4875de1a81334f042d8cba0431fadc03",
+     "url_original": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_7.jpg",
+     "url_final": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_7.jpg",
+     "baixado_em": "2026-12-19T07:15:28.096633+00:00"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-08-89c756c8.jpg",
+     "tipo": "jpg",
+     "bytes": 825440,
+     "sha256": "89c756c85389c8765f3e39d8c6010d706d7ea367ecee9f7ae4890b91933aa08e",
+     "url_original": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_8.jpg",
+     "url_final": "https://image.isu.pub/261209203122-663bb3f9c2307ab3b39439253567a234/jpg/page_8.jpg",
+     "baixado_em": "2026-12-19T07:15:29.363601+00:00"
+    }
+   ],
+   "total_bytes": 6548652,
+   "conferido_em": "2026-12-19T07:15:29.363664+00:00",
+   "status": "salvo neste site"
+  }
+ ],
+ "atualizado_em": "2026-12-19T07:15:42.346171+00:00",
+ "nota": "Encartes guardados DENTRO deste site (pasta arquivos/): imagem/PDF baixado da fonte, conferido pela assinatura do arquivo e com sha256. Abrir aqui não depende do site da loja continuar no ar. HTML de terceiro nunca é guardado. Encarte antigo não é apagado."
+}

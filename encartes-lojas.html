@@ -228,6 +228,18 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 .sem-preco{color:var(--suave);font-size:13.5px;border-top:1px solid var(--linha);padding-top:10px}
 
 .voltar{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:800;position:relative;z-index:1}
+
+/* encartes salvos neste site */
+.salvos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.salvo{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra)}
+.salvo img{width:100%;height:190px;object-fit:cover;object-position:top;display:block;background:var(--fundo2,#eee)}
+.salvo .corpo{padding:14px}.salvo h3{margin:0 0 6px;font-size:16.5px;line-height:1.25}
+.salvo .meta{color:var(--suave);font-size:13.5px;line-height:1.5}
+.salvo .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.salvo .acoes a{flex:1;text-align:center;text-decoration:none;font-weight:900;padding:11px 8px;border-radius:12px;background:var(--verde2);color:#fff}
+.salvo .acoes a.baixar{background:transparent;color:var(--verde2);border:2px solid var(--verde2)}
+.salvo .paginas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.salvo .paginas a{font-size:13px;font-weight:800;text-decoration:none;color:var(--verde2);border:1px solid var(--linha);border-radius:999px;padding:5px 10px}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
@@ -285,6 +297,13 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 </div>
 <div class="lojas" id="grade-lojas"><div class="vazio">Carregando lojas…</div></div>
 <p class="nota" id="nota-lojas" style="margin-top:12px"></p>
+</section>
+
+
+<section id="salvos">
+<div class="cab"><div><h2>💾 Encartes salvos neste site</h2><p>Guardados aqui dentro, no teu site — abre mesmo se o site da loja sair do ar. Cada arquivo é conferido (só imagem/PDF, com impressão digital sha256) e o encarte antigo não é apagado: fica para olhar no futuro e comparar.</p></div></div>
+<div class="salvos" id="grade-salvos"><div class="vazio">Carregando encartes salvos…</div></div>
+<p class="nota" id="nota-salvos" style="margin-top:12px"></p>
 </section>
 
 <section id="evolucao">
@@ -346,6 +365,38 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lojas=[],catLoja='todas';
 const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+/* ===== encartes salvos neste site (arquivos locais) ===== */
+let arquivosSalvos={encartes:[]};
+const salvoPorTitulo=t=>arquivosSalvos.encartes.find(e=>e.titulo===t&&e.arquivos.length);
+const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.length);
+function renderSalvos(tipo){
+  const lista=arquivosSalvos.encartes.filter(e=>e.tipo===tipo);
+  const grade=document.querySelector('#grade-salvos'); if(!grade)return;
+  grade.innerHTML=lista.length?lista.map(e=>{
+    const capa=e.arquivos.find(a=>a.tipo!=='pdf');
+    const mb=(e.total_bytes/1048576).toFixed(1).replace('.',',');
+    return `<article class="salvo">
+     ${capa?`<a href="${esc(capa.arquivo)}" target="_blank" rel="noopener"><img src="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy"></a>`:''}
+     <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
+     <div class="meta">🗓️ ${esc(e.validade)} ${e.vigente?'· ✅ vigente':'· já passou (guardado)'}
+     <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
+     ${e.arquivos[0]?`<br>🔒 sha256 ${esc(e.arquivos[0].sha256.slice(0,12))}…`:''}</div>
+     ${e.arquivos.length?`<div class="acoes"><a href="${esc(e.arquivos[0].arquivo)}" target="_blank" rel="noopener">Abrir aqui →</a>
+     <a class="baixar" href="${esc(e.arquivos[0].arquivo)}" download>⬇️ Baixar</a></div>
+     ${e.arquivos.length>1?`<div class="paginas">${e.arquivos.map((a,i)=>`<a href="${esc(a.arquivo)}" target="_blank" rel="noopener">${a.tipo==='pdf'?'PDF':'pág. '+(i+1)}</a>`).join('')}</div>`:''}`
+     :`<div class="meta" style="margin-top:10px">⚠️ A fonte bloqueou o download por enquanto — <a href="${esc(e.fonte_url)}" target="_blank" rel="noopener">ver na fonte ↗</a>. O script tenta de novo todo dia.</div>`}
+     </div></article>`}).join('')
+   :'<div class="vazio">Nenhum encarte salvo ainda.</div>';
+  const nota=document.querySelector('#nota-salvos');
+  if(nota)nota.textContent='🤖⚙️ Um script baixa os encartes todo dia (GitHub Actions, sem depender da Muse), confere cada arquivo e guarda aqui. Fonte original de cada um fica registrada no índice arquivos.json.';
+}
+async function carregarSalvos(tipo){
+  try{arquivosSalvos=await fetch('encartes-mercados/arquivos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  catch(e){arquivosSalvos={encartes:[]}}
+  renderSalvos(tipo);
+}
+
 function produtosHtml(l){
   if(!l.produtos||!l.produtos.length)return '<p class="sem-preco">Sem produto com preço confirmado na fonte por enquanto — abre o encarte para ver as ofertas.</p>';
   return '<div class="produtos-loja">'+l.produtos.map(pr=>`
@@ -387,7 +438,7 @@ function renderLojas(){
     <p class="obs">${esc(l.obs)}</p>
     ${l.promocao?`<div class="promo-loja">🎟️ ${esc(l.promocao)}</div>`:''}
     ${produtosHtml(l)}
-    <div class="links"><a class="ver-encarte" href="${esc(l.link)}" target="_blank" rel="noopener">Folhear encarte ↗</a>
+    <div class="links">${(()=>{const s=salvoPorNome(l.nome);return s?`<a class="ver-encarte" href="${esc(s.arquivos[0].arquivo)}" target="_blank" rel="noopener">💾 Abrir salvo neste site →</a>`:`<a class="ver-encarte" href="${esc(l.link)}" target="_blank" rel="noopener">Folhear encarte ↗</a>`})()}
     <a class="ver-fonte" href="${esc(l.fonte_oficial)}" target="_blank" rel="noopener">Fonte oficial ↗</a></div>
     </div>
    </article>`}).join(''):'<div class="vazio">Nenhuma loja nessa categoria ainda.</div>';
@@ -401,6 +452,7 @@ async function carregarLojas(){
     $('#n-conferido').textContent=(d.atualizado_em||'').split('-').reverse().join('/');
     $('#nota-lojas').textContent='🤖+⚙️ '+(d.como_e_feito||'')+' Conferido em '+(d.atualizado_em||'').split('-').reverse().join('/')+'.';
   }catch(e){lojas=[];$('#grade-lojas').innerHTML='<div class="vazio">Não consegui carregar as lojas agora. Tenta de novo em instantes.</div>';return}
+  await carregarSalvos('loja');
   renderPromos();renderLojas();
 }
 document.querySelectorAll('#chips-lojas .chip').forEach(c=>c.addEventListener('click',()=>{

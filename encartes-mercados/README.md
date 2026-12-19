@@ -73,3 +73,30 @@ Encarte de rede pode variar por loja — confirmar antes de ir.
   e históricos guardados (`historico.json` + `historico-lojas.json`),
   com filtro Tudo/Mercados/Lojas/Encartes/Histórico, sem acento e
   do menor preço para o maior. A página de mercados liga para ela.
+
+## Encartes salvos DENTRO do site (arquivos locais)
+
+Pedido do Matheus (19/12/2026): encarte guardado no site dele, seguro,
+não só link para o site da loja. O `coletor.py` baixa as imagens/PDFs
+de cada encarte para `arquivos/<encarte>/` e grava o índice em
+`arquivos.json`; as páginas mostram a seção **💾 Encartes salvos neste
+site** e o cartão do encarte abre o arquivo local.
+
+- Macromix: capa do CMS + todas as páginas do folheto no Issuu
+  (`image.isu.pub/.../page_N.jpg`, número de páginas da página pública
+  do documento).
+- Lojas: imagem de campanha/og:image e PDF de encarte achados na
+  página da loja. PDF de termos/privacidade não entra.
+- Segurança: só HTTPS público, só imagem (PNG/JPG/WEBP/GIF) ou PDF
+  conferidos pela assinatura do arquivo, até 12 MB por arquivo,
+  sha256 de cada um no índice. HTML/JS de terceiro nunca é guardado
+  nem servido. Nome do arquivo leva o começo do sha256, então
+  conteúdo novo nunca sobrescreve o guardado.
+- Histórico: encarte antigo continua guardado mesmo depois de vencer
+  ou sair da lista — é para olhar no futuro e comparar. Nada é apagado.
+- Independente da Muse: o workflow `.github/workflows/encartes.yml`
+  roda o coletor todo dia às 09:00 (São Leopoldo), baixa o que houver
+  de novo e commita arquivos + índice só se algo mudou.
+- Limite honesto: se a fonte bloquear o robô (ex.: Panvel, HTTP 403),
+  o encarte fica marcado "não deu para baixar" com o link da fonte e
+  o script tenta de novo na próxima rodada.

@@ -203,6 +203,18 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
  form.grade button{grid-column:auto}
 }
 @media(max-width:480px){.topo .btn-topo.sites{display:none}form.grade{grid-template-columns:1fr 1fr}form.grade input:first-child{grid-column:1/-1}.stats{gap:7px}.stat{padding:9px 6px}.stat b{font-size:19px}}
+
+/* encartes salvos neste site */
+.salvos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.salvo{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra)}
+.salvo img{width:100%;height:190px;object-fit:cover;object-position:top;display:block;background:var(--fundo2,#eee)}
+.salvo .corpo{padding:14px}.salvo h3{margin:0 0 6px;font-size:16.5px;line-height:1.25}
+.salvo .meta{color:var(--suave);font-size:13.5px;line-height:1.5}
+.salvo .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.salvo .acoes a{flex:1;text-align:center;text-decoration:none;font-weight:900;padding:11px 8px;border-radius:12px;background:var(--verde2);color:#fff}
+.salvo .acoes a.baixar{background:transparent;color:var(--verde2);border:2px solid var(--verde2)}
+.salvo .paginas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.salvo .paginas a{font-size:13px;font-weight:800;text-decoration:none;color:var(--verde2);border:1px solid var(--linha);border-radius:999px;padding:5px 10px}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
@@ -235,6 +247,13 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 <div class="cab"><div><h2>📄 Encartes da semana</h2><p>Macromix Atacado — lojas Centro, Padre Reus e Scharlau. Toca para folhear completo.</p></div>
 <a class="ver" href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Site oficial ↗</a></div>
 <div class="trilho" id="trilho-encartes"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
+</section>
+
+
+<section id="salvos">
+<div class="cab"><div><h2>💾 Encartes salvos neste site</h2><p>Guardados aqui dentro, no teu site — abre mesmo se o site da loja sair do ar. Cada arquivo é conferido (só imagem/PDF, com impressão digital sha256) e o encarte antigo não é apagado: fica para olhar no futuro e comparar.</p></div></div>
+<div class="salvos" id="grade-salvos"><div class="vazio">Carregando encartes salvos…</div></div>
+<p class="nota" id="nota-salvos" style="margin-top:12px"></p>
 </section>
 
 <section id="lojas-chamada">
@@ -345,7 +364,7 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 
 <section>
 <div class="aviso"><b>⚠️ Antes de ir:</b> preço de loja online pode ser diferente do preço na loja física, e oferta de encarte vale enquanto durar o estoque. Confere a validade no encarte e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
-<p class="nota" style="margin-top:14px">Esta página se atualiza sozinha: um script busca os encartes no site oficial do Macromix e os preços publicados, e grava os dados que a página lê. Preço que está só dentro da imagem do encarte não vira número automático — por isso cada encarte mostra a capa e o link completo, e preço só entra na tabela com fonte publicada ou conferida.</p>
+<p class="nota" style="margin-top:14px">Esta página se atualiza sozinha: um script busca os encartes no site oficial do Macromix e os preços publicados, e grava os dados que a página lê. Os encartes ficam salvos neste site (seção 💾), página a página, para abrir aqui e olhar no futuro. Preço que está só dentro da imagem do encarte não vira número automático — e preço só entra na tabela com fonte publicada ou conferida.</p>
 </section>
 </main>
 
@@ -457,14 +476,17 @@ async function carregar(){
     const encartes=[...(dados.encartes||[])].sort((a,b)=>(b.vigente-a.vigente));
     $('#n-encartes').textContent=encartes.filter(e=>e.vigente).length;
     $('#n-atualizado').textContent=new Date(dados.atualizado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+    await carregarSalvos('mercado');
     $('#trilho-encartes').innerHTML=encartes.map(e=>{
       const [classe,rotulo]=estadoEncarte(e);
-      return `<a class="encarte" href="${esc(e.link)}" target="_blank" rel="noopener">
-       <div class="capa">${e.capa?`<img src="${esc(e.capa)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy">`:''}
+      const salvo=salvoPorTitulo(e.titulo);
+      const capaLocal=salvo&&salvo.arquivos.find(a=>a.tipo!=='pdf');
+      return `<a class="encarte" href="${esc(salvo?salvo.arquivos[0].arquivo:e.link)}" target="_blank" rel="noopener">
+       <div class="capa">${(capaLocal||e.capa)?`<img src="${esc(capaLocal?capaLocal.arquivo:e.capa)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy">`:''}
        <span class="estado ${classe}">${rotulo}</span></div>
        <div class="corpo"><h3>${esc(e.titulo)}</h3>
        <div class="validade">${esc(e.mercado)}<br>🗓️ ${esc(e.inicio)} a ${esc(e.fim)}</div>
-       <span class="folhear">Folhear encarte →</span></div></a>`}).join('')
+       <span class="folhear">${salvo?`💾 Abrir salvo neste site (${salvo.arquivos.length} pág.) →`:'Folhear encarte →'}</span></div></a>`}).join('')
       ||'<div class="vazio">Nenhum encarte coletado ainda.</div>';
     $('#grade-fontes').innerHTML=(dados.outras_fontes||[]).map(f=>`
       <a class="fonte-card" href="${esc(f.url)}" target="_blank" rel="noopener">
@@ -474,6 +496,38 @@ async function carregar(){
     $('#trilho-destaques').innerHTML='<div class="vazio">Não consegui carregar os preços agora.</div>';
   }
   renderDestaques();renderPrecos();renderBarra();
+}
+
+
+/* ===== encartes salvos neste site (arquivos locais) ===== */
+let arquivosSalvos={encartes:[]};
+const salvoPorTitulo=t=>arquivosSalvos.encartes.find(e=>e.titulo===t&&e.arquivos.length);
+const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.length);
+function renderSalvos(tipo){
+  const lista=arquivosSalvos.encartes.filter(e=>e.tipo===tipo);
+  const grade=document.querySelector('#grade-salvos'); if(!grade)return;
+  grade.innerHTML=lista.length?lista.map(e=>{
+    const capa=e.arquivos.find(a=>a.tipo!=='pdf');
+    const mb=(e.total_bytes/1048576).toFixed(1).replace('.',',');
+    return `<article class="salvo">
+     ${capa?`<a href="${esc(capa.arquivo)}" target="_blank" rel="noopener"><img src="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy"></a>`:''}
+     <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
+     <div class="meta">🗓️ ${esc(e.validade)} ${e.vigente?'· ✅ vigente':'· já passou (guardado)'}
+     <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
+     ${e.arquivos[0]?`<br>🔒 sha256 ${esc(e.arquivos[0].sha256.slice(0,12))}…`:''}</div>
+     ${e.arquivos.length?`<div class="acoes"><a href="${esc(e.arquivos[0].arquivo)}" target="_blank" rel="noopener">Abrir aqui →</a>
+     <a class="baixar" href="${esc(e.arquivos[0].arquivo)}" download>⬇️ Baixar</a></div>
+     ${e.arquivos.length>1?`<div class="paginas">${e.arquivos.map((a,i)=>`<a href="${esc(a.arquivo)}" target="_blank" rel="noopener">${a.tipo==='pdf'?'PDF':'pág. '+(i+1)}</a>`).join('')}</div>`:''}`
+     :`<div class="meta" style="margin-top:10px">⚠️ A fonte bloqueou o download por enquanto — <a href="${esc(e.fonte_url)}" target="_blank" rel="noopener">ver na fonte ↗</a>. O script tenta de novo todo dia.</div>`}
+     </div></article>`}).join('')
+   :'<div class="vazio">Nenhum encarte salvo ainda.</div>';
+  const nota=document.querySelector('#nota-salvos');
+  if(nota)nota.textContent='🤖⚙️ Um script baixa os encartes todo dia (GitHub Actions, sem depender da Muse), confere cada arquivo e guarda aqui. Fonte original de cada um fica registrada no índice arquivos.json.';
+}
+async function carregarSalvos(tipo){
+  try{arquivosSalvos=await fetch('encartes-mercados/arquivos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  catch(e){arquivosSalvos={encartes:[]}}
+  renderSalvos(tipo);
 }
 
 /* lista de compras */

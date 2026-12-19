@@ -22,9 +22,10 @@ Limite honesto: encarte do Macromix é imagem no Issuu; o preço de
 dentro da imagem não vira número automático (entra capa + link).
 Nunca inventa preço: só o que a fonte publica.
 """
-import hashlib, json, re, sys, unicodedata
+import hashlib, ipaddress, json, re, socket, sys, unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 AQUI = Path(__file__).resolve().parent
@@ -419,6 +420,254 @@ def arquivar_lojas():
           f"{com_variacao} já com variação (2+ coletas)")
 
 
+# ===== encartes salvos NO SITE (arquivos locais, não link externo) =====
+# Pedido do Matheus (19/12/2026): o encarte tem que ficar guardado no
+# site dele, seguro — não só apontar para o site da loja/Issuu, que pode
+# sair do ar. O script baixa as imagens/PDFs do encarte para a pasta
+# arquivos/ (servida pelo próprio GitHub Pages) e grava o índice em
+# arquivos.json, que as páginas leem para mostrar/abrir o arquivo local.
+# Segurança: só HTTPS público, só imagem (PNG/JPG/WEBP/GIF) ou PDF
+# conferidos pela assinatura do arquivo (magic bytes), tamanho limitado,
+# sha256 de cada arquivo, HTML/JS de terceiro NUNCA é salvo nem servido.
+PASTA_ARQUIVOS = AQUI / "arquivos"
+LIMITE_ARQUIVO = 12 * 1024 * 1024      # 12 MB por imagem/PDF
+LIMITE_PAGINA = 3 * 1024 * 1024        # página HTML só para achar as imagens
+ASSINATURAS = [(b"\x89PNG\r\n\x1a\n", "png"), (b"\xff\xd8\xff", "jpg"),
+               (b"GIF87a", "gif"), (b"GIF89a", "gif"), (b"%PDF-", "pdf")]
+
+
+def slug(texto, limite=60):
+    s = re.sub(r"[^a-z0-9]+", "-", sem_acento(texto)).strip("-")
+    return (s[:limite].strip("-") or "encarte")
+
+
+def tipo_real(corpo):
+    """Tipo de verdade do arquivo, pela assinatura — não confia na
+    extensão nem no Content-Type que o servidor declara."""
+    for assinatura, ext in ASSINATURAS:
+        if corpo.startswith(assinatura):
+            return ext
+    if corpo[:4] == b"RIFF" and corpo[8:12] == b"WEBP":
+        return "webp"
+    return None
+
+
+def url_publica_https(url):
+    """Só HTTPS e só endereço público (nada de rede interna/local)."""
+    try:
+        partes = urlparse(url)
+        if partes.scheme != "https" or not partes.hostname:
+            return False
+        bloqueadas = [ipaddress.ip_network(r) for r in
+                      ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
+                       "127.0.0.0/8", "169.254.0.0/16", "100.64.0.0/10",
+                       "::1/128", "fe80::/10", "fc00::/7")]
+        for info in socket.getaddrinfo(partes.hostname, 443, proto=socket.IPPROTO_TCP):
+            ip = ipaddress.ip_address(info[4][0])
+            # 198.18.0.0/15 é a faixa que o proxy de DNS de alguns
+            # ambientes usa para nome público; rede interna de verdade
+            # (faixas acima) continua bloqueada.
+            if ip.is_loopback or ip.is_link_local or ip.is_multicast \
+                    or ip.is_unspecified or any(ip in r for r in bloqueadas):
+                return False
+        return True
+    except Exception:
+        return False
+
+
+def baixar_seguro(url, limite=LIMITE_ARQUIVO):
+    """Baixa com trava: HTTPS público, redirecionamento só para HTTPS
+    público e tamanho limitado. Devolve (url_final, corpo) ou None."""
+    if not url_publica_https(url):
+        return None
+    try:
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0 (coletor-encartes-matheus)",
+                                    "Accept": "image/*,application/pdf,text/html"})
+        with urlopen(req, timeout=30) as r:
+            if not url_publica_https(r.geturl()):
+                return None
+            corpo = r.read(limite + 1)
+            if len(corpo) > limite:
+                return None
+            return r.geturl(), corpo
+    except Exception:
+        return None
+
+
+def salvar_arquivo(url, pasta_rel, nome_base, ja_salvos):
+    """Baixa uma imagem/PDF e guarda em arquivos/<pasta_rel>/.
+    Se a mesma URL já foi salva antes e o arquivo existe, reaproveita
+    (não baixa de novo). Nome leva o começo do sha256: conteúdo
+    diferente nunca sobrescreve o guardado."""
+    if url in ja_salvos and (AQUI.parent / ja_salvos[url]["arquivo"]).exists():
+        return ja_salvos[url]
+    baixado = baixar_seguro(url)
+    if not baixado:
+        return None
+    url_final, corpo = baixado
+    ext = tipo_real(corpo)
+    if not ext or len(corpo) < 2000:      # ícone/lixo não entra
+        return None
+    sha = hashlib.sha256(corpo).hexdigest()
+    destino = PASTA_ARQUIVOS / pasta_rel
+    destino.mkdir(parents=True, exist_ok=True)
+    nome = f"{nome_base}-{sha[:8]}.{ext}"
+    caminho = destino / nome
+    if not caminho.exists():
+        caminho.write_bytes(corpo)
+    registro = {"arquivo": f"encartes-mercados/arquivos/{pasta_rel}/{nome}",
+                "tipo": ext, "bytes": len(corpo), "sha256": sha,
+                "url_original": url, "url_final": url_final,
+                "baixado_em": datetime.now(timezone.utc).isoformat()}
+    ja_salvos[url] = registro
+    return registro
+
+
+def paginas_issuu(link_embed):
+    """Acha TODAS as páginas do folheto no Issuu: a página pública do
+    documento (issuu.com/<loja>/docs/<doc>) publica o número de páginas
+    e a base das imagens (image.isu.pub/.../jpg/page_N.jpg). Devolve as
+    URLs na ordem; se não achar, [] e fica só a capa — sem inventar."""
+    m = re.search(r"[?&]d=([^&]+)&u=([^&]+)", link_embed or "")
+    if not m:
+        return []
+    baixado = baixar_seguro(f"https://issuu.com/{m.group(2)}/docs/{m.group(1)}",
+                            LIMITE_PAGINA)
+    if not baixado:
+        return []
+    html = baixado[1].decode("utf-8", "ignore").replace("\\/", "/")
+    base = re.search(r"(https://image\.isu\.pub/[^\"' ]+?/)page_1", html)
+    total = re.search(r'pageCount\\?"\s*:\s*(\d+)', html)
+    if not base:
+        return []
+    n = min(int(total.group(1)) if total else 1, 60)
+    return [f"{base.group(1)}page_{i}.jpg" for i in range(1, n + 1)]
+
+def imagens_da_pagina(url_pagina):
+    """Numa página de loja/folheto, acha os candidatos a arquivo do
+    encarte: PDF ligado, og:image e imagens grandes de campanha.
+    A página em si nunca é salva. Devolve URLs absolutas, sem repetir."""
+    baixado = baixar_seguro(url_pagina, LIMITE_PAGINA)
+    if not baixado:
+        return []
+    url_final, corpo = baixado
+    if tipo_real(corpo) == "pdf":
+        return [url_pagina]
+    html = corpo.decode("utf-8", "ignore")
+    candidatos = []
+    for padrao in (r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)',
+                   r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image',
+                   r'name=["\']twitter:image["\'][^>]*content=["\']([^"\']+)'):
+        candidatos += re.findall(padrao, html, re.I)
+    for pdf in re.findall(r'href=["\']([^"\']+\.pdf(?:\?[^"\']*)?)["\']', html, re.I):
+        if any(k in sem_acento(pdf) for k in
+               ("encarte", "folheto", "catalogo", "oferta", "tabloide", "jornal")):
+            candidatos.append(pdf)   # PDF de termos/privacidade não entra
+    for src in re.findall(r'<img[^>]+(?:src|data-src)=["\']([^"\']+)["\']', html, re.I):
+        chave = sem_acento(src)
+        if any(t in chave for t in ("encarte", "folheto", "catalogo", "oferta",
+                                    "campanha", "banner", "tabloide", "jornal")) \
+                and not any(t in chave for t in ("logo", "icon", "sprite", "avatar")):
+            candidatos.append(src)
+    vistos, urls = set(), []
+    for c in candidatos:
+        u = urljoin(url_final, c.replace("&amp;", "&"))
+        if u.startswith("https://") and u not in vistos:
+            vistos.add(u); urls.append(u)
+    return urls[:14]
+
+
+def arquivar_arquivos(saida):
+    """Baixa os encartes (mercados + lojas) para dentro do site e grava
+    arquivos.json. Histórico: encarte antigo continua guardado mesmo
+    quando sai da lista atual; nada é apagado."""
+    caminho_indice = AQUI / "arquivos.json"
+    try:
+        indice = json.loads(caminho_indice.read_text("utf-8"))
+    except Exception:
+        indice = {"encartes": []}
+    por_id = {e["id"]: e for e in indice.get("encartes", [])}
+    ja_salvos = {}
+    for e in indice.get("encartes", []):
+        for a in e.get("arquivos", []):
+            ja_salvos[a["url_original"]] = a
+
+    def registrar(id_encarte, dados, urls, rotulos):
+        arquivos, falhas = [], 0
+        for url, rotulo in zip(urls, rotulos):
+            reg = salvar_arquivo(url, id_encarte, rotulo, ja_salvos)
+            if reg:
+                if all(reg["sha256"] != a["sha256"] for a in arquivos):
+                    arquivos.append(reg)
+                falhas = 0
+            else:
+                falhas += 1
+                if rotulo.startswith("pagina-") and falhas >= 2:
+                    break          # acabou o folheto do Issuu
+        antigo = por_id.get(id_encarte, {})
+        juntos = {a["sha256"]: a for a in antigo.get("arquivos", [])}
+        for a in arquivos:
+            juntos[a["sha256"]] = a
+        entrada = {**antigo, **dados, "id": id_encarte,
+                   "arquivos": sorted(juntos.values(),
+                                      key=lambda a: a["arquivo"]),
+                   "total_bytes": sum(a["bytes"] for a in juntos.values()),
+                   "conferido_em": datetime.now(timezone.utc).isoformat()}
+        entrada["status"] = ("salvo neste site" if entrada["arquivos"]
+                             else "não deu para baixar — só o link da fonte")
+        por_id[id_encarte] = entrada
+        return len(arquivos)
+
+    novos = 0
+    for e in saida.get("encartes", []):
+        id_encarte = slug(f"macromix-{e['titulo']}-{e['inicio']}")
+        urls, rotulos = [], []
+        if e.get("capa"):
+            urls.append(e["capa"]); rotulos.append("capa")
+        paginas = paginas_issuu(e.get("link", ""))
+        if e.get("capa"):
+            paginas = paginas[1:]
+        for n, url in enumerate(paginas, 2 if e.get("capa") else 1):
+            urls.append(url); rotulos.append(f"pagina-{n:02d}")
+        novos += registrar(id_encarte, {
+            "tipo": "mercado", "nome": e["mercado"], "titulo": e["titulo"],
+            "validade": f"{e['inicio']} a {e['fim']}", "vigente": e["vigente"],
+            "fonte_url": e.get("link", "")}, urls, rotulos)
+
+    try:
+        lojas = json.loads((AQUI / "lojas-comercios.json").read_text("utf-8"))
+    except Exception:
+        lojas = {"lojas": []}
+    for loja in lojas.get("lojas", []):
+        id_encarte = slug(f"{loja.get('nome','loja')}-{loja.get('encarte','')}")
+        urls = imagens_da_pagina(loja.get("link", ""))
+        if not urls and loja.get("fonte_oficial") != loja.get("link"):
+            urls = imagens_da_pagina(loja.get("fonte_oficial", ""))
+        rotulos = [f"arquivo-{n:02d}" for n in range(1, len(urls) + 1)]
+        novos += registrar(id_encarte, {
+            "tipo": "loja", "nome": loja.get("nome", ""),
+            "titulo": loja.get("encarte", ""), "validade": loja.get("validade", ""),
+            "vigente": bool(loja.get("vigente")),
+            "fonte_url": loja.get("link", "")}, urls, rotulos)
+
+    indice["encartes"] = sorted(por_id.values(),
+                                key=lambda e: (e["tipo"], not e.get("vigente"),
+                                               e["nome"], e["titulo"]))
+    indice["atualizado_em"] = datetime.now(timezone.utc).isoformat()
+    indice["nota"] = ("Encartes guardados DENTRO deste site (pasta arquivos/): "
+                      "imagem/PDF baixado da fonte, conferido pela assinatura do "
+                      "arquivo e com sha256. Abrir aqui não depende do site da "
+                      "loja continuar no ar. HTML de terceiro nunca é guardado. "
+                      "Encarte antigo não é apagado.")
+    caminho_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=1), "utf-8")
+    total_arquivos = sum(len(e["arquivos"]) for e in indice["encartes"])
+    total_mb = sum(e["total_bytes"] for e in indice["encartes"]) / 1048576
+    sem = [e["nome"] for e in indice["encartes"] if not e["arquivos"]]
+    print(f"arquivos locais: {len(indice['encartes'])} encartes no índice, "
+          f"{total_arquivos} arquivos salvos no site ({total_mb:.1f} MB)"
+          + (f" | sem arquivo baixável: {', '.join(sem)}" if sem else ""))
+
+
 def main():
     saida = {"atualizado_em": datetime.now(timezone.utc).isoformat(),
              "cidade": "São Leopoldo/RS", "encartes": [], "produtos": [],
@@ -436,6 +685,7 @@ def main():
     arquivar_historico(saida)
     verificar_lojas()
     arquivar_lojas()
+    arquivar_arquivos(saida)
     print(f"encartes: {len(saida['encartes'])} | produtos com preço: {len(saida['produtos'])}")
     for a in saida["avisos"]:
         print("aviso:", a)
