@@ -123,6 +123,25 @@ html,body{overflow-x:clip;max-width:100%}
  .ajustarCelular{display:block}
  .duas,.tres{grid-template-columns:1fr 1fr}
 }
+
+/* Montagem ao vivo + exemplos (19/12): ver cada bloco entrando, no celular */
+#montagemAoVivo{position:fixed;inset:0;z-index:10001;background:rgba(3,7,18,.97);display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px}
+#montagemAoVivo[hidden]{display:none}
+.montTopo{color:#fff;display:grid;gap:6px}.montTopo strong{font-size:1.12rem}
+#montStatus{font-size:1.02rem;font-weight:750;color:#bbf7d0;min-height:1.5em}
+.montBarra{height:14px;background:#1f2937;border:1px solid #475569;border-radius:999px;overflow:hidden}
+#montProgresso{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#38bdf8);transition:width .45s ease}
+#montPalco{overflow:auto;display:grid;justify-items:center;align-items:start;background:radial-gradient(circle at 1px 1px,#334155 1px,transparent 0);background-size:22px 22px;border:1px solid #334155;border-radius:18px;padding:8px;min-height:0}
+#montFrame{width:min(390px,100%);height:100%;min-height:420px;border:6px solid #1f2937;border-radius:26px;background:#fff}
+.montAcoes{display:flex;flex-wrap:wrap;gap:7px}.montAcoes .btn{flex:1 1 28%;padding:12px 8px;font-size:.98rem}
+.exemplos{max-width:1600px;margin:14px auto 0;padding:0 12px}
+.exemplosGrade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.exemploCard{background:var(--painel2);border:1px solid var(--linha);border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start}
+.exemploCard h3{margin:0;font-size:1.05rem}.exemploCard p{margin:0;color:var(--suave)}
+.exemploCard .acoesEx{display:flex;flex-wrap:wrap;gap:6px}.exemploCard .acoesEx .btn{flex:1 1 42%}
+.gitBusca{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:12px 0}
+#gitResultados{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+@media(max-width:640px){.gitBusca{grid-template-columns:1fr}.gitBusca .btn{width:100%}#montagemAoVivo{padding:7px}.montAcoes .btn{flex:1 1 45%}}
 </style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head><body>
 <header class="barra">
@@ -169,11 +188,23 @@ html,body{overflow-x:clip;max-width:100%}
 <button class="btn primario" style="background:#22c55e;border-color:#22c55e;color:#052e16" onclick="criarAutomatico()">✨ Criar meu site sozinho</button>
 <button class="btn" onclick="ideiaAutomatica()">🎲 Ideia automática</button>
 <button class="btn" onclick="melhorarSozinho()">🪄 Melhorar o site atual sozinho</button>
+<button class="btn ativo" onclick="verMontando()">▶️ Ver montando bloco a bloco</button>
 <button class="btn ativo" onclick="abrirVisualizacao()">👀 Visualizar / assumir controle</button>
 <a class="btn" href="#historicoCriacoes" style="text-decoration:none">🕘 Ver histórico</a>
 </div>
 <div class="autoResumo" id="autoResumo"><span>✅ Site completo em um toque</span><span>📱 Prévia no celular</span><span>🕘 Últimos 5 no histórico</span><span>🔒 Nada publica sozinho</span></div>
 <p id="msgAutomatico" role="status"></p>
+</div></section>
+<section class="exemplos" aria-labelledby="tituloExemplos"><div class="painel">
+<h2 id="tituloExemplos">⭐ Exemplos dos meus sites — ver montar, melhorar e assumir o controle</h2>
+<p>Toque em <b>Ver montando</b> e o criador monta uma cópia editável do exemplo na sua frente, bloco a bloco, no tamanho do celular. <b>Melhorar este exemplo</b> monta e já acrescenta o que falta. O site real não muda nada — a cópia é sua para editar, baixar ou publicar.</p>
+<div class="exemplosGrade" id="exemplosMeusSites"></div>
+<h3 style="margin:18px 0 4px">🔎 Pesquisar exemplos no GitHub</h3>
+<p>Pesquisa repositórios públicos de sites e modelos no GitHub para tirar ideia. É só leitura: nada é baixado nem publicado sozinho. Confira a licença de cada projeto antes de usar.</p>
+<div class="gitBusca"><input id="gitBusca" placeholder="Ex.: site loja, portfolio, landing page" onkeydown="if(event.key==='Enter')pesquisarGitHub()">
+<button class="btn primario" onclick="pesquisarGitHub()">🔎 Pesquisar no GitHub</button>
+<button class="btn" onclick="meusReposGitHub()">⭐ Meus repositórios</button></div>
+<p id="msgGit" role="status"></p><div id="gitResultados"></div>
 </div></section>
 <div class="layout">
 <aside>
@@ -323,6 +354,17 @@ html,body{overflow-x:clip;max-width:100%}
     <p class="aviso">O site sai limpo, em um arquivo só, responsivo e com título, descrição e ícone. Imagem, vídeo e mapa entram por link. Formulário envia para o link ou e-mail que você colocar no bloco.</p>
   </section>
 </aside>
+</div>
+<div id="montagemAoVivo" hidden role="dialog" aria-modal="true" aria-label="Vendo o site montar bloco a bloco">
+ <div class="montTopo"><strong>▶️ Vendo montar bloco a bloco</strong><div id="montStatus" role="status">Preparando…</div>
+ <div class="montBarra" aria-hidden="true"><div id="montProgresso"></div></div></div>
+ <div id="montPalco"><iframe id="montFrame" title="Site montando no tamanho do celular"></iframe></div>
+ <div class="montAcoes">
+ <button class="btn" id="montPausar" onclick="pausarMontagem()">⏸️ Pausar</button>
+ <button class="btn" id="montVelocidade" onclick="velocidadeMontagem()">🐢 Devagar</button>
+ <button class="btn" onclick="pularMontagem()">⏭️ Ver pronto</button>
+ <button class="btn ativo" onclick="assumirDaMontagem()">🎨 Assumir controle</button>
+ <button class="btn perigo" onclick="fecharMontagem()">✕ Fechar</button></div>
 </div>
 <div id="visualizarControle" hidden role="dialog" aria-modal="true" aria-label="Visualizar e assumir controle do site">
  <div class="visualTopo"><strong>👀 Visualizar / assumir controle</strong>
@@ -488,9 +530,9 @@ function idSecao(b,usados){let id="";const texto=(b.texto||"").toLowerCase();
 function corTextoFundo(fundo){const m=String(fundo||"#ffffff").match(/^#([0-9a-f]{6})$/i);if(!m)return"#16202a";
  const n=parseInt(m[1],16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
  return(0.299*r+0.587*g+0.114*b)<140?"#f9fafb":"#16202a"}
-function gerarHTML(){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);const inter=interacoesSite();const usados=new Set();
+function gerarHTML(destaqueId){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);const inter=interacoesSite();const usados=new Set();
  const css=blocos.map((b,i)=>`.b${b.id}{left:${(b.x/LARGURA*100).toFixed(2)}%;top:${b.y}px;width:${(b.w/LARGURA*100).toFixed(2)}%;min-height:${b.h}px;z-index:${i+1};color:${b.cor};background:${b.fundo};font-size:${b.fonte}px;font-family:${b.familia||site.fonte};font-weight:${b.peso};text-align:${b.align};padding:${b.padding}px;border-radius:${b.raio}px;border:${b.borda}px solid ${b.bordaCor};box-shadow:${sombraCSS(b.sombra)};opacity:${b.opacidade/100}}`).join("\n");
- const corpo=ordenados.map(b=>{const id=idSecao(b,usados);return`  <section${id?` id="${id}"`:""} class="bloco b${b.id}${inter.animacoes?" revelar":""}">${conteudo(b)}</section>`}).join("\n");
+ const corpo=ordenados.map(b=>{const id=idSecao(b,usados);return`  <section${id?` id="${id}"`:""} class="bloco b${b.id}${inter.animacoes?" revelar":""}${b.id===destaqueId?" montandoNovo":""}">${conteudo(b)}</section>`}).join("\n");
  const whatsBloco=blocos.find(b=>b.tipo==="whatsapp"&&String(b.link||"").replace(/\D/g,"").length>=10);
  const whatsNum=whatsBloco?String(whatsBloco.link).replace(/\D/g,""):"";
  const extras=[
@@ -505,6 +547,7 @@ function gerarHTML(){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);c
    if(barra)barra.style.transform="scaleX("+p+")";if(topo)topo.classList.toggle("mostrar",scrollY>500)}
   addEventListener("scroll",rolagem,{passive:true});rolagem();
   if(topo)topo.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});
+${destaqueId?'var novoBloco=document.querySelector(".montandoNovo");if(novoBloco)setTimeout(function(){novoBloco.classList.add("visivel");novoBloco.scrollIntoView({behavior:"smooth",block:"center"})},60);':""}
   var revelar=document.querySelectorAll(".revelar");
   if("IntersectionObserver" in window){var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visivel");obs.unobserve(e.target)}})},{threshold:.08});
    revelar.forEach(function(el){obs.observe(el)});
@@ -547,6 +590,7 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:18px}.menu-link:hover{
 #fotoAmpliada{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:22px;z-index:9999}#fotoAmpliada[hidden]{display:none}
 #fotoAmpliada img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}#fotoAmpliada button{position:absolute;right:18px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#111;font-size:30px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.revelar{opacity:1;transform:none;transition:none}}
+${destaqueId?".montandoNovo{outline:5px solid #22c55e!important;outline-offset:3px;animation:montPop .55s ease}@keyframes montPop{0%{transform:scale(.94);opacity:.25}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}":""}
 ${css}
 @media(max-width:700px){
  main{height:auto;width:100%;max-width:100%;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -614,7 +658,7 @@ function conversar(){const pedido=$("pedido").value.trim();if(!pedido){falarConv
   [/portfolio|trabalhos|fotografo|designer/,"portfolio","portfólio"],
   [/contato|formulario/,"contato","página de contato"]];
  const achado=tipos.find(t=>t[0].test(m));
- if(achado)modelo(achado[1]);
+ if(achado)modelo(achado[1],false);
  const nomeM=pedido.match(/(?:chamado|chamada|nome(?: do site)?(?: é|:)?)\s+["“]?([^",.]{2,40})/i);
  if(nomeM){site.nome=nomeM[1].trim();const tit=blocos.find(b=>b.tipo==="titulo");if(tit)tit.texto=site.nome}
  const temas=[[/verde/,"Verde natureza"],[/rosa/,"Rosa suave"],[/azul/,"Azul confiança"],[/escuro|preto/,"Escuro elegante"],[/laranja|terra|quente/,"Terra quente"],[/claro|branco|limpo/,"Claro limpo"]];
@@ -625,7 +669,7 @@ function conversar(){const pedido=$("pedido").value.trim();if(!pedido){falarConv
    novo(tipo,40,alturaTotal()-20,tipo==="formulario"||tipo==="mapa"||tipo==="galeria"||tipo==="video"?560:420,tipo==="formulario"?320:tipo==="mapa"||tipo==="galeria"||tipo==="video"?280:90);
    feitos.push(TIPOS[tipo][0])}});
  sincronizarSite();registrar();render();registrarHistorico("criado","Criado pela conversa: "+pedido.slice(0,90))
- falarConversa("bot","Pronto! Montei "+(achado?"um site de "+achado[2]:"o site")+(site.nome&&site.nome!=="Meu site"?' chamado "'+site.nome+'"':"")+(feitos.length?", com "+feitos.join(", "):"")+". Olha a prévia, arrasta os blocos para ajustar e, quando gostar, baixa ou publica. Quer mudar cor, nome ou colocar mais alguma coisa?")}
+ verMontando("Site da conversa");falarConversa("bot","Pronto! Montei "+(achado?"um site de "+achado[2]:"o site")+(site.nome&&site.nome!=="Meu site"?' chamado "'+site.nome+'"':"")+(feitos.length?", com "+feitos.join(", "):"")+". Olha a prévia, arrasta os blocos para ajustar e, quando gostar, baixa ou publica. Quer mudar cor, nome ou colocar mais alguma coisa?")}
 
 function nomeArquivo(ext){return(site.nome||"meu-site").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"."+ext}
 function baixarArquivo(conteudo,nome,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -643,7 +687,7 @@ function listar(){const nomes=Object.keys(localStorage).filter(k=>k.startsWith("
 function exportarProjeto(){baixarArquivo(JSON.stringify(projeto(),null,2),nomeArquivo("json"),"application/json");$("msg").textContent="Projeto baixado em .json. Guarde para importar depois.";registrarHistorico("baixado","Projeto baixado em JSON")}
 async function importarProjeto(input){const f=input.files[0];if(!f)return;try{aplicarProjeto(JSON.parse(await f.text())); $("msg").textContent="Projeto importado: "+f.name;registrarHistorico("importado","Projeto importado de "+f.name)}catch(e){$("msg").textContent="Esse arquivo não é um projeto válido."}input.value=""}
 function autosalvar(){try{localStorage.setItem("criador-sites:rascunho",JSON.stringify(projeto()))}catch(e){}}
-function modelo(m){blocos=[];sel=null;const W=LARGURA-80,add=(t,x,y,w,h,txt,extra)=>{const b=novo(t,x,y,w,h,txt,extra);return b};
+function modelo(m,montar){blocos=[];sel=null;const W=LARGURA-80,add=(t,x,y,w,h,txt,extra)=>{const b=novo(t,x,y,w,h,txt,extra);return b};
  if(m==="simples"){site.nome="Minha página";site.descricao="Bem-vindo! Conheça meu trabalho e fale comigo.";add("menu",40,20,W,54);add("titulo",40,110,W,84,"Bem-vindo ao meu site");add("subtitulo",40,205,W,52,"Trabalho bem feito, preço justo e atendimento de verdade");add("texto",40,275,W,110,"Atendo São Leopoldo e região, com horário marcado e retorno rápido no WhatsApp. Conheça meu trabalho e peça um orçamento sem compromisso.");add("whatsapp",300,410,360,62,"Pedir orçamento no WhatsApp");add("rodape",40,500,W,54)}
  if(m==="loja"){site.nome="Minha loja";site.descricao="Produtos selecionados com carinho. Peça pelo WhatsApp e pague com Pix.";add("menu",40,20,W,54,"Início | Produtos | Pedidos");add("titulo",40,100,W,80,"Minha loja");add("produto",40,210,270,220,"Camiseta básica premium\nR$ 49,90\nAlgodão macio, vários tamanhos.");add("produto",345,210,270,220,"Boné bordado\nR$ 39,90\nAjuste regulável, bordado caprichado.");add("produto",650,210,270,220,"Ecobag de algodão\nR$ 34,90\nResistente e reutilizável.");add("whatsapp",40,470,420,62);add("pix",500,470,420,150);add("rodape",40,660,W,54)}
  if(m==="memorial"){site.nome="Memorial";site.descricao="Página de memória e homenagem.";site.fundo="#fffaf0";add("titulo",40,40,W,88,"Em memória");add("imagem",40,160,380,340);add("texto",460,160,460,340,"Nome, datas e uma lembrança bonita escrita aqui.\n\nConte uma história, uma frase que a pessoa dizia, o que ela deixou.");add("botao",40,540,260,58,"Ver fotos");add("rodape",40,650,W,54,"Com carinho, da família.")}
@@ -654,7 +698,7 @@ function modelo(m){blocos=[];sel=null;const W=LARGURA-80,add=(t,x,y,w,h,txt,extr
  if(m==="igreja"){site.nome="Nossa igreja";site.descricao="Horários, endereço e mensagens.";add("titulo",40,40,W,84,"Nossa igreja");add("subtitulo",40,140,W,56,"Você é bem-vindo aqui");add("card",40,230,420,170,"Horários\nDomingo 9h e 19h\nQuarta 20h");add("lista",500,230,420,170,"Culto de domingo\nEstudo na quarta\nAção social no sábado");add("mapa",40,440,420,230,"São Leopoldo, RS");add("formulario",500,440,420,320,"Pedido de oração");add("rodape",40,800,W,54)}
  if(m==="curriculo"){site.nome="Meu currículo";site.descricao="Experiência, habilidades e contato.";add("titulo",40,40,W,84,"Meu nome");add("subtitulo",40,140,W,56,"Minha profissão");add("texto",40,220,520,180,"Resumo: conte sua experiência em poucas linhas, o que você sabe fazer e o que procura.");add("lista",600,220,320,180,"Habilidade 1\nHabilidade 2\nHabilidade 3");add("card",40,440,520,170,"Experiência\nEmpresa — cargo — período\nO que você fazia.");add("whatsapp",600,440,320,62,"Chamar no WhatsApp");add("botao",600,530,320,58,"Baixar currículo");add("rodape",40,650,W,54,"Cidade — e-mail — telefone só se quiser publicar")}
  if(m==="dados"){site.nome="Página de dados";site.descricao="Números e gráfico ligados a um dados.json.";add("titulo",40,40,W,84,"Dados atualizados");add("numero",40,160,420,190,"Total",{link:"dados.json|total"});add("grafico",500,160,420,260,"Por categoria",{link:"dados.json|por_categoria"});add("texto",40,470,W,120,"No bloco de número/gráfico, o link é assim: endereço-do-dados.json|campo. Exemplo: https://exemplo.com/dados.json|total_empresas");add("rodape",40,630,W,54)}
- sincronizarSite();registrar();render();if(criadorPronto)registrarHistorico("criado","Modelo usado: "+m)}
+ sincronizarSite();registrar();render();if(criadorPronto){registrarHistorico("criado","Modelo usado: "+m);if(montar!==false)verMontando("Modelo "+m)}}
 function modoDesenho(){desenhando=true;const c=$("desenho");c.style.display="block";c.width=LARGURA;c.height=alturaTotal();
  const ctx=c.getContext("2d");let ini=null;const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/zoom,y:(e.clientY-r.top)/zoom}};
  c.onpointerdown=e=>{ini=pos(e)};c.onpointermove=e=>{if(!ini)return;const p=pos(e);ctx.clearRect(0,0,c.width,c.height);
@@ -789,7 +833,7 @@ async function importarHistorico(input){const f=input.files[0];if(!f)return;
  catch(e){$("msg").textContent="Esse arquivo não é um histórico válido."}input.value=""}
 
 function capitalizar(t){return t?t.charAt(0).toUpperCase()+t.slice(1):t}
-function criarAutomatico(){
+function criarAutomatico(mostrarMontagem){
  const tipo=$("autoTipo").value,nome=$("autoNome").value.trim()||{loja:"Minha loja",restaurante:"Meu restaurante",servicos:"Meus serviços",portfolio:"Meu portfólio",igreja:"Nossa comunidade",memorial:"Memorial com carinho",dados:"Dados e notícias",simples:"Minha página"}[tipo];
  const cidade=$("autoCidade").value.trim()||"São Leopoldo, RS";
  const descricaoBase=$("autoDescricao").value.trim();
@@ -848,10 +892,11 @@ function criarAutomatico(){
  const tema=temas[estilo]||TEMAS[4];aplicarTema(tema);sel=null;render();
  $("nomeProjeto").value=nomeArquivo("").replace(/\.$/,"")||"meu-site";
  registrarHistorico("automatico","Site criado sozinho: "+tipo+" · "+cidade);
- $("msgAutomatico").textContent="✅ Pronto! Criei “"+nome+"” com "+blocos.length+" blocos, interações automáticas e qualidade "+qualidadeSite()+"/100. Veja a prévia abaixo; nada foi publicado.";
+ $("msgAutomatico").textContent="✅ Pronto! Criei “"+nome+"” com "+blocos.length+" blocos, interações automáticas e qualidade "+qualidadeSite()+"/100. Veja montando bloco a bloco; nada foi publicado.";
  $("autoResumo").innerHTML=`<span>✅ <b>${esc(nome)}</b> criado</span><span>🧩 ${blocos.length} blocos</span><span>⭐ Qualidade ${qualidadeSite()}/100</span><span>🕘 Guardado no histórico</span>`;
  ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");
- document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"})}
+ if(mostrarMontagem===false)document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"});
+ else verMontando(nome)}
 function ideiaAutomatica(){
  const ideias=[
   ["loja","Loja da Ana","roupas confortáveis para toda a família, com entrega no bairro","camisetas, bonés, ecobags","moderno"],
@@ -862,7 +907,7 @@ function ideiaAutomatica(){
  const i=ideias[Math.floor(Math.random()*ideias.length)];
  $("autoTipo").value=i[0];$("autoNome").value=i[1];$("autoDescricao").value=i[2];$("autoItens").value=i[3];$("autoEstilo").value=i[4];
  criarAutomatico()}
-function melhorarSozinho(){
+function melhorarSozinho(mostrarMontagem){
  const feitos=[];
  if(!site.nome||site.nome==="Meu site"){site.nome="Minha página profissional";feitos.push("nome")}
  if((site.descricao||"").length<50){site.descricao="Conheça "+site.nome+", veja o que fazemos, tire dúvidas e fale com a gente pelo WhatsApp ou formulário.";feitos.push("descrição do Google")}
@@ -876,7 +921,99 @@ function melhorarSozinho(){
  sincronizarSite();registrar();render();registrarHistorico("melhorado","Melhorado sozinho: "+feitos.join(", "));
  $("msgAutomatico").textContent="🪄 Melhorei sozinho: "+feitos.join(", ")+". Qualidade agora: "+qualidadeSite()+"/100.";
  ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");
- document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"})}
+ if(mostrarMontagem===false)document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"});
+ else verMontando(site.nome+" melhorado")}
+
+
+/* ===== Montagem ao vivo: ver cada bloco entrando (19/12) ===== */
+let mont={timer:null,passo:0,ordem:[],pausado:false,velocidade:850,titulo:""};
+function verMontando(titulo){
+ if(!blocos.length){$("msgAutomatico").textContent="Ainda não há blocos. Crie um site sozinho ou toque num exemplo abaixo.";return}
+ fecharVisualizacao();
+ mont={timer:null,passo:0,ordem:[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x),pausado:false,velocidade:mont.velocidade||850,titulo:titulo||site.nome||"Meu site"};
+ $("montagemAoVivo").hidden=false;document.body.style.overflow="hidden";
+ $("montPausar").textContent="⏸️ Pausar";
+ $("montStatus").textContent="Preparando “"+mont.titulo+"”… "+mont.ordem.length+" blocos vão entrar um por um.";
+ $("montProgresso").style.width="0%";
+ const todos=blocos;blocos=[];$("montFrame").srcdoc=gerarHTML();blocos=todos;
+ mont.timer=setTimeout(passoMontagem,650)}
+function passoMontagem(){
+ if($("montagemAoVivo").hidden||mont.pausado)return;
+ if(mont.passo>=mont.ordem.length){fimMontagem();return}
+ const b=mont.ordem[mont.passo];mont.passo++;
+ const todos=blocos;blocos=mont.ordem.slice(0,mont.passo);
+ $("montFrame").srcdoc=gerarHTML(b.id);blocos=todos;
+ const nomeBloco=(TIPOS[b.tipo]?TIPOS[b.tipo][0]:b.tipo);
+ const resumo=String(b.texto||"").split("\n")[0].slice(0,60);
+ $("montStatus").textContent="Montando "+mont.passo+" de "+mont.ordem.length+" — "+nomeBloco+(resumo?": "+resumo:"");
+ $("montProgresso").style.width=Math.round(mont.passo/mont.ordem.length*100)+"%";
+ mont.timer=setTimeout(passoMontagem,mont.velocidade)}
+function fimMontagem(){clearTimeout(mont.timer);
+ const todos=blocos;blocos=mont.ordem.length?todos:blocos;$("montFrame").srcdoc=gerarHTML();blocos=todos;
+ $("montStatus").textContent="✅ Pronto! “"+mont.titulo+"” montado com "+mont.ordem.length+" blocos. Toque em Assumir controle para editar.";
+ $("montProgresso").style.width="100%";$("montPausar").textContent="▶️ Ver de novo"}
+function pausarMontagem(){
+ if(mont.passo>=mont.ordem.length&&mont.ordem.length){verMontando(mont.titulo);return}
+ mont.pausado=!mont.pausado;clearTimeout(mont.timer);
+ $("montPausar").textContent=mont.pausado?"▶️ Continuar":"⏸️ Pausar";
+ if(mont.pausado)$("montStatus").textContent="⏸️ Pausado no bloco "+mont.passo+" de "+mont.ordem.length+". Toque em Continuar ou assuma o controle.";
+ else mont.timer=setTimeout(passoMontagem,250)}
+function velocidadeMontagem(){mont.velocidade=mont.velocidade>600?380:1100;
+ $("montVelocidade").textContent=mont.velocidade>600?"🐢 Devagar":"⚡ Rápido";
+ $("montStatus").textContent=(mont.velocidade>600?"🐢 Montando devagar, para acompanhar cada bloco.":"⚡ Montando rápido.")}
+function pularMontagem(){clearTimeout(mont.timer);mont.passo=mont.ordem.length;fimMontagem()}
+function fecharMontagem(){clearTimeout(mont.timer);$("montagemAoVivo").hidden=true;document.body.style.overflow=""}
+function assumirDaMontagem(){fecharMontagem();assumirControle()}
+
+/* ===== Exemplos dos meus sites (cópia editável; o site real não muda) ===== */
+const EXEMPLOS=[
+ {id:"emprego",emoji:"🇧🇷",nome:"Emprego no Brasil",desc:"Empresas fechando, vagas, investimentos e fontes — dados com número grande e leitura fácil.",url:"https://matheusfs92.github.io/emprego-no-brasil/",tipo:"dados",estilo:"azul",descricao:"empresas fechando ou cortando vagas no Brasil, com fontes e dados completos",itens:"empresas fechando, quem investiu, promessas e prazos"},
+ {id:"encartes",emoji:"🛒",nome:"Encartes São Leopoldo",desc:"Mercados, ofertas, menor preço e histórico guardado dentro do próprio site.",url:"encartes-mercados.html",tipo:"loja",estilo:"verde",descricao:"encartes de mercados de São Leopoldo com menor preço e histórico",itens:"ofertas da semana, menor preço, histórico de preços"},
+ {id:"calculadora",emoji:"🧾",nome:"Calculadora de Impostos",desc:"Simula imposto, custo e lucro de um negócio com números editáveis.",url:"calculadora-de-impostos.html",tipo:"servicos",estilo:"moderno",descricao:"calculadora profissional de impostos, custo e lucro para pequenos negócios",itens:"simular imposto, custo por cliente, lucro estimado"},
+ {id:"ada",emoji:"₳",nome:"Simulador ADA Cardano",desc:"Carteira, estratégias e cenários — só simulação, sem comprar nem vender.",url:"simulador-ada-cardano.html",tipo:"dados",estilo:"escuro",descricao:"simulador de ADA Cardano com carteira, estratégias e cenários",itens:"minha carteira, rebalanceamento, cenários de preço"},
+ {id:"memorial",emoji:"🕊️",nome:"Memorial Neiva",desc:"Fotos, vídeos e áudios de lembrança, guardados com carinho.",url:"https://matheusfs92.github.io/memorial-neiva/",tipo:"memorial",estilo:"rosa",descricao:"memória, fotos e histórias de quem a gente ama",itens:"fotos, vídeos, áudios de lembrança"},
+ {id:"fabrica",emoji:"🏭",nome:"Fábrica de Scripts",desc:"Aprender Python e JavaScript do zero, com criadores e ferramentas.",url:"index.html",tipo:"servicos",estilo:"quente",descricao:"aprender a programar do zero e criar sites, aplicativos e scripts",itens:"Python do zero, JavaScript, criadores profissionais"}];
+function renderExemplos(){
+ $("exemplosMeusSites").innerHTML=EXEMPLOS.map(e=>`<article class="exemploCard">
+ <h3>${e.emoji} ${esc(e.nome)}</h3><p>${esc(e.desc)}</p>
+ <div class="acoesEx"><button class="btn primario" onclick="carregarExemplo('${e.id}',false)">▶️ Ver montando</button>
+ <button class="btn" onclick="carregarExemplo('${e.id}',true)">🪄 Melhorar este exemplo</button>
+ <a class="btn" style="text-decoration:none;text-align:center" href="${esc(e.url)}" target="_blank" rel="noopener">🌐 Abrir site real</a></div></article>`).join("")}
+function carregarExemplo(id,melhorar){
+ const e=EXEMPLOS.find(x=>x.id===id);if(!e)return;
+ $("autoTipo").value=e.tipo;$("autoNome").value=e.nome;$("autoDescricao").value=e.descricao;
+ $("autoItens").value=e.itens;$("autoEstilo").value=e.estilo;$("autoWhats").value="";$("autoPix").value="";
+ criarAutomatico(false);
+ if(melhorar)melhorarSozinho(false);
+ registrarHistorico("criado","Exemplo dos meus sites: "+e.nome+(melhorar?" (melhorado)":""));
+ verMontando(e.nome+(melhorar?" — exemplo melhorado":" — exemplo"))}
+
+/* ===== Pesquisa no GitHub (só leitura, sem token) ===== */
+function cartaoRepo(r){return`<article class="exemploCard"><h3>⭐ ${esc(r.full_name||r.name)}</h3>
+ <p>${esc(r.description||"Sem descrição.")}</p>
+ <p>⭐ ${r.stargazers_count||0} · ${esc(r.language||"—")} · atualizado em ${r.updated_at?new Date(r.updated_at).toLocaleDateString("pt-BR"):"—"}</p>
+ <div class="acoesEx"><a class="btn primario" style="text-decoration:none;text-align:center" href="${esc(r.html_url)}" target="_blank" rel="noopener">Abrir no GitHub</a>
+ ${r.homepage?`<a class="btn" style="text-decoration:none;text-align:center" href="${esc(r.homepage)}" target="_blank" rel="noopener">🌐 Ver site</a>`:""}</div></article>`}
+async function pesquisarGitHub(){
+ const q=$("gitBusca").value.trim()||"site template";
+ $("msgGit").textContent="Pesquisando “"+q+"” no GitHub…";$("gitResultados").innerHTML="";
+ try{const r=await fetch("https://api.github.com/search/repositories?q="+encodeURIComponent(q)+"&sort=stars&order=desc&per_page=9",
+   {headers:{Accept:"application/vnd.github+json"}});
+  if(r.status===403)throw new Error("limite");
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();const lista=d.items||[];
+  $("gitResultados").innerHTML=lista.map(cartaoRepo).join("")||"<p>Nenhum repositório achado. Tente outra palavra.</p>";
+  $("msgGit").textContent=lista.length?("Achei "+(d.total_count||lista.length).toLocaleString("pt-BR")+" repositórios. Mostrando os 9 mais estrelados — confira a licença antes de usar."):"";}
+ catch(e){$("msgGit").textContent=e.message==="limite"?"O GitHub limitou a pesquisa sem conta por um tempo. Tente de novo daqui a pouco.":"Não deu para pesquisar agora. Confira a internet e tente de novo."}}
+async function meusReposGitHub(){
+ $("msgGit").textContent="Buscando os repositórios do matheusfs92…";$("gitResultados").innerHTML="";
+ try{const r=await fetch("https://api.github.com/users/matheusfs92/repos?sort=updated&per_page=30",
+   {headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error(r.status);
+  const lista=(await r.json()).filter(x=>!x.fork);
+  $("gitResultados").innerHTML=lista.map(cartaoRepo).join("");
+  $("msgGit").textContent="Seus "+lista.length+" repositórios públicos, do mais recente para o mais antigo."}
+ catch(e){$("msgGit").textContent="Não deu para buscar agora. Confira a internet e tente de novo."}}
 
 function abrirVisualizacao(){const caixa=$("visualizarControle");$("visualFrame").srcdoc=gerarHTML();
  caixa.hidden=false;document.body.style.overflow="hidden";modoVisualizacao(innerWidth<720?"celular":"comp");
@@ -887,7 +1024,7 @@ function modoVisualizacao(modo){const f=$("visualFrame");f.classList.toggle("cel
 function assumirControle(){fecharVisualizacao();mostrarAba("blocos");ajustarZoomCelular();
  document.querySelector("#palcoWrap").scrollIntoView({behavior:"smooth",block:"center"});
  $("msg").textContent="Controle seu: arraste os blocos, toque num bloco para editar ou use Modelos/Tema."}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("visualizarControle").hidden)fecharVisualizacao()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("montagemAoVivo").hidden)fecharMontagem();else if(!$("visualizarControle").hidden)fecharVisualizacao()});
 
 // montar controles
 Object.entries(TIPOS).forEach(([t,[nome,desc]])=>{const b=document.createElement("button");b.className="blocoBtn";
@@ -901,6 +1038,6 @@ TEMAS.forEach(t=>{const b=document.createElement("button");b.className="tema";
 ligarEditor();sincronizarSite();
 try{const r=localStorage.getItem("criador-sites:rascunho");if(r&&JSON.parse(r).blocos?.length)aplicarProjeto(JSON.parse(r));else modelo("simples")}
 catch(e){modelo("simples")}
-historico=[];futuro=[];registrar();ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();
-window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,abrirVisualizacao,fecharVisualizacao,assumirControle,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
+historico=[];futuro=[];registrar();ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();renderExemplos();
+window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,abrirVisualizacao,fecharVisualizacao,assumirControle,verMontando,fecharMontagem,pausarMontagem,pularMontagem,carregarExemplo,pesquisarGitHub,meusReposGitHub,EXEMPLOS,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
 </script><script>window.RESULTADO_PRONTO={tipo:"site"};</script><script src="resultado-pronto.js?v=202612161535"></script></body></html>
