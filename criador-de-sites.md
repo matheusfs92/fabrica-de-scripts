@@ -97,3 +97,27 @@ favicon.
   cria o repositório público, envia o `index.html` e liga o GitHub
   Pages. Token digitado na hora, nunca guardado e apagado do campo.
 - **Visual moderno compacto** no celular, topo em uma linha rolável.
+
+
+## Atualização de 19/12/2026 — automático, interações e histórico até 5
+
+- **Criar site sozinho:** painel no topo com tipo, nome, cidade, estilo,
+  descrição, produtos/serviços, WhatsApp e Pix opcionais. Um toque monta
+  site completo e profissional: menu, título, sobre, destaques, benefícios,
+  galeria, depoimento, perguntas frequentes, contato, mapa, rodapé e SEO.
+  Também tem **Ideia automática** e **Melhorar o site atual sozinho**
+  (preenche SEO/ícone e acrescenta título, FAQ, depoimento, contato e rodapé
+  quando faltam). Nada é publicado sem a pessoa mandar.
+- **Interações automáticas no site gerado:** animações ao rolar, menu que
+  leva às seções, barra de leitura, voltar ao topo, WhatsApp flutuante
+  quando há número, ampliar fotos, FAQ que abre/fecha e copiar chave Pix.
+  Cada interação pode ser ligada/desligada no criador; sem JavaScript, o
+  conteúdo continua visível.
+- **Histórico até 5:** guarda só os **5 registros mais recentes** neste
+  aparelho (automático, conversa/modelo, salvar, baixar, copiar, importar,
+  publicar, melhorar e restaurar), com busca, filtro, estatísticas,
+  restaurar, baixar de novo, salvar cópia, apagar, exportar e importar JSON.
+  Sites já salvos entram na primeira abertura, respeitando o limite de 5.
+  Histórico não é conta nem nuvem: para guardar em outro aparelho, baixe o
+  JSON do histórico e/ou o HTML/JSON do projeto.
+- **Blocos novos:** perguntas frequentes e depoimento, também na paleta.
