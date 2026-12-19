@@ -64,6 +64,12 @@ Fontes reais, sem precisar da Muse:
     (Carrinho Cheio Natal Monaco 18–20/12/2026, 6 páginas: capa +
     5 internas de preço, copiadas do post igual no Instagram
     @monacoatacado porque o carrossel do Facebook só entrega a capa).
+12. Supermercado Vasconcelos (Av. Henrique Bier, 1091, Campina;
+    facebook.com/people/Supermercado-Vasconcelos/100063652221667 e
+    @supermercado.vasconcelos, link share enviado pelo Matheus em
+    19/12/2026): mesmo esquema — vigia diário do perfil + posts de
+    encarte copiados de encartes-facebook.json/encartes-instagram.json
+    (Super Oferta 14/12, Hortifruti 02/12, Quarta do Açougue 16/12).
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -105,6 +111,9 @@ DIEHL_FACEBOOK = "https://www.facebook.com/diehlatacadista"
 DIEHL_SHARE = "https://www.facebook.com/share/1NJkbMyiky/"
 MONACO_FACEBOOK = "https://www.facebook.com/monacoatacadoevarejo"
 MONACO_SHARE = "https://www.facebook.com/share/p/1AXojneNnN/"
+VASCONCELOS_FACEBOOK = "https://www.facebook.com/people/Supermercado-Vasconcelos/100063652221667/"
+VASCONCELOS_SHARE = "https://www.facebook.com/share/1A9WUfYB1Y/"
+VASCONCELOS_INSTAGRAM = "https://www.instagram.com/supermercado.vasconcelos/"
 OUTRAS_FONTES = [
     {"mercado": "Macromix Atacado (ofertas)", "url": "https://macromixatacado.com.br/ofertas"},
     {"mercado": "Rede Ávila Supermercados (ofertas)", "url": REDE_AVILA_URL},
@@ -117,6 +126,8 @@ OUTRAS_FONTES = [
     {"mercado": "São Jorge Vicentina — Rua Principal, 85 (Instagram)", "url": SAO_JORGE_INSTAGRAM},
     {"mercado": "Diehl Atacadista — Santos Dumont (Facebook)", "url": DIEHL_FACEBOOK},
     {"mercado": "Monaco Atacado — São Borja, 606 (Facebook)", "url": MONACO_FACEBOOK},
+    {"mercado": "Supermercado Vasconcelos — Campina (Facebook)", "url": VASCONCELOS_FACEBOOK},
+    {"mercado": "Supermercado Vasconcelos — Campina (Instagram)", "url": VASCONCELOS_INSTAGRAM},
     {"mercado": "Atacadão São Leopoldo", "url": "https://ofertas.seusfolhetos.com.br/lojas/sao-leopoldo/atacadao/av-arnaldo-pereira-da-silva-1223"},
     {"mercado": "Rissul Online", "url": "https://www.rissul.com.br/"},
     {"mercado": "Zaffari", "url": "https://www.zaffari.com.br/ofertas"},
@@ -582,6 +593,33 @@ def coletar_monaco(saida):
             "sem duplicar.")
 
 
+def coletar_vasconcelos(saida):
+    """Supermercado Vasconcelos (Av. Henrique Bier, 1091, Campina):
+    oferta sai no Facebook/Instagram. Mesmo esquema do Diehl/Monaco:
+    vigia o perfil todo dia e os posts listados em
+    encartes-facebook.json/encartes-instagram.json são copiados para
+    dentro do site com dedupe; bloqueio -> aviso, sem inventar."""
+    try:
+        html = baixar(VASCONCELOS_FACEBOOK).replace("&amp;", "&")
+    except Exception as e:
+        saida["avisos"].append(
+            f"Supermercado Vasconcelos: Facebook não abriu para o robô ({e}); "
+            "encartes listados continuam copiados neste site e o "
+            "script tenta de novo todo dia.")
+        return
+    if "vasconcelos" not in html.lower():
+        saida["avisos"].append(
+            "Supermercado Vasconcelos: Facebook entregou só tela de login "
+            "para o robô; encartes listados seguem copiados neste "
+            "site, conferir oferta nova no link oficial.")
+    else:
+        saida["avisos"].append(
+            "Supermercado Vasconcelos (Campina): Facebook/Instagram oficial "
+            "vigiado todo dia; encarte novo entra em "
+            "encartes-facebook.json/encartes-instagram.json e é copiado "
+            "para dentro do site sem duplicar.")
+
+
 def imagens_post_instagram(url_post, item=None):
     """Páginas do encarte de um post público do Instagram, pela
     página de incorporação (/embed/): ela publica a display_url de
@@ -627,6 +665,10 @@ def imagens_post_facebook(url_post, item=None):
         paginas = imagens_post_instagram(item["instagram_url"])
         if paginas:
             return paginas
+    # permalink.php cai na tela de login p/ robô; /<id>/posts/<pfbid> abre
+    url_post = re.sub(
+        r"facebook\.com/permalink\.php\?story_fbid=(pfbid[0-9A-Za-z]+)&id=(\d+)",
+        r"facebook.com/\2/posts/\1", url_post or "")
     try:
         html = baixar(url_post).replace("&amp;", "&")
     except Exception:
@@ -1222,6 +1264,7 @@ def main():
     coletar_sao_jorge(saida)
     coletar_diehl(saida)
     coletar_monaco(saida)
+    coletar_vasconcelos(saida)
     _coletar_encartes_posts(saida, "encartes-instagram.json",
                             imagens_post_instagram, "Instagram")
     _coletar_encartes_posts(saida, "encartes-facebook.json",
