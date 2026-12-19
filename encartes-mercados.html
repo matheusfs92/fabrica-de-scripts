@@ -433,7 +433,7 @@ a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-
 
 <section id="encartes" data-pagina="encartes">
 <div class="cab"><div><h2>📄 Encartes da semana</h2><p>Macromix Atacado (Centro, Padre Reus e Scharlau), Rede Ávila, Supermercado Nunes (Campina), Mercado Vandeco (Scharlau), Grupo Economix (Super Economix + Eco Atacadista, sem duplicar) e São Jorge Vicentina. Toca para folhear completo; encarte vencido fica marcado e guardado como referência.</p></div>
-<a class="ver" href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Site oficial ↗</a></div>
+<a class="ver" href="#encartes">Encartes guardados aqui →</a></div>
 <div class="cab" style="margin-bottom:10px"><div><h2 style="font-size:21px">🏪 Escolhe o mercado</h2><p>Cada mercado tem a sua página separada, só com os encartes dele, para folhear página a página.</p></div></div>
 <div class="grade-mercados" id="grade-mercados"><div class="vazio">Carregando mercados…</div></div>
 <div class="cab" style="margin:24px 0 10px"><div><h2 style="font-size:21px">📄 Todos os encartes</h2><p>Toca num encarte para abrir na página do mercado e folhear.</p></div></div>
@@ -574,7 +574,7 @@ a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-
 <!--PN-FIM-->
 </main>
 
-<footer><div class="wrap">Feito pelo Matheus, de São Leopoldo/RS · <a href="meus-sites.html">Meus sites</a> · <a href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Macromix ofertas</a></div></footer>
+<footer><div class="wrap">Feito pelo Matheus, de São Leopoldo/RS · <a href="meus-sites.html">Meus sites</a></div></footer>
 
 <button class="barra-lista" id="barra-lista" type="button">
 <span style="font-size:26px">🧺</span>
@@ -676,7 +676,7 @@ function renderPrecos(){
      <div class="info"><h3>${esc(p.produto)}</h3>
       <span class="etiqueta ${ref?'ref':''}">${ref?'referência · vencido':ehMenor?'🏆 menor preço':p.categoria==='higiene'?'🧴 higiene':'🧺 cesta'}</span>
       <div class="meta"><b>${esc(p.mercado)}</b> · ${esc(p.encarte||'')} ${p.validade?'· '+esc(p.validade):''}
-      ${p.fonte?`· <a href="${esc(p.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</div></div>
+      ${p.fonte?'· fonte registrada nos dados':''}</div></div>
      <div class="lado"><div class="preco ${ehMenor&&!ref?'menor':''}">${dinheiro(p.preco)}</div>
       <button class="mais" type="button" aria-label="Adicionar ${esc(p.produto)} à lista" data-add="${esc(p.produto)}|${p.preco}|${esc(p.mercado)}">+</button></div>
     </article>`}).join('')
@@ -729,8 +729,8 @@ async function carregar(){
        <span class="folhear">${salvo?`📖 Folhear na página do mercado (${salvo.arquivos.length} pág.) →`:'📖 Abrir a página do mercado →'}</span></div></a>`}).join('')
       ||'<div class="vazio">Nenhum encarte coletado ainda.</div>';
     $('#grade-fontes').innerHTML=(dados.outras_fontes||[]).map(f=>`
-      <a class="fonte-card" href="${esc(f.url)}" target="_blank" rel="noopener">
-      <span class="icone">🏪</span><b>${esc(f.mercado)}</b><small>Ver ofertas oficiais ↗</small></a>`).join('');
+      <a class="fonte-card" href="${esc(linkFolhear(f.mercado))}">
+      <span class="icone">🏪</span><b>${esc(f.mercado)}</b><small>Encartes guardados neste site →</small></a>`).join('');
     const av=document.querySelector('#avisos-coleta');
     if(av)av.innerHTML=(dados.avisos||[]).map(a=>`<p class="nota" style="margin:8px 0">🤖 ${esc(a)}</p>`).join('');
   }catch(e){
@@ -753,7 +753,7 @@ const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.len
 /* pagina separada de cada mercado/loja para folhear os encartes dele */
 const linkFolhear=(nome,encarte,pagina,tipo)=>'encartes-mercado.html?'+new URLSearchParams(
   Object.assign(tipo==='loja'?{tipo:'loja'}:{},{mercado:nome},
-    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219maxireal2'})).toString();
+    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219local'})).toString();
 function renderMercados(){
   const grade=document.querySelector('#grade-mercados'); if(!grade)return;
   const lista=arquivosSalvos.encartes.filter(e=>e.tipo==='mercado');
@@ -781,12 +781,12 @@ function renderSalvos(tipo){
      ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
      <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
-     <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
+     <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB${e.tipo_copia==='print'?' · 🖨️ print da fonte oficial':''}
      ${e.arquivos[0]?`<br>🔒 sha256 ${esc(e.arquivos[0].sha256.slice(0,12))}…`:''}</div>
      ${e.arquivos.length?`<div class="acoes"><a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}">📖 Folhear →</a>
      <a class="baixar" href="${esc(e.arquivos[0].arquivo)}" download>⬇️ Baixar</a></div>
      ${e.arquivos.length>1?`<div class="paginas">${e.arquivos.map((a,i)=>`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,i+1,tipo))}">${a.tipo==='pdf'?'PDF':'pág. '+(i+1)}</a>`).join('')}</div>`:''}`
-     :`<div class="meta" style="margin-top:10px">⚠️ A fonte bloqueou o download por enquanto — <a href="${esc(e.fonte_url)}" target="_blank" rel="noopener">ver na fonte ↗</a>. O script tenta de novo todo dia.</div>`}
+     :`<div class="meta" style="margin-top:10px">⚠️ Não deu para guardar ainda — o script tenta de novo todo dia. Sem botão para site externo: propaganda de terceiro não entra aqui.</div>`}
      </div></article>`}).join('')
    :'<div class="vazio">Nenhum encarte salvo ainda.</div>';
   const nota=document.querySelector('#nota-salvos');
@@ -1364,7 +1364,7 @@ try{
       return '<article class="bp-item'+(i===menor?' menor':'')+'"><div class="icone">'+icone(i.produto,i.tipo)+'</div>'+
         '<div class="info"><b>'+esc(i.produto)+'</b>'+selos+
         '<small>📍 <b>'+esc(i.lugar)+'</b> · '+esc(i.detalhe||'')+(i.validade?' · '+esc(i.validade):'')+
-        (i.fonte?' · <a href="'+esc(i.fonte)+'" target="_blank" rel="noopener">fonte ↗</a>':'')+'</small></div>'+
+        (i.fonte?' · fonte registrada nos dados':'')+'</small></div>'+
         '<div class="bp-preco">'+(i.de&&i.de>i.preco?'<span class="unidade" style="text-decoration:line-through">'+brl(i.de)+'</span>':'')+
         '<span class="valor">'+brl(i.preco)+'</span>'+
         (i.unidade?'<span class="unidade">≈ '+brl(i.unidade.valor)+' '+i.unidade.rotulo+'</span>':'')+'</div></article>';
