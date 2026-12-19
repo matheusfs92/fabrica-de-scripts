@@ -547,6 +547,10 @@ const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let arquivosSalvos={encartes:[]};
 const salvoPorTitulo=t=>arquivosSalvos.encartes.find(e=>e.titulo===t&&e.arquivos.length);
 const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.length);
+/* pagina separada de cada loja para folhear os encartes dela */
+const linkFolhear=(nome,encarte,pagina)=>'encartes-mercado.html?'+new URLSearchParams(
+  Object.assign({tipo:'loja'},{mercado:nome},encarte?{encarte}:{},
+    pagina&&pagina>1?{pagina:String(pagina)}:{})).toString();
 /* rótulo do encarte salvo: futuro é "começa DD/MM", nunca "já passou".
    Só infere a data quando a validade está no formato dd/mm/aaaa a dd/mm/aaaa
    (validade de loja em texto livre não é adivinhada). */
@@ -563,14 +567,14 @@ function renderSalvos(tipo){
     const capa=e.arquivos.find(a=>a.tipo!=='pdf');
     const mb=(e.total_bytes/1048576).toFixed(1).replace('.',',');
     return `<article class="salvo">
-     ${capa?`<a href="${esc(capa.arquivo)}" target="_blank" rel="noopener"><img src="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy"></a>`:''}
+     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo))}"><img src="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
      <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
      <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
      ${e.arquivos[0]?`<br>🔒 sha256 ${esc(e.arquivos[0].sha256.slice(0,12))}…`:''}</div>
-     ${e.arquivos.length?`<div class="acoes"><a href="${esc(e.arquivos[0].arquivo)}" target="_blank" rel="noopener">Abrir aqui →</a>
+     ${e.arquivos.length?`<div class="acoes"><a href="${esc(linkFolhear(e.nome,e.id||e.titulo))}">📖 Folhear →</a>
      <a class="baixar" href="${esc(e.arquivos[0].arquivo)}" download>⬇️ Baixar</a></div>
-     ${e.arquivos.length>1?`<div class="paginas">${e.arquivos.map((a,i)=>`<a href="${esc(a.arquivo)}" target="_blank" rel="noopener">${a.tipo==='pdf'?'PDF':'pág. '+(i+1)}</a>`).join('')}</div>`:''}`
+     ${e.arquivos.length>1?`<div class="paginas">${e.arquivos.map((a,i)=>`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,i+1))}">${a.tipo==='pdf'?'PDF':'pág. '+(i+1)}</a>`).join('')}</div>`:''}`
      :`<div class="meta" style="margin-top:10px">⚠️ A fonte bloqueou o download por enquanto — <a href="${esc(e.fonte_url)}" target="_blank" rel="noopener">ver na fonte ↗</a>. O script tenta de novo todo dia.</div>`}
      </div></article>`}).join('')
    :'<div class="vazio">Nenhum encarte salvo ainda.</div>';
