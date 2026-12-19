@@ -280,39 +280,72 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 .pn-metodo .pn-painel p{margin:0;color:var(--suave);font-size:14.5px}
 .pn-formula{background:var(--cartao2);border:1px dashed var(--linha);border-radius:14px;padding:13px 15px;font-weight:750;font-size:14.5px;margin-top:11px}
 :focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+
+/* ===== páginas separadas (telas menores, cartões clicáveis) ===== */
+.pagina-oculta{display:none!important}
+a.pn-kpi,a.stat{text-decoration:none;color:inherit;display:block}
+a.pn-kpi{cursor:pointer;transition:transform .15s,box-shadow .15s}
+a.pn-kpi:active,a.stat:active{transform:scale(.98)}
+.pn-kpi .abrir{display:block;margin-top:9px;font-weight:950;color:var(--verde2);font-size:13.5px}
+html[data-tema=escuro] .pn-kpi .abrir{color:var(--lima)}
+a.stat .abrir{display:block;font-size:11px;font-weight:900;opacity:.92;margin-top:2px}
+.grade-paginas{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:760px){.grade-paginas{grid-template-columns:repeat(3,1fr)}}
+.cartao-pagina{background:var(--cartao);border:1px solid var(--linha);border-radius:20px;padding:18px;text-decoration:none;box-shadow:0 6px 20px rgba(11,60,38,.06);display:flex;flex-direction:column;gap:6px;min-height:132px}
+.cartao-pagina:active{transform:scale(.98)}
+.cartao-pagina .icone{font-size:34px;line-height:1}
+.cartao-pagina b{font-size:18px;line-height:1.2}
+.cartao-pagina small{color:var(--suave);font-size:13.5px;line-height:1.4;flex:1}
+.cartao-pagina .abrir{font-weight:950;color:var(--verde2);font-size:14px}
+html[data-tema=escuro] .cartao-pagina .abrir{color:var(--lima)}
+.voltar-inicio{display:inline-flex;gap:6px;align-items:center;font-weight:900;color:var(--verde2);text-decoration:none;margin:4px 0 2px}
+html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
+.marca-link{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;min-width:0}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
 <body>
 <div class="topo"><div class="topo-in">
-<div class="logo">🏬</div>
-<div class="marca">Lojas e comércios<small>Encartes São Leopoldo</small></div>
+<a class="marca-link" href="#inicio" aria-label="Voltar ao início"><div class="logo">🏬</div>
+<div class="marca">Lojas e comércios<small>Encartes São Leopoldo</small></div></a>
 <div class="acoes"><a class="btn-topo sites" href="meus-sites.html">Meus sites</a><button class="btn-topo" id="tema" type="button">🌙</button></div>
 </div></div>
 
-<header class="hero"><div class="wrap">
+<header class="hero" data-pagina="inicio"><div class="wrap">
 <a class="voltar" href="encartes-mercados.html">← Mercados e preços</a>
 <h1>Encartes das <em>lojas</em><br>da cidade</h1>
 <p>Móveis, eletro, construção, farmácia e moda em São Leopoldo — conferidos em fonte real, com endereço e validade.</p>
 <div class="stats">
-<div class="stat"><b id="n-lojas">–</b><small>lojas acompanhadas</small></div>
-<div class="stat"><b id="n-vigentes">–</b><small>encartes vigentes</small></div>
-<div class="stat"><b id="n-produtos">–</b><small>produtos com preço</small></div>
-<div class="stat"><b id="n-conferido">–</b><small>última conferência</small></div>
+<a class="stat" href="#lojas"><b id="n-lojas">–</b><small>lojas acompanhadas</small><span class="abrir">abrir →</span></a>
+<a class="stat" href="#lojas"><b id="n-vigentes">–</b><small>encartes vigentes</small><span class="abrir">abrir →</span></a>
+<a class="stat" href="#consulta"><b id="n-produtos">–</b><small>produtos com preço</small><span class="abrir">consultar →</span></a>
+<a class="stat" href="#evolucao"><b id="n-conferido">–</b><small>última conferência</small><span class="abrir">evolução →</span></a>
 </div>
 </div></header>
 
 <main class="wrap">
+<section id="inicio" data-pagina="inicio">
+<div class="cab"><div><h2>🧭 O que tu quer ver?</h2><p>Cada assunto tem a sua página. Toca num cartão para abrir — sem rolar a página inteira.</p></div></div>
+<div class="grade-paginas">
+<a class="cartao-pagina" href="#panorama"><span class="icone">📊</span><b>Panorama das lojas</b><small>Produtos acompanhados, maior desconto e variação.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#consulta"><span class="icone">🔎</span><b>Consultar tudo</b><small>Busca em mercados, lojas, encartes e histórico.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#promocoes"><span class="icone">🔥</span><b>Promoções</b><small>Produtos com preço publicado, do menor ao maior.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#lojas"><span class="icone">🏬</span><b>Lojas e encartes</b><small>Encartes das lojas e os salvos neste site.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#evolucao"><span class="icone">📈</span><b>Evolução</b><small>Histórico dos valores das lojas em gráfico.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="encartes-mercados.html"><span class="icone">🛒</span><b>Mercados e preços</b><small>Encartes dos mercados e comparação da cesta.</small><span class="abrir">Abrir →</span></a>
+</div>
+</section>
+
 <!--PN-INICIO-->
-<section id="panorama-lojas">
+<section id="panorama-lojas" data-pagina="panorama">
 <div class="cab"><div><span class="pn-eyebrow">Panorama das lojas · São Leopoldo</span>
 <h2>📊 O que os encartes estão mostrando</h2>
 <p>Indicadores dos produtos de loja guardados neste site, com loja, data e fonte. Desconto anunciado não é o mesmo que queda confirmada.</p></div></div>
 <div class="pn-kpis">
-<div class="pn-kpi"><small>🏬 Produtos acompanhados</small><b id="pn-l-produtos">–</b><span id="pn-l-produtos-sub">com preço guardado</span></div>
-<div class="pn-kpi amarelo"><small>🏷️ Maior desconto anunciado</small><b id="pn-l-desconto">–</b><span id="pn-l-desconto-sub">preço “de” contra o de agora</span></div>
-<div class="pn-kpi lima"><small>🗂️ Encartes guardados</small><b id="pn-l-encartes">–</b><span>salvos para olhar no futuro</span></div>
-<div class="pn-kpi vermelho"><small>📈 Variação confirmada</small><b id="pn-l-variacao">–</b><span id="pn-l-variacao-sub">produtos com 2 conferências ou mais</span></div>
+<a class="pn-kpi" href="#consulta"><small>🏬 Produtos acompanhados</small><b id="pn-l-produtos">–</b><span id="pn-l-produtos-sub">com preço guardado</span><span class="abrir">toca para abrir →</span></a>
+<a class="pn-kpi amarelo" href="#promocoes"><small>🏷️ Maior desconto anunciado</small><b id="pn-l-desconto">–</b><span id="pn-l-desconto-sub">preço “de” contra o de agora</span><span class="abrir">toca para abrir →</span></a>
+<a class="pn-kpi lima" href="#salvos"><small>🗂️ Encartes guardados</small><b id="pn-l-encartes">–</b><span>salvos para olhar no futuro</span><span class="abrir">toca para abrir →</span></a>
+<a class="pn-kpi vermelho" href="#evolucao"><small>📈 Variação confirmada</small><b id="pn-l-variacao">–</b><span id="pn-l-variacao-sub">produtos com 2 conferências ou mais</span><span class="abrir">toca para abrir →</span></a>
 </div>
 <div class="pn-duas">
 <div class="pn-painel"><h3>↗ Maiores altas nas lojas</h3><p class="sub">Última conferência contra a anterior, mesmo produto e loja.</p><div id="pn-l-altas"><p class="nota">Carregando…</p></div></div>
@@ -324,7 +357,7 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 <tbody id="pn-l-tabela"><tr><td colspan="5">Carregando produtos guardados…</td></tr></tbody></table></div>
 </section>
 <!--PN-FIM-->
-<section id="consulta">
+<section id="consulta" data-pagina="consulta">
 <div class="cab"><div><h2>🔎 Consultar tudo à venda</h2><p>Busca de uma vez nos mercados e nas lojas: produto, preço, encarte e histórico guardado. Digita o que tu procura.</p></div></div>
 <div class="cartao-hist">
 <div class="busca" style="margin-top:0;box-shadow:none;border:1.5px solid var(--linha)">
@@ -342,12 +375,12 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 </div>
 </section>
 
-<section id="promocoes">
+<section id="promocoes" data-pagina="promocoes">
 <div class="cab"><div><h2>🔥 Promoções em destaque</h2><p>Produtos com preço publicado pelas lojas, do menor para o maior. Toca para ver a fonte.</p></div></div>
 <div class="trilho" id="trilho-promos"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
 </section>
 
-<section id="lojas">
+<section id="lojas" data-pagina="lojas">
 <div class="cab"><div><h2>🏬 Lojas e comércios</h2><p>Toca numa categoria para filtrar. Encarte de rede pode variar por loja: confirma na loja de São Leopoldo antes de ir.</p></div></div>
 <div class="chips" id="chips-lojas">
 <button class="chip ativo" data-loja="todas" type="button">Todas</button>
@@ -361,13 +394,13 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 </section>
 
 
-<section id="salvos">
+<section id="salvos" data-pagina="lojas">
 <div class="cab"><div><h2>💾 Encartes salvos neste site</h2><p>Guardados aqui dentro, no teu site — abre mesmo se o site da loja sair do ar. Cada arquivo é conferido (só imagem/PDF, com impressão digital sha256) e o encarte antigo não é apagado: fica para olhar no futuro e comparar.</p></div></div>
 <div class="salvos" id="grade-salvos"><div class="vazio">Carregando encartes salvos…</div></div>
 <p class="nota" id="nota-salvos" style="margin-top:12px"></p>
 </section>
 
-<section id="evolucao">
+<section id="evolucao" data-pagina="evolucao">
 <div class="cab"><div><h2>📈 Evolução dos valores das lojas</h2><p>O que aparece nos encartes das lojas, guardado com a data em que foi conferido. Nada é estimado: o gráfico enche a cada conferência nova do script.</p></div></div>
 <div class="cartao-hist">
 <div class="stats-hist">
@@ -388,7 +421,7 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 <div class="cartao-hist" id="lista-descontos-lojas"><p class="nota">Carregando descontos…</p></div>
 </section>
 
-<section id="historico-lojas">
+<section id="historico-lojas" data-pagina="evolucao">
 <div class="cab"><div><h2>🗂️ Histórico arquivado</h2><p>Um script baixa e guarda encartes, promoções e preços todo dia, com data e fonte — mesmo depois que a promoção acabar, fica aqui para comparar.</p></div></div>
 <div class="cartao-hist">
 <div class="stats-hist">
@@ -402,12 +435,12 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 </div>
 </section>
 
-<section>
+<section data-pagina="lojas">
 <div class="aviso"><b>⚠️ Antes de ir:</b> encarte de rede pode variar por loja e oferta vale enquanto durar o estoque. Confere a validade e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
 <p class="nota" style="margin-top:14px">🤖+⚙️ A busca da IA confere loja, endereço, encarte e validade em fonte real; o script coletor confere se os links continuam vivos. Sem fonte, a loja não entra. <a href="encartes-mercados.html"><b>Ver mercados e comparar preços →</b></a></p>
 </section>
 <!--PN-INICIO-->
-<section id="metodologia-lojas">
+<section id="metodologia-lojas" data-pagina="evolucao">
 <div class="cab"><div><span class="pn-eyebrow">Transparência</span>
 <h2>🔬 Como a gente coleta e calcula</h2>
 <p>Para qualquer pessoa conferir, repetir e cobrar a gente se algo estiver errado.</p></div></div>
@@ -425,13 +458,13 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 <footer><div class="wrap">Feito pelo Matheus, de São Leopoldo/RS · <a href="encartes-mercados.html">Encartes e preços</a> · <a href="meus-sites.html">Meus sites</a></div></footer>
 
 <nav class="menu">
-<a href="encartes-mercados.html#destaques"><span>🏆</span>Ofertas</a>
-<a href="encartes-mercados.html#encartes"><span>📄</span>Encartes</a>
-<a href="encartes-lojas.html" class="ativo"><span>🏬</span>Lojas</a>
-<a href="encartes-mercados.html#precos"><span>⚖️</span>Preços</a>
-<a href="#evolucao"><span>📈</span>Evolução</a>
-<a href="encartes-mercados.html#notas"><span>🧾</span>Notas</a>
-<a href="meus-sites.html"><span>🏠</span>Meus sites</a>
+<a href="#inicio" data-menu="inicio"><span>🏠</span>Início</a>
+<a href="#consulta" data-menu="consulta"><span>🔎</span>Consultar</a>
+<a href="#promocoes" data-menu="promocoes"><span>🔥</span>Promoções</a>
+<a href="#lojas" data-menu="lojas"><span>🏬</span>Lojas</a>
+<a href="#evolucao" data-menu="evolucao"><span>📈</span>Evolução</a>
+<a href="encartes-mercados.html"><span>🛒</span>Mercados</a>
+<a href="meus-sites.html"><span>🗂️</span>Meus sites</a>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -734,5 +767,29 @@ try{
 }catch(e){const t=$('pn-l-tabela');if(t)t.innerHTML='<tr><td colspan="5">Não deu para carregar os produtos guardados agora.</td></tr>'}
 })();
 </script><!--PN-FIM-->
+
+<script>
+/* ===== páginas separadas: cada tela mostra só a sua parte ===== */
+(function(){
+  var MAPA={'inicio':'inicio','panorama':'panorama','panorama-lojas':'panorama','consulta':'consulta','promocoes':'promocoes','lojas':'lojas','salvos':'lojas','evolucao':'evolucao','historico-lojas':'evolucao','metodologia-lojas':'evolucao'};
+  function paginaAtual(){
+    var h=(location.hash||'').replace('#','');
+    return MAPA[h]||'inicio';
+  }
+  function mostrar(){
+    var pag=paginaAtual();
+    document.querySelectorAll('[data-pagina]').forEach(function(el){
+      el.classList.toggle('pagina-oculta',el.dataset.pagina!==pag);
+    });
+    document.querySelectorAll('.menu a[data-menu]').forEach(function(a){
+      a.classList.toggle('ativo',a.dataset.menu===pag);
+    });
+    document.body.dataset.paginaAtual=pag;
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',mostrar);
+  mostrar();
+})();
+</script>
 </body>
 </html>
