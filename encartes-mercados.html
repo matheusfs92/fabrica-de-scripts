@@ -1,162 +1,435 @@
 <!doctype html>
-<html lang="pt-BR" data-tema="escuro">
+<html lang="pt-BR" data-tema="claro">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Encartes e preços — Mercados de São Leopoldo</title>
-<meta name="description" content="Encartes vigentes do Macromix e comparação de preços de cesta básica e higiene em São Leopoldo/RS, com fonte e validade.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Encartes São Leopoldo — ofertas e comparação de preços</title>
+<meta name="description" content="Encartes vigentes dos mercados de São Leopoldo/RS e comparação de preços de cesta básica e higiene, com fonte e validade.">
+<meta name="theme-color" content="#0b5d3b">
 <style>
-:root{--fundo:#0d1117;--cartao:#161c26;--cartao2:#1c2432;--texto:#f4f1e8;--suave:#b8b2a4;--linha:#2a3345;--verde:#35c759;--amarelo:#ffd23f;--vermelho:#ff6b5e}
-html[data-tema=claro]{--fundo:#f6f4ee;--cartao:#fff;--cartao2:#fbf9f3;--texto:#1c1a14;--suave:#5d594d;--linha:#e0d8c6}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
-a{color:inherit}.topo{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
-.topo-in{max-width:1080px;margin:auto;padding:13px 18px;display:flex;gap:12px;align-items:center}.marca{font-weight:850}.topo nav{margin-left:auto;display:flex;gap:8px}
-.botao{border:1px solid var(--linha);background:var(--cartao);color:var(--texto);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
-.hero{max-width:1080px;margin:auto;padding:46px 18px 10px;text-align:center}
-.etiqueta{display:inline-block;border:1px solid var(--linha);background:var(--cartao);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
-h1{font-size:clamp(34px,6.5vw,58px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 10px}h1 span{color:var(--verde)}
-.hero p{max-width:680px;margin:auto;color:var(--suave);font-size:17.5px}
-.numeros{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 4px}
-.numero{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:12px 20px;min-width:132px}.numero b{display:block;font-size:25px}.numero small{color:var(--suave)}
-main{max-width:1080px;margin:auto;padding:18px}
-section{margin:34px 0}h2{font-size:27px;letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--suave);margin:0 0 16px}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.encarte{background:linear-gradient(180deg,var(--cartao2),var(--cartao));border:1px solid var(--linha);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.encarte img{width:100%;height:210px;object-fit:cover;object-position:top;background:#222}
-.encarte .corpo{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
-.selo{align-self:flex-start;font-size:12.5px;font-weight:850;border-radius:999px;padding:4px 11px;background:rgba(53,199,89,.16);color:var(--verde)}
-.selo.vencido{background:rgba(255,107,94,.15);color:var(--vermelho)}
-.encarte h3{margin:0;font-size:17.5px;line-height:1.3}.validade{color:var(--suave);font-size:14.5px}.abrir{margin-top:auto;font-weight:850;color:var(--verde)}
-.ferramentas{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.busca{flex:1 1 240px;display:flex;gap:9px;align-items:center;background:var(--cartao);border:1px solid var(--linha);border-radius:15px;padding:4px 16px}
-.busca input{flex:1;min-width:0;border:0;background:transparent;color:var(--texto);font-size:16.5px;padding:11px 0;outline:none}
-.filtro{border:1px solid var(--linha);background:transparent;color:var(--suave);border-radius:999px;padding:10px 16px;font-weight:750;cursor:pointer}
-.filtro.ativo{background:var(--verde);border-color:var(--verde);color:#08130b}
-.tabela-caixa{overflow-x:auto;border:1px solid var(--linha);border-radius:18px;background:var(--cartao)}
-table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--linha);vertical-align:top}
-th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}tr:last-child td{border-bottom:0}
-.preco{font-size:19px;font-weight:850;white-space:nowrap}.menor{color:var(--verde)}
-.tag{font-size:12px;font-weight:800;border:1px solid var(--linha);border-radius:999px;padding:3px 9px;color:var(--suave);white-space:nowrap}
-.fonte{font-size:13.5px;color:var(--suave)} .fonte a{color:var(--verde);font-weight:700}
-.aviso{background:var(--cartao);border:1px solid var(--linha);border-left:5px solid var(--amarelo);border-radius:16px;padding:16px 18px;color:var(--suave)}
-form.adicionar{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:10px;margin-top:14px}
-form.adicionar input,form.adicionar select{background:var(--cartao);border:1px solid var(--linha);border-radius:13px;color:var(--texto);padding:12px 14px;font-size:16px;min-width:0}
-form.adicionar button{background:var(--verde);border:0;border-radius:13px;padding:12px 18px;font-weight:850;cursor:pointer;color:#08130b}
-.fontes{display:flex;gap:10px;flex-wrap:wrap}.fontes a{border:1px solid var(--linha);background:var(--cartao);border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:750}
-footer{border-top:1px solid var(--linha);margin-top:40px}.rodape{max-width:1080px;margin:auto;padding:24px 18px 38px;color:var(--suave);display:flex;gap:14px;flex-wrap:wrap}
-code{background:var(--cartao2);border:1px solid var(--linha);border-radius:7px;padding:2px 7px}
-@media(max-width:640px){form.adicionar{grid-template-columns:1fr 1fr}.topo nav a{display:none}th:nth-child(4),td:nth-child(4){display:none}table{min-width:0}}
+:root{
+ --verde:#0b5d3b;--verde2:#128a52;--lima:#b7e33d;--amarelo:#ffc928;--vermelho:#d93a2b;
+ --fundo:#f4f6f1;--cartao:#fff;--cartao2:#eef4ea;--texto:#14201a;--suave:#5c6b62;--linha:#dde5da;
+ --sombra:0 10px 30px rgba(11,60,38,.10);--raio:20px;
+}
+html[data-tema=escuro]{--fundo:#0c120e;--cartao:#16201a;--cartao2:#1c2a20;--texto:#f2f5ef;--suave:#a9b8ad;--linha:#2a3a2f;--sombra:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5;padding-bottom:92px}
+a{color:inherit}button,input,select{font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+/* topo */
+.topo{position:sticky;top:0;z-index:40;background:var(--verde);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.topo-in{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1120px;margin:auto}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--amarelo);display:grid;place-items:center;font-size:23px;flex:none}
+.marca{font-weight:900;line-height:1.1;font-size:17px}.marca small{display:block;font-weight:600;opacity:.85;font-size:12.5px}
+.topo .acoes{margin-left:auto;display:flex;gap:8px}
+.btn-topo{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:9px 14px;font-weight:750;text-decoration:none;cursor:pointer;font-size:14.5px;white-space:nowrap}
+/* hero */
+.hero{background:linear-gradient(150deg,#0b5d3b 0%,#0e7a47 55%,#159a58 100%);color:#fff;border-radius:0 0 30px 30px;padding:26px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(183,227,61,.22)}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.04;letter-spacing:-.03em;margin:8px 0 10px;max-width:640px;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--amarelo)}
+.hero p{margin:0;max-width:560px;opacity:.94;font-size:16.5px;position:relative;z-index:1}
+.selo-cidade{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;position:relative;z-index:1}
+.busca{margin-top:20px;background:#fff;border-radius:16px;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;box-shadow:0 14px 30px rgba(0,0,0,.22);position:relative;z-index:1}
+.busca span{font-size:20px}
+.busca input{flex:1;min-width:0;border:0;outline:none;font-size:17px;color:#14201a;padding:11px 0;background:transparent}
+.busca button{background:var(--verde);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:850;cursor:pointer}
+.stats{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.stat{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:11px 14px;text-align:center}
+.stat b{display:block;font-size:23px;line-height:1.1}.stat small{opacity:.9;font-size:12.5px;font-weight:650}
+/* secoes */
+section{margin:30px 0;scroll-margin-top:84px}
+.cab{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
+.cab h2{font-size:clamp(22px,5vw,30px);letter-spacing:-.02em;margin:0;line-height:1.15}
+.cab p{margin:3px 0 0;color:var(--suave);font-size:15px}
+.cab .ver{margin-left:auto;font-weight:850;color:var(--verde2);text-decoration:none;white-space:nowrap;font-size:15px}
+html[data-tema=escuro] .cab .ver{color:var(--lima)}
+/* trilho horizontal */
+.trilho{display:flex;gap:14px;overflow-x:auto;padding:4px 16px 16px;margin:0 -16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+/* destaques */
+.destaque{flex:0 0 218px;scroll-snap-align:start;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:5px}
+.destaque .icone{width:52px;height:52px;border-radius:16px;background:var(--cartao2);display:grid;place-items:center;font-size:27px}
+.destaque h3{margin:6px 0 0;font-size:15.5px;line-height:1.3;min-height:40px}
+.destaque .mercado{color:var(--suave);font-size:13.5px}
+.preco-grande{font-size:27px;font-weight:950;letter-spacing:-.02em;color:var(--verde2);line-height:1.1}
+html[data-tema=escuro] .preco-grande{color:var(--lima)}
+.etiqueta{display:inline-flex;align-self:flex-start;font-size:11.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#e7f6ec;color:#0b6b3a}
+html[data-tema=escuro] .etiqueta{background:#173b25;color:#8fe6ae}
+.etiqueta.ref{background:#fdf0d5;color:#8a5b00}
+html[data-tema=escuro] .etiqueta.ref{background:#3d2f0d;color:#ffd97a}
+.add{margin-top:auto;border:0;background:var(--verde);color:#fff;border-radius:12px;padding:11px;font-weight:850;cursor:pointer;font-size:15px}
+.add:active{transform:scale(.98)}
+/* encartes */
+.encarte{flex:0 0 252px;scroll-snap-align:start;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;text-decoration:none;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.encarte .capa{position:relative}
+.encarte img{width:100%;height:300px;object-fit:cover;object-position:top;display:block;background:#dfe7dc}
+.encarte .estado{position:absolute;top:12px;left:12px;background:var(--verde2);color:#fff;font-size:12.5px;font-weight:900;border-radius:999px;padding:5px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.encarte .estado.vencido{background:#6b7280}
+.encarte .estado.amanha{background:var(--amarelo);color:#4a3500}
+.encarte .corpo{padding:15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.encarte h3{margin:0;font-size:16.5px;line-height:1.32}
+.validade{color:var(--suave);font-size:14px}
+.folhear{margin-top:auto;background:var(--cartao2);border-radius:12px;text-align:center;padding:11px;font-weight:900;color:var(--verde)}
+html[data-tema=escuro] .folhear{color:var(--lima)}
+/* filtros */
+.chips{display:flex;gap:9px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--linha);background:var(--cartao);color:var(--suave);border-radius:999px;padding:10px 17px;font-weight:800;cursor:pointer;font-size:15px}
+.chip.ativo{background:var(--verde);border-color:var(--verde);color:#fff}
+.ordenar{display:flex;align-items:center;gap:10px;margin:2px 0 14px;color:var(--suave);font-size:14.5px;font-weight:650}
+.ordenar select{margin-left:auto;background:var(--cartao);color:var(--texto);border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px;font-weight:750}
+/* lista de precos */
+.lista{display:grid;gap:11px}
+.item{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:15px;display:flex;gap:13px;align-items:center;box-shadow:0 4px 16px rgba(11,60,38,.05)}
+.item .icone{width:50px;height:50px;flex:none;border-radius:15px;background:var(--cartao2);display:grid;place-items:center;font-size:26px}
+.item .info{flex:1;min-width:0}
+.item h3{margin:0;font-size:16px;line-height:1.3}
+.item .meta{color:var(--suave);font-size:13.5px;margin-top:3px}
+.item .meta a{color:var(--verde2);font-weight:750}
+html[data-tema=escuro] .item .meta a{color:var(--lima)}
+.item .lado{text-align:right;flex:none}
+.item .preco{font-size:21px;font-weight:950;letter-spacing:-.02em;white-space:nowrap}
+.item .preco.menor{color:var(--verde2)}
+html[data-tema=escuro] .item .preco.menor{color:var(--lima)}
+.mais{margin-top:7px;width:42px;height:42px;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:23px;font-weight:900;cursor:pointer;line-height:1}
+.vazio{background:var(--cartao);border:1.5px dashed var(--linha);border-radius:18px;padding:26px;text-align:center;color:var(--suave)}
+/* fontes */
+.fontes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}
+.fonte-card{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:17px;text-decoration:none;box-shadow:0 4px 16px rgba(11,60,38,.05)}
+.fonte-card .icone{font-size:27px}
+.fonte-card b{display:block;margin-top:7px;font-size:16px}
+.fonte-card small{color:var(--suave)}
+/* adicionar preco */
+details.adicionar{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:6px 18px 18px;box-shadow:var(--sombra)}
+details.adicionar summary{cursor:pointer;font-weight:900;font-size:17px;padding:14px 0 6px;list-style:none}
+details.adicionar summary::-webkit-details-marker{display:none}
+form.grade{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:10px;margin-top:10px}
+form.grade input{background:var(--fundo);border:1.5px solid var(--linha);border-radius:13px;color:var(--texto);padding:13px 14px;font-size:16px;min-width:0;width:100%}
+form.grade button{grid-column:1/-1;background:var(--verde);color:#fff;border:0;border-radius:13px;padding:14px;font-weight:900;cursor:pointer;font-size:16px}
+.nota{color:var(--suave);font-size:14px}
+.aviso{background:#fff8e1;border:1px solid #f0d98c;border-radius:18px;padding:16px 18px;color:#5c4700;font-size:15px}
+html[data-tema=escuro] .aviso{background:#2e270f;border-color:#5c4d17;color:#f0d98c}
+footer{border-top:1px solid var(--linha);margin-top:36px;padding:22px 0 8px;color:var(--suave);font-size:14.5px}
+footer a{font-weight:750}
+/* barra da lista + menu inferior */
+.barra-lista{position:fixed;left:14px;right:14px;bottom:78px;z-index:45;background:var(--verde);color:#fff;border-radius:18px;padding:13px 17px;display:none;align-items:center;gap:12px;box-shadow:0 16px 36px rgba(0,0,0,.3);cursor:pointer;border:0;text-align:left}
+.barra-lista.mostra{display:flex}
+.barra-lista b{font-size:17px}.barra-lista small{opacity:.9;display:block}
+.barra-lista .total{margin-left:auto;font-size:20px;font-weight:950;white-space:nowrap}
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:46;background:var(--cartao);border-top:1px solid var(--linha);display:flex;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.menu a{flex:1;text-align:center;text-decoration:none;color:var(--suave);font-size:12px;font-weight:800;padding:4px 0}
+.menu a span{display:block;font-size:21px;line-height:1.25}
+.menu a.ativo{color:var(--verde2)}
+html[data-tema=escuro] .menu a.ativo{color:var(--lima)}
+/* gaveta da lista */
+.fundo-gaveta{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none}
+.fundo-gaveta.aberta{display:block}
+.gaveta{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--cartao);border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .28s ease}
+.gaveta.aberta{transform:none}
+.gaveta h2{margin:0 0 4px;font-size:23px}
+.linha-lista{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-lista .info{flex:1;min-width:0}.linha-lista small{color:var(--suave);display:block}
+.qtd{display:flex;align-items:center;gap:8px}
+.qtd button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--linha);background:var(--fundo);color:var(--texto);font-weight:900;cursor:pointer}
+.total-lista{display:flex;justify-content:space-between;font-size:19px;font-weight:950;padding:16px 0 4px}
+.gaveta .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gaveta .acoes button,.gaveta .acoes a{border-radius:14px;padding:14px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer;font-size:15.5px}
+.btn-verde{background:var(--verde);color:#fff;border:0}
+.btn-claro{background:var(--cartao2);color:var(--texto);border:1.5px solid var(--linha)}
+.fechar{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:var(--cartao2);color:var(--texto);font-size:18px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:170px;transform:translate(-50%,20px);background:#14201a;color:#fff;border-radius:999px;padding:11px 19px;font-weight:800;z-index:60;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.mostra{opacity:1;transform:translate(-50%,0)}
+.esqueleto{flex:0 0 218px;height:230px;border-radius:var(--raio);background:linear-gradient(100deg,var(--cartao2) 40%,var(--cartao) 50%,var(--cartao2) 60%);background-size:200% 100%;animation:brilho 1.2s infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+@media(min-width:760px){
+ .trilho{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0 8px}
+ .encarte{flex:1 1 240px;max-width:262px}.destaque{flex:1 1 200px;max-width:252px}
+ .lista{grid-template-columns:1fr 1fr}
+ .menu{display:none}body{padding-bottom:26px}.barra-lista{left:auto;right:22px;bottom:22px;width:390px}
+ form.grade button{grid-column:auto}
+}
+@media(max-width:480px){.topo .btn-topo.sites{display:none}form.grade{grid-template-columns:1fr 1fr}form.grade input:first-child{grid-column:1/-1}.stats{gap:7px}.stat{padding:9px 6px}.stat b{font-size:19px}}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
 <body>
-<div class="topo"><div class="topo-in"><div class="marca">🛒 Encartes São Leopoldo</div>
-<nav><a class="botao" href="meus-sites.html">Meus sites</a><button class="botao" id="tema" type="button">☀️ Claro</button></nav></div></div>
+<div class="topo"><div class="topo-in">
+<div class="logo">🛒</div>
+<div class="marca">Encartes São Leopoldo<small>ofertas e preços da cidade</small></div>
+<div class="acoes"><a class="btn-topo sites" href="meus-sites.html">Meus sites</a><button class="btn-topo" id="tema" type="button">🌙</button></div>
+</div></div>
 
-<header class="hero"><span class="etiqueta">São Leopoldo · RS</span>
-<h1>Encartes e preços<br>dos <span>mercados</span></h1>
-<p>Encartes vigentes do Macromix Atacado e comparação de preços de cesta básica e higiene, sempre com fonte e validade. Preço sem fonte não entra.</p>
-<div class="numeros">
-<div class="numero"><b id="n-encartes">–</b><small>encartes vigentes</small></div>
-<div class="numero"><b id="n-precos">–</b><small>preços comparados</small></div>
-<div class="numero"><b id="n-atualizado">–</b><small>última coleta</small></div>
+<header class="hero"><div class="wrap">
+<span class="selo-cidade">📍 São Leopoldo · RS</span>
+<h1>Não pague mais caro<br>sem <em>comparar</em> antes</h1>
+<p>Encartes vigentes dos mercados da cidade e os preços da cesta básica e da higiene lado a lado — sempre com fonte e validade.</p>
+<label class="busca"><span>🔎</span><input id="busca" type="search" placeholder="Buscar: arroz, papel higiênico, frango…" autocomplete="off"><button type="button" id="ir-busca">Buscar</button></label>
+<div class="stats">
+<div class="stat"><b id="n-encartes">–</b><small>encartes vigentes</small></div>
+<div class="stat"><b id="n-precos">–</b><small>preços comparados</small></div>
+<div class="stat"><b id="n-atualizado">–</b><small>última coleta</small></div>
+</div>
 </div></header>
 
-<main>
-<section><h2>📄 Encartes do Macromix</h2>
-<p class="sub">Direto da API pública do site oficial. Toca no encarte para folhear completo. Lojas em São Leopoldo: Centro, Padre Reus e Scharlau.</p>
-<div class="grade" id="encartes"><p class="sub">Carregando encartes…</p></div></section>
-
-<section><h2>⚖️ Comparação de preços</h2>
-<p class="sub">Cesta básica e higiene pessoal. O menor preço de cada produto aparece em verde. Encarte vencido fica marcado como referência.</p>
-<div class="ferramentas">
-<label class="busca">🔎 <input id="busca" type="search" placeholder="Buscar produto… ex.: arroz, papel higiênico"></label>
-<button class="filtro ativo" data-cat="todos" type="button">Todos</button>
-<button class="filtro" data-cat="cesta" type="button">🧺 Cesta básica</button>
-<button class="filtro" data-cat="higiene" type="button">🧴 Higiene</button>
-<button class="filtro" data-cat="outros" type="button">Outros</button>
-</div>
-<div class="tabela-caixa"><table><thead><tr><th>Produto</th><th>Preço</th><th>Mercado</th><th>Validade / origem</th></tr></thead>
-<tbody id="precos"><tr><td colspan="4">Carregando preços…</td></tr></tbody></table></div>
-
-<form class="adicionar" id="adicionar">
-<input id="novo-produto" placeholder="Produto que tu viu na loja" required>
-<input id="novo-preco" placeholder="Preço ex.: 9,99" inputmode="decimal" required>
-<input id="novo-mercado" placeholder="Mercado" required>
-<button type="submit">➕ Adicionar</button>
-</form>
-<p class="sub" style="margin-top:8px">Preço que tu adiciona fica salvo só neste aparelho e entra na comparação na hora.</p>
+<main class="wrap">
+<section id="destaques">
+<div class="cab"><div><h2>🏆 Menores preços</h2><p>Os mais baratos que encontramos agora. Toca em adicionar e monta tua lista.</p></div></div>
+<div class="trilho" id="trilho-destaques"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
 </section>
 
-<section><h2>🏪 Fontes acompanhadas</h2>
-<p class="sub">Links oficiais e de encartes da cidade para conferir antes de sair de casa.</p>
-<div class="fontes" id="fontes"></div></section>
+<section id="encartes">
+<div class="cab"><div><h2>📄 Encartes da semana</h2><p>Macromix Atacado — lojas Centro, Padre Reus e Scharlau. Toca para folhear completo.</p></div>
+<a class="ver" href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Site oficial ↗</a></div>
+<div class="trilho" id="trilho-encartes"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
+</section>
 
-<section><div class="aviso"><b style="color:var(--texto)">Como atualiza sem depender de ninguém:</b>
-o script <code>encartes-mercados/coletor.py</code> busca os encartes na API do Macromix e os preços publicados do Rissul, e grava <code>dados.json</code>, que esta página lê.
-Limite honesto: o encarte do Macromix é imagem; o preço de dentro da imagem não vira número automático — por isso cada encarte mostra a capa e o link completo, e preço só entra na tabela quando a fonte publica o valor ou ele é conferido e registrado com fonte.</div></section>
+<section id="precos">
+<div class="cab"><div><h2>⚖️ Comparar preços</h2><p>Menor preço de cada produto em verde. Encarte vencido fica marcado como referência, nunca como oferta.</p></div></div>
+<div class="chips" id="chips">
+<button class="chip ativo" data-cat="todos" type="button">Tudo</button>
+<button class="chip" data-cat="cesta" type="button">🧺 Cesta básica</button>
+<button class="chip" data-cat="higiene" type="button">🧴 Higiene</button>
+<button class="chip" data-cat="outros" type="button">Outros</button>
+</div>
+<div class="ordenar"><span id="contagem"></span>
+<select id="ordenar" aria-label="Ordenar preços">
+<option value="menor">Menor preço primeiro</option>
+<option value="maior">Maior preço primeiro</option>
+<option value="nome">Nome do produto</option>
+</select></div>
+<div class="lista" id="lista-precos"><div class="vazio">Carregando preços…</div></div>
+</section>
+
+<section id="adicionar">
+<details class="adicionar">
+<summary>➕ Viu um preço na loja? Adiciona aqui</summary>
+<p class="nota">Fica salvo só neste aparelho e entra na comparação na hora — bom para anotar o preço da prateleira e comparar em casa.</p>
+<form class="grade" id="form-adicionar">
+<input id="novo-produto" placeholder="Produto — ex.: Café 500g" required>
+<input id="novo-preco" placeholder="Preço — ex.: 9,99" inputmode="decimal" required>
+<input id="novo-mercado" placeholder="Mercado" required>
+<button type="submit">Adicionar preço</button>
+</form>
+</details>
+</section>
+
+<section id="fontes">
+<div class="cab"><div><h2>🏪 Mercados acompanhados</h2><p>Links oficiais para conferir a oferta antes de sair de casa.</p></div></div>
+<div class="fontes" id="grade-fontes"></div>
+</section>
+
+<section>
+<div class="aviso"><b>⚠️ Antes de ir:</b> preço de loja online pode ser diferente do preço na loja física, e oferta de encarte vale enquanto durar o estoque. Confere a validade no encarte e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
+<p class="nota" style="margin-top:14px">Esta página se atualiza sozinha: um script busca os encartes no site oficial do Macromix e os preços publicados, e grava os dados que a página lê. Preço que está só dentro da imagem do encarte não vira número automático — por isso cada encarte mostra a capa e o link completo, e preço só entra na tabela com fonte publicada ou conferida.</p>
+</section>
 </main>
 
-<footer><div class="rodape"><span>Feito pelo Matheus, de São Leopoldo/RS.</span>
-<a href="meus-sites.html">Meus sites</a><a href="https://macromixatacado.com.br/ofertas">Macromix ofertas</a>
-<span style="margin-left:auto">Confira validade e estoque na loja.</span></div></footer>
+<footer><div class="wrap">Feito pelo Matheus, de São Leopoldo/RS · <a href="meus-sites.html">Meus sites</a> · <a href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Macromix ofertas</a></div></footer>
+
+<button class="barra-lista" id="barra-lista" type="button">
+<span style="font-size:26px">🧺</span>
+<span><b id="barra-itens">Minha lista</b><small>toca para ver e compartilhar</small></span>
+<span class="total" id="barra-total">R$ 0,00</span>
+</button>
+
+<nav class="menu">
+<a href="#destaques" class="ativo"><span>🏆</span>Ofertas</a>
+<a href="#encartes"><span>📄</span>Encartes</a>
+<a href="#precos"><span>⚖️</span>Preços</a>
+<a href="#fontes"><span>🏪</span>Mercados</a>
+<a href="meus-sites.html"><span>🏠</span>Meus sites</a>
+</nav>
+
+<div class="fundo-gaveta" id="fundo-gaveta"></div>
+<div class="gaveta" id="gaveta" role="dialog" aria-label="Minha lista de compras">
+<button class="fechar" id="fechar-gaveta" type="button">✕</button>
+<h2>🧺 Minha lista</h2>
+<p class="nota" style="margin:0">Total estimado pelos preços comparados. Confere na loja.</p>
+<div id="itens-lista"></div>
+<div class="total-lista"><span>Total estimado</span><span id="total-lista">R$ 0,00</span></div>
+<div class="acoes">
+<a class="btn-verde" id="whats-lista" href="#" target="_blank" rel="noopener">💬 Enviar no WhatsApp</a>
+<button class="btn-claro" id="limpar-lista" type="button">Limpar lista</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s);
 const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const semAcento=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-let produtos=[],categoria='todos';
-function meusPrecos(){try{return JSON.parse(localStorage.getItem('encartes-meus-precos')||'[]')}catch(e){return[]}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONES=[[/arroz/,'🍚'],[/feij/,'🫘'],[/banana|maca|laranja|fruta/,'🍌'],[/batata|alface|brocolis|tomate|cebola|verdura|legume/,'🥦'],
+[/frango|coxa|sobrecoxa|ave/,'🍗'],[/carne|boi|bovina|porco|suin/,'🥩'],[/leite|queijo|iogurte|manteiga/,'🥛'],[/cafe/,'☕'],[/acucar/,'🍬'],
+[/oleo|azeite/,'🫒'],[/farinha|macarrao|massa/,'🍝'],[/pao|bolo/,'🍞'],[/ovo/,'🥚'],[/papel higienico/,'🧻'],[/sabonete|shampoo|desodorante|absorvente|fralda|creme dental|escova/,'🧴'],
+[/detergente|sabao|amaciante|desinfetante/,'🧼'],[/cerveja|refrigerante|suco|vinho/,'🥤']];
+const icone=p=>{const n=semAcento(p);const a=ICONES.find(([r])=>r.test(n));return a?a[1]:'🛒'};
+const chaveGrupo=p=>semAcento(p.produto).replace(/\d+.*$/,'').trim();
+const ehReferencia=p=>/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||''));
+let produtos=[],categoria='todos',ordenacao='menor';
+
+function ler(chave,padrao){try{return JSON.parse(localStorage.getItem(chave)||JSON.stringify(padrao))}catch(e){return padrao}}
+function meusPrecos(){return ler('encartes-meus-precos',[])}
+function listaCompras(){return ler('encartes-minha-lista',[])}
+function salvarLista(l){localStorage.setItem('encartes-minha-lista',JSON.stringify(l));renderBarra()}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('mostra');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('mostra'),2200)}
+
+function todosPrecos(){return [...produtos,...meusPrecos()]}
+function menoresPorGrupo(todos){
+  const m={};
+  todos.forEach(p=>{const k=chaveGrupo(p);if(!m[k]||p.preco<m[k])m[k]=p.preco});
+  return m;
+}
+function renderDestaques(){
+  const todos=todosPrecos().filter(p=>!ehReferencia(p));
+  const vistos=new Set(),top=[];
+  [...todos].sort((a,b)=>a.preco-b.preco).forEach(p=>{
+    const k=chaveGrupo(p);if(vistos.has(k))return;vistos.add(k);top.push(p)});
+  $('#trilho-destaques').innerHTML=top.slice(0,10).map(p=>`
+   <article class="destaque">
+    <div class="icone">${icone(p.produto)}</div>
+    <span class="etiqueta">🏆 menor preço</span>
+    <h3>${esc(p.produto)}</h3>
+    <div class="preco-grande">${dinheiro(p.preco)}</div>
+    <div class="mercado">${esc(p.mercado)}<br>${esc(p.validade||'')}</div>
+    <button class="add" type="button" data-add="${esc(p.produto)}|${p.preco}|${esc(p.mercado)}">➕ Na minha lista</button>
+   </article>`).join('')||'<div class="vazio">Nenhum preço vigente ainda.</div>';
+}
 function renderPrecos(){
   const q=semAcento($('#busca').value.trim());
-  const todos=[...produtos,...meusPrecos()];
-  const menor={};
-  todos.forEach(p=>{const k=semAcento(p.produto).replace(/\d+.*$/,'').trim();if(!menor[k]||p.preco<menor[k])menor[k]=p.preco});
-  const lista=todos.filter(p=>(categoria==='todos'||p.categoria===categoria)&&(!q||semAcento(p.produto+' '+p.mercado).includes(q)))
-    .sort((a,b)=>a.preco-b.preco);
+  const todos=todosPrecos(),menor=menoresPorGrupo(todos);
+  let lista=todos.filter(p=>(categoria==='todos'||p.categoria===categoria)&&(!q||semAcento(p.produto+' '+p.mercado).includes(q)));
+  lista.sort((a,b)=>ordenacao==='maior'?b.preco-a.preco:ordenacao==='nome'?a.produto.localeCompare(b.produto,'pt-BR'):a.preco-b.preco);
   $('#n-precos').textContent=todos.length;
-  $('#precos').innerHTML=lista.length?lista.map(p=>{
-    const k=semAcento(p.produto).replace(/\d+.*$/,'').trim();
-    return `<tr><td><b>${p.produto}</b><br><span class="tag">${p.categoria==='cesta'?'🧺 cesta':p.categoria==='higiene'?'🧴 higiene':'outros'}</span></td>
-    <td class="preco ${p.preco===menor[k]?'menor':''}">${dinheiro(p.preco)}${p.preco===menor[k]?' 🏆':''}</td>
-    <td>${p.mercado}</td><td class="fonte">${p.encarte||''}<br>${p.validade||''} ${p.fonte?`· <a href="${p.fonte}" target="_blank" rel="noopener">fonte</a>`:''}</td></tr>`}).join('')
-    :'<tr><td colspan="4">Nenhum preço com esse nome ainda.</td></tr>';
+  $('#contagem').textContent=lista.length===1?'1 preço encontrado':lista.length+' preços encontrados';
+  $('#lista-precos').innerHTML=lista.length?lista.map(p=>{
+    const ehMenor=p.preco===menor[chaveGrupo(p)],ref=ehReferencia(p);
+    return `<article class="item">
+     <div class="icone">${icone(p.produto)}</div>
+     <div class="info"><h3>${esc(p.produto)}</h3>
+      <span class="etiqueta ${ref?'ref':''}">${ref?'referência · vencido':ehMenor?'🏆 menor preço':p.categoria==='higiene'?'🧴 higiene':'🧺 cesta'}</span>
+      <div class="meta"><b>${esc(p.mercado)}</b> · ${esc(p.encarte||'')} ${p.validade?'· '+esc(p.validade):''}
+      ${p.fonte?`· <a href="${esc(p.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</div></div>
+     <div class="lado"><div class="preco ${ehMenor&&!ref?'menor':''}">${dinheiro(p.preco)}</div>
+      <button class="mais" type="button" aria-label="Adicionar ${esc(p.produto)} à lista" data-add="${esc(p.produto)}|${p.preco}|${esc(p.mercado)}">+</button></div>
+    </article>`}).join('')
+   :'<div class="vazio">😕 Nenhum preço com esse nome ainda.<br>Tenta outra palavra ou adiciona o preço que tu viu na loja aqui embaixo.</div>';
+}
+function estadoEncarte(e){
+  if(!e.vigente)return['vencido','vencido'];
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  const [d,m,a]=(e.inicio||'').split('/').map(Number);
+  if(a&&new Date(a,m-1,d)>hoje)return['amanha','começa '+e.inicio.slice(0,5)];
+  return['','✅ vigente'];
 }
 async function carregar(){
   try{
     const [dados,conferidos]=await Promise.all([
-      fetch('encartes-mercados/dados.json?v='+Date.now()).then(r=>r.json()),
+      fetch('encartes-mercados/dados.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}),
       fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]}))]);
     produtos=[...(dados.produtos||[]),...(conferidos.produtos||[])];
-    const vigentes=(dados.encartes||[]).filter(e=>e.vigente);
-    $('#n-encartes').textContent=vigentes.length;
-    $('#n-atualizado').textContent=new Date(dados.atualizado_em).toLocaleDateString('pt-BR');
-    $('#encartes').innerHTML=(dados.encartes||[]).map(e=>`
-      <a class="encarte" href="${e.link}" target="_blank" rel="noopener">
-      ${e.capa?`<img src="${e.capa}" alt="Capa: ${e.titulo}" loading="lazy">`:''}
-      <div class="corpo"><span class="selo ${e.vigente?'':'vencido'}">${e.vigente?'✅ vigente':'vencido'}</span>
-      <h3>${e.titulo}</h3><div class="validade">${e.mercado}<br>Válido de ${e.inicio} a ${e.fim}</div>
-      <span class="abrir">Folhear encarte →</span></div></a>`).join('')||'<p class="sub">Nenhum encarte coletado ainda.</p>';
-    $('#fontes').innerHTML=(dados.outras_fontes||[]).map(f=>`<a href="${f.url}" target="_blank" rel="noopener">${f.mercado} ↗</a>`).join('');
-  }catch(e){$('#encartes').innerHTML='<p class="sub">Não consegui carregar os dados agora. Tenta de novo em instantes.</p>'}
-  renderPrecos();
+    const encartes=[...(dados.encartes||[])].sort((a,b)=>(b.vigente-a.vigente));
+    $('#n-encartes').textContent=encartes.filter(e=>e.vigente).length;
+    $('#n-atualizado').textContent=new Date(dados.atualizado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+    $('#trilho-encartes').innerHTML=encartes.map(e=>{
+      const [classe,rotulo]=estadoEncarte(e);
+      return `<a class="encarte" href="${esc(e.link)}" target="_blank" rel="noopener">
+       <div class="capa">${e.capa?`<img src="${esc(e.capa)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy">`:''}
+       <span class="estado ${classe}">${rotulo}</span></div>
+       <div class="corpo"><h3>${esc(e.titulo)}</h3>
+       <div class="validade">${esc(e.mercado)}<br>🗓️ ${esc(e.inicio)} a ${esc(e.fim)}</div>
+       <span class="folhear">Folhear encarte →</span></div></a>`}).join('')
+      ||'<div class="vazio">Nenhum encarte coletado ainda.</div>';
+    $('#grade-fontes').innerHTML=(dados.outras_fontes||[]).map(f=>`
+      <a class="fonte-card" href="${esc(f.url)}" target="_blank" rel="noopener">
+      <span class="icone">🏪</span><b>${esc(f.mercado)}</b><small>Ver ofertas oficiais ↗</small></a>`).join('');
+  }catch(e){
+    $('#trilho-encartes').innerHTML='<div class="vazio">Não consegui carregar os encartes agora. Tenta de novo em instantes.</div>';
+    $('#trilho-destaques').innerHTML='<div class="vazio">Não consegui carregar os preços agora.</div>';
+  }
+  renderDestaques();renderPrecos();renderBarra();
 }
+/* lista de compras */
+function renderBarra(){
+  const l=listaCompras(),itens=l.reduce((s,i)=>s+i.qtd,0),total=l.reduce((s,i)=>s+i.qtd*i.preco,0);
+  $('#barra-lista').classList.toggle('mostra',itens>0);
+  $('#barra-itens').textContent='Minha lista · '+itens+(itens===1?' item':' itens');
+  $('#barra-total').textContent=dinheiro(total);
+}
+function renderGaveta(){
+  const l=listaCompras();
+  $('#itens-lista').innerHTML=l.length?l.map((i,x)=>`
+   <div class="linha-lista"><div style="font-size:24px">${icone(i.produto)}</div>
+    <div class="info"><b>${esc(i.produto)}</b><small>${esc(i.mercado)} · ${dinheiro(i.preco)}</small></div>
+    <div class="qtd"><button type="button" data-qtd="${x}|-1">−</button><b>${i.qtd}</b><button type="button" data-qtd="${x}|1">+</button></div>
+    <b style="min-width:82px;text-align:right">${dinheiro(i.qtd*i.preco)}</b></div>`).join('')
+   :'<p class="nota">Lista vazia. Toca no + de um preço para adicionar.</p>';
+  const total=l.reduce((s,i)=>s+i.qtd*i.preco,0);
+  $('#total-lista').textContent=dinheiro(total);
+  const texto='🧺 Minha lista — Encartes São Leopoldo\n'+l.map(i=>`• ${i.qtd}x ${i.produto} — ${dinheiro(i.qtd*i.preco)} (${i.mercado})`).join('\n')+'\nTotal estimado: '+dinheiro(total);
+  $('#whats-lista').href='https://wa.me/?text='+encodeURIComponent(texto);
+}
+function abrirGaveta(abrir){
+  renderGaveta();
+  $('#gaveta').classList.toggle('aberta',abrir);
+  $('#fundo-gaveta').classList.toggle('aberta',abrir);
+}
+document.addEventListener('click',e=>{
+  const add=e.target.closest('[data-add]');
+  if(add){
+    const [produto,preco,mercado]=add.dataset.add.split('|');
+    const l=listaCompras(),achou=l.find(i=>i.produto===produto&&i.mercado===mercado);
+    if(achou)achou.qtd++;else l.push({produto,preco:parseFloat(preco),mercado,qtd:1});
+    salvarLista(l);toast('🧺 '+produto+' entrou na tua lista');return;
+  }
+  const q=e.target.closest('[data-qtd]');
+  if(q){
+    const [x,delta]=q.dataset.qtd.split('|').map(Number),l=listaCompras();
+    l[x].qtd+=delta;if(l[x].qtd<=0)l.splice(x,1);
+    salvarLista(l);renderGaveta();
+  }
+});
+$('#barra-lista').addEventListener('click',()=>abrirGaveta(true));
+$('#fechar-gaveta').addEventListener('click',()=>abrirGaveta(false));
+$('#fundo-gaveta').addEventListener('click',()=>abrirGaveta(false));
+$('#limpar-lista').addEventListener('click',()=>{salvarLista([]);renderGaveta();toast('Lista limpa')});
+/* busca e filtros */
 $('#busca').addEventListener('input',renderPrecos);
-document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.filtro').forEach(x=>x.classList.remove('ativo'));b.classList.add('ativo');categoria=b.dataset.cat;renderPrecos();}));
-$('#adicionar').addEventListener('submit',e=>{
+$('#ir-busca').addEventListener('click',()=>$('#precos').scrollIntoView({behavior:'smooth'}));
+$('#busca').addEventListener('keydown',e=>{if(e.key==='Enter')$('#precos').scrollIntoView({behavior:'smooth'})});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('ativo'));
+  b.classList.add('ativo');categoria=b.dataset.cat;renderPrecos();}));
+$('#ordenar').addEventListener('change',e=>{ordenacao=e.target.value;renderPrecos()});
+/* adicionar preco */
+$('#form-adicionar').addEventListener('submit',e=>{
   e.preventDefault();
   const preco=parseFloat($('#novo-preco').value.replace(/\./g,'').replace(',','.'));
-  if(!preco||preco<=0)return;
+  if(!preco||preco<=0){toast('Confere o preço: usa vírgula, ex.: 9,99');return}
   const lista=meusPrecos();
   lista.push({produto:$('#novo-produto').value.trim(),preco,mercado:$('#novo-mercado').value.trim(),
-    categoria:/papel|sabonete|shampoo|detergente|desodorante|absorvente|fralda/i.test($('#novo-produto').value)?'higiene':'cesta',
+    categoria:/papel|sabonete|shampoo|detergente|desodorante|absorvente|fralda|sabao/i.test(semAcento($('#novo-produto').value))?'higiene':'cesta',
     encarte:'Preço visto por ti',validade:new Date().toLocaleDateString('pt-BR')});
-  localStorage.setItem('encartes-meus-precos',JSON.stringify(lista));e.target.reset();renderPrecos();});
-const botao=$('#tema');
-function tema(t,salvar){document.documentElement.dataset.tema=t;botao.textContent=t==='escuro'?'☀️ Claro':'🌙 Escuro';
+  localStorage.setItem('encartes-meus-precos',JSON.stringify(lista));
+  e.target.reset();renderDestaques();renderPrecos();toast('✅ Preço adicionado à comparação');
+  $('#precos').scrollIntoView({behavior:'smooth'});
+});
+/* tema */
+const botaoTema=$('#tema');
+function tema(t,salvar){document.documentElement.dataset.tema=t;botaoTema.textContent=t==='escuro'?'☀️':'🌙';
   if(salvar)localStorage.setItem('encartes-tema',t)}
-botao.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
-tema(document.documentElement.dataset.tema||'escuro',false);
+botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
+tema(document.documentElement.dataset.tema||'claro',false);
+/* menu inferior ativo */
+const linksMenu=[...document.querySelectorAll('.menu a[href^="#"]')];
+addEventListener('scroll',()=>{
+  let atual=linksMenu[0];
+  linksMenu.forEach(a=>{const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<160)atual=a});
+  linksMenu.forEach(a=>a.classList.toggle('ativo',a===atual));
+},{passive:true});
 carregar();
 </script>
 </body></html>
