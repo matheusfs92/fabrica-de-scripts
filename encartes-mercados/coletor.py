@@ -16,7 +16,7 @@ dentro da imagem não vira número automático (entra capa + link).
 Nunca inventa preço: só o que a fonte publica.
 """
 import json, re, sys, unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -162,6 +162,61 @@ def coletar_rissul(saida):
                 "validade": "conferir na loja", "fonte": url, "imagem": ""})
 
 
+def arquivar_historico(saida):
+    """Guarda a coleta de hoje no historico.json (preços + encartes).
+    É isso que alimenta o gráfico de aumentos da página: cada vez que o
+    coletor roda, entra um ponto novo. Nunca apaga registro antigo e
+    nunca repete o mesmo preço do mesmo produto no mesmo dia."""
+    caminho = AQUI / "historico.json"
+    try:
+        hist = json.loads(caminho.read_text("utf-8"))
+    except Exception:
+        hist = {"precos": [], "encartes": []}
+    hoje = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
+    vistos = {(p["data"], sem_acento(p["produto"]), p["mercado"], p["preco"])
+              for p in hist.get("precos", [])}
+    novos = 0
+    for p in saida["produtos"]:
+        k = (hoje, sem_acento(p["produto"]), p["mercado"], p["preco"])
+        if k not in vistos:
+            hist.setdefault("precos", []).append({
+                "data": hoje, "produto": p["produto"], "preco": p["preco"],
+                "mercado": p["mercado"], "categoria": p["categoria"],
+                "fonte": p.get("fonte", ""), "origem": p.get("encarte", "")})
+            vistos.add(k); novos += 1
+
+    # Preços conferidos à mão entram no histórico só com a data em que
+    # foram conferidos (validade dd/mm/aaaa) — nunca como coleta de hoje.
+    try:
+        conferidos = json.loads((AQUI / "precos-conferidos.json").read_text("utf-8"))
+    except Exception:
+        conferidos = {"produtos": []}
+    for p in conferidos.get("produtos", []):
+        m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", (p.get("validade") or "").strip())
+        if not m:
+            continue
+        data = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+        k = (data, sem_acento(p["produto"]), p["mercado"], p["preco"])
+        if k not in vistos:
+            hist.setdefault("precos", []).append({
+                "data": data, "produto": p["produto"], "preco": p["preco"],
+                "mercado": p["mercado"], "categoria": p["categoria"],
+                "fonte": p.get("fonte", ""), "origem": p.get("encarte", "")})
+            vistos.add(k); novos += 1
+    enc_vistos = {(sem_acento(e["titulo"]), e["inicio"]) for e in hist.get("encartes", [])}
+    for e in saida["encartes"]:
+        k = (sem_acento(e["titulo"]), e["inicio"])
+        if k not in enc_vistos:
+            hist.setdefault("encartes", []).append(e); enc_vistos.add(k)
+    hist["precos"].sort(key=lambda p: (p["data"], p["produto"]))
+    hist["atualizado_em"] = datetime.now(timezone.utc).isoformat()
+    hist.setdefault("nota", "Histórico real: cada registro é um preço "
+                    "publicado/conferido naquela data, com fonte. Nada é estimado.")
+    caminho.write_text(json.dumps(hist, ensure_ascii=False, indent=1), "utf-8")
+    print(f"histórico: +{novos} preços de hoje | total {len(hist['precos'])} registros, "
+          f"{len(hist['encartes'])} encartes guardados")
+
+
 def main():
     saida = {"atualizado_em": datetime.now(timezone.utc).isoformat(),
              "cidade": "São Leopoldo/RS", "encartes": [], "produtos": [],
@@ -176,6 +231,7 @@ def main():
     saida["produtos"] = sorted(unicos, key=lambda p: (p["categoria"], p["preco"]))
     saida["encartes"].sort(key=lambda e: (not e["vigente"], e["fim"]))
     (AQUI / "dados.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), "utf-8")
+    arquivar_historico(saida)
     print(f"encartes: {len(saida['encartes'])} | produtos com preço: {len(saida['produtos'])}")
     for a in saida["avisos"]:
         print("aviso:", a)
