@@ -36,6 +36,11 @@ Fontes reais, sem precisar da Muse:
  7. São Jorge Vicentina (@saojorgevicentina, Rua Principal, 85,
     Vicentina): mesmo vigia de Instagram — perfil público, link da
     bio e plataforma de ofertas se houver.
+ 8. Encartes de Instagram (encartes-instagram.json): cópia DENTRO
+    deste site, não só link externo — o script lê a página pública
+    de incorporação do post e baixa cada página do carrossel para
+    arquivos/ (sha256, dedupe). Vale para Economix/Eco (1 cópia só,
+    mesmo encarte em coautoria), Vandeco e São Jorge.
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -493,6 +498,81 @@ def coletar_grupo_economix(saida):
 def coletar_sao_jorge(saida):
     coletar_instagram_ofertas(saida, "São Jorge Vicentina",
                               "@saojorgevicentina", SAO_JORGE_INSTAGRAM)
+
+def imagens_post_instagram(url_post):
+    """Páginas do encarte de um post público do Instagram, pela
+    página de incorporação (/embed/): ela publica a display_url de
+    cada página do carrossel. Devolve as URLs na ordem, sem repetir
+    a mesma imagem e sem foto de perfil. Se o Instagram bloquear,
+    devolve [] e o encarte fica marcado 'não deu para baixar'."""
+    m = re.search(r"instagram\.com/(?:p|reel)/([A-Za-z0-9_-]+)", url_post or "")
+    if not m:
+        return []
+    try:
+        html = baixar(f"https://www.instagram.com/p/{m.group(1)}/embed/")
+    except Exception:
+        return []
+    # o JSON do embed vem com escape duplo (\\/ e \\"): tirar as
+    # barras deixa display_url":"https://... legível de uma vez
+    html = html.replace("\\", "").replace("&amp;", "&")
+    urls, vistos = [], set()
+    for u in re.findall(r'"display_url":"(https://[^"]+)"', html):
+        arquivo = u.split("?")[0].rsplit("/", 1)[-1]
+        if "t51.82787-19" in u or arquivo in vistos:   # foto de perfil
+            continue
+        vistos.add(arquivo); urls.append(u)
+    if not urls:
+        # post de imagem única: sem display_url, a imagem principal
+        # vem no srcset do embed. Pega só a primeira imagem que não
+        # é foto de perfil (as seguintes são sugestão de outro post),
+        # na variante maior/sem corte.
+        for u in re.findall(r"https://scontent[^\"\' ,]+", html):
+            if "-19/" in u:      # foto de perfil
+                continue
+            urls.append(u)
+            break
+    return urls[:20]
+
+
+def coletar_encartes_instagram(saida):
+    """Encartes de Instagram listados em encartes-instagram.json:
+    entra na lista da semana e as páginas são COPIADAS para dentro
+    do site pelo arquivar_arquivos (arquivos/), não só link externo.
+    Grupo Economix aparece uma vez só (Super + Eco, mesmo encarte)."""
+    try:
+        config = json.loads((AQUI / "encartes-instagram.json").read_text("utf-8"))
+    except Exception:
+        return
+    hoje = (datetime.now(timezone.utc) - timedelta(hours=3)).date()
+    for item in config.get("encartes", []):
+        paginas = imagens_post_instagram(item.get("url", ""))
+        vigente = False
+        try:
+            ini = datetime.strptime(item["inicio"], "%d/%m/%Y").date()
+            fim = datetime.strptime(item["fim"], "%d/%m/%Y").date()
+            vigente = ini <= hoje <= fim
+        except Exception:
+            pass
+        encarte = {"mercado": item["mercado"], "titulo": item["titulo"],
+                   "inicio": item.get("inicio", ""), "fim": item.get("fim", ""),
+                   "vigente": vigente, "link": item["url"],
+                   "capa": paginas[0] if paginas else "",
+                   "paginas": paginas, "fonte": item["url"],
+                   "id": slug(f"{item['mercado']}-{item['titulo']}")}
+        if item.get("estado"):
+            encarte["estado"] = item["estado"]
+        saida["encartes"].append(encarte)
+        if paginas:
+            saida["avisos"].append(
+                f"{item['mercado']}: encarte '{item['titulo']}' copiado "
+                f"para dentro do site ({len(paginas)} página(s)), "
+                "não só link externo.")
+        else:
+            saida["avisos"].append(
+                f"{item['mercado']}: não deu para copiar o encarte "
+                f"'{item['titulo']}' agora (Instagram bloqueou); o "
+                "script tenta de novo todo dia.")
+
 
 def arquivar_historico(saida):
     """Guarda a coleta de hoje no historico.json (preços + encartes).
@@ -1026,6 +1106,7 @@ def main():
     coletar_vandeco(saida)
     coletar_grupo_economix(saida)
     coletar_sao_jorge(saida)
+    coletar_encartes_instagram(saida)
     vistos, unicos = set(), []
     for p in saida["produtos"]:
         k = (p["mercado"], sem_acento(p["produto"]), p["preco"])
