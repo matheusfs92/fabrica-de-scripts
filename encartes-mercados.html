@@ -36,6 +36,13 @@ a{color:inherit}button,input,select{font:inherit}
 .busca span{font-size:20px}
 .busca input{flex:1;min-width:0;border:0;outline:none;font-size:17px;color:#14201a;padding:11px 0;background:transparent}
 .busca button{background:var(--verde);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:850;cursor:pointer}
+.busca-resultados{margin-top:10px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.22);position:relative;z-index:1;text-align:left}
+.busca-resultados:empty{display:none}
+.busca-resultados button{display:flex;gap:10px;align-items:center;width:100%;background:#fff;border:0;border-top:1px solid #e6efe9;padding:12px 16px;cursor:pointer;color:#14201a;text-align:left}
+.busca-resultados button:first-child{border-top:0}
+.busca-resultados b{flex:1;min-width:0}
+.busca-resultados small{display:block;color:#5b6b61;font-weight:400}
+.busca-resultados .preco-busca{font-weight:900;color:var(--verde)}
 .stats{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
 .stat{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:11px 14px;text-align:center}
 .stat b{display:block;font-size:23px;line-height:1.1}.stat small{opacity:.9;font-size:12.5px;font-weight:650}
@@ -290,7 +297,7 @@ html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
 <span class="selo-cidade">📍 São Leopoldo · RS</span>
 <h1>Não pague mais caro<br>sem <em>comparar</em> antes</h1>
 <p>Encartes vigentes dos mercados, lojas e comércios da cidade e os preços da cesta básica e da higiene lado a lado — sempre com fonte e validade.</p>
-<label class="busca"><span>🔎</span><input id="busca" type="search" placeholder="Buscar: arroz, papel higiênico, frango…" autocomplete="off"><button type="button" id="ir-busca">Buscar</button></label>
+<label class="busca"><span>🔎</span><input id="busca" type="search" placeholder="Buscar: arroz, papel higiênico, frango…" autocomplete="off"><button type="button" id="ir-busca">Buscar</button></label><div class="busca-resultados" id="busca-resultados" aria-live="polite"></div>
 <div class="stats">
 <a class="stat" href="#encartes"><b id="n-encartes">–</b><small>encartes vigentes</small><span class="abrir">abrir →</span></a>
 <a class="stat" href="#precos"><b id="n-precos">–</b><small>preços comparados</small><span class="abrir">comparar →</span></a>
@@ -523,7 +530,11 @@ const ICONES=[[/arroz/,'🍚'],[/feij/,'🫘'],[/banana|maca|laranja|fruta/,'�
 [/detergente|sabao|amaciante|desinfetante/,'🧼'],[/cerveja|refrigerante|suco|vinho/,'🥤']];
 const icone=p=>{const n=semAcento(p);const a=ICONES.find(([r])=>r.test(n));return a?a[1]:'🛒'};
 const chaveGrupo=p=>semAcento(p.produto).replace(/\d+.*$/,'').trim();
-const ehReferencia=p=>/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||''));
+const dataValidade=p=>{const m=String(p.validade||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+/* referência = encarte vencido OU validade já passada (ex.: Ávila
+   abril/2024): nunca entra em menor preço, destaque nem carrinho */
+const ehReferencia=p=>{if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
+  const d=dataValidade(p),hoje=new Date();hoje.setHours(0,0,0,0);return !!(d&&d<hoje)};
 let produtos=[],categoria='todos',ordenacao='menor';
 
 function ler(chave,padrao){try{return JSON.parse(localStorage.getItem(chave)||JSON.stringify(padrao))}catch(e){return padrao}}
@@ -535,7 +546,7 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('mostr
 function todosPrecos(){return [...produtos,...meusPrecos()]}
 function menoresPorGrupo(todos){
   const m={};
-  todos.forEach(p=>{const k=chaveGrupo(p);if(!m[k]||p.preco<m[k])m[k]=p.preco});
+  todos.filter(p=>!ehReferencia(p)).forEach(p=>{const k=chaveGrupo(p);if(!m[k]||p.preco<m[k])m[k]=p.preco});
   return m;
 }
 function renderDestaques(){
@@ -556,8 +567,12 @@ function renderDestaques(){
 function renderPrecos(){
   const q=semAcento($('#busca').value.trim());
   const todos=todosPrecos(),menor=menoresPorGrupo(todos);
-  let lista=todos.filter(p=>(categoria==='todos'||p.categoria===categoria)&&(!q||semAcento(p.produto+' '+p.mercado).includes(q)));
-  lista.sort((a,b)=>ordenacao==='maior'?b.preco-a.preco:ordenacao==='nome'?a.produto.localeCompare(b.produto,'pt-BR'):a.preco-b.preco);
+  const termos=q.split(/\s+/).filter(Boolean);
+  let lista=todos.filter(p=>(categoria==='todos'||p.categoria===categoria)&&
+    termos.every(t=>semAcento(p.produto+' '+p.mercado+' '+(p.encarte||'')+' '+p.categoria).includes(t)));
+  /* vigente primeiro; referência/vencido (ex.: 2024) sempre no fim */
+  lista.sort((a,b)=>(ehReferencia(a)-ehReferencia(b))||
+    (ordenacao==='maior'?b.preco-a.preco:ordenacao==='nome'?a.produto.localeCompare(b.produto,'pt-BR'):a.preco-b.preco));
   $('#n-precos').textContent=todos.length;
   $('#contagem').textContent=lista.length===1?'1 preço encontrado':lista.length+' preços encontrados';
   $('#lista-precos').innerHTML=lista.length?lista.map(p=>{
@@ -600,7 +615,10 @@ async function carregar(){
       fetch('encartes-mercados/dados.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}),
       fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]}))]);
     produtos=[...(dados.produtos||[]),...(conferidos.produtos||[])];
-    const encartes=[...(dados.encartes||[])].sort((a,b)=>(b.vigente-a.vigente));
+    const limiteSemana=new Date();limiteSemana.setHours(0,0,0,0);limiteSemana.setDate(limiteSemana.getDate()-14);
+    const encartes=[...(dados.encartes||[])].filter(e=>{
+      const fim=dataValidade({validade:e.fim});return !fim||fim>=limiteSemana||e.estado==='conferir';
+    }).sort((a,b)=>(b.vigente-a.vigente));
     $('#n-encartes').textContent=encartes.filter(encarteVigente).length;
     $('#n-atualizado').textContent=new Date(dados.atualizado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
     await carregarSalvos('mercado');
@@ -703,8 +721,22 @@ $('#barra-lista').addEventListener('click',()=>abrirGaveta(true));
 $('#fechar-gaveta').addEventListener('click',()=>abrirGaveta(false));
 $('#fundo-gaveta').addEventListener('click',()=>abrirGaveta(false));
 $('#limpar-lista').addEventListener('click',()=>{salvarLista([]);renderGaveta();toast('Lista limpa')});
-/* busca e filtros */
-$('#busca').addEventListener('input',renderPrecos);
+/* busca e filtros: digitar já mostra resultado embaixo da barra */
+function renderBuscaRapida(){
+  const caixa=$('#busca-resultados'),q=semAcento($('#busca').value.trim());
+  if(!caixa)return;
+  if(q.length<2){caixa.innerHTML='';return}
+  const termos=q.split(/\s+/).filter(Boolean);
+  const achados=todosPrecos().filter(p=>termos.every(t=>
+    semAcento(p.produto+' '+p.mercado+' '+(p.encarte||'')).includes(t)))
+    .sort((a,b)=>(ehReferencia(a)-ehReferencia(b))||a.preco-b.preco).slice(0,6);
+  caixa.innerHTML=achados.length?achados.map(p=>`<button type="button" data-busca-ir>
+    <span>${icone(p.produto)}</span><b>${esc(p.produto)}<small>${esc(p.mercado)}${ehReferencia(p)?' · referência/vencido':''}</small></b>
+    <span class="preco-busca">${dinheiro(p.preco)}</span></button>`).join('')
+    :'<button type="button" data-busca-ir><b>Nenhum preço com esse nome ainda<small>Toca para ver a comparação completa</small></b></button>';
+  caixa.querySelectorAll('[data-busca-ir]').forEach(b=>b.addEventListener('click',()=>{location.hash='precos'}));
+}
+$('#busca').addEventListener('input',()=>{renderPrecos();renderBuscaRapida()});
 $('#ir-busca').addEventListener('click',()=>{location.hash='precos'});
 $('#busca').addEventListener('keydown',e=>{if(e.key==='Enter')location.hash='precos'});
 document.querySelectorAll('#chips .chip').forEach(b=>b.addEventListener('click',()=>{
@@ -1014,8 +1046,13 @@ try{
  const [conf,hist]=await Promise.all([
   fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]})),
   fetch('encartes-mercados/historico.json?v='+Date.now()).then(r=>r.json()).catch(()=>({precos:[]}))]);
- const precos=conf.produtos||[];
- const menor={};precos.forEach(p=>{const k=p.produto.toLowerCase();if(!menor[k]||p.preco<menor[k].preco)menor[k]=p});
+ /* carrinho: último preço de cada produto+mercado coletado nos
+    últimos 45 dias — preço de 2024/encarte velho NÃO entra */
+ const limite=new Date();limite.setDate(limite.getDate()-45);
+ const recentes=(hist.precos||[]).filter(p=>new Date(p.data+'T12:00:00')>=limite);
+ const ultimos={};recentes.forEach(p=>{const k=p.produto.toLowerCase()+'|'+p.mercado;
+   if(!ultimos[k]||p.data>ultimos[k].data)ultimos[k]=p});
+ const menor={};Object.values(ultimos).forEach(p=>{const k=p.produto.toLowerCase();if(!menor[k]||p.preco<menor[k].preco)menor[k]=p});
  const itens=Object.values(menor);
  const soma=arr=>arr.reduce((s,p)=>s+p.preco,0);
  const cesta=itens.filter(p=>p.categoria!=='higiene'),hig=itens.filter(p=>p.categoria==='higiene');
