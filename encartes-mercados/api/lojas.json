@@ -1,6 +1,6 @@
 {
  "atualizado_em": "2026-12-19",
- "como_e_feito": "Busca da IA confere loja, encarte, validade, produtos e preços em fonte real; o script coletor.py confere se os links continuam vivos. Sem fonte, a loja ou o preço não entra. Preço é o publicado na fonte na data da conferência e pode variar na loja de São Leopoldo: confirma antes de ir.",
+ "como_e_feito": "Busca da IA confere loja, encarte, validade, produtos e preços em fonte real; o script coletor.py copia o encarte (ou, sem encarte baixável, o print da fonte oficial) para DENTRO deste site e a visualização é sempre local — botão nenhum leva para site de loja, agregador ou rede social (propaganda de terceiro não entra). Fonte externa fica só registrada nos dados para auditoria. Sem fonte, a loja ou o preço não entra. Preço é o publicado na fonte na data da conferência e pode variar na loja de São Leopoldo: confirma antes de ir.",
  "lojas": [
   {
    "categoria": "moveis",
@@ -50,7 +50,10 @@
      "obs": "sutiã R$ 59,90 + calcinha R$ 19,90 · 01 a 31/12",
      "fonte": "https://www.instagram.com/p/Dg-EP11gIs9/"
     }
-   ]
+   ],
+   "encarte_id": "lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas",
+   "tipo_copia": "encarte",
+   "copia_post_url": "https://www.instagram.com/p/DgZxl6Mm7mi/"
   },
   {
    "categoria": "construcao",
@@ -60,7 +63,7 @@
    "link": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
    "local": "Av. São Borja, 712",
    "nome": "Lojas Quero-Quero",
-   "obs": "Móveis, eletro e material de construção. Feira anunciada pela própria loja de São Leopoldo.",
+   "obs": "Móveis, eletro e material de construção. Feira anunciada pela própria loja de São Leopoldo. Capa do folheto guardada neste site; páginas internas o agregador não entrega ao robô, então nada aqui leva para site externo com propaganda.",
    "validade": "folheto 01 a 31/12/2026 · feira prorrogada até 19/12/2026",
    "vigente": true,
    "capa": [
@@ -94,7 +97,10 @@
      "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
     }
    ],
-   "promocao": "Toda a loja em até 12x sem acréscimo no cartão Quero-Quero (Super Natal)."
+   "promocao": "Toda a loja em até 12x sem acréscimo no cartão Quero-Quero (Super Natal).",
+   "encarte_id": "lojas-quero-quero-folheto-de-natal-grande-feira-de-natal",
+   "tipo_copia": "encarte",
+   "copia_extra_url": "https://www.facebook.com/lojasqueroquero/posts/pfbid0kNLt26xg4YUVpu5nJNtUyEghCegyPPiCzih1cdLHMfqKd7Trj1ZGmExYKy9uXAqXl"
   },
   {
    "categoria": "moveis",
@@ -152,7 +158,10 @@
      "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
     }
    ],
-   "promocao": "Móveis em até 20x sem juros e Carnê Fácil em até 24x sem entrada (Natal Colombo)."
+   "promocao": "Móveis em até 20x sem juros e Carnê Fácil em até 24x sem entrada (Natal Colombo).",
+   "encarte_id": "lojas-colombo-natal-colombo-amigo-secreto",
+   "tipo_copia": "encarte",
+   "copia_post_url": "https://www.instagram.com/p/DgxPaFQG4FR/"
   },
   {
    "categoria": "moveis",
@@ -162,7 +171,7 @@
    "link": "https://www.facebook.com/reel/2605712276608776/",
    "local": "Loja de São Leopoldo (em frente à Caixa, segundo a loja)",
    "nome": "Magazine Luiza",
-   "obs": "Ofertas anunciadas pela loja local nas redes; sem folheto em PDF encontrado.",
+   "obs": "Ofertas anunciadas pela loja local nas redes; sem folheto em PDF encontrado. Guardado neste site o print/imagem da fonte oficial (quadro do vídeo Achadinhos da Lu), capturado em 19/12/2026 — não é encarte em PDF.",
    "validade": "anunciado em dezembro/2026, conferir na loja",
    "vigente": true,
    "capa": [
@@ -170,7 +179,9 @@
     "#39b6ff",
     "🛍️ Achadinhos da Lu"
    ],
-   "produtos": []
+   "produtos": [],
+   "encarte_id": "magazine-luiza-achadinhos-da-lu-natal",
+   "tipo_copia": "print"
   },
   {
    "categoria": "moda",
@@ -180,7 +191,7 @@
    "link": "https://www.lojasrenner.com.br/",
    "local": "Rua Primeiro de Março, 821",
    "nome": "Lojas Renner",
-   "obs": "Sem encarte impresso: promoção é no site/app e na loja.",
+   "obs": "Sem encarte impresso: promoção é no site/app e na loja. Guardadas neste site as imagens oficiais da campanha (print da fonte), sem levar para o site da loja.",
    "validade": "conferir no site",
    "vigente": true,
    "capa": [
@@ -188,7 +199,9 @@
     "#e63950",
     "👕 Ofertas Renner"
    ],
-   "produtos": []
+   "produtos": [],
+   "encarte_id": "lojas-renner-ofertas-de-moda-no-site-oficial",
+   "tipo_copia": "print"
   },
   {
    "categoria": "construcao",
@@ -244,7 +257,9 @@
      "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/"
     }
    ],
-   "promocao": "Até 10x sem juros no cartão Tumelero (Temporada de Fim de Ano, até 25/12)."
+   "promocao": "Até 10x sem juros no cartão Tumelero (Temporada de Fim de Ano, até 25/12).",
+   "encarte_id": "tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo",
+   "tipo_copia": "print"
   },
   {
    "categoria": "farmacia",
@@ -254,7 +269,7 @@
    "link": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml",
    "local": "Av. João Correa, 532",
    "nome": "Panvel Farmácias",
-   "obs": "Higiene, beleza e saúde. Preço do site pode diferir da loja.",
+   "obs": "Higiene, beleza e saúde. Sem encarte baixável: guardado neste site o print/imagem oficial da campanha de Natal da Panvel (capturado em 19/12/2026), sem levar para o site da loja. Preço do site pode diferir da loja.",
    "validade": "conferir no site",
    "vigente": true,
    "capa": [
@@ -269,7 +284,11 @@
      "obs": "a partir de · site, app e loja",
      "fonte": "https://www.doisamaisfarma.com.br/noticias/panvel-une-carinho-e-rotina-com-opcoes-exclusivas-de-presenteaveis-para-o-natal/"
     }
-   ]
+   ],
+   "encarte_id": "panvel-farmacias-natal-panvel-ofertas-no-site",
+   "tipo_copia": "print",
+   "print_url": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835",
+   "copia_post_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02tWzrfyEnhZUYZvStoHAs8eYkxUQUT4oLfNCf5cF6meRafTQFjTciHgNdTmDfTSX8l&id=100076130182276"
   },
   {
    "categoria": "farmacia",
@@ -317,7 +336,9 @@
      "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
     }
    ],
-   "promocao": "Cupom PRESENTE no site/app: R$ 12 off acima de R$ 129,90 · R$ 24 off acima de R$ 199,90 · R$ 36 off acima de R$ 269,90 (15 a 31/12)."
+   "promocao": "Cupom PRESENTE no site/app: R$ 12 off acima de R$ 129,90 · R$ 24 off acima de R$ 199,90 · R$ 36 off acima de R$ 269,90 (15 a 31/12).",
+   "encarte_id": "farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site",
+   "tipo_copia": "print"
   },
   {
    "categoria": "farmacia",
@@ -335,7 +356,9 @@
     "#9db3a4",
     "🌿 Agafarma São Miguel"
    ],
-   "produtos": []
+   "produtos": [],
+   "encarte_id": "agafarma-sao-miguel-promocoes-nas-redes-da-loja",
+   "tipo_copia": "print"
   }
  ]
 }
