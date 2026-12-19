@@ -35,3 +35,22 @@ Tumelero, Panvel, São João, Agafarma). A busca da IA confere loja,
 endereço, encarte e validade em fonte real; o `coletor.py` confere a
 cada coleta se os links continuam vivos e avisa o que quebrou.
 Encarte de rede pode variar por loja — confirmar antes de ir.
+
+## Lojas e comércios: página própria + arquivo automático
+
+- Página: `encartes-lojas.html` (capas dos encartes, promoções em
+  destaque, produtos com preço e fonte, filtro por categoria e o
+  histórico arquivado). A página de mercados só tem a chamada e o
+  link no menu inferior.
+- Dados: `lojas-comercios.json` — a busca da IA confere loja,
+  endereço, encarte, validade, produtos e preços em fonte real.
+  Sem fonte, não entra; preço nunca é inventado.
+- Arquivo: `historico-lojas.json` — o `coletor.py` baixa a página de
+  cada encarte e guarda encartes, promoções, produtos e preços com
+  data e fonte (página registrada por tamanho e sha256, sem
+  republicar a página). Registro antigo nunca é apagado e o mesmo
+  preço no mesmo dia não duplica.
+- Automático: `.github/workflows/encartes.yml` roda o coletor todo
+  dia às 09:00 (São Leopoldo) no GitHub e commita o histórico novo
+  só se algo mudou — funciona sem a Muse e sem gastar crédito.
+  Para rodar na mão: `python3 encartes-mercados/coletor.py`.
