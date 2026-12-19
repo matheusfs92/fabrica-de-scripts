@@ -102,6 +102,22 @@ html[data-tema=escuro] .item .preco.menor{color:var(--lima)}
 .fonte-card .icone{font-size:27px}
 .fonte-card b{display:block;margin-top:7px;font-size:16px}
 .fonte-card small{color:var(--suave)}
+/* lojas e comercios */
+.lojas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.loja-card{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:17px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:7px}
+.loja-card .topo-loja{display:flex;align-items:center;gap:11px}
+.loja-card .icone{font-size:30px}
+.loja-card h3{margin:0;font-size:18px}
+.loja-card .local{color:var(--suave);font-size:14px}
+.loja-card .encarte-nome{font-weight:800;line-height:1.35}
+.loja-card .validade{color:var(--suave);font-size:14px}
+.loja-card .obs{color:var(--suave);font-size:13.5px;line-height:1.45;flex:1}
+.loja-card .links{display:flex;gap:8px;flex-wrap:wrap}
+.loja-card .links a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:11px 8px;font-size:14.5px}
+.loja-card .ver-encarte{background:var(--verde2);color:#fff}
+.loja-card .ver-fonte{border:1.5px solid var(--linha);color:var(--texto)}
+.selo-vigente{align-self:flex-start;background:var(--verde2);color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:4px 11px}
+.selo-vigente.nao{background:#6b7280}
 /* adicionar preco */
 details.adicionar{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:6px 18px 18px;box-shadow:var(--sombra)}
 details.adicionar summary{cursor:pointer;font-weight:900;font-size:17px;padding:14px 0 6px;list-style:none}
@@ -120,7 +136,7 @@ footer a{font-weight:750}
 .barra-lista b{font-size:17px}.barra-lista small{opacity:.9;display:block}
 .barra-lista .total{margin-left:auto;font-size:20px;font-weight:950;white-space:nowrap}
 .menu{position:fixed;left:0;right:0;bottom:0;z-index:46;background:var(--cartao);border-top:1px solid var(--linha);display:flex;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
-.menu a{flex:1;text-align:center;text-decoration:none;color:var(--suave);font-size:12px;font-weight:800;padding:4px 0}
+.menu a{flex:1;text-align:center;text-decoration:none;color:var(--suave);font-size:11px;font-weight:800;padding:4px 0}
 .menu a span{display:block;font-size:21px;line-height:1.25}
 .menu a.ativo{color:var(--verde2)}
 html[data-tema=escuro] .menu a.ativo{color:var(--lima)}
@@ -200,7 +216,7 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 <header class="hero"><div class="wrap">
 <span class="selo-cidade">📍 São Leopoldo · RS</span>
 <h1>Não pague mais caro<br>sem <em>comparar</em> antes</h1>
-<p>Encartes vigentes dos mercados da cidade e os preços da cesta básica e da higiene lado a lado — sempre com fonte e validade.</p>
+<p>Encartes vigentes dos mercados, lojas e comércios da cidade e os preços da cesta básica e da higiene lado a lado — sempre com fonte e validade.</p>
 <label class="busca"><span>🔎</span><input id="busca" type="search" placeholder="Buscar: arroz, papel higiênico, frango…" autocomplete="off"><button type="button" id="ir-busca">Buscar</button></label>
 <div class="stats">
 <div class="stat"><b id="n-encartes">–</b><small>encartes vigentes</small></div>
@@ -219,6 +235,19 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 <div class="cab"><div><h2>📄 Encartes da semana</h2><p>Macromix Atacado — lojas Centro, Padre Reus e Scharlau. Toca para folhear completo.</p></div>
 <a class="ver" href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Site oficial ↗</a></div>
 <div class="trilho" id="trilho-encartes"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
+</section>
+
+<section id="lojas">
+<div class="cab"><div><h2>🏬 Lojas e comércios</h2><p>Encartes e ofertas de móveis, eletro, construção, farmácia e moda em São Leopoldo — conferidos em fonte real, com validade.</p></div></div>
+<div class="chips" id="chips-lojas">
+<button class="chip ativo" data-loja="todas" type="button">Todas</button>
+<button class="chip" data-loja="moveis" type="button">🛋️ Móveis e eletro</button>
+<button class="chip" data-loja="construcao" type="button">🔨 Construção</button>
+<button class="chip" data-loja="farmacia" type="button">💊 Farmácia</button>
+<button class="chip" data-loja="moda" type="button">👕 Moda</button>
+</div>
+<div class="lojas" id="grade-lojas"><div class="vazio">Carregando lojas…</div></div>
+<p class="nota" id="nota-lojas" style="margin-top:12px"></p>
 </section>
 
 <section id="precos">
@@ -336,7 +365,7 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 <nav class="menu">
 <a href="#destaques" class="ativo"><span>🏆</span>Ofertas</a>
 <a href="#encartes"><span>📄</span>Encartes</a>
-<a href="#precos"><span>⚖️</span>Preços</a>
+<a href="#lojas"><span>🏬</span>Lojas</a><a href="#precos"><span>⚖️</span>Preços</a>
 <a href="#historico"><span>📈</span>Histórico</a>
 <a href="#notas"><span>🧾</span>Notas</a>
 <a href="meus-sites.html"><span>🏠</span>Meus sites</a>
@@ -429,6 +458,7 @@ async function carregar(){
     const [dados,conferidos]=await Promise.all([
       fetch('encartes-mercados/dados.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}),
       fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]}))]);
+    carregarLojas();
     produtos=[...(dados.produtos||[]),...(conferidos.produtos||[])];
     const encartes=[...(dados.encartes||[])].sort((a,b)=>(b.vigente-a.vigente));
     $('#n-encartes').textContent=encartes.filter(e=>e.vigente).length;
@@ -451,6 +481,35 @@ async function carregar(){
   }
   renderDestaques();renderPrecos();renderBarra();
 }
+
+/* ===== lojas e comercios (busca IA + script confere links) ===== */
+let lojas=[],catLoja='todas';
+function renderLojas(){
+  const lista=lojas.filter(l=>catLoja==='todas'||l.categoria===catLoja);
+  $('#grade-lojas').innerHTML=lista.length?lista.map(l=>`
+   <article class="loja-card">
+    <span class="selo-vigente ${l.vigente?'':'nao'}">${l.vigente?'✅ vigente':'referência'}</span>
+    <div class="topo-loja"><span class="icone">${esc(l.icone)}</span><h3>${esc(l.nome)}</h3></div>
+    <div class="local">📍 ${esc(l.local)}</div>
+    <div class="encarte-nome">📄 ${esc(l.encarte)}</div>
+    <div class="validade">🗓️ ${esc(l.validade)}</div>
+    <p class="obs">${esc(l.obs)}</p>
+    <div class="links"><a class="ver-encarte" href="${esc(l.link)}" target="_blank" rel="noopener">Ver encarte ↗</a>
+    <a class="ver-fonte" href="${esc(l.fonte_oficial)}" target="_blank" rel="noopener">Fonte oficial ↗</a></div>
+   </article>`).join(''):'<div class="vazio">Nenhuma loja nessa categoria ainda.</div>';
+}
+async function carregarLojas(){
+  try{
+    const d=await fetch('encartes-mercados/lojas-comercios.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+    lojas=d.lojas||[];
+    $('#nota-lojas').textContent='🤖+⚙️ '+(d.como_e_feito||'')+' Conferido em '+(d.atualizado_em||'').split('-').reverse().join('/')+'.';
+  }catch(e){lojas=[];$('#grade-lojas').innerHTML='<div class="vazio">Não consegui carregar as lojas agora.</div>';return}
+  renderLojas();
+}
+document.querySelectorAll('#chips-lojas .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('#chips-lojas .chip').forEach(x=>x.classList.remove('ativo'));
+  c.classList.add('ativo');catLoja=c.dataset.loja;renderLojas();
+}));
 /* lista de compras */
 function renderBarra(){
   const l=listaCompras(),itens=l.reduce((s,i)=>s+i.qtd,0),total=l.reduce((s,i)=>s+i.qtd*i.preco,0);
@@ -499,8 +558,8 @@ $('#limpar-lista').addEventListener('click',()=>{salvarLista([]);renderGaveta();
 $('#busca').addEventListener('input',renderPrecos);
 $('#ir-busca').addEventListener('click',()=>$('#precos').scrollIntoView({behavior:'smooth'}));
 $('#busca').addEventListener('keydown',e=>{if(e.key==='Enter')$('#precos').scrollIntoView({behavior:'smooth'})});
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('ativo'));
+document.querySelectorAll('#chips .chip').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('ativo'));
   b.classList.add('ativo');categoria=b.dataset.cat;renderPrecos();}));
 $('#ordenar').addEventListener('change',e=>{ordenacao=e.target.value;renderPrecos()});
 /* adicionar preco */
