@@ -217,6 +217,38 @@ def arquivar_historico(saida):
           f"{len(hist['encartes'])} encartes guardados")
 
 
+def verificar_lojas():
+    """Lojas e comércios: a busca da IA confere encarte/validade em fonte
+    real e grava lojas-comercios.json; este script confere se cada link
+    continua vivo e avisa o que quebrou (não apaga nada sozinho)."""
+    caminho = AQUI / "lojas-comercios.json"
+    if not caminho.exists():
+        print("lojas: lojas-comercios.json não existe ainda"); return
+    dados = json.loads(caminho.read_text("utf-8"))
+    vivos = quebrados = 0
+    for loja in dados.get("lojas", []):
+        for campo in ("link", "fonte_oficial"):
+            url = loja.get(campo, "")
+            if not url:
+                continue
+            try:
+                req = Request(url, method="HEAD",
+                              headers={"User-Agent": "Mozilla/5.0"})
+                with urlopen(req, timeout=15) as r:
+                    codigo = r.status
+            except Exception as e:
+                codigo = getattr(e, "code", 0)
+            # 403/405 = site bloqueia robô, mas o link existe p/ pessoa
+            if codigo and codigo < 400 or codigo in (403, 405):
+                vivos += 1
+            else:
+                quebrados += 1
+                print(f"lojas: LINK QUEBRADO {loja['nome']} ({campo}) "
+                      f"HTTP {codigo} {url}")
+    print(f"lojas e comércios: {len(dados.get('lojas', []))} lojas | "
+          f"links vivos {vivos} | quebrados {quebrados}")
+
+
 def main():
     saida = {"atualizado_em": datetime.now(timezone.utc).isoformat(),
              "cidade": "São Leopoldo/RS", "encartes": [], "produtos": [],
@@ -232,6 +264,7 @@ def main():
     saida["encartes"].sort(key=lambda e: (not e["vigente"], e["fim"]))
     (AQUI / "dados.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), "utf-8")
     arquivar_historico(saida)
+    verificar_lojas()
     print(f"encartes: {len(saida['encartes'])} | produtos com preço: {len(saida['produtos'])}")
     for a in saida["avisos"]:
         print("aviso:", a)
