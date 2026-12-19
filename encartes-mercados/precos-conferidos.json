@@ -1,5 +1,5 @@
 {
- "nota": "Preços conferidos manualmente nas fontes em 19/12/2026. Encarte vencido fica marcado como referência, nunca como oferta atual. Rede Ávila: página oficial ainda mostra encarte de 11 a 14/04/2024 (preços de abril/2024, referência histórica); ofertas recentes conferidas nos encartes do Facebook oficial (Sexta da Carne 11/12/2026 e Terça e Quarta do Horti 15 e 16/12/2026, já vencidos).",
+ "nota": "Preços conferidos manualmente nas fontes em 19/12/2026. Encarte vencido fica marcado como referência, nunca como oferta atual. Rede Ávila: página oficial ainda mostra encarte de 11 a 14/04/2024 (preços de abril/2024, referência histórica); ofertas recentes conferidas nos encartes do Facebook oficial (Sexta da Carne 11/12/2026 e Terça e Quarta do Horti 15 e 16/12/2026, já vencidos). Mercado Vandeco: preços conferidos nos encartes do Instagram oficial @mercado_vandeco (08, 10 e 15/12/2026, já vencidos).",
  "produtos": [
   {
    "categoria": "cesta",
@@ -351,6 +351,312 @@
    "preco": 19.9,
    "produto": "Costelinha suína com pele (kg)",
    "validade": "11/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 8.99,
+   "produto": "Ovos brancos bandeja 20 un",
+   "validade": "15/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 19.99,
+   "produto": "Bacon Fricasa pedaços (kg)",
+   "validade": "15/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 2.99,
+   "produto": "Risoles grande de carne 150g",
+   "validade": "15/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 2.99,
+   "produto": "Lombo canadense Pamplona 180g",
+   "validade": "15/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 3.99,
+   "produto": "Lentilha CBS 400g",
+   "validade": "15/12/2026"
+  },
+  {
+   "categoria": "higiene",
+   "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 9.99,
+   "produto": "Papel higiênico Florax folha dupla 12 rolos",
+   "validade": "15/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 7.99,
+   "produto": "Coxa e sobrecoxa de frango congelada tradicional (kg)",
+   "validade": "10/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 49.99,
+   "produto": "Alcatra e maminha pedaços (kg)",
+   "validade": "10/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 59.99,
+   "produto": "Bolinha picanha/alcatra/maminha (kg)",
+   "validade": "10/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 4.99,
+   "produto": "Pão de sanduíche Panitts 450g",
+   "validade": "10/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 3.99,
+   "produto": "Manteiga Friolack com sal 200g",
+   "validade": "10/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 6.99,
+   "produto": "Pepino em conserva Ivoti 250g",
+   "validade": "10/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 8.99,
+   "produto": "Ovos brancos bandeja 20 un",
+   "validade": "08/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 19.99,
+   "produto": "Bacon Fricasa pedaços (kg)",
+   "validade": "08/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 2.99,
+   "produto": "Lombo canadense Pamplona 180g",
+   "validade": "08/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 3.99,
+   "produto": "Lentilha CBS 400g",
+   "validade": "08/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "preco": 0.99,
+   "produto": "Biscoito Bauducco Speculoos 84g",
+   "validade": "08/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 3.88,
+   "produto": "Leite integral Dalia 1L",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 9.99,
+   "produto": "Doritos 183g",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 4.88,
+   "produto": "Leite condensado Italac 395g",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 17.69,
+   "produto": "Arroz branco Maninho 5kg",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "outros",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 3.19,
+   "produto": "Cerveja Schin lata 473ml",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "outros",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 5.48,
+   "produto": "Cerveja Heineken lata 473ml",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "outros",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 7.79,
+   "produto": "Energético Red Horse 2L",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "higiene",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 1.58,
+   "produto": "Detergente Zavaski 500ml",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "higiene",
+   "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 8.88,
+   "produto": "Papel higiênico Florax 12 rolos x 20m",
+   "validade": "27/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 11.88,
+   "produto": "Ovos brancos 30 unidades",
+   "validade": "29/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 3.88,
+   "produto": "Leite Santa Clara 1L",
+   "validade": "29/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 4.88,
+   "produto": "Morango bandeja",
+   "validade": "29/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 29.99,
+   "produto": "Costela bovina (kg)",
+   "validade": "29/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 0.99,
+   "produto": "Alface unidade",
+   "validade": "29/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 11.88,
+   "produto": "Linguiça Borussia 500g",
+   "validade": "29/11/2026"
+  },
+  {
+   "categoria": "outros",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 2.98,
+   "produto": "Cerveja Proibida lata 473ml",
+   "validade": "29/11/2026"
+  },
+  {
+   "categoria": "higiene",
+   "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "preco": 9.49,
+   "produto": "Amaciante Downy 1L",
+   "validade": "29/11/2026"
   }
  ]
 }
