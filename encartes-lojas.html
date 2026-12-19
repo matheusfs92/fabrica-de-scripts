@@ -240,6 +240,46 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 .salvo .acoes a.baixar{background:transparent;color:var(--verde2);border:2px solid var(--verde2)}
 .salvo .paginas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .salvo .paginas a{font-size:13px;font-weight:800;text-decoration:none;color:var(--verde2);border:1px solid var(--linha);border-radius:999px;padding:5px 10px}
+
+
+/* ===== panorama profissional (inspirado em pesquisa independente de precos) ===== */
+.pn-eyebrow{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--verde2);background:var(--cartao2);border:1px solid var(--linha);border-radius:999px;padding:5px 12px;margin-bottom:8px}
+html[data-tema=escuro] .pn-eyebrow{color:var(--lima)}
+.pn-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:760px){.pn-kpis{grid-template-columns:repeat(4,1fr)}}
+.pn-kpi{background:var(--cartao);border:1px solid var(--linha);border-top:4px solid var(--verde2);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(11,60,38,.07)}
+.pn-kpi.amarelo{border-top-color:var(--amarelo)}.pn-kpi.vermelho{border-top-color:var(--vermelho)}.pn-kpi.lima{border-top-color:var(--lima)}
+.pn-kpi small{display:block;color:var(--suave);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.pn-kpi b{display:block;font-size:clamp(24px,5vw,34px);line-height:1.12;letter-spacing:-.03em;margin:5px 0 3px;font-variant-numeric:tabular-nums}
+.pn-kpi span{color:var(--suave);font-size:13.5px;line-height:1.4;display:block}
+.pn-duas{display:grid;gap:11px;margin-top:11px}
+@media(min-width:760px){.pn-duas{grid-template-columns:1fr 1fr}}
+.pn-painel{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:17px;box-shadow:0 6px 20px rgba(11,60,38,.05)}
+.pn-painel h3{margin:0 0 4px;font-size:18px}.pn-painel .sub{color:var(--suave);font-size:13.5px;margin:0 0 12px}
+.pn-linha{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--linha)}
+.pn-linha:first-of-type{border-top:0}
+.pn-linha .nome{flex:1;min-width:0;font-weight:700;font-size:14.5px;line-height:1.3}
+.pn-linha .nome small{display:block;color:var(--suave);font-weight:600}
+.pn-barra{flex:0 0 74px;height:9px;border-radius:99px;background:var(--cartao2);overflow:hidden}
+.pn-barra i{display:block;height:100%;border-radius:99px;background:var(--vermelho)}
+.pn-barra.queda i{background:var(--verde2)}
+.pn-pct{font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pn-pct.alta{color:var(--vermelho)}.pn-pct.queda{color:var(--verde2)}
+html[data-tema=escuro] .pn-pct.queda{color:var(--lima)}
+.pn-tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:18px;background:var(--cartao);box-shadow:0 6px 20px rgba(11,60,38,.05)}
+table.pn-tabela{width:100%;border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+.pn-tabela th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);background:var(--cartao2);padding:12px 14px;white-space:nowrap}
+.pn-tabela td{padding:12px 14px;border-top:1px solid var(--linha);font-size:14.5px;vertical-align:top}
+.pn-tabela td.num,.pn-tabela th.num{text-align:right;white-space:nowrap}
+.pn-selo{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:900;font-size:12.5px;background:var(--cartao2);color:var(--suave);white-space:nowrap}
+.pn-selo.alta{background:#fde8e4;color:#b3261a}.pn-selo.queda{background:#e7f6ec;color:#0b6b3a}
+html[data-tema=escuro] .pn-selo.alta{background:#3d1712;color:#ff9d8f}
+html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
+.pn-metodo{display:grid;gap:11px}
+@media(min-width:760px){.pn-metodo{grid-template-columns:repeat(3,1fr)}}
+.pn-metodo .pn-painel p{margin:0;color:var(--suave);font-size:14.5px}
+.pn-formula{background:var(--cartao2);border:1px dashed var(--linha);border-radius:14px;padding:13px 15px;font-weight:750;font-size:14.5px;margin-top:11px}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
@@ -263,6 +303,27 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 </div></header>
 
 <main class="wrap">
+<!--PN-INICIO-->
+<section id="panorama-lojas">
+<div class="cab"><div><span class="pn-eyebrow">Panorama das lojas · São Leopoldo</span>
+<h2>📊 O que os encartes estão mostrando</h2>
+<p>Indicadores dos produtos de loja guardados neste site, com loja, data e fonte. Desconto anunciado não é o mesmo que queda confirmada.</p></div></div>
+<div class="pn-kpis">
+<div class="pn-kpi"><small>🏬 Produtos acompanhados</small><b id="pn-l-produtos">–</b><span id="pn-l-produtos-sub">com preço guardado</span></div>
+<div class="pn-kpi amarelo"><small>🏷️ Maior desconto anunciado</small><b id="pn-l-desconto">–</b><span id="pn-l-desconto-sub">preço “de” contra o de agora</span></div>
+<div class="pn-kpi lima"><small>🗂️ Encartes guardados</small><b id="pn-l-encartes">–</b><span>salvos para olhar no futuro</span></div>
+<div class="pn-kpi vermelho"><small>📈 Variação confirmada</small><b id="pn-l-variacao">–</b><span id="pn-l-variacao-sub">produtos com 2 conferências ou mais</span></div>
+</div>
+<div class="pn-duas">
+<div class="pn-painel"><h3>↗ Maiores altas nas lojas</h3><p class="sub">Última conferência contra a anterior, mesmo produto e loja.</p><div id="pn-l-altas"><p class="nota">Carregando…</p></div></div>
+<div class="pn-painel"><h3>🏷️ Descontos anunciados</h3><p class="sub">O “de/por” que a própria loja anuncia no encarte.</p><div id="pn-l-descontos"><p class="nota">Carregando…</p></div></div>
+</div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🧾 Variação produto por produto</h2>
+<p>Último preço conferido em cada loja, variação e quantas conferências já temos.</p></div></div>
+<div class="pn-tabela-wrap"><table class="pn-tabela"><thead><tr><th>Produto</th><th>Loja</th><th class="num">Último preço</th><th class="num">Variação</th><th class="num">Conferências</th></tr></thead>
+<tbody id="pn-l-tabela"><tr><td colspan="5">Carregando produtos guardados…</td></tr></tbody></table></div>
+</section>
+<!--PN-FIM-->
 <section id="consulta">
 <div class="cab"><div><h2>🔎 Consultar tudo à venda</h2><p>Busca de uma vez nos mercados e nas lojas: produto, preço, encarte e histórico guardado. Digita o que tu procura.</p></div></div>
 <div class="cartao-hist">
@@ -345,6 +406,20 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 <div class="aviso"><b>⚠️ Antes de ir:</b> encarte de rede pode variar por loja e oferta vale enquanto durar o estoque. Confere a validade e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
 <p class="nota" style="margin-top:14px">🤖+⚙️ A busca da IA confere loja, endereço, encarte e validade em fonte real; o script coletor confere se os links continuam vivos. Sem fonte, a loja não entra. <a href="encartes-mercados.html"><b>Ver mercados e comparar preços →</b></a></p>
 </section>
+<!--PN-INICIO-->
+<section id="metodologia-lojas">
+<div class="cab"><div><span class="pn-eyebrow">Transparência</span>
+<h2>🔬 Como a gente coleta e calcula</h2>
+<p>Para qualquer pessoa conferir, repetir e cobrar a gente se algo estiver errado.</p></div></div>
+<div class="pn-metodo">
+<div class="pn-painel"><h3>1 · De onde vem o preço</h3><p>Do encarte ou da fonte oficial da loja, conferido com endereço em São Leopoldo, validade e link. Sem fonte, a loja ou o preço não entra. Preço de rede pode variar na loja da cidade: confirma antes de ir.</p></div>
+<div class="pn-painel"><h3>2 · O que fica guardado</h3><p>Um script baixa e arquiva encartes, promoções e preços todo dia. Promoção que acabou continua salva aqui, com data, para comparar com a próxima.</p></div>
+<div class="pn-painel"><h3>3 · Desconto × queda</h3><p>“De R$&nbsp;100 por R$&nbsp;70” é desconto anunciado pela loja. Queda confirmada é outra coisa: é o mesmo produto, na mesma loja, mais barato numa conferência posterior guardada por nós.</p></div>
+</div>
+<div class="pn-formula">Variação de um produto = (preço novo ÷ preço anterior − 1) × 100. &nbsp;Alta aparece em vermelho, queda em verde.</div>
+<p class="nota" style="margin-top:12px">A ideia de acompanhar preços com metodologia aberta foi inspirada no trabalho independente <a href="https://minhainflacao.web.app/" target="_blank" rel="noopener"><b>Minha Inflação ↗</b></a>; os dados, textos e contas daqui são nossos, de São Leopoldo.</p>
+</section>
+<!--PN-FIM-->
 </main>
 
 <footer><div class="wrap">Feito pelo Matheus, de São Leopoldo/RS · <a href="encartes-mercados.html">Encartes e preços</a> · <a href="meus-sites.html">Meus sites</a></div></footer>
@@ -615,5 +690,34 @@ async function carregarHistoricoLojas(){
 }
 Promise.all([carregarLojas(),carregarHistoricoLojas()]).then(montarIndiceConsulta);
 </script>
+<!--PN-INICIO--><script>
+(async()=>{const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=v=>(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const dataBR=d=>{const[a,m,dd]=String(d).split('-');return dd?dd+'/'+m+'/'+a:d};
+try{
+ const h=await fetch('encartes-mercados/historico-lojas.json?v='+Date.now()).then(r=>r.json());
+ const ev=h.evolucao||[],prods=h.produtos||[];
+ $('pn-l-produtos').textContent=ev.length;
+ $('pn-l-produtos-sub').textContent='em '+new Set(ev.map(e=>e.loja)).size+' lojas acompanhadas';
+ $('pn-l-encartes').textContent=(h.encartes||[]).length;
+ const desc=prods.filter(p=>p.preco_anterior&&p.preco_anterior>p.preco)
+   .map(p=>({...p,off:(1-p.preco/p.preco_anterior)*100})).sort((a,b)=>b.off-a.off);
+ $('pn-l-desconto').textContent=desc.length?'-'+desc[0].off.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%':'–';
+ $('pn-l-desconto-sub').textContent=desc.length?desc[0].produto+' · '+desc[0].loja:'nenhum desconto anunciado guardado';
+ const comVar=ev.filter(e=>e.variacao_ultima_pct!==null&&e.variacao_ultima_pct!==undefined);
+ $('pn-l-variacao').textContent=comVar.length?comVar.length+' de '+ev.length:'aguardando';
+ $('pn-l-variacao-sub').textContent=comVar.length?'produtos já têm 2 conferências':'a 2ª conferência libera a variação';
+ const altas=comVar.filter(e=>e.variacao_ultima_pct>0).sort((a,b)=>b.variacao_ultima_pct-a.variacao_ultima_pct).slice(0,4);
+ const max=Math.max(0,...comVar.map(e=>Math.abs(e.variacao_ultima_pct)));
+ $('pn-l-altas').innerHTML=altas.length?altas.map(e=>`<div class="pn-linha"><div class="nome">${esc(e.produto)}<small>${esc(e.loja)} · ${brl(e.ultimo_preco)} em ${dataBR(e.ultima_data)}</small></div><div class="pn-barra"><i style="width:${max?Math.max(8,Math.abs(e.variacao_ultima_pct)/max*100):8}%"></i></div><span class="pn-pct alta">${pct(e.variacao_ultima_pct)}</span></div>`).join('')
+  :'<p class="nota">Nenhuma alta confirmada ainda — falta a 2ª conferência dos produtos. Assim que o script conferir de novo, aparece aqui.</p>';
+ $('pn-l-descontos').innerHTML=desc.length?desc.slice(0,4).map(p=>`<div class="pn-linha"><div class="nome">${esc(p.produto)}<small>${esc(p.loja)} · de ${brl(p.preco_anterior)} por ${brl(p.preco)}</small></div><div class="pn-barra queda"><i style="width:${Math.max(8,p.off)}%"></i></div><span class="pn-pct queda">-${p.off.toLocaleString('pt-BR',{maximumFractionDigits:0})}%</span></div>`).join('')
+  :'<p class="nota">Nenhum desconto anunciado guardado ainda.</p>';
+ const linhas=[...ev].sort((a,b)=>((b.variacao_ultima_pct??-999)-(a.variacao_ultima_pct??-999))||a.produto.localeCompare(b.produto,'pt-BR'));
+ $('pn-l-tabela').innerHTML=linhas.map(e=>`<tr><td><b>${esc(e.produto)}</b><br><small style="color:var(--suave)">${dataBR(e.ultima_data)}</small></td><td>${esc(e.loja)}</td><td class="num"><b>${brl(e.ultimo_preco)}</b></td><td class="num">${e.variacao_ultima_pct===null||e.variacao_ultima_pct===undefined?'<span class="pn-selo">1ª conferência</span>':`<span class="pn-selo ${e.variacao_ultima_pct>0?'alta':e.variacao_ultima_pct<0?'queda':''}">${e.variacao_ultima_pct>0?'↗':e.variacao_ultima_pct<0?'↘':'='} ${pct(e.variacao_ultima_pct)}</span>`}</td><td class="num">${e.coletas}</td></tr>`).join('')||'<tr><td colspan="5">Nenhum produto guardado ainda.</td></tr>';
+}catch(e){const t=$('pn-l-tabela');if(t)t.innerHTML='<tr><td colspan="5">Não deu para carregar os produtos guardados agora.</td></tr>'}
+})();
+</script><!--PN-FIM-->
 </body>
 </html>
