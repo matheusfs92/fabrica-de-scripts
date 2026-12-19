@@ -3,7 +3,7 @@
  "info": {
   "title": "Simulador ADA Cardano — API da página",
   "version": "1.0.0",
-  "description": "Dados e estratégias da página do Simulador ADA do Matheus, para outras IAs e programas consultarem: referência de mercado, as 6 estratégias, a regra de rebalanceamento (tirar 10% a cada +2%, sem dinheiro novo) com tabela ciclo a ciclo e cenários de queda. JSON estático, sem chave, somente leitura."
+  "description": "Dados e estratégias da página do Simulador ADA do Matheus, para outras IAs e programas consultarem: referência de mercado, as 6 estratégias, a regra de rebalanceamento (tirar 10% do ganho a cada +2% de alta, sem dinheiro novo) com tabela ciclo a ciclo e cenários de queda. JSON estático, sem chave, somente leitura."
  },
  "servers": [
   {
