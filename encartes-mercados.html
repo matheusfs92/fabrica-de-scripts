@@ -537,11 +537,22 @@ function renderPrecos(){
    :'<div class="vazio">😕 Nenhum preço com esse nome ainda.<br>Tenta outra palavra ou adiciona o preço que tu viu na loja aqui embaixo.</div>';
 }
 function estadoEncarte(e){
-  if(!e.vigente)return['vencido','vencido'];
+  /* "começa depois" vem ANTES de vencido: encarte futuro não é vencido
+     nem vigente (não entra no contador de vigentes). */
   const hoje=new Date();hoje.setHours(0,0,0,0);
   const [d,m,a]=(e.inicio||'').split('/').map(Number);
   if(a&&new Date(a,m-1,d)>hoje)return['amanha','começa '+e.inicio.slice(0,5)];
+  if(!e.vigente)return['vencido','vencido'];
   return['','✅ vigente'];
+}
+const encarteVigente=e=>estadoEncarte(e)[0]==='';
+/* rótulo do encarte salvo: futuro é "começa DD/MM", nunca "já passou".
+   Só infere a data quando a validade está no formato dd/mm/aaaa a dd/mm/aaaa. */
+function estadoSalvo(e){
+  const m=String(e.validade||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) a /);
+  if(m){const hoje=new Date();hoje.setHours(0,0,0,0);
+    if(new Date(+m[3],+m[2]-1,+m[1])>hoje)return'· começa '+m[1]+'/'+m[2]+' (guardado)';}
+  return e.vigente?'· ✅ vigente':'· já passou (guardado)';
 }
 async function carregar(){
   try{
@@ -550,7 +561,7 @@ async function carregar(){
       fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]}))]);
     produtos=[...(dados.produtos||[]),...(conferidos.produtos||[])];
     const encartes=[...(dados.encartes||[])].sort((a,b)=>(b.vigente-a.vigente));
-    $('#n-encartes').textContent=encartes.filter(e=>e.vigente).length;
+    $('#n-encartes').textContent=encartes.filter(encarteVigente).length;
     $('#n-atualizado').textContent=new Date(dados.atualizado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
     await carregarSalvos('mercado');
     $('#trilho-encartes').innerHTML=encartes.map(e=>{
@@ -588,7 +599,7 @@ function renderSalvos(tipo){
     return `<article class="salvo">
      ${capa?`<a href="${esc(capa.arquivo)}" target="_blank" rel="noopener"><img src="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
-     <div class="meta">🗓️ ${esc(e.validade)} ${e.vigente?'· ✅ vigente':'· já passou (guardado)'}
+     <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
      <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
      ${e.arquivos[0]?`<br>🔒 sha256 ${esc(e.arquivos[0].sha256.slice(0,12))}…`:''}</div>
      ${e.arquivos.length?`<div class="acoes"><a href="${esc(e.arquivos[0].arquivo)}" target="_blank" rel="noopener">Abrir aqui →</a>
@@ -758,7 +769,12 @@ function renderHistorico(){
        <div class="info"><b>${esc(s.produto)}</b><small>${esc(s.mercado)} · ${dinheiro(v.ant.preco)} em ${dataCurta(v.ant.data)} → ${dinheiro(v.atu.preco)} em ${dataCurta(v.atu.data)}</small></div>
        <span class="variacao ${v.pct>0.05?'sobe':v.pct<-0.05?'desce':'igual'}">${v.pct>0.05?'🔺 +':v.pct<-0.05?'🔻 −':'➖ '}${Math.abs(v.pct).toFixed(1).replace('.',',')}%</span></div>`).join('')
     :`<p class="nota" style="margin:0">📅 O histórico começou em <b>${historico.precos.length?dataLonga([...historico.precos].sort((a,b)=>a.data.localeCompare(b.data))[0].data):'—'}</b> e ainda nenhum produto foi coletado duas vezes, então não dá para afirmar aumento nem queda ainda. A cada coleta nova do script, esta lista mostra o que subiu e o que desceu — sem inventar preço do passado.</p>`;
-  const passados=[...(historico.encartes||[])].filter(e=>!e.vigente)
+  /* passado é só quem já venceu: encarte que ainda vai começar fica fora */
+  const hojeHist=new Date();hojeHist.setHours(0,0,0,0);
+  const passados=[...(historico.encartes||[])].filter(e=>{
+      if(e.vigente)return false;
+      const [d,m,a]=(e.inicio||'').split('/').map(Number);
+      return !(a&&new Date(a,m-1,d)>hojeHist);})
     .sort((a,b)=>b.fim.split('/').reverse().join('').localeCompare(a.fim.split('/').reverse().join('')));
   $('#encartes-passados').innerHTML=passados.length?passados.map(e=>`
     <a class="encarte-passado" href="${esc(e.link)}" target="_blank" rel="noopener">
