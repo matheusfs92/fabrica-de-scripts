@@ -141,3 +141,30 @@ favicon.
   leitura) e lista os seus repositórios (matheusfs92). Confira a licença
   de cada projeto antes de usar. O GitHub pode limitar a busca sem conta
   por um tempo; a página avisa em vez de fingir resultado.
+
+## Padrão Muse ensinado ao criador (19/12/2026, pedido do Matheus)
+
+O Matheus viu a montagem e disse que não estava montando do jeito que a
+Muse montou os sites dele. O criador foi ensinado a montar **igual aos
+sites dele** (Encartes, Calculadora, Simulador ADA, Emprego no Brasil):
+
+1. **Topo de aplicativo** — nome, cidade e selo; fixo no celular.
+2. **Destaque grande** — título gigante, frase clara, selos e botões.
+3. **Indicadores clicáveis** — números grandes, cartão inteiro leva à seção.
+4. **Busca grande que funciona** — digita e a página filtra na hora,
+   dizendo quantas partes achou; apagar volta tudo.
+5. **Atalhos "O que tu quer ver?"** — cartões inteiros clicáveis.
+6. **Destaques** (produtos/serviços/dados), **como funciona** em passos,
+   galeria ou número+gráfico (site de dados).
+7. **Fonte e aviso honesto** — metodologia e limites, sem inventar número.
+8. **Depoimento, dúvidas frequentes, contato, mapa e rodapé.**
+9. **Menu inferior no celular**, igual aplicativo, sem cortar dos lados.
+
+Vale para **todos os caminhos**: criar sozinho, ideia automática,
+exemplos dos meus sites, conversa e modelos prontos. O botão
+**Melhorar sozinho** converte um site genérico antigo para esse padrão,
+empurrando o conteúdo para baixo e colocando o topo novo. A nota de
+qualidade agora cobra os 7 itens do padrão Muse. Os blocos novos
+(topo, destaque, indicadores, busca, atalhos, passos, fonte/aviso e
+menu inferior) também estão na paleta para montar à mão; o texto de
+cada um usa linhas com `|` separando as partes.
