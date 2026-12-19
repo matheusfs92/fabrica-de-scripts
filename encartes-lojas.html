@@ -208,7 +208,7 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 /* capa do encarte + produtos com preco */
 .loja-card{padding:0;overflow:hidden}
 .loja-card .corpo-loja{padding:17px;display:flex;flex-direction:column;gap:7px;flex:1}
-.capa-loja{position:relative;min-height:132px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+.capa-loja{position:relative;display:block;overflow:hidden;position:relative;min-height:132px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
 .capa-loja .campanha{font-size:22px;font-weight:950;line-height:1.15;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .capa-loja .capa-validade{font-size:13.5px;font-weight:750;opacity:.95}
 .capa-loja .selo-vigente{position:absolute;top:12px;left:12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
@@ -559,11 +559,12 @@ const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 /* ===== encartes salvos neste site (arquivos locais) ===== */
 let arquivosSalvos={encartes:[]};
 const salvoPorTitulo=t=>arquivosSalvos.encartes.find(e=>e.titulo===t&&e.arquivos.length);
-const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.length);
+const salvoPorNome=(n,id)=>arquivosSalvos.encartes.find(e=>e.arquivos.length&&((id&&e.id===id)||e.nome===n));
+const rotuloCopia=e=>e&&e.tipo_copia==='print'?'🖨️ print da fonte oficial':'📄 encarte copiado';
 /* pagina separada de cada loja para folhear os encartes dela */
 const linkFolhear=(nome,encarte,pagina)=>'encartes-mercado.html?'+new URLSearchParams(
   Object.assign({tipo:'loja'},{mercado:nome},encarte?{encarte}:{},
-    pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219maxireal2'})).toString();
+    pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219local'})).toString();
 /* rótulo do encarte salvo: futuro é "começa DD/MM", nunca "já passou".
    Só infere a data quando a validade está no formato dd/mm/aaaa a dd/mm/aaaa
    (validade de loja em texto livre não é adivinhada). */
@@ -583,16 +584,16 @@ function renderSalvos(tipo){
      ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
      <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
-     <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
+     <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB · ${rotuloCopia(e)}${e.capturado_em?' · capturado em '+esc(e.capturado_em.slice(0,10).split('-').reverse().join('/')):''}
      ${e.arquivos[0]?`<br>🔒 sha256 ${esc(e.arquivos[0].sha256.slice(0,12))}…`:''}</div>
      ${e.arquivos.length?`<div class="acoes"><a href="${esc(linkFolhear(e.nome,e.id||e.titulo))}">📖 Folhear →</a>
      <a class="baixar" href="${esc(e.arquivos[0].arquivo)}" download>⬇️ Baixar</a></div>
      ${e.arquivos.length>1?`<div class="paginas">${e.arquivos.map((a,i)=>`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,i+1))}">${a.tipo==='pdf'?'PDF':'pág. '+(i+1)}</a>`).join('')}</div>`:''}`
-     :`<div class="meta" style="margin-top:10px">⚠️ A fonte bloqueou o download por enquanto — <a href="${esc(e.fonte_url)}" target="_blank" rel="noopener">ver na fonte ↗</a>. O script tenta de novo todo dia.</div>`}
+     :`<div class="meta" style="margin-top:10px">⚠️ Não deu para guardar ainda — o script tenta de novo todo dia. Sem botão para site externo: propaganda de terceiro não entra aqui.</div>`}
      </div></article>`}).join('')
    :'<div class="vazio">Nenhum encarte salvo ainda.</div>';
   const nota=document.querySelector('#nota-salvos');
-  if(nota)nota.textContent='🤖⚙️ Um script baixa os encartes todo dia (GitHub Actions, sem depender da Muse), confere cada arquivo e guarda aqui. Fonte original de cada um fica registrada no índice arquivos.json.';
+  if(nota)nota.textContent='🤖⚙️ Um script baixa os encartes todo dia (GitHub Actions, sem depender da Muse), confere cada arquivo e guarda aqui dentro. Sem encarte baixável, guarda o print da fonte oficial. A visualização é sempre local — nenhum botão leva para site de loja, agregador ou rede social, então propaganda de terceiro não aparece. A fonte original fica só registrada nos dados (arquivos.json) para auditoria.';
 }
 async function carregarSalvos(tipo){
   try{arquivosSalvos=await fetch(urlJson('encartes-mercados/arquivos.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()})}
@@ -604,7 +605,7 @@ function produtosHtml(l){
   if(!l.produtos||!l.produtos.length)return '<p class="sem-preco">Sem produto com preço confirmado na fonte por enquanto — abre o encarte para ver as ofertas.</p>';
   return '<div class="produtos-loja">'+l.produtos.map(pr=>`
    <div class="produto-loja"><div class="pinfo"><b>${esc(pr.nome)}</b>
-    <small>${esc(pr.obs||'')} ${pr.fonte?`· <a href="${esc(pr.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+    <small>${esc(pr.obs||'')} ${pr.fonte?'· fonte registrada nos dados':''}</small></div>
     <div class="p-preco">${pr.de?`<span class="de">${dinheiro(pr.de)}</span>`:''}<span class="por">${dinheiro(pr.preco)}</span></div></div>`).join('')+'</div>';
 }
 function renderPromos(){
@@ -619,21 +620,25 @@ function renderPromos(){
     ${pr.de?`<div class="mercado" style="text-decoration:line-through">${dinheiro(pr.de)}</div>`:''}
     <div class="preco-grande">${dinheiro(pr.preco)}</div>
     <div class="mercado">${esc(pr.obs||'')}</div>
-    ${pr.fonte?`<a class="add" style="text-align:center;text-decoration:none" href="${esc(pr.fonte)}" target="_blank" rel="noopener">Ver na fonte ↗</a>`:''}
+    <a class="add" style="text-align:center;text-decoration:none" href="#lojas">Ver encarte guardado aqui →</a>
    </article>`).join(''):'<div class="vazio">Nenhuma promoção com preço confirmado ainda.</div>';
 }
 function renderLojas(){
   const lista=lojas.filter(l=>catLoja==='todas'||l.categoria===catLoja);
   $('#grade-lojas').innerHTML=lista.length?lista.map(l=>{
    const capa=l.capa||['#0b5d3b','#128a52',l.encarte];
+   const salvo=salvoPorNome(l.nome,l.encarte_id);
+   const capaLocal=salvo&&salvo.arquivos.find(a=>a.tipo!=='pdf');
+   const destino=linkFolhear(l.nome,l.encarte_id);
    return `
    <article class="loja-card">
-    <div class="capa-loja" style="background:linear-gradient(140deg,${esc(capa[0])},${esc(capa[1])})">
-     <span class="selo-vigente ${l.vigente?'':'nao'}">${l.vigente?'✅ vigente':'referência'}</span>
-     <span class="icone-grande">${esc(l.icone)}</span>
-     <span class="campanha">${esc(capa[2])}</span>
-     <span class="capa-validade">🗓️ ${esc(l.validade)}</span>
-    </div>
+    <a class="capa-loja" href="${esc(destino)}" style="background:linear-gradient(140deg,${esc(capa[0])},${esc(capa[1])});text-decoration:none">
+     ${capaLocal?`<img src="${esc(capaLocal.miniatura||capaLocal.arquivo)}" alt="Capa guardada neste site: ${esc(l.encarte)}" loading="lazy" decoding="async" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">`:''}
+     <span class="selo-vigente ${l.vigente?'':'nao'}" style="position:relative;z-index:1">${l.vigente?'✅ vigente':'referência'}</span>
+     <span class="icone-grande" style="position:relative;z-index:1">${esc(l.icone)}</span>
+     <span class="campanha" style="position:relative;z-index:1">${esc(capa[2])}</span>
+     <span class="capa-validade" style="position:relative;z-index:1">🗓️ ${esc(l.validade)}</span>
+    </a>
     <div class="corpo-loja">
     <div class="topo-loja"><h3>${esc(l.nome)}</h3></div>
     <div class="local">📍 ${esc(l.local)}</div>
@@ -641,8 +646,8 @@ function renderLojas(){
     <p class="obs">${esc(l.obs)}</p>
     ${l.promocao?`<div class="promo-loja">🎟️ ${esc(l.promocao)}</div>`:''}
     ${produtosHtml(l)}
-    <div class="links">${(()=>{const s=salvoPorNome(l.nome);return s?`<a class="ver-encarte" href="${esc(linkFolhear(s.nome,s.id||s.titulo))}">📖 Folhear encarte salvo →</a>`:`<a class="ver-encarte" href="${esc(l.link)}" target="_blank" rel="noopener">Folhear encarte ↗</a>`})()}
-    <a class="ver-fonte" href="${esc(l.fonte_oficial)}" target="_blank" rel="noopener">Fonte oficial ↗</a></div>
+    <div class="links"><a class="ver-encarte" href="${esc(destino)}">${l.tipo_copia==='print'?'🖨️ Ver print guardado neste site →':'📖 Folhear encarte guardado neste site →'}</a></div>
+    <p class="obs" style="margin-top:8px">${salvo?`💾 ${salvo.arquivos.length} arquivo(s) guardado(s) aqui dentro · ${rotuloCopia(salvo)} · sem propaganda`:'⚠️ Cópia local sendo guardada pelo script — sem link externo'}</p>
     </div>
    </article>`}).join(''):'<div class="vazio">Nenhuma loja nessa categoria ainda.</div>';
 }
@@ -750,7 +755,7 @@ function renderEvolucao(){
     .sort((a,b)=>b.pct-a.pct);
   $('#lista-descontos-lojas').innerHTML=descontos.length?descontos.map(({s,ultimo,pct})=>`
       <div class="linha-var"><div style="font-size:24px">${iconeCategoria(s.categoria)}</div>
-       <div class="info"><b>${esc(s.produto)}</b><small>${esc(s.loja)} · de ${dinheiro(ultimo.de)} por ${dinheiro(ultimo.preco)} · conferido em ${dataLonga(ultimo.data)}${ultimo.fonte?` · <a href="${esc(ultimo.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+       <div class="info"><b>${esc(s.produto)}</b><small>${esc(s.loja)} · de ${dinheiro(ultimo.de)} por ${dinheiro(ultimo.preco)} · conferido em ${dataLonga(ultimo.data)}${ultimo.fonte?' · fonte registrada nos dados':''}</small></div>
        <span class="variacao desce">🏷️ −${pct.toFixed(1).replace('.',',')}%</span></div>`).join('')
     :'<p class="nota" style="margin:0">Nenhum desconto anunciado com preço “de” guardado ainda.</p>';
 }
@@ -793,7 +798,7 @@ function renderConsulta(){
     `<p class="nota" style="margin:10px 0 4px">${total} ${total===1?'resultado':'resultados'}${termo?' para “'+esc($('#busca-geral').value.trim())+'”':' — tudo que está à venda e guardado, do menor preço para o maior'}${total>40?' · mostrando os 40 primeiros':''}</p>`+
     (total?achados.slice(0,40).map(i=>`
      <div class="linha-var"><div style="font-size:24px">${esc(i.icone)}</div>
-      <div class="info"><b>${esc(i.titulo)}</b><small>${rotulo[i.tipo]} · ${esc(i.detalhe)}${i.link?` · <a href="${esc(i.link)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+      <div class="info"><b>${esc(i.titulo)}</b><small>${rotulo[i.tipo]} · ${esc(i.detalhe)}${i.link?' · fonte registrada nos dados':''}</small></div>
       ${i.preco?`<div style="text-align:right;flex:none">${i.de?`<small style="color:var(--suave);text-decoration:line-through;display:block">${dinheiro(i.de)}</small>`:''}<b style="font-size:18px">${dinheiro(i.preco)}</b></div>`:''}
      </div>`).join('')
      :'<p class="nota">Nada encontrado com esse nome ainda. Tenta outra palavra — sem fonte, produto não entra.</p>');
@@ -816,7 +821,7 @@ async function carregarHistoricoLojas(){
     const recentes=[...(d.produtos||[])].sort((a,b)=>b.data.localeCompare(a.data)||a.preco-b.preco).slice(0,10);
     $('#hl-lista').innerHTML=recentes.length?recentes.map(pr=>`
      <div class="produto-loja"><div class="pinfo"><b>${esc(pr.produto)}</b>
-      <small>${esc(pr.loja)} · guardado em ${esc(pr.data.split('-').reverse().join('/'))} ${pr.fonte?`· <a href="${esc(pr.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+      <small>${esc(pr.loja)} · guardado em ${esc(pr.data.split('-').reverse().join('/'))} ${pr.fonte?'· fonte registrada nos dados':''}</small></div>
       <div class="p-preco">${pr.preco_anterior?`<span class="de">${dinheiro(pr.preco_anterior)}</span>`:''}<span class="por">${dinheiro(pr.preco)}</span></div></div>`).join('')
      :'<p class="nota">Nenhum preço arquivado ainda.</p>';
     $('#hl-nota').textContent='⚙️ '+(d.nota||'')+' Última rodada do script: '+new Date(d.atualizado_em).toLocaleDateString('pt-BR')+'.';
@@ -998,7 +1003,7 @@ try{
       return '<article class="bp-item'+(i===menor?' menor':'')+'"><div class="icone">'+icone(i.produto,i.tipo)+'</div>'+
         '<div class="info"><b>'+esc(i.produto)+'</b>'+selos+
         '<small>📍 <b>'+esc(i.lugar)+'</b> · '+esc(i.detalhe||'')+(i.validade?' · '+esc(i.validade):'')+
-        (i.fonte?' · <a href="'+esc(i.fonte)+'" target="_blank" rel="noopener">fonte ↗</a>':'')+'</small></div>'+
+        (i.fonte?' · fonte registrada nos dados':'')+'</small></div>'+
         '<div class="bp-preco">'+(i.de&&i.de>i.preco?'<span class="unidade" style="text-decoration:line-through">'+brl(i.de)+'</span>':'')+
         '<span class="valor">'+brl(i.preco)+'</span>'+
         (i.unidade?'<span class="unidade">≈ '+brl(i.unidade.valor)+' '+i.unidade.rotulo+'</span>':'')+'</div></article>';
