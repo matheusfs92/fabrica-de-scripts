@@ -794,6 +794,54 @@ def _coletar_encartes_posts(saida, arquivo_config, extrator, rede):
                 "script tenta de novo todo dia.")
 
 
+def registrar_copias_locais(encartes):
+    """Registra nos encartes a cópia guardada DENTRO do próprio site.
+
+    A capa que vem da coleta é link externo (Instagram/Facebook
+    assinado expira e a imagem quebra na página, como o Matheus viu
+    em 19/12/2026). Depois que arquivar_arquivos() baixou as páginas
+    para arquivos/, o registro (dados.json e historico.json) passa a
+    apontar para a cópia local: capa, miniatura, id do índice e nº de
+    páginas guardadas. A capa externa fica só como capa_externa, para
+    auditoria — a página nunca depende dela. Encarte cuja cópia ainda
+    não baixou (fonte bloqueou) fica marcado registro_local=False.
+    Devolve quantos encartes ficaram com cópia local registrada."""
+    try:
+        indice = json.loads((AQUI / "arquivos.json").read_text("utf-8"))
+    except Exception:
+        return 0
+    salvos = [e for e in indice.get("encartes", []) if e.get("arquivos")]
+    por_id = {e["id"]: e for e in salvos}
+    registrados = 0
+    for e in encartes:
+        salvo = por_id.get(e.get("id") or "")
+        if salvo is None:
+            candidatos = [s for s in salvos
+                          if s.get("nome") == e.get("mercado")
+                          and sem_acento(s.get("titulo", ""))
+                          == sem_acento(e.get("titulo", ""))]
+            if not candidatos:
+                fontes = {e.get("link"), e.get("fonte")} - {None, ""}
+                candidatos = [s for s in salvos
+                              if s.get("fonte_url") in fontes]
+            salvo = candidatos[0] if len(candidatos) == 1 else None
+        if salvo is None:
+            e["registro_local"] = False
+            continue
+        capa = next((a for a in salvo["arquivos"] if a.get("tipo") != "pdf"),
+                    salvo["arquivos"][0])
+        if str(e.get("capa", "")).startswith("http"):
+            e["capa_externa"] = e["capa"]
+        e["id"] = salvo["id"]
+        e["capa"] = capa["arquivo"]
+        e["capa_local"] = capa["arquivo"]
+        e["capa_miniatura"] = capa.get("miniatura") or capa["arquivo"]
+        e["paginas_guardadas"] = len(salvo["arquivos"])
+        e["registro_local"] = True
+        registrados += 1
+    return registrados
+
+
 def arquivar_historico(saida):
     """Guarda a coleta de hoje no historico.json (preços + encartes).
     É isso que alimenta o gráfico de aumentos da página: cada vez que o
@@ -835,13 +883,37 @@ def arquivar_historico(saida):
                 "mercado": p["mercado"], "categoria": p["categoria"],
                 "fonte": p.get("fonte", ""), "origem": p.get("encarte", "")})
             vistos.add(k); novos += 1
+    # Registro do histórico usa a cópia guardada dentro do próprio
+    # site (arquivos/), nunca a capa externa assinada que expira.
+    # Isso também corrige o passado: encarte antigo que já foi baixado
+    # ganha capa/miniatura locais aqui, sem precisar coletar de novo.
+    registrar_copias_locais(hist.get("encartes", []))
+    registrar_copias_locais(saida["encartes"])
     # chave com mercado + id: encarte de imagem sem data (Rede Ávila)
     # troca de id quando as páginas trocam, então a versão nova entra
-    # no histórico sem apagar nem sobrescrever a antiga.
+    # no histórico sem apagar nem sobrescrever a antiga. Mas o mesmo
+    # encarte que só trocou de id (código do post entrou no slug)
+    # não pode duplicar: depois do registro local os dois lados têm
+    # o id do índice arquivos.json, e a duplicata antiga sai.
     def chave_encarte(e):
         return ("id", e["id"]) if e.get("id") else \
             (e.get("mercado", ""), sem_acento(e["titulo"]), e["inicio"])
-    enc_guardados = {chave_encarte(e): e for e in hist.get("encartes", [])}
+    enc_guardados = {}
+    unicos = []
+    for e in hist.get("encartes", []):
+        k = chave_encarte(e)
+        if k in enc_guardados:
+            # duplicata do mesmo encarte: fica a versão com cópia
+            # local registrada e mais campos, a outra sai do registro
+            atual = enc_guardados[k]
+            if (e.get("registro_local"), len(e)) > \
+                    (atual.get("registro_local"), len(atual)):
+                unicos[unicos.index(atual)] = e
+                enc_guardados[k] = e
+            continue
+        enc_guardados[k] = e
+        unicos.append(e)
+    hist["encartes"] = unicos
     for e in saida["encartes"]:
         k = chave_encarte(e)
         if k in enc_guardados:
@@ -1395,11 +1467,17 @@ def main():
             vistos.add(k); unicos.append(p)
     saida["produtos"] = sorted(unicos, key=lambda p: (p["categoria"], p["preco"]))
     saida["encartes"].sort(key=lambda e: (not e["vigente"], e["fim"]))
+    # Primeiro baixa as cópias para dentro do site, depois registra:
+    # dados.json e historico.json apontam para a cópia local
+    # (arquivos/), nunca para a capa externa que expira e quebra.
+    arquivar_arquivos(saida)
+    registrados = registrar_copias_locais(saida["encartes"])
+    print(f"registro local: {registrados}/{len(saida['encartes'])} "
+          "encartes com cópia guardada neste site")
     (AQUI / "dados.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), "utf-8")
     arquivar_historico(saida)
     verificar_lojas()
     arquivar_lojas()
-    arquivar_arquivos(saida)
     try:
         import gerar_api; gerar_api.gerar()
     except Exception as e:
