@@ -147,3 +147,30 @@ também são clicáveis e abrem a página do assunto.
 - Os avisos de cada coleta (site desatualizado, robô bloqueado etc.)
   aparecem na página, em Mercados acompanhados — autonomia com
   limite dito, não escondido.
+- **Mercado Vandeco** (Av. Thomaz Edison, Scharlau,
+  `@mercado_vandeco`): oferta do dia no Instagram e plataforma de
+  ofertas no link da bio. O script olha o perfil público todo dia,
+  procura o link da bio e o botão de ofertas e liga em Mercados
+  acompanhados; se o Instagram entregar só tela de login, registra
+  o aviso. Preços conferidos dos encartes do Instagram (08, 10 e
+  15/12/2026, vencidos/referência) estão no histórico.
+- **Plataforma de ofertas do link da bio**: quando o vigia de
+  Instagram acha a plataforma (ex.: Vandeco em
+  `consulta.cpwhats.com.br/ofertas/...`), o script lê os produtos
+  com preço e validade dela direto para a comparação e o
+  histórico — oferta de hoje, com fonte, sem depender da Muse.
+- **Grupo Economix** (19/12/2026): Super Economix
+  (`@supereconomix` — São Borja/Rio Branco, Felipe Uebel/Santo
+  André, Aimoré/Campina e outras) e Eco Atacadista
+  (`@ecoatacadista_`, Av. Mauá, 2035, Santos Dumont) são o mesmo
+  grupo: o encarte de Natal 17–20/12/2026 saiu em coautoria nos
+  dois perfis. Não foi achado site próprio de ofertas; sai no
+  Instagram/Facebook oficial. O vigia olha os dois perfis todo
+  dia com **dedupe de grupo**: mesmo link da bio, mesma
+  plataforma ou mesmo produto+preço entra uma vez só, com aviso
+  na página. Preço de dentro da imagem só entra conferido, com
+  fonte, em `precos-conferidos.json`.
+- **São Jorge Vicentina** (`@saojorgevicentina`, Rua Principal,
+  85, Vicentina): mesmo vigia de Instagram do Vandeco. Preços
+  conferidos da Black Friday 26–27/11/2026 e do Fecha Mês até
+  29/11/2026 (vencidos/referência) estão no histórico.
