@@ -22,4 +22,4 @@
 - arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.
 - Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.
 
-Atualizado em: 2026-12-19T16:13:44.332504+00:00
+Atualizado em: 2026-12-19T20:49:58.885885+00:00
