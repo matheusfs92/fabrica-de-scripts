@@ -41,6 +41,10 @@ Fontes reais, sem precisar da Muse:
     de incorporação do post e baixa cada página do carrossel para
     arquivos/ (sha256, dedupe). Vale para Economix/Eco (1 cópia só,
     mesmo encarte em coautoria), Vandeco e São Jorge.
+ 9. Encartes de Facebook (encartes-facebook.json): mesmo esquema —
+    post público/share, imagem principal em tamanho cheio copiada
+    para dentro do site (Rede Ávila, São Jorge; Nunes é vigiado na
+    página pública e entra aqui quando houver post de encarte).
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -534,18 +538,35 @@ def imagens_post_instagram(url_post):
     return urls[:20]
 
 
-def coletar_encartes_instagram(saida):
-    """Encartes de Instagram listados em encartes-instagram.json:
-    entra na lista da semana e as páginas são COPIADAS para dentro
-    do site pelo arquivar_arquivos (arquivos/), não só link externo.
-    Grupo Economix aparece uma vez só (Super + Eco, mesmo encarte)."""
+def imagens_post_facebook(url_post):
+    """Imagem principal de um post público/share do Facebook, em
+    tamanho cheio: o og:image vem cortado (ctp=p600x600); tirando
+    o corte, baixa a imagem inteira do encarte. Foto de perfil
+    (t39.30808-1) nunca entra. Bloqueio -> [] e tenta amanhã."""
     try:
-        config = json.loads((AQUI / "encartes-instagram.json").read_text("utf-8"))
+        html = baixar(url_post).replace("&amp;", "&")
+    except Exception:
+        return []
+    m = re.search(r'property="og:image" content="([^"]+)"', html)
+    if not m or "t39.30808-1" in m.group(1):
+        return []
+    url = re.sub(r"&ctp=[^&]+", "", m.group(1))
+    return [url]
+
+
+def _coletar_encartes_posts(saida, arquivo_config, extrator, rede):
+    """Encartes de post (Instagram/Facebook) listados no JSON de
+    configuração: entra na lista da semana e as páginas são
+    COPIADAS para dentro do site pelo arquivar_arquivos
+    (arquivos/), não só link externo/share. Grupo Economix
+    aparece uma vez só (Super + Eco, mesmo encarte)."""
+    try:
+        config = json.loads((AQUI / arquivo_config).read_text("utf-8"))
     except Exception:
         return
     hoje = (datetime.now(timezone.utc) - timedelta(hours=3)).date()
     for item in config.get("encartes", []):
-        paginas = imagens_post_instagram(item.get("url", ""))
+        paginas = extrator(item.get("url", ""))
         vigente = False
         try:
             ini = datetime.strptime(item["inicio"], "%d/%m/%Y").date()
@@ -570,7 +591,7 @@ def coletar_encartes_instagram(saida):
         else:
             saida["avisos"].append(
                 f"{item['mercado']}: não deu para copiar o encarte "
-                f"'{item['titulo']}' agora (Instagram bloqueou); o "
+                f"'{item['titulo']}' agora ({rede} bloqueou); o "
                 "script tenta de novo todo dia.")
 
 
@@ -1106,7 +1127,10 @@ def main():
     coletar_vandeco(saida)
     coletar_grupo_economix(saida)
     coletar_sao_jorge(saida)
-    coletar_encartes_instagram(saida)
+    _coletar_encartes_posts(saida, "encartes-instagram.json",
+                            imagens_post_instagram, "Instagram")
+    _coletar_encartes_posts(saida, "encartes-facebook.json",
+                            imagens_post_facebook, "Facebook")
     vistos, unicos = set(), []
     for p in saida["produtos"]:
         k = (p["mercado"], sem_acento(p["produto"]), p["preco"])
