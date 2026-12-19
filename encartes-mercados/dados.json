@@ -1,0 +1,112 @@
+{
+ "atualizado_em": "2026-12-19T06:34:08.231655+00:00",
+ "cidade": "São Leopoldo/RS",
+ "encartes": [
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Cooperado | OCERGS 10 a 19/12",
+   "inicio": "10/12/2026",
+   "fim": "20/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=macromix_cooperado_ocergs_10_a_19_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2378_cluster_1_pagina_1_a252f8ebf6.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Fim de Semana Natal | O melhor mix pra celebrar | 18 a 19/12",
+   "inicio": "18/12/2026",
+   "fim": "20/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=vale_a_pena_vir_no_f_ndi_natal_macromix_18_a_19_de&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vale_a_Pena_Vir_no_Findi_Natal_Macromix_18_a_19_dez_2f86967e43.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Verão Macromix | Cooperado | 14 a 19/12",
+   "inicio": "14/12/2026",
+   "fim": "20/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=cooperado_ver_o_14_a_19_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Macromix_Cooperado_Verao_14_a_19_dez_pagina_1_07fc2cc455.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Macromix | Vem Fazer Negócio | 21/12",
+   "inicio": "21/12/2026",
+   "fim": "22/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=vem_fazer_neg_cio_macromix_21_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vem_Fazer_Negocio_Macromix_21_dez_page_0001_640fdedc51.jpg",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Natal Macromix | Especial Presentes | 14 a 23/12",
+   "inicio": "14/12/2026",
+   "fim": "24/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=especial_presentes_de_natal_14_a_23_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Especial_Presentes_de_Natal_Macromix_14_a_23_dez_pagina_1_da7b0e8248.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Macromix | Vem Que Tem Natal Macromix 17 a 23/12",
+   "inicio": "17/12/2026",
+   "fim": "24/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=ofertas_semanais_macromix_natal_5_ed_17_a_23_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Ofertas_Semanais_Macromix_Natal_5_ed_17_a_23_dez_pagina_1_1c65546c21.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Dia do Feirão | Produtos Fresquinhos na Quarta do Feirão Especial Natal  16/12",
+   "inicio": "16/12/2026",
+   "fim": "17/12/2026",
+   "vigente": false,
+   "link": "https://e.issuu.com/embed.html?d=dia_do_feir_o_natal_16_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Dia_do_Feirao_Natal_Macromix_16_dez_pagina_1_b91ec05c30.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Macromix | Vem Que Tem Natal Macromix  10 a 16/12",
+   "inicio": "10/12/2026",
+   "fim": "17/12/2026",
+   "vigente": false,
+   "link": "https://e.issuu.com/embed.html?d=semanal_natal_4_ed_10_a_16_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2371_pagina_1_3efd813a33.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  }
+ ],
+ "produtos": [],
+ "outras_fontes": [
+  {
+   "mercado": "Macromix Atacado (ofertas)",
+   "url": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Atacadão São Leopoldo",
+   "url": "https://ofertas.seusfolhetos.com.br/lojas/sao-leopoldo/atacadao/av-arnaldo-pereira-da-silva-1223"
+  },
+  {
+   "mercado": "Rissul Online",
+   "url": "https://www.rissul.com.br/"
+  },
+  {
+   "mercado": "Zaffari",
+   "url": "https://www.zaffari.com.br/ofertas"
+  },
+  {
+   "mercado": "Bourbon Supermercados",
+   "url": "https://www.bourbonsupermercados.com.br/"
+  }
+ ],
+ "avisos": [
+  "Macromix: encartes atuais são imagem (Issuu); a API de produtos com preço está sem oferta vigente — preço do encarte conferir na capa/link."
+ ]
+}
