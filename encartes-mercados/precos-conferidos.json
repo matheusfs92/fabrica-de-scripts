@@ -738,6 +738,42 @@
    "preco": 2.99,
    "produto": "Chuchu (kg)",
    "validade": "02/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "mercado": "Maxireal Atacados",
+   "preco": 21.99,
+   "produto": "Café a vácuo Melitta 500g (clube Maxireal)",
+   "validade": "20/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "mercado": "Maxireal Atacados",
+   "preco": 23.99,
+   "produto": "Café a vácuo Melitta 500g",
+   "validade": "20/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "mercado": "Maxireal Atacados",
+   "preco": 18.99,
+   "produto": "Café solúvel Iguaçu lata leve 200g pague 190g (clube Maxireal)",
+   "validade": "20/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "mercado": "Maxireal Atacados",
+   "preco": 19.99,
+   "produto": "Café solúvel Iguaçu lata leve 200g pague 190g",
+   "validade": "20/12/2026"
   }
  ]
 }
