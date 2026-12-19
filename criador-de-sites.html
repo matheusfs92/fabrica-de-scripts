@@ -79,6 +79,14 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 .historicoItem h3{margin:0 0 3px;font-size:1rem}.historicoItem p{margin:2px 0}.historicoAcoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.historicoAcoes .btn{padding:7px 10px;font-size:.9rem}
 .seloHist{display:inline-block;background:#0c0e12;border:1px solid var(--linha);border-radius:999px;padding:2px 8px;font-size:.8rem;color:var(--suave)}
 @media(max-width:900px){.autoGrade{grid-template-columns:1fr 1fr}.autoGrade .largo{grid-column:span 2}}
+.passosAuto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.passosAuto span{background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:12px;padding:10px;color:var(--suave)}.passosAuto b{color:var(--texto)}
+.btn{min-height:44px}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+#visualizarControle{position:fixed;inset:0;z-index:10000;background:rgba(3,7,18,.96);display:grid;grid-template-rows:auto 1fr;gap:10px;padding:12px}
+#visualizarControle[hidden]{display:none}.visualTopo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#fff}.visualTopo strong{font-size:1.05rem;margin-right:auto}
+#visualPalco{overflow:auto;display:grid;justify-items:center;align-items:start;background:radial-gradient(circle at 1px 1px,#334155 1px,transparent 0);background-size:22px 22px;border:1px solid #334155;border-radius:18px;padding:14px}
+#visualFrame{width:100%;max-width:1180px;height:100%;min-height:620px;border:0;border-radius:16px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.5);transition:width .25s}
+#visualFrame.tablet{width:768px;max-width:100%}#visualFrame.celular{width:390px;max-width:100%;border:10px solid #1f2937;border-radius:32px}
+@media(max-width:720px){.passosAuto{grid-template-columns:1fr}#visualizarControle{padding:8px}.visualTopo strong{width:100%}#visualFrame{min-height:560px}}
 @media(max-width:560px){.autoGrade,.historicoTopo{grid-template-columns:1fr}.autoGrade .largo{grid-column:auto}.historicoItem{grid-template-columns:58px 1fr}.historicoCapa{height:72px;font-size:1.6rem}.automatico{padding:0 8px}}
 </style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head><body>
@@ -103,6 +111,7 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 <section class="automatico" aria-labelledby="tituloAutomatico"><div class="painel">
 <h2 id="tituloAutomatico">✨ Criar site sozinho — automático e profissional</h2>
 <p>Preencha o básico e toque no botão verde. Ele escolhe tema, textos, seções, contato, perguntas frequentes, SEO e interações. Nada é publicado sem você mandar.</p>
+<div class="passosAuto"><span><b>1 · Descreva</b><br>Tipo, nome e o que você faz.</span><span><b>2 · Ele monta sozinho</b><br>Visual, textos e interações prontos.</span><span><b>3 · Você assume o controle</b><br>Visualize, ajuste, baixe ou publique.</span></div>
 <div class="autoGrade">
 <div><label for="autoTipo">Tipo de site</label><select id="autoTipo"><option value="loja">🛍️ Loja</option><option value="restaurante">🍽️ Restaurante / delivery</option><option value="servicos">🛠️ Serviços</option><option value="portfolio">💼 Portfólio</option><option value="igreja">⛪ Igreja / comunidade</option><option value="memorial">🕊️ Memorial</option><option value="dados">📊 Notícias / dados</option><option value="simples">🏠 Página simples</option></select></div>
 <div><label for="autoNome">Nome do site ou negócio</label><input id="autoNome" placeholder="Ex.: Loja da Ana"></div>
@@ -125,6 +134,7 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 <button class="btn primario" style="background:#22c55e;border-color:#22c55e;color:#052e16" onclick="criarAutomatico()">✨ Criar meu site sozinho</button>
 <button class="btn" onclick="ideiaAutomatica()">🎲 Ideia automática</button>
 <button class="btn" onclick="melhorarSozinho()">🪄 Melhorar o site atual sozinho</button>
+<button class="btn ativo" onclick="abrirVisualizacao()">👀 Visualizar / assumir controle</button>
 <a class="btn" href="#historicoCriacoes" style="text-decoration:none">🕘 Ver histórico</a>
 </div>
 <div class="autoResumo" id="autoResumo"><span>✅ Site completo em um toque</span><span>📱 Prévia no celular</span><span>🕘 Últimos 5 no histórico</span><span>🔒 Nada publica sozinho</span></div>
@@ -199,7 +209,7 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 <main>
   <div id="palcoWrap"><div id="tela"><div id="mundo"><img id="referencia" alt="Desenho de referência"><div id="gradeFundo"></div><div class="guia" id="guiaV"></div><div class="guia" id="guiaH"></div><canvas id="desenho" style="position:absolute;inset:0;display:none;touch-action:none;z-index:998"></canvas></div></div></div>
   <section class="painel" style="margin-top:12px"><h2>Prévia ao vivo</h2>
-    <div class="abas"><button class="btn ativo" id="prevComp" onclick="previaModo('comp')">🖥️ Computador</button>
+    <div class="abas"><button class="btn ativo" onclick="abrirVisualizacao()">👀 Visualizar / assumir controle</button><button class="btn ativo" id="prevComp" onclick="previaModo('comp')">🖥️ Computador</button>
     <button class="btn" id="prevTab" onclick="previaModo('tablet')">📱 Tablet</button>
     <button class="btn" id="prevCel" onclick="previaModo('celular')">📱 Celular</button></div>
     <div id="previaWrap"><iframe id="previa" title="Prévia do site"></iframe></div>
@@ -277,6 +287,17 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
     <p class="aviso">O site sai limpo, em um arquivo só, responsivo e com título, descrição e ícone. Imagem, vídeo e mapa entram por link. Formulário envia para o link ou e-mail que você colocar no bloco.</p>
   </section>
 </aside>
+</div>
+<div id="visualizarControle" hidden role="dialog" aria-modal="true" aria-label="Visualizar e assumir controle do site">
+ <div class="visualTopo"><strong>👀 Visualizar / assumir controle</strong>
+ <button class="btn ativo" id="visComp" onclick="modoVisualizacao('comp')">🖥️ Computador</button>
+ <button class="btn" id="visTablet" onclick="modoVisualizacao('tablet')">📱 Tablet</button>
+ <button class="btn" id="visCelular" onclick="modoVisualizacao('celular')">📱 Celular</button>
+ <button class="btn" onclick="assumirControle()">🎨 Editar blocos</button>
+ <button class="btn" onclick="salvar()">💾 Salvar</button>
+ <button class="btn primario" onclick="baixar()">⬇ Baixar site</button>
+ <button class="btn perigo" onclick="fecharVisualizacao()">✕ Fechar</button></div>
+ <div id="visualPalco"><iframe id="visualFrame" title="Site em tela cheia"></iframe></div>
 </div>
 <footer class="rodape"><p><a href="javascript.html">← Voltar para a Fábrica de JavaScript</a> · Desenho por retângulo e blocos prontos — não é IA adivinhando desenho livre. Projeto salvo fica neste aparelho; baixe o .html ou o .json para guardar de verdade.</p></footer>
 <script>
@@ -763,6 +784,8 @@ function criarAutomatico(){
  add("mapa",40,2120,W,250,cidade);
  add("rodape",40,2400,W,58,nome+" · "+cidade);
  const temas={moderno:TEMAS[4],claro:TEMAS[0],escuro:TEMAS[1],verde:TEMAS[2],rosa:TEMAS[3],azul:TEMAS[4],quente:TEMAS[5]};
+ blocos.forEach(b=>{if(["produto","card","galeria","faq","depoimento","pix","formulario"].includes(b.tipo)){b.sombra="leve";b.raio=Math.max(b.raio||0,20)}
+  if(b.tipo==="titulo"){b.fonte=48;b.peso="800"}if(b.tipo==="menu"){b.raio=18;b.sombra="leve"}});
  sincronizarSite();registrar();render();
  const tema=temas[estilo]||TEMAS[4];aplicarTema(tema);sel=null;render();
  $("nomeProjeto").value=nomeArquivo("").replace(/\.$/,"")||"meu-site";
@@ -796,6 +819,17 @@ function melhorarSozinho(){
  $("msgAutomatico").textContent="🪄 Melhorei sozinho: "+feitos.join(", ")+". Qualidade agora: "+qualidadeSite()+"/100.";
  document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"})}
 
+function abrirVisualizacao(){const caixa=$("visualizarControle");$("visualFrame").srcdoc=gerarHTML();
+ caixa.hidden=false;document.body.style.overflow="hidden";modoVisualizacao(innerWidth<720?"celular":"comp");
+ $("msgAutomatico").textContent="Visualização aberta. Confira como visitante e toque em Editar blocos para assumir o controle."}
+function fecharVisualizacao(){$("visualizarControle").hidden=true;document.body.style.overflow=""}
+function modoVisualizacao(modo){const f=$("visualFrame");f.classList.toggle("celular",modo==="celular");f.classList.toggle("tablet",modo==="tablet");
+ $("visCelular").classList.toggle("ativo",modo==="celular");$("visTablet").classList.toggle("ativo",modo==="tablet");$("visComp").classList.toggle("ativo",modo==="comp")}
+function assumirControle(){fecharVisualizacao();mostrarAba("blocos");
+ document.querySelector("#palcoWrap").scrollIntoView({behavior:"smooth",block:"center"});
+ $("msg").textContent="Controle seu: arraste os blocos, toque num bloco para editar ou use Modelos/Tema."}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("visualizarControle").hidden)fecharVisualizacao()});
+
 // montar controles
 Object.entries(TIPOS).forEach(([t,[nome,desc]])=>{const b=document.createElement("button");b.className="blocoBtn";
  b.innerHTML=esc(nome)+"<small>"+esc(desc)+"</small>";b.onclick=()=>novo(t);$("paleta").appendChild(b);
@@ -809,5 +843,5 @@ ligarEditor();sincronizarSite();
 try{const r=localStorage.getItem("criador-sites:rascunho");if(r&&JSON.parse(r).blocos?.length)aplicarProjeto(JSON.parse(r));else modelo("simples")}
 catch(e){modelo("simples")}
 historico=[];futuro=[];registrar();zoomAjustar();migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();
-window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
+window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,abrirVisualizacao,fecharVisualizacao,assumirControle,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
 </script><script>window.RESULTADO_PRONTO={tipo:"site"};</script><script src="resultado-pronto.js?v=202612161535"></script></body></html>
