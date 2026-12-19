@@ -1,0 +1,223 @@
+{
+ "atualizado_em": "2026-12-19T06:51:15.613522+00:00",
+ "nota": "Histórico real: cada registro é um preço publicado/conferido naquela data, com fonte. Nada é estimado. O coletor adiciona uma coleta nova a cada vez que roda.",
+ "precos": [
+  {
+   "data": "2026-12-16",
+   "produto": "Alface americana (un)",
+   "preco": 2.99,
+   "mercado": "Macromix Atacado",
+   "categoria": "cesta",
+   "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
+   "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Ave natalina temperada congelada (kg)",
+   "preco": 12.9,
+   "mercado": "Macromix Atacado",
+   "categoria": "cesta",
+   "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
+   "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Banana prata (kg)",
+   "preco": 3.99,
+   "mercado": "Macromix Atacado",
+   "categoria": "cesta",
+   "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
+   "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Batata rosa (kg)",
+   "preco": 4.99,
+   "mercado": "Macromix Atacado",
+   "categoria": "cesta",
+   "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
+   "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Brócolis (un)",
+   "preco": 2.99,
+   "mercado": "Macromix Atacado",
+   "categoria": "cesta",
+   "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
+   "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Carne bovina para panela (kg)",
+   "preco": 31.9,
+   "mercado": "Macromix Atacado",
+   "categoria": "cesta",
+   "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
+   "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Coxa com sobrecoxa de frango (kg)",
+   "preco": 6.99,
+   "mercado": "Macromix Atacado",
+   "categoria": "cesta",
+   "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
+   "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Arroz branco Namorado tipo 1 5kg",
+   "preco": 19.9,
+   "mercado": "Rissul Online",
+   "categoria": "cesta",
+   "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
+   "origem": "Loja online (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Arroz branco Rozcato tipo 1 5kg",
+   "preco": 21.69,
+   "mercado": "Rissul Online",
+   "categoria": "cesta",
+   "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
+   "origem": "Loja online (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Arroz parboilizado Super Ouro tipo 1 5kg",
+   "preco": 19.79,
+   "mercado": "Rissul Online",
+   "categoria": "cesta",
+   "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
+   "origem": "Loja online (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Leite Ninho UHT integral 1L",
+   "preco": 6.29,
+   "mercado": "Rissul Online",
+   "categoria": "cesta",
+   "fonte": "https://www.rissul.com.br/ofertas-nestle",
+   "origem": "Ofertas Nestlé (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Papel higiênico Duetto folha dupla 20m 12 rolos",
+   "preco": 15.9,
+   "mercado": "Rissul Online",
+   "categoria": "higiene",
+   "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
+   "origem": "Loja online (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Papel higiênico Mimmo folha dupla 30m 12 rolos",
+   "preco": 15.9,
+   "mercado": "Rissul Online",
+   "categoria": "higiene",
+   "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
+   "origem": "Loja online (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Papel higiênico Plush folha dupla 20m 12 rolos",
+   "preco": 13.99,
+   "mercado": "Rissul Online",
+   "categoria": "higiene",
+   "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
+   "origem": "Loja online (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Papel higiênico Stylus folha dupla 20m 12 rolos",
+   "preco": 13.9,
+   "mercado": "Rissul Online",
+   "categoria": "higiene",
+   "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
+   "origem": "Loja online (preço publicado, conferir)"
+  }
+ ],
+ "encartes": [
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Cooperado | OCERGS 10 a 19/12",
+   "inicio": "10/12/2026",
+   "fim": "20/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=macromix_cooperado_ocergs_10_a_19_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2378_cluster_1_pagina_1_a252f8ebf6.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Fim de Semana Natal | O melhor mix pra celebrar | 18 a 19/12",
+   "inicio": "18/12/2026",
+   "fim": "20/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=vale_a_pena_vir_no_f_ndi_natal_macromix_18_a_19_de&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vale_a_Pena_Vir_no_Findi_Natal_Macromix_18_a_19_dez_2f86967e43.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Verão Macromix | Cooperado | 14 a 19/12",
+   "inicio": "14/12/2026",
+   "fim": "20/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=cooperado_ver_o_14_a_19_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Macromix_Cooperado_Verao_14_a_19_dez_pagina_1_07fc2cc455.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Macromix | Vem Fazer Negócio | 21/12",
+   "inicio": "21/12/2026",
+   "fim": "22/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=vem_fazer_neg_cio_macromix_21_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vem_Fazer_Negocio_Macromix_21_dez_page_0001_640fdedc51.jpg",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Natal Macromix | Especial Presentes | 14 a 23/12",
+   "inicio": "14/12/2026",
+   "fim": "24/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=especial_presentes_de_natal_14_a_23_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Especial_Presentes_de_Natal_Macromix_14_a_23_dez_pagina_1_da7b0e8248.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Macromix | Vem Que Tem Natal Macromix 17 a 23/12",
+   "inicio": "17/12/2026",
+   "fim": "24/12/2026",
+   "vigente": true,
+   "link": "https://e.issuu.com/embed.html?d=ofertas_semanais_macromix_natal_5_ed_17_a_23_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Ofertas_Semanais_Macromix_Natal_5_ed_17_a_23_dez_pagina_1_1c65546c21.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Dia do Feirão | Produtos Fresquinhos na Quarta do Feirão Especial Natal  16/12",
+   "inicio": "16/12/2026",
+   "fim": "17/12/2026",
+   "vigente": false,
+   "link": "https://e.issuu.com/embed.html?d=dia_do_feir_o_natal_16_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Dia_do_Feirao_Natal_Macromix_16_dez_pagina_1_b91ec05c30.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Macromix Atacado",
+   "titulo": "Macromix | Vem Que Tem Natal Macromix  10 a 16/12",
+   "inicio": "10/12/2026",
+   "fim": "17/12/2026",
+   "vigente": false,
+   "link": "https://e.issuu.com/embed.html?d=semanal_natal_4_ed_10_a_16_dez&u=macromix",
+   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2371_pagina_1_3efd813a33.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  }
+ ]
+}
