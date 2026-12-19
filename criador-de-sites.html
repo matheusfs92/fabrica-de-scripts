@@ -77,7 +77,7 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 .historicoItem{display:grid;grid-template-columns:74px 1fr;gap:12px;background:var(--painel2);border:1px solid var(--linha);border-radius:14px;padding:12px;margin-bottom:10px}
 .historicoCapa{height:86px;border-radius:12px;display:grid;place-items:center;font-size:2rem;background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff}
 .historicoItem h3{margin:0 0 3px;font-size:1rem}.historicoItem p{margin:2px 0}.historicoAcoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.historicoAcoes .btn{padding:7px 10px;font-size:.9rem}
-.seloHist{display:inline-block;background:#0c0e12;border:1px solid var(--linha);border-radius:999px;padding:2px 8px;font-size:.8rem;color:var(--suave)}
+.seloHist{display:inline-block;background:var(--painel2);border:1px solid var(--linha);border-radius:999px;padding:2px 8px;font-size:.8rem;color:var(--suave)}
 @media(max-width:900px){.autoGrade{grid-template-columns:1fr 1fr}.autoGrade .largo{grid-column:span 2}}
 .passosAuto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.passosAuto span{background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:12px;padding:10px;color:var(--suave)}.passosAuto b{color:var(--texto)}
 .btn{min-height:44px}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
@@ -88,6 +88,16 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 #visualFrame.tablet{width:768px;max-width:100%}#visualFrame.celular{width:390px;max-width:100%;border:10px solid #1f2937;border-radius:32px}
 @media(max-width:720px){.passosAuto{grid-template-columns:1fr}#visualizarControle{padding:8px}.visualTopo strong{width:100%}#visualFrame{min-height:560px}}
 @media(max-width:560px){.autoGrade,.historicoTopo{grid-template-columns:1fr}.autoGrade .largo{grid-column:auto}.historicoItem{grid-template-columns:58px 1fr}.historicoCapa{height:72px;font-size:1.6rem}.automatico{padding:0 8px}}
+/* Painel automático é escuro nos dois temas: texto sempre claro (correção 19/12, print celular) */
+.automatico .painel{color:#f2f4f8}
+.automatico .painel h2,.automatico .painel label{color:#f2f4f8}
+.automatico .painel p{color:#c3ccd9}
+.automatico .passosAuto span{color:#c3ccd9}.automatico .passosAuto b{color:#fff}
+.automatico .interacoes label{background:rgba(255,255,255,.09);border-color:#475569;color:#f8fafc;font-weight:650}
+.automatico .autoResumo span{background:rgba(255,255,255,.09);border-color:#475569;color:#e2e8f0;font-weight:600}
+.automatico input,.automatico select,.automatico textarea{background:#fff;color:#17202b;border-color:#94a3b8}
+.automatico input::placeholder,.automatico textarea::placeholder{color:#64748b;opacity:1}
+@media(max-width:560px){.automatico .interacoes label,.automatico .autoResumo span{width:100%;justify-content:flex-start;font-size:1rem;padding:11px 13px}.automatico .autoAcoes .btn{width:100%;text-align:center}}
 </style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head><body>
 <header class="barra">
