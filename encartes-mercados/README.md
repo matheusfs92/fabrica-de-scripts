@@ -355,3 +355,21 @@ mostrando o velho. As três páginas (`encartes-mercados`,
 `{cache:'no-cache'}`: o `?v=` do link da página entra no
 JSON e o navegador revalida no servidor (304 se não mudou).
 Miniaturas/imagens continuam em cache normal para não pesar.
+
+**Registro com a cópia do próprio site (correção 19/12/2026):**
+a capa que vem da coleta é link externo assinado (Instagram/
+Facebook) e expira — a imagem quebrava na página, inclusive em
+"Encartes que já passaram" no Histórico. Regra: primeiro o
+coletor baixa as cópias para `arquivos/` (`arquivar_arquivos`),
+depois registra (`registrar_copias_locais`): `dados.json` e
+`historico.json` apontam para a cópia guardada neste site
+(`capa`, `capa_local`, `capa_miniatura`, `id` do `arquivos.json`,
+`paginas_guardadas`, `registro_local`), e a capa externa fica só
+como `capa_externa` para auditoria. A página mostra a miniatura
+local e o clique folheia dentro do site (`encartes-mercado.html`),
+nunca depende do link externo. Encarte que trocou só de id (código
+do post no slug) não duplica no histórico: os dois lados ganham o
+id do índice e a duplicata sai (19/12: histórico de 50 para 34
+encartes, todos com cópia local). Encarte cuja cópia ainda não
+baixou fica `registro_local: false` e a página esconde imagem
+quebrada (`onerror`) em vez de mostrar o alt.
