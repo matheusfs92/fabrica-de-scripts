@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T21:05:56.842582+00:00",
+ "atualizado_em": "2026-12-19T21:16:00.758099+00:00",
  "cidade": "São Leopoldo/RS",
  "moeda": "BRL",
  "regras": [
@@ -9,7 +9,7 @@
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
  ],
- "total_precos": 137,
+ "total_precos": 141,
  "precos": [
   {
    "tipo": "loja",
@@ -1297,6 +1297,17 @@
   },
   {
    "tipo": "mercado",
+   "produto": "Café solúvel Iguaçu lata leve 200g pague 190g (clube Maxireal)",
+   "preco_brl": 18.99,
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "validade": "20/12/2026",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
    "produto": "Arroz parboilizado Super Ouro tipo 1 5kg",
    "preco_brl": 19.79,
    "local": "Rissul Online",
@@ -1396,6 +1407,17 @@
   },
   {
    "tipo": "mercado",
+   "produto": "Café solúvel Iguaçu lata leve 200g pague 190g",
+   "preco_brl": 19.99,
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "validade": "20/12/2026",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
    "produto": "Arroz Nosso Prato tipo 1 5kg (clube ávila+)",
    "preco_brl": 20.99,
    "local": "Rede Ávila Supermercados",
@@ -1414,6 +1436,28 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
+   "produto": "Café a vácuo Melitta 500g (clube Maxireal)",
+   "preco_brl": 21.99,
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "validade": "20/12/2026",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
+   "produto": "Café a vácuo Melitta 500g",
+   "preco_brl": 23.99,
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "validade": "20/12/2026",
+   "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
    "origem": "conferido em fonte"
   },
   {
