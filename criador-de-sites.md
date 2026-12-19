@@ -122,3 +122,22 @@ favicon.
   JSON do histórico e/ou o HTML/JSON do projeto.
 - **Visualizar / assumir controle:** tela cheia como visitante, com computador/tablet/celular, salvar, baixar e botão para voltar e editar os blocos.
 - **Blocos novos:** perguntas frequentes e depoimento, também na paleta.
+
+## Montagem ao vivo, exemplos e GitHub (19/12/2026)
+
+- **Ver montando bloco a bloco:** ao criar sozinho, usar modelo, conversar
+  ou melhorar, abre uma tela no tamanho do celular mostrando cada bloco
+  entrando um por um, com destaque verde, nome do bloco, progresso
+  "Montando X de Y", pausar/continuar, devagar/rápido, ver pronto e
+  assumir controle a qualquer momento. Botão "▶️ Ver montando bloco a
+  bloco" repete a montagem do site atual quando quiser. A marca de
+  destaque só existe nessa prévia — o site baixado/publicado sai limpo.
+- **Exemplos dos meus sites:** Emprego no Brasil, Encartes São Leopoldo,
+  Calculadora de Impostos, Simulador ADA, Memorial Neiva e Fábrica de
+  Scripts. "Ver montando" monta uma cópia editável do exemplo;
+  "Melhorar este exemplo" monta e acrescenta o que falta; "Abrir site
+  real" abre o site de verdade. O site real nunca muda pela cópia.
+- **Pesquisar no GitHub:** busca repositórios públicos (sem token, só
+  leitura) e lista os seus repositórios (matheusfs92). Confira a licença
+  de cada projeto antes de usar. O GitHub pode limitar a busca sem conta
+  por um tempo; a página avisa em vez de fingir resultado.
