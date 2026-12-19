@@ -62,6 +62,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 <button onclick="irFerramenta('ferramenta-calendario')">📅 Calendário</button>
 <button onclick="irFerramenta('ferramenta-risco')">🧯 Risco</button>
 <button onclick="irFerramenta('ferramenta-diario')">📓 Diário</button>
+<button onclick="irFerramenta('ferramenta-declaracao')">🧾 Declaração / Receita</button>
 </div>
 <div class="alert">⚠️ Simulação educacional: sem compra, sem venda, sem bot, sem alavancagem e sem promessa de lucro. Endereço público é só leitura — <b>nunca</b> cole frase-semente, chave privada ou senha. Cripto pode cair forte. Não é recomendação de investimento.</div>
 
@@ -262,6 +263,31 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 <div class="btns"><button onclick="exportarBackup()">⬇️ Baixar backup</button></div>
 <label>Restaurar backup (.json)</label><input id="arquivoBackup" type="file" accept=".json,application/json">
 <div class="status" id="statusBackup">Faça backup antes de trocar de celular ou limpar o navegador.</div></div>
+
+
+<div class="card" id="ferramenta-declaracao" style="grid-column:1/-1"><h3>🧾 Arquivo para declaração — corretoras + blockchain</h3>
+<p class="hint">Junta o histórico das corretoras (aba Carteira) com as movimentações da blockchain para organizar a declaração. Gera texto pronto para conferir/copiar e arquivos .txt/.csv. <b>Não é arquivo oficial da Receita, não envia nada e não substitui contador/GCAP</b> — a Receita não aceita este arquivo direto; ele serve para preencher a declaração sem se perder.</p>
+<div class="grid">
+<div>
+<label>Ano-calendário</label><input id="declAno" type="number" min="2020" max="2100" step="1">
+<label>Onde está guardado (corretora + CNPJ, ou custódia própria)</label><input id="declCustodia" type="text" placeholder="ex.: custódia própria — carteira Cardano">
+<label>Arquivo da blockchain (CSV do explorador, opcional)</label><input id="arquivoBlockchain" type="file" accept=".csv,.txt,text/csv,text/plain">
+<div class="status" id="statusBlockchain">Movimentação na blockchain não é automaticamente compra/venda: transferir entre carteiras tuas não é venda. Confira a classificação de cada entrada/saída.</div>
+</div>
+<div>
+<label>Movimentação manual da blockchain — data</label><input id="bcData" type="date">
+<label>Tipo</label><select id="bcTipo"><option value="transferencia-entrada">Transferência recebida</option><option value="transferencia-saida">Transferência enviada</option><option value="recompensa">Recompensa de staking</option><option value="compra">Compra fora de corretora</option><option value="venda">Venda fora de corretora</option><option value="taxa">Taxa de rede</option></select>
+<label>Quantidade ADA</label><input id="bcQtd" type="number" min="0" step="0.000001" placeholder="ex.: 100">
+<label>Valor em R$ na data (se souber)</label><input id="bcValor" type="number" min="0" step="0.01" placeholder="opcional">
+<label>Hash da transação (opcional)</label><input id="bcHash" type="text" placeholder="cole o hash público, nunca a frase-semente">
+<div class="btns"><button type="button" class="sec" onclick="adicionarMovimentoBlockchain()">➕ Adicionar movimentação</button></div>
+</div>
+</div>
+<div id="listaBlockchain"></div>
+<div class="btns"><button onclick="gerarDeclaracao()">🧾 Gerar arquivo da declaração</button><button class="sec" onclick="copiarDeclaracao()">📋 Copiar texto</button><button class="ghost" onclick="baixarDeclaracaoTxt()">⬇️ Baixar .txt</button><button class="ghost" onclick="baixarDeclaracaoCsv()">⬇️ Baixar .csv</button></div>
+<div id="declaracaoResultado" class="status">Informe o ano e gere. A posição em 31/12 sai do histórico de compras/vendas deste aparelho, pelo custo de aquisição — nunca pelo preço de mercado.</div>
+<p style="color:var(--mut);line-height:1.55"><b>Regras usadas (conferidas em dez/2026, confirme na instrução do ano da entrega):</b> Bens e Direitos grupo 08 — código 01 BTC, 02 altcoins (ADA entra aqui), 03 stablecoins, 10 NFT, 99 outros; item pedido quando o custo de cada tipo é de R$ 5.000 ou mais; discriminação com tipo, quantidade e onde está guardado (nome/CNPJ da corretora ou “custódia própria”); situação em 31/12 pelo custo, não pela cotação. Venda nacional/custódia própria: isenção se as vendas do mês somarem até R$ 35 mil; acima, imposto sobre o ganho (15% na primeira faixa). Exterior: 15% na declaração anual, sem isenção. Operações em corretora no exterior ou sem corretora acima do limite mensal (R$ 30 mil até jun/2026 na IN 1.888; DeCripto a partir de jul/2026, limite divulgado de R$ 35 mil) podem exigir declaração mensal própria — o arquivo sinaliza esses meses para você conferir.</p>
+</div>
 
 <div class="card" id="ferramenta-diario"><h3>📓 Diário da estratégia</h3>
 <p class="hint">Anote o porquê de cada decisão. Exemplo: “Aportei porque é dia 10, não porque subiu.” Isso ajuda a não agir no medo ou na euforia.</p>
@@ -894,7 +920,7 @@ function baixarCalendario(){
 }
 
 /* --- Backup --- */
-const CHAVES_BACKUP=['simulador-ada','ada-endereco-publico','ada-historico-carteira','ada-operacoes','ada-alertas','ada-meta-reserva','ada-calendario','ada-diario'];
+const CHAVES_BACKUP=['simulador-ada','ada-endereco-publico','ada-historico-carteira','ada-operacoes','ada-alertas','ada-meta-reserva','ada-calendario','ada-diario','ada-movimentos-blockchain'];
 function exportarBackup(){
  const dados={};CHAVES_BACKUP.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)dados[k]=v;});
  const backup={app:'simulador-ada-cardano',versao:1,exportadoEm:new Date().toISOString(),dados};
@@ -932,6 +958,157 @@ function apagarDiario(id){diario=diario.filter(d=>d.id!==id);salvarDiario();dese
 function exportarDiario(){
  baixarArquivo('diario-ada.txt',diario.map(d=>d.data+' ['+d.tipo+'] ADA '+brl(d.preco||0)+'\n'+d.texto).join('\n\n')||'Diário vazio.');
 }
+
+
+/* --- Declaração: corretoras + blockchain --- */
+let movimentosBC=lerJSON('ada-movimentos-blockchain',[]);
+function salvarBC(){localStorage.setItem('ada-movimentos-blockchain',JSON.stringify(movimentosBC));}
+function desenharBC(){
+ $('listaBlockchain').innerHTML=movimentosBC.length?
+ '<h4 style="margin:16px 0 6px">Movimentações da blockchain neste aparelho ('+movimentosBC.length+')</h4>'+
+ movimentosBC.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,15).map(m=>
+  `<div class="item"><b>${m.data||'sem data'} · ${m.tipo}</b> — ${num(m.qtd,6)} ADA${m.valor?' · '+brl(m.valor):''}${m.hash?'<br><small>hash: '+m.hash.replace(/</g,'&lt;')+'</small>':''}
+  <div class="btns"><button class="ghost" onclick="apagarBC(${m.id})">Apagar</button></div></div>`).join('')
+ :'<p style="color:var(--mut)">Sem movimentação da blockchain ainda. Importe o CSV do explorador ou lance na mão.</p>';
+}
+function apagarBC(id){movimentosBC=movimentosBC.filter(m=>m.id!==id);salvarBC();desenharBC();}
+function adicionarMovimentoBlockchain(){
+ const qtd=+$('bcQtd').value||0;
+ if(!$('bcData').value||!qtd){$('statusBlockchain').textContent='⚠️ Preencha data e quantidade ADA.';return}
+ const hash=$('bcHash').value.trim();
+ if(hash&&/\s/.test(hash)){$('statusBlockchain').textContent='⚠️ Hash não tem espaços. Nunca cole frase-semente.';return}
+ movimentosBC.push({id:Date.now()+Math.random(),data:$('bcData').value,tipo:$('bcTipo').value,qtd,valor:+$('bcValor').value||0,hash,origem:'manual'});
+ salvarBC();desenharBC();
+ $('statusBlockchain').textContent='✅ Movimentação guardada neste aparelho.';
+}
+function parseBlockchainCSV(texto){
+ const linhas=texto.replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim());
+ if(linhas.length<2)return[];
+ const delim=[';','\t',','].sort((a,b)=>linhas[0].split(b).length-linhas[0].split(a).length)[0];
+ const cab=dividirLinha(linhas[0],delim).map(normTxt);
+ const col=nomes=>cab.findIndex(h=>nomes.some(n=>h===n||h.includes(n)));
+ const iData=col(['data','date','time','timestamp']),iHash=col(['hash','tx','transaction','id']),
+ iRecebido=col(['recebido','received','entrada','credit']),iEnviado=col(['enviado','sent','saida','debit']),
+ iQtd=col(['quantidade','amount','ada','valor ada']),iTipo=col(['tipo','type','direction','direcao']),
+ iValor=col(['valor brl','valor (r$)','brl','fiat']);
+ const out=[];
+ for(const linha of linhas.slice(1)){
+  const c=dividirLinha(linha,delim);if(c.length<2)continue;
+  const recebido=Math.abs(parseNumero(iRecebido>=0?c[iRecebido]:0));
+  const enviado=Math.abs(parseNumero(iEnviado>=0?c[iEnviado]:0));
+  let qtd=recebido||enviado||Math.abs(parseNumero(iQtd>=0?c[iQtd]:0));
+  if(!qtd)continue;
+  let tipo=enviado?'transferencia-saida':'transferencia-entrada';
+  const tb=normTxt(iTipo>=0?c[iTipo]:'');
+  if(/recompensa|reward|staking/.test(tb))tipo='recompensa';
+  else if(/compra|buy/.test(tb))tipo='compra';
+  else if(/venda|sell/.test(tb))tipo='venda';
+  else if(/taxa|fee/.test(tb))tipo='taxa';
+  else if(/enviad|sent|saida|out/.test(tb))tipo='transferencia-saida';
+  out.push({id:Date.now()+Math.random(),data:parseData(iData>=0?c[iData]:''),tipo,qtd,
+   valor:Math.abs(parseNumero(iValor>=0?c[iValor]:0)),hash:(iHash>=0?c[iHash]:'').trim(),origem:'csv-blockchain'});
+ }
+ return out;
+}
+async function lerArquivoBlockchain(ev){
+ const arq=ev.target.files[0];if(!arq)return;
+ const novos=parseBlockchainCSV(await arq.text());
+ const chaves=new Set(movimentosBC.map(m=>m.hash||[m.data,m.tipo,m.qtd].join('|')));
+ let add=0,dup=0;
+ novos.forEach(m=>{const k=m.hash||[m.data,m.tipo,m.qtd].join('|');
+  if(chaves.has(k))dup++;else{movimentosBC.push(m);chaves.add(k);add++;}});
+ salvarBC();desenharBC();
+ $('statusBlockchain').textContent=add?`✅ ${add} movimentação(ões) da blockchain importada(s)${dup?', '+dup+' duplicada(s) ignorada(s)':''}. Confira se alguma é compra/venda de verdade — transferência entre carteiras tuas não é venda.`
+  :'⚠️ Nenhuma movimentação reconhecida. O CSV precisa ter data e quantidade/recebido/enviado em ADA.';
+}
+function codigoBem(moeda){
+ if(moeda==='BTC')return '01';
+ if(['USDT','USDC','BRZ','DAI','PAXG'].includes(moeda))return '03';
+ if(/NFT/.test(moeda))return '10';
+ return '02';
+}
+function posicaoEm(ops,dataLimite){
+ return calcularHistorico(ops.filter(o=>(o.data||'')<=dataLimite)).pos;
+}
+let declaracaoTexto='';
+function gerarDeclaracao(){
+ const ano=+$('declAno').value||new Date().getFullYear();
+ const custodia=$('declCustodia').value.trim()||'custódia própria';
+ const posAnterior=posicaoEm(operacoes,(ano-1)+'-12-31');
+ const posAtual=posicaoEm(operacoes,ano+'-12-31');
+ const r=calcularHistorico(operacoes);
+ const moedas=[...new Set([...Object.keys(posAnterior),...Object.keys(posAtual)])].sort();
+ const itens=moedas.map(m=>{
+  const a=posAnterior[m]||{qtd:0,custo:0},b=posAtual[m]||{qtd:0,custo:0};
+  return {moeda:m,codigo:codigoBem(m),qtdAnterior:a.qtd,custoAnterior:a.custo,qtd:b.qtd,custo:b.custo,
+   obrigatorio:b.custo>=5000||a.custo>=5000,
+   discriminacao:`${num(b.qtd,6)} ${m} — ${custodia}. Custo de aquisição em reais; quantidade e custódia em 31/12/${ano}.`};
+ }).filter(i=>i.qtd>0.0000001||i.qtdAnterior>0.0000001);
+ const mesesAno=Object.entries(r.meses).filter(([mes])=>mes.startsWith(ano+'-')).sort();
+ const bcAno=movimentosBC.filter(m=>(m.data||'').startsWith(ano+'-'));
+ // alerta mensal exterior/sem corretora: vendas+compras exterior + movimentações BC com valor
+ const alertaMensal={};
+ r.linhas.filter(o=>(o.data||'').startsWith(ano+'-')&&o.local==='exterior')
+  .forEach(o=>{const mes=o.data.slice(0,7);alertaMensal[mes]=(alertaMensal[mes]||0)+o.total;});
+ bcAno.filter(m=>m.valor>0).forEach(m=>{const mes=m.data.slice(0,7);alertaMensal[mes]=(alertaMensal[mes]||0)+m.valor;});
+ const mesesAlerta=Object.entries(alertaMensal).sort().map(([mes,total])=>{
+  const limite=mes<'2026-07'?30000:35000;
+  return {mes,total,limite,acima:total>limite};
+ });
+ const L=[];
+ L.push('Arquivo de organização para declaração de criptoativos — ano-calendário '+ano);
+ L.push('Gerado em '+new Date().toLocaleString('pt-BR')+' pelo simulador ADA. NÃO é arquivo oficial da Receita, não foi enviado a lugar nenhum e não substitui contador/GCAP.');
+ L.push('');
+ L.push('== BENS E DIREITOS — GRUPO 08 (CRIPTOATIVOS), PELO CUSTO ==');
+ if(!itens.length)L.push('Sem posição calculada: importe o histórico das corretoras na aba Carteira.');
+ itens.forEach(i=>{
+  L.push(`Grupo 08, código ${i.codigo} — ${i.moeda}${i.obrigatorio?'':' (custo abaixo de R$ 5.000: item opcional pela regra atual, confira)'}`);
+  L.push('Discriminação: '+i.discriminacao);
+  L.push(`Situação em 31/12/${ano-1}: ${brl(i.custoAnterior)} (${num(i.qtdAnterior,6)} ${i.moeda})`);
+  L.push(`Situação em 31/12/${ano}: ${brl(i.custo)} (${num(i.qtd,6)} ${i.moeda})`);
+  L.push('');
+ });
+ L.push('== VENDAS E IMPOSTO ESTIMADO POR MÊS ==');
+ if(!mesesAno.length)L.push('Sem vendas registradas neste ano no histórico deste aparelho.');
+ mesesAno.forEach(([mes,m])=>{
+  L.push(`${mes}: vendas nacional ${brl(m.vendasNacional)} (ganho ${brl(m.ganhoNacional)}, imposto ${m.vendasNacional?(m.isento?'isento até R$ 35 mil':brl(m.impostoNacional)+' — DARF até o último dia útil do mês seguinte'):'—'}) · vendas exterior ${brl(m.vendasExterior)} (ganho ${brl(m.ganhoExterior)}, imposto estimado ${brl(m.impostoExterior)} na declaração anual)`);
+ });
+ L.push('');
+ L.push('== MOVIMENTAÇÕES DA BLOCKCHAIN NO ANO ==');
+ if(!bcAno.length)L.push('Nenhuma movimentação da blockchain registrada. Transferência entre carteiras tuas não é venda; recompensa de staking pode ter tratamento próprio — confira.');
+ bcAno.slice().sort((a,b)=>a.data.localeCompare(b.data)).forEach(m=>
+  L.push(`${m.data} · ${m.tipo} · ${num(m.qtd,6)} ADA${m.valor?' · '+brl(m.valor):' · valor em R$ não informado'}${m.hash?' · hash '+m.hash:''}`));
+ L.push('');
+ L.push('== ALERTA DE DECLARAÇÃO MENSAL (EXTERIOR / SEM CORRETORA) ==');
+ if(!mesesAlerta.length)L.push('Sem operações no exterior nem movimentações com valor informado neste ano.');
+ mesesAlerta.forEach(a=>L.push(`${a.mes}: ${brl(a.total)} em operações exterior/sem corretora com valor informado — limite de referência ${brl(a.limite)}: ${a.acima?'ACIMA do limite, conferir obrigação mensal (IN 1.888 até jun/2026; DeCripto depois)':'abaixo do limite de referência'}.`));
+ L.push('');
+ L.push('== CHECKLIST DE DOCUMENTOS ==');
+ L.push('[ ] Extratos/histórico de todas as corretoras do ano');
+ L.push('[ ] Comprovantes de compra (data, quantidade, preço em R$, taxa)');
+ L.push('[ ] Endereço público e hashes das movimentações na blockchain');
+ L.push('[ ] DARFs pagos, se houve mês com venda nacional acima de R$ 35 mil e ganho');
+ L.push('[ ] Conferir códigos/limites na instrução da Receita do ano da entrega');
+ declaracaoTexto=L.join('\n');
+ const tabela=itens.length?'<div style="overflow-x:auto"><table><tr><th>Bem</th><th>Qtd 31/12/'+ano+'</th><th>Custo 31/12/'+(ano-1)+'</th><th>Custo 31/12/'+ano+'</th></tr>'+
+  itens.map(i=>`<tr><td>08/${i.codigo} ${i.moeda}</td><td>${num(i.qtd,6)}</td><td>${brl(i.custoAnterior)}</td><td><b>${brl(i.custo)}</b></td></tr>`).join('')+'</table></div>':'';
+ $('declaracaoResultado').innerHTML=tabela+'<pre style="white-space:pre-wrap;font-family:inherit;margin:12px 0 0">'+declaracaoTexto.replace(/</g,'&lt;')+'</pre>';
+ return declaracaoTexto;
+}
+function copiarDeclaracao(){if(!declaracaoTexto)gerarDeclaracao();navigator.clipboard&&navigator.clipboard.writeText(declaracaoTexto);alert('Arquivo da declaração copiado.');}
+function baixarDeclaracaoTxt(){if(!declaracaoTexto)gerarDeclaracao();baixarArquivo('declaracao-cripto-'+($('declAno').value||'ano')+'.txt',declaracaoTexto);}
+function baixarDeclaracaoCsv(){
+ const ano=+$('declAno').value||new Date().getFullYear();
+ const r=calcularHistorico(operacoes);
+ const linhas=['origem;data;tipo;moeda;quantidade;preco_brl;total_brl;taxa_brl;ganho_brl;corretora_ou_hash;local'];
+ r.linhas.filter(o=>(o.data||'').startsWith(ano+'-')).forEach(o=>linhas.push(['corretora',o.data,o.tipo,o.moeda,o.qtd,o.preco,o.total,o.taxa||0,o.ganho===null?'':o.ganho.toFixed(2),o.corretora||'',o.local||'nacional'].join(';')));
+ movimentosBC.filter(m=>(m.data||'').startsWith(ano+'-')).forEach(m=>linhas.push(['blockchain',m.data,m.tipo,'ADA',m.qtd,'',m.valor||'','','',m.hash||'','custodia propria'].join(';')));
+ baixarArquivo('declaracao-cripto-'+ano+'.csv',linhas.join('\n'),'text/csv');
+}
+$('declAno').value=new Date().getFullYear();
+$('bcData').value=new Date().toISOString().slice(0,10);
+$('arquivoBlockchain').addEventListener('change',lerArquivoBlockchain);
+desenharBC();
 
 /* --- Ligar ferramentas --- */
 try{
