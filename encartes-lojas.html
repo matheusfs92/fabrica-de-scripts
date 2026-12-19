@@ -169,7 +169,7 @@ html[data-tema=escuro] .menu a.ativo{color:var(--lima)}
 .stat-hist .alta{color:var(--vermelho)}.stat-hist .queda{color:var(--verde2)}
 html[data-tema=escuro] .stat-hist .queda{color:var(--lima)}
 .seletor-produto{width:100%;background:var(--fundo);color:var(--texto);border:1.5px solid var(--linha);border-radius:13px;padding:13px;font-weight:750;font-size:16px;margin-bottom:8px}
-#grafico{width:100%;height:auto;display:block}
+#grafico,#grafico-lojas{width:100%;height:auto;display:block}
 .variacao{display:inline-flex;font-weight:900;border-radius:999px;padding:5px 13px;font-size:14.5px}
 .variacao.sobe{background:#fde8e5;color:#b3271a}.variacao.desce{background:#e7f6ec;color:#0b6b3a}.variacao.igual{background:var(--cartao2);color:var(--suave)}
 html[data-tema=escuro] .variacao.sobe{background:#40201c;color:#ff9d92}
@@ -251,6 +251,24 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 </div></header>
 
 <main class="wrap">
+<section id="consulta">
+<div class="cab"><div><h2>🔎 Consultar tudo à venda</h2><p>Busca de uma vez nos mercados e nas lojas: produto, preço, encarte e histórico guardado. Digita o que tu procura.</p></div></div>
+<div class="cartao-hist">
+<div class="busca" style="margin-top:0;box-shadow:none;border:1.5px solid var(--linha)">
+<span>🔎</span><input id="busca-geral" type="search" placeholder="Ex.: geladeira, arroz, café, tinta, Lebes…" autocomplete="off">
+<button id="btn-busca-geral" type="button">Buscar</button>
+</div>
+<div class="chips" id="chips-consulta" style="margin:12px -16px 0">
+<button class="chip ativo" data-consulta="tudo" type="button">Tudo</button>
+<button class="chip" data-consulta="mercados" type="button">🛒 Mercados</button>
+<button class="chip" data-consulta="lojas" type="button">🏬 Lojas</button>
+<button class="chip" data-consulta="encartes" type="button">📄 Encartes</button>
+<button class="chip" data-consulta="historico" type="button">📈 Histórico</button>
+</div>
+<div id="resultado-consulta"><p class="nota" style="margin:6px 0 0">Carregando tudo que está à venda…</p></div>
+</div>
+</section>
+
 <section id="promocoes">
 <div class="cab"><div><h2>🔥 Promoções em destaque</h2><p>Produtos com preço publicado pelas lojas, do menor para o maior. Toca para ver a fonte.</p></div></div>
 <div class="trilho" id="trilho-promos"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
@@ -267,6 +285,27 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 </div>
 <div class="lojas" id="grade-lojas"><div class="vazio">Carregando lojas…</div></div>
 <p class="nota" id="nota-lojas" style="margin-top:12px"></p>
+</section>
+
+<section id="evolucao">
+<div class="cab"><div><h2>📈 Evolução dos valores das lojas</h2><p>O que aparece nos encartes das lojas, guardado com a data em que foi conferido. Nada é estimado: o gráfico enche a cada conferência nova do script.</p></div></div>
+<div class="cartao-hist">
+<div class="stats-hist">
+<div class="stat-hist"><b id="ev-registros">–</b><small>preços guardados</small></div>
+<div class="stat-hist"><b id="ev-produtos">–</b><small>produtos acompanhados</small></div>
+<div class="stat-hist"><b id="ev-alta">–</b><small>maior alta</small></div>
+<div class="stat-hist"><b id="ev-queda">–</b><small>maior queda</small></div>
+</div>
+<label class="nota" for="seletor-evolucao" style="font-weight:800">Produto da loja para ver no gráfico:</label>
+<select class="seletor-produto" id="seletor-evolucao"></select>
+<div id="resumo-evolucao" style="margin:6px 0 4px"></div>
+<svg id="grafico-lojas" viewBox="0 0 640 300" role="img" aria-label="Gráfico da evolução do preço do produto de loja escolhido"></svg>
+<p class="nota" id="nota-evolucao" style="margin:4px 0 0"></p>
+</div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🔺 Subiu ou desceu nas lojas?</h2><p>Última conferência contra a anterior, produto a produto.</p></div></div>
+<div class="cartao-hist" id="lista-variacoes-lojas"><p class="nota">Carregando evolução…</p></div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🏷️ Desconto anunciado no encarte</h2><p>Preço “de” que a própria loja anuncia contra o preço de agora. É desconto da oferta, não coleta antiga — por isso não entra no gráfico.</p></div></div>
+<div class="cartao-hist" id="lista-descontos-lojas"><p class="nota">Carregando descontos…</p></div>
 </section>
 
 <section id="historico-lojas">
@@ -296,7 +335,7 @@ html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color
 <a href="encartes-mercados.html#encartes"><span>📄</span>Encartes</a>
 <a href="encartes-lojas.html" class="ativo"><span>🏬</span>Lojas</a>
 <a href="encartes-mercados.html#precos"><span>⚖️</span>Preços</a>
-<a href="encartes-mercados.html#historico"><span>📈</span>Histórico</a>
+<a href="#evolucao"><span>📈</span>Evolução</a>
 <a href="encartes-mercados.html#notas"><span>🧾</span>Notas</a>
 <a href="meus-sites.html"><span>🏠</span>Meus sites</a>
 </nav>
@@ -371,12 +410,144 @@ document.querySelectorAll('#chips-lojas .chip').forEach(c=>c.addEventListener('c
 const botaoTema=$('#tema');
 function tema(t,salvar){document.documentElement.dataset.tema=t;botaoTema.textContent=t==='escuro'?'☀️':'🌙';
   if(salvar)localStorage.setItem('encartes-tema',t)}
-botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
+botaoTema.addEventListener('click',()=>{tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true);if(seriesLojas.length)desenharGraficoLojas(seriesLojas[Number($('#seletor-evolucao').value)||0])});
 tema(document.documentElement.dataset.tema||'claro',false);
+
+/* ===== evolução dos valores das lojas ===== */
+let historicoLojas={produtos:[],encartes:[],promocoes:[],paginas_baixadas:[]},seriesLojas=[];
+const dataCurta=iso=>{const[a,m,d]=iso.split('-');return d+'/'+m};
+const dataLonga=iso=>{const[a,m,d]=iso.split('-');return d+'/'+m+'/'+a};
+const iconeCategoria=c=>({moveis:'🛋️',construcao:'🔨',farmacia:'💊',moda:'👕'}[c]||'🏬');
+function montarSeriesLojas(){
+  const mapa=new Map();
+  [...historicoLojas.produtos].sort((a,b)=>a.data.localeCompare(b.data)).forEach(p=>{
+    const k=p.loja+'|'+p.produto;
+    if(!mapa.has(k))mapa.set(k,{produto:p.produto,loja:p.loja,categoria:p.categoria,pontos:[]});
+    const s=mapa.get(k),ultimo=s.pontos[s.pontos.length-1];
+    const ponto={data:p.data,preco:p.preco,de:p.preco_anterior,fonte:p.fonte,obs:p.obs};
+    if(ultimo&&ultimo.data===p.data)s.pontos[s.pontos.length-1]=ponto;else s.pontos.push(ponto);
+  });
+  return [...mapa.values()].sort((a,b)=>b.pontos.length-a.pontos.length||a.loja.localeCompare(b.loja,'pt-BR')||a.produto.localeCompare(b.produto,'pt-BR'));
+}
+function variacaoSerieLojas(s){
+  if(s.pontos.length<2)return null;
+  const ant=s.pontos[s.pontos.length-2],atu=s.pontos[s.pontos.length-1];
+  return{ant,atu,pct:(atu.preco-ant.preco)/ant.preco*100,dif:atu.preco-ant.preco};
+}
+function desenharGraficoLojas(s){
+  if(!s)return;
+  const svg=$('#grafico-lojas'),W=640,H=300,pad={e:64,d:22,t:34,b:44};
+  const pts=s.pontos;
+  let min=Math.min(...pts.map(p=>p.preco)),max=Math.max(...pts.map(p=>p.preco));
+  if(min===max){min*=0.92;max*=1.08}else{const folga=(max-min)*0.18;min-=folga;max+=folga}
+  const x=i=>pts.length===1?(pad.e+W-pad.d)/2:pad.e+i*(W-pad.e-pad.d)/(pts.length-1);
+  const y=v=>pad.t+(max-v)*(H-pad.t-pad.b)/(max-min);
+  const cor=getComputedStyle(document.documentElement).getPropertyValue('--verde2').trim()||'#128a52';
+  const suave=getComputedStyle(document.documentElement).getPropertyValue('--suave').trim()||'#888';
+  const linha=getComputedStyle(document.documentElement).getPropertyValue('--linha').trim()||'#ddd';
+  let g='';
+  for(let i=0;i<=3;i++){const v=min+(max-min)*i/3,yy=y(v);
+    g+=`<line x1="${pad.e}" y1="${yy}" x2="${W-pad.d}" y2="${yy}" stroke="${linha}" stroke-width="1"/>`+
+       `<text x="${pad.e-8}" y="${yy+5}" text-anchor="end" font-size="15" fill="${suave}">${dinheiro(v).replace('R$ ','')}</text>`}
+  if(pts.length>1){
+    const caminho=pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p.preco).toFixed(1)).join(' ');
+    g+=`<path d="${caminho} L${x(pts.length-1)} ${H-pad.b} L${x(0)} ${H-pad.b} Z" fill="${cor}" opacity="0.13"/>`+
+       `<path d="${caminho}" fill="none" stroke="${cor}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  pts.forEach((p,i)=>{
+    g+=`<circle cx="${x(i)}" cy="${y(p.preco)}" r="7" fill="${cor}" stroke="#fff" stroke-width="3"/>`+
+       `<text x="${x(i)}" y="${y(p.preco)-16}" text-anchor="middle" font-size="17" font-weight="800" fill="${cor}">${dinheiro(p.preco)}</text>`+
+       `<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="15" fill="${suave}">${dataCurta(p.data)}</text>`;
+  });
+  svg.innerHTML=g;
+  const v=variacaoSerieLojas(s),primeiro=pts[0],ultimo=pts[pts.length-1];
+  const selo=!v?'<span class="variacao igual">primeira conferência guardada</span>'
+    :v.pct>0.05?`<span class="variacao sobe">🔺 subiu ${v.pct.toFixed(1).replace('.',',')}% (${dinheiro(v.dif)})</span>`
+    :v.pct<-0.05?`<span class="variacao desce">🔻 desceu ${Math.abs(v.pct).toFixed(1).replace('.',',')}% (${dinheiro(Math.abs(v.dif))})</span>`
+    :'<span class="variacao igual">➖ sem mudança</span>';
+  $('#resumo-evolucao').innerHTML=`<b style="font-size:18px">${iconeCategoria(s.categoria)} ${esc(s.produto)}</b> <span class="nota">· ${esc(s.loja)}</span><br>${selo} <span class="nota">${pts.length===1?'conferido em '+dataLonga(ultimo.data):'de '+dataLonga(primeiro.data)+' a '+dataLonga(ultimo.data)+' · '+pts.length+' conferências'}</span>`;
+  $('#nota-evolucao').textContent=pts.length<2
+    ?'Este produto tem só uma conferência guardada por enquanto. Quando o encarte novo for conferido, o script guarda o preço novo e o gráfico mostra se subiu ou desceu — preço antigo sem fonte não entra.'
+    :'Cada ponto é um preço publicado no encarte e conferido naquela data, com fonte guardada no histórico.';
+}
+function renderEvolucao(){
+  seriesLojas=montarSeriesLojas();
+  $('#ev-registros').textContent=historicoLojas.produtos.length;
+  $('#ev-produtos').textContent=seriesLojas.length;
+  const vars=seriesLojas.map(s=>({s,v:variacaoSerieLojas(s)})).filter(x=>x.v);
+  const alta=vars.filter(x=>x.v.pct>0.05).sort((a,b)=>b.v.pct-a.v.pct)[0];
+  const queda=vars.filter(x=>x.v.pct<-0.05).sort((a,b)=>a.v.pct-b.v.pct)[0];
+  $('#ev-alta').innerHTML=alta?`<span class="alta">+${alta.v.pct.toFixed(1).replace('.',',')}%</span>`:'–';
+  $('#ev-queda').innerHTML=queda?`<span class="queda">−${Math.abs(queda.v.pct).toFixed(1).replace('.',',')}%</span>`:'–';
+  const sel=$('#seletor-evolucao'),antes=sel.value;
+  sel.innerHTML=seriesLojas.map((s,i)=>`<option value="${i}">${esc(s.produto)} — ${esc(s.loja)} (${s.pontos.length} ${s.pontos.length===1?'conferência':'conferências'})</option>`).join('');
+  if(antes&&seriesLojas[antes])sel.value=antes;
+  if(seriesLojas.length)desenharGraficoLojas(seriesLojas[Number(sel.value)||0]);
+  $('#lista-variacoes-lojas').innerHTML=vars.length
+    ?vars.sort((a,b)=>b.v.pct-a.v.pct).map(({s,v})=>`
+      <div class="linha-var"><div style="font-size:24px">${iconeCategoria(s.categoria)}</div>
+       <div class="info"><b>${esc(s.produto)}</b><small>${esc(s.loja)} · ${dinheiro(v.ant.preco)} em ${dataCurta(v.ant.data)} → ${dinheiro(v.atu.preco)} em ${dataCurta(v.atu.data)}</small></div>
+       <span class="variacao ${v.pct>0.05?'sobe':v.pct<-0.05?'desce':'igual'}">${v.pct>0.05?'🔺 +':v.pct<-0.05?'🔻 −':'➖ '}${Math.abs(v.pct).toFixed(1).replace('.',',')}%</span></div>`).join('')
+    :`<p class="nota" style="margin:0">📅 A evolução das lojas começou em <b>${historicoLojas.produtos.length?dataLonga([...historicoLojas.produtos].sort((a,b)=>a.data.localeCompare(b.data))[0].data):'—'}</b> e ainda nenhum produto foi conferido duas vezes, então não dá para afirmar aumento nem queda ainda. A cada encarte novo conferido, o script guarda o preço e esta lista mostra o que subiu e o que desceu — sem inventar preço do passado.</p>`;
+  const descontos=seriesLojas.map(s=>({s,ultimo:s.pontos[s.pontos.length-1]}))
+    .filter(({ultimo})=>ultimo.de&&ultimo.de>ultimo.preco)
+    .map(({s,ultimo})=>({s,ultimo,pct:(ultimo.de-ultimo.preco)/ultimo.de*100}))
+    .sort((a,b)=>b.pct-a.pct);
+  $('#lista-descontos-lojas').innerHTML=descontos.length?descontos.map(({s,ultimo,pct})=>`
+      <div class="linha-var"><div style="font-size:24px">${iconeCategoria(s.categoria)}</div>
+       <div class="info"><b>${esc(s.produto)}</b><small>${esc(s.loja)} · de ${dinheiro(ultimo.de)} por ${dinheiro(ultimo.preco)} · conferido em ${dataLonga(ultimo.data)}${ultimo.fonte?` · <a href="${esc(ultimo.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+       <span class="variacao desce">🏷️ −${pct.toFixed(1).replace('.',',')}%</span></div>`).join('')
+    :'<p class="nota" style="margin:0">Nenhum desconto anunciado com preço “de” guardado ainda.</p>';
+}
+$('#seletor-evolucao').addEventListener('change',e=>{if(seriesLojas[e.target.value])desenharGraficoLojas(seriesLojas[e.target.value])});
+
+/* ===== consultar tudo à venda: mercados + lojas + encartes + histórico ===== */
+let indiceConsulta=[],filtroConsulta='tudo';
+const semAcento=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+async function montarIndiceConsulta(){
+  const buscar=u=>fetch(u+'?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+  const[dados,histMercados]=await Promise.all([buscar('encartes-mercados/dados.json'),buscar('encartes-mercados/historico.json')]);
+  const itens=[];
+  (dados?.produtos||[]).forEach(p=>itens.push({tipo:'mercados',icone:'🛒',titulo:p.produto,detalhe:p.mercado+' · '+(p.encarte||'preço publicado')+' · '+(p.validade||''),preco:p.preco,link:p.fonte}));
+  lojas.forEach(l=>{
+    (l.produtos||[]).forEach(p=>itens.push({tipo:'lojas',icone:l.icone,titulo:p.nome,detalhe:l.nome+' · '+(p.obs||l.validade),preco:p.preco,de:p.de,link:p.fonte||l.link}));
+    itens.push({tipo:'encartes',icone:l.icone,titulo:l.encarte,detalhe:l.nome+' · '+l.local+' · '+l.validade,link:l.link});
+  });
+  (dados?.encartes||[]).forEach(e=>itens.push({tipo:'encartes',icone:'📄',titulo:e.titulo,detalhe:e.mercado+' · '+e.inicio+' a '+e.fim+(e.vigente?' · vigente':' · vencido'),link:e.link}));
+  (histMercados?.precos||[]).forEach(p=>itens.push({tipo:'historico',icone:'📈',titulo:p.produto,detalhe:p.mercado+' · guardado em '+dataLonga(p.data),preco:p.preco,link:p.fonte}));
+  (historicoLojas.produtos||[]).forEach(p=>itens.push({tipo:'historico',icone:iconeCategoria(p.categoria),titulo:p.produto,detalhe:p.loja+' · guardado em '+dataLonga(p.data),preco:p.preco,de:p.preco_anterior,link:p.fonte}));
+  (historicoLojas.encartes||[]).forEach(e=>itens.push({tipo:'historico',icone:'🗂️',titulo:e.encarte,detalhe:e.loja+' · '+e.validade+' · visto em '+dataLonga(e.primeira_vez_visto),link:e.link}));
+  indiceConsulta=itens;
+  renderConsulta();
+}
+function renderConsulta(){
+  const termo=semAcento($('#busca-geral').value.trim());
+  const palavras=termo.split(/\s+/).filter(Boolean);
+  let achados=indiceConsulta.filter(i=>(filtroConsulta==='tudo'||i.tipo===filtroConsulta)
+    &&palavras.every(p=>semAcento(i.titulo+' '+i.detalhe).includes(p)));
+  achados.sort((a,b)=>(a.preco??1e12)-(b.preco??1e12));
+  const total=achados.length;
+  const rotulo={mercados:'🛒 mercado',lojas:'🏬 loja',encartes:'📄 encarte',historico:'📈 histórico'};
+  $('#resultado-consulta').innerHTML=
+    `<p class="nota" style="margin:10px 0 4px">${total} ${total===1?'resultado':'resultados'}${termo?' para “'+esc($('#busca-geral').value.trim())+'”':' — tudo que está à venda e guardado, do menor preço para o maior'}${total>40?' · mostrando os 40 primeiros':''}</p>`+
+    (total?achados.slice(0,40).map(i=>`
+     <div class="linha-var"><div style="font-size:24px">${esc(i.icone)}</div>
+      <div class="info"><b>${esc(i.titulo)}</b><small>${rotulo[i.tipo]} · ${esc(i.detalhe)}${i.link?` · <a href="${esc(i.link)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+      ${i.preco?`<div style="text-align:right;flex:none">${i.de?`<small style="color:var(--suave);text-decoration:line-through;display:block">${dinheiro(i.de)}</small>`:''}<b style="font-size:18px">${dinheiro(i.preco)}</b></div>`:''}
+     </div>`).join('')
+     :'<p class="nota">Nada encontrado com esse nome ainda. Tenta outra palavra — sem fonte, produto não entra.</p>');
+}
+$('#busca-geral').addEventListener('input',renderConsulta);
+$('#btn-busca-geral').addEventListener('click',renderConsulta);
+document.querySelectorAll('#chips-consulta .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('#chips-consulta .chip').forEach(x=>x.classList.remove('ativo'));
+  c.classList.add('ativo');filtroConsulta=c.dataset.consulta;renderConsulta();
+}));
 
 async function carregarHistoricoLojas(){
   try{
     const d=await fetch('encartes-mercados/historico-lojas.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+    historicoLojas=d;renderEvolucao();
     $('#hl-encartes').textContent=(d.encartes||[]).length;
     $('#hl-promos').textContent=(d.promocoes||[]).length;
     $('#hl-precos').textContent=(d.produtos||[]).length;
@@ -390,7 +561,7 @@ async function carregarHistoricoLojas(){
     $('#hl-nota').textContent='⚙️ '+(d.nota||'')+' Última rodada do script: '+new Date(d.atualizado_em).toLocaleDateString('pt-BR')+'.';
   }catch(e){$('#hl-lista').innerHTML='<p class="nota">Não consegui carregar o histórico agora.</p>'}
 }
-carregarLojas();carregarHistoricoLojas();
+Promise.all([carregarLojas(),carregarHistoricoLojas()]).then(montarIndiceConsulta);
 </script>
 </body>
 </html>
