@@ -546,6 +546,13 @@ a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Os JSONs mudam varias vezes no mesmo dia (ex.: copia manual de encarte a tarde).
+   Cache so por dia prendia o celular na versao da manha e o encarte novo nao aparecia.
+   Por isso: o ?v= da pagina entra no JSON e o navegador revalida (no-cache = confere
+   no servidor; se nao mudou, volta 304 e reaproveita). Imagens seguem em cache normal. */
+const versaoPagina=new URLSearchParams(location.search).get('v')||'';
+const urlJson=u=>u+'?v='+encodeURIComponent(versaoPagina||new Date().toISOString().slice(0,13).replace(/[-T]/g,''));
+const semCache={cache:'no-cache'};
 let lojas=[],catLoja='todas';
 const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
@@ -556,7 +563,7 @@ const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.len
 /* pagina separada de cada loja para folhear os encartes dela */
 const linkFolhear=(nome,encarte,pagina)=>'encartes-mercado.html?'+new URLSearchParams(
   Object.assign({tipo:'loja'},{mercado:nome},encarte?{encarte}:{},
-    pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219folhear'})).toString();
+    pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219maxireal2'})).toString();
 /* rótulo do encarte salvo: futuro é "começa DD/MM", nunca "já passou".
    Só infere a data quando a validade está no formato dd/mm/aaaa a dd/mm/aaaa
    (validade de loja em texto livre não é adivinhada). */
@@ -588,7 +595,7 @@ function renderSalvos(tipo){
   if(nota)nota.textContent='🤖⚙️ Um script baixa os encartes todo dia (GitHub Actions, sem depender da Muse), confere cada arquivo e guarda aqui. Fonte original de cada um fica registrada no índice arquivos.json.';
 }
 async function carregarSalvos(tipo){
-  try{arquivosSalvos=await fetch('encartes-mercados/arquivos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  try{arquivosSalvos=await fetch(urlJson('encartes-mercados/arquivos.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){arquivosSalvos={encartes:[]}}
   renderSalvos(tipo);
 }
@@ -641,7 +648,7 @@ function renderLojas(){
 }
 async function carregarLojas(){
   try{
-    const d=await fetch('encartes-mercados/lojas-comercios.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()});
+    const d=await fetch(urlJson('encartes-mercados/lojas-comercios.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()});
     lojas=d.lojas||[];
     $('#n-lojas').textContent=lojas.length;
     $('#n-vigentes').textContent=lojas.filter(l=>l.vigente).length;
@@ -753,7 +760,7 @@ $('#seletor-evolucao').addEventListener('change',e=>{if(seriesLojas[e.target.val
 let indiceConsulta=[],filtroConsulta='tudo';
 const semAcento=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 async function montarIndiceConsulta(){
-  const buscar=u=>fetch(u+'?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.ok?r.json():null).catch(()=>null);
+  const buscar=u=>fetch(urlJson(u),semCache).then(r=>r.ok?r.json():null).catch(()=>null);
   const[dados,histMercados]=await Promise.all([buscar('encartes-mercados/dados.json'),buscar('encartes-mercados/historico.json')]);
   const itens=[];
   (dados?.produtos||[]).forEach(p=>itens.push({tipo:'mercados',icone:'🛒',titulo:p.produto,detalhe:p.mercado+' · '+(p.encarte||'preço publicado')+' · '+(p.validade||''),preco:p.preco,link:p.fonte}));
@@ -800,7 +807,7 @@ document.querySelectorAll('#chips-consulta .chip').forEach(c=>c.addEventListener
 
 async function carregarHistoricoLojas(){
   try{
-    const d=await fetch('encartes-mercados/historico-lojas.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()});
+    const d=await fetch(urlJson('encartes-mercados/historico-lojas.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()});
     historicoLojas=d;renderEvolucao();
     $('#hl-encartes').textContent=(d.encartes||[]).length;
     $('#hl-promos').textContent=(d.promocoes||[]).length;
@@ -823,7 +830,7 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=v=>(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const dataBR=d=>{const[a,m,dd]=String(d).split('-');return dd?dd+'/'+m+'/'+a:d};
 try{
- const h=await fetch('encartes-mercados/historico-lojas.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.json());
+ const h=await fetch(urlJson('encartes-mercados/historico-lojas.json'),semCache).then(r=>r.json());
  const ev=h.evolucao||[],prods=h.produtos||[];
  $('pn-l-produtos').textContent=ev.length;
  $('pn-l-produtos-sub').textContent='em '+new Set(ev.map(e=>e.loja)).size+' lojas acompanhadas';
@@ -889,7 +896,7 @@ try{
     if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
     var d=parseData(p.validade);return !!(d&&d<hoje());
   }
-  function buscar(u){return fetch(u+'?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  function buscar(u){return fetch(urlJson(u),semCache).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
   function carregar(){
     if(indice)return Promise.resolve(indice);
     if(carregando)return carregando;
