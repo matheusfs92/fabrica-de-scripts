@@ -88,7 +88,7 @@ Limite honesto: encarte do Macromix é imagem no Issuu; o preço de
 dentro da imagem não vira número automático (entra capa + link).
 Nunca inventa preço: só o que a fonte publica.
 """
-import hashlib, html as html_lib, ipaddress, json, re, socket, sys, unicodedata
+import hashlib, html as html_lib, ipaddress, json, os, re, shutil, socket, subprocess, sys, tempfile, unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -1231,6 +1231,125 @@ def salvar_arquivo(url, pasta_rel, nome_base, ja_salvos):
     return registro
 
 
+def salvar_bytes(corpo, pasta_rel, nome_base, url_original, ja_salvos=None):
+    """Guarda bytes de imagem/PDF já baixados/capturados (print da
+    fonte oficial) em arquivos/<pasta_rel>/, com sha256 e miniatura.
+    Mesmo conteúdo não duplica; nome leva o começo do sha256."""
+    ext = tipo_real(corpo)
+    if not ext or len(corpo) < 2000:
+        return None
+    sha = hashlib.sha256(corpo).hexdigest()
+    destino = PASTA_ARQUIVOS / pasta_rel
+    destino.mkdir(parents=True, exist_ok=True)
+    nome = f"{nome_base}-{sha[:8]}.{ext}"
+    caminho = destino / nome
+    if not caminho.exists():
+        caminho.write_bytes(corpo)
+    registro = {"arquivo": f"encartes-mercados/arquivos/{pasta_rel}/{nome}",
+                "tipo": ext, "bytes": len(corpo), "sha256": sha,
+                "url_original": url_original, "url_final": url_original,
+                "baixado_em": datetime.now(timezone.utc).isoformat(),
+                "print_fonte_oficial": True}
+    gerar_miniatura(registro)
+    if ja_salvos is not None:
+        ja_salvos[url_original] = registro
+    return registro
+
+
+def tirar_print(url):
+    """Print (screenshot) limpo da página oficial da oferta, para loja
+    sem encarte baixável — pedido do Matheus (19/12/2026): 'Quero
+    local. Tira print então se não tiver encartes'. Usa o Chrome/
+    Chromium headless quando existe (GitHub Actions tem Chrome);
+    sem navegador ou com a fonte bloqueando, devolve None e o
+    encarte fica 'não deu para guardar ainda', sem inventar imagem
+    e sem botão para site externo com propaganda."""
+    if not url or not url_publica_https(url):
+        return None
+    chrome = (os.environ.get("CHROME_BIN")
+              or shutil.which("google-chrome")
+              or shutil.which("google-chrome-stable")
+              or shutil.which("chromium")
+              or shutil.which("chromium-browser")
+              or shutil.which("chrome-headless-shell"))
+    if not chrome:
+        # navegador baixado pelo puppeteer/playwright, se houver
+        for base in (Path.home() / ".cache" / "pptr",
+                     Path.home() / ".cache" / "ms-playwright"):
+            achados = sorted(base.glob("**/chrome-headless-shell")) + \
+                sorted(base.glob("**/headless_shell")) + \
+                sorted(base.glob("**/chrome"))
+            achados = [a for a in achados if a.is_file() and os.access(a, os.X_OK)]
+            if achados:
+                chrome = str(achados[-1]); break
+    if not chrome:
+        return None
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            destino = Path(tmp) / "print.png"
+            subprocess.run(
+                [chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                 "--hide-scrollbars", "--window-size=900,1400",
+                 "--virtual-time-budget=20000",
+                 f"--screenshot={destino}", url],
+                timeout=90, capture_output=True)
+            if destino.exists() and destino.stat().st_size > 2000:
+                return destino.read_bytes()
+    except Exception:
+        return None
+    return None
+
+
+def imagens_da_loja(loja):
+    """Imagens para guardar DENTRO do site, com rótulo de cada uma:
+    post oficial do encarte (carrossel completo, pagina-NN), post
+    extra (print-01, ex.: feira da loja) e imagens da página do
+    encarte (capa/arquivo-NN). Agregador (PortaFolhetos e afins)
+    só serve para baixar a capa — a visualização nunca volta para
+    lá, porque lá tem propaganda de terceiro que o Matheus não
+    autorizou. Sem imagem nenhuma e tipo 'print': tenta o print da
+    página oficial. Devolve ([(url, rotulo)], print_bytes_ou_None)."""
+    pares = []
+    post = loja.get("copia_post_url", "")
+    if post:
+        imgs = (imagens_post_instagram(post) if "instagram.com" in post
+                else imagens_post_facebook(post) if "facebook.com" in post
+                else [])
+        if loja.get("tipo_copia") == "print":
+            pares += [(u, f"print-{n:02d}") for n, u in enumerate(imgs, 1)]
+        else:
+            pares += [(u, f"pagina-{n:02d}") for n, u in enumerate(imgs, 1)]
+    extra = loja.get("copia_extra_url", "")
+    if extra:
+        imgs = (imagens_post_instagram(extra) if "instagram.com" in extra
+                else imagens_post_facebook(extra) if "facebook.com" in extra
+                else [])
+        pares += [(u, f"print-{n:02d}") for n, u in enumerate(imgs, 1)]
+    if not pares:
+        imgs = imagens_da_pagina(loja.get("link", ""))
+        if not imgs and loja.get("fonte_oficial") != loja.get("link"):
+            imgs = imagens_da_pagina(loja.get("fonte_oficial", ""))
+        if loja.get("tipo_copia") == "print":
+            pares = [(u, f"arquivo-{n:02d}") for n, u in enumerate(imgs, 1)]
+        elif imgs:
+            pares = [(imgs[0], "capa")] + [
+                (u, f"arquivo-{n:02d}") for n, u in enumerate(imgs[1:], 2)]
+    elif loja.get("copia_extra_url") and not any(
+            r == "capa" for _, r in pares):
+        # capa do folheto (agregador só entrega a capa ao robô) entra
+        # como 'capa', sem duplicar as páginas do post oficial
+        imgs = imagens_da_pagina(loja.get("link", ""))
+        if imgs:
+            pares.append((imgs[0], "capa"))
+    vistos, unicos = set(), []
+    for u, r in pares:
+        if u not in vistos:
+            vistos.add(u); unicos.append((u, r))
+    print_bytes = None
+    if not unicos and loja.get("tipo_copia") == "print":
+        print_bytes = tirar_print(loja.get("print_url") or loja.get("link", ""))
+    return unicos[:20], print_bytes
+
 def gerar_miniatura(registro):
     """Miniatura leve (480px, JPEG) ao lado do original, para a página
     carregar rápido no celular: o cartão mostra a miniatura e só o
@@ -1328,8 +1447,13 @@ def arquivar_arquivos(saida):
         for a in e.get("arquivos", []):
             ja_salvos[a["url_original"]] = a
 
-    def registrar(id_encarte, dados, urls, rotulos):
+    def registrar(id_encarte, dados, urls, rotulos, print_bytes=None):
         arquivos, falhas = [], 0
+        if print_bytes:
+            reg = salvar_bytes(print_bytes, id_encarte, "print-01",
+                               dados.get("fonte_url", ""), ja_salvos)
+            if reg:
+                arquivos.append(reg)
         for url, rotulo in zip(urls, rotulos):
             reg = salvar_arquivo(url, id_encarte, rotulo, ja_salvos)
             if reg:
@@ -1363,8 +1487,19 @@ def arquivar_arquivos(saida):
             nome = a["arquivo"].rsplit("/", 1)[-1]
             return nome.rsplit("-", 1)[0]
         rotulos_novos = {rotulo(a) for a in arquivos}
+        def manter_antigo(a):
+            if rotulo(a) in rotulos_novos:
+                return False
+            # migração: capa solta antiga (arquivo-01) sai quando o
+            # carrossel completo (pagina-01...) ou a capa nova entra,
+            # para a mesma página não aparecer duas vezes no folheador
+            if rotulo(a).startswith("arquivo-") and any(
+                    r.startswith("pagina-") or r == "capa"
+                    for r in rotulos_novos):
+                return False
+            return True
         juntos = {a["sha256"]: a for a in antigo.get("arquivos", [])
-                  if rotulo(a) not in rotulos_novos}
+                  if manter_antigo(a)}
         for a in arquivos:
             juntos[a["sha256"]] = a
         entrada = {**antigo, **dados, "id": id_encarte,
@@ -1372,8 +1507,19 @@ def arquivar_arquivos(saida):
                                       key=lambda a: a["arquivo"]),
                    "total_bytes": sum(a["bytes"] for a in juntos.values()),
                    "conferido_em": datetime.now(timezone.utc).isoformat()}
-        entrada["status"] = ("salvo neste site" if entrada["arquivos"]
-                             else "não deu para baixar — só o link da fonte")
+        tipo_copia = entrada.get("tipo_copia") or "encarte"
+        entrada["tipo_copia"] = tipo_copia
+        entrada["rotulo_copia"] = (
+            "print da fonte oficial" if tipo_copia == "print"
+            else "encarte copiado")
+        if entrada["arquivos"]:
+            entrada["capturado_em"] = min(
+                a.get("baixado_em", "") for a in entrada["arquivos"])
+        entrada["status"] = (
+            ("print da fonte oficial salvo neste site"
+             if tipo_copia == "print" else "salvo neste site")
+            if entrada["arquivos"]
+            else "não deu para guardar ainda — script tenta de novo todo dia")
         por_id[id_encarte] = entrada
         return len(arquivos)
 
@@ -1409,16 +1555,20 @@ def arquivar_arquivos(saida):
     except Exception:
         lojas = {"lojas": []}
     for loja in lojas.get("lojas", []):
-        id_encarte = slug(f"{loja.get('nome','loja')}-{loja.get('encarte','')}")
-        urls = imagens_da_pagina(loja.get("link", ""))
-        if not urls and loja.get("fonte_oficial") != loja.get("link"):
-            urls = imagens_da_pagina(loja.get("fonte_oficial", ""))
-        rotulos = [f"arquivo-{n:02d}" for n in range(1, len(urls) + 1)]
+        id_encarte = loja.get("encarte_id") or slug(
+            f"{loja.get('nome','loja')}-{loja.get('encarte','')}")
+        pares, print_bytes = imagens_da_loja(loja)
+        urls = [u for u, _ in pares]
+        rotulos = [r for _, r in pares]
         novos += registrar(id_encarte, {
             "tipo": "loja", "nome": loja.get("nome", ""),
             "titulo": loja.get("encarte", ""), "validade": loja.get("validade", ""),
             "vigente": bool(loja.get("vigente")),
-            "fonte_url": loja.get("link", "")}, urls, rotulos)
+            "tipo_copia": loja.get("tipo_copia") or "encarte",
+            # fonte externa só como referência de auditoria nos dados;
+            # a página nunca usa isto como destino do botão de ver
+            "fonte_url": loja.get("copia_post_url") or loja.get("link", "")},
+            urls, rotulos, print_bytes=print_bytes)
 
     for e in por_id.values():
         for a in e.get("arquivos", []):
