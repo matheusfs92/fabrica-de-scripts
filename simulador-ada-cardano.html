@@ -73,6 +73,29 @@ canvas{height:auto;aspect-ratio:1100/340}
 .lucroDeOnde .mini b{font-size:20px}
 .lucroAviso{color:#fde68a;line-height:1.55;margin:12px 0 0}
 @media(max-width:700px){.lucroFluxo{grid-template-columns:1fr}.lucroSeta{transform:rotate(90deg);font-size:22px}.lucroDeOnde{grid-template-columns:1fr}}
+/* Todos os ganhos da estratégia na página principal (19/12/2026) */
+.ganhosPrincipal{border-color:#14532d;background:linear-gradient(180deg,#052e1b55,#0b1626 42%);margin-bottom:16px}
+.ganhosPrincipal h3{font-size:clamp(21px,4vw,28px)}
+.ganhosResumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.ganhoCard{background:#071426;border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}
+.ganhoCard.destaque{border-color:#22c55e88;background:linear-gradient(180deg,#052e1b,#071426)}
+.ganhoCard small{color:var(--mut);display:block;font-weight:850;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.ganhoCard b{display:block;font-size:clamp(20px,3.4vw,28px);margin:4px 0;color:#4ade80;overflow-wrap:anywhere}
+.ganhoCard span{color:var(--mut);font-size:13px;line-height:1.45;display:block}
+.ganhosTabelaWrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:10px;-webkit-overflow-scrolling:touch}
+.ganhosTabela{min-width:1040px;background:#071426}
+.ganhosTabela th{position:sticky;top:0;background:#0e1d33;color:#cbd5e1;font-size:12px;text-transform:uppercase;letter-spacing:.03em;z-index:1}
+.ganhosTabela td{vertical-align:top}
+.ganhosTabela td small{display:block;color:var(--mut);margin-top:3px;line-height:1.35}
+.ganhosTabela tr.hoje td{background:#0e1d33}
+.ganhosTabela tr.final td{background:#052e1b88}
+.ganhosTabela .lucroCelula{font-size:17px;font-weight:950;color:#4ade80;white-space:nowrap}
+.proporcao{display:flex;height:9px;min-width:110px;border-radius:999px;overflow:hidden;background:#12263f;margin-top:6px}
+.proporcao i{display:block;height:100%}
+.protecaoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media(max-width:900px){.ganhosResumo{grid-template-columns:repeat(2,1fr)}.protecaoGrid{grid-template-columns:1fr}}
+@media(max-width:520px){.ganhosResumo{grid-template-columns:1fr}.ganhoCard b{font-size:25px}}
+
 @media(max-width:600px){
  .tabs{display:none}
  .topin{gap:9px;padding:9px 0}.logo{width:36px;height:36px;font-size:21px;flex:0 0 auto}
@@ -122,6 +145,13 @@ canvas{height:auto;aspect-ratio:1100/340}
 </nav>
 
 <section class="page on" id="page-painel">
+
+<div class="card ganhosPrincipal" id="ganhos-estrategia-principal">
+<h3>💰 Todos os ganhos possíveis seguindo esta estratégia</h3>
+<p class="hint">Sem colocar dinheiro novo: tirar <b>10% da posição a cada alta de 2%</b> e guardar em reais. Abaixo está o caminho completo, retirada por retirada, com o lucro de cada uma, o lucro já travado, o lucro que continua na ADA, a reserva, as taxas e a comparação com não tirar nada.</p>
+<div id="ganhosPrincipal" aria-live="polite"><p style="color:var(--mut)">Calculando com o saldo e o preço atuais…</p></div>
+<div class="btns"><button type="button" onclick="ir('carteira')">🍕 Ver a pizza e mexer ciclo a ciclo</button></div>
+</div>
 <div class="card"><h3>Gráfico de preço — ADA/BRL</h3><p class="hint" id="graficoHint">Toque ou passe o dedo/mouse no gráfico para ver o valor. Tentando buscar histórico real de 30 dias…</p>
 <canvas id="graficoPreco" width="1100" height="340"></canvas>
 <div class="legend"><span><i class="dot" style="background:#22d3ee"></i>Preço ADA/BRL</span><span id="graficoInfo"></span></div></div>
@@ -613,6 +643,52 @@ function desenharPizza(n){
   +'<p class="lucroAviso">⚠️ Este lucro é <b>comparado com o valor de hoje</b> nesta simulação de alta. Não é o lucro desde que compraste: para esse, preenche “Preço médio que pagou por ADA” acima. E é só simulação — nada foi vendido e o preço pode cair em vez de subir.</p>';
  }
 }
+
+function desenharGanhosPrincipal(){
+ const el=$('ganhosPrincipal');if(!el||!pizzaDados)return;
+ const d=pizzaDados,estados=Array.from({length:11},(_,n)=>estadoPizza(n));
+ const hoje=estados[0],e1=estados[1],e5=estados[5],e10=estados[10];
+ const card=(titulo,e,destaque)=>'<div class="ganhoCard'+(destaque?' destaque':'')+'"><small>'+titulo+'</small><b>'+brlSinal(e.lucro)+'</b><span>Lucro total ('+pctSinal(e.lucroPct)+')<br>Total: <strong>'+brl(e.total)+'</strong><br>🟢 Travado: '+brlSinal(e.lucroTravado)+' · 🩵 Na ADA: '+brlSinal(e.lucroAda)+'<br>🏦 Reserva: '+brl(e.reserva)+' · ADA restante: '+num(e.ada)+'</span></div>';
+ const linhas=estados.map(e=>{
+  const passo=e.passos[e.passos.length-1],dif=e.total-e.hold;
+  return '<tr class="'+(e.n===0?'hoje':e.n===10?'final':'')+'">'
+   +'<td><b>'+(e.n===0?'Hoje':'Retirada '+e.n)+'</b><small>'+(e.n===0?'começo, sem tirar nada':'preço sobe '+pctSinal(e.altaPct)+' desde hoje')+'</small></td>'
+   +'<td><b>'+brl(e.preco)+'</b><small>por ADA</small></td>'
+   +'<td>'+(passo?'<b>'+num(passo.vender)+' ADA</b><small>entraram '+brl(passo.entrou)+' na reserva</small>':'—<small>nenhuma venda simulada</small>')+'</td>'
+   +'<td class="lucroCelula">'+(passo?brlSinal(passo.lucroPasso):brlSinal(0))+'<small>lucro só desta retirada</small></td>'
+   +'<td><b class="pos">'+brlSinal(e.lucroTravado)+'</b><small>já em reais, não cai com o preço</small></td>'
+   +'<td><b class="pos">'+brlSinal(e.lucroAda)+'</b><small>ainda dentro da ADA; pode sumir se cair</small></td>'
+   +'<td class="lucroCelula">'+brlSinal(e.lucro)+'<small>'+pctSinal(e.lucroPct)+' sobre hoje</small></td>'
+   +'<td><b>'+brl(e.total)+'</b><small>'+brl(e.valorAda)+' em ADA + '+brl(e.reserva)+' em reserva</small><span class="proporcao" aria-label="'+num(e.pctAda,1)+'% em ADA e '+num(e.pctReserva,1)+'% em reserva"><i style="width:'+e.pctAda+'%;background:#22d3ee"></i><i style="width:'+e.pctReserva+'%;background:#22c55e"></i></span><small>🩵 '+num(e.pctAda,1)+'% ADA · 🟢 '+num(e.pctReserva,1)+'% reserva</small></td>'
+   +'<td><b>'+num(e.ada)+' ADA</b><small>'+num(d.qtd?e.ada/d.qtd*100:0,1)+'% das ADA de hoje</small></td>'
+   +'<td><b class="'+(dif>=0?'pos':'neg')+'">'+brlSinal(dif)+'</b><small>contra não tirar nada ('+brl(e.hold)+')</small></td>'
+   +'<td>'+brl(e.taxas)+'<small>taxas acumuladas</small></td></tr>';
+ }).join('');
+ const protecao=[1,5,10].map(n=>{
+  const e=estados[n];
+  const cenarios=[30,50,80].map(queda=>{
+   const totalDepois=e.reserva+e.valorAda*(1-queda/100);
+   const holdDepois=e.hold*(1-queda/100);
+   return 'Se depois cair <b>'+queda+'%</b>: ficas com <b>'+brl(totalDepois)+'</b> ('+brlSinal(totalDepois-hoje.hoje)+' vs hoje), ou <b class="pos">'+brlSinal(totalDepois-holdDepois)+'</b> a mais que não tirar nada.';
+  }).join('<br>');
+  return '<div class="mini"><small>Proteção após '+n+' retirada(s)</small><b>'+brl(e.reserva)+' já em reais</b><p style="color:var(--mut);line-height:1.55;margin:7px 0 0">'+cenarios+'</p></div>';
+ }).join('');
+ el.innerHTML=
+  '<p style="line-height:1.55;margin:8px 0 0">'+(d.exemplo?'⚠️ <b>Exemplo com 1.000 ADA</b> — consulta teu endereço ou informa tua quantidade na Carteira para usar teu saldo real.':'✅ <b>Com tua carteira de '+num(d.qtd,6)+' ADA</b>, sem aporte novo.')+' Hoje: <b>'+num(d.qtd,6)+' ADA × '+brl(d.preco)+' = '+brl(hoje.hoje)+'</b>. Regra usada: tirar <b>'+num(d.tirar,0)+'%</b> a cada <b>+'+num(d.ganho,1)+'%</b>, taxa de <b>'+num(d.taxa,1)+'%</b> por retirada.</p>'
+  +'<div class="ganhosResumo">'
+  +'<div class="ganhoCard"><small>Hoje</small><b style="color:var(--txt)">'+brl(hoje.hoje)+'</b><span>'+num(d.qtd,6)+' ADA<br>Lucro nesta simulação: '+brlSinal(0)+'<br>Reserva: '+brl(0)+'</span></div>'
+  +card('Depois de 1 retirada',e1,false)
+  +card('Depois de 5 retiradas',e5,false)
+  +card('Depois de 10 retiradas',e10,true)
+  +'</div>'
+  +'<h4 style="margin:16px 0 4px">📋 Ganho em cada retirada, do começo ao fim</h4>'
+  +'<p class="hint">No celular, arrasta a tabela para o lado para ver todas as colunas. A reserva <b>não é tudo lucro</b>: ela mistura teu dinheiro que saiu da ADA com o lucro travado.</p>'
+  +'<div class="ganhosTabelaWrap"><table class="ganhosTabela"><thead><tr><th>Etapa</th><th>Preço</th><th>Retirada</th><th>Lucro da retirada</th><th>Lucro travado total</th><th>Lucro ainda na ADA</th><th>Lucro total</th><th>Total e divisão</th><th>ADA restante</th><th>Vs não tirar</th><th>Taxas</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'
+  +'<h4 style="margin:18px 0 4px">🛡️ E se, depois de ganhar, o preço cair?</h4>'
+  +'<p class="hint">É aqui que a estratégia pode valer a pena: a reserva já saiu da ADA. Em alta contínua ela rende menos que não tirar; numa queda forte depois, ela protege parte do dinheiro.</p>'
+  +'<div class="protecaoGrid">'+protecao+'</div>'
+  +'<p class="lucroAviso">⚠️ Estes são ganhos <b>possíveis neste caminho simulado de alta</b>, comparados com o valor de hoje — não são promessa nem lucro desde a compra. Se a ADA cair em vez de subir, nenhuma retirada dispara e o saldo cai junto. Nada é vendido automaticamente aqui; cada retirada real pode ter taxa, imposto e declaração.</p>';
+}
 function selecionarFatia(f){pizzaFatia=(pizzaFatia===f)?null:f;desenharPizza();}
 function pizzaClique(ev){
  if(!pizzaDados)return;const c=$('pizzaReb'),r=c.getBoundingClientRect();
@@ -633,6 +709,7 @@ function desenharRebalanceamento(adaQtd){
  const precos=precosDiarios(),r=testarRebalanceamento(qtd,precos,ganho,tirar,taxa);
  const dif=r.total-r.hold;
  pizzaDados={qtd,preco:precoAtual(),ganho,tirar,taxa,exemplo};
+ desenharGanhosPrincipal();
  const ciclos=[1,5,10].map(n=>{
   let ada=qtd,reserva=0,preco=precoAtual(),taxas=0;
   for(let i=0;i<n;i++){preco*=1+ganho/100;const vender=ada*tirar/100,bruto=vender*preco,t=bruto*taxa/100;ada-=vender;reserva+=bruto-t;taxas+=t;}
