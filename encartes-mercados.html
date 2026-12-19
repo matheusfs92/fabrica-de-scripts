@@ -699,8 +699,8 @@ function estadoSalvo(e){
 async function carregar(){
   try{
     const [dados,conferidos]=await Promise.all([
-      fetch('encartes-mercados/dados.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}),
-      fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]}))]);
+      fetch('encartes-mercados/dados.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()}),
+      fetch('encartes-mercados/precos-conferidos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.json()).catch(()=>({produtos:[]}))]);
     produtos=[...(dados.produtos||[]),...(conferidos.produtos||[])];
     const limiteSemana=new Date();limiteSemana.setHours(0,0,0,0);limiteSemana.setDate(limiteSemana.getDate()-14);
     const encartes=[...(dados.encartes||[])].filter(e=>{
@@ -714,7 +714,7 @@ async function carregar(){
       const salvo=salvoPorTitulo(e.titulo);
       const capaLocal=salvo&&salvo.arquivos.find(a=>a.tipo!=='pdf');
       return `<a class="encarte" href="${esc(salvo?linkFolhear(salvo.nome,salvo.id||salvo.titulo):linkFolhear(e.mercado))}">
-       <div class="capa">${(capaLocal||e.capa)?`<img src="${esc(capaLocal?capaLocal.arquivo:e.capa)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy">`:''}
+       <div class="capa">${(capaLocal||e.capa)?`<img src="${esc(capaLocal?(capaLocal.miniatura||capaLocal.arquivo):e.capa)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async">`:''}
        <span class="estado ${classe}">${rotulo}</span></div>
        <div class="corpo"><h3>${esc(e.titulo)}</h3>
        <div class="validade">${esc(e.mercado)}<br>🗓️ ${e.inicio?esc(e.inicio)+' a '+esc(e.fim):'validade não publicada — conferir na loja'}</div>
@@ -752,7 +752,7 @@ function renderMercados(){
     const nVig=dele.filter(e=>estadoSalvo(e).includes('vigente')).length;
     const nPag=dele.reduce((s,e)=>s+e.arquivos.length,0);
     return `<a class="mercado-card" href="${esc(linkFolhear(n))}">
-     ${capa?`<img src="${esc(capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy">`:''}
+     ${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy" decoding="async">`:''}
      <div class="corpo"><h3>${esc(n)}</h3>
      <div class="meta">${dele.length} encarte(s) · ${nVig} vigente(s) · ${nPag} página(s) salvas</div>
      <span class="folhear">📖 Abrir a página dele →</span></div></a>`}).join('')
@@ -765,7 +765,7 @@ function renderSalvos(tipo){
     const capa=e.arquivos.find(a=>a.tipo!=='pdf');
     const mb=(e.total_bytes/1048576).toFixed(1).replace('.',',');
     return `<article class="salvo">
-     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}"><img src="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy"></a>`:''}
+     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
      <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
      <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
@@ -780,7 +780,7 @@ function renderSalvos(tipo){
   if(nota)nota.textContent='🤖⚙️ Um script baixa os encartes todo dia (GitHub Actions, sem depender da Muse), confere cada arquivo e guarda aqui. Fonte original de cada um fica registrada no índice arquivos.json.';
 }
 async function carregarSalvos(tipo){
-  try{arquivosSalvos=await fetch('encartes-mercados/arquivos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  try{arquivosSalvos=await fetch('encartes-mercados/arquivos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){arquivosSalvos={encartes:[]}}
   renderSalvos(tipo);
   if(tipo==='mercado')renderMercados();
@@ -954,7 +954,7 @@ function renderHistorico(){
     .sort((a,b)=>b.fim.split('/').reverse().join('').localeCompare(a.fim.split('/').reverse().join('')));
   $('#encartes-passados').innerHTML=passados.length?passados.map(e=>`
     <a class="encarte-passado" href="${esc(e.link)}" target="_blank" rel="noopener">
-     ${e.capa?`<img src="${esc(e.capa)}" alt="Capa: ${esc(e.titulo)}" loading="lazy">`:''}
+     ${e.capa?`<img src="${esc(e.capa)}" alt="Capa: ${esc(e.titulo)}" loading="lazy" decoding="async">`:''}
      <span><b>${esc(e.titulo)}</b><small>${esc(e.mercado)} · 🗓️ ${esc(e.inicio)} a ${esc(e.fim)} · vencido, guardado para comparar</small></span>
      <span style="margin-left:auto;font-weight:900">→</span></a>`).join('')
     :'<div class="vazio">Nenhum encarte vencido guardado ainda.</div>';
@@ -962,7 +962,7 @@ function renderHistorico(){
 $('#seletor-hist').addEventListener('change',e=>{
   const series=seriesHistorico();if(series[e.target.value])desenharGrafico(series[e.target.value])});
 async function carregarHistorico(){
-  try{historico=await fetch('encartes-mercados/historico.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  try{historico=await fetch('encartes-mercados/historico.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){historico={precos:[],encartes:[]}}
   renderHistorico();
 }
@@ -1155,8 +1155,8 @@ const pct=v=>(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:1,maxi
 const dataBR=d=>{const[a,m,dd]=String(d).split('-');return dd?dd+'/'+m+'/'+a:d};
 try{
  const [conf,hist]=await Promise.all([
-  fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]})),
-  fetch('encartes-mercados/historico.json?v='+Date.now()).then(r=>r.json()).catch(()=>({precos:[]}))]);
+  fetch('encartes-mercados/precos-conferidos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.json()).catch(()=>({produtos:[]})),
+  fetch('encartes-mercados/historico.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.json()).catch(()=>({precos:[]}))]);
  /* carrinho: último preço de cada produto+mercado coletado nos
     últimos 45 dias — preço de 2024/encarte velho NÃO entra */
  const limite=new Date();limite.setDate(limite.getDate()-45);
@@ -1233,7 +1233,7 @@ try{
     if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
     var d=parseData(p.validade);return !!(d&&d<hoje());
   }
-  function buscar(u){return fetch(u+'?v='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  function buscar(u){return fetch(u+'?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
   function carregar(){
     if(indice)return Promise.resolve(indice);
     if(carregando)return carregando;

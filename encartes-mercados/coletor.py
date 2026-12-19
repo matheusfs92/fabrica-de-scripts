@@ -1100,7 +1100,7 @@ def salvar_arquivo(url, pasta_rel, nome_base, ja_salvos):
     (não baixa de novo). Nome leva o começo do sha256: conteúdo
     diferente nunca sobrescreve o guardado."""
     if url in ja_salvos and (AQUI.parent / ja_salvos[url]["arquivo"]).exists():
-        return ja_salvos[url]
+        return gerar_miniatura(ja_salvos[url])
     baixado = baixar_seguro(url)
     if not baixado:
         return None
@@ -1119,7 +1119,35 @@ def salvar_arquivo(url, pasta_rel, nome_base, ja_salvos):
                 "tipo": ext, "bytes": len(corpo), "sha256": sha,
                 "url_original": url, "url_final": url_final,
                 "baixado_em": datetime.now(timezone.utc).isoformat()}
+    gerar_miniatura(registro)
     ja_salvos[url] = registro
+    return registro
+
+
+def gerar_miniatura(registro):
+    """Miniatura leve (480px, JPEG) ao lado do original, para a página
+    carregar rápido no celular: o cartão mostra a miniatura e só o
+    folheador abre a imagem grande. Original e sha256 intactos.
+    Sem Pillow instalado, segue sem miniatura (página usa o original)."""
+    if registro.get("tipo") == "pdf" or registro.get("miniatura"):
+        return registro
+    origem = AQUI.parent / registro["arquivo"]
+    if not origem.exists():
+        return registro
+    destino = origem.with_name("mini-" + origem.stem + ".jpg")
+    try:
+        if not destino.exists():
+            from PIL import Image
+            with Image.open(origem) as im:
+                im = im.convert("RGB")
+                if im.width > 480:
+                    im = im.resize((480, round(im.height * 480 / im.width)),
+                                   Image.LANCZOS)
+                im.save(destino, "JPEG", quality=72, optimize=True)
+        registro["miniatura"] = str(destino.relative_to(AQUI.parent))
+        registro["miniatura_bytes"] = destino.stat().st_size
+    except Exception:
+        pass
     return registro
 
 
@@ -1271,6 +1299,9 @@ def arquivar_arquivos(saida):
             "vigente": bool(loja.get("vigente")),
             "fonte_url": loja.get("link", "")}, urls, rotulos)
 
+    for e in por_id.values():
+        for a in e.get("arquivos", []):
+            gerar_miniatura(a)
     indice["encartes"] = sorted(por_id.values(),
                                 key=lambda e: (e["tipo"], not e.get("vigente"),
                                                e["nome"], e["titulo"]))

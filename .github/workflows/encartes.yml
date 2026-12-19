@@ -18,7 +18,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Rodar o coletor (baixa e arquiva)
-        run: python3 encartes-mercados/coletor.py
+        run: |
+          pip install --quiet Pillow   # miniaturas leves p/ celular
+          python3 encartes-mercados/coletor.py
       - name: Guardar o histórico novo (só se mudou)
         run: |
           git config user.name "coletor-encartes"

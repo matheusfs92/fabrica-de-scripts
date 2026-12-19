@@ -113,7 +113,7 @@ function cartaoEncarte(e){
   const [classe,rotulo]=estadoDe(e);
   const capa=e.arquivos.find(a=>a.tipo!=='pdf');
   return `<a class="cartao" href="${esc(linkMercado(e.nome,e.id||e.titulo))}">
-    <div class="capa">${capa?`<img src="${esc(capa.arquivo)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy">`:''}
+    <div class="capa">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async">`:''}
     <span class="estado ${classe}">${rotulo}</span></div>
     <div class="corpo"><h3>${esc(e.titulo)}</h3>
     <div class="meta">🗓️ ${esc(e.validade||'validade não publicada')}<br>💾 ${e.arquivos.length} página(s) salvas neste site</div>
@@ -145,7 +145,7 @@ function folheador(e){
     </div>
     ${total>1?`<div class="miniaturas">${e.arquivos.map((a,i)=>a.tipo==='pdf'
       ?`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="PDF"><span style="display:grid;place-items:center;width:64px;height:82px;background:var(--cartao2);border-radius:9px;font-size:26px">📄</span><small>PDF</small></button>`
-      :`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="Página ${i+1}"><img src="${esc(a.arquivo)}" alt="" loading="lazy"><small>${i+1}</small></button>`).join('')}</div>`:''}`:''}
+      :`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="Página ${i+1}"><img src="${esc(a.miniatura||a.arquivo)}" alt="" loading="lazy" decoding="async"><small>${i+1}</small></button>`).join('')}</div>`:''}`:''}
   </article>`;
 }
 
@@ -183,7 +183,7 @@ function ligarFolheador(){
 
 async function carregar(){
   let arquivos={encartes:[]};
-  try{arquivos=await fetch('encartes-mercados/arquivos.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  try{arquivos=await fetch('encartes-mercados/arquivos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){$('#conteudo').innerHTML='<div class="vazio">Não consegui carregar os encartes agora. Tenta de novo em instantes.</div>';return}
   const doTipo=arquivos.encartes.filter(e=>e.tipo===tipo);
   const nomes=[...new Set(doTipo.map(e=>e.nome))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
@@ -199,7 +199,7 @@ async function carregar(){
       const capa=vigente.arquivos.find(a=>a.tipo!=='pdf');
       const nVig=lista.filter(e=>estadoDe(e)[0]==='').length;
       return `<a class="cartao" href="${esc(linkMercado(n))}">
-        <div class="capa">${capa?`<img src="${esc(capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy">`:''}</div>
+        <div class="capa">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy" decoding="async">`:''}</div>
         <div class="corpo"><h3>${esc(n)}</h3>
         <div class="meta">${lista.length} encarte(s) guardados · ${nVig} vigente(s)</div>
         <span class="folhear">📖 Abrir a página dele →</span></div></a>`}).join('')}</div>`
