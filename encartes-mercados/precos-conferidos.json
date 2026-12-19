@@ -693,6 +693,51 @@
    "preco": 28.99,
    "produto": "Carne moída (kg)",
    "validade": "14/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Super Oferta 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "preco": 24.99,
+   "produto": "Carne moída de 2ª (kg)",
+   "validade": "14/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 1,49)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "preco": 2.99,
+   "produto": "Cenoura (kg)",
+   "validade": "02/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 2,49)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "preco": 2.99,
+   "produto": "Laranja suco (kg)",
+   "validade": "02/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 3,99)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "preco": 4.99,
+   "produto": "Maçã Fuji (kg)",
+   "validade": "02/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 2,49)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "preco": 2.99,
+   "produto": "Chuchu (kg)",
+   "validade": "02/12/2026"
   }
  ]
 }
