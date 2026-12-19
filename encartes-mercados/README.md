@@ -26,3 +26,12 @@ Para adicionar: copia um item, troca produto, preço, mercado, validade e fonte.
   automáticos; o preço de dentro da imagem não vira número sozinho.
 - Preço de loja online pode diferir do preço da loja física.
 - Nunca inventar preço: sem fonte, não entra na tabela.
+
+## Lojas e comércios (busca IA + script)
+
+`lojas-comercios.json`: encartes de móveis/eletro, construção, farmácia
+e moda em São Leopoldo (Lebes, Quero-Quero, Colombo, Magalu, Renner,
+Tumelero, Panvel, São João, Agafarma). A busca da IA confere loja,
+endereço, encarte e validade em fonte real; o `coletor.py` confere a
+cada coleta se os links continuam vivos e avisa o que quebrou.
+Encarte de rede pode variar por loja — confirmar antes de ir.
