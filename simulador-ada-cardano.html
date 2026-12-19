@@ -16,7 +16,7 @@ a{color:#8ec5ff}.wrap{max-width:1180px;margin:auto;padding:0 16px}
 .kpi small{color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:800}.kpi b{display:block;font-size:22px;margin-top:5px}.kpi span{color:var(--mut);font-size:13px}
 .grid{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}.card h3{margin:0 0 4px;font-size:19px}.card .hint{color:var(--mut);font-size:13px;margin:0 0 8px}
 label{display:block;font-weight:750;margin:14px 0 6px;font-size:14px}label output{float:right;color:var(--cyan)}
-input[type=number],input[type=text],input[type=password],select{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a70;background:#071426;color:#fff;font-size:18px}
+input[type=number],input[type=text],input[type=password],input[type=date],input[type=file],select{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a70;background:#071426;color:#fff;font-size:18px}
 input[type=text]{font-size:14px;word-break:break-all}.addr{word-break:break-all;color:var(--mut);font-size:13px}.strategy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.strategy .mini b{font-size:17px}.strategy p{color:var(--mut);margin:6px 0 0;line-height:1.45}.status{border:1px solid var(--line);background:#071426;border-radius:14px;padding:13px;margin-top:14px;line-height:1.5}
 input[type=range]{width:100%;accent-color:var(--blue);height:34px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{border:0;border-radius:12px;padding:12px 15px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,#0033ad,#2f80ed);color:#fff}button.sec{background:#162b47}button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
@@ -121,6 +121,36 @@ footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 <div class="card" style="margin-top:16px"><h3>🔁 Teste de rebalanceamento — tirar 10% a cada +2%</h3>
 <p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido da posição e guarda em reais (reserva). Testa no histórico de preço carregado (30 dias quando a cotação ao vivo responde) e em ciclos futuros. Não vende nada de verdade.</p>
 <div id="rebalanceamento"></div></div>
+<div class="card" style="margin-top:16px"><h3>🧾 Arquivo das corretoras — histórico de compra, venda e ganho</h3>
+<p class="hint">Envie o <b>CSV/TXT</b> exportado das corretoras (pode ser vários arquivos). A leitura é <b>só neste aparelho</b>: nada é enviado para o site, para a Receita ou para corretora. Colunas reconhecidas: data, moeda/ativo/par, tipo (compra/venda), quantidade, preço, total, taxa e corretora. Se vier CPF ou outro dado no arquivo, ele é ignorado — mas prefira exportar só o histórico de operações.</p>
+<label>Arquivo(s) CSV/TXT das corretoras</label><input id="arquivoOps" type="file" accept=".csv,.txt,text/csv,text/plain" multiple>
+<div class="btns"><button type="button" class="sec" onclick="baixarModeloOps()">⬇️ Baixar modelo CSV</button><button type="button" class="ghost" onclick="exportarResumoOps()">⬇️ Exportar resumo p/ organizar (Receita/GCAP)</button><button type="button" class="ghost" onclick="limparOps()">Limpar histórico</button></div>
+<div class="status" id="statusOps">Nenhum arquivo lido ainda. Também dá para lançar uma operação na mão abaixo.</div>
+<div class="grid" style="margin-top:14px">
+<div>
+<label>Data</label><input id="opData" type="date">
+<label>Tipo</label><select id="opTipo"><option value="compra">Compra</option><option value="venda">Venda</option></select>
+<label>Moeda</label><input id="opMoeda" type="text" value="ADA">
+</div>
+<div>
+<label>Quantidade</label><input id="opQtd" type="number" min="0" step="0.000001" placeholder="ex.: 1000">
+<label>Preço por moeda (R$)</label><input id="opPreco" type="number" min="0" step="0.0001" placeholder="ex.: 0,75">
+<label>Taxa (R$)</label><input id="opTaxa" type="number" min="0" step="0.01" value="0">
+<label>Onde foi</label><select id="opLocal"><option value="nacional">Corretora nacional / carteira própria</option><option value="exterior">Corretora no exterior</option></select>
+<div class="btns"><button type="button" onclick="adicionarOp()">➕ Adicionar ao histórico</button></div>
+</div>
+</div>
+<div id="resumoOps" style="margin-top:16px"></div>
+<h4 style="margin:18px 0 6px">Simular uma venda hoje</h4>
+<div class="grid">
+<div><label>Quantidade que venderia</label><input id="simVendaQtd" type="number" min="0" step="0.000001" placeholder="ex.: 500"></div>
+<div><label>Preço da venda (R$)</label><input id="simVendaPreco" type="number" min="0" step="0.0001" placeholder="usa o preço atual se vazio">
+<label>Onde venderia</label><select id="simVendaLocal"><option value="nacional">Corretora nacional / carteira própria</option><option value="exterior">Corretora no exterior</option></select></div>
+</div>
+<div id="simVendaResultado" class="status">Informe a quantidade para simular ganho, imposto estimado e valor líquido.</div>
+<p style="color:var(--mut);line-height:1.55"><b>Regra usada na simulação (conferida em dez/2026):</b> corretora nacional/carteira própria — se a soma das vendas de cripto no mês ficar até R$ 35.000, o ganho é isento; acima disso, imposto sobre o ganho de 15% (faixas maiores: 17,5%, 20%, 22,5%), DARF até o último dia útil do mês seguinte. Corretora no exterior — 15% sobre o ganho na declaração anual, sem isenção de R$ 35 mil. Custo pela média das compras. É simulação para organizar, não substitui GCAP/contador nem gera arquivo oficial da Receita.</p>
+</div>
+
 <div class="card" style="margin-top:16px"><h3>Histórico neste aparelho</h3><p class="hint">Cada consulta/análise guarda data, saldo e valor só aqui, para acompanhar a evolução. Nada vai para o site.</p><div id="historicoCarteira"></div>
 <div class="btns"><button class="ghost" onclick="limparHistoricoCarteira()">Limpar histórico</button></div></div>
 </section>
@@ -409,8 +439,164 @@ try{
  const e=localStorage.getItem('ada-endereco-publico');if(e)$('enderecoPublico').value=e;
  const k=localStorage.getItem('ada-koios-key');if(k)$('koiosKey').value=k;
 }catch(e){}
-['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte','rebGanho','rebTirar','rebTaxa'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));
+['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte','rebGanho','rebTirar','rebTaxa'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));desenharRebalanceamento(0);desenharOps();$('arquivoOps').addEventListener('change',lerArquivosOps);['simVendaQtd','simVendaPreco','simVendaLocal'].forEach(id=>$(id).addEventListener('input',()=>simularVendaOps()));
 desenharHistoricoCarteira();
+
+/* ===== Arquivo das corretoras: histórico compra/venda/ganho (só no aparelho) ===== */
+let operacoes=[];try{operacoes=JSON.parse(localStorage.getItem('ada-operacoes')||'[]')}catch(e){operacoes=[]}
+function normTxt(t){return (t||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function parseNumero(v){
+ if(v===null||v===undefined||v==='')return 0;let t=v.toString().replace(/[R$\s]/g,'');
+ if(t.includes(',')&&t.includes('.'))t=t.replace(/\./g,'').replace(',','.');
+ else if(t.includes(','))t=t.replace(',','.');
+ return parseFloat(t)||0;
+}
+function parseData(v){
+ const t=(v||'').toString().trim();let m=t.match(/(\d{4})-(\d{2})-(\d{2})/);
+ if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+ m=t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+ if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ return '';
+}
+function dividirLinha(linha,delim){
+ const out=[];let atual='',aspas=false;
+ for(let i=0;i<linha.length;i++){const c=linha[i];
+  if(c==='"'){if(aspas&&linha[i+1]==='"'){atual+='"';i++}else aspas=!aspas}
+  else if(c===delim&&!aspas){out.push(atual);atual=''}else atual+=c;}
+ out.push(atual);return out.map(x=>x.trim());
+}
+function parseOperacoesCSV(texto,origem){
+ const linhas=texto.replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim());
+ if(linhas.length<2)return[];
+ const delim=[';','\t',','].sort((a,b)=>linhas[0].split(b).length-linhas[0].split(a).length)[0];
+ const cab=dividirLinha(linhas[0],delim).map(normTxt);
+ const col=(nomes)=>cab.findIndex(h=>nomes.some(n=>h===n||h.includes(n)));
+ const iData=col(['data','date','dia']),iMoeda=col(['moeda','ativo','asset','par','pair','symbol','simbolo','cripto']),
+ iTipo=col(['tipo','type','operacao','side','lado']),iQtd=col(['quantidade','qtd','quantity','amount','volume']),
+ iPreco=col(['preco','price','cotacao','valor unitario']),iTotal=col(['total','valor','valor total']),
+ iTaxa=col(['taxa','fee','comissao']),iCorretora=col(['corretora','exchange','origem','local']);
+ const ops=[];
+ for(const linha of linhas.slice(1)){
+  const c=dividirLinha(linha,delim);if(c.length<3)continue;
+  const tipoBruto=normTxt(iTipo>=0?c[iTipo]:'');
+  const tipo=/vend|sell|saida/.test(tipoBruto)?'venda':/compr|buy|entrada/.test(tipoBruto)?'compra':'';
+  if(!tipo)continue;
+  let qtd=Math.abs(parseNumero(iQtd>=0?c[iQtd]:0)),preco=parseNumero(iPreco>=0?c[iPreco]:0),total=Math.abs(parseNumero(iTotal>=0?c[iTotal]:0));
+  if(!total&&qtd&&preco)total=qtd*preco;
+  if(!preco&&qtd&&total)preco=total/qtd;
+  if(!qtd||!total)continue;
+  let moeda=normTxt(iMoeda>=0?c[iMoeda]:'ada').toUpperCase().split(/[\/ _-]/)[0]||'ADA';
+  const corretora=(iCorretora>=0?c[iCorretora]:origem)||origem||'';
+  ops.push({data:parseData(iData>=0?c[iData]:''),tipo,moeda,qtd,preco,total,taxa:Math.abs(parseNumero(iTaxa>=0?c[iTaxa]:0)),
+   corretora,local:/exterior|binance|kraken|coinbase|bybit|okx|kucoin/.test(normTxt(corretora))?'exterior':'nacional'});
+ }
+ return ops;
+}
+function impostoGanho(ganho){
+ if(ganho<=0)return 0;const faixas=[[5e6,.15],[5e6,.175],[20e6,.20],[Infinity,.225]];let resto=ganho,imp=0;
+ for(const [limite,aliq] of faixas){const parte=Math.min(resto,limite);imp+=parte*aliq;resto-=parte;if(resto<=0)break;}
+ return imp;
+}
+function calcularHistorico(ops){
+ const ordenadas=[...ops].sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+ const pos={},meses={};let ganhoRealizado=0,totalCompras=0,totalVendas=0,taxas=0;
+ const linhas=ordenadas.map(op=>{
+  if(!pos[op.moeda])pos[op.moeda]={qtd:0,custo:0};
+  const p=pos[op.moeda];taxas+=op.taxa||0;let ganho=null,custoMedio=p.qtd?p.custo/p.qtd:0;
+  if(op.tipo==='compra'){p.qtd+=op.qtd;p.custo+=op.total+(op.taxa||0);totalCompras+=op.total;}
+  else{
+   ganho=op.total-(op.taxa||0)-custoMedio*op.qtd;ganhoRealizado+=ganho;totalVendas+=op.total;
+   const mes=(op.data||'sem-data').slice(0,7);
+   if(!meses[mes])meses[mes]={vendasNacional:0,ganhoNacional:0,vendasExterior:0,ganhoExterior:0};
+   if(op.local==='exterior'){meses[mes].vendasExterior+=op.total;meses[mes].ganhoExterior+=ganho;}
+   else{meses[mes].vendasNacional+=op.total;meses[mes].ganhoNacional+=ganho;}
+   p.custo=Math.max(p.custo-custoMedio*op.qtd,0);p.qtd=Math.max(p.qtd-op.qtd,0);
+   if(!p.qtd)p.custo=0;
+  }
+  return {...op,ganho,custoMedio};
+ });
+ Object.values(meses).forEach(m=>{
+  m.isento=m.vendasNacional<=35000;
+  m.impostoNacional=m.isento?0:impostoGanho(m.ganhoNacional);
+  m.impostoExterior=m.ganhoExterior>0?m.ganhoExterior*.15:0;
+ });
+ return {linhas,pos,meses,ganhoRealizado,totalCompras,totalVendas,taxas};
+}
+function salvarOps(){localStorage.setItem('ada-operacoes',JSON.stringify(operacoes));}
+function desenharOps(){
+ const r=calcularHistorico(operacoes);
+ if(!operacoes.length){$('resumoOps').innerHTML='<p style="color:var(--mut)">Sem operações ainda. Envie o arquivo da corretora ou lance na mão.</p>';simularVendaOps(r);return}
+ const posicoes=Object.entries(r.pos).filter(([,p])=>p.qtd>0.0000001)
+  .map(([m,p])=>`<tr><td>${m}</td><td>${num(p.qtd,6)}</td><td>${brl(p.qtd?p.custo/p.qtd:0)}</td><td>${brl(p.custo)}</td></tr>`).join('');
+ const meses=Object.entries(r.meses).sort().map(([mes,m])=>
+  `<tr><td>${mes}</td><td>${brl(m.vendasNacional)}</td><td class="${m.ganhoNacional>=0?'pos':'neg'}">${brl(m.ganhoNacional)}</td><td>${m.vendasNacional?(m.isento?'isento (≤ R$ 35 mil)':'<b>'+brl(m.impostoNacional)+'</b>'):'—'}</td><td>${brl(m.vendasExterior)}</td><td>${m.vendasExterior?brl(m.impostoExterior):'—'}</td></tr>`).join('');
+ const linhas=r.linhas.slice().reverse().slice(0,30).map(op=>
+  `<tr><td>${op.data||'sem data'}</td><td>${op.tipo==='compra'?'🟢 Compra':'🔴 Venda'}</td><td>${op.moeda}</td><td>${num(op.qtd,6)}</td><td>${brl(op.preco)}</td><td>${brl(op.total)}</td><td>${op.ganho===null?'—':`<span class="${op.ganho>=0?'pos':'neg'}"><b>${brl(op.ganho)}</b></span>`}</td></tr>`).join('');
+ $('resumoOps').innerHTML=
+ `<div class="resultgrid">
+ <div class="mini"><small>Total comprado</small><b>${brl(r.totalCompras)}</b></div>
+ <div class="mini"><small>Total vendido</small><b>${brl(r.totalVendas)}</b></div>
+ <div class="mini"><small>Ganho realizado</small><b class="${r.ganhoRealizado>=0?'pos':'neg'}">${brl(r.ganhoRealizado)}</b></div>
+ <div class="mini"><small>Taxas no histórico</small><b>${brl(r.taxas)}</b></div></div>
+ ${posicoes?`<h4 style="margin:18px 0 6px">Posição restante (custo médio)</h4><div style="overflow-x:auto"><table><tr><th>Moeda</th><th>Quantidade</th><th>Custo médio</th><th>Custo total</th></tr>${posicoes}</table></div>`:''}
+ ${meses?`<h4 style="margin:18px 0 6px">Vendas e imposto estimado por mês</h4><div style="overflow-x:auto"><table><tr><th>Mês</th><th>Vendas nacional</th><th>Ganho nacional</th><th>Imposto nacional</th><th>Vendas exterior</th><th>Imposto exterior</th></tr>${meses}</table></div>`:''}
+ <h4 style="margin:18px 0 6px">Histórico compra / venda / ganho (últimas 30)</h4>
+ <div style="overflow-x:auto"><table><tr><th>Data</th><th>Tipo</th><th>Moeda</th><th>Qtd</th><th>Preço</th><th>Total</th><th>Ganho da venda</th></tr>${linhas}</table></div>`;
+ const adaPos=r.pos.ADA;
+ if(adaPos&&adaPos.qtd>0){$('qtdManual').value=adaPos.qtd;if(adaPos.custo)$('custoMedio').value=(adaPos.custo/adaPos.qtd).toFixed(4);}
+ simularVendaOps(r);
+}
+function simularVendaOps(r){
+ r=r||calcularHistorico(operacoes);
+ const qtd=+$('simVendaQtd').value||0;
+ if(!qtd){$('simVendaResultado').textContent='Informe a quantidade para simular ganho, imposto estimado e valor líquido.';return}
+ const preco=+$('simVendaPreco').value||precoAtual(),local=$('simVendaLocal').value;
+ const pos=r.pos.ADA,custoMedio=pos&&pos.qtd?pos.custo/pos.qtd:(+$('custoMedio').value||0);
+ const total=qtd*preco,ganho=total-custoMedio*qtd;
+ const mes=new Date().toISOString().slice(0,7),m=r.meses[mes]||{vendasNacional:0,ganhoNacional:0};
+ let imposto=0,regra='';
+ if(local==='exterior'){imposto=ganho>0?ganho*.15:0;regra='exterior: 15% sobre o ganho na declaração anual, sem isenção';}
+ else{
+  const vendasMes=m.vendasNacional+total,ganhoMes=m.ganhoNacional+ganho;
+  imposto=vendasMes<=35000?0:Math.max(impostoGanho(ganhoMes)-(m.vendasNacional>35000?impostoGanho(Math.max(m.ganhoNacional,0)):0),0);
+  regra=vendasMes<=35000?`nacional: vendas do mês iriam a ${brl(vendasMes)}, dentro dos R$ 35 mil — ganho isento nesta simulação`
+   :`nacional: vendas do mês iriam a ${brl(vendasMes)}, acima dos R$ 35 mil — imposto sobre o ganho do mês`;
+ }
+ $('simVendaResultado').innerHTML=`Vender <b>${num(qtd,6)} ADA</b> a ${brl(preco)} = <b>${brl(total)}</b>. Custo médio usado: ${brl(custoMedio)}. Ganho simulado: <b class="${ganho>=0?'pos':'neg'}">${brl(ganho)}</b>. Imposto estimado: <b>${brl(imposto)}</b>. Líquido aproximado: <b>${brl(total-imposto)}</b>.<br>${regra}. Taxas da corretora não incluídas.`;
+}
+async function lerArquivosOps(ev){
+ const arquivos=[...ev.target.files];if(!arquivos.length)return;
+ let novas=0,duplicadas=0;
+ const chave=op=>[op.data,op.tipo,op.moeda,op.qtd,op.total].join('|');
+ const existentes=new Set(operacoes.map(chave));
+ for(const arq of arquivos){
+  const texto=await arq.text(),ops=parseOperacoesCSV(texto,arq.name.replace(/\.(csv|txt)$/i,''));
+  for(const op of ops){if(existentes.has(chave(op)))duplicadas++;else{operacoes.push(op);existentes.add(chave(op));novas++;}}
+ }
+ salvarOps();desenharOps();analisarCarteira(false);
+ $('statusOps').innerHTML=novas?`✅ ${novas} operação(ões) importada(s)${duplicadas?`, ${duplicadas} duplicada(s) ignorada(s)`:''}. Arquivo lido só neste aparelho.`:'⚠️ Nenhuma compra/venda reconhecida. Confira se o arquivo tem data, tipo, quantidade e preço/total — ou baixe o modelo CSV.';
+}
+function adicionarOp(){
+ const op={data:$('opData').value,tipo:$('opTipo').value,moeda:($('opMoeda').value||'ADA').toUpperCase(),
+ qtd:+$('opQtd').value||0,preco:+$('opPreco').value||0,taxa:+$('opTaxa').value||0,local:$('opLocal').value,corretora:'manual'};
+ op.total=op.qtd*op.preco;
+ if(!op.data||!op.qtd||!op.preco){$('statusOps').textContent='⚠️ Preencha data, quantidade e preço.';return}
+ operacoes.push(op);salvarOps();desenharOps();analisarCarteira(false);
+ $('statusOps').textContent='✅ Operação adicionada ao histórico deste aparelho.';
+}
+function limparOps(){if(confirm('Apagar todo o histórico de operações deste aparelho?')){operacoes=[];salvarOps();desenharOps();$('statusOps').textContent='Histórico apagado deste aparelho.';}}
+function baixarTexto(nome,texto){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:'text/csv;charset=utf-8'}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function baixarModeloOps(){
+ baixarTexto('modelo-operacoes-cripto.csv','data;tipo;moeda;quantidade;preco;total;taxa;corretora\n2026-01-10;compra;ADA;1000;0,50;500,00;1,00;Minha corretora\n2026-02-15;venda;ADA;500;1,00;500,00;1,00;Minha corretora\n');
+}
+function exportarResumoOps(){
+ const r=calcularHistorico(operacoes);
+ const linhas=['data;tipo;moeda;quantidade;preco;total;taxa;ganho_da_venda;corretora;local'];
+ r.linhas.forEach(op=>linhas.push([op.data,op.tipo,op.moeda,op.qtd.toString().replace('.',','),op.preco.toString().replace('.',','),op.total.toFixed(2).replace('.',','),(op.taxa||0).toFixed(2).replace('.',','),op.ganho===null?'':op.ganho.toFixed(2).replace('.',','),op.corretora||'',op.local||'nacional'].join(';')));
+ baixarTexto('resumo-operacoes-cripto.csv',linhas.join('\n'));
+}
 
 function salvar(){const d={};['inicial','mensal','preco','meses','staking','taxa','meta'].forEach(id=>d[id]=$(id).value);
  localStorage.setItem('simulador-ada',JSON.stringify(d));alert('Simulação salva neste aparelho.');}
