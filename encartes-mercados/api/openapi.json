@@ -1,0 +1,93 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "Encartes São Leopoldo API",
+  "version": "1.0.0",
+  "description": "JSON estático público, sem autenticação. Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta. Nunca invente preço: só use preco_brl presente nos registros, citando local, validade e fonte. Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico. arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica. Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
+ },
+ "servers": [
+  {
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts"
+  }
+ ],
+ "paths": {
+  "/encartes-mercados/api/index.json": {
+   "get": {
+    "summary": "Manifesto da API",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/encartes-mercados/api/encartes.json": {
+   "get": {
+    "summary": "Encartes + cópias salvas",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/encartes-mercados/api/precos.json": {
+   "get": {
+    "summary": "Preços normalizados",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/encartes-mercados/api/historico.json": {
+   "get": {
+    "summary": "Histórico e evolução",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/encartes-mercados/api/mercados.json": {
+   "get": {
+    "summary": "Dados brutos mercados",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/encartes-mercados/api/lojas.json": {
+   "get": {
+    "summary": "Dados brutos lojas",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  }
+ }
+}
