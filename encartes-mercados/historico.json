@@ -1,7 +1,160 @@
 {
- "atualizado_em": "2026-12-19T07:34:56.553605+00:00",
+ "atualizado_em": "2026-12-19T15:29:19.484617+00:00",
  "nota": "Histórico real: cada registro é um preço publicado/conferido naquela data, com fonte. Nada é estimado. O coletor adiciona uma coleta nova a cada vez que roda.",
  "precos": [
+  {
+   "data": "2024-04-14",
+   "produto": "Arroz Nosso Prato tipo 1 5kg (clube ávila+)",
+   "preco": 20.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Desinfetante Sanol 2L (clube ávila+)",
+   "preco": 5.89,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Farinha de trigo Orquídea 1kg (clube ávila+)",
+   "preco": 3.59,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Farinha de trigo Panfácil 5kg (clube ávila+)",
+   "preco": 15.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Feijão preto Namorado 1kg",
+   "preco": 8.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Lava louças Limpol 500ml (clube ávila+)",
+   "preco": 1.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Lava roupas em pó OMO lavagem perfeita 800g (clube ávila+)",
+   "preco": 11.89,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Massa Coroa com ovos 500g (clube ávila+)",
+   "preco": 2.69,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2024-04-14",
+   "produto": "Sabonete Ypê 85g (levando 4 un)",
+   "preco": 1.39,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Carne moída bovina (kg) (clube ávila+)",
+   "preco": 35.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Carré suíno com pele (kg)",
+   "preco": 11.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Costela especial bovina resfriada (kg)",
+   "preco": 44.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Costela minga bovina resfriada (kg)",
+   "preco": 32.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Costelinha suína com pele (kg)",
+   "preco": 19.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Paleta suína com pele (kg)",
+   "preco": 10.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Pernil suíno com pele (kg)",
+   "preco": 11.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-11",
+   "produto": "Picanha fatiada Bordon resfriada (kg)",
+   "preco": 53.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
   {
    "data": "2026-12-16",
    "produto": "Alface americana (un)",
@@ -10,6 +163,24 @@
    "categoria": "cesta",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
    "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Alface crespa (un)",
+   "preco": 1.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "origem": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Ameixa nacional (kg)",
+   "preco": 10.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "origem": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)"
   },
   {
    "data": "2026-12-16",
@@ -64,6 +235,51 @@
    "categoria": "cesta",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
    "origem": "Dia do Feirão 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Melancia inteira (un)",
+   "preco": 19.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "origem": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Morango bandeja 200g",
+   "preco": 4.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "origem": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Ovos brancos grandes bandeja 20 un",
+   "preco": 9.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "origem": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Ovos vermelhos grandes bandeja 20 un",
+   "preco": 11.9,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "origem": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-16",
+   "produto": "Uva rosa (kg)",
+   "preco": 16.99,
+   "mercado": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "origem": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)"
   },
   {
    "data": "2026-12-19",
@@ -218,6 +434,24 @@
    "link": "https://e.issuu.com/embed.html?d=semanal_natal_4_ed_10_a_16_dez&u=macromix",
    "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2371_pagina_1_3efd813a33.png",
    "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "mercado": "Rede Ávila Supermercados",
+   "titulo": "Ofertas Rede Ávila — encarte da página oficial",
+   "inicio": "11/04/2024",
+   "fim": "14/04/2024",
+   "vigente": false,
+   "estado": "vencido",
+   "link": "https://www.redeavila.com.br/ofertas",
+   "capa": "https://static.wixstatic.com/media/a0b220_a17ccf67577f47fcac39c744c82f7e91~mv2.jpeg",
+   "paginas": [
+    "https://static.wixstatic.com/media/a0b220_a17ccf67577f47fcac39c744c82f7e91~mv2.jpeg",
+    "https://static.wixstatic.com/media/a0b220_3e89c6d41c9d4622ac640f6a7efa0a7f~mv2.jpeg",
+    "https://static.wixstatic.com/media/a0b220_7fbdda9a04564bcd9a87e90f591fdd1d~mv2.jpeg",
+    "https://static.wixstatic.com/media/a0b220_c29628bdbf504965b03171f4a32e1a1b~mv2.jpeg"
+   ],
+   "id": "rede-avila-ofertas-45ef114d",
+   "fonte": "https://www.redeavila.com.br/ofertas"
   }
  ]
 }
