@@ -32,6 +32,9 @@ section.page{display:none;padding:16px 0 90px}section.page.on{display:block}
 .risk{height:14px;border-radius:999px;background:linear-gradient(90deg,#22c55e,#f59e0b,#f43f5e);position:relative;margin:12px 0 6px}.risk i{position:absolute;top:-4px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #0b1626;transform:translateX(-50%)}
 .bottomnav{display:none}
 footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-color:var(--cyan)}
+.card h4{font-size:16px}.card details summary{padding:6px 0}input[type=file]{font-size:14px;padding:11px}
+@media(max-width:600px){.btns button{flex:1 1 100%}.big{font-size:34px}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.resultgrid{grid-template-columns:repeat(2,1fr)}.strategy{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.live b{font-size:18px}.top h1{font-size:17px}canvas{height:260px}table{font-size:13px}.bar{min-width:52px}
 .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#071426f2;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
@@ -513,7 +516,7 @@ function calcularHistorico(ops){
    p.custo=Math.max(p.custo-custoMedio*op.qtd,0);p.qtd=Math.max(p.qtd-op.qtd,0);
    if(!p.qtd)p.custo=0;
   }
-  return {...op,ganho,custoMedio};
+  return {...op,ganho,custoMedio,semPosicao:op.tipo==='venda'&&custoMedio===0};
  });
  Object.values(meses).forEach(m=>{
   m.isento=m.vendasNacional<=35000;
