@@ -288,7 +288,7 @@ def arquivar_lojas():
                     for p in hist.get("promocoes", [])}
     prod_vistos = {(p["data"], p["loja"], sem_acento(p["produto"]), p["preco"])
                    for p in hist.get("produtos", [])}
-    pag_vistos = {(p["data"], p["loja"], p["url"], p["sha256"])
+    pag_vistos = {(p["data"], p["loja"], p["url"])  # 1 registro/dia/loja: pagina social muda o hash a cada visita
                   for p in hist.get("paginas_baixadas", [])}
     novos = {"encartes": 0, "promocoes": 0, "produtos": 0, "paginas": 0}
 
@@ -334,7 +334,7 @@ def arquivar_lojas():
                     "sha256": hashlib.sha256(corpo).hexdigest(),
                     "titulo_pagina": re.sub(r"\s+", " ", titulo.group(1)).strip()[:200] if titulo else "",
                     "capa_url": capa.group(1) if capa else ""}
-                k = (hoje, nome, url, registro["sha256"])
+                k = (hoje, nome, url)
                 if k not in pag_vistos:
                     hist.setdefault("paginas_baixadas", []).append(registro)
                     pag_vistos.add(k); novos["paginas"] += 1
