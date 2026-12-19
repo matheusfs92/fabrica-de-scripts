@@ -215,6 +215,46 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 .salvo .acoes a.baixar{background:transparent;color:var(--verde2);border:2px solid var(--verde2)}
 .salvo .paginas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .salvo .paginas a{font-size:13px;font-weight:800;text-decoration:none;color:var(--verde2);border:1px solid var(--linha);border-radius:999px;padding:5px 10px}
+
+
+/* ===== panorama profissional (inspirado em pesquisa independente de precos) ===== */
+.pn-eyebrow{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--verde2);background:var(--cartao2);border:1px solid var(--linha);border-radius:999px;padding:5px 12px;margin-bottom:8px}
+html[data-tema=escuro] .pn-eyebrow{color:var(--lima)}
+.pn-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:760px){.pn-kpis{grid-template-columns:repeat(4,1fr)}}
+.pn-kpi{background:var(--cartao);border:1px solid var(--linha);border-top:4px solid var(--verde2);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(11,60,38,.07)}
+.pn-kpi.amarelo{border-top-color:var(--amarelo)}.pn-kpi.vermelho{border-top-color:var(--vermelho)}.pn-kpi.lima{border-top-color:var(--lima)}
+.pn-kpi small{display:block;color:var(--suave);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.pn-kpi b{display:block;font-size:clamp(24px,5vw,34px);line-height:1.12;letter-spacing:-.03em;margin:5px 0 3px;font-variant-numeric:tabular-nums}
+.pn-kpi span{color:var(--suave);font-size:13.5px;line-height:1.4;display:block}
+.pn-duas{display:grid;gap:11px;margin-top:11px}
+@media(min-width:760px){.pn-duas{grid-template-columns:1fr 1fr}}
+.pn-painel{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:17px;box-shadow:0 6px 20px rgba(11,60,38,.05)}
+.pn-painel h3{margin:0 0 4px;font-size:18px}.pn-painel .sub{color:var(--suave);font-size:13.5px;margin:0 0 12px}
+.pn-linha{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--linha)}
+.pn-linha:first-of-type{border-top:0}
+.pn-linha .nome{flex:1;min-width:0;font-weight:700;font-size:14.5px;line-height:1.3}
+.pn-linha .nome small{display:block;color:var(--suave);font-weight:600}
+.pn-barra{flex:0 0 74px;height:9px;border-radius:99px;background:var(--cartao2);overflow:hidden}
+.pn-barra i{display:block;height:100%;border-radius:99px;background:var(--vermelho)}
+.pn-barra.queda i{background:var(--verde2)}
+.pn-pct{font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pn-pct.alta{color:var(--vermelho)}.pn-pct.queda{color:var(--verde2)}
+html[data-tema=escuro] .pn-pct.queda{color:var(--lima)}
+.pn-tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:18px;background:var(--cartao);box-shadow:0 6px 20px rgba(11,60,38,.05)}
+table.pn-tabela{width:100%;border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+.pn-tabela th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);background:var(--cartao2);padding:12px 14px;white-space:nowrap}
+.pn-tabela td{padding:12px 14px;border-top:1px solid var(--linha);font-size:14.5px;vertical-align:top}
+.pn-tabela td.num,.pn-tabela th.num{text-align:right;white-space:nowrap}
+.pn-selo{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:900;font-size:12.5px;background:var(--cartao2);color:var(--suave);white-space:nowrap}
+.pn-selo.alta{background:#fde8e4;color:#b3261a}.pn-selo.queda{background:#e7f6ec;color:#0b6b3a}
+html[data-tema=escuro] .pn-selo.alta{background:#3d1712;color:#ff9d8f}
+html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
+.pn-metodo{display:grid;gap:11px}
+@media(min-width:760px){.pn-metodo{grid-template-columns:repeat(3,1fr)}}
+.pn-metodo .pn-painel p{margin:0;color:var(--suave);font-size:14.5px}
+.pn-formula{background:var(--cartao2);border:1px dashed var(--linha);border-radius:14px;padding:13px 15px;font-weight:750;font-size:14.5px;margin-top:11px}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
@@ -238,6 +278,28 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 </div></header>
 
 <main class="wrap">
+<!--PN-INICIO-->
+<section id="panorama">
+<div class="cab"><div><span class="pn-eyebrow">Panorama da cesta · São Leopoldo</span>
+<h2>📊 Quanto custa acompanhar os preços aqui</h2>
+<p>Indicadores calculados dos preços guardados neste site, com fonte e data. Sem número inventado: quando falta coleta, a gente diz que falta.</p></div></div>
+<div class="pn-kpis">
+<div class="pn-kpi"><small>🛒 Carrinho acompanhado</small><b id="pn-carrinho">–</b><span id="pn-carrinho-sub">soma do menor preço de cada produto</span></div>
+<div class="pn-kpi amarelo"><small>🧺 Alimentação e cesta</small><b id="pn-cesta">–</b><span id="pn-cesta-sub">produtos da cesta</span></div>
+<div class="pn-kpi lima"><small>🧴 Higiene e limpeza</small><b id="pn-higiene">–</b><span id="pn-higiene-sub">produtos de higiene</span></div>
+<div class="pn-kpi vermelho"><small>📈 Variação acompanhada</small><b id="pn-variacao">–</b><span id="pn-variacao-sub">produtos com 2 coletas ou mais</span></div>
+</div>
+<div class="pn-duas">
+<div class="pn-painel"><h3>↗ Maiores altas</h3><p class="sub">Última coleta contra a anterior, mesmo produto e mercado.</p><div id="pn-altas"><p class="nota">Carregando…</p></div></div>
+<div class="pn-painel"><h3>↘ Maiores quedas</h3><p class="sub">Quem barateou na última coleta guardada.</p><div id="pn-quedas"><p class="nota">Carregando…</p></div></div>
+</div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🧾 Variação produto por produto</h2>
+<p>Último preço guardado, onde foi visto, variação e quantas coletas já temos. Toca num produto do histórico abaixo para ver o gráfico.</p></div></div>
+<div class="pn-tabela-wrap"><table class="pn-tabela"><thead><tr><th>Produto</th><th>Onde</th><th class="num">Último preço</th><th class="num">Variação</th><th class="num">Coletas</th></tr></thead>
+<tbody id="pn-tabela"><tr><td colspan="5">Carregando preços guardados…</td></tr></tbody></table></div>
+<p class="nota" style="margin-top:10px">O “carrinho acompanhado” soma 1 unidade do menor preço encontrado de cada produto — serve para comparar a evolução da nossa própria cesta ao longo do tempo, não é o custo de vida oficial nem o IPCA.</p>
+</section>
+<!--PN-FIM-->
 <section id="destaques">
 <div class="cab"><div><h2>🏆 Menores preços</h2><p>Os mais baratos que encontramos agora. Toca em adicionar e monta tua lista.</p></div></div>
 <div class="trilho" id="trilho-destaques"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
@@ -366,6 +428,20 @@ html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
 <div class="aviso"><b>⚠️ Antes de ir:</b> preço de loja online pode ser diferente do preço na loja física, e oferta de encarte vale enquanto durar o estoque. Confere a validade no encarte e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
 <p class="nota" style="margin-top:14px">Esta página se atualiza sozinha: um script busca os encartes no site oficial do Macromix e os preços publicados, e grava os dados que a página lê. Os encartes ficam salvos neste site (seção 💾), página a página, para abrir aqui e olhar no futuro. Preço que está só dentro da imagem do encarte não vira número automático — e preço só entra na tabela com fonte publicada ou conferida.</p>
 </section>
+<!--PN-INICIO-->
+<section id="metodologia">
+<div class="cab"><div><span class="pn-eyebrow">Transparência</span>
+<h2>🔬 Como a gente coleta e calcula</h2>
+<p>Para qualquer pessoa conferir, repetir e cobrar a gente se algo estiver errado.</p></div></div>
+<div class="pn-metodo">
+<div class="pn-painel"><h3>1 · De onde vem o preço</h3><p>De encarte oficial, loja online do mercado ou conferência com fonte publicada. Cada preço guardado leva produto, mercado, data e link da fonte. Preço que está só dentro da imagem do encarte não vira número automático.</p></div>
+<div class="pn-painel"><h3>2 · O que fica guardado</h3><p>Encartes e preços antigos não são apagados: ficam salvos neste site com a data, para comparar a oferta de hoje com a de antes. Encarte vencido é marcado como referência, nunca como oferta atual.</p></div>
+<div class="pn-painel"><h3>3 · Embalagem menor, preço igual?</h3><p>Quando dá, compara pelo peso ou volume: um pacote de 400&nbsp;g a R$&nbsp;8,00 equivale a R$&nbsp;10,00 em 500&nbsp;g. Se a embalagem encolheu e o preço não, isso é aumento disfarçado — a comparação tem que ser na mesma quantidade.</p></div>
+</div>
+<div class="pn-formula">Variação de um produto = (preço novo ÷ preço anterior − 1) × 100. &nbsp;Exemplo: de R$&nbsp;10,00 para R$&nbsp;11,00 = <b>+10%</b>. Alta aparece em vermelho, queda em verde.</div>
+<p class="nota" style="margin-top:12px">Limite honesto: é um acompanhamento próprio de São Leopoldo, com os mercados e produtos que conseguimos coletar — não representa todos os mercados da cidade nem substitui índice oficial. A ideia de acompanhar uma cesta com metodologia aberta foi inspirada no trabalho independente <a href="https://minhainflacao.web.app/" target="_blank" rel="noopener"><b>Minha Inflação ↗</b></a>; os dados, textos e contas daqui são nossos.</p>
+</section>
+<!--PN-FIM-->
 </main>
 
 <footer><div class="wrap">Feito pelo Matheus, de São Leopoldo/RS · <a href="meus-sites.html">Meus sites</a> · <a href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Macromix ofertas</a></div></footer>
@@ -878,4 +954,41 @@ $('#importar-notas').addEventListener('change',async e=>{
 
 carregar();carregarHistorico();renderNotas();
 </script>
+<!--PN-INICIO--><script>
+(async()=>{const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=v=>(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const dataBR=d=>{const[a,m,dd]=String(d).split('-');return dd?dd+'/'+m+'/'+a:d};
+try{
+ const [conf,hist]=await Promise.all([
+  fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]})),
+  fetch('encartes-mercados/historico.json?v='+Date.now()).then(r=>r.json()).catch(()=>({precos:[]}))]);
+ const precos=conf.produtos||[];
+ const menor={};precos.forEach(p=>{const k=p.produto.toLowerCase();if(!menor[k]||p.preco<menor[k].preco)menor[k]=p});
+ const itens=Object.values(menor);
+ const soma=arr=>arr.reduce((s,p)=>s+p.preco,0);
+ const cesta=itens.filter(p=>p.categoria!=='higiene'),hig=itens.filter(p=>p.categoria==='higiene');
+ $('pn-carrinho').textContent=brl(soma(itens));
+ $('pn-carrinho-sub').textContent=itens.length+' produtos, 1 unidade do menor preço de cada um';
+ $('pn-cesta').textContent=brl(soma(cesta));$('pn-cesta-sub').textContent=cesta.length+' produtos da cesta acompanhada';
+ $('pn-higiene').textContent=brl(soma(hig));$('pn-higiene-sub').textContent=hig.length+' produtos de higiene e limpeza';
+ const grupos={};(hist.precos||[]).forEach(p=>{const k=p.produto+'|'+p.mercado;(grupos[k]=grupos[k]||[]).push(p)});
+ const linhas=Object.values(grupos).map(g=>{g.sort((a,b)=>a.data<b.data?-1:1);
+   const ult=g[g.length-1],ant=g.length>1?g[g.length-2]:null;
+   const variacao=ant&&ant.data!==ult.data?(ult.preco/ant.preco-1)*100:null;
+   return{produto:ult.produto,mercado:ult.mercado,preco:ult.preco,data:ult.data,coletas:g.length,variacao}});
+ const comVar=linhas.filter(l=>l.variacao!==null);
+ $('pn-variacao').textContent=comVar.length?comVar.length+' de '+linhas.length:'aguardando';
+ $('pn-variacao-sub').textContent=comVar.length?'produtos já têm 2 coletas para comparar':'a 2ª coleta de cada produto libera a variação';
+ const linhaHTML=(l,max)=>`<div class="pn-linha"><div class="nome">${esc(l.produto)}<small>${esc(l.mercado)} · ${brl(l.preco)} em ${dataBR(l.data)}</small></div><div class="pn-barra ${l.variacao<0?'queda':''}"><i style="width:${max?Math.max(8,Math.abs(l.variacao)/max*100):8}%"></i></div><span class="pn-pct ${l.variacao>0?'alta':'queda'}">${pct(l.variacao)}</span></div>`;
+ const altas=comVar.filter(l=>l.variacao>0).sort((a,b)=>b.variacao-a.variacao).slice(0,4);
+ const quedas=comVar.filter(l=>l.variacao<0).sort((a,b)=>a.variacao-b.variacao).slice(0,4);
+ const max=Math.max(0,...comVar.map(l=>Math.abs(l.variacao)));
+ $('pn-altas').innerHTML=altas.length?altas.map(l=>linhaHTML(l,max)).join(''):'<p class="nota">Nenhuma alta confirmada ainda — falta a 2ª coleta dos produtos. Assim que o script coletar de novo, aparece aqui.</p>';
+ $('pn-quedas').innerHTML=quedas.length?quedas.map(l=>linhaHTML(l,max)).join(''):'<p class="nota">Nenhuma queda confirmada ainda — falta a 2ª coleta dos produtos. Desconto de encarte não conta como queda sem coleta anterior.</p>';
+ linhas.sort((a,b)=>(b.variacao??-999)-(a.variacao??-999)||a.produto.localeCompare(b.produto,'pt-BR'));
+ $('pn-tabela').innerHTML=linhas.map(l=>`<tr><td><b>${esc(l.produto)}</b><br><small style="color:var(--suave)">${dataBR(l.data)}</small></td><td>${esc(l.mercado)}</td><td class="num"><b>${brl(l.preco)}</b></td><td class="num">${l.variacao===null?'<span class="pn-selo">1ª coleta</span>':`<span class="pn-selo ${l.variacao>0?'alta':l.variacao<0?'queda':''}">${l.variacao>0?'↗':l.variacao<0?'↘':'='} ${pct(l.variacao)}</span>`}</td><td class="num">${l.coletas}</td></tr>`).join('')||'<tr><td colspan="5">Nenhum preço guardado ainda.</td></tr>';
+}catch(e){const t=$('pn-tabela');if(t)t.innerHTML='<tr><td colspan="5">Não deu para carregar os preços guardados agora.</td></tr>'}
+})();
+</script><!--PN-FIM-->
 </body></html>
