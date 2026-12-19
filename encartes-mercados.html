@@ -283,6 +283,66 @@ html[data-tema=escuro] .cartao-pagina .abrir{color:var(--lima)}
 .voltar-inicio{display:inline-flex;gap:6px;align-items:center;font-weight:900;color:var(--verde2);text-decoration:none;margin:4px 0 2px}
 html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
 .marca-link{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;min-width:0}
+
+/* ===== busca de produto: todos os lugares + menor preço + evolução ===== */
+.busca-produto{background:var(--cartao);border:1.5px solid var(--linha);border-radius:22px;padding:16px;box-shadow:var(--sombra);margin:22px 0 6px}
+.busca-produto h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.busca-produto .sub{color:var(--suave);font-size:14.5px;margin:3px 0 12px}
+.busca-produto .busca{margin-top:0;box-shadow:none;border:1.5px solid var(--linha);background:var(--cartao)}
+.busca-produto .busca input{color:var(--texto)}
+.bp-exemplos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bp-exemplos button{border:1.5px solid var(--linha);background:var(--cartao2);color:var(--texto);border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;font-size:14px}
+.bp-resumo{margin-top:14px;background:linear-gradient(140deg,#0b5d3b,#159a58);color:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bp-resumo .trofeu{font-size:38px}
+.bp-resumo .info{flex:1;min-width:180px}
+.bp-resumo small{display:block;opacity:.9;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:11.5px}
+.bp-resumo b{font-size:18px;line-height:1.25;display:block}
+.bp-resumo .onde{opacity:.94;font-size:14px}
+.bp-resumo .valor{font-size:34px;font-weight:950;letter-spacing:-.03em;white-space:nowrap}
+.bp-resumo .valor small{text-transform:none;letter-spacing:0;font-size:13px;text-align:right}
+.bp-resumo.referencia{background:linear-gradient(140deg,#6b5a1e,#9a7b1e)}
+.bp-contagem{color:var(--suave);font-size:14px;font-weight:700;margin:12px 2px 4px}
+.bp-item{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--linha)}
+.bp-item .icone{width:46px;height:46px;flex:none;border-radius:14px;background:var(--cartao2);display:grid;place-items:center;font-size:24px}
+.bp-item .info{flex:1;min-width:0}
+.bp-item b{display:block;line-height:1.3}
+.bp-item small{color:var(--suave);display:block;line-height:1.4}
+.bp-item small a{color:var(--verde2);font-weight:750}
+html[data-tema=escuro] .bp-item small a{color:var(--lima)}
+.bp-preco{text-align:right;flex:none}
+.bp-preco .valor{font-size:21px;font-weight:950;white-space:nowrap}
+.bp-preco .unidade{color:var(--suave);font-size:12.5px;display:block}
+.bp-item.menor{background:#e7f6ec;border:1.5px solid #8fd3a8;border-radius:16px;padding:12px;margin:6px 0}
+html[data-tema=escuro] .bp-item.menor{background:#173b25;border-color:#2c6b44}
+.bp-selo{display:inline-block;font-size:11px;font-weight:950;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:#e7f6ec;color:#0b6b3a;margin:2px 4px 2px 0}
+html[data-tema=escuro] .bp-selo{background:#173b25;color:#8fe6ae}
+.bp-selo.ref{background:#fdf0d5;color:#8a5b00}
+html[data-tema=escuro] .bp-selo.ref{background:#3d2f0d;color:#ffd97a}
+.bp-selo.unidade-selo{background:#e3ecfd;color:#1d4e9a}
+html[data-tema=escuro] .bp-selo.unidade-selo{background:#16283f;color:#9cc2f5}
+.bp-bloco{margin-top:18px}
+.bp-bloco h3{margin:0 0 4px;font-size:18px}
+.bp-bloco .sub{color:var(--suave);font-size:14px;margin:0 0 10px}
+.bp-toggle{display:inline-flex;background:var(--cartao2);border:1.5px solid var(--linha);border-radius:999px;padding:4px;gap:4px;margin-bottom:10px}
+.bp-toggle button{border:0;background:transparent;color:var(--suave);border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer}
+.bp-toggle button.ativo{background:var(--verde);color:#fff}
+.bp-serie{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.bp-serie .info{flex:1;min-width:170px}
+.bp-serie b{display:block;line-height:1.3}
+.bp-serie small{color:var(--suave)}
+.bp-serie svg{flex:none}
+.bp-var{font-weight:950;white-space:nowrap}
+.bp-var.sobe{color:#c0392b}.bp-var.desce{color:var(--verde2)}
+html[data-tema=escuro] .bp-var.desce{color:var(--lima)}
+.bp-tabela-wrap{overflow-x:auto;border:1.5px solid var(--linha);border-radius:16px}
+.bp-tabela{width:100%;border-collapse:collapse;font-size:14.5px;min-width:430px}
+.bp-tabela th,.bp-tabela td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--linha)}
+.bp-tabela th{background:var(--cartao2);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.bp-tabela .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bp-tabela tr.menor td{background:#e7f6ec;font-weight:800}
+html[data-tema=escuro] .bp-tabela tr.menor td{background:#173b25}
+.bp-vazio{color:var(--suave);padding:14px 4px}
+.menu a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
@@ -297,7 +357,7 @@ html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
 <span class="selo-cidade">📍 São Leopoldo · RS</span>
 <h1>Não pague mais caro<br>sem <em>comparar</em> antes</h1>
 <p>Encartes vigentes dos mercados, lojas e comércios da cidade e os preços da cesta básica e da higiene lado a lado — sempre com fonte e validade.</p>
-<label class="busca"><span>🔎</span><input id="busca" type="search" placeholder="Buscar: arroz, papel higiênico, frango…" autocomplete="off"><button type="button" id="ir-busca">Buscar</button></label><div class="busca-resultados" id="busca-resultados" aria-live="polite"></div>
+<label class="busca"><span>🔎</span><input id="busca" type="search" placeholder="Buscar: ovos, arroz, papel higiênico…" autocomplete="off"><button type="button" id="ir-busca">Buscar</button></label><div class="busca-resultados" id="busca-resultados" aria-live="polite"></div>
 <div class="stats">
 <a class="stat" href="#encartes"><b id="n-encartes">–</b><small>encartes vigentes</small><span class="abrir">abrir →</span></a>
 <a class="stat" href="#precos"><b id="n-precos">–</b><small>preços comparados</small><span class="abrir">comparar →</span></a>
@@ -306,6 +366,15 @@ html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
 </div></header>
 
 <main class="wrap">
+
+<section class="busca-produto" id="buscar-produto" aria-label="Buscar produto em todos os lugares">
+<h2>🔎 Procurar um produto</h2>
+<p class="sub">Escreve o nome — ex.: <b>ovos</b> — e a gente mostra <b>todos os lugares</b> onde achou, do menor preço para o maior, com o mais barato em destaque, a evolução do valor no tempo e a comparação entre mercados por dia e por mês.</p>
+<label class="busca"><span>🔎</span><input id="bp-input" type="search" placeholder="Ex.: ovos, arroz, café, papel higiênico, geladeira…" autocomplete="off"><button type="button" id="bp-btn">Buscar</button></label>
+<div class="bp-exemplos" id="bp-exemplos"></div>
+<div id="bp-resultado" aria-live="polite"></div>
+</section>
+
 <section id="inicio" data-pagina="inicio">
 <div class="cab"><div><h2>🧭 O que tu quer ver?</h2><p>Cada assunto tem a sua página. Toca num cartão para abrir — sem rolar a página inteira.</p></div></div>
 <div class="grade-paginas">
@@ -737,7 +806,7 @@ function renderBuscaRapida(){
   caixa.querySelectorAll('[data-busca-ir]').forEach(b=>b.addEventListener('click',()=>{location.hash='precos'}));
 }
 $('#busca').addEventListener('input',()=>{renderPrecos();renderBuscaRapida()});
-$('#ir-busca').addEventListener('click',()=>{location.hash='precos'});
+$('#ir-busca').addEventListener('click',()=>{document.getElementById('buscar-produto').scrollIntoView({behavior:'smooth'})});
 $('#busca').addEventListener('keydown',e=>{if(e.key==='Enter')location.hash='precos'});
 document.querySelectorAll('#chips .chip').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('ativo'));
@@ -1081,6 +1150,241 @@ try{
 }catch(e){const t=$('pn-tabela');if(t)t.innerHTML='<tr><td colspan="5">Não deu para carregar os preços guardados agora.</td></tr>'}
 })();
 </script><!--PN-FIM-->
+
+
+<script>
+/* ===== busca de produto em todos os lugares (mercados + lojas + histórico) =====
+   Digitar "ovos" mostra cada lugar onde o produto foi achado, vigente
+   primeiro e do menor preço para o maior; o mais barato ganha destaque.
+   Preço vencido é referência, nunca oferta atual. Inclui evolução do
+   valor no tempo (série por produto+lugar) e comparação entre mercados
+   agrupada por dia ou por mês. Sem fonte, produto não entra. */
+(function(){
+  var input=document.getElementById('bp-input'),btn=document.getElementById('bp-btn'),
+      caixa=document.getElementById('bp-resultado'),exemplos=document.getElementById('bp-exemplos');
+  if(!input||!caixa)return;
+  var periodo='mes',indice=null,carregando=null;
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  var norm=function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+  var raiz=function(t){return t.length>3&&t.endsWith('s')?t.slice(0,-1):t};
+  var hoje=function(){var d=new Date();d.setHours(0,0,0,0);return d};
+  function dataBR(iso){if(!iso)return'';var p=String(iso).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso}
+  function parseData(txt){var m=String(txt||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null}
+  function isoDe(txt){var d=parseData(txt);return d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):null}
+  var ICONES=[[/ovo/,'🥚'],[/arroz/,'🍚'],[/feij/,'🫘'],[/cafe/,'☕'],[/leite|queijo|iogurte|manteiga|creme de leite/,'🥛'],
+   [/frango|coxa|ave/,'🍗'],[/carne|boi|bovina|porco|suin/,'🥩'],[/banana|maca|laranja|fruta/,'🍌'],
+   [/batata|alface|brocolis|tomate|cebola|verdura|legume/,'🥦'],[/acucar/,'🍬'],[/oleo|azeite/,'🫒'],
+   [/farinha|macarrao|massa/,'🍝'],[/pao|bolo|biscoito/,'🍞'],[/papel higienico/,'🧻'],
+   [/sabonete|shampoo|desodorante|absorvente|fralda|creme dental|escova/,'🧴'],[/detergente|sabao|amaciante|desinfetante/,'🧼'],
+   [/geladeira|freezer/,'🧊'],[/tv|televis/,'📺'],[/tinta/,'🎨'],[/cerveja|refrigerante|suco|vinho/,'🥤']];
+  function icone(nome,tipo){var n=norm(nome);for(var i=0;i<ICONES.length;i++)if(ICONES[i][0].test(n))return ICONES[i][1];return tipo==='loja'?'🏬':'🛒'}
+  /* preço por unidade: bandeja 20 un, 5kg, 500g, 2L... para comparar embalagem diferente */
+  function porUnidade(nome,preco){
+    var n=norm(nome),m;
+    if(m=n.match(/(\d+)\s*(un|unidades|unidade)\b/))return{valor:preco/+m[1],rotulo:'por unidade',tipo:'un'};
+    if(m=n.match(/(\d+(?:[.,]\d+)?)\s*kg\b/))return{valor:preco/parseFloat(m[1].replace(',','.')),rotulo:'por kg',tipo:'kg'};
+    if(m=n.match(/(\d+(?:[.,]\d+)?)\s*g\b/)){var g=parseFloat(m[1].replace(',','.'));if(g>=50)return{valor:preco/(g/1000),rotulo:'por kg',tipo:'kg'}}
+    if(m=n.match(/(\d+(?:[.,]\d+)?)\s*(l|litros?)\b/))return{valor:preco/parseFloat(m[1].replace(',','.')),rotulo:'por litro',tipo:'l'};
+    if(m=n.match(/(\d+(?:[.,]\d+)?)\s*ml\b/)){var ml=parseFloat(m[1].replace(',','.'));if(ml>=100)return{valor:preco/(ml/1000),rotulo:'por litro',tipo:'l'}}
+    return null;
+  }
+  function referenciaMercado(p){
+    if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
+    var d=parseData(p.validade);return !!(d&&d<hoje());
+  }
+  function buscar(u){return fetch(u+'?v='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  function carregar(){
+    if(indice)return Promise.resolve(indice);
+    if(carregando)return carregando;
+    carregando=Promise.all([
+      buscar('encartes-mercados/dados.json'),buscar('encartes-mercados/precos-conferidos.json'),
+      buscar('encartes-mercados/lojas-comercios.json'),buscar('encartes-mercados/historico.json'),
+      buscar('encartes-mercados/historico-lojas.json')
+    ]).then(function(r){
+      var dados=r[0],conferidos=r[1],lojas=r[2],hist=r[3],histLojas=r[4],itens=[],vistos={};
+      function add(it){
+        if(!(it.preco>0)||!it.produto||!it.lugar)return;
+        it.unidade=porUnidade(it.produto,it.preco);
+        var chave=norm(it.produto)+'|'+norm(it.lugar)+'|'+it.preco+'|'+(it.data||'');
+        var antes=vistos[chave];
+        /* mesmo produto+lugar+preço+data vindo do histórico e da lista
+           atual é o mesmo registro: fica o mais completo (não histórico) */
+        if(antes&&antes.historico&&!it.historico){itens[itens.indexOf(antes)]=it;vistos[chave]=it;return}
+        if(antes)return;
+        vistos[chave]=it;itens.push(it);
+      }
+      ((dados&&dados.produtos)||[]).concat((conferidos&&conferidos.produtos)||[]).forEach(function(p){
+        add({produto:p.produto,lugar:p.mercado,preco:p.preco,tipo:'mercado',referencia:referenciaMercado(p),
+             detalhe:p.encarte||'preço publicado',validade:p.validade||'',data:isoDe(p.validade),fonte:p.fonte});
+      });
+      ((lojas&&lojas.lojas)||[]).forEach(function(l){
+        (l.produtos||[]).forEach(function(p){
+          add({produto:p.nome,lugar:l.nome,preco:p.preco,de:p.de,tipo:'loja',referencia:!l.vigente,
+               detalhe:p.obs||l.encarte,validade:l.validade||'',data:isoDe(p.obs)||isoDe(l.validade)||(lojas&&lojas.atualizado_em),fonte:p.fonte||l.link});
+        });
+      });
+      ((hist&&hist.precos)||[]).forEach(function(p){
+        add({produto:p.produto,lugar:p.mercado,preco:p.preco,tipo:'mercado',referencia:true,historico:true,
+             detalhe:p.origem||'preço guardado',validade:'guardado em '+dataBR(p.data),data:p.data,fonte:p.fonte});
+      });
+      ((histLojas&&histLojas.produtos)||[]).forEach(function(p){
+        add({produto:p.produto,lugar:p.loja,preco:p.preco,de:p.preco_anterior,tipo:'loja',referencia:true,historico:true,
+             detalhe:p.obs||'preço guardado',validade:'guardado em '+dataBR(p.data),data:p.data,fonte:p.fonte});
+      });
+      indice=itens;return itens;
+    });
+    return carregando;
+  }
+  /* relevância: "ovos" acha bandeja de ovos antes de "massa com ovos" */
+  function relevancia(it,termos){
+    var nome=norm(it.produto),palavras=nome.split(/[^a-z0-9]+/).filter(Boolean);
+    var tudo=nome+' '+norm(it.lugar)+' '+norm(it.detalhe);
+    for(var i=0;i<termos.length;i++)if(tudo.indexOf(raiz(termos[i]))<0)return -1;
+    var primeiro=palavras[0]||'';
+    if(termos.some(function(t){return raiz(primeiro)===raiz(t)}))return 0;
+    /* token nas 2 primeiras palavras é o produto; "massa com ovos" não é ovos */
+    if(termos.every(function(t){return palavras.slice(0,2).some(function(p){return raiz(p)===raiz(t)})}))return 1;
+    if(termos.every(function(t){return nome.indexOf(raiz(t))>=0}))return 2;
+    return 3;
+  }
+  function sparkline(pontos){
+    if(pontos.length<2)return'';
+    var W=150,H=44,precos=pontos.map(function(p){return p.preco});
+    var min=Math.min.apply(null,precos),max=Math.max.apply(null,precos);
+    if(min===max){min*=0.95;max*=1.05}
+    var x=function(i){return 6+i*(W-12)/(pontos.length-1)};
+    var y=function(v){return 6+(max-v)*(H-14)/(max-min)};
+    var caminho=pontos.map(function(p,i){return(i?'L':'M')+x(i).toFixed(1)+' '+y(p.preco).toFixed(1)}).join(' ');
+    var cor=pontos[pontos.length-1].preco>pontos[0].preco?'#c0392b':'#128a52';
+    var circulos=pontos.map(function(p,i){return '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.preco).toFixed(1)+'" r="3.2" fill="'+cor+'"><title>'+dataBR(p.data)+' · '+brl(p.preco)+'</title></circle>'}).join('');
+    return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução do preço no tempo"><path d="'+caminho+'" fill="none" stroke="'+cor+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'+circulos+'</svg>';
+  }
+  function render(achados,termo){
+    if(!termo){caixa.innerHTML='';return}
+    if(!achados.length){
+      caixa.innerHTML='<p class="bp-vazio">😕 Nenhum preço com “'+esc(termo)+'” guardado ainda — nem nos mercados, nem nas lojas, nem no histórico. Sem fonte, produto não entra; tenta outra palavra.</p>';
+      return;
+    }
+    var principais=achados.filter(function(i){return i.rel<=1});
+    var base=principais.length?principais:achados;
+    var vigentes=base.filter(function(i){return !i.referencia});
+    var menor=(vigentes.length?vigentes:base).slice().sort(function(a,b){return a.preco-b.preco||String(b.data||'').localeCompare(String(a.data||''))})[0];
+    /* menor por unidade (embalagem maior pode sair mais barata por ovo/kg) */
+    var menorUnidade=null;
+    base.filter(function(i){return i.unidade&&i.referencia===menor.referencia&&(!menor.unidade||i.unidade.tipo===menor.unidade.tipo)}).forEach(function(i){
+      if(!menorUnidade||i.unidade.valor<menorUnidade.unidade.valor)menorUnidade=i;
+    });
+    var lugares={};achados.forEach(function(i){lugares[norm(i.lugar)]=1});
+    var nLugares=Object.keys(lugares).length;
+    var html='';
+    html+='<div class="bp-resumo'+(menor.referencia?' referencia':'')+'"><span class="trofeu">🏆</span><div class="info">'+
+      '<small>'+(menor.referencia?'Menor preço guardado · referência/vencido, não é oferta atual':'Mais barato agora')+'</small>'+
+      '<b>'+esc(menor.produto)+'</b><span class="onde">📍 '+esc(menor.lugar)+(menor.validade?' · '+esc(menor.validade):'')+'</span></div>'+
+      '<div class="valor">'+brl(menor.preco)+(menor.unidade?'<small>≈ '+brl(menor.unidade.valor)+' '+menor.unidade.rotulo+'</small>':'')+'</div></div>';
+    if(menorUnidade&&menorUnidade!==menor){
+      html+='<p class="bp-contagem">💡 Por unidade sai mais barato: <b>'+esc(menorUnidade.produto)+'</b> no <b>'+esc(menorUnidade.lugar)+'</b> — '+brl(menorUnidade.preco)+' (≈ '+brl(menorUnidade.unidade.valor)+' '+menorUnidade.unidade.rotulo+').</p>';
+    }
+    html+='<p class="bp-contagem">'+achados.length+' '+(achados.length===1?'preço encontrado':'preços encontrados')+' em '+nLugares+' '+(nLugares===1?'lugar':'lugares')+' para “'+esc(termo)+'” — vigente primeiro, do menor para o maior. Vencido fica marcado como referência.</p>';
+    html+=achados.slice(0,30).map(function(i){
+      var selos='';
+      if(i===menor)selos+='<span class="bp-selo">🏆 menor preço</span>';
+      if(menorUnidade&&i===menorUnidade&&i!==menor)selos+='<span class="bp-selo unidade-selo">💡 menor por unidade</span>';
+      selos+=i.referencia?'<span class="bp-selo ref">referência · vencido</span>':'<span class="bp-selo">✅ vigente</span>';
+      selos+='<span class="bp-selo">'+(i.tipo==='loja'?'🏬 loja':'🛒 mercado')+'</span>';
+      return '<article class="bp-item'+(i===menor?' menor':'')+'"><div class="icone">'+icone(i.produto,i.tipo)+'</div>'+
+        '<div class="info"><b>'+esc(i.produto)+'</b>'+selos+
+        '<small>📍 <b>'+esc(i.lugar)+'</b> · '+esc(i.detalhe||'')+(i.validade?' · '+esc(i.validade):'')+
+        (i.fonte?' · <a href="'+esc(i.fonte)+'" target="_blank" rel="noopener">fonte ↗</a>':'')+'</small></div>'+
+        '<div class="bp-preco">'+(i.de&&i.de>i.preco?'<span class="unidade" style="text-decoration:line-through">'+brl(i.de)+'</span>':'')+
+        '<span class="valor">'+brl(i.preco)+'</span>'+
+        (i.unidade?'<span class="unidade">≈ '+brl(i.unidade.valor)+' '+i.unidade.rotulo+'</span>':'')+'</div></article>';
+    }).join('');
+    if(achados.length>30)html+='<p class="bp-contagem">Mostrando os 30 primeiros de '+achados.length+'.</p>';
+    /* ===== evolução do valor no tempo ===== */
+    var series={},ordem=[];
+    base.filter(function(i){return i.data}).forEach(function(i){
+      var k=norm(i.produto)+'|'+norm(i.lugar);
+      if(!series[k]){series[k]={produto:i.produto,lugar:i.lugar,pontos:[]};ordem.push(k)}
+      var s=series[k],ult=s.pontos[s.pontos.length-1];
+      if(ult&&ult.data===i.data){if(i.preco<ult.preco)ult.preco=i.preco}
+      else s.pontos.push({data:i.data,preco:i.preco});
+    });
+    var listaSeries=ordem.map(function(k){var s=series[k];s.pontos.sort(function(a,b){return a.data.localeCompare(b.data)});return s})
+      .sort(function(a,b){return b.pontos.length-a.pontos.length||a.produto.localeCompare(b.produto,'pt-BR')}).slice(0,6);
+    if(listaSeries.length){
+      html+='<div class="bp-bloco"><h3>📈 Evolução do valor no tempo</h3>'+
+        '<p class="sub">Cada ponto é um preço publicado/conferido naquela data, por produto e lugar. Sem coleta antiga inventada.</p>'+
+        listaSeries.map(function(s){
+          var p=s.pontos,primeiro=p[0],ultimo=p[p.length-1];
+          var variacao=p.length>1?(ultimo.preco-primeiro.preco)/primeiro.preco*100:null;
+          var selo=variacao===null?'<span class="bp-var">1 coleta guardada</span>'
+            :variacao>0.05?'<span class="bp-var sobe">🔺 +'+variacao.toFixed(1).replace('.',',')+'%</span>'
+            :variacao<-0.05?'<span class="bp-var desce">🔻 −'+Math.abs(variacao).toFixed(1).replace('.',',')+'%</span>'
+            :'<span class="bp-var">➖ sem mudança</span>';
+          return '<div class="bp-serie"><div class="info"><b>'+esc(s.produto)+'</b>'+
+            '<small>📍 '+esc(s.lugar)+' · '+brl(primeiro.preco)+' em '+dataBR(primeiro.data)+
+            (p.length>1?' → '+brl(ultimo.preco)+' em '+dataBR(ultimo.data)+' · '+p.length+' coletas':'')+'</small></div>'+
+            sparkline(p)+selo+'</div>';
+        }).join('')+'</div>';
+    }
+    /* ===== comparação entre mercados/lojas por dia ou por mês ===== */
+    var grupos={};
+    base.filter(function(i){return i.data}).forEach(function(i){
+      var per=periodo==='dia'?dataBR(i.data):i.data.slice(5,7)+'/'+i.data.slice(0,4);
+      var k=per+'|'+norm(i.lugar);
+      if(!grupos[k]||i.preco<grupos[k].preco)grupos[k]={periodo:per,lugar:i.lugar,produto:i.produto,preco:i.preco,data:i.data,referencia:i.referencia};
+    });
+    var linhas=Object.keys(grupos).map(function(k){return grupos[k]})
+      .sort(function(a,b){return b.data.localeCompare(a.data)||a.preco-b.preco}).slice(0,24);
+    if(linhas.length){
+      var menorLinha=linhas.slice().sort(function(a,b){return a.preco-b.preco})[0];
+      html+='<div class="bp-bloco"><h3>⚖️ Comparação entre mercados e lojas</h3>'+
+        '<p class="sub">Menor preço de cada lugar em cada '+(periodo==='dia'?'dia':'mês')+', do período mais recente para o mais antigo.</p>'+
+        '<div class="bp-toggle" role="group" aria-label="Agrupar comparação por dia ou por mês">'+
+        '<button type="button" data-bp-periodo="dia" class="'+(periodo==='dia'?'ativo':'')+'">Por dia</button>'+
+        '<button type="button" data-bp-periodo="mes" class="'+(periodo==='mes'?'ativo':'')+'">Por mês</button></div>'+
+        '<div class="bp-tabela-wrap"><table class="bp-tabela"><thead><tr><th>'+(periodo==='dia'?'Dia':'Mês')+'</th><th>Lugar</th><th>Produto</th><th class="num">Menor preço</th></tr></thead><tbody>'+
+        linhas.map(function(l){
+          return '<tr'+(l===menorLinha?' class="menor"':'')+'><td>'+esc(l.periodo)+'</td><td>'+esc(l.lugar)+(l===menorLinha?' 🏆':'')+'</td><td>'+esc(l.produto)+'</td><td class="num">'+brl(l.preco)+'</td></tr>';
+        }).join('')+'</tbody></table></div></div>';
+    }
+    caixa.innerHTML=html;
+    caixa.querySelectorAll('[data-bp-periodo]').forEach(function(b){
+      b.addEventListener('click',function(){periodo=b.dataset.bpPeriodo;render(achados,termo)});
+    });
+  }
+  function procurar(){
+    var termo=input.value.trim();
+    if(termo.length<2){caixa.innerHTML='';return}
+    caixa.innerHTML='<p class="bp-vazio">Procurando em mercados, lojas e histórico…</p>';
+    carregar().then(function(itens){
+      var termos=norm(termo).split(/\s+/).filter(Boolean);
+      var achados=itens.map(function(i){var c=Object.assign({},i);c.rel=relevancia(i,termos);return c})
+        .filter(function(i){return i.rel>=0})
+        .sort(function(a,b){return (a.referencia-b.referencia)||(a.rel-b.rel)||(a.preco-b.preco)||String(b.data||'').localeCompare(String(a.data||''))});
+      render(achados,termo);
+    });
+  }
+  var timer=null;
+  input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(procurar,180)});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();procurar()}});
+  if(btn)btn.addEventListener('click',procurar);
+  ['ovos','arroz','café','papel higiênico','geladeira'].forEach(function(ex){
+    var b=document.createElement('button');b.type='button';b.textContent=ex;
+    b.addEventListener('click',function(){input.value=ex;procurar();input.focus()});
+    exemplos.appendChild(b);
+  });
+  /* sincroniza com as buscas que já existiam nas páginas */
+  ['busca','busca-geral'].forEach(function(id){
+    var outro=document.getElementById(id);
+    if(outro&&outro!==input)outro.addEventListener('input',function(){
+      if(outro.value.trim().length>=2){input.value=outro.value;procurar()}
+    });
+  });
+  carregar();
+})();
+</script>
 
 <script>
 /* ===== páginas separadas: cada tela mostra só a sua parte ===== */
