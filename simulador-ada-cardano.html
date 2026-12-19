@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulador ADA Cardano — sem dinheiro real</title><meta name="description" content="Simulação educacional de Cardano ADA, sem compra, sem carteira e sem dinheiro real."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07111f;color:#eef4ff}header{background:linear-gradient(135deg,#0033ad,#0b63ce);padding:28px 18px}.wrap{max-width:1080px;margin:auto}h1{margin:0;font-size:clamp(28px,6vw,48px)}.sub{opacity:.92}.alerta{background:#fff3cd;color:#664d03;border-radius:14px;padding:14px;margin:18px 0;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#101e33;border:1px solid #24405f;border-radius:18px;padding:18px;box-shadow:0 10px 30px #0005}label{display:block;font-weight:700;margin:12px 0 6px}input{width:100%;padding:13px;border-radius:12px;border:1px solid #38587c;background:#0a1729;color:#fff;font-size:18px}button{border:0;border-radius:12px;padding:13px 16px;font-weight:800;cursor:pointer;background:#2f80ed;color:white;margin:6px 4px 0 0}button.sec{background:#223a59}.big{font-size:34px;font-weight:900}.pos{color:#39d98a}.neg{color:#ff6b6b}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #24405f;text-align:right}td:first-child,th:first-child{text-align:left}canvas{width:100%;height:260px;background:#0a1729;border-radius:14px}footer{padding:24px 18px;color:#b9c9dd}a{color:#8ec5ff}@media(max-width:600px){.big{font-size:28px}table{font-size:14px}}
+</style></head><body><header><div class="wrap"><h1>₳ Simulador ADA Cardano</h1><p class="sub">Testar cenários, aportes mensais e staking simulado — aprendendo sem arriscar dinheiro.</p></div></header><main class="wrap" style="padding:0 18px 30px">
+<div class="alerta">⚠️ SIMULAÇÃO EDUCACIONAL: não compra, não vende, não conecta carteira e não usa dinheiro real. Não é recomendação de investimento. Preço inicial é exemplo editável — confira o preço atual numa fonte confiável antes de qualquer decisão fora daqui.</div>
+<section class="grid">
+<div class="card"><h2>1. Teus números</h2>
+<label>Valor inicial simulado (R$)</label><input id="inicial" type="number" value="500" min="0" step="10">
+<label>Aporte por mês (R$)</label><input id="mensal" type="number" value="100" min="0" step="10">
+<label>Preço da ADA hoje — exemplo editável (R$)</label><input id="preco" type="number" value="0.60" min="0.0001" step="0.01">
+<label>Tempo (meses)</label><input id="meses" type="number" value="24" min="1" max="240">
+<label>Staking simulado ao ano (%)</label><input id="staking" type="number" value="3" min="0" max="20" step="0.1">
+<label>Taxa simulada por compra (%)</label><input id="taxa" type="number" value="0.5" min="0" max="10" step="0.1">
+<button onclick="calcular()">▶ Simular</button><button class="sec" onclick="salvar()">💾 Salvar no aparelho</button><button class="sec" onclick="limpar()">Limpar</button>
+</div>
+<div class="card"><h2>2. Resultado se o preço ficar igual</h2><div class="big" id="saldo">—</div><p id="detalhe"></p><p id="ada"></p><p id="lucro"></p></div>
+<div class="card"><h2>Como ler</h2><p>Exemplo: R$ 500 hoje + R$ 100 por mês. Se a ADA cair, o saldo simulado cai junto. Staking aumenta a quantidade de ADA na simulação, mas não garante ganho em reais.</p><p>Teste também o cenário de queda antes de pensar em dinheiro real.</p></div>
+</section>
+<section class="card" style="margin-top:16px"><h2>3. E se o preço mudar?</h2><table><thead><tr><th>Cenário</th><th>Preço final</th><th>Saldo</th><th>Resultado</th></tr></thead><tbody id="cenarios"></tbody></table></section>
+<section class="card" style="margin-top:16px"><h2>4. Evolução mês a mês</h2><canvas id="grafico" width="1000" height="300"></canvas><p>Azul: total aportado. Verde: saldo simulado com preço igual e staking.</p></section>
+<p><a href="meus-sites.html">← Voltar para Meus sites</a></p></main><footer><div class="wrap">Feito para aprender. Cripto pode cair forte e zerar estratégias alavancadas; aqui não há alavancagem, bot, sinal nem promessa de lucro.</div></footer>
+<script>
+const $=id=>document.getElementById(id), brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function calcular(){
+ const inicial=+$('inicial').value||0,mensal=+$('mensal').value||0,preco=Math.max(+$('preco').value||0.0001,0.0001),meses=Math.min(Math.max(+$('meses').value||1,1),240),stk=(+$('staking').value||0)/100,taxa=(+$('taxa').value||0)/100;
+ let ada=inicial*(1-taxa)/preco, aportado=inicial, serie=[{m:0,a:aportado,s:ada*preco}];
+ for(let m=1;m<=meses;m++){ada*=Math.pow(1+stk,1/12);ada+=mensal*(1-taxa)/preco;aportado+=mensal;serie.push({m,a:aportado,s:ada*preco});}
+ const saldo=ada*preco, dif=saldo-aportado;
+ $('saldo').textContent=brl(saldo);$('detalhe').textContent=`Total aportado na simulação: ${brl(aportado)} em ${meses} meses.`;
+ $('ada').textContent=`Quantidade simulada: ${ada.toLocaleString('pt-BR',{maximumFractionDigits:2})} ADA.`;
+ $('lucro').innerHTML=`Diferença: <b class="${dif>=0?'pos':'neg'}">${brl(dif)} (${aportado?((dif/aportado)*100).toFixed(1):0}%)</b>`;
+ const cen=[[-80,'Cai 80%'],[-50,'Cai 50%'],[-25,'Cai 25%'],[0,'Fica igual'],[50,'Sobe 50%'],[100,'Dobra'],[300,'Sobe 300%']];
+ $('cenarios').innerHTML=cen.map(([p,n])=>{const pf=preco*(1+p/100),s=ada*pf,d=s-aportado;return `<tr><td>${n}</td><td>${brl(pf)}</td><td>${brl(s)}</td><td class="${d>=0?'pos':'neg'}">${brl(d)}</td></tr>`}).join('');
+ desenhar(serie);return{ada,aportado,saldo};
+}
+function desenhar(s){const c=$('grafico'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const max=Math.max(...s.map(p=>Math.max(p.a,p.s)),1);const px=i=>40+i/(s.length-1||1)*920,py=v=>270-v/max*240;
+ [['a','#2f80ed'],['s','#39d98a']].forEach(([k,cor])=>{x.beginPath();x.strokeStyle=cor;x.lineWidth=4;s.forEach((p,i)=>i?x.lineTo(px(i),py(p[k])):x.moveTo(px(i),py(p[k])));x.stroke();});
+ x.fillStyle='#dbeafe';x.font='20px system-ui';x.fillText(brl(max),40,28);}
+function salvar(){const d={};['inicial','mensal','preco','meses','staking','taxa'].forEach(id=>d[id]=$(id).value);localStorage.setItem('simulador-ada',JSON.stringify(d));alert('Simulação salva neste aparelho.');}
+function limpar(){localStorage.removeItem('simulador-ada');location.reload();}
+try{const d=JSON.parse(localStorage.getItem('simulador-ada')||'{}');Object.keys(d).forEach(id=>{if($(id))$(id).value=d[id]});}catch(e){}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcular));calcular();
+</script></body></html>
