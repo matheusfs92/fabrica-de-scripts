@@ -270,3 +270,16 @@ Entraram copiados: Segunda do Frango 14/12 e 07/12/2026 e Horti
 01–02/12/2026 (vencidos/referência), com 4 preços conferidos de
 14/12 no histórico. Post novo: adicionar em
 `encartes-facebook.json`.
+
+## Monaco Atacado — Facebook (19/12/2026)
+
+Link share enviado pelo Matheus (`facebook.com/share/p/1AXojneNnN/`)
+= **Monaco Atacado/Varejo** (`@monacoatacadoevarejo`, Av. São
+Borja, 606, Rio Branco). O script **não tinha pegado** — entrou
+agora: `coletar_monaco` vigia o perfil todo dia e o post
+"Carrinho Cheio Natal Monaco 18–20/12/2026" (vigente) está em
+`encartes-facebook.json`, copiado para dentro do site com dedupe.
+Limite: post em carrossel no Facebook entrega ao robô só a imagem
+principal (capa); as páginas internas de preço não são copiadas
+automaticamente — conferir no post oficial. Post novo: adicionar
+em `encartes-facebook.json`.
