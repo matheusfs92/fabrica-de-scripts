@@ -125,14 +125,14 @@ html,body{overflow-x:clip;max-width:100%}
 }
 
 /* Montagem ao vivo + exemplos (19/12): ver cada bloco entrando, no celular */
-#montagemAoVivo{position:fixed;inset:0;z-index:10001;background:rgba(3,7,18,.97);display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px}
+#montagemAoVivo{position:fixed;inset:0;height:100dvh;z-index:10001;background:rgba(3,7,18,.97);display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;padding:10px}
 #montagemAoVivo[hidden]{display:none}
 .montTopo{color:#fff;display:grid;gap:6px}.montTopo strong{font-size:1.12rem}
 #montStatus{font-size:1.02rem;font-weight:750;color:#bbf7d0;min-height:1.5em}
 .montBarra{height:14px;background:#1f2937;border:1px solid #475569;border-radius:999px;overflow:hidden}
 #montProgresso{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#38bdf8);transition:width .45s ease}
 #montPalco{overflow:auto;display:grid;justify-items:center;align-items:start;background:radial-gradient(circle at 1px 1px,#334155 1px,transparent 0);background-size:22px 22px;border:1px solid #334155;border-radius:18px;padding:8px;min-height:0}
-#montFrame{width:min(390px,100%);height:100%;min-height:420px;border:6px solid #1f2937;border-radius:26px;background:#fff}
+#montFrame{width:min(390px,100%);height:100%;min-height:0;border:6px solid #1f2937;border-radius:26px;background:#fff}
 .montAcoes{display:flex;flex-wrap:wrap;gap:7px}.montAcoes .btn{flex:1 1 28%;padding:12px 8px;font-size:.98rem}
 .exemplos{max-width:1600px;margin:14px auto 0;padding:0 12px}
 .exemplosGrade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
@@ -164,6 +164,7 @@ html,body{overflow-x:clip;max-width:100%}
 <p>Descreva uma vez e o criador monta sozinho um site profissional completo, com interações automáticas e histórico dos 5 registros mais recentes. Depois ajuste os blocos, confira no celular e baixe ou publique grátis.</p></section>
 <section class="automatico" aria-labelledby="tituloAutomatico"><div class="painel">
 <h2 id="tituloAutomatico">✨ Criar site sozinho — automático e profissional</h2>
+<button class="btn primario" style="display:block;width:100%;padding:18px 12px;font-size:1.25rem;font-weight:800;background:#22c55e;border-color:#22c55e;color:#052e16;margin:10px 0" onclick="verMontandoAgora()">▶️ TOCA AQUI: ver o site se montando agora</button>
 <p>Preencha o básico e toque no botão verde. Ele escolhe tema, textos, seções, contato, perguntas frequentes, SEO e interações. Nada é publicado sem você mandar.</p>
 <div class="passosAuto"><span><b>1 · Descreva</b><br>Tipo, nome e o que você faz.</span><span><b>2 · Ele monta sozinho</b><br>Visual, textos e interações prontos.</span><span><b>3 · Você assume o controle</b><br>Visualize, ajuste, baixe ou publique.</span></div>
 <div class="autoGrade">
@@ -927,6 +928,7 @@ function melhorarSozinho(mostrarMontagem){
 
 /* ===== Montagem ao vivo: ver cada bloco entrando (19/12) ===== */
 let mont={timer:null,passo:0,ordem:[],pausado:false,velocidade:850,titulo:""};
+function verMontandoAgora(){if(!blocos.length)criarAutomatico(false);verMontando(site.nome||"Meu site")}
 function verMontando(titulo){
  if(!blocos.length){$("msgAutomatico").textContent="Ainda não há blocos. Crie um site sozinho ou toque num exemplo abaixo.";return}
  fecharVisualizacao();
@@ -1039,5 +1041,6 @@ ligarEditor();sincronizarSite();
 try{const r=localStorage.getItem("criador-sites:rascunho");if(r&&JSON.parse(r).blocos?.length)aplicarProjeto(JSON.parse(r));else modelo("simples")}
 catch(e){modelo("simples")}
 historico=[];futuro=[];registrar();ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();renderExemplos();
+if(new URLSearchParams(location.search).get("montando")==="1"||location.hash==="#montando"){setTimeout(()=>verMontandoAgora(),350)}
 window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,abrirVisualizacao,fecharVisualizacao,assumirControle,verMontando,fecharMontagem,pausarMontagem,pularMontagem,carregarExemplo,pesquisarGitHub,meusReposGitHub,EXEMPLOS,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
 </script><script>window.RESULTADO_PRONTO={tipo:"site"};</script><script src="resultado-pronto.js?v=202612161535"></script></body></html>
