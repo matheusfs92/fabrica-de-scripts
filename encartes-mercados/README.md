@@ -122,3 +122,28 @@ também são clicáveis e abrem a página do assunto.
 - Link antigo continua valendo: `#salvos`, `#destaques`,
   `#metodologia` etc. abrem a página certa. Sem JavaScript, todas
   as seções aparecem de uma vez (nada fica escondido).
+
+## Rede Ávila e Supermercado Nunes (19/12/2026)
+
+- **Rede Ávila** (`redeavila.com.br/ofertas`): o script olha a página
+  oficial todo dia, baixa as páginas do encarte (imagem Wix grande,
+  banner/logo fora) e guarda dentro do site + histórico. Encarte novo
+  troca o id e o antigo fica guardado. Atenção: em 19/12/2026 a
+  página oficial ainda mostrava encarte de **11 a 14/04/2024** —
+  ele está marcado vencido/referência, nunca vigente. A validade
+  desse encarte foi conferida na imagem e está registrada no
+  `coletor.py` (`REDE_AVILA_VALIDADE_CONFERIDA`); encarte novo sem
+  validade conferida entra como "conferir", nunca vigente por chute.
+  Preços conferidos da Ávila (abril/2024 da página oficial e
+  encartes recentes do Facebook oficial, já vencidos) estão em
+  `precos-conferidos.json` e alimentam o histórico.
+- **Supermercado Nunes** (Av. Henrique Bier, Campina): não tem site
+  próprio; oferta sai no Facebook/Instagram oficial. O script olha
+  a página pública todo dia: se um dia publicar imagem de encarte
+  aberta, guarda igual aos outros; se a rede social entregar só
+  tela de login/bloquear o robô, registra o aviso na página (seção
+  Mercados acompanhados) e não inventa oferta. Os links oficiais
+  ficam na página para conferir antes de sair.
+- Os avisos de cada coleta (site desatualizado, robô bloqueado etc.)
+  aparecem na página, em Mercados acompanhados — autonomia com
+  limite dito, não escondido.
