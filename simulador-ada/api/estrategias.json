@@ -1,0 +1,70 @@
+{
+ "nome": "Simulador ADA Cardano — estratégias",
+ "autor": "Matheus Farias (@matheusfs1992), São Leopoldo/RS",
+ "atualizado_em": "2026-12-19T19:44:47.160291+00:00",
+ "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html",
+ "aviso": "Simulação educacional: sem compra, sem venda automática, sem bot, sem alavancagem e sem promessa de lucro. Não é recomendação de investimento. Endereço público é só leitura; nunca cole frase-semente ou chave privada.",
+ "privacidade": "Esta API não contém endereço de carteira, saldo real nem operações de ninguém. Exemplo com 1.000 ADA; use as fórmulas para outro saldo.",
+ "estrategia_principal": {
+  "nome": "Rebalanceamento sem dinheiro novo",
+  "regra": {
+   "gatilho_alta_pct": 2.0,
+   "tirar_da_posicao_pct": 10.0,
+   "taxa_por_operacao_pct": 0.5,
+   "aporte_novo_brl": 0,
+   "ciclos_tabela": 10
+  },
+  "descricao": "Não colocar dinheiro novo. A cada alta de 2% no preço, tirar 10% da posição em ADA e guardar em reais (reserva). Protege parte do ganho se depois cair; em alta forte rende menos que não tirar nada e a posição encolhe rápido (após 10 retiradas restam 34,9% das ADA).",
+  "tabela_exemplo": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada/api/rebalanceamento.json"
+ },
+ "estrategias_da_carteira": [
+  {
+   "id": 1,
+   "nome": "Sem colocar dinheiro novo",
+   "descricao": "Aporte R$ 0; a tentativa de ganho é o rebalanceamento. Se a ADA só cair, nenhuma retirada dispara e o saldo cai junto."
+  },
+  {
+   "id": 2,
+   "nome": "Meta e prazo",
+   "descricao": "Meta em R$ vira número acompanhável: falta = meta - valor atual; preço necessário = meta / quantidade de ADA."
+  },
+  {
+   "id": 3,
+   "nome": "Faixas de alerta",
+   "descricao": "Definir antes o que fazer em -30%, -15%, +50% e +100% de preço. Decisão no susto costuma ser a pior."
+  },
+  {
+   "id": 4,
+   "nome": "Realização escalonada (simulação)",
+   "descricao": "Travar 10% da posição a +50%, +100% e +300%. Reduz o risco de devolver tudo numa queda e também o ganho se continuar subindo."
+  },
+  {
+   "id": 5,
+   "nome": "Staking",
+   "descricao": "~3% ao ano simulado sobre a quantidade delegada. Não compensa queda forte de preço; ADA delegada continua do dono, sem trava."
+  },
+  {
+   "id": 6,
+   "nome": "Tamanho da posição",
+   "descricao": "Concentração = valor em ADA / patrimônio total, comparada ao limite do perfil de risco. Acima do limite: pausar aportes novos em vez de vender no desespero."
+  }
+ ],
+ "formulas": {
+  "valor_carteira_brl": "quantidade_ada * preco_brl",
+  "resultado_vs_custo_brl": "quantidade_ada * (preco_brl - custo_medio_brl)",
+  "preco_para_meta_brl": "meta_brl / quantidade_ada",
+  "staking_ano_ada": "quantidade_ada * 0.03",
+  "rebalanceamento_ciclo": "preco *= 1.02; vender = ada * 0.10; reserva += vender * preco * (1 - 0.005); ada -= vender",
+  "lucro_total_vs_hoje_brl": "(ada_restante * preco + reserva) - valor_de_hoje",
+  "lucro_travado_brl": "soma de vender * (preco_da_retirada - preco_de_hoje) - taxas"
+ },
+ "cenarios_de_preco_da_pagina_pct": [
+  -80,
+  -50,
+  -25,
+  0,
+  50,
+  100,
+  300
+ ]
+}
