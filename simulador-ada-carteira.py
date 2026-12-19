@@ -82,7 +82,16 @@ def main():
     for pct in (-50, -25, 50, 100, 300):
         print(f"3) Se o preço mudar {pct:+d}%: saldo vai para {brl(valor*(1+pct/100))}.")
     print("4) Realização escalonada simulada: travar 10% a +50%, 10% a +100% e 10% a +300% reduz risco, mas também reduz ganho se continuar subindo.")
-    print("5) Regra de segurança: não usar alavancagem, não conectar carteira em site que promete lucro e só aportar o que não faz falta.")
+    # Rebalanceamento: tirar 10% a cada +2% (taxa simulada de 0,5%)
+    for ciclos in (1, 5, 10):
+        ada_r, reserva, preco_r = total, 0.0, preco
+        for _ in range(ciclos):
+            preco_r *= 1.02
+            bruto = ada_r * 0.10 * preco_r
+            reserva += bruto * 0.995
+            ada_r *= 0.90
+        print(f"5) Rebalanceamento {ciclos}x (+2%, tirar 10%): restam {ada_r:,.2f} ADA, reserva {brl(reserva)}, total {brl(ada_r*preco_r+reserva)} contra {brl(total*preco_r)} sem tirar.")
+    print("6) Regra de segurança: não usar alavancagem, não conectar carteira em site que promete lucro e só aportar o que não faz falta.")
     print("\nNão é recomendação de investimento.")
 
 
