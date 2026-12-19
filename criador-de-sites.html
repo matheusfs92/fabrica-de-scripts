@@ -163,7 +163,7 @@ html,body{overflow-x:clip;max-width:100%}
 .vitrineAcoes{display:flex;flex-wrap:wrap;gap:10px}
 .vitrineAcoes .btn{padding:16px 22px;font-size:1.08rem;border-radius:999px;min-height:56px}
 .vitrineAcoes .principal{background:#22c55e;border-color:#22c55e;color:#052e16;font-weight:900}
-.vitrineAcoes .fantasma{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.5);color:#fff;font-weight:850}
+.vitrineAcoes .fantasma,.ferramentasRapidas .fantasma{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.5);color:#fff;font-weight:850}
 .vitrineEstilos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .vitrineEstilos button{border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:9px 15px;font-weight:800;min-height:44px}
 .vitrineEstilos button.ativo{outline:3px solid #fff;outline-offset:2px}
@@ -204,6 +204,44 @@ html,body{overflow-x:clip;max-width:100%}
 .exemploCapa .icone{position:absolute;right:14px;top:12px;font-size:2.2rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 .exemploCapa strong{font-size:1.25rem;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .exemploCard .exemploCorpo{padding:14px;display:grid;gap:8px}
+
+/* ===== Ferramentas + CSS novo (19/12 noite): editor igual aplicativo ===== */
+body .barra{padding:10px 12px;gap:8px;box-shadow:0 10px 30px rgba(2,20,12,.18)}
+body .barra .marca{font-size:1.05rem;letter-spacing:-.02em}
+body .barra .btn{border-radius:999px;padding:9px 14px}
+body .painel{border-radius:22px;padding:18px;box-shadow:0 12px 34px rgba(15,23,42,.10)}
+body .painel h2{font-size:1.12rem;letter-spacing:-.02em}
+body .abas{background:var(--painel2);border:1px solid var(--linha);border-radius:999px;padding:5px;gap:5px}
+body .abas .btn{border:0;background:transparent;border-radius:999px;padding:10px 14px;flex:1}
+body .abas .btn.ativo{background:#0b5d3b;color:#fff}
+body input,body select,body textarea{border-radius:14px;padding:12px 14px}
+body label{font-size:.92rem}
+body .blocoBtn{position:relative;overflow:hidden;border-radius:18px;padding:14px 14px 14px 20px;min-height:74px;
+ transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+body .blocoBtn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#94a3b8}
+body .blocoBtn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,23,42,.14)}
+body .blocoBtn:active{transform:scale(.98)}
+body .blocoBtn[data-grupo="app"]::before{background:linear-gradient(180deg,#22c55e,#0ea5e9)}
+body .blocoBtn[data-grupo="texto"]::before{background:#2563eb}
+body .blocoBtn[data-grupo="midia"]::before{background:#ec4899}
+body .blocoBtn[data-grupo="acao"]::before{background:#16a34a}
+body .blocoBtn[data-grupo="dados"]::before{background:#d97706}
+body .blocoBtn[data-grupo="loja"]::before{background:#7c3aed}
+.buscaBloco{margin:0 0 10px}
+.buscaBloco input{width:100%;border-radius:999px;padding:13px 18px;font-size:1rem}
+.gruposLegenda{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.gruposLegenda span{border:1px solid var(--linha);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:750;color:var(--suave)}
+body .modeloBtn,body .tema,body .camada{border-radius:16px;padding:13px 14px}
+body .camada.sel{outline:3px solid #22c55e;border-color:#22c55e}
+body #palcoWrap{border-radius:24px}
+body #previaWrap{border-radius:24px;padding:14px}
+body .historicoItem{border-radius:20px}
+body .exemploCard{border-radius:22px;box-shadow:0 12px 30px rgba(15,23,42,.12)}
+body .autoAcoes .btn,body .montAcoes .btn{border-radius:999px}
+.ferramentasRapidas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ferramentasRapidas .btn{flex:1 1 42%;padding:13px 12px;border-radius:999px;font-weight:850}
+@media(max-width:720px){body .painel{padding:15px;border-radius:20px}body .grade{grid-template-columns:1fr 1fr}
+ body .blocoBtn{min-height:82px;padding:13px 11px 13px 18px}body .barra .btn{padding:8px 11px}}
 </style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head><body>
 <header class="barra">
@@ -236,6 +274,12 @@ html,body{overflow-x:clip;max-width:100%}
 <div class="vitrineAcoes">
 <button class="btn principal" onclick="verMontandoAgora()">▶️ Ver montando agora</button>
 <button class="btn fantasma" onclick="document.querySelector('.automatico').scrollIntoView({behavior:'smooth'})">✨ Criar o meu site</button>
+</div>
+<div class="ferramentasRapidas">
+<button class="btn fantasma" onclick="ideiaAutomatica()">🎲 Ideia automática</button>
+<button class="btn fantasma" onclick="melhorarSozinho()">🪄 Melhorar o atual</button>
+<button class="btn fantasma" onclick="abrirVisualizacao()">👀 Visualizar / controle</button>
+<button class="btn fantasma" onclick="document.querySelector('#historicoCriacoes').scrollIntoView({behavior:'smooth'})">🕘 Histórico (5)</button>
 </div>
 <div class="vitrineEstilos" aria-label="Trocar o estilo da vitrine">
 <button type="button" class="ativo" style="background:linear-gradient(135deg,#0b2440,#0b5d3b)" onclick="estiloVitrine(this,'verde')">🟢 Verde</button>
@@ -331,7 +375,11 @@ html,body{overflow-x:clip;max-width:100%}
       <button class="btn" data-aba="tema" onclick="mostrarAba('tema')">Tema</button>
       <button class="btn" data-aba="camadas" onclick="mostrarAba('camadas')">Camadas</button>
     </div>
-    <div id="aba-blocos"><div class="grade" id="paleta"></div>
+    <div id="aba-blocos">
+      <div class="buscaBloco"><input id="buscaBloco" type="search" placeholder="🔎 Procurar um bloco… ex.: busca, foto, Pix" aria-label="Procurar um bloco" oninput="filtrarBlocos(this.value)"></div>
+      <div class="gruposLegenda"><span>🟢 aplicativo</span><span>🔵 texto</span><span>🩷 foto e vídeo</span><span>🟩 ação</span><span>🟠 dados</span><span>🟣 loja</span></div>
+      <p id="msgBuscaBloco" role="status" style="margin:0 0 8px"></p>
+      <div class="grade" id="paleta"></div>
       <label>Desenhar retângulo e virar bloco</label>
       <div class="duas"><select id="tipoDesenho"></select><button class="btn" onclick="modoDesenho()">✏️ Desenhar</button></div>
       <label>Desenho de referência (foto do seu rascunho)</label>
@@ -1565,7 +1613,20 @@ function assumirControle(){fecharVisualizacao();mostrarAba("blocos");ajustarZoom
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("montagemAoVivo").hidden)fecharMontagem();else if(!$("visualizarControle").hidden)fecharVisualizacao()});
 
 // montar controles
+const GRUPO_BLOCO={topoapp:"app",heroapp:"app",indicadores:"app",buscaapp:"app",atalhos:"app",passos:"app",confianca:"app",abasapp:"app",menu:"app",
+ titulo:"texto",subtitulo:"texto",texto:"texto",lista:"texto",faq:"texto",depoimento:"texto",rodape:"texto",divisor:"texto",
+ imagem:"midia",video:"midia",galeria:"midia",mapa:"midia",
+ botao:"acao",whatsapp:"acao",pix:"acao",formulario:"acao",contagem:"acao",
+ numero:"dados",grafico:"dados",card:"dados",produto:"loja"};
+function filtrarBlocos(termo){
+ const t=String(termo||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+ let achados=0;
+ document.querySelectorAll("#paleta .blocoBtn").forEach(b=>{
+  const mostrar=!t||b.dataset.busca.includes(t);b.style.display=mostrar?"":"none";if(mostrar)achados++});
+ const msg=$("msgBuscaBloco");if(msg)msg.textContent=t?(achados?achados+" bloco(s) com esse nome. Toque para adicionar.":"Nenhum bloco com esse nome. Apague a busca para ver todos."):""}
 Object.entries(TIPOS).forEach(([t,[nome,desc]])=>{const b=document.createElement("button");b.className="blocoBtn";
+ b.dataset.tipo=t;b.dataset.grupo=GRUPO_BLOCO[t]||"texto";
+ b.dataset.busca=(nome+" "+desc+" "+t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  b.innerHTML=esc(nome)+"<small>"+esc(desc)+"</small>";b.onclick=()=>novo(t);$("paleta").appendChild(b);
  const o=document.createElement("option");o.value=t;o.textContent=nome;$("tipoDesenho").appendChild(o)});
 FONTES.forEach(([v,n])=>{[$("fonteSite"),$("fFamilia")].forEach(s=>{const o=document.createElement("option");o.value=v;o.textContent=n;s.appendChild(o)})});
