@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T21:14:50.766279+00:00",
+ "atualizado_em": "2026-12-19T21:22:34.892926+00:00",
  "nota": "Histórico real: cada registro é um preço publicado/conferido naquela data, com fonte. Nada é estimado. O coletor adiciona uma coleta nova a cada vez que roda.",
  "precos": [
   {
@@ -1046,8 +1046,14 @@
    "fim": "19/12/2026",
    "vigente": true,
    "link": "https://e.issuu.com/embed.html?d=macromix_cooperado_ocergs_10_a_19_dez&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2378_cluster_1_pagina_1_a252f8ebf6.png",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-cooperado-ocergs-10-a-19-12-10-12-2026/capa-ee631852.png",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2378_cluster_1_pagina_1_a252f8ebf6.png",
+   "id": "macromix-cooperado-ocergs-10-a-19-12-10-12-2026",
+   "capa_local": "encartes-mercados/arquivos/macromix-cooperado-ocergs-10-a-19-12-10-12-2026/capa-ee631852.png",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-cooperado-ocergs-10-a-19-12-10-12-2026/mini-capa-ee631852.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
   },
   {
    "mercado": "Macromix Atacado",
@@ -1056,8 +1062,14 @@
    "fim": "19/12/2026",
    "vigente": true,
    "link": "https://e.issuu.com/embed.html?d=vale_a_pena_vir_no_f_ndi_natal_macromix_18_a_19_de&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vale_a_Pena_Vir_no_Findi_Natal_Macromix_18_a_19_dez_2f86967e43.png",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a/capa-fef08a78.png",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vale_a_Pena_Vir_no_Findi_Natal_Macromix_18_a_19_dez_2f86967e43.png",
+   "id": "macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a",
+   "capa_local": "encartes-mercados/arquivos/macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a/capa-fef08a78.png",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a/mini-capa-fef08a78.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
   },
   {
    "mercado": "Macromix Atacado",
@@ -1066,8 +1078,14 @@
    "fim": "19/12/2026",
    "vigente": true,
    "link": "https://e.issuu.com/embed.html?d=cooperado_ver_o_14_a_19_dez&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Macromix_Cooperado_Verao_14_a_19_dez_pagina_1_07fc2cc455.png",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/capa-734a7617.png",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Macromix_Cooperado_Verao_14_a_19_dez_pagina_1_07fc2cc455.png",
+   "id": "macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026",
+   "capa_local": "encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/capa-734a7617.png",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/mini-capa-734a7617.jpg",
+   "paginas_guardadas": 2,
+   "registro_local": true
   },
   {
    "mercado": "Macromix Atacado",
@@ -1076,8 +1094,14 @@
    "fim": "21/12/2026",
    "vigente": false,
    "link": "https://e.issuu.com/embed.html?d=vem_fazer_neg_cio_macromix_21_dez&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vem_Fazer_Negocio_Macromix_21_dez_page_0001_640fdedc51.jpg",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-macromix-vem-fazer-negocio-21-12-21-12-2026/capa-73ef1480.jpg",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Vem_Fazer_Negocio_Macromix_21_dez_page_0001_640fdedc51.jpg",
+   "id": "macromix-macromix-vem-fazer-negocio-21-12-21-12-2026",
+   "capa_local": "encartes-mercados/arquivos/macromix-macromix-vem-fazer-negocio-21-12-21-12-2026/capa-73ef1480.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-macromix-vem-fazer-negocio-21-12-21-12-2026/mini-capa-73ef1480.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
   },
   {
    "mercado": "Macromix Atacado",
@@ -1086,8 +1110,14 @@
    "fim": "23/12/2026",
    "vigente": true,
    "link": "https://e.issuu.com/embed.html?d=especial_presentes_de_natal_14_a_23_dez&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Especial_Presentes_de_Natal_Macromix_14_a_23_dez_pagina_1_da7b0e8248.png",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/capa-14267c6a.png",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Especial_Presentes_de_Natal_Macromix_14_a_23_dez_pagina_1_da7b0e8248.png",
+   "id": "macromix-natal-macromix-especial-presentes-14-a-23-12-14-12",
+   "capa_local": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/capa-14267c6a.png",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/mini-capa-14267c6a.jpg",
+   "paginas_guardadas": 8,
+   "registro_local": true
   },
   {
    "mercado": "Macromix Atacado",
@@ -1096,8 +1126,14 @@
    "fim": "23/12/2026",
    "vigente": true,
    "link": "https://e.issuu.com/embed.html?d=ofertas_semanais_macromix_natal_5_ed_17_a_23_dez&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Ofertas_Semanais_Macromix_Natal_5_ed_17_a_23_dez_pagina_1_1c65546c21.png",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/capa-060a6140.png",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Ofertas_Semanais_Macromix_Natal_5_ed_17_a_23_dez_pagina_1_1c65546c21.png",
+   "id": "macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1",
+   "capa_local": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/capa-060a6140.png",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/mini-capa-060a6140.jpg",
+   "paginas_guardadas": 8,
+   "registro_local": true
   },
   {
    "mercado": "Macromix Atacado",
@@ -1106,8 +1142,14 @@
    "fim": "16/12/2026",
    "vigente": false,
    "link": "https://e.issuu.com/embed.html?d=dia_do_feir_o_natal_16_dez&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Dia_do_Feirao_Natal_Macromix_16_dez_pagina_1_b91ec05c30.png",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/capa-1d10b669.png",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/Dia_do_Feirao_Natal_Macromix_16_dez_pagina_1_b91ec05c30.png",
+   "id": "macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei",
+   "capa_local": "encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/capa-1d10b669.png",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/mini-capa-1d10b669.jpg",
+   "paginas_guardadas": 2,
+   "registro_local": true
   },
   {
    "mercado": "Macromix Atacado",
@@ -1116,8 +1158,14 @@
    "fim": "16/12/2026",
    "vigente": false,
    "link": "https://e.issuu.com/embed.html?d=semanal_natal_4_ed_10_a_16_dez&u=macromix",
-   "capa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2371_pagina_1_3efd813a33.png",
-   "fonte": "https://macromixatacado.com.br/ofertas"
+   "capa": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/capa-4963c0b0.png",
+   "fonte": "https://macromixatacado.com.br/ofertas",
+   "capa_externa": "https://macromix.blob.core.windows.net/cms-macromix/uploads/campanha_2371_pagina_1_3efd813a33.png",
+   "id": "macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1",
+   "capa_local": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/capa-4963c0b0.png",
+   "capa_miniatura": "encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/mini-capa-4963c0b0.jpg",
+   "paginas_guardadas": 8,
+   "registro_local": true
   },
   {
    "mercado": "Rede Ávila Supermercados",
@@ -1127,7 +1175,7 @@
    "vigente": false,
    "estado": "vencido",
    "link": "https://www.redeavila.com.br/ofertas",
-   "capa": "https://static.wixstatic.com/media/a0b220_a17ccf67577f47fcac39c744c82f7e91~mv2.jpeg",
+   "capa": "encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/capa-66e45428.jpg",
    "paginas": [
     "https://static.wixstatic.com/media/a0b220_a17ccf67577f47fcac39c744c82f7e91~mv2.jpeg",
     "https://static.wixstatic.com/media/a0b220_3e89c6d41c9d4622ac640f6a7efa0a7f~mv2.jpeg",
@@ -1135,7 +1183,12 @@
     "https://static.wixstatic.com/media/a0b220_c29628bdbf504965b03171f4a32e1a1b~mv2.jpeg"
    ],
    "id": "rede-avila-ofertas-45ef114d",
-   "fonte": "https://www.redeavila.com.br/ofertas"
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "capa_externa": "https://static.wixstatic.com/media/a0b220_a17ccf67577f47fcac39c744c82f7e91~mv2.jpeg",
+   "capa_local": "encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/capa-66e45428.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/mini-capa-66e45428.jpg",
+   "paginas_guardadas": 4,
+   "registro_local": true
   },
   {
    "mercado": "Grupo Economix — Super Economix + Eco Atacadista",
@@ -1144,362 +1197,7 @@
    "fim": "20/12/2026",
    "vigente": true,
    "link": "https://www.instagram.com/p/DhDKnZ5Fexc/",
-   "capa": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGb0zCL&_nc_oc=Adr7Qf-c9H6-WdVYb4wTVGnHmRABd6p_FFnV5egfUYgfOXTj1SJ5TOrlwK7rwAv21sM742p-HxQ3ujmr5cs0bMHB&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVv-6t2e70HvGPFAIXFHTdV3l2pls4QCNhw6Rm8nJ59MA&oe=6B2CC440",
-   "paginas": [
-    "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGb0zCL&_nc_oc=Adr7Qf-c9H6-WdVYb4wTVGnHmRABd6p_FFnV5egfUYgfOXTj1SJ5TOrlwK7rwAv21sM742p-HxQ3ujmr5cs0bMHB&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVv-6t2e70HvGPFAIXFHTdV3l2pls4QCNhw6Rm8nJ59MA&oe=6B2CC440",
-    "https://scontent-mia5-1.cdninstagram.com/v/t51.71878-15/954542533_1802917157440387_8992132694745525853_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTMyNTc1NTEzMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=9vXAGTRQw7IQ7kNvwFELfNc&_nc_oc=Adr0yR7Yil7CP19nE9FZeDqoJ4PYJePZPPQQLS1VsAD0fD9VQYVFrZGhEuJVnjt5drWa8vQQ0Aszm9MciNpC80FR&_nc_zt=23&_nc_ht=scontent-mia5-1.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXuG05SYKmi4ubHJD1WKQuXbfJeskx-lD0nhmwLoJUHeQ&oe=6B2CBB53",
-    "https://scontent-mia5-1.cdninstagram.com/v/t51.71878-15/958724978_3136072706731971_4135429243639100516_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTk1NDgwNDEzMQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=gfvnmOLBJG8Q7kNvwHUOb14&_nc_oc=Adp-IK9VPSQrlE0iHkfdH0sgxbVBf4DOHaIA4QgTR8esf7vSBuK3QQECUQKkeIeSy1x26m21cTHzgRmigOjBNTyE&_nc_zt=23&_nc_ht=scontent-mia5-1.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWCjisvsF69GE7_Hplu7rVU8SJHQs3PKp-u-ofuD4dCKQ&oe=6B2CCF5C",
-    "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/966320707_1192216356498278_4451555481856025862_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMzEyOTM0MjI2MQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=1Fal1thby2wQ7kNvwGm0DsT&_nc_oc=AdqJk3cPJJ01ZuTvQ5Cr8D-bTMan6sQubqSTV0kfjH0BP-CgRtPu45tMIjxJDxa-1VRmJqHZbO3POLHryvYcq1Ja&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQV-2Etjh_m6VU3wHgvpUxhySo6VkCbUo9amq5n2DcCCrQ&oe=6B2CC5E7",
-    "https://scontent-mia3-3.cdninstagram.com/v/t51.71878-15/958141101_1100873116304644_7190221884431586663_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc5NjgwMzcxNwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=grJHal_84LoQ7kNvwEt9kzs&_nc_oc=AdphOunyHMEv8exNlP_I5sbXO92AEbQn2-LwcS-sG7P6K3Ky03OJ3W0n0zAUdT14F4mmpX3jxCBHFHW7sZT8_WF7&_nc_zt=23&_nc_ht=scontent-mia3-3.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXcpUA1q_VjUTzMnUyscoXNIMMDLZyUK1Teq3PmSk3SNg&oe=6B2CD4A4",
-    "https://scontent-mia5-1.cdninstagram.com/v/t51.71878-15/958182384_2366169000839585_5297921835963564884_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc4MDA4NzU2Mwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=zawvGGyTpSYQ7kNvwEnxQCO&_nc_oc=AdoyUWktdJc1T9XVJYceRglpkvxl7Z4hgUo7Nc8KAXxxeTrJEMZs74RmfOyfKON7TubnP7YbxFeqcRYtluz4uN1i&_nc_zt=23&_nc_ht=scontent-mia5-1.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUKlZlnXdvBwy_R3D1YTHNxUMawsJzXPQJE3bV82HK90w&oe=6B2CD710",
-    "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/958232174_1718137523295536_6657390233982183215_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNjUxODExNjI4Nwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=OeyzES7buZQQ7kNvwEW462n&_nc_oc=Adq-t4n26h6ddqW_DM-wBjQHQwDJW4zugNHRcQEzRlCFQMInYw7fGiJSb6oxyxqO7L6fdq3LueerfKpazWt0RCXL&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQU6bl4fWqzhJFjLWibNq-MF9pvawA-aziZ8ICuOdUbAvw&oe=6B2CBB1E",
-    "https://scontent-mia5-1.cdninstagram.com/v/t51.71878-15/955525350_4230394357095662_2681813246934135794_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNzUzMzM2MzQwMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=mYZMPGgsSNQQ7kNvwG72jVR&_nc_oc=AdqzhmTtbIJTnONY4eajzmWOGuTHjPBfajcxfq2KyAXZ5xr2NZAXq2N-nTQPGT0uJ_dbrQu3hZ_k_MRsSWP_gfUm&_nc_zt=23&_nc_ht=scontent-mia5-1.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUW-rXrZIkUJZGt7YO9EosIquVvqKDgMUYuwv9CqS_sFw&oe=6B2CC4E0",
-    "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/953858474_1006406295467381_5703533713176225124_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwODA3ODUwNjY3OAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=v9o_EN3SZ_QQ7kNvwFYpESi&_nc_oc=Adq18d-OsVLjGpVP8-DF3Td3B4OhgrIIvC_I_OOsOqqL0iiPf51XljDCA42_j88n_UHku3IZcej3d7wQMWZJ3EoQ&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=o3On2r3MbDgoEL85UOJmaQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUfdC64qpVWbRvmEVq3Usu4FL35bGWXE6ht89MfmTp1Gw&oe=6B2CB5B4"
-   ],
-   "fonte": "https://www.instagram.com/p/DhDKnZ5Fexc/",
-   "id": "grupo-economix-super-economix-eco-atacadista-natal-encantado"
-  },
-  {
-   "mercado": "São Jorge Vicentina — Rua Principal, 85",
-   "titulo": "Fim de ano / Natal (vídeo 18/12/2026)",
-   "inicio": "",
-   "fim": "",
-   "vigente": false,
-   "link": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
-   "capa": "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1p6G0sekFU8Q7kNvwH8UVhc&_nc_oc=AdqbgucGR2ggqHkK9wiR2eQ_yB6N9HPbMjxt_CHVSCpu6SstK2J9uWI577ue4hY4U7IqOKCWVc2lEzOdbVLGIBlx&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=CbBVs_--kfU_PWJ4ihARGg&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUibv0EstZRnjxRKcV_AGhwxBModN6ak7RmTOolzdcC9Q&oe=6B2CBE9F",
-   "paginas": [
-    "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1p6G0sekFU8Q7kNvwH8UVhc&_nc_oc=AdqbgucGR2ggqHkK9wiR2eQ_yB6N9HPbMjxt_CHVSCpu6SstK2J9uWI577ue4hY4U7IqOKCWVc2lEzOdbVLGIBlx&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=CbBVs_--kfU_PWJ4ihARGg&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUibv0EstZRnjxRKcV_AGhwxBModN6ak7RmTOolzdcC9Q&oe=6B2CBE9F"
-   ],
-   "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
-   "id": "sao-jorge-vicentina-rua-principal-85-fim-de-ano-natal-video",
-   "estado": "conferir"
-  },
-  {
-   "mercado": "Mercado Vandeco — Scharlau",
-   "titulo": "Oferta terça-feira 08/12/2026",
-   "inicio": "08/12/2026",
-   "fim": "08/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "capa": "https://scontent-atl3-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwH_nE8N&_nc_oc=Adqwzg61iQ4yTwg64f51ECEKJgdgIcomz5rmfwcfBaM6AE2CE3qLzjnsODF5pE_Wb-Gyq5tRDjQRrdYaCOpjQeX4&_nc_zt=14&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=ss_o5kvDwFzqKDgn8-Ko0Q&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVnDW6mrLvGyA_GmOC_qIL12sSEKBJtjyqo9NQQL1UmFA&oe=6B2CB892",
-   "paginas": [
-    "https://scontent-atl3-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwH_nE8N&_nc_oc=Adqwzg61iQ4yTwg64f51ECEKJgdgIcomz5rmfwcfBaM6AE2CE3qLzjnsODF5pE_Wb-Gyq5tRDjQRrdYaCOpjQeX4&_nc_zt=14&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=ss_o5kvDwFzqKDgn8-Ko0Q&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVnDW6mrLvGyA_GmOC_qIL12sSEKBJtjyqo9NQQL1UmFA&oe=6B2CB892"
-   ],
-   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "id": "mercado-vandeco-scharlau-oferta-terca-feira-08-12-2026"
-  },
-  {
-   "mercado": "Mercado Vandeco — Scharlau",
-   "titulo": "Oferta quinta-feira 10/12/2026",
-   "inicio": "10/12/2026",
-   "fim": "10/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "capa": "https://scontent-den2-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwF8uYfy&_nc_oc=Ados3ufioBVCTeZpenXlMoQO7Lb0VJ52GCOrS0XCy7Qi4UI78W95UsxPb74sH-mDBU8IpdPA7QaRSpwvr0c-P5kr&_nc_zt=14&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=-G23iBqqtXhwC1mx44h2qQ&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVu6q4qBT_x7NSOmiH7xo0JVBdNe2nN8cHfUk6Xo6BCZA&oe=6B2CCFF3",
-   "paginas": [
-    "https://scontent-den2-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwF8uYfy&_nc_oc=Ados3ufioBVCTeZpenXlMoQO7Lb0VJ52GCOrS0XCy7Qi4UI78W95UsxPb74sH-mDBU8IpdPA7QaRSpwvr0c-P5kr&_nc_zt=14&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=-G23iBqqtXhwC1mx44h2qQ&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVu6q4qBT_x7NSOmiH7xo0JVBdNe2nN8cHfUk6Xo6BCZA&oe=6B2CCFF3"
-   ],
-   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "id": "mercado-vandeco-scharlau-oferta-quinta-feira-10-12-2026"
-  },
-  {
-   "mercado": "Mercado Vandeco — Scharlau",
-   "titulo": "Oferta terça-feira 15/12/2026",
-   "inicio": "15/12/2026",
-   "fim": "15/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "capa": "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFSseGL&_nc_oc=AdpHtu_TbWwLVvMD4BhD6UHlAsmTG3Uvl3bmmwDYXeIOhFjXrASKP4mlQbZ_oYd6XTpGAtxtpbk6GOX4HgOsyebS&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=MPguoZQrZD0GIwdFyED_xQ&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV4j_x2wluAke9rxYwaGwXWrj2jexWIEZg-RT3hg5mLyw&oe=6B2CDAC5",
-   "paginas": [
-    "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFSseGL&_nc_oc=AdpHtu_TbWwLVvMD4BhD6UHlAsmTG3Uvl3bmmwDYXeIOhFjXrASKP4mlQbZ_oYd6XTpGAtxtpbk6GOX4HgOsyebS&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=MPguoZQrZD0GIwdFyED_xQ&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV4j_x2wluAke9rxYwaGwXWrj2jexWIEZg-RT3hg5mLyw&oe=6B2CDAC5"
-   ],
-   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "id": "mercado-vandeco-scharlau-oferta-terca-feira-15-12-2026"
-  },
-  {
-   "mercado": "São Jorge Vicentina — Rua Principal, 85",
-   "titulo": "Black Friday 26–27/11/2026",
-   "inicio": "26/11/2026",
-   "fim": "27/11/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "capa": "https://scontent-den2-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1YDLKNrADJUQ7kNvwErO0lC&_nc_oc=AdqQOAQozxRH_MJuBaVx-TTbC4G4QH4huuJM5Zkbvb51MN1Tq6vfzlVuzBBkJjabQHJ7OKEOHOg3zlRCnpr-qogS&_nc_zt=23&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=XO4aGnsmRVdlFS23PndUuA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQWwPlUN8ojcj2IrQ_GLU2rVfXwfvWK-nMWWiRrF3DWraw&oe=6B2CAA5F",
-   "paginas": [
-    "https://scontent-den2-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1YDLKNrADJUQ7kNvwErO0lC&_nc_oc=AdqQOAQozxRH_MJuBaVx-TTbC4G4QH4huuJM5Zkbvb51MN1Tq6vfzlVuzBBkJjabQHJ7OKEOHOg3zlRCnpr-qogS&_nc_zt=23&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=XO4aGnsmRVdlFS23PndUuA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQWwPlUN8ojcj2IrQ_GLU2rVfXwfvWK-nMWWiRrF3DWraw&oe=6B2CAA5F"
-   ],
-   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "id": "sao-jorge-vicentina-rua-principal-85-black-friday-2627-11-20"
-  },
-  {
-   "mercado": "Rede Ávila Supermercados",
-   "titulo": "Sexta da Carne 11/12/2026",
-   "inicio": "11/12/2026",
-   "fim": "11/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "capa": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwFLmZgD&_nc_oc=AdpefZBI-j3gPvifvBakLXKNNfLirnR_weUZSh0i21W7NGhcJkH6ECbhVuZE8bofFTY94XR12G0KvWnCQrHtzwH-&_nc_zt=23&_nc_ht=scontent-lax3-2.xx&_nc_gid=wCsx_-1HUjuSIwLmKNHuiw&_nc_ss=7b30f&oh=00_AQVQB2XzM8O0hYjDACLnMjbihVPGmkSkjQBaW3rWTBQHfg&oe=6B2CD722",
-   "paginas": [
-    "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwFLmZgD&_nc_oc=AdpefZBI-j3gPvifvBakLXKNNfLirnR_weUZSh0i21W7NGhcJkH6ECbhVuZE8bofFTY94XR12G0KvWnCQrHtzwH-&_nc_zt=23&_nc_ht=scontent-lax3-2.xx&_nc_gid=wCsx_-1HUjuSIwLmKNHuiw&_nc_ss=7b30f&oh=00_AQVQB2XzM8O0hYjDACLnMjbihVPGmkSkjQBaW3rWTBQHfg&oe=6B2CD722"
-   ],
-   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "id": "rede-avila-supermercados-sexta-da-carne-11-12-2026"
-  },
-  {
-   "mercado": "Rede Ávila Supermercados",
-   "titulo": "Terça e Quarta do Horti 15–16/12/2026",
-   "inicio": "15/12/2026",
-   "fim": "16/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "capa": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwFzCGQU&_nc_oc=AdqmN43o-AcdH_egZP5rNiIslGr9EQ-z_tjDtcak5Nbrd4QKigmoIXjpVZ3vgqXPvykbneRc_EJz7PcmT7kQLdU_&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=tBVNhhfXNBO9quM7E15WpQ&_nc_ss=7b30f&oh=00_AQXfZJ45h0zvXtV5KjjkJyDMUPIXynD3zaxiuFgKeqip4A&oe=6B2CD159",
-   "paginas": [
-    "https://scontent-atl3-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwFzCGQU&_nc_oc=AdqmN43o-AcdH_egZP5rNiIslGr9EQ-z_tjDtcak5Nbrd4QKigmoIXjpVZ3vgqXPvykbneRc_EJz7PcmT7kQLdU_&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=tBVNhhfXNBO9quM7E15WpQ&_nc_ss=7b30f&oh=00_AQXfZJ45h0zvXtV5KjjkJyDMUPIXynD3zaxiuFgKeqip4A&oe=6B2CD159"
-   ],
-   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "id": "rede-avila-supermercados-terca-e-quarta-do-horti-1516-12-202"
-  },
-  {
-   "mercado": "São Jorge Vicentina — Rua Principal, 85",
-   "titulo": "Fecha Mês até 29/11/2026 (vídeo Facebook)",
-   "inicio": "",
-   "fim": "29/11/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/reel/1991012211871677/",
-   "capa": "https://scontent-sea5-2.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=024Pb00kFSUQ7kNvwGerp1Y&_nc_oc=AdpX6ewBG-PcDefc159c1ujWmmjf4TSqgXft1_E1_OrVv4bq3zKeiEkGwjKbogh0nklq1PhXSUiJUzuZ4BbHNGtO&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&_nc_gid=SVJd1jkcKkaSvuLQjnldwQ&_nc_ss=7b30f&oh=00_AQWkzpJWGXUcDVeSRPg41Qo3wAak3wU3EZyKyGlMg6QRmw&oe=6B2CD5D4",
-   "paginas": [
-    "https://scontent-sea5-2.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=024Pb00kFSUQ7kNvwGerp1Y&_nc_oc=AdpX6ewBG-PcDefc159c1ujWmmjf4TSqgXft1_E1_OrVv4bq3zKeiEkGwjKbogh0nklq1PhXSUiJUzuZ4BbHNGtO&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&_nc_gid=SVJd1jkcKkaSvuLQjnldwQ&_nc_ss=7b30f&oh=00_AQWkzpJWGXUcDVeSRPg41Qo3wAak3wU3EZyKyGlMg6QRmw&oe=6B2CD5D4"
-   ],
-   "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "id": "sao-jorge-vicentina-rua-principal-85-fecha-mes-ate-29-11-202"
-  },
-  {
-   "mercado": "Diehl Atacadista — Santos Dumont",
-   "titulo": "Terça e Quarta do Hortifruti 01–02/12/2026",
-   "inicio": "01/12/2026",
-   "fim": "02/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
-   "capa": "https://scontent-dfw6-2.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwFJH2xU&_nc_oc=AdqpPS8xocRd0P6Y1wqEz8gJesNfMpWgQcHLE4ahh1nsj4Fz7B8DPJE1xwtWR42_6Og8VFzZykDnYha3WnA5nerS&_nc_zt=14&_nc_ht=scontent-dfw6-2.xx&_nc_gid=PELiZ4xuuf0Yd8MPbbDr4A&_nc_ss=7b30f&oh=00_AQUxZcy1QB-TkKZNWI02ikMXhXgi7gJXhGX2txb_30794w&oe=6B2CC172",
-   "paginas": [
-    "https://scontent-dfw6-2.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwFJH2xU&_nc_oc=AdqpPS8xocRd0P6Y1wqEz8gJesNfMpWgQcHLE4ahh1nsj4Fz7B8DPJE1xwtWR42_6Og8VFzZykDnYha3WnA5nerS&_nc_zt=14&_nc_ht=scontent-dfw6-2.xx&_nc_gid=PELiZ4xuuf0Yd8MPbbDr4A&_nc_ss=7b30f&oh=00_AQUxZcy1QB-TkKZNWI02ikMXhXgi7gJXhGX2txb_30794w&oe=6B2CC172"
-   ],
-   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
-   "id": "diehl-atacadista-santos-dumont-terca-e-quarta-do-hortifruti"
-  },
-  {
-   "mercado": "Diehl Atacadista — Santos Dumont",
-   "titulo": "Segunda do Frango 07/12/2026",
-   "inicio": "07/12/2026",
-   "fim": "07/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
-   "capa": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwFLDvXX&_nc_oc=AdoUz6inUraNfhtVveKyofgYdCxno3H9ZPcwPUY9Mx7ffptZReXohrTptze-bt8LC0rsmgrSRH9B3j_k2OXMOqqx&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=RKonuU8fvz5hL-HI0__iGA&_nc_ss=7b30f&oh=00_AQWXCRGN6AS_laOtauT-8ej_4pUA6RMFT2z7DPyCRUmGAg&oe=6B2CB75E",
-   "paginas": [
-    "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwFLDvXX&_nc_oc=AdoUz6inUraNfhtVveKyofgYdCxno3H9ZPcwPUY9Mx7ffptZReXohrTptze-bt8LC0rsmgrSRH9B3j_k2OXMOqqx&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=RKonuU8fvz5hL-HI0__iGA&_nc_ss=7b30f&oh=00_AQWXCRGN6AS_laOtauT-8ej_4pUA6RMFT2z7DPyCRUmGAg&oe=6B2CB75E"
-   ],
-   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
-   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-07-12-2026"
-  },
-  {
-   "mercado": "Diehl Atacadista — Santos Dumont",
-   "titulo": "Segunda do Frango 14/12/2026",
-   "inicio": "14/12/2026",
-   "fim": "14/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "capa": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwFNCfP-&_nc_oc=AdppuoH2-dV4KEvDNHcXqBaBDYDgZzaSxAcCbbll6Gq7CHv2Hq8JhePihuFU4J1k9lfXwahcPLu-QaL_pxyzZruC&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=ulmsCCTJi_dfEi28mWB6hQ&_nc_ss=7b30f&oh=00_AQX1SW-aWMAA20V3Vi5GHD7voS54y4HtXn7Z5uBA3VaoWA&oe=6B2CD14E",
-   "paginas": [
-    "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwFNCfP-&_nc_oc=AdppuoH2-dV4KEvDNHcXqBaBDYDgZzaSxAcCbbll6Gq7CHv2Hq8JhePihuFU4J1k9lfXwahcPLu-QaL_pxyzZruC&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=ulmsCCTJi_dfEi28mWB6hQ&_nc_ss=7b30f&oh=00_AQX1SW-aWMAA20V3Vi5GHD7voS54y4HtXn7Z5uBA3VaoWA&oe=6B2CD14E"
-   ],
-   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-14-12-2026"
-  },
-  {
-   "mercado": "Monaco Atacado — São Borja, 606",
-   "titulo": "Carrinho Cheio Natal Monaco 18–20/12/2026",
-   "inicio": "18/12/2026",
-   "fim": "20/12/2026",
-   "vigente": true,
-   "link": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l",
-   "capa": "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/938677980_1182619940807415_1350763421337297309_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQyNzE2MjA5MAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=ZNllpJxVLpYQ7kNvwHd_BNj&_nc_oc=AdpPfJ1NMWiyR3-MuwnIZPYBBC77RuFxYqQ-HdFAVPZHU4rxIGaDx3b5a5dRWXrL6zBv50wCB6ko8jQS6LV2t3_d&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=7Yz7xI1h9AFwhSXVVIMk2Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQV0Kk5o3HFKk9WFuHGyvwVKqJ7Nl5g5ib9IFwMQnxkM1w&oe=6B2CDC1D",
-   "paginas": [
-    "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/938677980_1182619940807415_1350763421337297309_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQyNzE2MjA5MAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=ZNllpJxVLpYQ7kNvwHd_BNj&_nc_oc=AdpPfJ1NMWiyR3-MuwnIZPYBBC77RuFxYqQ-HdFAVPZHU4rxIGaDx3b5a5dRWXrL6zBv50wCB6ko8jQS6LV2t3_d&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=7Yz7xI1h9AFwhSXVVIMk2Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQV0Kk5o3HFKk9WFuHGyvwVKqJ7Nl5g5ib9IFwMQnxkM1w&oe=6B2CDC1D",
-    "https://scontent-ord5-1.cdninstagram.com/v/t39.99422-6/938667357_1204122032045049_7875391669367196227_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MTgxNDgxMTI2Ngu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=eyi-4jRHhiEQ7kNvwE-VVtU&_nc_oc=AdoLU8nbNBGSefeCHhmX0e2pi-HstLeRm0TerRQ5qNdLZMT4-it9dYGNaRv85cz74n2gYOdHxGS9pUMVfmVSz7rl&_nc_zt=14&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=7Yz7xI1h9AFwhSXVVIMk2Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWA3__02uYPqPPKX-A3lELf-Xm0UxbL5K_n77XeoAtpyA&oe=6B2CB414",
-    "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/964347343_2048035265890554_2272122530709136576_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjA1ODE0MjEwMAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=0ajV7M6UeXoQ7kNvwGYPOLY&_nc_oc=AdqbQjihRG6TDkkWA8k3YyepKSLXkc_fs2h9uhB_2F0_yeyX117hapfqSdQMbRqqX0XKJtx2WBTkedxvyqkyPxqn&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=7Yz7xI1h9AFwhSXVVIMk2Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVNpoPf5sSyQAl3YUsn_8qQgSEyd3hBmtgStBFjBh4Z6Q&oe=6B2CB234",
-    "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/934570245_2259007678369546_2401640505864904167_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQzNTU3NjI2Mgu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=2XlOEp3alP0Q7kNvwFzuFdQ&_nc_oc=Adr3rYQ9knySi8QBW0AbmK5WB2eASYq2lbcw13AI36i199P6zq_GaS0ajJlm6Wp80e0u0nJ5lPEk8kZjHJFok38d&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=7Yz7xI1h9AFwhSXVVIMk2Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXAH2GRgDnhEu9bk2k_9VslBVy-3t0-xdSdZ3l7GlJA-Q&oe=6B2CC071",
-    "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/936546090_1631622415432929_7492877849435587015_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MTY2Mzg5NTMwNQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=9dSwLb94vkwQ7kNvwEuhg4z&_nc_oc=AdqWB0pF_ivVaY3mth6KT8mTXJCmB4oVNmR52ax3wOzmAq3i38ovtDdFgtcuKRZzWsdVfNO9_dSuuah-88zuXo1A&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=7Yz7xI1h9AFwhSXVVIMk2Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUsefwY63vLhLOFApVC9ouLTe_Xg4D-s8Sbfq3BcqySmQ&oe=6B2CC9A9",
-    "https://scontent-ord5-1.cdninstagram.com/v/t39.99422-6/938611444_1178289625169342_305979793097882549_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjUyNzg0NzY3NQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=GrJqmflQt58Q7kNvwE3-1LU&_nc_oc=AdqNtSpW4cCM3oDX4UAVy81TMdPtSrQ_TRdZcruXQ_xrasWKsFOF2ddqaoVC7Fi-1L7veKpSQCO9hK4zDWZuBH98&_nc_zt=14&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=7Yz7xI1h9AFwhSXVVIMk2Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQX3-RPeh8OhSgeRNPTm6jDXkRmUD4QEO24CjP1gWzMwng&oe=6B2CCF82"
-   ],
-   "fonte": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l",
-   "id": "monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182"
-  },
-  {
-   "mercado": "Supermercado Vasconcelos — Campina",
-   "titulo": "Ofertas do Hortifruti 02/12/2026",
-   "inicio": "02/12/2026",
-   "fim": "02/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "capa": "https://scontent-sea5-2.xx.fbcdn.net/v/t39.99422-6/939670891_1051983174612139_1693805045553781069_n.png?stp=dst-jpg_tt6&cstp=mx1254x1254&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=Vt7MXAtcfrMQ7kNvwEzoowV&_nc_oc=AdqpZUFA1CU-oiryqQukRW77MLBAZCZiRVIbBbsVPVlawNBERhl-3KdL81ACCA9ct9w7wMfaIENAqwc6uNYoQ4Fu&_nc_zt=14&_nc_ht=scontent-sea5-2.xx&_nc_gid=EhJCAEsQaBaeagItXaV-Lw&_nc_ss=7b30f&oh=00_AQW5jlqQ0JtAFYOIr4n4oZo7RhhWzoR3krl9qbJLKzWGoQ&oe=6B2CAFA4",
-   "paginas": [
-    "https://scontent-sea5-2.xx.fbcdn.net/v/t39.99422-6/939670891_1051983174612139_1693805045553781069_n.png?stp=dst-jpg_tt6&cstp=mx1254x1254&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=Vt7MXAtcfrMQ7kNvwEzoowV&_nc_oc=AdqpZUFA1CU-oiryqQukRW77MLBAZCZiRVIbBbsVPVlawNBERhl-3KdL81ACCA9ct9w7wMfaIENAqwc6uNYoQ4Fu&_nc_zt=14&_nc_ht=scontent-sea5-2.xx&_nc_gid=EhJCAEsQaBaeagItXaV-Lw&_nc_ss=7b30f&oh=00_AQW5jlqQ0JtAFYOIr4n4oZo7RhhWzoR3krl9qbJLKzWGoQ&oe=6B2CAFA4"
-   ],
-   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "id": "supermercado-vasconcelos-campina-ofertas-do-hortifruti-02-12"
-  },
-  {
-   "mercado": "Supermercado Vasconcelos — Campina",
-   "titulo": "Super Oferta carne moída 14/12/2026",
-   "inicio": "14/12/2026",
-   "fim": "14/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
-   "capa": "https://scontent-sea5-1.xx.fbcdn.net/v/t39.99422-6/936889441_2549708608851471_301111971225445630_n.png?stp=dst-jpg_tt6&cstp=mx1024x1280&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=UtAwE3oJlMsQ7kNvwE1EQt4&_nc_oc=AdpDlnZoB02sM-bToC1d_WP6Vy_4Sg83qy9ibcQq_HEJfscHI0slL8hET6CJXNiAh6NXLzR9w-MY4z3OvOHN8trY&_nc_zt=14&_nc_ht=scontent-sea5-1.xx&_nc_gid=wTEte8Uq5YstMvzzYkOuJA&_nc_ss=7b30f&oh=00_AQX657mf2RtPnc7czdnzqrdA7zDPmB_iJIExiZ6b_YyqnQ&oe=6B2CA85C",
-   "paginas": [
-    "https://scontent-sea5-1.xx.fbcdn.net/v/t39.99422-6/936889441_2549708608851471_301111971225445630_n.png?stp=dst-jpg_tt6&cstp=mx1024x1280&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=UtAwE3oJlMsQ7kNvwE1EQt4&_nc_oc=AdpDlnZoB02sM-bToC1d_WP6Vy_4Sg83qy9ibcQq_HEJfscHI0slL8hET6CJXNiAh6NXLzR9w-MY4z3OvOHN8trY&_nc_zt=14&_nc_ht=scontent-sea5-1.xx&_nc_gid=wTEte8Uq5YstMvzzYkOuJA&_nc_ss=7b30f&oh=00_AQX657mf2RtPnc7czdnzqrdA7zDPmB_iJIExiZ6b_YyqnQ&oe=6B2CA85C"
-   ],
-   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
-   "id": "supermercado-vasconcelos-campina-super-oferta-carne-moida-14"
-  },
-  {
-   "mercado": "Supermercado Vasconcelos — Campina",
-   "titulo": "Quarta do Açougue 16/12/2026",
-   "inicio": "16/12/2026",
-   "fim": "16/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/Dg_Lzj3MczQ/",
-   "capa": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/960656230_18132313856512714_4984774845766516963_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzAxMDExMTM2ODY0NTg0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXZrcm1DZy0ifQ%3D%3D&_nc_ohc=K4vNMfJixUwQ7kNvwHL1yUp&_nc_oc=AdqStJm4UDVGf6_qrwN7j9LWxBOLX6r2qw23e-cqTZ5ZIAt02D24uFLTcjqDTf91VAMk-OF3cSy6hR21Zsy5mIRp&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=VZHFamwkwvbDhD3bfjZq5g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWI91c_HrScw_3GTpJETGumJ4zXsXozKV1YD8QUEjmDpg&oe=6B2CB286",
-   "paginas": [
-    "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/960656230_18132313856512714_4984774845766516963_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzAxMDExMTM2ODY0NTg0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXZrcm1DZy0ifQ%3D%3D&_nc_ohc=K4vNMfJixUwQ7kNvwHL1yUp&_nc_oc=AdqStJm4UDVGf6_qrwN7j9LWxBOLX6r2qw23e-cqTZ5ZIAt02D24uFLTcjqDTf91VAMk-OF3cSy6hR21Zsy5mIRp&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=VZHFamwkwvbDhD3bfjZq5g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWI91c_HrScw_3GTpJETGumJ4zXsXozKV1YD8QUEjmDpg&oe=6B2CB286"
-   ],
-   "fonte": "https://www.instagram.com/p/Dg_Lzj3MczQ/",
-   "id": "supermercado-vasconcelos-campina-quarta-do-acougue-16-12-202"
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Arrastão de Ofertas 18–20/12/2026",
-   "inicio": "18/12/2026",
-   "fim": "20/12/2026",
-   "vigente": true,
-   "link": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/capa-cc35e525.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Ofertas da Semana 01–03/12/2026",
-   "inicio": "01/12/2026",
-   "fim": "03/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgZ36esB1ef/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/capa-a334a1ee.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/DgZ36esB1ef/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Super Ofertas 04–06/12/2026",
-   "inicio": "04/12/2026",
-   "fim": "06/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DggIQJ2BP8P/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/capa-cb60f7ba.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/DggIQJ2BP8P/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Segunda-feira de ofertas 07/12/2026",
-   "inicio": "07/12/2026",
-   "fim": "07/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgoE4DHkdHh/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/capa-b809bc0c.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/DgoE4DHkdHh/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh",
-   "paginas_guardadas": 8
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Ofertas da Semana 08–10/12/2026",
-   "inicio": "08/12/2026",
-   "fim": "10/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgqqbRbkUri/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/capa-7691c903.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/DgqqbRbkUri/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Super Ofertas 11–13/12/2026",
-   "inicio": "11/12/2026",
-   "fim": "13/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgyUxPTGnPP/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/capa-2383d17e.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/DgyUxPTGnPP/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Segunda-feira de ofertas 14/12/2026",
-   "inicio": "14/12/2026",
-   "fim": "14/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/Dg8PPGrhvNc/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/capa-90d14fbc.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Ofertas da Semana 15–17/12/2026",
-   "inicio": "15/12/2026",
-   "fim": "17/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/Dg8tlW_EbfU/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/capa-e85f02dc.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Ofertas da Semana 24–26/11/2026",
-   "inicio": "24/11/2026",
-   "fim": "26/11/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgIIumKhq7h/",
-   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/capa-80ed4c34.jpg",
-   "paginas": [],
-   "fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h",
-   "paginas_guardadas": 10
-  },
-  {
-   "mercado": "Grupo Economix — Super Economix + Eco Atacadista",
-   "titulo": "Natal Encantado — ofertas da ceia",
-   "inicio": "17/12/2026",
-   "fim": "20/12/2026",
-   "vigente": true,
-   "link": "https://www.instagram.com/p/DhDKnZ5Fexc/",
-   "capa": "https://scontent-atl3-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGHc7Ks&_nc_oc=Adqlb5tXC9EJrdnAFsVGfSzlXPfgcM8OD7-P_rHiQEpRQ9EfBf_ov5HECQ7GPh30HFwC0R-HYpbdfP-Q-SM3ZKXm&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=GqbIE3a4SuOMqWbRW2GCrw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXk7ddKc-6yQhGF66YZa0co2HwbdDE-97Gx9GJEUNHerQ&oe=6B2CC440",
+   "capa": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/capa-223d10cd.jpg",
    "paginas": [
     "https://scontent-atl3-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGHc7Ks&_nc_oc=Adqlb5tXC9EJrdnAFsVGfSzlXPfgcM8OD7-P_rHiQEpRQ9EfBf_ov5HECQ7GPh30HFwC0R-HYpbdfP-Q-SM3ZKXm&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=GqbIE3a4SuOMqWbRW2GCrw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXk7ddKc-6yQhGF66YZa0co2HwbdDE-97Gx9GJEUNHerQ&oe=6B2CC440",
     "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/954542533_1802917157440387_8992132694745525853_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTMyNTc1NTEzMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=9vXAGTRQw7IQ7kNvwERyY1d&_nc_oc=Adrev-Osk8mpHvadI0XfSb0WWbiC-ibN3Wnq25QL_uQa884-GTxnudBocSIzGb_c-bHbClA2jZXvKxmuthm2JO9L&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=GqbIE3a4SuOMqWbRW2GCrw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWvomR7KejezG3Rqb2leb-2r29JgAkEXgs4vHnc5V5pEA&oe=6B2CBB53",
@@ -1512,7 +1210,222 @@
     "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/953858474_1006406295467381_5703533713176225124_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwODA3ODUwNjY3OAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=v9o_EN3SZ_QQ7kNvwGITrDk&_nc_oc=Adpvn4ZOZKK986GtrtyGyrzogn1U5AY1__4Blud9DQY7THd0npqJTQMGDZD_N6jux3Dvng6Td9Z_MwYASxUftwUy&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=GqbIE3a4SuOMqWbRW2GCrw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWu1rlCDot4vRwEfFk4Y-7fOA2C--jCJnGXlwv3PlzmKA&oe=6B2CB5B4"
    ],
    "fonte": "https://www.instagram.com/p/DhDKnZ5Fexc/",
-   "id": "grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc"
+   "id": "grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc",
+   "capa_externa": "https://scontent-atl3-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGHc7Ks&_nc_oc=Adqlb5tXC9EJrdnAFsVGfSzlXPfgcM8OD7-P_rHiQEpRQ9EfBf_ov5HECQ7GPh30HFwC0R-HYpbdfP-Q-SM3ZKXm&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=GqbIE3a4SuOMqWbRW2GCrw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXk7ddKc-6yQhGF66YZa0co2HwbdDE-97Gx9GJEUNHerQ&oe=6B2CC440",
+   "capa_local": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/capa-223d10cd.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-capa-223d10cd.jpg",
+   "paginas_guardadas": 9,
+   "registro_local": true
+  },
+  {
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Fim de ano / Natal (vídeo 18/12/2026)",
+   "inicio": "",
+   "fim": "",
+   "vigente": false,
+   "link": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
+   "capa": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/capa-4c370151.jpg",
+   "paginas": [
+    "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1p6G0sekFU8Q7kNvwEn1v_2&_nc_oc=AdqqoGs10jzrxsI-WXxs-GeMDd7mahNE9qNO7R_EGte_8OaZdUpc98KmgB4yGPD3ylEA8aKMieixlQmkzA6vdrpi&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=eRyyBacqccnlK_n4i8PvTA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVNvAjDmUJyzkuTeRNNQaeQ4iG8Lji1my_Urgi4h3HHQw&oe=6B2CBE9F"
+   ],
+   "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
+   "id": "sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq",
+   "estado": "conferir",
+   "capa_externa": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1p6G0sekFU8Q7kNvwEn1v_2&_nc_oc=AdqqoGs10jzrxsI-WXxs-GeMDd7mahNE9qNO7R_EGte_8OaZdUpc98KmgB4yGPD3ylEA8aKMieixlQmkzA6vdrpi&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=eRyyBacqccnlK_n4i8PvTA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVNvAjDmUJyzkuTeRNNQaeQ4iG8Lji1my_Urgi4h3HHQw&oe=6B2CBE9F",
+   "capa_local": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/capa-4c370151.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/mini-capa-4c370151.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta terça-feira 08/12/2026",
+   "inicio": "08/12/2026",
+   "fim": "08/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "capa": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/capa-79eef1b3.jpg",
+   "paginas": [
+    "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwG-K_8N&_nc_oc=AdpqEkRUJKhWmDjhO8Fb2CMB5YiiHZzK4YYrr7X9baWZwaD6MUI1tkCCqP5UN4fCU7oS5USEFOKbF5g1d1AfdCfW&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=DmmOQjf_IAyM4rrE3o_Lrg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVyQftr9mpH91S_q2f5i85_Qn5E-i54KWGDtKsaOH_4PQ&oe=6B2CB892"
+   ],
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "id": "mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp",
+   "capa_externa": "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwG-K_8N&_nc_oc=AdpqEkRUJKhWmDjhO8Fb2CMB5YiiHZzK4YYrr7X9baWZwaD6MUI1tkCCqP5UN4fCU7oS5USEFOKbF5g1d1AfdCfW&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=DmmOQjf_IAyM4rrE3o_Lrg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVyQftr9mpH91S_q2f5i85_Qn5E-i54KWGDtKsaOH_4PQ&oe=6B2CB892",
+   "capa_local": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/capa-79eef1b3.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/mini-capa-79eef1b3.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta-feira 10/12/2026",
+   "inicio": "10/12/2026",
+   "fim": "10/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "capa": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/capa-bc6f99dc.jpg",
+   "paginas": [
+    "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHzYqbd&_nc_oc=AdqY_UPqB4P1XgDy-nB9RO1iy5uyxBIE-kq7IF7PlHPq8GpamIIRLAD_i0ogc2TDkbiJlIWk1ObeLxw6quVigN7T&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=FMAYr_PLaHsuTguiG1Y0rw&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV2xu4Ks82FDkjZ1N8-w0iZl83TIuzU3sRxDPSR-o8Khw&oe=6B2CCFF3"
+   ],
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "id": "mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm",
+   "capa_externa": "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHzYqbd&_nc_oc=AdqY_UPqB4P1XgDy-nB9RO1iy5uyxBIE-kq7IF7PlHPq8GpamIIRLAD_i0ogc2TDkbiJlIWk1ObeLxw6quVigN7T&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=FMAYr_PLaHsuTguiG1Y0rw&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV2xu4Ks82FDkjZ1N8-w0iZl83TIuzU3sRxDPSR-o8Khw&oe=6B2CCFF3",
+   "capa_local": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/capa-bc6f99dc.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/mini-capa-bc6f99dc.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta terça-feira 15/12/2026",
+   "inicio": "15/12/2026",
+   "fim": "15/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "capa": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/capa-1af3c234.jpg",
+   "paginas": [
+    "https://scontent-lax3-2.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFyd0t2&_nc_oc=AdqRZOhmdPAJL7RkB9_FHU1Os_2k6jFSjdbAVizWx4OGChtBOC0yw4dalkRRMJVa8-jpLSoheV8_Z89hP-SqkclI&_nc_zt=14&_nc_ht=scontent-lax3-2.cdninstagram.com&_nc_gid=zXElKbuVkAztR9YYj1YYHA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUVDTWt5ubwfq-4eLPplaLTyzwY5uM9mdkDA1jNSnxuZg&oe=6B2CDAC5"
+   ],
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "id": "mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4",
+   "capa_externa": "https://scontent-lax3-2.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFyd0t2&_nc_oc=AdqRZOhmdPAJL7RkB9_FHU1Os_2k6jFSjdbAVizWx4OGChtBOC0yw4dalkRRMJVa8-jpLSoheV8_Z89hP-SqkclI&_nc_zt=14&_nc_ht=scontent-lax3-2.cdninstagram.com&_nc_gid=zXElKbuVkAztR9YYj1YYHA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUVDTWt5ubwfq-4eLPplaLTyzwY5uM9mdkDA1jNSnxuZg&oe=6B2CDAC5",
+   "capa_local": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/capa-1af3c234.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/mini-capa-1af3c234.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Black Friday 26–27/11/2026",
+   "inicio": "26/11/2026",
+   "fim": "27/11/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "capa": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/capa-9c84ae7d.jpg",
+   "paginas": [
+    "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1YDLKNrADJUQ7kNvwGZk9QX&_nc_oc=Ado5Hdx2twjM70Z8GhTRiIymm2FxQBsYniQk4Gk0eZXi8vtzQI0Zbh1rRBvVuJeJjLa96dZwBQI-5ieQ-opZTDQM&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=6KeuQ-TLTn3B0bRkC3j-Jg&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQV0FcI7_R0SVn3ZqzlIk7xazNz_MMqLtKCVarNahXOe_g&oe=6B2CAA5F"
+   ],
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "id": "sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a",
+   "capa_externa": "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1YDLKNrADJUQ7kNvwGZk9QX&_nc_oc=Ado5Hdx2twjM70Z8GhTRiIymm2FxQBsYniQk4Gk0eZXi8vtzQI0Zbh1rRBvVuJeJjLa96dZwBQI-5ieQ-opZTDQM&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=6KeuQ-TLTn3B0bRkC3j-Jg&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQV0FcI7_R0SVn3ZqzlIk7xazNz_MMqLtKCVarNahXOe_g&oe=6B2CAA5F",
+   "capa_local": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/capa-9c84ae7d.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/mini-capa-9c84ae7d.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Rede Ávila Supermercados",
+   "titulo": "Sexta da Carne 11/12/2026",
+   "inicio": "11/12/2026",
+   "fim": "11/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "capa": "encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/capa-6ef5d23c.jpg",
+   "paginas": [
+    "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwGWIwJj&_nc_oc=AdovG6DTrhl9NNizNDEKT_ccXL_VZv0esIcfrdmOegWJPhNe2XVDpihdTfP4JBVH9-HLDemXULHKUptjDvU8uF-P&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=0vLwMXmnEvGJexGjWFm5SA&_nc_ss=7b30f&oh=00_AQXKvXrK0EEnBgXjTkix-hnn8qSzeqMYQGQeIWhp59IFOQ&oe=6B2CD722"
+   ],
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "id": "rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl",
+   "capa_externa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwGWIwJj&_nc_oc=AdovG6DTrhl9NNizNDEKT_ccXL_VZv0esIcfrdmOegWJPhNe2XVDpihdTfP4JBVH9-HLDemXULHKUptjDvU8uF-P&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=0vLwMXmnEvGJexGjWFm5SA&_nc_ss=7b30f&oh=00_AQXKvXrK0EEnBgXjTkix-hnn8qSzeqMYQGQeIWhp59IFOQ&oe=6B2CD722",
+   "capa_local": "encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/capa-6ef5d23c.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/mini-capa-6ef5d23c.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Rede Ávila Supermercados",
+   "titulo": "Terça e Quarta do Horti 15–16/12/2026",
+   "inicio": "15/12/2026",
+   "fim": "16/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "capa": "encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/capa-6b5807ba.jpg",
+   "paginas": [
+    "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwEKoS0l&_nc_oc=AdqYZtTTUclvI7nbvLtc0kLdlX1xsrmPas7j3qnmMQg16KE1vus7VXnsBGW4LgXdWcp24oj6YD_1CtL9bzC9xGMs&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bVJVX73F65yk5ZnIM3dr3A&_nc_ss=7b30f&oh=00_AQWeSgApHMqT7-dPAXKw1Qv1mV9PVU-kDKBMfOBNr9gNpg&oe=6B2CD159"
+   ],
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "id": "rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl",
+   "capa_externa": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwEKoS0l&_nc_oc=AdqYZtTTUclvI7nbvLtc0kLdlX1xsrmPas7j3qnmMQg16KE1vus7VXnsBGW4LgXdWcp24oj6YD_1CtL9bzC9xGMs&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bVJVX73F65yk5ZnIM3dr3A&_nc_ss=7b30f&oh=00_AQWeSgApHMqT7-dPAXKw1Qv1mV9PVU-kDKBMfOBNr9gNpg&oe=6B2CD159",
+   "capa_local": "encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/capa-6b5807ba.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/mini-capa-6b5807ba.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Fecha Mês até 29/11/2026 (vídeo Facebook)",
+   "inicio": "",
+   "fim": "29/11/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/reel/1991012211871677/",
+   "capa": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/capa-00b3e734.jpg",
+   "paginas": [
+    "https://scontent-lax3-2.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=024Pb00kFSUQ7kNvwH7lJbC&_nc_oc=Adq7CKxp-badh1jO9mhRCkSJqTE1IzAB7aoZtg7m-IY2cxuH2BqTYrEd1SXhc-TyxwqTZPdGFvifVpTAmMZ1eOY1&_nc_zt=23&_nc_ht=scontent-lax3-2.xx&_nc_gid=ObcVsTX1X7vp7_Vum9nDQg&_nc_ss=7b30f&oh=00_AQUguD3YriRsrY-HbUGwjtjwrSRY6ssOouotdL_hiYeT-w&oe=6B2CD5D4"
+   ],
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "id": "sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677",
+   "capa_externa": "https://scontent-lax3-2.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=024Pb00kFSUQ7kNvwH7lJbC&_nc_oc=Adq7CKxp-badh1jO9mhRCkSJqTE1IzAB7aoZtg7m-IY2cxuH2BqTYrEd1SXhc-TyxwqTZPdGFvifVpTAmMZ1eOY1&_nc_zt=23&_nc_ht=scontent-lax3-2.xx&_nc_gid=ObcVsTX1X7vp7_Vum9nDQg&_nc_ss=7b30f&oh=00_AQUguD3YriRsrY-HbUGwjtjwrSRY6ssOouotdL_hiYeT-w&oe=6B2CD5D4",
+   "capa_local": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/capa-00b3e734.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/mini-capa-00b3e734.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Terça e Quarta do Hortifruti 01–02/12/2026",
+   "inicio": "01/12/2026",
+   "fim": "02/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
+   "capa": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/capa-d52359de.jpg",
+   "paginas": [
+    "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwEyAhVR&_nc_oc=Adoa9NGVyLvCpbq-2heTV9TGHDa__qRDDJa7IfIZtnPoTsnqTqdMJcEzmlR20_ER_NyzOY6s1F75PezBV_xm2pUn&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=Ba5eyXtI5gDpArFmYMFmVg&_nc_ss=7b30f&oh=00_AQWtyk20XOaqiGhRVsxxxBE32ZZWaDqasx9IL4_flx-4pA&oe=6B2CC172"
+   ],
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
+   "id": "diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql",
+   "capa_externa": "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwEyAhVR&_nc_oc=Adoa9NGVyLvCpbq-2heTV9TGHDa__qRDDJa7IfIZtnPoTsnqTqdMJcEzmlR20_ER_NyzOY6s1F75PezBV_xm2pUn&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=Ba5eyXtI5gDpArFmYMFmVg&_nc_ss=7b30f&oh=00_AQWtyk20XOaqiGhRVsxxxBE32ZZWaDqasx9IL4_flx-4pA&oe=6B2CC172",
+   "capa_local": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/capa-d52359de.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/mini-capa-d52359de.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 07/12/2026",
+   "inicio": "07/12/2026",
+   "fim": "07/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
+   "capa": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/capa-3c38092c.jpg",
+   "paginas": [
+    "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwGJPeet&_nc_oc=Adq7D7GEzscV5KY35M0vcoOQMwR5RkaKRLp3P7Vbs2-XRL4UUKmIY4CeabgquJve8wqznwhBy_Nd-io5zwiJR3L3&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=Aq8rsJRNIuRJNj7wsWZA5g&_nc_ss=7b30f&oh=00_AQWl-ubGGZP-74j2mu-s9NDk3C_XquZXiqPofVxzP1XJgA&oe=6B2CB75E"
+   ],
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
+   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql",
+   "capa_externa": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwGJPeet&_nc_oc=Adq7D7GEzscV5KY35M0vcoOQMwR5RkaKRLp3P7Vbs2-XRL4UUKmIY4CeabgquJve8wqznwhBy_Nd-io5zwiJR3L3&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=Aq8rsJRNIuRJNj7wsWZA5g&_nc_ss=7b30f&oh=00_AQWl-ubGGZP-74j2mu-s9NDk3C_XquZXiqPofVxzP1XJgA&oe=6B2CB75E",
+   "capa_local": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/capa-3c38092c.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/mini-capa-3c38092c.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 14/12/2026",
+   "inicio": "14/12/2026",
+   "fim": "14/12/2026",
+   "vigente": false,
+   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "capa": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/capa-013f4b84.jpg",
+   "paginas": [
+    "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwHtkzdT&_nc_oc=AdpsNbO0Ccb8CbTNA70W_nP38YUYbR8lJ3BBMYnJaTJq92fw19DzFgkbfw1ML2hfcrTHNR9PhNkFHW03M_ZKyR7o&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=rmu7k-qNTV7rxY15uUA07g&_nc_ss=7b30f&oh=00_AQXqwD3YI8juod8VlD6EuupqPiORnW3-NRrMgn6r-MMUjA&oe=6B2CD14E"
+   ],
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l",
+   "capa_externa": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwHtkzdT&_nc_oc=AdpsNbO0Ccb8CbTNA70W_nP38YUYbR8lJ3BBMYnJaTJq92fw19DzFgkbfw1ML2hfcrTHNR9PhNkFHW03M_ZKyR7o&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=rmu7k-qNTV7rxY15uUA07g&_nc_ss=7b30f&oh=00_AQXqwD3YI8juod8VlD6EuupqPiORnW3-NRrMgn6r-MMUjA&oe=6B2CD14E",
+   "capa_local": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/capa-013f4b84.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/mini-capa-013f4b84.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
   },
   {
    "mercado": "Monaco Atacado — São Borja, 606",
@@ -1521,7 +1434,7 @@
    "fim": "20/12/2026",
    "vigente": true,
    "link": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l",
-   "capa": "https://scontent-mia5-1.cdninstagram.com/v/t39.99422-6/938677980_1182619940807415_1350763421337297309_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQyNzE2MjA5MAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=ZNllpJxVLpYQ7kNvwFuJZZS&_nc_oc=AdpMPGu4-1b8b-v5J_jT37sf_RlPyOdspH8j5qfiInHOGmW8jysmWuAApfNVqKWsmakmyewyc7saPu26dm7J23KY&_nc_zt=14&_nc_ht=scontent-mia5-1.cdninstagram.com&_nc_gid=PDmN1ivnSxVgkA43Xj7Kdg&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXj2uAhYYa7HJhFfMEg3tU664jjBobosnzGGGKE1t4DRA&oe=6B2CDC1D",
+   "capa": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/capa-fccbdcd4.jpg",
    "paginas": [
     "https://scontent-mia5-1.cdninstagram.com/v/t39.99422-6/938677980_1182619940807415_1350763421337297309_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQyNzE2MjA5MAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=ZNllpJxVLpYQ7kNvwFuJZZS&_nc_oc=AdpMPGu4-1b8b-v5J_jT37sf_RlPyOdspH8j5qfiInHOGmW8jysmWuAApfNVqKWsmakmyewyc7saPu26dm7J23KY&_nc_zt=14&_nc_ht=scontent-mia5-1.cdninstagram.com&_nc_gid=PDmN1ivnSxVgkA43Xj7Kdg&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXj2uAhYYa7HJhFfMEg3tU664jjBobosnzGGGKE1t4DRA&oe=6B2CDC1D",
     "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/938667357_1204122032045049_7875391669367196227_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MTgxNDgxMTI2Ngu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=eyi-4jRHhiEQ7kNvwEXQPMp&_nc_oc=AdqUQ94TxMYxcSOUo5cX6u11swUlI_zTduqr2UWDtVqyfkridjQcg4ooyeVI_BAn-5LuC8zJU6KHlEFlTR0F5V2h&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=PDmN1ivnSxVgkA43Xj7Kdg&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWqOCwhPB8oMsKM6yLNfQXfIbTSXgeFGo7PpoJ0iana2Q&oe=6B2CB414",
@@ -1531,36 +1444,12 @@
     "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/938611444_1178289625169342_305979793097882549_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjUyNzg0NzY3NQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=GrJqmflQt58Q7kNvwGngGqO&_nc_oc=Ado9nulBUfXOGTAmeG-NjEtx__bzm6ETUCdU63wEO5t0wMBWQYhXdaEP_Bwtz4Ixbv3MNSKwTyEL0UgULY-cdJLw&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=PDmN1ivnSxVgkA43Xj7Kdg&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXoQzfy4MDZzBEH1vl9mxcLMATnyXJxrUL_WE3X4upe5Q&oe=6B2CCF82"
    ],
    "fonte": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l",
-   "id": "monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l"
-  },
-  {
-   "mercado": "São Jorge Vicentina — Rua Principal, 85",
-   "titulo": "Fim de ano / Natal (vídeo 18/12/2026)",
-   "inicio": "",
-   "fim": "",
-   "vigente": false,
-   "link": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
-   "capa": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1p6G0sekFU8Q7kNvwEn1v_2&_nc_oc=AdqqoGs10jzrxsI-WXxs-GeMDd7mahNE9qNO7R_EGte_8OaZdUpc98KmgB4yGPD3ylEA8aKMieixlQmkzA6vdrpi&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=eRyyBacqccnlK_n4i8PvTA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVNvAjDmUJyzkuTeRNNQaeQ4iG8Lji1my_Urgi4h3HHQw&oe=6B2CBE9F",
-   "paginas": [
-    "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1p6G0sekFU8Q7kNvwEn1v_2&_nc_oc=AdqqoGs10jzrxsI-WXxs-GeMDd7mahNE9qNO7R_EGte_8OaZdUpc98KmgB4yGPD3ylEA8aKMieixlQmkzA6vdrpi&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=eRyyBacqccnlK_n4i8PvTA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVNvAjDmUJyzkuTeRNNQaeQ4iG8Lji1my_Urgi4h3HHQw&oe=6B2CBE9F"
-   ],
-   "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
-   "id": "sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq",
-   "estado": "conferir"
-  },
-  {
-   "mercado": "Diehl Atacadista — Santos Dumont",
-   "titulo": "Terça e Quarta do Hortifruti 01–02/12/2026",
-   "inicio": "01/12/2026",
-   "fim": "02/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
-   "capa": "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwEyAhVR&_nc_oc=Adoa9NGVyLvCpbq-2heTV9TGHDa__qRDDJa7IfIZtnPoTsnqTqdMJcEzmlR20_ER_NyzOY6s1F75PezBV_xm2pUn&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=Ba5eyXtI5gDpArFmYMFmVg&_nc_ss=7b30f&oh=00_AQWtyk20XOaqiGhRVsxxxBE32ZZWaDqasx9IL4_flx-4pA&oe=6B2CC172",
-   "paginas": [
-    "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwEyAhVR&_nc_oc=Adoa9NGVyLvCpbq-2heTV9TGHDa__qRDDJa7IfIZtnPoTsnqTqdMJcEzmlR20_ER_NyzOY6s1F75PezBV_xm2pUn&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=Ba5eyXtI5gDpArFmYMFmVg&_nc_ss=7b30f&oh=00_AQWtyk20XOaqiGhRVsxxxBE32ZZWaDqasx9IL4_flx-4pA&oe=6B2CC172"
-   ],
-   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
-   "id": "diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql"
+   "id": "monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l",
+   "capa_externa": "https://scontent-mia5-1.cdninstagram.com/v/t39.99422-6/938677980_1182619940807415_1350763421337297309_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQyNzE2MjA5MAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=ZNllpJxVLpYQ7kNvwFuJZZS&_nc_oc=AdpMPGu4-1b8b-v5J_jT37sf_RlPyOdspH8j5qfiInHOGmW8jysmWuAApfNVqKWsmakmyewyc7saPu26dm7J23KY&_nc_zt=14&_nc_ht=scontent-mia5-1.cdninstagram.com&_nc_gid=PDmN1ivnSxVgkA43Xj7Kdg&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXj2uAhYYa7HJhFfMEg3tU664jjBobosnzGGGKE1t4DRA&oe=6B2CDC1D",
+   "capa_local": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/capa-fccbdcd4.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/mini-capa-fccbdcd4.jpg",
+   "paginas_guardadas": 6,
+   "registro_local": true
   },
   {
    "mercado": "Supermercado Vasconcelos — Campina",
@@ -1569,82 +1458,17 @@
    "fim": "02/12/2026",
    "vigente": false,
    "link": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "capa": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/939670891_1051983174612139_1693805045553781069_n.png?stp=dst-jpg_tt6&cstp=mx1254x1254&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=Vt7MXAtcfrMQ7kNvwEpK6Dj&_nc_oc=AdrbvEnTJ9DAJRyX_OkjPp8g25zof4NGJ0JCvCXWoFMTQoNOARpAa5QF6Ocfky5tgIRbszzrCylTgexa-ynHR1xY&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=x9IIAigux9hpVdBP0x9PcQ&_nc_ss=7b30f&oh=00_AQXnqb5B--zENsadQ0JOMQjlfPL4ua97MTXjBLh0VF_eGQ&oe=6B2CAFA4",
+   "capa": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/capa-e9afe781.jpg",
    "paginas": [
     "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/939670891_1051983174612139_1693805045553781069_n.png?stp=dst-jpg_tt6&cstp=mx1254x1254&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=Vt7MXAtcfrMQ7kNvwEpK6Dj&_nc_oc=AdrbvEnTJ9DAJRyX_OkjPp8g25zof4NGJ0JCvCXWoFMTQoNOARpAa5QF6Ocfky5tgIRbszzrCylTgexa-ynHR1xY&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=x9IIAigux9hpVdBP0x9PcQ&_nc_ss=7b30f&oh=00_AQXnqb5B--zENsadQ0JOMQjlfPL4ua97MTXjBLh0VF_eGQ&oe=6B2CAFA4"
    ],
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "id": "supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal"
-  },
-  {
-   "mercado": "Diehl Atacadista — Santos Dumont",
-   "titulo": "Segunda do Frango 07/12/2026",
-   "inicio": "07/12/2026",
-   "fim": "07/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
-   "capa": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwGJPeet&_nc_oc=Adq7D7GEzscV5KY35M0vcoOQMwR5RkaKRLp3P7Vbs2-XRL4UUKmIY4CeabgquJve8wqznwhBy_Nd-io5zwiJR3L3&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=Aq8rsJRNIuRJNj7wsWZA5g&_nc_ss=7b30f&oh=00_AQWl-ubGGZP-74j2mu-s9NDk3C_XquZXiqPofVxzP1XJgA&oe=6B2CB75E",
-   "paginas": [
-    "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwGJPeet&_nc_oc=Adq7D7GEzscV5KY35M0vcoOQMwR5RkaKRLp3P7Vbs2-XRL4UUKmIY4CeabgquJve8wqznwhBy_Nd-io5zwiJR3L3&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=Aq8rsJRNIuRJNj7wsWZA5g&_nc_ss=7b30f&oh=00_AQWl-ubGGZP-74j2mu-s9NDk3C_XquZXiqPofVxzP1XJgA&oe=6B2CB75E"
-   ],
-   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
-   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql"
-  },
-  {
-   "mercado": "Mercado Vandeco — Scharlau",
-   "titulo": "Oferta terça-feira 08/12/2026",
-   "inicio": "08/12/2026",
-   "fim": "08/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "capa": "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwG-K_8N&_nc_oc=AdpqEkRUJKhWmDjhO8Fb2CMB5YiiHZzK4YYrr7X9baWZwaD6MUI1tkCCqP5UN4fCU7oS5USEFOKbF5g1d1AfdCfW&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=DmmOQjf_IAyM4rrE3o_Lrg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVyQftr9mpH91S_q2f5i85_Qn5E-i54KWGDtKsaOH_4PQ&oe=6B2CB892",
-   "paginas": [
-    "https://scontent-ord5-2.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwG-K_8N&_nc_oc=AdpqEkRUJKhWmDjhO8Fb2CMB5YiiHZzK4YYrr7X9baWZwaD6MUI1tkCCqP5UN4fCU7oS5USEFOKbF5g1d1AfdCfW&_nc_zt=14&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=DmmOQjf_IAyM4rrE3o_Lrg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVyQftr9mpH91S_q2f5i85_Qn5E-i54KWGDtKsaOH_4PQ&oe=6B2CB892"
-   ],
-   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "id": "mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp"
-  },
-  {
-   "mercado": "Mercado Vandeco — Scharlau",
-   "titulo": "Oferta quinta-feira 10/12/2026",
-   "inicio": "10/12/2026",
-   "fim": "10/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "capa": "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHzYqbd&_nc_oc=AdqY_UPqB4P1XgDy-nB9RO1iy5uyxBIE-kq7IF7PlHPq8GpamIIRLAD_i0ogc2TDkbiJlIWk1ObeLxw6quVigN7T&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=FMAYr_PLaHsuTguiG1Y0rw&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV2xu4Ks82FDkjZ1N8-w0iZl83TIuzU3sRxDPSR-o8Khw&oe=6B2CCFF3",
-   "paginas": [
-    "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHzYqbd&_nc_oc=AdqY_UPqB4P1XgDy-nB9RO1iy5uyxBIE-kq7IF7PlHPq8GpamIIRLAD_i0ogc2TDkbiJlIWk1ObeLxw6quVigN7T&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=FMAYr_PLaHsuTguiG1Y0rw&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV2xu4Ks82FDkjZ1N8-w0iZl83TIuzU3sRxDPSR-o8Khw&oe=6B2CCFF3"
-   ],
-   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "id": "mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm"
-  },
-  {
-   "mercado": "Rede Ávila Supermercados",
-   "titulo": "Sexta da Carne 11/12/2026",
-   "inicio": "11/12/2026",
-   "fim": "11/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "capa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwGWIwJj&_nc_oc=AdovG6DTrhl9NNizNDEKT_ccXL_VZv0esIcfrdmOegWJPhNe2XVDpihdTfP4JBVH9-HLDemXULHKUptjDvU8uF-P&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=0vLwMXmnEvGJexGjWFm5SA&_nc_ss=7b30f&oh=00_AQXKvXrK0EEnBgXjTkix-hnn8qSzeqMYQGQeIWhp59IFOQ&oe=6B2CD722",
-   "paginas": [
-    "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwGWIwJj&_nc_oc=AdovG6DTrhl9NNizNDEKT_ccXL_VZv0esIcfrdmOegWJPhNe2XVDpihdTfP4JBVH9-HLDemXULHKUptjDvU8uF-P&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=0vLwMXmnEvGJexGjWFm5SA&_nc_ss=7b30f&oh=00_AQXKvXrK0EEnBgXjTkix-hnn8qSzeqMYQGQeIWhp59IFOQ&oe=6B2CD722"
-   ],
-   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "id": "rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl"
-  },
-  {
-   "mercado": "Diehl Atacadista — Santos Dumont",
-   "titulo": "Segunda do Frango 14/12/2026",
-   "inicio": "14/12/2026",
-   "fim": "14/12/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "capa": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwHtkzdT&_nc_oc=AdpsNbO0Ccb8CbTNA70W_nP38YUYbR8lJ3BBMYnJaTJq92fw19DzFgkbfw1ML2hfcrTHNR9PhNkFHW03M_ZKyR7o&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=rmu7k-qNTV7rxY15uUA07g&_nc_ss=7b30f&oh=00_AQXqwD3YI8juod8VlD6EuupqPiORnW3-NRrMgn6r-MMUjA&oe=6B2CD14E",
-   "paginas": [
-    "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwHtkzdT&_nc_oc=AdpsNbO0Ccb8CbTNA70W_nP38YUYbR8lJ3BBMYnJaTJq92fw19DzFgkbfw1ML2hfcrTHNR9PhNkFHW03M_ZKyR7o&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=rmu7k-qNTV7rxY15uUA07g&_nc_ss=7b30f&oh=00_AQXqwD3YI8juod8VlD6EuupqPiORnW3-NRrMgn6r-MMUjA&oe=6B2CD14E"
-   ],
-   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l"
+   "id": "supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal",
+   "capa_externa": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/939670891_1051983174612139_1693805045553781069_n.png?stp=dst-jpg_tt6&cstp=mx1254x1254&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=Vt7MXAtcfrMQ7kNvwEpK6Dj&_nc_oc=AdrbvEnTJ9DAJRyX_OkjPp8g25zof4NGJ0JCvCXWoFMTQoNOARpAa5QF6Ocfky5tgIRbszzrCylTgexa-ynHR1xY&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=x9IIAigux9hpVdBP0x9PcQ&_nc_ss=7b30f&oh=00_AQXnqb5B--zENsadQ0JOMQjlfPL4ua97MTXjBLh0VF_eGQ&oe=6B2CAFA4",
+   "capa_local": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/capa-e9afe781.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/mini-capa-e9afe781.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
   },
   {
    "mercado": "Supermercado Vasconcelos — Campina",
@@ -1653,26 +1477,17 @@
    "fim": "14/12/2026",
    "vigente": false,
    "link": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
-   "capa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.99422-6/936889441_2549708608851471_301111971225445630_n.png?stp=dst-jpg_tt6&cstp=mx1024x1280&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=UtAwE3oJlMsQ7kNvwEvJ8wo&_nc_oc=AdpJiTLQLyADaBJmQN5jOr3Ewl2QdELnKWugpgJZOVcceATyia1tkLV4EDJ5Qe7jvI_Z3w_IM2YJK7fEJ7QXUldv&_nc_zt=14&_nc_ht=scontent-dfw5-1.xx&_nc_gid=T3VcPddjSKTr40BgXybkDQ&_nc_ss=7b30f&oh=00_AQUKRHfFk3Hq8UPrE7RjDvc_UXjAo3i7_24uSneJn_l5UQ&oe=6B2CE09C",
+   "capa": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/capa-cea381db.jpg",
    "paginas": [
     "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.99422-6/936889441_2549708608851471_301111971225445630_n.png?stp=dst-jpg_tt6&cstp=mx1024x1280&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=UtAwE3oJlMsQ7kNvwEvJ8wo&_nc_oc=AdpJiTLQLyADaBJmQN5jOr3Ewl2QdELnKWugpgJZOVcceATyia1tkLV4EDJ5Qe7jvI_Z3w_IM2YJK7fEJ7QXUldv&_nc_zt=14&_nc_ht=scontent-dfw5-1.xx&_nc_gid=T3VcPddjSKTr40BgXybkDQ&_nc_ss=7b30f&oh=00_AQUKRHfFk3Hq8UPrE7RjDvc_UXjAo3i7_24uSneJn_l5UQ&oe=6B2CE09C"
    ],
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
-   "id": "supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl"
-  },
-  {
-   "mercado": "Mercado Vandeco — Scharlau",
-   "titulo": "Oferta terça-feira 15/12/2026",
-   "inicio": "15/12/2026",
-   "fim": "15/12/2026",
-   "vigente": false,
-   "link": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "capa": "https://scontent-lax3-2.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFyd0t2&_nc_oc=AdqRZOhmdPAJL7RkB9_FHU1Os_2k6jFSjdbAVizWx4OGChtBOC0yw4dalkRRMJVa8-jpLSoheV8_Z89hP-SqkclI&_nc_zt=14&_nc_ht=scontent-lax3-2.cdninstagram.com&_nc_gid=zXElKbuVkAztR9YYj1YYHA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUVDTWt5ubwfq-4eLPplaLTyzwY5uM9mdkDA1jNSnxuZg&oe=6B2CDAC5",
-   "paginas": [
-    "https://scontent-lax3-2.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFyd0t2&_nc_oc=AdqRZOhmdPAJL7RkB9_FHU1Os_2k6jFSjdbAVizWx4OGChtBOC0yw4dalkRRMJVa8-jpLSoheV8_Z89hP-SqkclI&_nc_zt=14&_nc_ht=scontent-lax3-2.cdninstagram.com&_nc_gid=zXElKbuVkAztR9YYj1YYHA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUVDTWt5ubwfq-4eLPplaLTyzwY5uM9mdkDA1jNSnxuZg&oe=6B2CDAC5"
-   ],
-   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "id": "mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4"
+   "id": "supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl",
+   "capa_externa": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.99422-6/936889441_2549708608851471_301111971225445630_n.png?stp=dst-jpg_tt6&cstp=mx1024x1280&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=UtAwE3oJlMsQ7kNvwEvJ8wo&_nc_oc=AdpJiTLQLyADaBJmQN5jOr3Ewl2QdELnKWugpgJZOVcceATyia1tkLV4EDJ5Qe7jvI_Z3w_IM2YJK7fEJ7QXUldv&_nc_zt=14&_nc_ht=scontent-dfw5-1.xx&_nc_gid=T3VcPddjSKTr40BgXybkDQ&_nc_ss=7b30f&oh=00_AQUKRHfFk3Hq8UPrE7RjDvc_UXjAo3i7_24uSneJn_l5UQ&oe=6B2CE09C",
+   "capa_local": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/capa-cea381db.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/mini-capa-cea381db.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
   },
   {
    "mercado": "Supermercado Vasconcelos — Campina",
@@ -1681,54 +1496,161 @@
    "fim": "16/12/2026",
    "vigente": false,
    "link": "https://www.instagram.com/p/Dg_Lzj3MczQ/",
-   "capa": "https://scontent-den2-1.cdninstagram.com/v/t51.82787-15/960656230_18132313856512714_4984774845766516963_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzAxMDExMTM2ODY0NTg0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMi4hQWJDUXZrcm1DZy0ifQ%3D%3D&_nc_ohc=K4vNMfJixUwQ7kNvwHsd-J1&_nc_oc=Adoa108B7Af9DU5Gt_IG6Sf2-aEqXJ9CTMGVjyR8ehZHbue0iCZ0jm9tQKETmEHO-IF8WJe4GwLyNtCcm3mMKKAM&_nc_zt=23&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=vhGTU3JnAsL2agyeOX4CzQ&_nc_ss=7b70f&_nc_ct=FQQlAhUILDwVCBUCJQQAAAA&oh=00_AQVIAECm5jK0bC0pwFX5QumXYbD0uTWr2jeeyPDGEufk-g&oe=6B2CB286",
+   "capa": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/capa-aa8bd37c.webp",
    "paginas": [
     "https://scontent-den2-1.cdninstagram.com/v/t51.82787-15/960656230_18132313856512714_4984774845766516963_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzAxMDExMTM2ODY0NTg0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMi4hQWJDUXZrcm1DZy0ifQ%3D%3D&_nc_ohc=K4vNMfJixUwQ7kNvwHsd-J1&_nc_oc=Adoa108B7Af9DU5Gt_IG6Sf2-aEqXJ9CTMGVjyR8ehZHbue0iCZ0jm9tQKETmEHO-IF8WJe4GwLyNtCcm3mMKKAM&_nc_zt=23&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=vhGTU3JnAsL2agyeOX4CzQ&_nc_ss=7b70f&_nc_ct=FQQlAhUILDwVCBUCJQQAAAA&oh=00_AQVIAECm5jK0bC0pwFX5QumXYbD0uTWr2jeeyPDGEufk-g&oe=6B2CB286"
    ],
    "fonte": "https://www.instagram.com/p/Dg_Lzj3MczQ/",
-   "id": "supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq"
+   "id": "supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq",
+   "capa_externa": "https://scontent-den2-1.cdninstagram.com/v/t51.82787-15/960656230_18132313856512714_4984774845766516963_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzAxMDExMTM2ODY0NTg0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMi4hQWJDUXZrcm1DZy0ifQ%3D%3D&_nc_ohc=K4vNMfJixUwQ7kNvwHsd-J1&_nc_oc=Adoa108B7Af9DU5Gt_IG6Sf2-aEqXJ9CTMGVjyR8ehZHbue0iCZ0jm9tQKETmEHO-IF8WJe4GwLyNtCcm3mMKKAM&_nc_zt=23&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=vhGTU3JnAsL2agyeOX4CzQ&_nc_ss=7b70f&_nc_ct=FQQlAhUILDwVCBUCJQQAAAA&oh=00_AQVIAECm5jK0bC0pwFX5QumXYbD0uTWr2jeeyPDGEufk-g&oe=6B2CB286",
+   "capa_local": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/capa-aa8bd37c.webp",
+   "capa_miniatura": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/mini-capa-aa8bd37c.jpg",
+   "paginas_guardadas": 1,
+   "registro_local": true
   },
   {
-   "mercado": "Rede Ávila Supermercados",
-   "titulo": "Terça e Quarta do Horti 15–16/12/2026",
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Arrastão de Ofertas 18–20/12/2026",
+   "inicio": "18/12/2026",
+   "fim": "20/12/2026",
+   "vigente": true,
+   "link": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/capa-cc35e525.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/capa-cc35e525.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/mini-capa-cc35e525.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 01–03/12/2026",
+   "inicio": "01/12/2026",
+   "fim": "03/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgZ36esB1ef/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/capa-a334a1ee.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgZ36esB1ef/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/capa-a334a1ee.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/mini-capa-a334a1ee.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Super Ofertas 04–06/12/2026",
+   "inicio": "04/12/2026",
+   "fim": "06/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DggIQJ2BP8P/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/capa-cb60f7ba.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DggIQJ2BP8P/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/capa-cb60f7ba.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/mini-capa-cb60f7ba.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Segunda-feira de ofertas 07/12/2026",
+   "inicio": "07/12/2026",
+   "fim": "07/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgoE4DHkdHh/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/capa-b809bc0c.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgoE4DHkdHh/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh",
+   "paginas_guardadas": 8,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/capa-b809bc0c.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/mini-capa-b809bc0c.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 08–10/12/2026",
+   "inicio": "08/12/2026",
+   "fim": "10/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgqqbRbkUri/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/capa-7691c903.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgqqbRbkUri/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/capa-7691c903.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/mini-capa-7691c903.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Super Ofertas 11–13/12/2026",
+   "inicio": "11/12/2026",
+   "fim": "13/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgyUxPTGnPP/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/capa-2383d17e.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgyUxPTGnPP/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/capa-2383d17e.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/mini-capa-2383d17e.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Segunda-feira de ofertas 14/12/2026",
+   "inicio": "14/12/2026",
+   "fim": "14/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/Dg8PPGrhvNc/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/capa-90d14fbc.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/capa-90d14fbc.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/mini-capa-90d14fbc.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 15–17/12/2026",
    "inicio": "15/12/2026",
-   "fim": "16/12/2026",
+   "fim": "17/12/2026",
    "vigente": false,
-   "link": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "capa": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwEKoS0l&_nc_oc=AdqYZtTTUclvI7nbvLtc0kLdlX1xsrmPas7j3qnmMQg16KE1vus7VXnsBGW4LgXdWcp24oj6YD_1CtL9bzC9xGMs&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bVJVX73F65yk5ZnIM3dr3A&_nc_ss=7b30f&oh=00_AQWeSgApHMqT7-dPAXKw1Qv1mV9PVU-kDKBMfOBNr9gNpg&oe=6B2CD159",
-   "paginas": [
-    "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwEKoS0l&_nc_oc=AdqYZtTTUclvI7nbvLtc0kLdlX1xsrmPas7j3qnmMQg16KE1vus7VXnsBGW4LgXdWcp24oj6YD_1CtL9bzC9xGMs&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bVJVX73F65yk5ZnIM3dr3A&_nc_ss=7b30f&oh=00_AQWeSgApHMqT7-dPAXKw1Qv1mV9PVU-kDKBMfOBNr9gNpg&oe=6B2CD159"
-   ],
-   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "id": "rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl"
+   "link": "https://www.instagram.com/p/Dg8tlW_EbfU/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/capa-e85f02dc.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/capa-e85f02dc.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/mini-capa-e85f02dc.jpg",
+   "registro_local": true
   },
   {
-   "mercado": "São Jorge Vicentina — Rua Principal, 85",
-   "titulo": "Black Friday 26–27/11/2026",
-   "inicio": "26/11/2026",
-   "fim": "27/11/2026",
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 24–26/11/2026",
+   "inicio": "24/11/2026",
+   "fim": "26/11/2026",
    "vigente": false,
-   "link": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "capa": "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1YDLKNrADJUQ7kNvwGZk9QX&_nc_oc=Ado5Hdx2twjM70Z8GhTRiIymm2FxQBsYniQk4Gk0eZXi8vtzQI0Zbh1rRBvVuJeJjLa96dZwBQI-5ieQ-opZTDQM&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=6KeuQ-TLTn3B0bRkC3j-Jg&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQV0FcI7_R0SVn3ZqzlIk7xazNz_MMqLtKCVarNahXOe_g&oe=6B2CAA5F",
-   "paginas": [
-    "https://scontent-sjc3-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1YDLKNrADJUQ7kNvwGZk9QX&_nc_oc=Ado5Hdx2twjM70Z8GhTRiIymm2FxQBsYniQk4Gk0eZXi8vtzQI0Zbh1rRBvVuJeJjLa96dZwBQI-5ieQ-opZTDQM&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=6KeuQ-TLTn3B0bRkC3j-Jg&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQV0FcI7_R0SVn3ZqzlIk7xazNz_MMqLtKCVarNahXOe_g&oe=6B2CAA5F"
-   ],
-   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "id": "sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a"
-  },
-  {
-   "mercado": "São Jorge Vicentina — Rua Principal, 85",
-   "titulo": "Fecha Mês até 29/11/2026 (vídeo Facebook)",
-   "inicio": "",
-   "fim": "29/11/2026",
-   "vigente": false,
-   "link": "https://www.facebook.com/reel/1991012211871677/",
-   "capa": "https://scontent-lax3-2.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=024Pb00kFSUQ7kNvwH7lJbC&_nc_oc=Adq7CKxp-badh1jO9mhRCkSJqTE1IzAB7aoZtg7m-IY2cxuH2BqTYrEd1SXhc-TyxwqTZPdGFvifVpTAmMZ1eOY1&_nc_zt=23&_nc_ht=scontent-lax3-2.xx&_nc_gid=ObcVsTX1X7vp7_Vum9nDQg&_nc_ss=7b30f&oh=00_AQUguD3YriRsrY-HbUGwjtjwrSRY6ssOouotdL_hiYeT-w&oe=6B2CD5D4",
-   "paginas": [
-    "https://scontent-lax3-2.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=024Pb00kFSUQ7kNvwH7lJbC&_nc_oc=Adq7CKxp-badh1jO9mhRCkSJqTE1IzAB7aoZtg7m-IY2cxuH2BqTYrEd1SXhc-TyxwqTZPdGFvifVpTAmMZ1eOY1&_nc_zt=23&_nc_ht=scontent-lax3-2.xx&_nc_gid=ObcVsTX1X7vp7_Vum9nDQg&_nc_ss=7b30f&oh=00_AQUguD3YriRsrY-HbUGwjtjwrSRY6ssOouotdL_hiYeT-w&oe=6B2CD5D4"
-   ],
-   "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "id": "sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677"
+   "link": "https://www.instagram.com/p/DgIIumKhq7h/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/capa-80ed4c34.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h",
+   "paginas_guardadas": 10,
+   "capa_local": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/capa-80ed4c34.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/mini-capa-80ed4c34.jpg",
+   "registro_local": true
   }
  ]
 }
