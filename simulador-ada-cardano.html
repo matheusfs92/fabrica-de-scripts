@@ -99,9 +99,9 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 <section class="page" id="page-carteira">
 <div class="grid">
 <div class="card"><h3>👛 Acompanhar pelo endereço público</h3>
-<p class="hint">Cole <b>addr1...</b> (um endereço) ou <b>stake1...</b> (carteira inteira + recompensas). É somente leitura: o site não move ADA e não pede assinatura.</p>
+<p class="hint">Cole <b>addr1...</b> (um endereço), <b>stake1...</b> (carteira inteira + recompensas) ou o <b>hexadecimal do Cardanoscan</b> (01fda4c3...) — o site converte sozinho. É somente leitura: o site não move ADA e não pede assinatura.</p>
 <label>Endereço público Cardano</label>
-<input id="enderecoPublico" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="addr1... ou stake1...">
+<input id="enderecoPublico" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="addr1... ou stake1... ou hexadecimal do Cardanoscan">
 <div class="btns"><button id="btnConsultar" onclick="consultarCarteira()">🔎 Consultar e analisar</button><button class="ghost" onclick="apagarCarteira()">Apagar deste aparelho</button></div>
 <div class="status" id="statusCarteira">O endereço fica salvo só neste aparelho. Ao consultar, ele é enviado à API pública Koios para ler saldo, recompensas, delegação e tokens.</div>
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">Se a consulta direta for bloqueada</summary>
@@ -379,11 +379,29 @@ toqueGrafico($('graficoPreco'),seriePreco,$('graficoInfo'),p=>'Preço: R$ '+num(
 let carteira={ada:0,recompensas:0,pool:null,tokens:null,endereco:'',stake:'',fonte:''};
 const lovelace=v=>Number(v||0)/1e6;
 function precoAtual(){return Math.max(+$('preco').value||0.75,0.0001)}
+function bech32Endereco(hrp,bytes){
+ const CHARSET='qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+ const polymod=vals=>{let chk=1;const GEN=[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3];
+  for(const v of vals){const b=chk>>25;chk=((chk&0x1ffffff)<<5)^v;for(let i=0;i<5;i++)if((b>>i)&1)chk^=GEN[i];}return chk;};
+ let acc=0,bits=0;const vals=[];
+ for(const byte of bytes){acc=(acc<<8)|byte;bits+=8;while(bits>=5){bits-=5;vals.push((acc>>bits)&31);}}
+ if(bits)vals.push((acc<<(5-bits))&31);
+ const expand=[...hrp].map(c=>c.charCodeAt(0)>>5).concat([0],[...hrp].map(c=>c.charCodeAt(0)&31));
+ const pm=polymod(expand.concat(vals,[0,0,0,0,0,0]))^1;
+ const checksum=[0,1,2,3,4,5].map(i=>(pm>>5*(5-i))&31);
+ return hrp+'1'+vals.concat(checksum).map(d=>CHARSET[d]).join('');
+}
 function validarEndereco(e){
  e=(e||'').trim();
- if(/\s/.test(e)||/^(xprv|ed25519|mnemonic)/i.test(e))throw new Error('Isso parece frase-semente/chave privada. Nunca cole isso aqui — só o endereço público addr1... ou stake1...');
- if(!/^(addr1|stake1)[a-z0-9]{20,}$/.test(e))throw new Error('Endereço inválido: precisa começar com addr1... ou stake1..., sem espaços.');
- return e;
+ if(/\s/.test(e)||/^(xprv|ed25519|mnemonic)/i.test(e))throw new Error('Isso parece frase-semente/chave privada. Nunca cole isso aqui — só o endereço público addr1..., stake1... ou o hexadecimal do Cardanoscan.');
+ if(/^(addr1|stake1)[a-z0-9]{20,}$/.test(e))return e;
+ if(/^[0-9a-fA-F]{58,}$/.test(e)&&e.length%2===0){
+  const bytes=[];for(let i=0;i<e.length;i+=2)bytes.push(parseInt(e.slice(i,i+2),16));
+  const tipo=bytes[0]>>4;
+  if(tipo===14||tipo===15)return bech32Endereco('stake',bytes);
+  if(tipo<=7)return bech32Endereco('addr',bytes);
+ }
+ throw new Error('Endereço inválido: use addr1..., stake1... ou o hexadecimal do Cardanoscan, sem espaços.');
 }
 async function koios(caminho,dados){
  const headers={'Content-Type':'application/json'};const k=$('koiosKey').value.trim();
@@ -547,7 +565,17 @@ try{
  const e=localStorage.getItem('ada-endereco-publico');if(e)$('enderecoPublico').value=e;
  const k=localStorage.getItem('ada-koios-key');if(k)$('koiosKey').value=k;
 }catch(e){}
-['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte','rebGanho','rebTirar','rebTaxa'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));desenharRebalanceamento(0);$('arquivoOps').addEventListener('change',lerArquivosOps);['simVendaQtd','simVendaPreco','simVendaLocal'].forEach(id=>$(id).addEventListener('input',()=>simularVendaOps()));
+/* Link gerado pelo script Python: ?ada=saldo&preco=0.75&endereco=addr1...#carteira */
+try{
+ const q=new URLSearchParams(location.search);
+ if(q.get('endereco')){try{$('enderecoPublico').value=validarEndereco(q.get('endereco'));}catch(_){}}
+ if(q.get('preco')&&+q.get('preco')>0)$('preco').value=+q.get('preco');
+ if(q.get('ada')&&+q.get('ada')>0){$('qtdManual').value=+q.get('ada');
+  carteira.fonte='script Python (Koios, somente leitura)';
+  carteira.endereco=$('enderecoPublico').value||'';
+  $('statusCarteira').innerHTML='✅ Saldo trazido pelo script: <b>'+num(+q.get('ada'),6)+' ADA</b>. Análise e estratégias abaixo já usam esse saldo.';}
+}catch(e){}
+['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte','rebGanho','rebTirar','rebTaxa'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));if(+$('qtdManual').value>0)analisarCarteira(false);else desenharRebalanceamento(0);$('arquivoOps').addEventListener('change',lerArquivosOps);['simVendaQtd','simVendaPreco','simVendaLocal'].forEach(id=>$(id).addEventListener('input',()=>simularVendaOps()));
 desenharHistoricoCarteira();
 
 /* ===== Arquivo das corretoras: histórico compra/venda/ganho (só no aparelho) ===== */
