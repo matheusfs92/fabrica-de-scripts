@@ -14,7 +14,9 @@ Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
 digital da página baixada), para comparar no futuro mesmo depois
-que a promoção acabar. Roda sozinho todo dia no GitHub Actions
+que a promoção acabar, e calcula a evolução de cada produto das
+lojas (coletas, menor/maior preço e variação) que alimenta o
+gráfico da página encartes-lojas.html. Roda sozinho todo dia no GitHub Actions
 (.github/workflows/encartes.yml) e commita o histórico novo.
 Limite honesto: encarte do Macromix é imagem no Issuu; o preço de
 dentro da imagem não vira número automático (entra capa + link).
@@ -265,12 +267,57 @@ def baixar_bytes(url, limite=2_000_000):
         return r.status, corpo
 
 
+def calcular_evolucao_lojas(hist):
+    """Evolução dos valores das lojas: junta os preços arquivados por
+    loja+produto e resume cada série (quantas coletas, primeiro e
+    último preço com data, menor/maior e variação em %). É o que
+    alimenta o gráfico e a lista 'subiu ou desceu?' da página das
+    lojas. Só usa ponto com data e fonte já arquivado: o preço 'de'
+    anunciado no encarte (preco_anterior) NÃO vira ponto antigo,
+    porque ele não tem data de coleta."""
+    series = {}
+    for p in sorted(hist.get("produtos", []), key=lambda x: x["data"]):
+        k = (p["loja"], sem_acento(p["produto"]))
+        s = series.setdefault(k, {"loja": p["loja"], "produto": p["produto"],
+                                  "categoria": p.get("categoria", ""),
+                                  "pontos": []})
+        if p.get("categoria"):
+            s["categoria"] = p["categoria"]
+        if s["pontos"] and s["pontos"][-1]["data"] == p["data"]:
+            s["pontos"][-1] = {"data": p["data"], "preco": p["preco"]}
+        else:
+            s["pontos"].append({"data": p["data"], "preco": p["preco"]})
+    evolucao = []
+    for s in series.values():
+        pts = s["pontos"]
+        precos = [p["preco"] for p in pts]
+        item = {"loja": s["loja"], "produto": s["produto"],
+                "categoria": s["categoria"], "coletas": len(pts),
+                "primeira_data": pts[0]["data"], "primeiro_preco": pts[0]["preco"],
+                "ultima_data": pts[-1]["data"], "ultimo_preco": pts[-1]["preco"],
+                "menor_preco": min(precos), "maior_preco": max(precos),
+                "variacao_total_pct": None, "variacao_ultima_pct": None}
+        if len(pts) >= 2:
+            item["variacao_total_pct"] = round(
+                (pts[-1]["preco"] - pts[0]["preco"]) / pts[0]["preco"] * 100, 2)
+            item["variacao_ultima_pct"] = round(
+                (pts[-1]["preco"] - pts[-2]["preco"]) / pts[-2]["preco"] * 100, 2)
+        evolucao.append(item)
+    evolucao.sort(key=lambda e: (-e["coletas"], e["loja"],
+                                 sem_acento(e["produto"])))
+    return evolucao
+
+
 def arquivar_lojas():
     """Baixa e arquiva encartes, promoções, produtos e preços das lojas
     e comércios em historico-lojas.json. Cada rodada do coletor guarda
     uma foto datada do que estava publicado; registro antigo nunca é
     apagado e o mesmo produto/preço no mesmo dia não duplica. É isso
-    que permite, no futuro, ver quanto custava e qual era a promoção."""
+    que permite, no futuro, ver quanto custava e qual era a promoção.
+    Preço e promoção entram com a data da conferência registrada em
+    lojas-comercios.json (atualizado_em), não com a data da rodada:
+    rodar o script de novo sem conferir fonte nova não inventa uma
+    coleta nova nem um ponto falso no gráfico de evolução."""
     caminho_lojas = AQUI / "lojas-comercios.json"
     if not caminho_lojas.exists():
         print("arquivo lojas: lojas-comercios.json não existe ainda"); return
@@ -281,6 +328,10 @@ def arquivar_lojas():
     except Exception:
         hist = {"encartes": [], "promocoes": [], "produtos": [], "paginas_baixadas": []}
     hoje = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
+    # data em que os preços foram conferidos na fonte (busca da IA);
+    # sem ela, vale hoje. É a data do ponto no gráfico de evolução.
+    conferido = dados.get("atualizado_em", "")
+    data_preco = conferido if re.fullmatch(r"\d{4}-\d{2}-\d{2}", conferido or "") else hoje
 
     enc_vistos = {(e["loja"], sem_acento(e["encarte"]), e["validade"])
                   for e in hist.get("encartes", [])}
@@ -305,17 +356,18 @@ def arquivar_lojas():
                 "fonte_oficial": loja.get("fonte_oficial", "")})
             enc_vistos.add(k); novos["encartes"] += 1
         if loja.get("promocao"):
-            k = (hoje, nome, sem_acento(loja["promocao"]))
+            k = (data_preco, nome, sem_acento(loja["promocao"]))
             if k not in promo_vistos:
                 hist.setdefault("promocoes", []).append({
-                    "data": hoje, "loja": nome, "texto": loja["promocao"],
+                    "data": data_preco, "loja": nome, "texto": loja["promocao"],
                     "validade": loja.get("validade", ""), "link": loja.get("link", "")})
                 promo_vistos.add(k); novos["promocoes"] += 1
         for pr in loja.get("produtos", []):
-            k = (hoje, nome, sem_acento(pr.get("nome", "")), pr.get("preco"))
+            k = (data_preco, nome, sem_acento(pr.get("nome", "")), pr.get("preco"))
             if pr.get("nome") and pr.get("preco") and k not in prod_vistos:
                 hist.setdefault("produtos", []).append({
-                    "data": hoje, "loja": nome, "produto": pr["nome"],
+                    "data": data_preco, "loja": nome, "produto": pr["nome"],
+                    "categoria": loja.get("categoria", ""),
                     "preco": pr["preco"], "preco_anterior": pr.get("de"),
                     "obs": pr.get("obs", ""), "fonte": pr.get("fonte", "")})
                 prod_vistos.add(k); novos["produtos"] += 1
@@ -343,16 +395,28 @@ def arquivar_lojas():
 
     for chave in ("encartes", "promocoes", "produtos", "paginas_baixadas"):
         hist.setdefault(chave, [])
+    # completa a categoria de registro antigo (antes ela não era guardada)
+    categoria_loja = {l.get("nome", ""): l.get("categoria", "")
+                      for l in dados.get("lojas", [])}
+    for p in hist["produtos"]:
+        if not p.get("categoria"):
+            p["categoria"] = categoria_loja.get(p["loja"], "")
     hist["produtos"].sort(key=lambda p: (p["data"], p["loja"], p["preco"]))
+    hist["evolucao"] = calcular_evolucao_lojas(hist)
     hist["atualizado_em"] = datetime.now(timezone.utc).isoformat()
     hist["nota"] = ("Arquivo histórico real: cada registro é um encarte, promoção ou "
                     "preço publicado naquela data, com fonte. Página baixada fica "
                     "registrada por tamanho e sha256 (a página em si não é republicada). "
-                    "Nada é estimado e nada antigo é apagado.")
+                    "A evolução resume cada produto das lojas (coletas, menor/maior "
+                    "preço e variação) só com ponto datado; o preço 'de' do encarte "
+                    "não vira coleta antiga. Nada é estimado e nada antigo é apagado.")
     caminho.write_text(json.dumps(hist, ensure_ascii=False, indent=1), "utf-8")
+    com_variacao = sum(1 for e in hist["evolucao"] if e["coletas"] >= 2)
     print(f"arquivo lojas: +{novos['encartes']} encartes, +{novos['promocoes']} promoções, "
           f"+{novos['produtos']} produtos/preços, +{novos['paginas']} páginas baixadas | "
-          f"total {len(hist['encartes'])} encartes, {len(hist['produtos'])} preços guardados")
+          f"total {len(hist['encartes'])} encartes, {len(hist['produtos'])} preços guardados | "
+          f"evolução: {len(hist['evolucao'])} produtos acompanhados, "
+          f"{com_variacao} já com variação (2+ coletas)")
 
 
 def main():
