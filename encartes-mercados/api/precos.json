@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T16:13:44.332504+00:00",
+ "atualizado_em": "2026-12-19T16:30:09.644383+00:00",
  "cidade": "São Leopoldo/RS",
  "moeda": "BRL",
  "regras": [
@@ -9,7 +9,7 @@
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
  ],
- "total_precos": 99,
+ "total_precos": 103,
  "precos": [
   {
    "tipo": "loja",
@@ -659,6 +659,17 @@
   },
   {
    "tipo": "mercado",
+   "produto": "Galinha caipira congelada (kg)",
+   "preco_brl": 5.99,
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "validade": "14/12/2026",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
    "produto": "Leite Ninho UHT integral 1L",
    "preco_brl": 6.29,
    "local": "Rissul Online",
@@ -956,6 +967,17 @@
   },
   {
    "tipo": "mercado",
+   "produto": "Filé de peito de frango congelado (kg)",
+   "preco_brl": 15.99,
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "validade": "14/12/2026",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
    "produto": "Uva rosa (kg)",
    "preco_brl": 16.99,
    "local": "Rede Ávila Supermercados",
@@ -1066,6 +1088,17 @@
   },
   {
    "tipo": "mercado",
+   "produto": "Carne moída (kg)",
+   "preco_brl": 28.99,
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "validade": "14/12/2026",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
    "produto": "Costela bovina (kg)",
    "preco_brl": 29.99,
    "local": "São Jorge Vicentina — Rua Principal, 85",
@@ -1106,6 +1139,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
+   "produto": "Coração de frango congelado (kg)",
+   "preco_brl": 36.99,
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "validade": "14/12/2026",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
    "origem": "conferido em fonte"
   },
   {
