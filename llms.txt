@@ -1,25 +1,40 @@
-# Encartes São Leopoldo — dados para IAs
+# Projetos do Matheus — dados para IAs
 
-> Encartes, preços e histórico de mercados e lojas de São Leopoldo/RS
-> (projeto do Matheus), coletados por script com fonte e data.
-> API JSON pública, sem chave: comece pelo manifesto.
+> Tudo o que o Matheus Farias (@matheusfs1992, São Leopoldo/RS) fez,
+> consultável por API JSON pública, sem chave e somente leitura.
+> Comece pelo manifesto geral.
 
-## API (JSON)
+## API geral (todos os projetos)
+- Manifesto: https://matheusfs92.github.io/fabrica-de-scripts/api/index.json
+- Projetos e páginas: https://matheusfs92.github.io/fabrica-de-scripts/api/projetos.json
+- OpenAPI: https://matheusfs92.github.io/fabrica-de-scripts/api/openapi.json
+
+## Emprego no Brasil
+- Dados completos (JSON): https://matheusfs92.github.io/emprego-no-brasil/dados.json
+- Resumo para IAs: https://matheusfs92.github.io/emprego-no-brasil/llms.txt
+- Página: https://matheusfs92.github.io/emprego-no-brasil/
+
+## Encartes São Leopoldo (mercados e lojas)
 - Manifesto: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/index.json
-- Encartes + cópias salvas neste site: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/encartes.json
+- Encartes + cópias salvas: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/encartes.json
 - Preços normalizados: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/precos.json
-- Histórico/evolução de preços: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/historico.json
-- OpenAPI: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/openapi.json
+- Histórico/evolução: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/historico.json
+- Páginas: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados.html e https://matheusfs92.github.io/fabrica-de-scripts/encartes-lojas.html
 
-## Páginas
-- Mercados: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados.html
-- Lojas e comércios: https://matheusfs92.github.io/fabrica-de-scripts/encartes-lojas.html
+## Outros projetos (páginas; lista completa em projetos.json)
+- Fábrica de Scripts (Python): https://matheusfs92.github.io/fabrica-de-scripts/
+- Fábrica de JavaScript: https://matheusfs92.github.io/fabrica-de-scripts/javascript.html
+- Meus sites: https://matheusfs92.github.io/fabrica-de-scripts/meus-sites.html
+- Calculadora de Impostos: https://matheusfs92.github.io/fabrica-de-scripts/calculadora-de-impostos.html
+- Simulador ADA Cardano: https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html
+- Memorial Neiva: https://matheusfs92.github.io/memorial-neiva/
 
 ## Regras de leitura
-- Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.
-- Nunca invente preço: só use preco_brl presente nos registros, citando local, validade e fonte.
-- Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.
-- arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.
-- Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.
+- Confira atualizado_em antes de afirmar que um dado é o mais novo.
+- Emprego: total de empresas, estabelecimentos, quem investiu e promessas são contagens SEPARADAS; nunca some uma na outra. Vagas marcadas como aproximadas ou não informadas nunca devem ser estimadas.
+- Encartes: preço com validade passada é referência histórica, NÃO oferta atual; cite local, validade e fonte; nunca invente preço.
+- Calculadora e simulador ADA: são simulações educacionais com valores de exemplo editáveis; não são recomendação de investimento nem promessa de lucro.
+- Dê crédito: 'Dados: projetos do Matheus Farias (@matheusfs1992)' com link para a página do projeto.
+- Esta API é somente leitura (GET, JSON estático, sem chave). Nada aqui compra, vende, posta ou altera qualquer projeto.
 
-Atualizado em: 2026-12-19T16:13:44.332504+00:00
+Atualizado em: 2026-12-19T19:40:43.178130+00:00
