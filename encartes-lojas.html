@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lojas e comércios — Encartes São Leopoldo</title>
+<meta name="description" content="Encartes e ofertas de lojas e comércios de São Leopoldo/RS: móveis, eletro, construção, farmácia e moda, com fonte e validade.">
+<meta name="theme-color" content="#0b5d3b">
+<style>
+:root{
+ --verde:#0b5d3b;--verde2:#128a52;--lima:#b7e33d;--amarelo:#ffc928;--vermelho:#d93a2b;
+ --fundo:#f4f6f1;--cartao:#fff;--cartao2:#eef4ea;--texto:#14201a;--suave:#5c6b62;--linha:#dde5da;
+ --sombra:0 10px 30px rgba(11,60,38,.10);--raio:20px;
+}
+html[data-tema=escuro]{--fundo:#0c120e;--cartao:#16201a;--cartao2:#1c2a20;--texto:#f2f5ef;--suave:#a9b8ad;--linha:#2a3a2f;--sombra:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5;padding-bottom:92px}
+a{color:inherit}button,input,select{font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+/* topo */
+.topo{position:sticky;top:0;z-index:40;background:var(--verde);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.topo-in{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1120px;margin:auto}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--amarelo);display:grid;place-items:center;font-size:23px;flex:none}
+.marca{font-weight:900;line-height:1.1;font-size:17px}.marca small{display:block;font-weight:600;opacity:.85;font-size:12.5px}
+.topo .acoes{margin-left:auto;display:flex;gap:8px}
+.btn-topo{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:9px 14px;font-weight:750;text-decoration:none;cursor:pointer;font-size:14.5px;white-space:nowrap}
+/* hero */
+.hero{background:linear-gradient(150deg,#0b5d3b 0%,#0e7a47 55%,#159a58 100%);color:#fff;border-radius:0 0 30px 30px;padding:26px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(183,227,61,.22)}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.04;letter-spacing:-.03em;margin:8px 0 10px;max-width:640px;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--amarelo)}
+.hero p{margin:0;max-width:560px;opacity:.94;font-size:16.5px;position:relative;z-index:1}
+.selo-cidade{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;position:relative;z-index:1}
+.busca{margin-top:20px;background:#fff;border-radius:16px;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;box-shadow:0 14px 30px rgba(0,0,0,.22);position:relative;z-index:1}
+.busca span{font-size:20px}
+.busca input{flex:1;min-width:0;border:0;outline:none;font-size:17px;color:#14201a;padding:11px 0;background:transparent}
+.busca button{background:var(--verde);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:850;cursor:pointer}
+.stats{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.stat{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:11px 14px;text-align:center}
+.stat b{display:block;font-size:23px;line-height:1.1}.stat small{opacity:.9;font-size:12.5px;font-weight:650}
+/* secoes */
+section{margin:30px 0;scroll-margin-top:84px}
+.cab{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
+.cab h2{font-size:clamp(22px,5vw,30px);letter-spacing:-.02em;margin:0;line-height:1.15}
+.cab p{margin:3px 0 0;color:var(--suave);font-size:15px}
+.cab .ver{margin-left:auto;font-weight:850;color:var(--verde2);text-decoration:none;white-space:nowrap;font-size:15px}
+html[data-tema=escuro] .cab .ver{color:var(--lima)}
+/* trilho horizontal */
+.trilho{display:flex;gap:14px;overflow-x:auto;padding:4px 16px 16px;margin:0 -16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+/* destaques */
+.destaque{flex:0 0 218px;scroll-snap-align:start;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:5px}
+.destaque .icone{width:52px;height:52px;border-radius:16px;background:var(--cartao2);display:grid;place-items:center;font-size:27px}
+.destaque h3{margin:6px 0 0;font-size:15.5px;line-height:1.3;min-height:40px}
+.destaque .mercado{color:var(--suave);font-size:13.5px}
+.preco-grande{font-size:27px;font-weight:950;letter-spacing:-.02em;color:var(--verde2);line-height:1.1}
+html[data-tema=escuro] .preco-grande{color:var(--lima)}
+.etiqueta{display:inline-flex;align-self:flex-start;font-size:11.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#e7f6ec;color:#0b6b3a}
+html[data-tema=escuro] .etiqueta{background:#173b25;color:#8fe6ae}
+.etiqueta.ref{background:#fdf0d5;color:#8a5b00}
+html[data-tema=escuro] .etiqueta.ref{background:#3d2f0d;color:#ffd97a}
+.add{margin-top:auto;border:0;background:var(--verde);color:#fff;border-radius:12px;padding:11px;font-weight:850;cursor:pointer;font-size:15px}
+.add:active{transform:scale(.98)}
+/* encartes */
+.encarte{flex:0 0 252px;scroll-snap-align:start;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;text-decoration:none;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.encarte .capa{position:relative}
+.encarte img{width:100%;height:300px;object-fit:cover;object-position:top;display:block;background:#dfe7dc}
+.encarte .estado{position:absolute;top:12px;left:12px;background:var(--verde2);color:#fff;font-size:12.5px;font-weight:900;border-radius:999px;padding:5px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.encarte .estado.vencido{background:#6b7280}
+.encarte .estado.amanha{background:var(--amarelo);color:#4a3500}
+.encarte .corpo{padding:15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.encarte h3{margin:0;font-size:16.5px;line-height:1.32}
+.validade{color:var(--suave);font-size:14px}
+.folhear{margin-top:auto;background:var(--cartao2);border-radius:12px;text-align:center;padding:11px;font-weight:900;color:var(--verde)}
+html[data-tema=escuro] .folhear{color:var(--lima)}
+/* filtros */
+.chips{display:flex;gap:9px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--linha);background:var(--cartao);color:var(--suave);border-radius:999px;padding:10px 17px;font-weight:800;cursor:pointer;font-size:15px}
+.chip.ativo{background:var(--verde);border-color:var(--verde);color:#fff}
+.ordenar{display:flex;align-items:center;gap:10px;margin:2px 0 14px;color:var(--suave);font-size:14.5px;font-weight:650}
+.ordenar select{margin-left:auto;background:var(--cartao);color:var(--texto);border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px;font-weight:750}
+/* lista de precos */
+.lista{display:grid;gap:11px}
+.item{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:15px;display:flex;gap:13px;align-items:center;box-shadow:0 4px 16px rgba(11,60,38,.05)}
+.item .icone{width:50px;height:50px;flex:none;border-radius:15px;background:var(--cartao2);display:grid;place-items:center;font-size:26px}
+.item .info{flex:1;min-width:0}
+.item h3{margin:0;font-size:16px;line-height:1.3}
+.item .meta{color:var(--suave);font-size:13.5px;margin-top:3px}
+.item .meta a{color:var(--verde2);font-weight:750}
+html[data-tema=escuro] .item .meta a{color:var(--lima)}
+.item .lado{text-align:right;flex:none}
+.item .preco{font-size:21px;font-weight:950;letter-spacing:-.02em;white-space:nowrap}
+.item .preco.menor{color:var(--verde2)}
+html[data-tema=escuro] .item .preco.menor{color:var(--lima)}
+.mais{margin-top:7px;width:42px;height:42px;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:23px;font-weight:900;cursor:pointer;line-height:1}
+.vazio{background:var(--cartao);border:1.5px dashed var(--linha);border-radius:18px;padding:26px;text-align:center;color:var(--suave)}
+/* fontes */
+.fontes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px}
+.fonte-card{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:17px;text-decoration:none;box-shadow:0 4px 16px rgba(11,60,38,.05)}
+.fonte-card .icone{font-size:27px}
+.fonte-card b{display:block;margin-top:7px;font-size:16px}
+.fonte-card small{color:var(--suave)}
+/* lojas e comercios */
+.lojas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.loja-card{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:17px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:7px}
+.loja-card .topo-loja{display:flex;align-items:center;gap:11px}
+.loja-card .icone{font-size:30px}
+.loja-card h3{margin:0;font-size:18px}
+.loja-card .local{color:var(--suave);font-size:14px}
+.loja-card .encarte-nome{font-weight:800;line-height:1.35}
+.loja-card .validade{color:var(--suave);font-size:14px}
+.loja-card .obs{color:var(--suave);font-size:13.5px;line-height:1.45;flex:1}
+.loja-card .links{display:flex;gap:8px;flex-wrap:wrap}
+.loja-card .links a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:12px;padding:11px 8px;font-size:14.5px}
+.loja-card .ver-encarte{background:var(--verde2);color:#fff}
+.loja-card .ver-fonte{border:1.5px solid var(--linha);color:var(--texto)}
+.selo-vigente{align-self:flex-start;background:var(--verde2);color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:4px 11px}
+.selo-vigente.nao{background:#6b7280}
+/* adicionar preco */
+details.adicionar{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:6px 18px 18px;box-shadow:var(--sombra)}
+details.adicionar summary{cursor:pointer;font-weight:900;font-size:17px;padding:14px 0 6px;list-style:none}
+details.adicionar summary::-webkit-details-marker{display:none}
+form.grade{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:10px;margin-top:10px}
+form.grade input{background:var(--fundo);border:1.5px solid var(--linha);border-radius:13px;color:var(--texto);padding:13px 14px;font-size:16px;min-width:0;width:100%}
+form.grade button{grid-column:1/-1;background:var(--verde);color:#fff;border:0;border-radius:13px;padding:14px;font-weight:900;cursor:pointer;font-size:16px}
+.nota{color:var(--suave);font-size:14px}
+.aviso{background:#fff8e1;border:1px solid #f0d98c;border-radius:18px;padding:16px 18px;color:#5c4700;font-size:15px}
+html[data-tema=escuro] .aviso{background:#2e270f;border-color:#5c4d17;color:#f0d98c}
+footer{border-top:1px solid var(--linha);margin-top:36px;padding:22px 0 8px;color:var(--suave);font-size:14.5px}
+footer a{font-weight:750}
+/* barra da lista + menu inferior */
+.barra-lista{position:fixed;left:14px;right:14px;bottom:78px;z-index:45;background:var(--verde);color:#fff;border-radius:18px;padding:13px 17px;display:none;align-items:center;gap:12px;box-shadow:0 16px 36px rgba(0,0,0,.3);cursor:pointer;border:0;text-align:left}
+.barra-lista.mostra{display:flex}
+.barra-lista b{font-size:17px}.barra-lista small{opacity:.9;display:block}
+.barra-lista .total{margin-left:auto;font-size:20px;font-weight:950;white-space:nowrap}
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:46;background:var(--cartao);border-top:1px solid var(--linha);display:flex;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.menu a{flex:1;text-align:center;text-decoration:none;color:var(--suave);font-size:11px;font-weight:800;padding:4px 0}
+.menu a span{display:block;font-size:21px;line-height:1.25}
+.menu a.ativo{color:var(--verde2)}
+html[data-tema=escuro] .menu a.ativo{color:var(--lima)}
+/* gaveta da lista */
+.fundo-gaveta{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none}
+.fundo-gaveta.aberta{display:block}
+.gaveta{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--cartao);border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .28s ease}
+.gaveta.aberta{transform:none}
+.gaveta h2{margin:0 0 4px;font-size:23px}
+.linha-lista{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-lista .info{flex:1;min-width:0}.linha-lista small{color:var(--suave);display:block}
+.qtd{display:flex;align-items:center;gap:8px}
+.qtd button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--linha);background:var(--fundo);color:var(--texto);font-weight:900;cursor:pointer}
+.total-lista{display:flex;justify-content:space-between;font-size:19px;font-weight:950;padding:16px 0 4px}
+.gaveta .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gaveta .acoes button,.gaveta .acoes a{border-radius:14px;padding:14px;font-weight:900;text-align:center;text-decoration:none;cursor:pointer;font-size:15.5px}
+.btn-verde{background:var(--verde);color:#fff;border:0}
+.btn-claro{background:var(--cartao2);color:var(--texto);border:1.5px solid var(--linha)}
+.fechar{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:var(--cartao2);color:var(--texto);font-size:18px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:170px;transform:translate(-50%,20px);background:#14201a;color:#fff;border-radius:999px;padding:11px 19px;font-weight:800;z-index:60;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.mostra{opacity:1;transform:translate(-50%,0)}
+.esqueleto{flex:0 0 218px;height:230px;border-radius:var(--raio);background:linear-gradient(100deg,var(--cartao2) 40%,var(--cartao) 50%,var(--cartao2) 60%);background-size:200% 100%;animation:brilho 1.2s infinite}
+@keyframes brilho{to{background-position:-200% 0}}
+
+/* historico */
+.cartao-hist{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;box-shadow:var(--sombra)}
+.stats-hist{display:flex;gap:10px;margin-bottom:16px}
+.stat-hist{flex:1;background:var(--cartao2);border-radius:15px;padding:11px 8px;text-align:center}
+.stat-hist b{display:block;font-size:21px;line-height:1.15}.stat-hist small{color:var(--suave);font-size:12.5px;font-weight:650}
+.stat-hist .alta{color:var(--vermelho)}.stat-hist .queda{color:var(--verde2)}
+html[data-tema=escuro] .stat-hist .queda{color:var(--lima)}
+.seletor-produto{width:100%;background:var(--fundo);color:var(--texto);border:1.5px solid var(--linha);border-radius:13px;padding:13px;font-weight:750;font-size:16px;margin-bottom:8px}
+#grafico{width:100%;height:auto;display:block}
+.variacao{display:inline-flex;font-weight:900;border-radius:999px;padding:5px 13px;font-size:14.5px}
+.variacao.sobe{background:#fde8e5;color:#b3271a}.variacao.desce{background:#e7f6ec;color:#0b6b3a}.variacao.igual{background:var(--cartao2);color:var(--suave)}
+html[data-tema=escuro] .variacao.sobe{background:#40201c;color:#ff9d92}
+html[data-tema=escuro] .variacao.desce{background:#173b25;color:#8fe6ae}
+.linha-var{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-var:last-child{border-bottom:0}
+.linha-var .info{flex:1;min-width:0}.linha-var small{color:var(--suave);display:block}
+.encarte-passado{display:flex;gap:13px;align-items:center;background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:12px;text-decoration:none}
+.encarte-passado img{width:62px;height:78px;object-fit:cover;object-position:top;border-radius:11px;flex:none;background:#dfe7dc}
+.encarte-passado b{display:block;line-height:1.3}.encarte-passado small{color:var(--suave)}
+
+/* notas fiscais */
+.upload{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.upload label{background:var(--cartao);border:2px dashed var(--linha);border-radius:var(--raio);padding:20px 14px;text-align:center;cursor:pointer;font-weight:850}
+.upload label small{display:block;color:var(--suave);font-weight:600;margin-top:4px;font-size:13.5px}
+.upload .grande{font-size:34px;display:block}
+.upload input{display:none}
+#grafico-meses{width:100%;height:auto;display:block}
+.linha-nota{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-nota:last-child{border-bottom:0}
+.linha-nota .info{flex:1;min-width:0}.linha-nota small{color:var(--suave);display:block}
+.apagar{border:0;background:#fde8e5;color:#b3271a;border-radius:10px;padding:8px 11px;font-weight:850;cursor:pointer}
+html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
+.acoes-notas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acoes-notas button,.acoes-notas label{border-radius:14px;padding:14px;font-weight:900;text-align:center;cursor:pointer;font-size:15.5px}
+@media(min-width:760px){
+ .trilho{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0 8px}
+ .encarte{flex:1 1 240px;max-width:262px}.destaque{flex:1 1 200px;max-width:252px}
+ .lista{grid-template-columns:1fr 1fr}
+ .menu{display:none}body{padding-bottom:26px}.barra-lista{left:auto;right:22px;bottom:22px;width:390px}
+ form.grade button{grid-column:auto}
+}
+@media(max-width:480px){.topo .btn-topo.sites{display:none}form.grade{grid-template-columns:1fr 1fr}form.grade input:first-child{grid-column:1/-1}.stats{gap:7px}.stat{padding:9px 6px}.stat b{font-size:19px}}
+
+/* pagina de lojas */
+/* capa do encarte + produtos com preco */
+.loja-card{padding:0;overflow:hidden}
+.loja-card .corpo-loja{padding:17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.capa-loja{position:relative;min-height:132px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+.capa-loja .campanha{font-size:22px;font-weight:950;line-height:1.15;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.capa-loja .capa-validade{font-size:13.5px;font-weight:750;opacity:.95}
+.capa-loja .selo-vigente{position:absolute;top:12px;left:12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.capa-loja .icone-grande{position:absolute;top:10px;right:14px;font-size:44px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.produtos-loja{border-top:1px solid var(--linha);margin-top:6px}
+.produto-loja{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}
+.produto-loja:last-child{border-bottom:0}
+.produto-loja .pinfo{flex:1;min-width:0}
+.produto-loja b{display:block;font-size:14.5px;line-height:1.3}
+.produto-loja small{color:var(--suave);display:block;font-size:12.5px}
+.produto-loja .p-preco{text-align:right;flex:none}
+.produto-loja .de{display:block;color:var(--suave);text-decoration:line-through;font-size:13px}
+.produto-loja .por{font-size:19px;font-weight:950;color:var(--verde2);white-space:nowrap}
+html[data-tema=escuro] .produto-loja .por{color:var(--lima)}
+.promo-loja{background:#fff8e1;border:1px solid #f0d98c;border-radius:13px;padding:11px 13px;font-size:14px;color:#5c4700}
+html[data-tema=escuro] .promo-loja{background:#2e270f;border-color:#5c4d17;color:#f0d98c}
+.sem-preco{color:var(--suave);font-size:13.5px;border-top:1px solid var(--linha);padding-top:10px}
+
+.voltar{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:800;position:relative;z-index:1}
+</style>
+<script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
+</head>
+<body>
+<div class="topo"><div class="topo-in">
+<div class="logo">🏬</div>
+<div class="marca">Lojas e comércios<small>Encartes São Leopoldo</small></div>
+<div class="acoes"><a class="btn-topo sites" href="meus-sites.html">Meus sites</a><button class="btn-topo" id="tema" type="button">🌙</button></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+<a class="voltar" href="encartes-mercados.html">← Mercados e preços</a>
+<h1>Encartes das <em>lojas</em><br>da cidade</h1>
+<p>Móveis, eletro, construção, farmácia e moda em São Leopoldo — conferidos em fonte real, com endereço e validade.</p>
+<div class="stats">
+<div class="stat"><b id="n-lojas">–</b><small>lojas acompanhadas</small></div>
+<div class="stat"><b id="n-vigentes">–</b><small>encartes vigentes</small></div>
+<div class="stat"><b id="n-produtos">–</b><small>produtos com preço</small></div>
+<div class="stat"><b id="n-conferido">–</b><small>última conferência</small></div>
+</div>
+</div></header>
+
+<main class="wrap">
+<section id="promocoes">
+<div class="cab"><div><h2>🔥 Promoções em destaque</h2><p>Produtos com preço publicado pelas lojas, do menor para o maior. Toca para ver a fonte.</p></div></div>
+<div class="trilho" id="trilho-promos"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
+</section>
+
+<section id="lojas">
+<div class="cab"><div><h2>🏬 Lojas e comércios</h2><p>Toca numa categoria para filtrar. Encarte de rede pode variar por loja: confirma na loja de São Leopoldo antes de ir.</p></div></div>
+<div class="chips" id="chips-lojas">
+<button class="chip ativo" data-loja="todas" type="button">Todas</button>
+<button class="chip" data-loja="moveis" type="button">🛋️ Móveis e eletro</button>
+<button class="chip" data-loja="construcao" type="button">🔨 Construção</button>
+<button class="chip" data-loja="farmacia" type="button">💊 Farmácia</button>
+<button class="chip" data-loja="moda" type="button">👕 Moda</button>
+</div>
+<div class="lojas" id="grade-lojas"><div class="vazio">Carregando lojas…</div></div>
+<p class="nota" id="nota-lojas" style="margin-top:12px"></p>
+</section>
+
+<section>
+<div class="aviso"><b>⚠️ Antes de ir:</b> encarte de rede pode variar por loja e oferta vale enquanto durar o estoque. Confere a validade e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
+<p class="nota" style="margin-top:14px">🤖+⚙️ A busca da IA confere loja, endereço, encarte e validade em fonte real; o script coletor confere se os links continuam vivos. Sem fonte, a loja não entra. <a href="encartes-mercados.html"><b>Ver mercados e comparar preços →</b></a></p>
+</section>
+</main>
+
+<footer><div class="wrap">Feito pelo Matheus, de São Leopoldo/RS · <a href="encartes-mercados.html">Encartes e preços</a> · <a href="meus-sites.html">Meus sites</a></div></footer>
+
+<nav class="menu">
+<a href="encartes-mercados.html#destaques"><span>🏆</span>Ofertas</a>
+<a href="encartes-mercados.html#encartes"><span>📄</span>Encartes</a>
+<a href="encartes-lojas.html" class="ativo"><span>🏬</span>Lojas</a>
+<a href="encartes-mercados.html#precos"><span>⚖️</span>Preços</a>
+<a href="encartes-mercados.html#historico"><span>📈</span>Histórico</a>
+<a href="encartes-mercados.html#notas"><span>🧾</span>Notas</a>
+<a href="meus-sites.html"><span>🏠</span>Meus sites</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lojas=[],catLoja='todas';
+const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function produtosHtml(l){
+  if(!l.produtos||!l.produtos.length)return '<p class="sem-preco">Sem produto com preço confirmado na fonte por enquanto — abre o encarte para ver as ofertas.</p>';
+  return '<div class="produtos-loja">'+l.produtos.map(pr=>`
+   <div class="produto-loja"><div class="pinfo"><b>${esc(pr.nome)}</b>
+    <small>${esc(pr.obs||'')} ${pr.fonte?`· <a href="${esc(pr.fonte)}" target="_blank" rel="noopener">fonte ↗</a>`:''}</small></div>
+    <div class="p-preco">${pr.de?`<span class="de">${dinheiro(pr.de)}</span>`:''}<span class="por">${dinheiro(pr.preco)}</span></div></div>`).join('')+'</div>';
+}
+function renderPromos(){
+  const todos=lojas.flatMap(l=>(l.produtos||[]).map(pr=>({...pr,loja:l.nome,icone:l.icone})))
+    .sort((a,b)=>a.preco-b.preco);
+  $('#n-produtos').textContent=todos.length;
+  $('#trilho-promos').innerHTML=todos.length?todos.slice(0,12).map(pr=>`
+   <article class="destaque">
+    <div class="icone">${esc(pr.icone)}</div>
+    <span class="etiqueta">🔥 ${esc(pr.loja)}</span>
+    <h3>${esc(pr.nome)}</h3>
+    ${pr.de?`<div class="mercado" style="text-decoration:line-through">${dinheiro(pr.de)}</div>`:''}
+    <div class="preco-grande">${dinheiro(pr.preco)}</div>
+    <div class="mercado">${esc(pr.obs||'')}</div>
+    ${pr.fonte?`<a class="add" style="text-align:center;text-decoration:none" href="${esc(pr.fonte)}" target="_blank" rel="noopener">Ver na fonte ↗</a>`:''}
+   </article>`).join(''):'<div class="vazio">Nenhuma promoção com preço confirmado ainda.</div>';
+}
+function renderLojas(){
+  const lista=lojas.filter(l=>catLoja==='todas'||l.categoria===catLoja);
+  $('#grade-lojas').innerHTML=lista.length?lista.map(l=>{
+   const capa=l.capa||['#0b5d3b','#128a52',l.encarte];
+   return `
+   <article class="loja-card">
+    <div class="capa-loja" style="background:linear-gradient(140deg,${esc(capa[0])},${esc(capa[1])})">
+     <span class="selo-vigente ${l.vigente?'':'nao'}">${l.vigente?'✅ vigente':'referência'}</span>
+     <span class="icone-grande">${esc(l.icone)}</span>
+     <span class="campanha">${esc(capa[2])}</span>
+     <span class="capa-validade">🗓️ ${esc(l.validade)}</span>
+    </div>
+    <div class="corpo-loja">
+    <div class="topo-loja"><h3>${esc(l.nome)}</h3></div>
+    <div class="local">📍 ${esc(l.local)}</div>
+    <div class="encarte-nome">📄 ${esc(l.encarte)}</div>
+    <p class="obs">${esc(l.obs)}</p>
+    ${l.promocao?`<div class="promo-loja">🎟️ ${esc(l.promocao)}</div>`:''}
+    ${produtosHtml(l)}
+    <div class="links"><a class="ver-encarte" href="${esc(l.link)}" target="_blank" rel="noopener">Folhear encarte ↗</a>
+    <a class="ver-fonte" href="${esc(l.fonte_oficial)}" target="_blank" rel="noopener">Fonte oficial ↗</a></div>
+    </div>
+   </article>`}).join(''):'<div class="vazio">Nenhuma loja nessa categoria ainda.</div>';
+}
+async function carregarLojas(){
+  try{
+    const d=await fetch('encartes-mercados/lojas-comercios.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+    lojas=d.lojas||[];
+    $('#n-lojas').textContent=lojas.length;
+    $('#n-vigentes').textContent=lojas.filter(l=>l.vigente).length;
+    $('#n-conferido').textContent=(d.atualizado_em||'').split('-').reverse().join('/');
+    $('#nota-lojas').textContent='🤖+⚙️ '+(d.como_e_feito||'')+' Conferido em '+(d.atualizado_em||'').split('-').reverse().join('/')+'.';
+  }catch(e){lojas=[];$('#grade-lojas').innerHTML='<div class="vazio">Não consegui carregar as lojas agora. Tenta de novo em instantes.</div>';return}
+  renderPromos();renderLojas();
+}
+document.querySelectorAll('#chips-lojas .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('#chips-lojas .chip').forEach(x=>x.classList.remove('ativo'));
+  c.classList.add('ativo');catLoja=c.dataset.loja;renderLojas();
+}));
+const botaoTema=$('#tema');
+function tema(t,salvar){document.documentElement.dataset.tema=t;botaoTema.textContent=t==='escuro'?'☀️':'🌙';
+  if(salvar)localStorage.setItem('encartes-tema',t)}
+botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
+tema(document.documentElement.dataset.tema||'claro',false);
+carregarLojas();
+</script>
+</body>
+</html>
