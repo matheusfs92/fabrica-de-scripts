@@ -127,6 +127,7 @@ canvas{height:auto;aspect-ratio:1100/340}
 <button onclick="irFerramenta('ferramenta-risco')">🧯 Risco</button>
 <button onclick="irFerramenta('ferramenta-diario')">📓 Diário</button>
 <button onclick="irFerramenta('ferramenta-declaracao')">🧾 Declaração / Receita</button>
+<button onclick="baixarPacoteContabilidade()">📦 Baixar p/ contabilidade</button>
 </div>
 <div class="alert">⚠️ Simulação educacional: sem compra, sem venda, sem bot, sem alavancagem e sem promessa de lucro. Endereço público é só leitura — <b>nunca</b> cole frase-semente, chave privada ou senha. Cripto pode cair forte. Não é recomendação de investimento.</div>
 
@@ -150,7 +151,8 @@ canvas{height:auto;aspect-ratio:1100/340}
 <h3>💰 Todos os ganhos possíveis seguindo esta estratégia</h3>
 <p class="hint">Sem colocar dinheiro novo: tirar <b>10% da posição a cada alta de 2%</b> e guardar em reais. Abaixo está o caminho completo, retirada por retirada, com o lucro de cada uma, o lucro já travado, o lucro que continua na ADA, a reserva, as taxas e a comparação com não tirar nada.</p>
 <div id="ganhosPrincipal" aria-live="polite"><p style="color:var(--mut)">Calculando com o saldo e o preço atuais…</p></div>
-<div class="btns"><button type="button" onclick="ir('carteira')">🍕 Ver a pizza e mexer ciclo a ciclo</button></div>
+<div class="btns"><button type="button" onclick="ir('carteira')">🍕 Ver a pizza e mexer ciclo a ciclo</button><button type="button" class="sec" onclick="baixarPacoteContabilidade()">📦 Baixar arquivo p/ contabilidade (.zip)</button></div>
+<div class="status" id="statusContabilidade">Um único arquivo .zip para mandar à contabilidade: resumo do imposto, operações das corretoras, vendas/imposto por mês, bens e direitos, movimentações da blockchain e checklist. Ganhos só simulados <b>não</b> entram como venda — só operação real executada conta.</div>
 </div>
 <div class="card"><h3>Gráfico de preço — ADA/BRL</h3><p class="hint" id="graficoHint">Toque ou passe o dedo/mouse no gráfico para ver o valor. Tentando buscar histórico real de 30 dias…</p>
 <canvas id="graficoPreco" width="1100" height="340"></canvas>
@@ -217,7 +219,7 @@ canvas{height:auto;aspect-ratio:1100/340}
 <div class="card" style="margin-top:16px"><h3>🧾 Arquivo das corretoras — histórico de compra, venda e ganho</h3>
 <p class="hint">Envie o <b>CSV/TXT</b> exportado das corretoras (pode ser vários arquivos). A leitura é <b>só neste aparelho</b>: nada é enviado para o site, para a Receita ou para corretora. Colunas reconhecidas: data, moeda/ativo/par, tipo (compra/venda), quantidade, preço, total, taxa e corretora. Se vier CPF ou outro dado no arquivo, ele é ignorado — mas prefira exportar só o histórico de operações.</p>
 <label>Arquivo(s) CSV/TXT das corretoras</label><input id="arquivoOps" type="file" accept=".csv,.txt,text/csv,text/plain" multiple>
-<div class="btns"><button type="button" class="sec" onclick="baixarModeloOps()">⬇️ Baixar modelo CSV</button><button type="button" class="ghost" onclick="exportarResumoOps()">⬇️ Exportar resumo p/ organizar (Receita/GCAP)</button><button type="button" class="ghost" onclick="limparOps()">Limpar histórico</button></div>
+<div class="btns"><button type="button" class="sec" onclick="baixarModeloOps()">⬇️ Baixar modelo CSV</button><button type="button" onclick="baixarPacoteContabilidade()">📦 Baixar pacote p/ contabilidade (.zip)</button><button type="button" class="ghost" onclick="exportarResumoOps()">⬇️ Exportar resumo p/ organizar (Receita/GCAP)</button><button type="button" class="ghost" onclick="limparOps()">Limpar histórico</button></div>
 <div class="status" id="statusOps">Nenhum arquivo lido ainda. Também dá para lançar uma operação na mão abaixo.</div>
 <div class="grid" style="margin-top:14px">
 <div>
@@ -359,7 +361,7 @@ canvas{height:auto;aspect-ratio:1100/340}
 </div>
 </div>
 <div id="listaBlockchain"></div>
-<div class="btns"><button onclick="gerarDeclaracao()">🧾 Gerar arquivo da declaração</button><button class="sec" onclick="copiarDeclaracao()">📋 Copiar texto</button><button class="ghost" onclick="baixarDeclaracaoTxt()">⬇️ Baixar .txt</button><button class="ghost" onclick="baixarDeclaracaoCsv()">⬇️ Baixar .csv</button></div>
+<div class="btns"><button onclick="baixarPacoteContabilidade()">📦 Baixar pacote completo p/ contabilidade (.zip)</button><button class="sec" onclick="gerarDeclaracao()">🧾 Gerar arquivo da declaração</button><button class="sec" onclick="copiarDeclaracao()">📋 Copiar texto</button><button class="ghost" onclick="baixarDeclaracaoTxt()">⬇️ Baixar .txt</button><button class="ghost" onclick="baixarDeclaracaoCsv()">⬇️ Baixar .csv</button></div>
 <div id="declaracaoResultado" class="status">Informe o ano e gere. A posição em 31/12 sai do histórico de compras/vendas deste aparelho, pelo custo de aquisição — nunca pelo preço de mercado.</div>
 <p style="color:var(--mut);line-height:1.55"><b>Regras usadas (conferidas em dez/2026, confirme na instrução do ano da entrega):</b> Bens e Direitos grupo 08 — código 01 BTC, 02 altcoins (ADA entra aqui), 03 stablecoins, 10 NFT, 99 outros; item pedido quando o custo de cada tipo é de R$ 5.000 ou mais; discriminação com tipo, quantidade e onde está guardado (nome/CNPJ da corretora ou “custódia própria”); situação em 31/12 pelo custo, não pela cotação. Venda nacional/custódia própria: isenção se as vendas do mês somarem até R$ 35 mil; acima, imposto sobre o ganho (15% na primeira faixa). Exterior: 15% na declaração anual, sem isenção. Operações em corretora no exterior ou sem corretora acima do limite mensal (R$ 30 mil até jun/2026 na IN 1.888; DeCripto a partir de jul/2026, limite divulgado de R$ 35 mil) podem exigir declaração mensal própria — o arquivo sinaliza esses meses para você conferir.</p>
 </div>
@@ -616,8 +618,8 @@ function desenharPizza(n){
   legA.classList.toggle('on',pizzaFatia==='ada');}
  if(legR){legR.innerHTML='🟢 <b>Reserva em reais — '+num(e.pctReserva,1)+'%</b><br>'+brl(e.reserva)+' guardados (já sem taxas)';
   legR.classList.toggle('on',pizzaFatia==='reserva');}
+ const dif=e.total-e.hold;
  if(info){
-  const dif=e.total-e.hold;
   info.innerHTML=(pizzaDados.exemplo?'⚠️ Exemplo com 1.000 ADA — consulta teu endereço ou informa tua quantidade para a pizza usar <b>tua carteira real</b>. ':'Pizza com <b>teu saldo de '+num(pizzaDados.qtd)+' ADA</b>, sem colocar dinheiro novo. ')
    +(e.n===0?'Arrasta o controle ou aperta ▶ Animar para ver cada retirada de '+num(pizzaDados.tirar,0)+'% a cada +'+num(pizzaDados.ganho,1)+'%.'
     :'Depois de '+e.n+' retirada(s): restam '+num(e.ada)+' ADA ('+num(e.ada/pizzaDados.qtd*100,1)+'% das ADA de hoje) e '+brl(e.reserva)+' em reserva. Taxas no caminho: '+brl(e.taxas)+'. Contra não tirar nada ('+brl(e.hold)+'), diferença de <b class="'+(dif>=0?'pos':'neg')+'">'+brl(dif)+'</b> neste caminho de alta — a reserva é o que fica protegido se depois cair.');
@@ -1385,6 +1387,172 @@ function baixarDeclaracaoCsv(){
  movimentosBC.filter(m=>(m.data||'').startsWith(ano+'-')).forEach(m=>linhas.push(['blockchain',m.data,m.tipo,'ADA',m.qtd,'',m.valor||'','','',m.hash||'','custodia propria'].join(';')));
  baixarArquivo('declaracao-cripto-'+ano+'.csv',linhas.join('\n'),'text/csv');
 }
+/* --- Pacote único para a contabilidade (.zip gerado no aparelho) ---
+   Junta resumo, operações reais importadas, imposto estimado por mês,
+   bens e direitos, blockchain e checklist. Simulação de estratégia vai
+   separada e marcada como NÃO executada, para não virar venda no imposto. */
+function csvCampo(v){
+ const t=(v===null||v===undefined?'':String(v));
+ return /[";\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;
+}
+function csvLinha(campos){return campos.map(csvCampo).join(';');}
+function csvNum(v,d=2){return Number(v||0).toFixed(d).replace('.',',');}
+const CRC_TABELA=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=CRC_TABELA[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function criarZip(arquivos){
+ const enc=new TextEncoder(),partes=[],central=[];let offset=0;
+ const agora=new Date();
+ const hora=((agora.getHours()<<11)|(agora.getMinutes()<<5)|Math.floor(agora.getSeconds()/2))&0xFFFF;
+ const data=(((agora.getFullYear()-1980)<<9)|((agora.getMonth()+1)<<5)|agora.getDate())&0xFFFF;
+ for(const arq of arquivos){
+  const nome=enc.encode(arq.nome),dados=enc.encode(arq.texto),crc=crc32(dados);
+  const local=new DataView(new ArrayBuffer(30));
+  local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);local.setUint16(6,0x0800,true);
+  local.setUint16(8,0,true);local.setUint16(10,hora,true);local.setUint16(12,data,true);
+  local.setUint32(14,crc,true);local.setUint32(18,dados.length,true);local.setUint32(22,dados.length,true);
+  local.setUint16(26,nome.length,true);local.setUint16(28,0,true);
+  partes.push(new Uint8Array(local.buffer),nome,dados);
+  const cen=new DataView(new ArrayBuffer(46));
+  cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+  cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint16(12,hora,true);cen.setUint16(14,data,true);
+  cen.setUint32(16,crc,true);cen.setUint32(20,dados.length,true);cen.setUint32(24,dados.length,true);
+  cen.setUint16(28,nome.length,true);cen.setUint32(42,offset,true);
+  central.push(new Uint8Array(cen.buffer),nome);
+  offset+=30+nome.length+dados.length;
+ }
+ const tamanhoCentral=central.reduce((a,b)=>a+b.length,0);
+ const fim=new DataView(new ArrayBuffer(22));
+ fim.setUint32(0,0x06054b50,true);fim.setUint16(8,arquivos.length,true);fim.setUint16(10,arquivos.length,true);
+ fim.setUint32(12,tamanhoCentral,true);fim.setUint32(16,offset,true);
+ return new Blob([...partes,...central,new Uint8Array(fim.buffer)],{type:'application/zip'});
+}
+function baixarPacoteContabilidade(){
+ const ano=+$('declAno').value||new Date().getFullYear();
+ const textoDeclaracao=gerarDeclaracao();
+ const r=calcularHistorico(operacoes);
+ const qtdCarteira=+$('qtdManual').value||carteira.ada||0;
+ const preco=precoAtual(),custoMedioInformado=+$('custoMedio').value||0;
+ const endereco=($('enderecoPublico').value||carteira.endereco||'').trim();
+ const completo=operacoes.length>0;
+ const meses=Object.entries(r.meses).sort();
+ const impostoEstimado=meses.reduce((a,[,m])=>a+(m.impostoNacional||0)+(m.impostoExterior||0),0);
+
+ const opsCsv=['\ufeff'+csvLinha(['data','tipo','moeda','quantidade','preco_brl','total_brl','taxa_brl','ganho_da_venda_brl','custo_medio_na_venda_brl','corretora','local'])];
+ r.linhas.forEach(o=>opsCsv.push(csvLinha([o.data||'',o.tipo,o.moeda,csvNum(o.qtd,6),csvNum(o.preco,6),csvNum(o.total),csvNum(o.taxa||0),o.ganho===null?'':csvNum(o.ganho),o.tipo==='venda'?csvNum(o.custoMedio,6):'',o.corretora||'',o.local||'nacional'])));
+ if(!operacoes.length)opsCsv.push(csvLinha(['SEM OPERACOES IMPORTADAS','importe o historico das corretoras na aba Carteira antes de fechar o imposto','','','','','','','','','']));
+
+ const mesesCsv=['\ufeff'+csvLinha(['mes','vendas_nacional_brl','ganho_nacional_brl','imposto_nacional_estimado_brl','situacao_nacional','vendas_exterior_brl','ganho_exterior_brl','imposto_exterior_estimado_brl'])];
+ meses.forEach(([mes,m])=>mesesCsv.push(csvLinha([mes,csvNum(m.vendasNacional),csvNum(m.ganhoNacional),csvNum(m.impostoNacional),m.vendasNacional?(m.isento?'isento ate R$ 35 mil de vendas no mes':'acima de R$ 35 mil: conferir DARF/GCAP'):'sem venda nacional',csvNum(m.vendasExterior),csvNum(m.ganhoExterior),csvNum(m.impostoExterior)])));
+ if(!meses.length)mesesCsv.push(csvLinha(['SEM VENDAS REGISTRADAS','','','','','','','']));
+
+ const posAnterior=posicaoEm(operacoes,(ano-1)+'-12-31'),posAtual=posicaoEm(operacoes,ano+'-12-31');
+ const moedas=[...new Set([...Object.keys(posAnterior),...Object.keys(posAtual)])].sort();
+ const bensCsv=['\ufeff'+csvLinha(['ano_calendario','grupo','codigo','moeda','quantidade_31_12_anterior','custo_31_12_anterior_brl','quantidade_31_12_ano','custo_31_12_ano_brl','discriminacao_sugerida'])];
+ moedas.forEach(m=>{
+  const a=posAnterior[m]||{qtd:0,custo:0},b=posAtual[m]||{qtd:0,custo:0};
+  if(b.qtd<=0.0000001&&a.qtd<=0.0000001)return;
+  bensCsv.push(csvLinha([ano,'08',codigoBem(m),m,csvNum(a.qtd,6),csvNum(a.custo),csvNum(b.qtd,6),csvNum(b.custo),num(b.qtd,6)+' '+m+' — '+($('declCustodia').value.trim()||'custodia propria')+'. Custo de aquisicao em reais.']));
+ });
+ if(bensCsv.length===1)bensCsv.push(csvLinha([ano,'08','02','ADA','','',csvNum(qtdCarteira,6),'CUSTO NAO INFORMADO','Quantidade informada no simulador; falta historico de compra para apurar custo.']));
+
+ const bcCsv=['\ufeff'+csvLinha(['data','tipo','moeda','quantidade','valor_brl_na_data','hash','origem'])];
+ movimentosBC.slice().sort((a,b)=>(a.data||'').localeCompare(b.data||'')).forEach(m=>bcCsv.push(csvLinha([m.data||'',m.tipo,'ADA',csvNum(m.qtd,6),m.valor?csvNum(m.valor):'',m.hash||'',m.origem||'manual'])));
+ if(!movimentosBC.length)bcCsv.push(csvLinha(['SEM MOVIMENTACOES DA BLOCKCHAIN REGISTRADAS','','','','','','']));
+
+ /* Estratégia: só simulação, separada do imposto */
+ const ganhoPct=+$('rebGanho').value||2,tirarPct=+$('rebTirar').value||10,taxaPct=+$('rebTaxa').value||0;
+ let adaSim=qtdCarteira,reservaSim=0,taxasSim=0,precoSim=preco;const passosSim=[];
+ for(let i=1;i<=10;i++){precoSim*=1+ganhoPct/100;const vender=adaSim*tirarPct/100,bruto=vender*precoSim,t=bruto*taxaPct/100;
+  adaSim-=vender;reservaSim+=bruto-t;taxasSim+=t;
+  passosSim.push(i+'a retirada simulada: preco '+brl(precoSim)+' · venderia '+num(vender,6)+' ADA · entraria '+brl(bruto-t)+' na reserva · restaria '+num(adaSim,6)+' ADA');}
+ const totalSim=adaSim*precoSim+reservaSim,hojeSim=qtdCarteira*preco;
+ const estrategia=[
+  'CARTEIRA E ESTRATEGIA — SOMENTE SIMULACAO, NADA FOI VENDIDO',
+  'Gerado em '+new Date().toLocaleString('pt-BR'),
+  '',
+  'Quantidade informada/consultada: '+num(qtdCarteira,6)+' ADA',
+  'Endereco publico informado: '+(endereco||'nao informado neste aparelho'),
+  'Preco de referencia usado: '+brl(preco)+' por ADA',
+  'Valor de mercado aproximado hoje: '+brl(hojeSim)+' (NAO e custo de aquisicao para imposto)',
+  'Custo medio informado: '+(custoMedioInformado?brl(custoMedioInformado)+' por ADA':'NAO INFORMADO — a contabilidade precisa das compras reais'),
+  'Recompensas disponiveis informadas/consultadas: '+num(carteira.recompensas||0,6)+' ADA',
+  '',
+  'Regra simulada: tirar '+num(tirarPct,1)+'% da posicao a cada alta de '+num(ganhoPct,1)+'%, taxa simulada de '+num(taxaPct,1)+'% por retirada, sem dinheiro novo.',
+  ...passosSim,
+  '',
+  'Depois de 10 retiradas SIMULADAS: '+num(adaSim,6)+' ADA ('+brl(adaSim*precoSim)+') + reserva '+brl(reservaSim)+' = '+brl(totalSim)+'.',
+  'Ganho apenas neste caminho simulado de alta: '+brl(totalSim-hojeSim)+'. Taxas simuladas: '+brl(taxasSim)+'.',
+  'IMPORTANTE: isto NAO e venda executada, NAO gera imposto por si so e nao deve ser lancado como ganho realizado. Imposto so nasce de venda/troca real, conforme apuracao da contabilidade.'
+ ].join('\n');
+
+ const checklist=[
+  'CHECKLIST PARA MANDAR JUNTO A CONTABILIDADE',
+  '',
+  '[ ] Arquivo ORIGINAL exportado de cada corretora (CSV/PDF), nao so este resumo',
+  '[ ] Todas as compras: data, quantidade, preco em R$, taxa e corretora',
+  '[ ] Todas as vendas/trocas reais: data, quantidade, preco em R$, taxa e corretora',
+  '[ ] Transferencias entre corretora e carteira propria (hash/data/quantidade)',
+  '[ ] Recompensas de staking recebidas e valor em R$ na data, se houver',
+  '[ ] Endereco publico da carteira (addr1/stake1) — nunca frase-semente ou chave privada',
+  '[ ] DARFs ja pagos de cripto, se houver',
+  '[ ] Declaracao do ano anterior, para conferir saldo/custo inicial',
+  '',
+  'Se faltar compra antiga, avisar a contabilidade: sem custo de aquisicao nao da para apurar ganho certo.'
+ ].join('\n');
+
+ const resumo=[
+  'PACOTE PARA CONTABILIDADE — CRIPTOATIVOS / ADA',
+  'Ano-calendario selecionado: '+ano,
+  'Gerado em '+new Date().toLocaleString('pt-BR')+' pelo simulador ADA, neste aparelho.',
+  '',
+  completo?'SITUACAO: historico de operacoes importado neste aparelho ('+operacoes.length+' operacao(oes)). Conferir se estao TODAS as corretoras e todos os anos.':'SITUACAO: INCOMPLETO — nenhuma operacao de corretora foi importada neste aparelho. Este pacote NAO fecha o imposto sozinho: faltam compras/vendas reais para apurar custo e ganho.',
+  '',
+  'RESUMO DAS OPERACOES REAIS REGISTRADAS',
+  'Total comprado: '+brl(r.totalCompras),
+  'Total vendido: '+brl(r.totalVendas),
+  'Ganho realizado calculado: '+brl(r.ganhoRealizado),
+  'Taxas registradas: '+brl(r.taxas),
+  'Imposto estimado somando os meses registrados: '+brl(impostoEstimado)+' (estimativa para organizar; contabilidade/GCAP confirmam)',
+  'Movimentacoes da blockchain registradas: '+movimentosBC.length,
+  '',
+  'CARTEIRA ATUAL INFORMADA',
+  num(qtdCarteira,6)+' ADA x '+brl(preco)+' = '+brl(hojeSim)+' de valor de mercado aproximado.',
+  'Valor de mercado NAO substitui custo de aquisicao na declaracao.',
+  '',
+  'ARQUIVOS DESTE PACOTE',
+  '00-LEIA-ME-resumo-para-contabilidade.txt — este resumo + texto da declaracao',
+  '01-operacoes-corretoras.csv — compra/venda/ganho, abre no Excel',
+  '02-vendas-e-imposto-estimado-por-mes.csv — vendas, ganho e imposto estimado por mes',
+  '03-bens-e-direitos.csv — posicao 31/12 pelo custo calculado do historico',
+  '04-movimentacoes-blockchain.csv — transferencias/recompensas registradas',
+  '05-carteira-e-estrategia-SIMULADA.txt — estrategia futura, NAO executada, nao lancar como venda',
+  '06-checklist-documentos.txt — o que mandar junto',
+  '',
+  'Nao e arquivo oficial da Receita, nao foi enviado a Receita/corretora e nao substitui contador/GCAP.',
+  '',
+  '============================================================',
+  textoDeclaracao
+ ].join('\n');
+
+ const hoje=new Date(),carimbo=hoje.getFullYear()+String(hoje.getMonth()+1).padStart(2,'0')+String(hoje.getDate()).padStart(2,'0');
+ const nome='contabilidade-cripto-'+ano+'-'+carimbo+'.zip';
+ const blob=criarZip([
+  {nome:'00-LEIA-ME-resumo-para-contabilidade.txt',texto:resumo},
+  {nome:'01-operacoes-corretoras.csv',texto:opsCsv.join('\n')},
+  {nome:'02-vendas-e-imposto-estimado-por-mes.csv',texto:mesesCsv.join('\n')},
+  {nome:'03-bens-e-direitos.csv',texto:bensCsv.join('\n')},
+  {nome:'04-movimentacoes-blockchain.csv',texto:bcCsv.join('\n')},
+  {nome:'05-carteira-e-estrategia-SIMULADA.txt',texto:estrategia},
+  {nome:'06-checklist-documentos.txt',texto:checklist}
+ ]);
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ const aviso='✅ Baixado <b>'+nome+'</b> — manda esse .zip para a contabilidade.'+(completo?' Ele leva '+operacoes.length+' operação(ões) reais registradas neste aparelho.':' <b>Atenção:</b> ainda não há operação de corretora importada, então o pacote vai marcado INCOMPLETO; importa o histórico na aba Carteira e baixa de novo para fechar custo/ganho.');
+ const st=$('statusContabilidade');if(st)st.innerHTML=aviso;
+ const so=$('statusOps');if(so&&operacoes.length)so.innerHTML=aviso;
+ return nome;
+}
+
 $('declAno').value=new Date().getFullYear();
 $('bcData').value=new Date().toISOString().slice(0,10);
 $('arquivoBlockchain').addEventListener('change',lerArquivoBlockchain);
