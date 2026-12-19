@@ -201,8 +201,18 @@ def gerar():
 
 Atualizado em: {agora}
 """
-    (RAIZ / "llms.txt").write_text(llms, "utf-8")
     (AQUI / "llms.txt").write_text(llms, "utf-8")
+    # llms.txt da raiz é o geral (todos os projetos): regenera pelo
+    # gerador central para a coleta diária não apagar os outros projetos.
+    try:
+        import sys
+        sys.path.insert(0, str(RAIZ))
+        import gerar_api_geral
+        gerar_api_geral.gerar()
+    except Exception as e:
+        print(f"aviso: API geral não regenerada ({e}); llms.txt raiz mantido")
+        if not (RAIZ / "llms.txt").exists():
+            (RAIZ / "llms.txt").write_text(llms, "utf-8")
     print(f"api: {len(encartes)} encartes, {len(copias)} cópias salvas "
           f"({total_arquivos} arquivos), {len(precos)} preços -> encartes-mercados/api/")
     return 0
