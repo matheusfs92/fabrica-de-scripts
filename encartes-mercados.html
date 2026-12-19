@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encartes e preços — Mercados de São Leopoldo</title>
+<meta name="description" content="Encartes vigentes do Macromix e comparação de preços de cesta básica e higiene em São Leopoldo/RS, com fonte e validade.">
+<style>
+:root{--fundo:#0d1117;--cartao:#161c26;--cartao2:#1c2432;--texto:#f4f1e8;--suave:#b8b2a4;--linha:#2a3345;--verde:#35c759;--amarelo:#ffd23f;--vermelho:#ff6b5e}
+html[data-tema=claro]{--fundo:#f6f4ee;--cartao:#fff;--cartao2:#fbf9f3;--texto:#1c1a14;--suave:#5d594d;--linha:#e0d8c6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+a{color:inherit}.topo{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--fundo) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1080px;margin:auto;padding:13px 18px;display:flex;gap:12px;align-items:center}.marca{font-weight:850}.topo nav{margin-left:auto;display:flex;gap:8px}
+.botao{border:1px solid var(--linha);background:var(--cartao);color:var(--texto);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.hero{max-width:1080px;margin:auto;padding:46px 18px 10px;text-align:center}
+.etiqueta{display:inline-block;border:1px solid var(--linha);background:var(--cartao);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+h1{font-size:clamp(34px,6.5vw,58px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 10px}h1 span{color:var(--verde)}
+.hero p{max-width:680px;margin:auto;color:var(--suave);font-size:17.5px}
+.numeros{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 4px}
+.numero{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:12px 20px;min-width:132px}.numero b{display:block;font-size:25px}.numero small{color:var(--suave)}
+main{max-width:1080px;margin:auto;padding:18px}
+section{margin:34px 0}h2{font-size:27px;letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--suave);margin:0 0 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.encarte{background:linear-gradient(180deg,var(--cartao2),var(--cartao));border:1px solid var(--linha);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.encarte img{width:100%;height:210px;object-fit:cover;object-position:top;background:#222}
+.encarte .corpo{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.selo{align-self:flex-start;font-size:12.5px;font-weight:850;border-radius:999px;padding:4px 11px;background:rgba(53,199,89,.16);color:var(--verde)}
+.selo.vencido{background:rgba(255,107,94,.15);color:var(--vermelho)}
+.encarte h3{margin:0;font-size:17.5px;line-height:1.3}.validade{color:var(--suave);font-size:14.5px}.abrir{margin-top:auto;font-weight:850;color:var(--verde)}
+.ferramentas{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.busca{flex:1 1 240px;display:flex;gap:9px;align-items:center;background:var(--cartao);border:1px solid var(--linha);border-radius:15px;padding:4px 16px}
+.busca input{flex:1;min-width:0;border:0;background:transparent;color:var(--texto);font-size:16.5px;padding:11px 0;outline:none}
+.filtro{border:1px solid var(--linha);background:transparent;color:var(--suave);border-radius:999px;padding:10px 16px;font-weight:750;cursor:pointer}
+.filtro.ativo{background:var(--verde);border-color:var(--verde);color:#08130b}
+.tabela-caixa{overflow-x:auto;border:1px solid var(--linha);border-radius:18px;background:var(--cartao)}
+table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}tr:last-child td{border-bottom:0}
+.preco{font-size:19px;font-weight:850;white-space:nowrap}.menor{color:var(--verde)}
+.tag{font-size:12px;font-weight:800;border:1px solid var(--linha);border-radius:999px;padding:3px 9px;color:var(--suave);white-space:nowrap}
+.fonte{font-size:13.5px;color:var(--suave)} .fonte a{color:var(--verde);font-weight:700}
+.aviso{background:var(--cartao);border:1px solid var(--linha);border-left:5px solid var(--amarelo);border-radius:16px;padding:16px 18px;color:var(--suave)}
+form.adicionar{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:10px;margin-top:14px}
+form.adicionar input,form.adicionar select{background:var(--cartao);border:1px solid var(--linha);border-radius:13px;color:var(--texto);padding:12px 14px;font-size:16px;min-width:0}
+form.adicionar button{background:var(--verde);border:0;border-radius:13px;padding:12px 18px;font-weight:850;cursor:pointer;color:#08130b}
+.fontes{display:flex;gap:10px;flex-wrap:wrap}.fontes a{border:1px solid var(--linha);background:var(--cartao);border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:750}
+footer{border-top:1px solid var(--linha);margin-top:40px}.rodape{max-width:1080px;margin:auto;padding:24px 18px 38px;color:var(--suave);display:flex;gap:14px;flex-wrap:wrap}
+code{background:var(--cartao2);border:1px solid var(--linha);border-radius:7px;padding:2px 7px}
+@media(max-width:640px){form.adicionar{grid-template-columns:1fr 1fr}.topo nav a{display:none}th:nth-child(4),td:nth-child(4){display:none}table{min-width:0}}
+</style>
+<script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
+</head>
+<body>
+<div class="topo"><div class="topo-in"><div class="marca">🛒 Encartes São Leopoldo</div>
+<nav><a class="botao" href="meus-sites.html">Meus sites</a><button class="botao" id="tema" type="button">☀️ Claro</button></nav></div></div>
+
+<header class="hero"><span class="etiqueta">São Leopoldo · RS</span>
+<h1>Encartes e preços<br>dos <span>mercados</span></h1>
+<p>Encartes vigentes do Macromix Atacado e comparação de preços de cesta básica e higiene, sempre com fonte e validade. Preço sem fonte não entra.</p>
+<div class="numeros">
+<div class="numero"><b id="n-encartes">–</b><small>encartes vigentes</small></div>
+<div class="numero"><b id="n-precos">–</b><small>preços comparados</small></div>
+<div class="numero"><b id="n-atualizado">–</b><small>última coleta</small></div>
+</div></header>
+
+<main>
+<section><h2>📄 Encartes do Macromix</h2>
+<p class="sub">Direto da API pública do site oficial. Toca no encarte para folhear completo. Lojas em São Leopoldo: Centro, Padre Reus e Scharlau.</p>
+<div class="grade" id="encartes"><p class="sub">Carregando encartes…</p></div></section>
+
+<section><h2>⚖️ Comparação de preços</h2>
+<p class="sub">Cesta básica e higiene pessoal. O menor preço de cada produto aparece em verde. Encarte vencido fica marcado como referência.</p>
+<div class="ferramentas">
+<label class="busca">🔎 <input id="busca" type="search" placeholder="Buscar produto… ex.: arroz, papel higiênico"></label>
+<button class="filtro ativo" data-cat="todos" type="button">Todos</button>
+<button class="filtro" data-cat="cesta" type="button">🧺 Cesta básica</button>
+<button class="filtro" data-cat="higiene" type="button">🧴 Higiene</button>
+<button class="filtro" data-cat="outros" type="button">Outros</button>
+</div>
+<div class="tabela-caixa"><table><thead><tr><th>Produto</th><th>Preço</th><th>Mercado</th><th>Validade / origem</th></tr></thead>
+<tbody id="precos"><tr><td colspan="4">Carregando preços…</td></tr></tbody></table></div>
+
+<form class="adicionar" id="adicionar">
+<input id="novo-produto" placeholder="Produto que tu viu na loja" required>
+<input id="novo-preco" placeholder="Preço ex.: 9,99" inputmode="decimal" required>
+<input id="novo-mercado" placeholder="Mercado" required>
+<button type="submit">➕ Adicionar</button>
+</form>
+<p class="sub" style="margin-top:8px">Preço que tu adiciona fica salvo só neste aparelho e entra na comparação na hora.</p>
+</section>
+
+<section><h2>🏪 Fontes acompanhadas</h2>
+<p class="sub">Links oficiais e de encartes da cidade para conferir antes de sair de casa.</p>
+<div class="fontes" id="fontes"></div></section>
+
+<section><div class="aviso"><b style="color:var(--texto)">Como atualiza sem depender de ninguém:</b>
+o script <code>encartes-mercados/coletor.py</code> busca os encartes na API do Macromix e os preços publicados do Rissul, e grava <code>dados.json</code>, que esta página lê.
+Limite honesto: o encarte do Macromix é imagem; o preço de dentro da imagem não vira número automático — por isso cada encarte mostra a capa e o link completo, e preço só entra na tabela quando a fonte publica o valor ou ele é conferido e registrado com fonte.</div></section>
+</main>
+
+<footer><div class="rodape"><span>Feito pelo Matheus, de São Leopoldo/RS.</span>
+<a href="meus-sites.html">Meus sites</a><a href="https://macromixatacado.com.br/ofertas">Macromix ofertas</a>
+<span style="margin-left:auto">Confira validade e estoque na loja.</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const semAcento=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let produtos=[],categoria='todos';
+function meusPrecos(){try{return JSON.parse(localStorage.getItem('encartes-meus-precos')||'[]')}catch(e){return[]}}
+function renderPrecos(){
+  const q=semAcento($('#busca').value.trim());
+  const todos=[...produtos,...meusPrecos()];
+  const menor={};
+  todos.forEach(p=>{const k=semAcento(p.produto).replace(/\d+.*$/,'').trim();if(!menor[k]||p.preco<menor[k])menor[k]=p.preco});
+  const lista=todos.filter(p=>(categoria==='todos'||p.categoria===categoria)&&(!q||semAcento(p.produto+' '+p.mercado).includes(q)))
+    .sort((a,b)=>a.preco-b.preco);
+  $('#n-precos').textContent=todos.length;
+  $('#precos').innerHTML=lista.length?lista.map(p=>{
+    const k=semAcento(p.produto).replace(/\d+.*$/,'').trim();
+    return `<tr><td><b>${p.produto}</b><br><span class="tag">${p.categoria==='cesta'?'🧺 cesta':p.categoria==='higiene'?'🧴 higiene':'outros'}</span></td>
+    <td class="preco ${p.preco===menor[k]?'menor':''}">${dinheiro(p.preco)}${p.preco===menor[k]?' 🏆':''}</td>
+    <td>${p.mercado}</td><td class="fonte">${p.encarte||''}<br>${p.validade||''} ${p.fonte?`· <a href="${p.fonte}" target="_blank" rel="noopener">fonte</a>`:''}</td></tr>`}).join('')
+    :'<tr><td colspan="4">Nenhum preço com esse nome ainda.</td></tr>';
+}
+async function carregar(){
+  try{
+    const [dados,conferidos]=await Promise.all([
+      fetch('encartes-mercados/dados.json?v='+Date.now()).then(r=>r.json()),
+      fetch('encartes-mercados/precos-conferidos.json?v='+Date.now()).then(r=>r.json()).catch(()=>({produtos:[]}))]);
+    produtos=[...(dados.produtos||[]),...(conferidos.produtos||[])];
+    const vigentes=(dados.encartes||[]).filter(e=>e.vigente);
+    $('#n-encartes').textContent=vigentes.length;
+    $('#n-atualizado').textContent=new Date(dados.atualizado_em).toLocaleDateString('pt-BR');
+    $('#encartes').innerHTML=(dados.encartes||[]).map(e=>`
+      <a class="encarte" href="${e.link}" target="_blank" rel="noopener">
+      ${e.capa?`<img src="${e.capa}" alt="Capa: ${e.titulo}" loading="lazy">`:''}
+      <div class="corpo"><span class="selo ${e.vigente?'':'vencido'}">${e.vigente?'✅ vigente':'vencido'}</span>
+      <h3>${e.titulo}</h3><div class="validade">${e.mercado}<br>Válido de ${e.inicio} a ${e.fim}</div>
+      <span class="abrir">Folhear encarte →</span></div></a>`).join('')||'<p class="sub">Nenhum encarte coletado ainda.</p>';
+    $('#fontes').innerHTML=(dados.outras_fontes||[]).map(f=>`<a href="${f.url}" target="_blank" rel="noopener">${f.mercado} ↗</a>`).join('');
+  }catch(e){$('#encartes').innerHTML='<p class="sub">Não consegui carregar os dados agora. Tenta de novo em instantes.</p>'}
+  renderPrecos();
+}
+$('#busca').addEventListener('input',renderPrecos);
+document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filtro').forEach(x=>x.classList.remove('ativo'));b.classList.add('ativo');categoria=b.dataset.cat;renderPrecos();}));
+$('#adicionar').addEventListener('submit',e=>{
+  e.preventDefault();
+  const preco=parseFloat($('#novo-preco').value.replace(/\./g,'').replace(',','.'));
+  if(!preco||preco<=0)return;
+  const lista=meusPrecos();
+  lista.push({produto:$('#novo-produto').value.trim(),preco,mercado:$('#novo-mercado').value.trim(),
+    categoria:/papel|sabonete|shampoo|detergente|desodorante|absorvente|fralda/i.test($('#novo-produto').value)?'higiene':'cesta',
+    encarte:'Preço visto por ti',validade:new Date().toLocaleDateString('pt-BR')});
+  localStorage.setItem('encartes-meus-precos',JSON.stringify(lista));e.target.reset();renderPrecos();});
+const botao=$('#tema');
+function tema(t,salvar){document.documentElement.dataset.tema=t;botao.textContent=t==='escuro'?'☀️ Claro':'🌙 Escuro';
+  if(salvar)localStorage.setItem('encartes-tema',t)}
+botao.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
+tema(document.documentElement.dataset.tema||'escuro',false);
+carregar();
+</script>
+</body></html>
