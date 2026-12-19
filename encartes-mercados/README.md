@@ -236,3 +236,21 @@ mercados e lojas por dia ou por mês** (menor preço de cada lugar em
 cada período). Tudo calculado dos JSON guardados neste site
 (`dados.json`, `precos-conferidos.json`, `lojas-comercios.json`,
 `historico.json`, `historico-lojas.json`) — sem fonte, não entra.
+
+## API pública para IAs/programas (JSON)
+
+Pedido do Matheus (19/12/2026): outras IAs conseguirem ler os dados
+via API, sem raspar HTML. JSON estático, sem chave, gerado pelo
+`gerar_api.py` no fim de cada coleta (e na mão:
+`python3 encartes-mercados/gerar_api.py`):
+
+- Manifesto: `encartes-mercados/api/index.json`
+- Encartes + cópias salvas neste site: `api/encartes.json`
+- Preços normalizados: `api/precos.json`
+- Histórico/evolução: `api/historico.json`
+- Brutos: `api/mercados.json`, `api/lojas.json`; OpenAPI: `api/openapi.json`
+- `llms.txt` na raiz do site aponta para a API.
+
+Regra de leitura (vai dentro do JSON): preço vencido é referência
+histórica, nunca oferta atual; nunca inventar preço; citar local,
+validade e fonte.
