@@ -46,7 +46,7 @@ html[data-tema=escuro] .folhear{color:var(--lima)}
 .pagina-grande.zoom{width:200%;max-width:none}
 .rolagem{overflow:auto;-webkit-overflow-scrolling:touch}
 .controles{display:flex;align-items:center;gap:9px;padding:13px 14px;flex-wrap:wrap}
-.controles button,.controles a{border:0;border-radius:12px;padding:12px 15px;font-weight:900;cursor:pointer;text-decoration:none;font-size:15px}
+.controles button,.controles a{touch-action:manipulation;border:0;border-radius:12px;padding:12px 15px;font-weight:900;cursor:pointer;text-decoration:none;font-size:15px}
 .btn-verde{background:var(--verde);color:#fff}.btn-claro{background:var(--cartao2);color:var(--texto);border:1.5px solid var(--linha)!important}
 .controles button:disabled{opacity:.4;cursor:default}
 .contador{font-weight:950;font-variant-numeric:tabular-nums;margin:0 auto}
@@ -59,6 +59,12 @@ html[data-tema=escuro] .folhear{color:var(--lima)}
 .vazio{background:var(--cartao);border:1.5px dashed var(--linha);border-radius:18px;padding:26px;text-align:center;color:var(--suave)}
 .nota{color:var(--suave);font-size:14px}
 :focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+
+/* toque no celular: o cartão inteiro abre o folheador, sem a imagem ou o trilho segurar o toque */
+.trilho{scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+a.encarte,a.mercado-card,a.cartao,.salvo>a,.salvo .acoes a,.salvo .paginas a,.loja-card .links a{touch-action:manipulation;cursor:pointer}
+a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.folhear{display:block}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
@@ -101,7 +107,7 @@ function estadoDe(e){
 }
 const linkMercado=(nome,encarte,pagina)=>'encartes-mercado.html?'+new URLSearchParams(
   Object.assign(tipo==='loja'?{tipo:'loja'}:{},{mercado:nome},
-    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{})).toString();
+    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219folhear'})).toString();
 
 function cartaoEncarte(e){
   const [classe,rotulo]=estadoDe(e);
@@ -123,7 +129,7 @@ function folheador(e){
   const grande=!atual?'<div class="vazio" style="margin:14px">⚠️ Ainda não deu para baixar este encarte — a fonte bloqueou o robô. O script tenta de novo todo dia.</div>'
     :atual.tipo==='pdf'
       ?`<div class="vazio" style="margin:14px">📄 Este encarte é um PDF guardado neste site.<br><br><a class="btn-verde" style="border-radius:12px;padding:12px 18px;font-weight:900;text-decoration:none" href="${esc(atual.arquivo)}" target="_blank" rel="noopener">Abrir o PDF aqui →</a></div>`
-      :`<div class="rolagem"><img class="pagina-grande" id="pagina-grande" src="${esc(atual.arquivo)}" alt="Página ${paginaAtual} do encarte ${esc(e.titulo)}"></div>`;
+      :`<div class="rolagem"><img class="pagina-grande" id="pagina-grande" draggable="false" src="${esc(atual.arquivo)}" alt="Página ${paginaAtual} do encarte ${esc(e.titulo)}"></div>`;
   return `<article class="folheador" id="folheador">
     <div class="cabeca"><span class="estado ${classe}" style="position:static">${rotulo}</span>
     <h2>${esc(e.titulo)}</h2>
@@ -220,5 +226,16 @@ $('#tema').onclick=()=>{
   try{localStorage.setItem('encartes-tema',novo)}catch(e){}
 };
 carregar();
+</script>
+
+<script>
+/* toque no celular: garante que tocar no encarte abre o folheador (mesmo se algo segurar o clique do link) */
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href*="encartes-mercado.html"]');
+  if(!a||a.target==='_blank')return;
+  e.preventDefault();
+  location.href=a.href;
+});
 </script>
 </body></html>
