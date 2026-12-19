@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ADA Cardano — Painel e Simulador | sem dinheiro real</title>
-<meta name="description" content="Painel Cardano ADA: cotação, gráfico, endereço público somente leitura, análise automática, estratégias simuladas, aportes, staking e cenários. Sem compra e sem chave privada.">
+<meta name="description" content="Painel Cardano ADA: cotação, gráfico, endereço público somente leitura, análise automática, estratégias simuladas, aportes, staking, alerta de preço, relatório mensal, comparar moedas, meta de reserva, backup, calendário, risco e diário. Sem compra e sem chave privada.">
 <style>
 :root{--bg:#050b16;--panel:#0b1626;--panel2:#0e1d33;--line:#1c3350;--txt:#eef4ff;--mut:#93a7c2;--blue:#2f80ed;--cyan:#22d3ee;--green:#22c55e;--red:#f43f5e;--amber:#f59e0b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 420px at 85% -80px,#0033ad55,transparent),var(--bg);color:var(--txt)}
@@ -16,7 +16,7 @@ a{color:#8ec5ff}.wrap{max-width:1180px;margin:auto;padding:0 16px}
 .kpi small{color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:800}.kpi b{display:block;font-size:22px;margin-top:5px}.kpi span{color:var(--mut);font-size:13px}
 .grid{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}.card h3{margin:0 0 4px;font-size:19px}.card .hint{color:var(--mut);font-size:13px;margin:0 0 8px}
 label{display:block;font-weight:750;margin:14px 0 6px;font-size:14px}label output{float:right;color:var(--cyan)}
-input[type=number],input[type=text],input[type=password],input[type=date],input[type=file],select{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a70;background:#071426;color:#fff;font-size:18px}
+input[type=number],input[type=text],input[type=password],input[type=date],input[type=month],input[type=file],select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a70;background:#071426;color:#fff;font-size:18px}
 input[type=text]{font-size:14px;word-break:break-all}.addr{word-break:break-all;color:var(--mut);font-size:13px}.strategy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.strategy .mini b{font-size:17px}.strategy p{color:var(--mut);margin:6px 0 0;line-height:1.45}.status{border:1px solid var(--line);background:#071426;border-radius:14px;padding:13px;margin-top:14px;line-height:1.5}
 input[type=range]{width:100%;accent-color:var(--blue);height:34px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{border:0;border-radius:12px;padding:12px 15px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,#0033ad,#2f80ed);color:#fff}button.sec{background:#162b47}button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
@@ -31,14 +31,20 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:11px 8px;
 section.page{display:none;padding:16px 0 90px}section.page.on{display:block}
 .risk{height:14px;border-radius:999px;background:linear-gradient(90deg,#22c55e,#f59e0b,#f43f5e);position:relative;margin:12px 0 6px}.risk i{position:absolute;top:-4px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #0b1626;transform:translateX(-50%)}
 .bottomnav{display:none}
+textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a70;background:#071426;color:#fff;font-size:16px;font-family:inherit}
+.progress{height:16px;background:#12263f;border-radius:999px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0033ad,#22c55e);border-radius:999px;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{background:#0e1d33;border:1px solid var(--line);padding:10px 13px}
+.item{border:1px solid var(--line);background:#071426;border-radius:14px;padding:12px;margin-top:10px;line-height:1.5}.item small{color:var(--mut)}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:900px){.toolgrid{grid-template-columns:1fr}}
+.score{font-size:44px;font-weight:950}
 footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-color:var(--cyan)}
 .card h4{font-size:16px}.card details summary{padding:6px 0}input[type=file]{font-size:14px;padding:11px}
 @media(max-width:600px){.btns button{flex:1 1 100%}.big{font-size:34px}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.resultgrid{grid-template-columns:repeat(2,1fr)}.strategy{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.live b{font-size:18px}.top h1{font-size:17px}canvas{height:260px}table{font-size:13px}.bar{min-width:52px}
-.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#071426f2;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.bottomnav button{background:transparent;color:var(--mut);padding:8px 2px;font-size:12px}.bottomnav button.on{color:#fff;background:#12325a}}
+.bottomnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#071426f2;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav button{background:transparent;color:var(--mut);padding:8px 1px;font-size:11px}.bottomnav button.on{color:#fff;background:#12325a}}
 </style></head><body>
 <header class="top"><div class="wrap topin">
 <div class="logo">₳</div><div><h1>Cardano <span style="color:var(--mut)">ADA / BRL</span></h1><small id="fontePreco">cotação de referência 19/12/2026 · tentando atualizar…</small></div>
@@ -47,6 +53,16 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 
 <main class="wrap">
 <div class="hero"><h2>Painel e simulador ADA</h2><p>Veja o mercado, teste aportes mês a mês e compare ganho <b>e perda</b> antes de pensar em dinheiro real. Igual painel de corretora — acompanhe pelo endereço público, mas aqui nada é comprado.</p></div>
+<div class="chips">
+<button onclick="irFerramenta('ferramenta-alerta')">🔔 Alerta de preço</button>
+<button onclick="irFerramenta('ferramenta-relatorio')">📄 Relatório mensal</button>
+<button onclick="irFerramenta('ferramenta-comparar')">⚖️ Comparar moedas</button>
+<button onclick="irFerramenta('ferramenta-reserva')">🎯 Meta de reserva</button>
+<button onclick="irFerramenta('ferramenta-backup')">💾 Backup</button>
+<button onclick="irFerramenta('ferramenta-calendario')">📅 Calendário</button>
+<button onclick="irFerramenta('ferramenta-risco')">🧯 Risco</button>
+<button onclick="irFerramenta('ferramenta-diario')">📓 Diário</button>
+</div>
 <div class="alert">⚠️ Simulação educacional: sem compra, sem venda, sem bot, sem alavancagem e sem promessa de lucro. Endereço público é só leitura — <b>nunca</b> cole frase-semente, chave privada ou senha. Cripto pode cair forte. Não é recomendação de investimento.</div>
 
 <div class="kpis">
@@ -59,7 +75,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 </div>
 
 <nav class="tabs" id="tabs">
-<button data-p="painel" class="on">📈 Painel</button><button data-p="carteira">👛 Minha carteira</button><button data-p="simular">🧮 Simular</button><button data-p="cenarios">⚖️ Cenários</button><button data-p="aprender">🎓 Aprender</button>
+<button data-p="painel" class="on">📈 Painel</button><button data-p="carteira">👛 Minha carteira</button><button data-p="simular">🧮 Simular</button><button data-p="cenarios">⚖️ Cenários</button><button data-p="ferramentas">🧰 Ferramentas</button><button data-p="aprender">🎓 Aprender</button>
 </nav>
 
 <section class="page on" id="page-painel">
@@ -194,6 +210,69 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 <div class="card" style="margin-top:16px"><h3>Comparação rápida: guardar × simular</h3><div id="comparacao"></div></div>
 </section>
 
+
+<section class="page" id="page-ferramentas">
+<div class="hero" style="padding-top:4px"><h2 style="font-size:clamp(26px,4vw,38px)">🧰 Ferramentas ADA</h2><p>Alerta, relatório, comparação, reserva, backup, calendário, risco e diário — tudo salvo só neste aparelho, sem compra e sem promessa de lucro.</p></div>
+<div class="toolgrid">
+
+<div class="card" id="ferramenta-alerta"><h3>🔔 Alerta de preço</h3>
+<p class="hint">Avisa nesta página quando a ADA passar do preço escolhido. Limite honesto: sem servidor, o alerta só dispara com a página aberta ou quando você abrir de novo — não é push com o celular fechado.</p>
+<label>Tipo de alerta</label><select id="alertaTipo"><option value="acima">Preço subir até / passar de</option><option value="abaixo">Preço cair até / abaixo de</option></select>
+<label>Preço alvo da ADA (R$)</label><input id="alertaPreco" type="number" min="0.0001" step="0.01" placeholder="ex.: 1,00">
+<label>Nota (opcional)</label><input id="alertaNota" type="text" placeholder="ex.: revisar realização escalonada">
+<div class="btns"><button onclick="adicionarAlerta()">➕ Criar alerta</button><button class="sec" onclick="pedirNotificacao()">🔔 Permitir notificação</button><button class="ghost" onclick="verificarAlertas(precoAtual(),true)">Testar agora</button></div>
+<div class="status" id="statusAlerta">Nenhum alerta criado ainda.</div><div id="listaAlertas"></div></div>
+
+<div class="card" id="ferramenta-reserva"><h3>🎯 Meta de reserva</h3>
+<p class="hint">Reserva em reais separada da cripto: é o colchão para não vender ADA no desespero. Exemplo: gasto de R$ 2.000/mês × 6 meses = meta de R$ 12.000.</p>
+<label>Meta da reserva (R$)</label><input id="reservaMeta" type="number" min="0" step="100" value="12000">
+<label>Já guardado (R$)</label><input id="reservaAtual" type="number" min="0" step="50" value="1000">
+<label>Guardar por mês (R$)</label><input id="reservaMes" type="number" min="0" step="10" value="200">
+<label>Gasto mensal essencial (R$)</label><input id="reservaGasto" type="number" min="0" step="100" value="2000">
+<label>Prazo desejado (meses)</label><input id="reservaPrazo" type="number" min="1" step="1" value="24">
+<div id="reservaResultado"></div></div>
+
+<div class="card" id="ferramenta-comparar"><h3>⚖️ Comparar moedas</h3>
+<p class="hint">Mesmo valor simulado em cada moeda, com cenários de queda e alta. Preço ao vivo quando a fonte responde; se não responder, edite o preço na tabela. Comparar não é recomendação — moeda menor costuma oscilar mais.</p>
+<label>Valor simulado em cada moeda (R$)</label><input id="compararValor" type="number" min="0" step="50" value="1000">
+<div class="btns"><button onclick="atualizarComparar()">🔄 Atualizar preços ao vivo</button></div>
+<div class="status" id="statusComparar">ADA usa o preço do painel. Toque em atualizar para buscar BTC, ETH, SOL e XRP.</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Moeda</th><th>Preço (R$)</th><th>24h</th><th>Quantidade</th><th>Se cair 50%</th><th>Se subir 50%</th><th>Se dobrar</th></tr></thead><tbody id="tabelaComparar"></tbody></table></div></div>
+
+<div class="card" id="ferramenta-risco"><h3>🧯 Painel de risco</h3>
+<p class="hint">Junta oscilação recente da ADA, queda máxima no histórico carregado e concentração da tua carteira. É termômetro educacional, não sinal de compra/venda.</p>
+<div id="riscoResultado"></div>
+<div class="btns"><button class="sec" onclick="desenharRisco()">🔄 Recalcular risco</button><button class="ghost" onclick="ir('carteira')">Ajustar carteira →</button></div></div>
+
+<div class="card" id="ferramenta-relatorio"><h3>📄 Relatório mensal</h3>
+<p class="hint">Resumo do mês com operações das corretoras, ganho, imposto estimado, carteira, reserva e diário. Fica neste aparelho; baixe ou copie se quiser guardar.</p>
+<label>Mês do relatório</label><input id="relatorioMes" type="month">
+<div class="btns"><button onclick="gerarRelatorio()">📄 Gerar relatório</button><button class="sec" onclick="copiarRelatorio()">📋 Copiar texto</button><button class="ghost" onclick="baixarRelatorio()">⬇️ Baixar .txt</button></div>
+<div id="relatorioResultado" class="status">Escolha o mês e gere o relatório.</div></div>
+
+<div class="card" id="ferramenta-calendario"><h3>📅 Calendário</h3>
+<p class="hint">Próximo aporte, dia do relatório, revisão de alertas e prazo de DARF quando houver venda nacional acima de R$ 35 mil no mês anterior. Feriados não entram na conta do DARF — confira no calendário oficial.</p>
+<label>Dia do aporte mensal (1 a 28)</label><input id="calAporteDia" type="number" min="1" max="28" step="1" value="10">
+<label>Dia do relatório mensal (1 a 28)</label><input id="calRelatorioDia" type="number" min="1" max="28" step="1" value="1">
+<div id="calendarioResultado"></div>
+<div class="btns"><button class="sec" onclick="baixarCalendario()">⬇️ Baixar lembrete .ics</button></div></div>
+
+<div class="card" id="ferramenta-backup"><h3>💾 Backup de tudo</h3>
+<p class="hint">Baixa um arquivo com simulação, endereço público, histórico, operações, alertas, reserva, calendário e diário deste aparelho. Guarde em lugar privado: tem teu endereço e tuas operações. Nunca contém frase-semente — ela nem deve existir aqui.</p>
+<div class="btns"><button onclick="exportarBackup()">⬇️ Baixar backup</button></div>
+<label>Restaurar backup (.json)</label><input id="arquivoBackup" type="file" accept=".json,application/json">
+<div class="status" id="statusBackup">Faça backup antes de trocar de celular ou limpar o navegador.</div></div>
+
+<div class="card" id="ferramenta-diario"><h3>📓 Diário da estratégia</h3>
+<p class="hint">Anote o porquê de cada decisão. Exemplo: “Aportei porque é dia 10, não porque subiu.” Isso ajuda a não agir no medo ou na euforia.</p>
+<label>Data</label><input id="diarioData" type="date">
+<label>Tipo</label><select id="diarioTipo"><option>Observação</option><option>Aporte</option><option>Revisão da estratégia</option><option>Medo / vontade de vender</option><option>Euforia / vontade de comprar mais</option><option>Alerta disparou</option></select>
+<label>Texto</label><textarea id="diarioTexto" rows="3" placeholder="O que aconteceu e o que decidi fazer (ou não fazer)?"></textarea>
+<div class="btns"><button onclick="adicionarDiario()">➕ Salvar no diário</button><button class="ghost" onclick="exportarDiario()">⬇️ Baixar diário .txt</button></div>
+<div id="listaDiario"></div></div>
+
+</div></section>
+
 <section class="page" id="page-aprender">
 <div class="grid">
 <div class="card"><h3>Como ler este painel</h3><p><b>Exemplo:</b> R$ 500 hoje + R$ 100/mês por 24 meses = R$ 2.900 aportados. Se o preço ficar igual, o saldo fica perto disso, um pouco acima pelo staking e um pouco abaixo pelas taxas.</p><p>Se a ADA cair 50%, o saldo cai junto — staking de ~3% ao ano não compensa uma queda dessas.</p></div>
@@ -204,7 +283,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 </main>
 
 <nav class="bottomnav" id="bottomnav">
-<button data-p="painel" class="on">📈<br>Painel</button><button data-p="carteira">👛<br>Carteira</button><button data-p="simular">🧮<br>Simular</button><button data-p="cenarios">⚖️<br>Cenários</button><button data-p="aprender">🎓<br>Aprender</button>
+<button data-p="painel" class="on">📈<br>Painel</button><button data-p="carteira">👛<br>Carteira</button><button data-p="simular">🧮<br>Simular</button><button data-p="cenarios">⚖️<br>Cenários</button><button data-p="ferramentas">🧰<br>Ferram.</button><button data-p="aprender">🎓<br>Aprender</button>
 </nav>
 
 <script>
@@ -442,7 +521,7 @@ try{
  const e=localStorage.getItem('ada-endereco-publico');if(e)$('enderecoPublico').value=e;
  const k=localStorage.getItem('ada-koios-key');if(k)$('koiosKey').value=k;
 }catch(e){}
-['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte','rebGanho','rebTirar','rebTaxa'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));desenharRebalanceamento(0);desenharOps();$('arquivoOps').addEventListener('change',lerArquivosOps);['simVendaQtd','simVendaPreco','simVendaLocal'].forEach(id=>$(id).addEventListener('input',()=>simularVendaOps()));
+['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte','rebGanho','rebTirar','rebTaxa'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));desenharRebalanceamento(0);$('arquivoOps').addEventListener('change',lerArquivosOps);['simVendaQtd','simVendaPreco','simVendaLocal'].forEach(id=>$(id).addEventListener('input',()=>simularVendaOps()));
 desenharHistoricoCarteira();
 
 /* ===== Arquivo das corretoras: histórico compra/venda/ganho (só no aparelho) ===== */
@@ -601,6 +680,275 @@ function exportarResumoOps(){
  baixarTexto('resumo-operacoes-cripto.csv',linhas.join('\n'));
 }
 
+
+/* ===== Ferramentas: alerta, relatório, comparar, reserva, backup, calendário, risco, diário ===== */
+function irFerramenta(id){ir('ferramentas');setTimeout(()=>{const e=$(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80);}
+function lerJSON(chave,padrao){try{const v=JSON.parse(localStorage.getItem(chave)||'null');return v===null?padrao:v}catch(e){return padrao}}
+function baixarArquivo(nome,texto,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:(tipo||'text/plain')+';charset=utf-8'}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+
+/* --- Alerta de preço --- */
+let alertas=lerJSON('ada-alertas',[]);
+function salvarAlertas(){localStorage.setItem('ada-alertas',JSON.stringify(alertas));}
+function adicionarAlerta(){
+ const preco=+$('alertaPreco').value||0;
+ if(!preco){$('statusAlerta').textContent='⚠️ Informe o preço alvo.';return}
+ alertas.push({id:Date.now(),tipo:$('alertaTipo').value,preco,nota:$('alertaNota').value.trim(),ativo:true,disparadoEm:null});
+ salvarAlertas();desenharAlertas();verificarAlertas(precoAtual(),false);
+}
+function desenharAlertas(){
+ $('listaAlertas').innerHTML=alertas.length?alertas.map(a=>
+  `<div class="item">${a.ativo?'🔔':'⏸️'} <b>ADA ${a.tipo==='acima'?'≥':'≤'} ${brl(a.preco)}</b>${a.nota?' — '+a.nota.replace(/</g,'&lt;'):''}<br><small>${a.disparadoEm?'Disparou em '+new Date(a.disparadoEm).toLocaleString('pt-BR'):'Aguardando'} · preço usado agora: ${brl(precoAtual())}</small>
+  <div class="btns"><button class="ghost" onclick="alternarAlerta(${a.id})">${a.ativo?'Pausar':'Reativar'}</button><button class="ghost" onclick="apagarAlerta(${a.id})">Apagar</button></div></div>`).join('')
+  :'<p style="color:var(--mut)">Sem alertas. Crie um acima, por exemplo ADA ≥ R$ 1,00 ou ADA ≤ R$ 0,50.</p>';
+}
+function alternarAlerta(id){alertas=alertas.map(a=>a.id===id?{...a,ativo:!a.ativo,disparadoEm:a.ativo?a.disparadoEm:null}:a);salvarAlertas();desenharAlertas();}
+function apagarAlerta(id){alertas=alertas.filter(a=>a.id!==id);salvarAlertas();desenharAlertas();}
+async function pedirNotificacao(){
+ if(!('Notification' in window)){$('statusAlerta').textContent='Este navegador não suporta notificação. O alerta continua aparecendo nesta página.';return}
+ const p=await Notification.requestPermission();
+ $('statusAlerta').textContent=p==='granted'?'✅ Notificação permitida. Ela aparece quando o alerta disparar com a página aberta.':'Notificação não permitida. O alerta continua aparecendo nesta página.';
+}
+function verificarAlertas(preco,manual){
+ let disparou=[];
+ alertas.forEach(a=>{
+  if(!a.ativo||a.disparadoEm)return;
+  if((a.tipo==='acima'&&preco>=a.preco)||(a.tipo==='abaixo'&&preco<=a.preco)){a.disparadoEm=Date.now();disparou.push(a);}
+ });
+ if(disparou.length){
+  salvarAlertas();
+  const txt=disparou.map(a=>'ADA '+(a.tipo==='acima'?'chegou a ':'caiu a ')+brl(preco)+' (alvo '+brl(a.preco)+')'+(a.nota?' — '+a.nota:'')).join(' · ');
+  $('statusAlerta').innerHTML='🚨 <b>Alerta disparou:</b> '+txt.replace(/</g,'&lt;')+'<br>Confira na fonte oficial antes de qualquer decisão. Não é ordem de compra/venda.';
+  if('Notification' in window&&Notification.permission==='granted')new Notification('Alerta ADA',{body:txt});
+ }else if(manual){
+  $('statusAlerta').textContent='Teste feito com '+brl(preco)+': nenhum alerta ativo bateu no alvo agora.';
+ }
+ desenharAlertas();
+}
+
+/* --- Meta de reserva --- */
+function desenharReserva(){
+ const meta=+$('reservaMeta').value||0,atual=+$('reservaAtual').value||0,mes=+$('reservaMes').value||0,
+ gasto=+$('reservaGasto').value||0,prazo=Math.max(+$('reservaPrazo').value||1,1);
+ localStorage.setItem('ada-meta-reserva',JSON.stringify({meta,atual,mes,gasto,prazo}));
+ const falta=Math.max(meta-atual,0),pct=meta?Math.min(atual/meta*100,100):0;
+ const meses=falta===0?0:(mes>0?Math.ceil(falta/mes):null);
+ const necessario=falta>0?falta/prazo:0;
+ const cobertura=gasto?atual/gasto:0,coberturaMeta=gasto?meta/gasto:0;
+ $('reservaResultado').innerHTML=
+ `<div class="progress"><i style="width:${pct}%"></i></div>
+ <p><b>${brl(atual)}</b> de <b>${brl(meta)}</b> (${num(pct,1)}%) · faltam <b>${brl(falta)}</b></p>
+ <div class="resultgrid" style="grid-template-columns:repeat(2,1fr)">
+ <div class="mini"><small>Tempo guardando ${brl(mes)}/mês</small><b>${falta===0?'meta atingida 🎉':meses===null?'informe o valor mensal':'~'+meses+' meses'}</b></div>
+ <div class="mini"><small>Para bater em ${prazo} meses</small><b>${brl(necessario)}/mês</b></div>
+ <div class="mini"><small>Cobertura hoje</small><b>${gasto?num(cobertura,1)+' meses de gasto':'informe o gasto'}</b></div>
+ <div class="mini"><small>Cobertura na meta</small><b>${gasto?num(coberturaMeta,1)+' meses de gasto':'—'}</b></div></div>
+ <p style="color:var(--mut);line-height:1.5">Leitura: reserva não é investimento para render — é proteção para uma queda da ADA ou um imprevisto não virar venda forçada. Se tirar 10% no rebalanceamento, mandar parte para cá aproxima a meta.</p>`;
+ desenharCalendario();desenharRisco();
+}
+
+/* --- Comparar moedas --- */
+let moedasComparar=[
+ {id:'bitcoin',sigla:'BTC',nome:'Bitcoin',preco:0,var24:null},
+ {id:'ethereum',sigla:'ETH',nome:'Ethereum',preco:0,var24:null},
+ {id:'cardano',sigla:'ADA',nome:'Cardano',preco:0.75,var24:2.2},
+ {id:'solana',sigla:'SOL',nome:'Solana',preco:0,var24:null},
+ {id:'ripple',sigla:'XRP',nome:'XRP',preco:0,var24:null}];
+function desenharComparar(){
+ const valor=+$('compararValor').value||0;
+ moedasComparar.find(m=>m.sigla==='ADA').preco=precoAtual();
+ $('tabelaComparar').innerHTML=moedasComparar.map((m,i)=>{
+  const qtd=m.preco?valor/m.preco:0;
+  return `<tr><td><b>${m.sigla}</b><br><small style="color:var(--mut)">${m.nome}</small></td>
+  <td><input type="number" min="0" step="any" value="${m.preco||''}" placeholder="atualizar" style="padding:8px;font-size:14px;min-width:110px" onchange="moedasComparar[${i}].preco=+this.value||0;desenharComparar()"></td>
+  <td class="${m.var24===null?'':m.var24>=0?'pos':'neg'}">${m.var24===null?'—':(m.var24>=0?'+':'')+num(m.var24,1)+'%'}</td>
+  <td>${qtd?num(qtd,6):'—'}</td><td class="neg">${brl(valor*0.5)}</td><td class="pos">${brl(valor*1.5)}</td><td class="pos">${brl(valor*2)}</td></tr>`}).join('');
+}
+async function atualizarComparar(){
+ $('statusComparar').textContent='Buscando preços ao vivo…';
+ try{
+  const ids=moedasComparar.map(m=>m.id).join(',');
+  const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=brl&ids='+ids+'&price_change_percentage=24h');
+  if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j)||!j.length)throw 0;
+  j.forEach(c=>{const m=moedasComparar.find(x=>x.id===c.id);if(m){m.preco=c.current_price;m.var24=c.price_change_percentage_24h;}});
+  $('statusComparar').textContent='✅ Preços atualizados agora (CoinGecko). Cenários são simulação: cair 50% ou dobrar acontece igual em qualquer moeda.';
+ }catch(e){
+  $('statusComparar').textContent='⚠️ Sem preço ao vivo agora. ADA usa o preço do painel; edite os outros preços na tabela com valores conferidos na fonte oficial.';
+ }
+ desenharComparar();
+}
+
+/* --- Risco --- */
+function desenharRisco(){
+ const el=$('riscoResultado');if(!el)return;
+ const precos=precosDiarios();
+ let piorDia=0,quedaMax=0,topo=precos[0]||0;
+ for(let i=1;i<precos.length;i++){
+  if(precos[i-1])piorDia=Math.min(piorDia,(precos[i]/precos[i-1]-1)*100);
+  topo=Math.max(topo,precos[i]);if(topo)quedaMax=Math.min(quedaMax,(precos[i]/topo-1)*100);
+ }
+ let vol=0;
+ if(precos.length>2){
+  const ret=[];for(let i=1;i<precos.length;i++)if(precos[i-1])ret.push(Math.log(precos[i]/precos[i-1]));
+  const media=ret.reduce((a,b)=>a+b,0)/ret.length;
+  vol=Math.sqrt(ret.reduce((a,b)=>a+(b-media)*(b-media),0)/ret.length)*Math.sqrt(365)*100;
+ }
+ const adaQtd=(+$('qtdManual').value||0)||carteira.ada||0,valor=adaQtd*precoAtual();
+ const patrimonio=+$('patrimonio').value||0,limite=+$('perfil').value||10;
+ const concentracao=patrimonio?valor/patrimonio*100:null;
+ const reserva=+$('reservaAtual').value||0,gasto=+$('reservaGasto').value||0;
+ let score=35;
+ score+=Math.min(vol/3,30);score+=Math.min(Math.abs(quedaMax),25);
+ if(concentracao!==null)score+=concentracao>limite?20:concentracao>limite/2?10:0;
+ if(gasto&&reserva/gasto<3)score+=10;else if(gasto&&reserva/gasto>=6)score-=10;
+ score=Math.max(0,Math.min(100,Math.round(score)));
+ const nivel=score>=75?'Muito alto':score>=55?'Alto':score>=35?'Moderado':'Baixo para cripto';
+ el.innerHTML=
+ `<div class="score">${score}<small style="font-size:18px;color:var(--mut)">/100 · ${nivel}</small></div>
+ <div class="risk"><i style="left:${score}%"></i></div>
+ <div class="resultgrid" style="grid-template-columns:repeat(2,1fr)">
+ <div class="mini"><small>Oscilação anualizada (histórico carregado)</small><b>${vol?num(vol,0)+'%':'—'}</b></div>
+ <div class="mini"><small>Pior dia / queda máxima no período</small><b class="neg">${num(piorDia,1)}% / ${num(quedaMax,1)}%</b></div>
+ <div class="mini"><small>Concentração em ADA</small><b>${concentracao===null?'informe patrimônio na Carteira':num(concentracao,1)+'% (limite '+limite+'%)'}</b></div>
+ <div class="mini"><small>Reserva cobre</small><b>${gasto?num(reserva/gasto,1)+' meses de gasto':'informe gasto na reserva'}</b></div></div>
+ <h4 style="margin:16px 0 6px">Se cair, quanto vira a carteira?</h4>
+ <table><tr><th>Queda</th><th>Carteira</th><th>Perda no papel</th></tr>
+ ${[30,50,80].map(p=>`<tr><td>−${p}%</td><td><b>${brl(valor*(1-p/100))}</b></td><td class="neg">${brl(valor*p/100)}</td></tr>`).join('')}</table>
+ <p style="color:var(--mut);line-height:1.5">${adaQtd?'':'Informe a quantidade de ADA na aba Carteira para os valores em reais. '}Score educacional: sobe com oscilação, queda e concentração; desce com reserva maior. Não prevê preço.</p>`;
+}
+
+/* --- Relatório mensal --- */
+let relatorioTexto='';
+function gerarRelatorio(){
+ const mes=$('relatorioMes').value||new Date().toISOString().slice(0,7);
+ const r=calcularHistorico(operacoes);
+ const opsMes=r.linhas.filter(o=>(o.data||'').startsWith(mes));
+ const compras=opsMes.filter(o=>o.tipo==='compra'),vendas=opsMes.filter(o=>o.tipo==='venda');
+ const soma=(arr,f)=>arr.reduce((a,o)=>a+f(o),0);
+ const m=r.meses[mes]||{vendasNacional:0,ganhoNacional:0,impostoNacional:0,isento:true,vendasExterior:0,ganhoExterior:0,impostoExterior:0};
+ const hist=lerJSON('ada-historico-carteira',[]).filter(x=>new Date(x.t).toISOString().slice(0,7)===mes);
+ const diario=lerJSON('ada-diario',[]).filter(d=>(d.data||'').startsWith(mes));
+ const adaQtd=(+$('qtdManual').value||0)||carteira.ada||0;
+ const linhas=[
+ 'Relatório mensal ADA — '+mes,
+ 'Gerado em '+new Date().toLocaleString('pt-BR')+' · simulação/organização, não é recomendação de investimento',
+ '',
+ 'Carteira: '+num(adaQtd,6)+' ADA a '+brl(precoAtual())+' = '+brl(adaQtd*precoAtual()),
+ hist.length?'Registros da carteira no mês: '+hist.length+' (primeiro '+brl(hist[0].valor)+', último '+brl(hist[hist.length-1].valor)+')':'Registros da carteira no mês: nenhum',
+ '',
+ 'Operações no mês: '+opsMes.length+' ('+compras.length+' compra(s), '+vendas.length+' venda(s))',
+ 'Total comprado: '+brl(soma(compras,o=>o.total)),
+ 'Total vendido: '+brl(soma(vendas,o=>o.total)),
+ 'Ganho das vendas do mês: '+brl(soma(vendas,o=>o.ganho||0)),
+ 'Taxas do mês: '+brl(soma(opsMes,o=>o.taxa||0)),
+ 'Vendas nacional: '+brl(m.vendasNacional)+' · imposto estimado: '+(m.vendasNacional?(m.isento?'isento (até R$ 35 mil)':brl(m.impostoNacional)):'—'),
+ 'Vendas exterior: '+brl(m.vendasExterior)+' · imposto estimado: '+(m.vendasExterior?brl(m.impostoExterior):'—'),
+ '',
+ 'Reserva: '+brl(+$('reservaAtual').value||0)+' de '+brl(+$('reservaMeta').value||0)+' de meta',
+ 'Alertas ativos: '+alertas.filter(a=>a.ativo&&!a.disparadoEm).length+' · disparados: '+alertas.filter(a=>a.disparadoEm).length,
+ 'Anotações no diário no mês: '+diario.length,
+ ...diario.map(d=>' - '+d.data+' ['+d.tipo+'] '+d.texto),
+ '',
+ 'Lembrete: conferir preço/taxas na fonte oficial; imposto é estimativa para organizar, não substitui GCAP/contador.'
+ ];
+ relatorioTexto=linhas.join('\n');
+ $('relatorioResultado').innerHTML='<pre style="white-space:pre-wrap;font-family:inherit;margin:0">'+relatorioTexto.replace(/</g,'&lt;')+'</pre>';
+ return relatorioTexto;
+}
+function copiarRelatorio(){if(!relatorioTexto)gerarRelatorio();navigator.clipboard&&navigator.clipboard.writeText(relatorioTexto);alert('Relatório copiado.');}
+function baixarRelatorio(){if(!relatorioTexto)gerarRelatorio();baixarArquivo('relatorio-ada-'+($('relatorioMes').value||'mes')+'.txt',relatorioTexto);}
+
+/* --- Calendário --- */
+function proximaDataDia(dia){
+ const hoje=new Date();let d=new Date(hoje.getFullYear(),hoje.getMonth(),dia);
+ if(d<new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()))d=new Date(hoje.getFullYear(),hoje.getMonth()+1,dia);
+ return d;
+}
+function ultimoDiaUtil(ano,mes){let d=new Date(ano,mes+1,0);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);return d;}
+function desenharCalendario(){
+ const el=$('calendarioResultado');if(!el)return;
+ const aporteDia=Math.min(Math.max(+$('calAporteDia').value||10,1),28);
+ const relDia=Math.min(Math.max(+$('calRelatorioDia').value||1,1),28);
+ localStorage.setItem('ada-calendario',JSON.stringify({aporteDia,relDia}));
+ const r=calcularHistorico(operacoes),hoje=new Date();
+ const mesAnterior=new Date(hoje.getFullYear(),hoje.getMonth()-1,1).toISOString().slice(0,7);
+ const m=r.meses[mesAnterior];
+ const darf=m&&m.vendasNacional>35000?ultimoDiaUtil(hoje.getFullYear(),hoje.getMonth()):null;
+ const fmt=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+ const itens=[
+  ['💰 Próximo aporte simulado',fmt(proximaDataDia(aporteDia))+' · '+brl(+$('aporteCarteira').value||0)+' (valor da aba Carteira)'],
+  ['🎯 Guardar na reserva',fmt(proximaDataDia(aporteDia))+' · '+brl(+$('reservaMes').value||0)+'/mês até a meta'],
+  ['📄 Fechar relatório mensal',fmt(proximaDataDia(relDia))],
+  ['🔔 Revisar alertas e risco','toda semana, ao abrir o painel · '+alertas.filter(a=>a.ativo&&!a.disparadoEm).length+' alerta(s) ativo(s)'],
+  ['🧾 DARF (se houver imposto)',darf?'vendas nacional de '+mesAnterior+' acima de R$ 35 mil: pagar até '+fmt(darf)+' (sem feriados na conta)':'sem sinal de DARF pelo mês anterior ('+mesAnterior+') no histórico deste aparelho']
+ ];
+ el.innerHTML=itens.map(i=>`<div class="item"><b>${i[0]}</b><br><small>${i[1]}</small></div>`).join('');
+}
+function baixarCalendario(){
+ const dia=Math.min(Math.max(+$('calAporteDia').value||10,1),28);
+ const d=proximaDataDia(dia),stamp=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Simulador ADA//PT-BR','BEGIN:VEVENT','UID:aporte-ada-'+Date.now()+'@simulador-ada',
+ 'DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(d),'RRULE:FREQ=MONTHLY;BYMONTHDAY='+dia,
+ 'SUMMARY:Revisar aporte e reserva (simulador ADA)','DESCRIPTION:Abrir o simulador ADA: conferir alerta de preco\\, risco\\, reserva e relatorio mensal. Simulacao educacional\\, sem promessa de lucro.',
+ 'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ baixarArquivo('lembrete-aporte-ada.ics',ics,'text/calendar');
+}
+
+/* --- Backup --- */
+const CHAVES_BACKUP=['simulador-ada','ada-endereco-publico','ada-historico-carteira','ada-operacoes','ada-alertas','ada-meta-reserva','ada-calendario','ada-diario'];
+function exportarBackup(){
+ const dados={};CHAVES_BACKUP.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)dados[k]=v;});
+ const backup={app:'simulador-ada-cardano',versao:1,exportadoEm:new Date().toISOString(),dados};
+ baixarArquivo('backup-simulador-ada.json',JSON.stringify(backup,null,2),'application/json');
+ $('statusBackup').textContent='✅ Backup baixado com '+Object.keys(dados).length+' item(ns). Guarde em lugar privado — tem endereço público e operações.';
+}
+async function importarBackup(ev){
+ const arq=ev.target.files[0];if(!arq)return;
+ try{
+  const j=JSON.parse(await arq.text());
+  if(j.app!=='simulador-ada-cardano'||!j.dados)throw new Error('arquivo não é backup deste simulador');
+  let n=0;CHAVES_BACKUP.forEach(k=>{if(typeof j.dados[k]==='string'){localStorage.setItem(k,j.dados[k]);n++;}});
+  $('statusBackup').textContent='✅ Backup restaurado ('+n+' item(ns)). Recarregando…';
+  setTimeout(()=>location.reload(),700);
+ }catch(e){$('statusBackup').textContent='⚠️ Não consegui restaurar: '+e.message;}
+}
+
+/* --- Diário --- */
+let diario=lerJSON('ada-diario',[]);
+function salvarDiario(){localStorage.setItem('ada-diario',JSON.stringify(diario));}
+function adicionarDiario(){
+ const texto=$('diarioTexto').value.trim();
+ if(!texto){alert('Escreva a anotação do diário.');return}
+ diario.unshift({id:Date.now(),data:$('diarioData').value||new Date().toISOString().slice(0,10),
+  tipo:$('diarioTipo').value,texto,preco:precoAtual()});
+ salvarDiario();$('diarioTexto').value='';desenharDiario();
+}
+function desenharDiario(){
+ $('listaDiario').innerHTML=diario.length?diario.slice(0,20).map(d=>
+  `<div class="item"><b>${d.data} · ${d.tipo}</b> <small>ADA ${brl(d.preco||0)}</small><br>${d.texto.replace(/</g,'&lt;')}
+  <div class="btns"><button class="ghost" onclick="apagarDiario(${d.id})">Apagar</button></div></div>`).join('')
+  :'<p style="color:var(--mut)">Diário vazio. Primeira anotação pode ser tua regra: quanto aporta, quando revisa e o que não vai fazer.</p>';
+}
+function apagarDiario(id){diario=diario.filter(d=>d.id!==id);salvarDiario();desenharDiario();}
+function exportarDiario(){
+ baixarArquivo('diario-ada.txt',diario.map(d=>d.data+' ['+d.tipo+'] ADA '+brl(d.preco||0)+'\n'+d.texto).join('\n\n')||'Diário vazio.');
+}
+
+/* --- Ligar ferramentas --- */
+try{
+ const res=lerJSON('ada-meta-reserva',null);
+ if(res){$('reservaMeta').value=res.meta;$('reservaAtual').value=res.atual;$('reservaMes').value=res.mes;$('reservaGasto').value=res.gasto;$('reservaPrazo').value=res.prazo;}
+ const cal=lerJSON('ada-calendario',null);
+ if(cal){$('calAporteDia').value=cal.aporteDia;$('calRelatorioDia').value=cal.relDia;}
+}catch(e){}
+$('relatorioMes').value=new Date().toISOString().slice(0,7);
+$('diarioData').value=new Date().toISOString().slice(0,10);
+['reservaMeta','reservaAtual','reservaMes','reservaGasto','reservaPrazo'].forEach(id=>$(id).addEventListener('input',desenharReserva));
+['calAporteDia','calRelatorioDia'].forEach(id=>$(id).addEventListener('input',desenharCalendario));
+$('compararValor').addEventListener('input',desenharComparar);
+$('arquivoBackup').addEventListener('change',importarBackup);
+desenharOps();desenharAlertas();desenharReserva();desenharComparar();desenharCalendario();desenharRisco();desenharDiario();verificarAlertas(precoAtual(),false);
+if(location.hash){const pg=location.hash.slice(1);if($('page-'+pg))ir(pg);}
+
 function salvar(){const d={};['inicial','mensal','preco','meses','staking','taxa','meta'].forEach(id=>d[id]=$(id).value);
  localStorage.setItem('simulador-ada',JSON.stringify(d));alert('Simulação salva neste aparelho.');}
 function limpar(){localStorage.removeItem('simulador-ada');location.reload();}
@@ -617,6 +965,6 @@ calcular();desenharPreco();
  $('fontePreco').textContent='preço atualizado agora · histórico 30 dias';
  $('graficoHint').textContent='Histórico real de 30 dias (CoinGecko). Toque ou passe o dedo/mouse para ver o valor.';
  if(!localStorage.getItem('simulador-ada')){$('preco').value=ult.toFixed(4);calcular();}
- desenharPreco();desenharRebalanceamento(+$('qtdManual').value||carteira.ada||0);
+ desenharPreco();desenharRebalanceamento(+$('qtdManual').value||carteira.ada||0);verificarAlertas(ult,false);desenharComparar();desenharRisco();
 }catch(e){$('fontePreco').textContent='sem atualização ao vivo agora · referência 19/12/2026';}})();
 </script></body></html>
