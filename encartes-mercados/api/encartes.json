@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T21:22:37.281176+00:00",
+ "atualizado_em": "2026-12-19T23:51:25.767429+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -10,7 +10,7 @@
  ],
  "total_encartes": 43,
  "total_copias_salvas": 43,
- "total_arquivos_salvos": 168,
+ "total_arquivos_salvos": 186,
  "encartes": [
   {
    "tipo": "mercado",
@@ -395,7 +395,10 @@
    "categoria": "moveis",
    "endereco": "Rua Independência, 618 — Centro",
    "link_fonte": "https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/",
-   "fonte": "https://www.lebes.com.br/listas/garanta-seu-presente"
+   "fonte": "https://www.lebes.com.br/listas/garanta-seu-presente",
+   "encarte_id": "lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas",
+   "tipo_copia": "encarte",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -406,7 +409,10 @@
    "categoria": "construcao",
    "endereco": "Av. São Borja, 712",
    "link_fonte": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
-   "fonte": "https://www.facebook.com/lojasqueroquero/posts/pfbid0kNLt26xg4YUVpu5nJNtUyEghCegyPPiCzih1cdLHMfqKd7Trj1ZGmExYKy9uXAqXl"
+   "fonte": "https://www.facebook.com/lojasqueroquero/posts/pfbid0kNLt26xg4YUVpu5nJNtUyEghCegyPPiCzih1cdLHMfqKd7Trj1ZGmExYKy9uXAqXl",
+   "encarte_id": "lojas-quero-quero-folheto-de-natal-grande-feira-de-natal",
+   "tipo_copia": "encarte",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -417,7 +423,10 @@
    "categoria": "moveis",
    "endereco": "Av. Independência, 762 — Centro · Av. Feitoria, 4825",
    "link_fonte": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4",
-   "fonte": "https://www.colombo.com.br/nossas-lojas/rs/sao-leopoldo/loja-58"
+   "fonte": "https://www.colombo.com.br/nossas-lojas/rs/sao-leopoldo/loja-58",
+   "encarte_id": "lojas-colombo-natal-colombo-amigo-secreto",
+   "tipo_copia": "encarte",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -428,7 +437,10 @@
    "categoria": "moveis",
    "endereco": "Loja de São Leopoldo (em frente à Caixa, segundo a loja)",
    "link_fonte": "https://www.facebook.com/reel/2605712276608776/",
-   "fonte": "https://www.facebook.com/reel/2295539694356649/"
+   "fonte": "https://www.facebook.com/reel/2295539694356649/",
+   "encarte_id": "magazine-luiza-achadinhos-da-lu-natal",
+   "tipo_copia": "print",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -439,7 +451,10 @@
    "categoria": "moda",
    "endereco": "Rua Primeiro de Março, 821",
    "link_fonte": "https://www.lojasrenner.com.br/",
-   "fonte": "https://www.lojasrenner.com.br/"
+   "fonte": "https://www.lojasrenner.com.br/",
+   "encarte_id": "lojas-renner-ofertas-de-moda-no-site-oficial",
+   "tipo_copia": "print",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -450,7 +465,10 @@
    "categoria": "construcao",
    "endereco": "Rua Pedro Péres, 481 — Rio Branco",
    "link_fonte": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
-   "fonte": "http://www.tumelero.com.br/"
+   "fonte": "http://www.tumelero.com.br/",
+   "encarte_id": "tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo",
+   "tipo_copia": "print",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -461,7 +479,10 @@
    "categoria": "farmacia",
    "endereco": "Av. João Correa, 532",
    "link_fonte": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml",
-   "fonte": "https://www.panvel.com/panvel/ofertas?currentPage=16"
+   "fonte": "https://www.panvel.com/panvel/ofertas?currentPage=16",
+   "encarte_id": "panvel-farmacias-natal-panvel-ofertas-no-site",
+   "tipo_copia": "print",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -472,7 +493,10 @@
    "categoria": "farmacia",
    "endereco": "Rua Independência, 345 — Centro (e outras na cidade)",
    "link_fonte": "https://www.instagram.com/p/DhD8VijmKls/",
-   "fonte": "https://www.saojoaofarmacias.com.br/"
+   "fonte": "https://www.saojoaofarmacias.com.br/",
+   "encarte_id": "farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site",
+   "tipo_copia": "print",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   },
   {
    "tipo": "loja",
@@ -483,7 +507,10 @@
    "categoria": "farmacia",
    "endereco": "Farmácia de bairro em São Leopoldo",
    "link_fonte": "https://www.instagram.com/reel/DgAMfejEsrB/",
-   "fonte": "https://www.instagram.com/reel/DgLukTmB-Lm/"
+   "fonte": "https://www.instagram.com/reel/DgLukTmB-Lm/",
+   "encarte_id": "agafarma-sao-miguel-promocoes-nas-redes-da-loja",
+   "tipo_copia": "print",
+   "visualizacao": "local neste site (folheador), nunca site externo/agregador"
   }
  ],
  "copias_salvas_neste_site": [
@@ -495,7 +522,10 @@
    "validade": "15 a 31/12/2026 (cupom da campanha)",
    "vigente": true,
    "fonte": "https://www.instagram.com/p/DhD8VijmKls/",
-   "status": "salvo neste site",
+   "status": "print da fonte oficial salvo neste site",
+   "tipo_copia": "print",
+   "rotulo_copia": "print da fonte oficial",
+   "capturado_em": "2026-12-19T23:51:10.780374+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site/arquivo-01-98dcad8a.jpg",
@@ -512,9 +542,31 @@
    "titulo": "Natal Colombo — amigo secreto",
    "validade": "01 a 31/12/2026",
    "vigente": true,
-   "fonte": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4",
-   "status": "não deu para baixar — só o link da fonte",
-   "arquivos_salvos": []
+   "fonte": "https://www.instagram.com/p/DgxPaFQG4FR/",
+   "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:50:59.903203+00:00",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-01-e5849cf8.jpg",
+     "tipo": "jpg",
+     "bytes": 272357,
+     "sha256": "e5849cf801839b902e774491bc76a7d2a3e5495c3bfe4ac798d261092d81fe47"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-02-55d151f9.jpg",
+     "tipo": "jpg",
+     "bytes": 272652,
+     "sha256": "55d151f95defd7919ec73290cd5182b74a8404ac28f2acce6e00567d7d8ced90"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-03-70044b43.jpg",
+     "tipo": "jpg",
+     "bytes": 278078,
+     "sha256": "70044b439986d9015dbdae494467ccf3848b82e59fb9cbb8b66cf03a56d957ac"
+    }
+   ]
   },
   {
    "id": "lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas",
@@ -523,14 +575,95 @@
    "titulo": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
    "validade": "01 a 31/12/2026",
    "vigente": true,
-   "fonte": "https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/",
+   "fonte": "https://www.instagram.com/p/DgZxl6Mm7mi/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:50:43.444427+00:00",
    "arquivos_salvos": [
     {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-01-4f358b36.webp",
-     "tipo": "webp",
-     "bytes": 290470,
-     "sha256": "4f358b369bb6ab46ff4e877b490cbd51c2070711435ada62e8d6e2e9c2cac846"
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-01-77811b1e.jpg",
+     "tipo": "jpg",
+     "bytes": 236403,
+     "sha256": "77811b1e3d3ed85fb1b421acbc7d1c3bd8b51461e2a22fa38abd1253f6e981d2"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-02-7b5f0e10.jpg",
+     "tipo": "jpg",
+     "bytes": 244677,
+     "sha256": "7b5f0e10f565dd9516c2b5b25b847aedc090434f7c73a8aa7d0b94f8b0d147bd"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-03-2f484206.jpg",
+     "tipo": "jpg",
+     "bytes": 232247,
+     "sha256": "2f4842065da60c516857878ad2b01b9b0b9a22a249f6c0fd4582d6d00c3c4fd3"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-04-d4753753.jpg",
+     "tipo": "jpg",
+     "bytes": 176865,
+     "sha256": "d47537538f18b4d7bb6da36f559192b86e80277c8b15a41a853ac523e04b4440"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-05-18f909a0.jpg",
+     "tipo": "jpg",
+     "bytes": 278549,
+     "sha256": "18f909a05aeadbb6e2b03314bb5e6ceb4b6db991291d30710213e157897d8113"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-06-874ff9f3.jpg",
+     "tipo": "jpg",
+     "bytes": 246699,
+     "sha256": "874ff9f350f944996a060992119c249252c6ef3fbd3ef57f59582f7cb7785e56"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-07-e244dacf.jpg",
+     "tipo": "jpg",
+     "bytes": 211279,
+     "sha256": "e244dacfffa5534552a1f5cfa4e6d00f0955e243bf6f55aa13ddf50e4c07f00f"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-08-a344ae88.jpg",
+     "tipo": "jpg",
+     "bytes": 214595,
+     "sha256": "a344ae88b28f8f8316e6a3ff247f4e912fe6077eb0eea554680accf5c9bf1362"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-09-bd9446e0.jpg",
+     "tipo": "jpg",
+     "bytes": 252221,
+     "sha256": "bd9446e0286ae06127e1cb23ecd689487383eb0a44eeb74c1068d41ba1f2ce62"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-10-a0744188.jpg",
+     "tipo": "jpg",
+     "bytes": 268580,
+     "sha256": "a07441887b971542edfafc00af366e99a3012a0e5b392e750efbd38f9a89e755"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-11-f9645c9c.jpg",
+     "tipo": "jpg",
+     "bytes": 231481,
+     "sha256": "f9645c9c37997200ad0740841e3d4570f8bff7f3b9d4e0cbc37f4ee3fbece28e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-12-cc5357e1.jpg",
+     "tipo": "jpg",
+     "bytes": 284644,
+     "sha256": "cc5357e1e6dd3a4394493eed0085a18c9583ea4ff903b52813c7861ec41c29df"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-13-3450d916.jpg",
+     "tipo": "jpg",
+     "bytes": 294702,
+     "sha256": "3450d916b1b7ba849b414d8113429d7cb5f05ddefbac4482edec5018e418cd29"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-14-e059067f.jpg",
+     "tipo": "jpg",
+     "bytes": 264611,
+     "sha256": "e059067fa3540c0323a65788d5cad6da87a7d80e07b576efd56e5f6d9fb1c3df"
     }
    ]
   },
@@ -543,12 +676,21 @@
    "vigente": true,
    "fonte": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:41.900244+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-quero-quero-folheto-de-natal-grande-feira-de-natal/arquivo-01-a798126b.webp",
      "tipo": "webp",
      "bytes": 193564,
      "sha256": "a798126b67f5a456985beedbbaaa3dda962d961cdc560bbe27fc1476c42f7abd"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-quero-quero-folheto-de-natal-grande-feira-de-natal/print-01-6ea4ca67.jpg",
+     "tipo": "jpg",
+     "bytes": 267737,
+     "sha256": "6ea4ca67fbc7f0ae07ed295e3a490f71fe56ddbfd4e4a6b0e681bc901b49e3a2"
     }
    ]
   },
@@ -560,7 +702,10 @@
    "validade": "conferir no site",
    "vigente": true,
    "fonte": "https://www.lojasrenner.com.br/",
-   "status": "salvo neste site",
+   "status": "print da fonte oficial salvo neste site",
+   "tipo_copia": "print",
+   "rotulo_copia": "print da fonte oficial",
+   "capturado_em": "2026-12-19T07:12:50.689747+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-01-7c39eb24.jpg",
@@ -632,7 +777,10 @@
    "validade": "anunciado em dezembro/2026, conferir na loja",
    "vigente": true,
    "fonte": "https://www.facebook.com/reel/2605712276608776/",
-   "status": "salvo neste site",
+   "status": "print da fonte oficial salvo neste site",
+   "tipo_copia": "print",
+   "rotulo_copia": "print da fonte oficial",
+   "capturado_em": "2026-12-19T23:51:03.739041+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/magazine-luiza-achadinhos-da-lu-natal/arquivo-01-e28a6105.jpg",
@@ -649,9 +797,19 @@
    "titulo": "Natal Panvel — ofertas no site",
    "validade": "conferir no site",
    "vigente": true,
-   "fonte": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml",
-   "status": "não deu para baixar — só o link da fonte",
-   "arquivos_salvos": []
+   "fonte": "https://www.facebook.com/permalink.php?story_fbid=pfbid02tWzrfyEnhZUYZvStoHAs8eYkxUQUT4oLfNCf5cF6meRafTQFjTciHgNdTmDfTSX8l&id=100076130182276",
+   "status": "print da fonte oficial salvo neste site",
+   "tipo_copia": "print",
+   "rotulo_copia": "print da fonte oficial",
+   "capturado_em": "2026-12-19T23:51:09.017282+00:00",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/print-01-612094d8.jpg",
+     "tipo": "jpg",
+     "bytes": 353838,
+     "sha256": "612094d86da0ff1c6d9ee8d5ecc5d972f73c41e2527e8ffe39c7001e0ffddc04"
+    }
+   ]
   },
   {
    "id": "tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo",
@@ -661,7 +819,10 @@
    "validade": "até 25/12/2026 · quinzena até 27/12/2026",
    "vigente": true,
    "fonte": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
-   "status": "salvo neste site",
+   "status": "print da fonte oficial salvo neste site",
+   "tipo_copia": "print",
+   "rotulo_copia": "print da fonte oficial",
+   "capturado_em": "2026-12-19T23:51:06.447771+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo/arquivo-01-532475f1.jpg",
@@ -679,7 +840,10 @@
    "validade": "sem encarte vigente confirmado em 19/12/2026",
    "vigente": false,
    "fonte": "https://www.instagram.com/reel/DgAMfejEsrB/",
-   "status": "salvo neste site",
+   "status": "print da fonte oficial salvo neste site",
+   "tipo_copia": "print",
+   "rotulo_copia": "print da fonte oficial",
+   "capturado_em": "2026-12-19T23:51:12.245018+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/agafarma-sao-miguel-promocoes-nas-redes-da-loja/arquivo-01-abdd6277.jpg",
@@ -698,6 +862,9 @@
    "vigente": true,
    "fonte": "https://www.instagram.com/p/DhDKnZ5Fexc/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:48:43.783979+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/capa-223d10cd.jpg",
@@ -764,6 +931,9 @@
    "vigente": true,
    "fonte": "https://e.issuu.com/embed.html?d=macromix_cooperado_ocergs_10_a_19_dez&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:13.877215+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-cooperado-ocergs-10-a-19-12-10-12-2026/capa-ee631852.png",
@@ -782,6 +952,9 @@
    "vigente": true,
    "fonte": "https://e.issuu.com/embed.html?d=vale_a_pena_vir_no_f_ndi_natal_macromix_18_a_19_de&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:16.741065+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a/capa-fef08a78.png",
@@ -800,6 +973,9 @@
    "vigente": true,
    "fonte": "https://e.issuu.com/embed.html?d=ofertas_semanais_macromix_natal_5_ed_17_a_23_dez&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:29.244938+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/capa-060a6140.png",
@@ -860,6 +1036,9 @@
    "vigente": true,
    "fonte": "https://e.issuu.com/embed.html?d=especial_presentes_de_natal_14_a_23_dez&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:25.852339+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/capa-14267c6a.png",
@@ -920,6 +1099,9 @@
    "vigente": true,
    "fonte": "https://e.issuu.com/embed.html?d=cooperado_ver_o_14_a_19_dez&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:20.053761+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/capa-734a7617.png",
@@ -944,6 +1126,9 @@
    "vigente": true,
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:03:22.529507+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/capa-cc35e525.jpg",
@@ -1016,6 +1201,9 @@
    "vigente": true,
    "fonte": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:48:50.735425+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/capa-fccbdcd4.jpg",
@@ -1064,6 +1252,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:00.654484+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/capa-3c38092c.jpg",
@@ -1082,6 +1273,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:04.243427+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/capa-013f4b84.jpg",
@@ -1100,6 +1294,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:48:58.932974+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/capa-d52359de.jpg",
@@ -1118,6 +1315,9 @@
    "vigente": false,
    "fonte": "https://e.issuu.com/embed.html?d=dia_do_feir_o_natal_16_dez&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:33.881161+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/capa-1d10b669.png",
@@ -1142,6 +1342,9 @@
    "vigente": false,
    "fonte": "https://e.issuu.com/embed.html?d=vem_fazer_neg_cio_macromix_21_dez&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:22.490555+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-fazer-negocio-21-12-21-12-2026/capa-73ef1480.jpg",
@@ -1160,6 +1363,9 @@
    "vigente": false,
    "fonte": "https://e.issuu.com/embed.html?d=semanal_natal_4_ed_10_a_16_dez&u=macromix",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T07:12:37.101092+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/capa-4963c0b0.png",
@@ -1220,6 +1426,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgZ36esB1ef/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:05:16.964407+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/capa-a334a1ee.jpg",
@@ -1292,6 +1501,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgqqbRbkUri/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:04:31.627259+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/capa-7691c903.jpg",
@@ -1364,6 +1576,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:03:39.617794+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/capa-e85f02dc.jpg",
@@ -1436,6 +1651,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:05:32.220248+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/capa-80ed4c34.jpg",
@@ -1508,6 +1726,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgoE4DHkdHh/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:04:48.646794+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/capa-b809bc0c.jpg",
@@ -1568,6 +1789,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:03:58.416861+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/capa-90d14fbc.jpg",
@@ -1640,6 +1864,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DggIQJ2BP8P/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:05:02.077502+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/capa-cb60f7ba.jpg",
@@ -1712,6 +1939,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgyUxPTGnPP/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T21:04:13.175552+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/capa-2383d17e.jpg",
@@ -1784,6 +2014,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:02.122062+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/capa-bc6f99dc.jpg",
@@ -1802,6 +2035,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:01.332535+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/capa-79eef1b3.jpg",
@@ -1820,6 +2056,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:05.776127+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/capa-1af3c234.jpg",
@@ -1838,6 +2077,9 @@
    "vigente": false,
    "fonte": "https://www.redeavila.com.br/ofertas",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T15:26:34.673609+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/capa-66e45428.jpg",
@@ -1874,6 +2116,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:03.259337+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/capa-6ef5d23c.jpg",
@@ -1892,6 +2137,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:09.188303+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/capa-6b5807ba.jpg",
@@ -1910,6 +2158,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:48:59.824033+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/capa-e9afe781.jpg",
@@ -1928,6 +2179,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/p/Dg_Lzj3MczQ/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:08.093986+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/capa-aa8bd37c.webp",
@@ -1946,6 +2200,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:04.805543+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/capa-cea381db.jpg",
@@ -1964,6 +2221,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:10.449099+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/capa-9c84ae7d.jpg",
@@ -1982,6 +2242,9 @@
    "vigente": false,
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:49:11.161659+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/capa-00b3e734.jpg",
@@ -2000,6 +2263,9 @@
    "vigente": false,
    "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
    "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-19T23:48:57.680749+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/capa-4c370151.jpg",
