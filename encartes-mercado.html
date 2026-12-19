@@ -141,7 +141,7 @@ function folheador(e){
     <div class="cabeca"><span class="estado ${classe}" style="position:static">${rotulo}</span>
     <h2>${esc(e.titulo)}</h2>
     <div class="meta">${esc(e.nome)} · 🗓️ ${esc(e.validade||'validade não publicada')}
-    ${e.fonte_url?` · <a href="${esc(e.fonte_url)}" target="_blank" rel="noopener">fonte oficial ↗</a>`:''}</div></div>
+    ${e.tipo_copia==='print'?' · 🖨️ print da fonte oficial guardado neste site':' · guardado neste site, sem propaganda'}</div></div>
     ${grande}
     ${total?`<div class="controles">
       <button class="btn-claro" id="pag-anterior" type="button" ${paginaAtual<=1?'disabled':''}>← Anterior</button>
