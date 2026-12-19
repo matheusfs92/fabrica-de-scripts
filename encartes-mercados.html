@@ -611,6 +611,13 @@ const $=s=>document.querySelector(s);
 const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const semAcento=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Os JSONs mudam varias vezes no mesmo dia (ex.: copia manual de encarte a tarde).
+   Cache so por dia prendia o celular na versao da manha e o encarte novo nao aparecia.
+   Por isso: o ?v= da pagina entra no JSON e o navegador revalida (no-cache = confere
+   no servidor; se nao mudou, volta 304 e reaproveita). Imagens seguem em cache normal. */
+const versaoPagina=new URLSearchParams(location.search).get('v')||'';
+const urlJson=u=>u+'?v='+encodeURIComponent(versaoPagina||new Date().toISOString().slice(0,13).replace(/[-T]/g,''));
+const semCache={cache:'no-cache'};
 const ICONES=[[/arroz/,'🍚'],[/feij/,'🫘'],[/banana|maca|laranja|fruta/,'🍌'],[/batata|alface|brocolis|tomate|cebola|verdura|legume/,'🥦'],
 [/frango|coxa|sobrecoxa|ave/,'🍗'],[/carne|boi|bovina|porco|suin/,'🥩'],[/leite|queijo|iogurte|manteiga/,'🥛'],[/cafe/,'☕'],[/acucar/,'🍬'],
 [/oleo|azeite/,'🫒'],[/farinha|macarrao|massa/,'🍝'],[/pao|bolo/,'🍞'],[/ovo/,'🥚'],[/papel higienico/,'🧻'],[/sabonete|shampoo|desodorante|absorvente|fralda|creme dental|escova/,'🧴'],
@@ -699,8 +706,8 @@ function estadoSalvo(e){
 async function carregar(){
   try{
     const [dados,conferidos]=await Promise.all([
-      fetch('encartes-mercados/dados.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()}),
-      fetch('encartes-mercados/precos-conferidos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.json()).catch(()=>({produtos:[]}))]);
+      fetch(urlJson('encartes-mercados/dados.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()}),
+      fetch(urlJson('encartes-mercados/precos-conferidos.json'),semCache).then(r=>r.json()).catch(()=>({produtos:[]}))]);
     produtos=[...(dados.produtos||[]),...(conferidos.produtos||[])];
     const limiteSemana=new Date();limiteSemana.setHours(0,0,0,0);limiteSemana.setDate(limiteSemana.getDate()-14);
     const encartes=[...(dados.encartes||[])].filter(e=>{
@@ -740,7 +747,7 @@ const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.len
 /* pagina separada de cada mercado/loja para folhear os encartes dele */
 const linkFolhear=(nome,encarte,pagina,tipo)=>'encartes-mercado.html?'+new URLSearchParams(
   Object.assign(tipo==='loja'?{tipo:'loja'}:{},{mercado:nome},
-    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219folhear'})).toString();
+    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219maxireal2'})).toString();
 function renderMercados(){
   const grade=document.querySelector('#grade-mercados'); if(!grade)return;
   const lista=arquivosSalvos.encartes.filter(e=>e.tipo==='mercado');
@@ -780,7 +787,7 @@ function renderSalvos(tipo){
   if(nota)nota.textContent='🤖⚙️ Um script baixa os encartes todo dia (GitHub Actions, sem depender da Muse), confere cada arquivo e guarda aqui. Fonte original de cada um fica registrada no índice arquivos.json.';
 }
 async function carregarSalvos(tipo){
-  try{arquivosSalvos=await fetch('encartes-mercados/arquivos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  try{arquivosSalvos=await fetch(urlJson('encartes-mercados/arquivos.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){arquivosSalvos={encartes:[]}}
   renderSalvos(tipo);
   if(tipo==='mercado')renderMercados();
@@ -962,7 +969,7 @@ function renderHistorico(){
 $('#seletor-hist').addEventListener('change',e=>{
   const series=seriesHistorico();if(series[e.target.value])desenharGrafico(series[e.target.value])});
 async function carregarHistorico(){
-  try{historico=await fetch('encartes-mercados/historico.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  try{historico=await fetch(urlJson('encartes-mercados/historico.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){historico={precos:[],encartes:[]}}
   renderHistorico();
 }
@@ -1155,8 +1162,8 @@ const pct=v=>(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:1,maxi
 const dataBR=d=>{const[a,m,dd]=String(d).split('-');return dd?dd+'/'+m+'/'+a:d};
 try{
  const [conf,hist]=await Promise.all([
-  fetch('encartes-mercados/precos-conferidos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.json()).catch(()=>({produtos:[]})),
-  fetch('encartes-mercados/historico.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>r.json()).catch(()=>({precos:[]}))]);
+  fetch(urlJson('encartes-mercados/precos-conferidos.json'),semCache).then(r=>r.json()).catch(()=>({produtos:[]})),
+  fetch(urlJson('encartes-mercados/historico.json'),semCache).then(r=>r.json()).catch(()=>({precos:[]}))]);
  /* carrinho: último preço de cada produto+mercado coletado nos
     últimos 45 dias — preço de 2024/encarte velho NÃO entra */
  const limite=new Date();limite.setDate(limite.getDate()-45);
@@ -1233,7 +1240,7 @@ try{
     if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
     var d=parseData(p.validade);return !!(d&&d<hoje());
   }
-  function buscar(u){return fetch(u+'?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+  function buscar(u){return fetch(urlJson(u),semCache).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
   function carregar(){
     if(indice)return Promise.resolve(indice);
     if(carregando)return carregando;
