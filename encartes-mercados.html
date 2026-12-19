@@ -341,7 +341,7 @@ html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
 </section>
 
 <section id="encartes" data-pagina="encartes">
-<div class="cab"><div><h2>📄 Encartes da semana</h2><p>Macromix Atacado — lojas Centro, Padre Reus e Scharlau. Toca para folhear completo.</p></div>
+<div class="cab"><div><h2>📄 Encartes da semana</h2><p>Macromix Atacado (Centro, Padre Reus e Scharlau), Rede Ávila e Supermercado Nunes (Campina). Toca para folhear completo; encarte vencido fica marcado e guardado como referência.</p></div>
 <a class="ver" href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Site oficial ↗</a></div>
 <div class="trilho" id="trilho-encartes"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
 </section>
@@ -457,11 +457,12 @@ html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
 <section id="fontes" data-pagina="encartes">
 <div class="cab"><div><h2>🏪 Mercados acompanhados</h2><p>Links oficiais para conferir a oferta antes de sair de casa.</p></div></div>
 <div class="fontes" id="grade-fontes"></div>
+<div id="avisos-coleta" style="margin-top:14px"></div>
 </section>
 
 <section data-pagina="encartes">
 <div class="aviso"><b>⚠️ Antes de ir:</b> preço de loja online pode ser diferente do preço na loja física, e oferta de encarte vale enquanto durar o estoque. Confere a validade no encarte e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
-<p class="nota" style="margin-top:14px">Esta página se atualiza sozinha: um script busca os encartes no site oficial do Macromix e os preços publicados, e grava os dados que a página lê. Os encartes ficam salvos neste site (seção 💾), página a página, para abrir aqui e olhar no futuro. Preço que está só dentro da imagem do encarte não vira número automático — e preço só entra na tabela com fonte publicada ou conferida.</p>
+<p class="nota" style="margin-top:14px">Esta página se atualiza sozinha: um script olha todo dia os sites oficiais (Macromix, Rede Ávila, Rissul e a página do Supermercado Nunes) e os preços publicados, e grava os dados que a página lê. Os encartes ficam salvos neste site (seção 💾), página a página, para abrir aqui e olhar no futuro. Preço que está só dentro da imagem do encarte não vira número automático — e preço só entra na tabela com fonte publicada ou conferida.</p>
 </section>
 <!--PN-INICIO-->
 <section id="metodologia" data-pagina="historico">
@@ -574,7 +575,10 @@ function renderPrecos(){
 }
 function estadoEncarte(e){
   /* "começa depois" vem ANTES de vencido: encarte futuro não é vencido
-     nem vigente (não entra no contador de vigentes). */
+     nem vigente (não entra no contador de vigentes). Encarte em imagem
+     sem validade publicada (ex.: Rede Ávila/Nunes) é "conferir", nunca
+     vigente por chute. */
+  if(e.estado==='conferir')return['amanha','validade: conferir'];
   const hoje=new Date();hoje.setHours(0,0,0,0);
   const [d,m,a]=(e.inicio||'').split('/').map(Number);
   if(a&&new Date(a,m-1,d)>hoje)return['amanha','começa '+e.inicio.slice(0,5)];
@@ -608,12 +612,14 @@ async function carregar(){
        <div class="capa">${(capaLocal||e.capa)?`<img src="${esc(capaLocal?capaLocal.arquivo:e.capa)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy">`:''}
        <span class="estado ${classe}">${rotulo}</span></div>
        <div class="corpo"><h3>${esc(e.titulo)}</h3>
-       <div class="validade">${esc(e.mercado)}<br>🗓️ ${esc(e.inicio)} a ${esc(e.fim)}</div>
+       <div class="validade">${esc(e.mercado)}<br>🗓️ ${e.inicio?esc(e.inicio)+' a '+esc(e.fim):'validade não publicada — conferir na loja'}</div>
        <span class="folhear">${salvo?`💾 Abrir salvo neste site (${salvo.arquivos.length} pág.) →`:'Folhear encarte →'}</span></div></a>`}).join('')
       ||'<div class="vazio">Nenhum encarte coletado ainda.</div>';
     $('#grade-fontes').innerHTML=(dados.outras_fontes||[]).map(f=>`
       <a class="fonte-card" href="${esc(f.url)}" target="_blank" rel="noopener">
       <span class="icone">🏪</span><b>${esc(f.mercado)}</b><small>Ver ofertas oficiais ↗</small></a>`).join('');
+    const av=document.querySelector('#avisos-coleta');
+    if(av)av.innerHTML=(dados.avisos||[]).map(a=>`<p class="nota" style="margin:8px 0">🤖 ${esc(a)}</p>`).join('');
   }catch(e){
     $('#trilho-encartes').innerHTML='<div class="vazio">Não consegui carregar os encartes agora. Tenta de novo em instantes.</div>';
     $('#trilho-destaques').innerHTML='<div class="vazio">Não consegui carregar os preços agora.</div>';
