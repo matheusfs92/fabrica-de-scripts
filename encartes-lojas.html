@@ -445,6 +445,15 @@ const dinheiro=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let arquivosSalvos={encartes:[]};
 const salvoPorTitulo=t=>arquivosSalvos.encartes.find(e=>e.titulo===t&&e.arquivos.length);
 const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.length);
+/* rótulo do encarte salvo: futuro é "começa DD/MM", nunca "já passou".
+   Só infere a data quando a validade está no formato dd/mm/aaaa a dd/mm/aaaa
+   (validade de loja em texto livre não é adivinhada). */
+function estadoSalvo(e){
+  const m=String(e.validade||'').match(/^(\d{2})\/(\d{2})\/(\d{4}) a /);
+  if(m){const hoje=new Date();hoje.setHours(0,0,0,0);
+    if(new Date(+m[3],+m[2]-1,+m[1])>hoje)return'· começa '+m[1]+'/'+m[2]+' (guardado)';}
+  return e.vigente?'· ✅ vigente':'· já passou (guardado)';
+}
 function renderSalvos(tipo){
   const lista=arquivosSalvos.encartes.filter(e=>e.tipo===tipo);
   const grade=document.querySelector('#grade-salvos'); if(!grade)return;
@@ -454,7 +463,7 @@ function renderSalvos(tipo){
     return `<article class="salvo">
      ${capa?`<a href="${esc(capa.arquivo)}" target="_blank" rel="noopener"><img src="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
-     <div class="meta">🗓️ ${esc(e.validade)} ${e.vigente?'· ✅ vigente':'· já passou (guardado)'}
+     <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
      <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
      ${e.arquivos[0]?`<br>🔒 sha256 ${esc(e.arquivos[0].sha256.slice(0,12))}…`:''}</div>
      ${e.arquivos.length?`<div class="acoes"><a href="${esc(e.arquivos[0].arquivo)}" target="_blank" rel="noopener">Abrir aqui →</a>
@@ -640,7 +649,13 @@ async function montarIndiceConsulta(){
     (l.produtos||[]).forEach(p=>itens.push({tipo:'lojas',icone:l.icone,titulo:p.nome,detalhe:l.nome+' · '+(p.obs||l.validade),preco:p.preco,de:p.de,link:p.fonte||l.link}));
     itens.push({tipo:'encartes',icone:l.icone,titulo:l.encarte,detalhe:l.nome+' · '+l.local+' · '+l.validade,link:l.link});
   });
-  (dados?.encartes||[]).forEach(e=>itens.push({tipo:'encartes',icone:'📄',titulo:e.titulo,detalhe:e.mercado+' · '+e.inicio+' a '+e.fim+(e.vigente?' · vigente':' · vencido'),link:e.link}));
+  /* futuro não é vencido nem vigente: rotula "começa DD/MM" */
+  const rotuloEncarte=e=>{
+    const hoje=new Date();hoje.setHours(0,0,0,0);
+    const [d,m,a]=(e.inicio||'').split('/').map(Number);
+    if(a&&new Date(a,m-1,d)>hoje)return' · começa '+e.inicio.slice(0,5);
+    return e.vigente?' · vigente':' · vencido';};
+  (dados?.encartes||[]).forEach(e=>itens.push({tipo:'encartes',icone:'📄',titulo:e.titulo,detalhe:e.mercado+' · '+e.inicio+' a '+e.fim+rotuloEncarte(e),link:e.link}));
   (histMercados?.precos||[]).forEach(p=>itens.push({tipo:'historico',icone:'📈',titulo:p.produto,detalhe:p.mercado+' · guardado em '+dataLonga(p.data),preco:p.preco,link:p.fonte}));
   (historicoLojas.produtos||[]).forEach(p=>itens.push({tipo:'historico',icone:iconeCategoria(p.categoria),titulo:p.produto,detalhe:p.loja+' · guardado em '+dataLonga(p.data),preco:p.preco,de:p.preco_anterior,link:p.fonte}));
   (historicoLojas.encartes||[]).forEach(e=>itens.push({tipo:'historico',icone:'🗂️',titulo:e.encarte,detalhe:e.loja+' · '+e.validade+' · visto em '+dataLonga(e.primeira_vez_visto),link:e.link}));
