@@ -199,3 +199,16 @@ café a R$ 21,99, 601 áudios, 164 comandos…). Sem JavaScript, todas as
 telas aparecem uma embaixo da outra; na montagem bloco a bloco, todas
 ficam visíveis para acompanhar. A nota de qualidade cobra telas,
 busca com resultado, cards completos e 6 destaques.
+
+### Exemplos do YouTube (19/12/2026, pedido do Matheus)
+
+Seção **▶️ Exemplos do YouTube** ao lado dos exemplos dos meus sites e
+da pesquisa no GitHub: **Meu canal no YouTube** (canal Matheus F, com
+o vídeo das 71 empresas tocando dentro da página), **Canal de aulas**
+e **Vídeo de produto da loja**. Cada um monta na frente, bloco a
+bloco, no aplicativo de telas separadas — vídeo 16:9 tocando na tela
+de Destaques, lista de vídeos com busca ("Procurar um vídeo"),
+indicadores e cards com selo. Para usar o vídeo dele, é só trocar o
+link no bloco de vídeo. Também tem **pesquisa no YouTube** (abre os
+resultados em outra aba, sem conta e sem baixar nada) para tirar
+ideia de site profissional, loja e portfólio.
