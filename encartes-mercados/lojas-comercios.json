@@ -1,1 +1,341 @@
-{"atualizado_em":"2026-12-19","como_e_feito":"Busca da IA confere loja, encarte e validade em fonte real; o script coletor.py confere se os links continuam vivos. Sem fonte, a loja não entra. Encarte de rede pode variar por loja: confirma na loja de São Leopoldo antes de ir.","lojas":[{"categoria":"moveis","encarte":"Natalzão Lebes — catálogo de dezembro (16 páginas)","fonte_oficial":"https://www.lebes.com.br/listas/garanta-seu-presente","icone":"🛋️","link":"https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/","local":"Rua Independência, 618 — Centro","nome":"Lojas Lebes","obs":"Loja local anunciou horário especial de Natal em 17/12. Folheto da rede; preço pode variar na loja.","validade":"01 a 31/12/2026","vigente":true},{"categoria":"construcao","encarte":"Folheto de Natal + Grande Feira de Natal","fonte_oficial":"https://www.facebook.com/lojasqueroquero/posts/pfbid0kNLt26xg4YUVpu5nJNtUyEghCegyPPiCzih1cdLHMfqKd7Trj1ZGmExYKy9uXAqXl","icone":"🔨","link":"https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/","local":"Av. São Borja, 712","nome":"Lojas Quero-Quero","obs":"Móveis, eletro e material de construção. Feira anunciada pela própria loja de São Leopoldo.","validade":"folheto 01 a 31/12/2026 · feira prorrogada até 19/12/2026","vigente":true},{"categoria":"moveis","encarte":"Natal Colombo — amigo secreto","fonte_oficial":"https://www.colombo.com.br/nossas-lojas/rs/sao-leopoldo/loja-58","icone":"📺","link":"https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4","local":"Av. Independência, 762 — Centro · Av. Feitoria, 4825","nome":"Lojas Colombo","obs":"Duas lojas na cidade confirmadas no site oficial. Encarte da rede.","validade":"01 a 31/12/2026","vigente":true},{"categoria":"moveis","encarte":"Achadinhos da Lu — Natal","fonte_oficial":"https://www.facebook.com/reel/2295539694356649/","icone":"🛍️","link":"https://www.facebook.com/reel/2605712276608776/","local":"Loja de São Leopoldo (em frente à Caixa, segundo a loja)","nome":"Magazine Luiza","obs":"Ofertas anunciadas pela loja local nas redes; sem folheto em PDF encontrado.","validade":"anunciado em dezembro/2026, conferir na loja","vigente":true},{"categoria":"moda","encarte":"Ofertas de moda no site oficial","fonte_oficial":"https://www.lojasrenner.com.br/","icone":"👕","link":"https://www.lojasrenner.com.br/","local":"Rua Primeiro de Março, 821","nome":"Lojas Renner","obs":"Sem encarte impresso: promoção é no site/app e na loja.","validade":"conferir no site","vigente":true},{"categoria":"construcao","encarte":"Temporada de Fim de Ano + Quinzena Renova Tudo","fonte_oficial":"http://www.tumelero.com.br/","icone":"🧱","link":"https://www.instagram.com/reel/Dg-FmZKMJrs/","local":"Rua Pedro Péres, 481 — Rio Branco","nome":"Tumelero","obs":"Material de construção, ferramentas, tintas e jardim. Campanha da rede.","validade":"até 25/12/2026 · quinzena até 27/12/2026","vigente":true},{"categoria":"farmacia","encarte":"Natal Panvel — ofertas no site","fonte_oficial":"https://www.panvel.com/panvel/ofertas?currentPage=16","icone":"💊","link":"https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml","local":"Av. João Correa, 532","nome":"Panvel Farmácias","obs":"Higiene, beleza e saúde. Preço do site pode diferir da loja.","validade":"conferir no site","vigente":true},{"categoria":"farmacia","encarte":"Natal de Ofertas + ofertas exclusivas site/app","fonte_oficial":"https://www.saojoaofarmacias.com.br/","icone":"🩺","link":"https://www.instagram.com/p/DhD8VijmKls/","local":"Rua Independência, 345 — Centro (e outras na cidade)","nome":"Farmácias São João","obs":"Carrossel de ofertas 14 a 20/12 também publicado pela rede.","validade":"15 a 31/12/2026 (cupom da campanha)","vigente":true},{"categoria":"farmacia","encarte":"Promoções nas redes da loja","fonte_oficial":"https://www.instagram.com/reel/DgLukTmB-Lm/","icone":"🌿","link":"https://www.instagram.com/reel/DgAMfejEsrB/","local":"Farmácia de bairro em São Leopoldo","nome":"Agafarma São Miguel","obs":"Última oferta encontrada foi de novembro — fica como referência, não como oferta atual.","validade":"sem encarte vigente confirmado em 19/12/2026","vigente":false}]}
+{
+ "atualizado_em": "2026-12-19",
+ "como_e_feito": "Busca da IA confere loja, encarte, validade, produtos e preços em fonte real; o script coletor.py confere se os links continuam vivos. Sem fonte, a loja ou o preço não entra. Preço é o publicado na fonte na data da conferência e pode variar na loja de São Leopoldo: confirma antes de ir.",
+ "lojas": [
+  {
+   "categoria": "moveis",
+   "encarte": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
+   "fonte_oficial": "https://www.lebes.com.br/listas/garanta-seu-presente",
+   "icone": "🛋️",
+   "link": "https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/",
+   "local": "Rua Independência, 618 — Centro",
+   "nome": "Lojas Lebes",
+   "obs": "Loja local anunciou horário especial de Natal em 17/12. Folheto da rede; preço pode variar na loja.",
+   "validade": "01 a 31/12/2026",
+   "vigente": true,
+   "capa": [
+    "#0b6b3a",
+    "#d93a2b",
+    "🎄 Natalzão Lebes"
+   ],
+   "produtos": [
+    {
+     "nome": "Chinelos Havaianas",
+     "preco": 34.9,
+     "obs": "a partir de · 01 a 31/12",
+     "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/"
+    },
+    {
+     "nome": "Conjunto 6 pratos rasos 29cm",
+     "preco": 149.9,
+     "de": 239.9,
+     "obs": "à vista ou 6x R$ 24,98",
+     "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/"
+    },
+    {
+     "nome": "Jogo americano redondo 4 peças 38cm",
+     "preco": 29.9,
+     "obs": "à vista ou 6x R$ 4,98",
+     "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/"
+    },
+    {
+     "nome": "Freezer Consul 528L 2 portas",
+     "preco": 3599.9,
+     "obs": "à vista · 01 a 31/12",
+     "fonte": "https://www.threads.com/@renatodokarate/post/DgnnsOfnD5E"
+    },
+    {
+     "nome": "Conjunto lingerie (sutiã + calcinha)",
+     "preco": 79.8,
+     "obs": "sutiã R$ 59,90 + calcinha R$ 19,90 · 01 a 31/12",
+     "fonte": "https://www.instagram.com/p/Dg-EP11gIs9/"
+    }
+   ]
+  },
+  {
+   "categoria": "construcao",
+   "encarte": "Folheto de Natal + Grande Feira de Natal",
+   "fonte_oficial": "https://www.facebook.com/lojasqueroquero/posts/pfbid0kNLt26xg4YUVpu5nJNtUyEghCegyPPiCzih1cdLHMfqKd7Trj1ZGmExYKy9uXAqXl",
+   "icone": "🔨",
+   "link": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
+   "local": "Av. São Borja, 712",
+   "nome": "Lojas Quero-Quero",
+   "obs": "Móveis, eletro e material de construção. Feira anunciada pela própria loja de São Leopoldo.",
+   "validade": "folheto 01 a 31/12/2026 · feira prorrogada até 19/12/2026",
+   "vigente": true,
+   "capa": [
+    "#0b5d3b",
+    "#ffc928",
+    "🎄 Super Natal Quero-Quero"
+   ],
+   "produtos": [
+    {
+     "nome": "Vaso sanitário Acqua Idea All",
+     "preco": 699.0,
+     "obs": "Black no Natal · conferir validade na loja",
+     "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+    },
+    {
+     "nome": "Martelete perfurador Makita",
+     "preco": 799.0,
+     "obs": "Black no Natal · conferir validade na loja",
+     "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+    },
+    {
+     "nome": "Roçadeira Mestra 43cc",
+     "preco": 599.0,
+     "obs": "Black no Natal · conferir validade na loja",
+     "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+    },
+    {
+     "nome": "Tinta emborrachada Coral Mactra",
+     "preco": 299.0,
+     "obs": "Black no Natal · conferir validade na loja",
+     "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+    }
+   ],
+   "promocao": "Toda a loja em até 12x sem acréscimo no cartão Quero-Quero (Super Natal)."
+  },
+  {
+   "categoria": "moveis",
+   "encarte": "Natal Colombo — amigo secreto",
+   "fonte_oficial": "https://www.colombo.com.br/nossas-lojas/rs/sao-leopoldo/loja-58",
+   "icone": "📺",
+   "link": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4",
+   "local": "Av. Independência, 762 — Centro · Av. Feitoria, 4825",
+   "nome": "Lojas Colombo",
+   "obs": "Duas lojas na cidade confirmadas no site oficial. Encarte da rede.",
+   "validade": "01 a 31/12/2026",
+   "vigente": true,
+   "capa": [
+    "#8f1d1d",
+    "#d4a017",
+    "🎄 Natal Colombo"
+   ],
+   "produtos": [
+    {
+     "nome": "Geladeira Electrolux 380L Frost Free Inverter",
+     "preco": 2599.0,
+     "de": 3399.0,
+     "obs": "à vista · 15 a 20/12",
+     "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl"
+    },
+    {
+     "nome": "Micro-ondas Brastemp 23L",
+     "preco": 499.0,
+     "de": 709.0,
+     "obs": "à vista · 15 a 20/12",
+     "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl"
+    },
+    {
+     "nome": "Batedeira Mondial",
+     "preco": 119.9,
+     "obs": "amigo secreto · 01 a 31/12",
+     "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+    },
+    {
+     "nome": "Grill sanduicheira Agratto",
+     "preco": 69.9,
+     "obs": "amigo secreto · 01 a 31/12",
+     "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+    },
+    {
+     "nome": "Liquidificador Cadence Liqui",
+     "preco": 129.9,
+     "obs": "amigo secreto · 01 a 31/12",
+     "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+    },
+    {
+     "nome": "Faqueiro Tramontina 24 peças",
+     "preco": 79.9,
+     "obs": "amigo secreto · 01 a 31/12",
+     "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+    }
+   ],
+   "promocao": "Móveis em até 20x sem juros e Carnê Fácil em até 24x sem entrada (Natal Colombo)."
+  },
+  {
+   "categoria": "moveis",
+   "encarte": "Achadinhos da Lu — Natal",
+   "fonte_oficial": "https://www.facebook.com/reel/2295539694356649/",
+   "icone": "🛍️",
+   "link": "https://www.facebook.com/reel/2605712276608776/",
+   "local": "Loja de São Leopoldo (em frente à Caixa, segundo a loja)",
+   "nome": "Magazine Luiza",
+   "obs": "Ofertas anunciadas pela loja local nas redes; sem folheto em PDF encontrado.",
+   "validade": "anunciado em dezembro/2026, conferir na loja",
+   "vigente": true,
+   "capa": [
+    "#0b4f9e",
+    "#39b6ff",
+    "🛍️ Achadinhos da Lu"
+   ],
+   "produtos": []
+  },
+  {
+   "categoria": "moda",
+   "encarte": "Ofertas de moda no site oficial",
+   "fonte_oficial": "https://www.lojasrenner.com.br/",
+   "icone": "👕",
+   "link": "https://www.lojasrenner.com.br/",
+   "local": "Rua Primeiro de Março, 821",
+   "nome": "Lojas Renner",
+   "obs": "Sem encarte impresso: promoção é no site/app e na loja.",
+   "validade": "conferir no site",
+   "vigente": true,
+   "capa": [
+    "#7a1020",
+    "#e63950",
+    "👕 Ofertas Renner"
+   ],
+   "produtos": []
+  },
+  {
+   "categoria": "construcao",
+   "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
+   "fonte_oficial": "http://www.tumelero.com.br/",
+   "icone": "🧱",
+   "link": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
+   "local": "Rua Pedro Péres, 481 — Rio Branco",
+   "nome": "Tumelero",
+   "obs": "Material de construção, ferramentas, tintas e jardim. Campanha da rede.",
+   "validade": "até 25/12/2026 · quinzena até 27/12/2026",
+   "vigente": true,
+   "capa": [
+    "#0b4f9e",
+    "#f2762e",
+    "🧱 Temporada de Fim de Ano"
+   ],
+   "produtos": [
+    {
+     "nome": "Tinta Ducryl Rende Mais branco fosco 18L",
+     "preco": 349.9,
+     "obs": "até 25/12",
+     "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/"
+    },
+    {
+     "nome": "Conjunto para banheiro Pop Madri 60cm",
+     "preco": 379.9,
+     "obs": "até 25/12",
+     "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/"
+    },
+    {
+     "nome": "Aparador de grama Tekna TT1800 1800W",
+     "preco": 199.9,
+     "obs": "até 25/12",
+     "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/"
+    },
+    {
+     "nome": "Espreguiçadeira Tramontina reclinável",
+     "preco": 469.9,
+     "obs": "até 25/12",
+     "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/"
+    },
+    {
+     "nome": "Ventilador de mesa Ventisol 30cm",
+     "preco": 109.9,
+     "obs": "até 25/12",
+     "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/"
+    },
+    {
+     "nome": "Cadeira de praia Mor",
+     "preco": 69.9,
+     "obs": "até 25/12",
+     "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/"
+    }
+   ],
+   "promocao": "Até 10x sem juros no cartão Tumelero (Temporada de Fim de Ano, até 25/12)."
+  },
+  {
+   "categoria": "farmacia",
+   "encarte": "Natal Panvel — ofertas no site",
+   "fonte_oficial": "https://www.panvel.com/panvel/ofertas?currentPage=16",
+   "icone": "💊",
+   "link": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml",
+   "local": "Av. João Correa, 532",
+   "nome": "Panvel Farmácias",
+   "obs": "Higiene, beleza e saúde. Preço do site pode diferir da loja.",
+   "validade": "conferir no site",
+   "vigente": true,
+   "capa": [
+    "#8f1d1d",
+    "#0b6b3a",
+    "🎁 Natal Panvel"
+   ],
+   "produtos": [
+    {
+     "nome": "Kits presenteáveis Panvel (beleza, casa e higiene)",
+     "preco": 19.99,
+     "obs": "a partir de · site, app e loja",
+     "fonte": "https://www.doisamaisfarma.com.br/noticias/panvel-une-carinho-e-rotina-com-opcoes-exclusivas-de-presenteaveis-para-o-natal/"
+    }
+   ]
+  },
+  {
+   "categoria": "farmacia",
+   "encarte": "Natal de Ofertas + ofertas exclusivas site/app",
+   "fonte_oficial": "https://www.saojoaofarmacias.com.br/",
+   "icone": "🩺",
+   "link": "https://www.instagram.com/p/DhD8VijmKls/",
+   "local": "Rua Independência, 345 — Centro (e outras na cidade)",
+   "nome": "Farmácias São João",
+   "obs": "Carrossel de ofertas 14 a 20/12 também publicado pela rede.",
+   "validade": "15 a 31/12/2026 (cupom da campanha)",
+   "vigente": true,
+   "capa": [
+    "#0b5d3b",
+    "#d4a017",
+    "🎄 Natal de Ofertas"
+   ],
+   "produtos": [
+    {
+     "nome": "Kit Eudora H colônia 100ml + balm pós-barba",
+     "preco": 79.99,
+     "de": 159.99,
+     "obs": "site/app · Natal de Ofertas",
+     "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+    },
+    {
+     "nome": "Panettone Nestlé Sensação 450g",
+     "preco": 27.99,
+     "de": 44.9,
+     "obs": "site/app",
+     "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+    },
+    {
+     "nome": "Garrafa Stanley Quick Flip Polar 710ml",
+     "preco": 149.9,
+     "de": 269.0,
+     "obs": "site/app",
+     "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+    },
+    {
+     "nome": "Gloss Franciny Ehlke Chocochilli",
+     "preco": 22.9,
+     "de": 43.9,
+     "obs": "site/app",
+     "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+    }
+   ],
+   "promocao": "Cupom PRESENTE no site/app: R$ 12 off acima de R$ 129,90 · R$ 24 off acima de R$ 199,90 · R$ 36 off acima de R$ 269,90 (15 a 31/12)."
+  },
+  {
+   "categoria": "farmacia",
+   "encarte": "Promoções nas redes da loja",
+   "fonte_oficial": "https://www.instagram.com/reel/DgLukTmB-Lm/",
+   "icone": "🌿",
+   "link": "https://www.instagram.com/reel/DgAMfejEsrB/",
+   "local": "Farmácia de bairro em São Leopoldo",
+   "nome": "Agafarma São Miguel",
+   "obs": "Última oferta encontrada foi de novembro — fica como referência, não como oferta atual.",
+   "validade": "sem encarte vigente confirmado em 19/12/2026",
+   "vigente": false,
+   "capa": [
+    "#5c6b62",
+    "#9db3a4",
+    "🌿 Agafarma São Miguel"
+   ],
+   "produtos": []
+  }
+ ]
+}
