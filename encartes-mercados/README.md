@@ -203,3 +203,17 @@ nunca finge que copiou.
   apertar Buscar/Enter abre a comparação filtrada. Busca aceita
   várias palavras e procura em produto, mercado, encarte e
   categoria, sem acento.
+
+## Facebook automático + compartilhar (19/12/2026)
+
+- `encartes-facebook.json`: posts públicos/share de encarte do
+  Facebook (Rede Ávila Horti e Sexta da Carne, São Jorge Fecha
+  Mês). O coletor lê o post todo dia, pega a imagem principal em
+  tamanho cheio (og:image sem o corte p600), copia para dentro
+  do site com sha256 e dedupe — igual ao Instagram. Foto de
+  perfil nunca entra; bloqueio fica marcado e tenta de novo.
+  Supermercado Nunes continua vigiado na página pública: quando
+  houver post de encarte aberto, entra na lista do JSON.
+- A página tem botão **Compartilhar no Facebook** no topo, que
+  monta o link de compartilhamento sozinho com o endereço
+  atual da página.
