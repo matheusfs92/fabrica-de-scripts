@@ -150,7 +150,7 @@ canvas{height:auto;aspect-ratio:1100/340}
 
 <div class="card ganhosPrincipal" id="ganhos-estrategia-principal">
 <h3>💰 Todos os ganhos possíveis seguindo esta estratégia</h3>
-<p class="hint">Sem colocar dinheiro novo: tirar <b>10% da posição a cada alta de 2%</b> e guardar em reais. Abaixo está o caminho completo, retirada por retirada, com o lucro de cada uma, o lucro já travado, o lucro que continua na ADA, a reserva, as taxas e a comparação com não tirar nada.</p>
+<p class="hint">Sem colocar dinheiro novo: a cada alta de 2%, tirar <b>10% do ganho dessa alta</b> (não 10% da posição) e guardar em reais. Exemplo: 1.000 ADA a R$ 0,75 sobem 2% = ganho de R$ 15; tira só R$ 1,50. Abaixo está o caminho completo, retirada por retirada, com o lucro de cada uma, o lucro já travado, o lucro que continua na ADA, a reserva, as taxas e a comparação com não tirar nada.</p>
 <div id="ganhosPrincipal" aria-live="polite"><p style="color:var(--mut)">Calculando com o saldo e o preço atuais…</p></div>
 <div class="btns"><button type="button" onclick="ir('carteira')">🍕 Ver a pizza e mexer ciclo a ciclo</button><button type="button" class="sec" onclick="baixarPacoteContabilidade()">📦 Baixar arquivo p/ contabilidade (.zip)</button></div>
 <div class="status" id="statusContabilidade">Um único arquivo .zip para mandar à contabilidade: resumo do imposto, operações das corretoras, vendas/imposto por mês, bens e direitos, movimentações da blockchain e checklist. Ganhos só simulados <b>não</b> entram como venda — só operação real executada conta.</div>
@@ -195,7 +195,7 @@ canvas{height:auto;aspect-ratio:1100/340}
 <label>Perfil de risco</label><select id="perfil"><option value="5">Conservador — até 5% do patrimônio em cripto</option><option value="10" selected>Moderado — até 10%</option><option value="20">Arrojado — até 20%</option></select>
 <label>Horizonte <output id="horizonteOut"></output></label><input id="horizonte" type="range" min="3" max="60" value="24">
 <label>Rebalanceamento: tirar quando subir (%)</label><input id="rebGanho" type="number" min="0.1" step="0.1" value="2">
-<label>Rebalanceamento: tirar da posição (%)</label><input id="rebTirar" type="number" min="1" max="90" step="1" value="10">
+<label>Rebalanceamento: tirar do ganho (%)</label><input id="rebTirar" type="number" min="1" max="90" step="1" value="10">
 <label>Taxa por operação no teste (%)</label><input id="rebTaxa" type="number" min="0" step="0.1" value="0.5">
 <div class="btns"><button onclick="analisarCarteira(true)">⚙️ Montar estratégias</button><button class="sec" onclick="copiarAnalise()">📋 Copiar análise</button></div>
 </div>
@@ -214,8 +214,8 @@ canvas{height:auto;aspect-ratio:1100/340}
 </div>
 <div id="estrategias" class="strategy"></div>
 </div>
-<div class="card" style="margin-top:16px"><h3>🔁 Rebalanceamento e lucro — tirar 10% a cada +2%</h3>
-<p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido da posição e guarda em reais (reserva). A <b>pizza</b> mostra quanto fica em ADA e quanto vira reserva, e o <b>quadro verde logo abaixo dela mostra o lucro</b>: quanto tinhas hoje, quanto passas a ter, quanto é lucro ainda na ADA e quanto já ficou travado em reais. Arrasta os ciclos, toca numa fatia ou aperta ▶ Animar. Não vende nada de verdade e não precisa colocar dinheiro novo.</p>
+<div class="card" style="margin-top:16px"><h3>🔁 Rebalanceamento e lucro — tirar 10% do ganho a cada +2%</h3>
+<p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido <b>só do ganho dessa alta</b> e guarda em reais (reserva). Ex.: alta de 2% sobre R$ 750 = ganho de R$ 15; tirar 10% do ganho = R$ 1,50. A <b>pizza</b> mostra quanto fica em ADA e quanto vira reserva, e o <b>quadro verde logo abaixo dela mostra o lucro</b>: quanto tinhas hoje, quanto passas a ter, quanto é lucro ainda na ADA e quanto já ficou travado em reais. Arrasta os ciclos, toca numa fatia ou aperta ▶ Animar. Não vende nada de verdade e não precisa colocar dinheiro novo.</p>
 <div id="rebalanceamento"></div></div>
 <div class="card" style="margin-top:16px"><h3>🧾 Arquivo das corretoras — histórico de compra, venda e ganho</h3>
 <p class="hint">Envie o <b>CSV/TXT</b> exportado das corretoras (pode ser vários arquivos). A leitura é <b>só neste aparelho</b>: nada é enviado para o site, para a Receita ou para corretora. Colunas reconhecidas: data, moeda/ativo/par, tipo (compra/venda), quantidade, preço, total, taxa e corretora. Se vier CPF ou outro dado no arquivo, ele é ignorado — mas prefira exportar só o histórico de operações.</p>
@@ -551,7 +551,7 @@ function testarRebalanceamento(qtd,precos,ganhoPct,tirarPct,taxaPct){
  for(let i=1;i<precos.length;i++){
   const preco=precos[i];
   if(preco>=referencia*(1+ganhoPct/100)){
-   const vender=ada*tirarPct/100,bruto=vender*preco,taxa=bruto*taxaPct/100;
+   const ganhoCiclo=ada*(preco-referencia),bruto=ganhoCiclo*tirarPct/100,vender=bruto/preco,taxa=bruto*taxaPct/100;
    ada-=vender;reserva+=bruto-taxa;taxas+=taxa;gatilhos++;referencia=preco;
    eventos.push({i,preco,vender,liquido:bruto-taxa});
   }
@@ -572,7 +572,7 @@ function precosDiarios(){
 let pizzaDados=null,pizzaFatia=null,pizzaTimer=null;
 function estadoPizza(n){
  const d=pizzaDados;let ada=d.qtd,reserva=0,taxas=0,preco=d.preco,lucroTravado=0;const passos=[];
- for(let i=0;i<n;i++){preco*=1+d.ganho/100;const vender=ada*d.tirar/100,bruto=vender*preco,t=bruto*d.taxa/100;
+ for(let i=0;i<n;i++){const precoAnt=preco;preco*=1+d.ganho/100;const ganhoCiclo=ada*(preco-precoAnt),bruto=ganhoCiclo*d.tirar/100,vender=bruto/preco,t=bruto*d.taxa/100;
   ada-=vender;reserva+=bruto-t;taxas+=t;
   /* Lucro travado nesta retirada = o pedaço vendido vale mais que valia hoje, menos a taxa */
   const lucroPasso=vender*(preco-d.preco)-t;lucroTravado+=lucroPasso;
@@ -622,7 +622,7 @@ function desenharPizza(n){
  const dif=e.total-e.hold;
  if(info){
   info.innerHTML=(pizzaDados.exemplo?'⚠️ Exemplo com 1.000 ADA — consulta teu endereço ou informa tua quantidade para a pizza usar <b>tua carteira real</b>. ':'Pizza com <b>teu saldo de '+num(pizzaDados.qtd)+' ADA</b>, sem colocar dinheiro novo. ')
-   +(e.n===0?'Arrasta o controle ou aperta ▶ Animar para ver cada retirada de '+num(pizzaDados.tirar,0)+'% a cada +'+num(pizzaDados.ganho,1)+'%.'
+   +(e.n===0?'Arrasta o controle ou aperta ▶ Animar para ver cada retirada de '+num(pizzaDados.tirar,0)+'% do ganho a cada +'+num(pizzaDados.ganho,1)+'%.'
     :'Depois de '+e.n+' retirada(s): restam '+num(e.ada)+' ADA ('+num(e.ada/pizzaDados.qtd*100,1)+'% das ADA de hoje) e '+brl(e.reserva)+' em reserva. Taxas no caminho: '+brl(e.taxas)+'. Contra não tirar nada ('+brl(e.hold)+'), diferença de <b class="'+(dif>=0?'pos':'neg')+'">'+brl(dif)+'</b> neste caminho de alta — a reserva é o que fica protegido se depois cair.');
  }
  const lucroEl=$('pizzaLucro');
@@ -639,7 +639,7 @@ function desenharPizza(n){
   +'<div class="lucroDeOnde">'
   +'<div class="mini"><small>🩵 Lucro ainda dentro da ADA que ficou</small><b class="'+(e.lucroAda>=0?'pos':'neg')+'">'+brlSinal(e.lucroAda)+'</b><br><span style="color:var(--mut)">'+num(e.ada)+' ADA valem '+brl(e.valorAda)+' agora. Se o preço cair, este pedaço do lucro pode sumir.</span></div>'
   +'<div class="mini"><small>🟢 Lucro já travado nas retiradas</small><b class="'+(e.lucroTravado>=0?'pos':'neg')+'">'+brlSinal(e.lucroTravado)+'</b><br><span style="color:var(--mut)">Já saiu da ADA nas retiradas, descontadas as taxas de '+brl(e.taxas)+'. Este pedaço não cai mais com o preço.</span></div>'
-  +'<div class="mini"><small>🏦 Dinheiro guardado em reais</small><b>'+brl(e.reserva)+'</b><br><span style="color:var(--mut)">Atenção: isto <b>não é tudo lucro</b>. A maior parte é o teu próprio dinheiro que saiu da ADA; o lucro dentro dele é só '+brlSinal(e.lucroTravado)+'.</span></div>'
+  +'<div class="mini"><small>🏦 Dinheiro guardado em reais</small><b>'+brl(e.reserva)+'</b><br><span style="color:var(--mut)">É 10% do ganho de cada alta, menos taxas. Comparado com o valor de hoje, o lucro travado dentro dele é só '+brlSinal(e.lucroTravado)+'.</span></div>'
   +'</div>'
   +(ultimo?'<p style="color:var(--mut);line-height:1.55">Última retirada (ciclo '+ultimo.ciclo+'): vendeu '+num(ultimo.vender)+' ADA a '+brl(ultimo.preco)+', entraram <b>'+brl(ultimo.entrou)+'</b> na reserva e o lucro travado nessa retirada foi <b class="pos">'+brlSinal(ultimo.lucroPasso)+'</b>.</p>':'<p style="color:var(--mut);line-height:1.55">Arrasta o controle para 1, 2, 3… ciclos ou aperta ▶ Animar: o lucro aparece aqui a cada retirada.</p>')
   +'<p style="color:var(--mut);line-height:1.55">Se <b>não tirasse nada</b>, neste mesmo caminho de alta terias '+brl(e.hold)+' (lucro de '+brlSinal(e.holdLucro)+'). Tirar rende <b class="'+(dif>=0?'pos':'neg')+'">'+brlSinal(dif)+'</b> a mais/menos que não tirar — em troca, '+num(e.pctReserva,1)+'% já fica protegido em reais se depois cair.</p>'
@@ -677,7 +677,7 @@ function desenharGanhosPrincipal(){
   return '<div class="mini"><small>Proteção após '+n+' retirada(s)</small><b>'+brl(e.reserva)+' já em reais</b><p style="color:var(--mut);line-height:1.55;margin:7px 0 0">'+cenarios+'</p></div>';
  }).join('');
  el.innerHTML=
-  '<p style="line-height:1.55;margin:8px 0 0">'+(d.exemplo?'⚠️ <b>Exemplo com 1.000 ADA</b> — consulta teu endereço ou informa tua quantidade na Carteira para usar teu saldo real.':'✅ <b>Com tua carteira de '+num(d.qtd,6)+' ADA</b>, sem aporte novo.')+' Hoje: <b>'+num(d.qtd,6)+' ADA × '+brl(d.preco)+' = '+brl(hoje.hoje)+'</b>. Regra usada: tirar <b>'+num(d.tirar,0)+'%</b> a cada <b>+'+num(d.ganho,1)+'%</b>, taxa de <b>'+num(d.taxa,1)+'%</b> por retirada.</p>'
+  '<p style="line-height:1.55;margin:8px 0 0">'+(d.exemplo?'⚠️ <b>Exemplo com 1.000 ADA</b> — consulta teu endereço ou informa tua quantidade na Carteira para usar teu saldo real.':'✅ <b>Com tua carteira de '+num(d.qtd,6)+' ADA</b>, sem aporte novo.')+' Hoje: <b>'+num(d.qtd,6)+' ADA × '+brl(d.preco)+' = '+brl(hoje.hoje)+'</b>. Regra usada: tirar <b>'+num(d.tirar,0)+'% do ganho</b> a cada <b>+'+num(d.ganho,1)+'%</b> de alta, taxa de <b>'+num(d.taxa,1)+'%</b> por retirada.</p>'
   +'<div class="ganhosResumo">'
   +'<div class="ganhoCard"><small>Hoje</small><b style="color:var(--txt)">'+brl(hoje.hoje)+'</b><span>'+num(d.qtd,6)+' ADA<br>Lucro nesta simulação: '+brlSinal(0)+'<br>Reserva: '+brl(0)+'</span></div>'
   +card('Depois de 1 retirada',e1,false)
@@ -685,10 +685,10 @@ function desenharGanhosPrincipal(){
   +card('Depois de 10 retiradas',e10,true)
   +'</div>'
   +'<h4 style="margin:16px 0 4px">📋 Ganho em cada retirada, do começo ao fim</h4>'
-  +'<p class="hint">No celular, arrasta a tabela para o lado para ver todas as colunas. A reserva <b>não é tudo lucro</b>: ela mistura teu dinheiro que saiu da ADA com o lucro travado.</p>'
+  +'<p class="hint">No celular, arrasta a tabela para o lado para ver todas as colunas. A reserva é 10% do ganho de cada alta (menos taxas); comparado com hoje, o lucro travado dentro dela é a coluna ao lado.</p>'
   +'<div class="ganhosTabelaWrap"><table class="ganhosTabela"><thead><tr><th>Etapa</th><th>Preço</th><th>Retirada</th><th>Lucro da retirada</th><th>Lucro travado total</th><th>Lucro ainda na ADA</th><th>Lucro total</th><th>Total e divisão</th><th>ADA restante</th><th>Vs não tirar</th><th>Taxas</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'
   +'<h4 style="margin:18px 0 4px">🛡️ E se, depois de ganhar, o preço cair?</h4>'
-  +'<p class="hint">É aqui que a estratégia pode valer a pena: a reserva já saiu da ADA. Em alta contínua ela rende menos que não tirar; numa queda forte depois, ela protege parte do dinheiro.</p>'
+  +'<p class="hint">Como tira só 10% do ganho, a reserva fica pequena: protege pouco numa queda forte depois, mas quase todo o ganho continua na ADA em alta contínua.</p>'
   +'<div class="protecaoGrid">'+protecao+'</div>'
   +'<p class="lucroAviso">⚠️ Estes são ganhos <b>possíveis neste caminho simulado de alta</b>, comparados com o valor de hoje — não são promessa nem lucro desde a compra. Se a ADA cair em vez de subir, nenhuma retirada dispara e o saldo cai junto. Nada é vendido automaticamente aqui; cada retirada real pode ter taxa, imposto e declaração.</p>';
 }
@@ -715,7 +715,7 @@ function desenharRebalanceamento(adaQtd){
  desenharGanhosPrincipal();
  const ciclos=[1,5,10].map(n=>{
   let ada=qtd,reserva=0,preco=precoAtual(),taxas=0;
-  for(let i=0;i<n;i++){preco*=1+ganho/100;const vender=ada*tirar/100,bruto=vender*preco,t=bruto*taxa/100;ada-=vender;reserva+=bruto-t;taxas+=t;}
+  for(let i=0;i<n;i++){const precoAnt=preco;preco*=1+ganho/100;const bruto=ada*(preco-precoAnt)*tirar/100,vender=bruto/preco,t=bruto*taxa/100;ada-=vender;reserva+=bruto-t;taxas+=t;}
   const total=ada*preco+reserva,hold=qtd*preco;
   return `<tr><td>${n} retirada(s)</td><td>${brl(preco)}</td><td>${num(ada)} ADA</td><td>${brl(reserva)}</td><td><b>${brl(total)}</b></td><td class="${total-hold>=0?'pos':'neg'}">${brl(total-hold)}</td></tr>`;
  }).join('');
@@ -748,7 +748,7 @@ function desenharRebalanceamento(adaQtd){
  </div>
  <h4 style="margin:18px 0 6px">Se subir ${num(ganho,1)}% várias vezes seguidas</h4>
  <div style="overflow-x:auto"><table><tr><th>Ciclos</th><th>Preço</th><th>ADA restante</th><th>Reserva</th><th>Total</th><th>vs não tirar</th></tr>${ciclos}</table></div>
- <p style="color:var(--mut);line-height:1.55"><b>Leitura honesta:</b> tirar ${num(tirar,0)}% a cada +${num(ganho,1)}% protege parte do ganho se depois cair, mas numa alta forte rende menos que não tirar — e a posição encolhe rápido: após 10 retiradas restam só ${num(Math.pow(1-tirar/100,10)*100,1)}% das ADA. Cada retirada pode gerar taxa e imposto/declaração. Teste educacional, não é ordem de venda.</p>`;
+ <p style="color:var(--mut);line-height:1.55"><b>Leitura honesta:</b> tirar ${num(tirar,0)}% <b>do ganho</b> a cada +${num(ganho,1)}% mexe pouco na posição (após 10 retiradas restam ~98,1% das ADA) e guarda só uma fatia pequena em reais — protege pouco numa queda, mas quase todo o ganho continua na ADA se seguir subindo. Cada retirada pode gerar taxa e imposto/declaração. Teste educacional, não é ordem de venda.</p>`;
  desenharPizza(10);
 }
 function analisarCarteira(registrar){
@@ -780,7 +780,7 @@ function analisarCarteira(registrar){
  const trava=p=>{const q=adaQtd*0.10;return num(q)+' ADA ≈ '+brl(q*preco*(1+p/100))};
  const cardAporte=aporte>0
   ?['1) Aporte constante (DCA)',`${brl(aporte)}/mês ≈ ${num(adaMes)} ADA/mês neste preço`,`Em ${meses} meses: ${brl(totalAporte)} aportados e ~${num(adaHorizonte)} ADA no total, se o preço ficasse igual. Comprar todo mês espalha o preço médio e evita apostar tudo num dia só.`]
-  :['1) Sem colocar dinheiro novo','Aporte R$ 0 — estratégia só com o que já tem','A tentativa de ganho aqui é o rebalanceamento da pizza: a cada alta do percentual escolhido, tirar um pedaço para a reserva em reais, sem aportar mais. Isso não garante lucro: se a ADA só cair, nenhuma retirada dispara e o saldo cai junto.'];
+  :['1) Sem colocar dinheiro novo','Aporte R$ 0 — estratégia só com o que já tem','A tentativa de ganho aqui é o rebalanceamento da pizza: a cada alta do percentual escolhido, tirar um pedaço do ganho para a reserva em reais, sem aportar mais. Isso não garante lucro: se a ADA só cair, nenhuma retirada dispara e o saldo cai junto.'];
  const cards=[
   cardAporte,
   ['2) Meta e prazo',meta?(faltaMeta>0?`Faltam ${brl(faltaMeta)} para ${brl(meta)}`:`Meta de ${brl(meta)} já atingida neste preço`):'Defina uma meta',meta&&faltaMeta>0?(mesesMeta?`Só com aporte de ${brl(aporte)}/mês, sem contar alta/baixa: ~${mesesMeta} meses. Ou o preço precisaria ir a ${brl(meta/adaQtd)}.`:'Sem aporte mensal, a meta depende só do preço.'):'A meta transforma “quero ganhar” em número acompanhável.'],
@@ -1051,7 +1051,7 @@ function desenharReserva(){
  <div class="mini"><small>Para bater em ${prazo} meses</small><b>${brl(necessario)}/mês</b></div>
  <div class="mini"><small>Cobertura hoje</small><b>${gasto?num(cobertura,1)+' meses de gasto':'informe o gasto'}</b></div>
  <div class="mini"><small>Cobertura na meta</small><b>${gasto?num(coberturaMeta,1)+' meses de gasto':'—'}</b></div></div>
- <p style="color:var(--mut);line-height:1.5">Leitura: reserva não é investimento para render — é proteção para uma queda da ADA ou um imprevisto não virar venda forçada. Se tirar 10% no rebalanceamento, mandar parte para cá aproxima a meta.</p>`;
+ <p style="color:var(--mut);line-height:1.5">Leitura: reserva não é investimento para render — é proteção para uma queda da ADA ou um imprevisto não virar venda forçada. Se tirar 10% do ganho no rebalanceamento, mandar parte para cá aproxima a meta.</p>`;
  desenharCalendario();desenharRisco();
 }
 
@@ -1463,7 +1463,7 @@ function baixarPacoteContabilidade(){
  /* Estratégia: só simulação, separada do imposto */
  const ganhoPct=+$('rebGanho').value||2,tirarPct=+$('rebTirar').value||10,taxaPct=+$('rebTaxa').value||0;
  let adaSim=qtdCarteira,reservaSim=0,taxasSim=0,precoSim=preco;const passosSim=[];
- for(let i=1;i<=10;i++){precoSim*=1+ganhoPct/100;const vender=adaSim*tirarPct/100,bruto=vender*precoSim,t=bruto*taxaPct/100;
+ for(let i=1;i<=10;i++){const precoAntSim=precoSim;precoSim*=1+ganhoPct/100;const bruto=adaSim*(precoSim-precoAntSim)*tirarPct/100,vender=bruto/precoSim,t=bruto*taxaPct/100;
   adaSim-=vender;reservaSim+=bruto-t;taxasSim+=t;
   passosSim.push(i+'a retirada simulada: preco '+brl(precoSim)+' · venderia '+num(vender,6)+' ADA · entraria '+brl(bruto-t)+' na reserva · restaria '+num(adaSim,6)+' ADA');}
  const totalSim=adaSim*precoSim+reservaSim,hojeSim=qtdCarteira*preco;
@@ -1478,7 +1478,7 @@ function baixarPacoteContabilidade(){
   'Custo medio informado: '+(custoMedioInformado?brl(custoMedioInformado)+' por ADA':'NAO INFORMADO — a contabilidade precisa das compras reais'),
   'Recompensas disponiveis informadas/consultadas: '+num(carteira.recompensas||0,6)+' ADA',
   '',
-  'Regra simulada: tirar '+num(tirarPct,1)+'% da posicao a cada alta de '+num(ganhoPct,1)+'%, taxa simulada de '+num(taxaPct,1)+'% por retirada, sem dinheiro novo.',
+  'Regra simulada: tirar '+num(tirarPct,1)+'% do ganho a cada alta de '+num(ganhoPct,1)+'%, taxa simulada de '+num(taxaPct,1)+'% por retirada, sem dinheiro novo.',
   ...passosSim,
   '',
   'Depois de 10 retiradas SIMULADAS: '+num(adaSim,6)+' ADA ('+brl(adaSim*precoSim)+') + reserva '+brl(reservaSim)+' = '+brl(totalSim)+'.',
