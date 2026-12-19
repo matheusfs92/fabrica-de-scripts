@@ -1,0 +1,8 @@
+{
+ "nota": "Encartes de Facebook para COPIAR para dentro deste site (não só link externo/share). O coletor lê o post público, pega a imagem principal em tamanho cheio (og:image sem corte), baixa para arquivos/, confere a assinatura e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Página de perfil sem post de encarte não entra (foto de perfil é descartada).",
+ "encartes": [
+  {"mercado": "Rede Ávila Supermercados", "titulo": "Terça e Quarta do Horti 15–16/12/2026", "inicio": "15/12/2026", "fim": "16/12/2026", "url": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl"},
+  {"mercado": "Rede Ávila Supermercados", "titulo": "Sexta da Carne 11/12/2026", "inicio": "11/12/2026", "fim": "11/12/2026", "url": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl"},
+  {"mercado": "São Jorge Vicentina — Rua Principal, 85", "titulo": "Fecha Mês até 29/11/2026 (vídeo Facebook)", "inicio": "", "fim": "29/11/2026", "url": "https://www.facebook.com/reel/1991012211871677/"}
+ ]
+}
