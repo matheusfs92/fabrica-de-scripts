@@ -212,3 +212,19 @@ indicadores e cards com selo. Para usar o vídeo dele, é só trocar o
 link no bloco de vídeo. Também tem **pesquisa no YouTube** (abre os
 resultados em outra aba, sem conta e sem baixar nada) para tirar
 ideia de site profissional, loja e portfólio.
+
+### Vitrine e visual novo (19/12/2026, noite — "parece que mudou quase nada")
+
+O Matheus disse que a melhoria anterior quase não aparecia. Correção:
+a página agora abre com uma **vitrine grande em gradiente** (título
+gigante, números 5 telas / 19 blocos / qualidade 100, botões grandes e
+**celular desenhado na tela** mostrando o site montado: topo, destaque,
+indicadores, busca, card com capa e menu inferior). Os botões de estilo
+(verde, azul, escuro, rosa, terra) trocam a cor da vitrine e já deixam
+o estilo escolhido no formulário. O **site gerado** ganhou arte no
+destaque (ícone grande em painel de vidro com selos), **capa colorida
+em cada card** de produto/destaque (também nos resultados da busca),
+avatar no topo de aplicativo, faixa colorida nos indicadores, ícone em
+quadrado nos atalhos, título de tela com barra colorida e aba ativa
+verde no menu inferior. Os exemplos dos meus sites e do YouTube
+ganharam capa colorida com ícone grande.
