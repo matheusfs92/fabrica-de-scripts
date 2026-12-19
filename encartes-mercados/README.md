@@ -334,3 +334,14 @@ encarte de dezembro/2026: Arrastão de Ofertas 18–20/12
 24–26/11, Segunda-feira 14 e 07/12, Super Ofertas 11–13 e
 04–06/12 (vencidos/referência). Post novo: adicionar em
 `encartes-instagram.json`.
+
+O Instagram bloqueou o robô nesses 9 posts (tela de login no
+`/embed/`), então em 19/12/2026 a Muse copiou **manualmente**
+pela conta conectada, com
+`python3 copiar_manual_instagram.py Maxireal`: **9 encartes,
+88 páginas** guardadas dentro do site (Arrastão vigente com
+10 páginas), sha256 e miniatura de cada uma. O coletor diário
+preserva a cópia manual e avisa "já está copiado" em vez de
+"bloqueou". Na mesma correção, o id do encarte de post ganhou
+o código do post no fim (`id_encarte_post`): o slug cortado
+fazia os 9 do Maxireal virarem só 4 no índice.

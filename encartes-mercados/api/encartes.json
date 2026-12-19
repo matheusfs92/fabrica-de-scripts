@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T20:55:57.869360+00:00",
+ "atualizado_em": "2026-12-19T21:05:56.842582+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -9,8 +9,8 @@
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
  ],
  "total_encartes": 43,
- "total_copias_salvas": 38,
- "total_arquivos_salvos": 80,
+ "total_copias_salvas": 43,
+ "total_arquivos_salvos": 168,
  "encartes": [
   {
    "tipo": "mercado",
@@ -64,7 +64,7 @@
    "fim": "20/12/2026",
    "vigente": true,
    "link_fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/capa-cc35e525.jpg",
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/"
   },
   {
@@ -141,7 +141,7 @@
    "fim": "03/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DgZ36esB1ef/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/capa-a334a1ee.jpg",
    "fonte": "https://www.instagram.com/p/DgZ36esB1ef/"
   },
   {
@@ -152,7 +152,7 @@
    "fim": "06/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DggIQJ2BP8P/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/capa-cb60f7ba.jpg",
    "fonte": "https://www.instagram.com/p/DggIQJ2BP8P/"
   },
   {
@@ -163,7 +163,7 @@
    "fim": "07/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DgoE4DHkdHh/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/capa-b809bc0c.jpg",
    "fonte": "https://www.instagram.com/p/DgoE4DHkdHh/"
   },
   {
@@ -207,7 +207,7 @@
    "fim": "10/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DgqqbRbkUri/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/capa-7691c903.jpg",
    "fonte": "https://www.instagram.com/p/DgqqbRbkUri/"
   },
   {
@@ -229,7 +229,7 @@
    "fim": "13/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DgyUxPTGnPP/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/capa-2383d17e.jpg",
    "fonte": "https://www.instagram.com/p/DgyUxPTGnPP/"
   },
   {
@@ -251,7 +251,7 @@
    "fim": "14/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/capa-90d14fbc.jpg",
    "fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/"
   },
   {
@@ -339,7 +339,7 @@
    "fim": "17/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/capa-e85f02dc.jpg",
    "fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/"
   },
   {
@@ -361,7 +361,7 @@
    "fim": "26/11/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
-   "capa_fonte": "",
+   "capa_fonte": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/capa-80ed4c34.jpg",
    "fonte": "https://www.instagram.com/p/DgIIumKhq7h/"
   },
   {
@@ -936,15 +936,76 @@
    ]
   },
   {
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-arrastao-d",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8",
    "tipo": "mercado",
    "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Arrastão de Ofertas 18–20/12/2026",
    "validade": "18/12/2026 a 20/12/2026",
    "vigente": true,
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "status": "não deu para baixar — só o link da fonte",
-   "arquivos_salvos": []
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/capa-cc35e525.jpg",
+     "tipo": "jpg",
+     "bytes": 519271,
+     "sha256": "cc35e525f359618518dc320cfb9b75088fe53db6818b4dbb747d8aea8cbb3d51"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-02-65679573.jpg",
+     "tipo": "jpg",
+     "bytes": 541641,
+     "sha256": "65679573cd688ce266c327db7859b3ca9f21bcda21652ddbbe8066b657173dda"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-03-a7eafa50.jpg",
+     "tipo": "jpg",
+     "bytes": 485860,
+     "sha256": "a7eafa50dfac8f7792962502ef6972e24917c01f1b8fe0acfd0362feb5773626"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-04-75e85c84.jpg",
+     "tipo": "jpg",
+     "bytes": 538820,
+     "sha256": "75e85c842400cd6754a504acaf6e10501359e39c86c66db1ed2293e17f1a6ee1"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-05-a4a9f33b.jpg",
+     "tipo": "jpg",
+     "bytes": 516220,
+     "sha256": "a4a9f33b41e28b4f4ecf36aba2e66b672aea89c1f1d31f4199019663fe7263bf"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-06-e13d7faa.jpg",
+     "tipo": "jpg",
+     "bytes": 474743,
+     "sha256": "e13d7faaa0b42d9a8ce42ffdf01e6d4fd95b07829e611ae14b8fc38c402ac252"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-07-76fe9cf7.jpg",
+     "tipo": "jpg",
+     "bytes": 524141,
+     "sha256": "76fe9cf72da70fcaa7f998a4c5d756ef5534608f4c3e5fd74bcbce08780627c9"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-08-0bfdbea3.jpg",
+     "tipo": "jpg",
+     "bytes": 533345,
+     "sha256": "0bfdbea3a918649c3a86116720d85b44c27ac332b9d40edf1cd15d1b77857183"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-09-475ab96d.jpg",
+     "tipo": "jpg",
+     "bytes": 549518,
+     "sha256": "475ab96de9bfaef98ad0c4240e65f4b2976db1cb11e724d91cc58ebd64ae21bf"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/pagina-10-b0e55a26.jpg",
+     "tipo": "jpg",
+     "bytes": 503281,
+     "sha256": "b0e55a26e6ac32a35adf8eb2c40b250c470a1621189551a0858c81f1e539421b"
+    }
+   ]
   },
   {
    "id": "monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182",
@@ -1151,37 +1212,568 @@
    ]
   },
   {
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-ofertas-da",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef",
+   "tipo": "mercado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 01–03/12/2026",
+   "validade": "01/12/2026 a 03/12/2026",
+   "vigente": false,
+   "fonte": "https://www.instagram.com/p/DgZ36esB1ef/",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/capa-a334a1ee.jpg",
+     "tipo": "jpg",
+     "bytes": 437054,
+     "sha256": "a334a1ee15418e9fd98ac109394121300778b84723ed7b4ae16330a8b55b848a"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-02-fc07f8a4.jpg",
+     "tipo": "jpg",
+     "bytes": 423806,
+     "sha256": "fc07f8a45a8819f22bdcbd6731201f44f228695b13765637259062ab3c0a9fa6"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-03-7a381939.jpg",
+     "tipo": "jpg",
+     "bytes": 423944,
+     "sha256": "7a3819395b875f61dee629faf9e411931feb0c4123e933ae54689216417089e4"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-04-1878cc68.jpg",
+     "tipo": "jpg",
+     "bytes": 403036,
+     "sha256": "1878cc68aad6dcf7c40160b56d4d86ec3ee627e5b0717d76b8a3481c5424f882"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-05-d7600dc5.jpg",
+     "tipo": "jpg",
+     "bytes": 427415,
+     "sha256": "d7600dc51b28f24b2c4000a458cad4e85f835edfec78fcab95e43a338a237a62"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-06-af7a9777.jpg",
+     "tipo": "jpg",
+     "bytes": 383151,
+     "sha256": "af7a977796237e65fb55d53e1fb5cc7afbd4a24d880e67bef102115363304204"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-07-fbb23fac.jpg",
+     "tipo": "jpg",
+     "bytes": 392053,
+     "sha256": "fbb23facda8ac1da389bdcf89b55e346cdc3dcdd3d207ea9b2014cd742b0ce28"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-08-cb50f3c8.jpg",
+     "tipo": "jpg",
+     "bytes": 420261,
+     "sha256": "cb50f3c88cd088ee696de4fdcb83084596c83d602a3b5d216810a88cb0eb57cf"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-09-bd691cb8.jpg",
+     "tipo": "jpg",
+     "bytes": 406332,
+     "sha256": "bd691cb83cae1b17f6a28ecf7602085974791cd9a85c1772c4f4be3686bdd4cc"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/pagina-10-018a5731.jpg",
+     "tipo": "jpg",
+     "bytes": 400306,
+     "sha256": "018a57313c1c540963e130426b20a0dade1b9fc4b63cb54197c194ff3e11351e"
+    }
+   ]
+  },
+  {
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri",
+   "tipo": "mercado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 08–10/12/2026",
+   "validade": "08/12/2026 a 10/12/2026",
+   "vigente": false,
+   "fonte": "https://www.instagram.com/p/DgqqbRbkUri/",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/capa-7691c903.jpg",
+     "tipo": "jpg",
+     "bytes": 726548,
+     "sha256": "7691c9036f8dd31ce0e0be3d40970726272b8bc2a31c6d3bca04f85c02fbe334"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-02-e6849ef4.jpg",
+     "tipo": "jpg",
+     "bytes": 423188,
+     "sha256": "e6849ef440cf84b0fd06f0354c72b900f727f1289d2e1202f35eecea14ab0063"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-03-c76e0f9f.jpg",
+     "tipo": "jpg",
+     "bytes": 686519,
+     "sha256": "c76e0f9f8b3bec6b9b8c0180db3af1f5fefbaa440ee6cc063accebde3c619c9d"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-04-475897d3.jpg",
+     "tipo": "jpg",
+     "bytes": 666543,
+     "sha256": "475897d3f204af22a573b927e08f6cfb71fe513c82aacc1938adac2eed348947"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-05-d5083e2a.jpg",
+     "tipo": "jpg",
+     "bytes": 701034,
+     "sha256": "d5083e2afc94bbfff24efd92185c431ec6d878981ffc0c536f2acf8d02275ef5"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-06-8ff72bbc.jpg",
+     "tipo": "jpg",
+     "bytes": 676541,
+     "sha256": "8ff72bbc0ecb24d3076e3fbd7759e8e3f55a727a5e2c2abc5aaff68f60f23c4f"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-07-920f753c.jpg",
+     "tipo": "jpg",
+     "bytes": 628174,
+     "sha256": "920f753c9e3c75752a72c6421135ad534af7d5f0f5dbdfdb5a6eb0aa1894308c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-08-b8d4920f.jpg",
+     "tipo": "jpg",
+     "bytes": 613598,
+     "sha256": "b8d4920f4178e00436c03ade2c630a4a143f37ebd1b23bc9c3e5bcca8d871e90"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-09-f79721ab.jpg",
+     "tipo": "jpg",
+     "bytes": 681088,
+     "sha256": "f79721abbe17e8fadb1ef5f6793687439c13dc324aa10f8396cbb819f6452fb3"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/pagina-10-a3318ed5.jpg",
+     "tipo": "jpg",
+     "bytes": 596451,
+     "sha256": "a3318ed51ac6e0eb4b213cc756fcb4e0a145c996c19bf8c206bd9488b1c1a1f9"
+    }
+   ]
+  },
+  {
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu",
+   "tipo": "mercado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 15–17/12/2026",
+   "validade": "15/12/2026 a 17/12/2026",
+   "vigente": false,
+   "fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/capa-e85f02dc.jpg",
+     "tipo": "jpg",
+     "bytes": 681649,
+     "sha256": "e85f02dc3a2628f1e0c5fac077f6f59c44db24678d8d9edead95ad255019b5a7"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-02-b7cecdd5.jpg",
+     "tipo": "jpg",
+     "bytes": 696791,
+     "sha256": "b7cecdd5349d3a0c236792e3be0cbdbf2632d5e79c91082a405a65d53ef170ed"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-03-757da94a.jpg",
+     "tipo": "jpg",
+     "bytes": 685085,
+     "sha256": "757da94aeefa4684be19dc37be7cd30e8dcb531e290766a0780df4c9add856a8"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-04-cb119321.jpg",
+     "tipo": "jpg",
+     "bytes": 678108,
+     "sha256": "cb11932175b1993c99d5c385a8e42f6e76a17fa1d66a48426f55b2304ee1cd1b"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-05-8e913564.jpg",
+     "tipo": "jpg",
+     "bytes": 669643,
+     "sha256": "8e913564d8cf257fbec366ae344bc05545061c186f01a8066563fccdfb506755"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-06-14a46c77.jpg",
+     "tipo": "jpg",
+     "bytes": 677197,
+     "sha256": "14a46c772347c7e37486e7d2ab0317a511de299fb42936b7f158fa2bf64a6c84"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-07-7e3c394e.jpg",
+     "tipo": "jpg",
+     "bytes": 662932,
+     "sha256": "7e3c394e1777aeedbcaa6d1ad242ceda215a7a599fca4c81df19f78359cabfd9"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-08-e93bb13b.jpg",
+     "tipo": "jpg",
+     "bytes": 624266,
+     "sha256": "e93bb13b3d27c2b9b2c76fee08192b1141fb59fb6fa4819da86dd65e7c3ef91e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-09-47addca6.jpg",
+     "tipo": "jpg",
+     "bytes": 673672,
+     "sha256": "47addca68c144f54a53b28e9895f8d424fba1b20adebc3e6264ae5c1e70105d0"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/pagina-10-b22a243f.jpg",
+     "tipo": "jpg",
+     "bytes": 616307,
+     "sha256": "b22a243fc44ec7fc48e98216b72b00d96c1392ce44f5965eca9430a7db0bb357"
+    }
+   ]
+  },
+  {
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h",
    "tipo": "mercado",
    "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Ofertas da Semana 24–26/11/2026",
    "validade": "24/11/2026 a 26/11/2026",
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
-   "status": "não deu para baixar — só o link da fonte",
-   "arquivos_salvos": []
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/capa-80ed4c34.jpg",
+     "tipo": "jpg",
+     "bytes": 458882,
+     "sha256": "80ed4c34a4cb581b0411ee2e8947a178900fa541152ab40b8d71f864a6267ac6"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-02-04c18a16.jpg",
+     "tipo": "jpg",
+     "bytes": 416367,
+     "sha256": "04c18a16b2b07ce7058f5324dda099552950253732b2ae6d02651d76d55e5b59"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-03-8050fc26.jpg",
+     "tipo": "jpg",
+     "bytes": 423568,
+     "sha256": "8050fc2611f68a79ce50f08f562c9b417b344d66949523e983ffb3f0e92b4ea2"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-04-6d21cfe4.jpg",
+     "tipo": "jpg",
+     "bytes": 411191,
+     "sha256": "6d21cfe4323c6a1dddf5c0454773ccd2fd87f306ea4f737a05d502d934dcd10f"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-05-71ddfe3c.jpg",
+     "tipo": "jpg",
+     "bytes": 472132,
+     "sha256": "71ddfe3c7a7fb68fcc4d4ef8dee8fbc1832d22ad8ad7c801046e6de164a5c398"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-06-20c0728a.jpg",
+     "tipo": "jpg",
+     "bytes": 413622,
+     "sha256": "20c0728ad3344de35b2d00f2fc9170b920f703782c14292da79bfc9e99f1c555"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-07-526388d1.jpg",
+     "tipo": "jpg",
+     "bytes": 435690,
+     "sha256": "526388d1628b42b5ecd3c6ab51b623d5f4f3197b97bf7dd0c9c0362b41f7245e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-08-355708b7.jpg",
+     "tipo": "jpg",
+     "bytes": 391768,
+     "sha256": "355708b7f1e76ada93d3ac0cf6b4c46686153fceda03db2f6692b76027168b78"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-09-4e7b9a39.jpg",
+     "tipo": "jpg",
+     "bytes": 389086,
+     "sha256": "4e7b9a397270d918e982fe464a6b4c7646b72d774e3080c3b5e0c72c0651095b"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/pagina-10-5c843cc7.jpg",
+     "tipo": "jpg",
+     "bytes": 387311,
+     "sha256": "5c843cc714acdc2d433719041928af8735fbc75f29b7a3c10fad02e1a511a962"
+    }
+   ]
   },
   {
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-segunda-fe",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh",
+   "tipo": "mercado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Segunda-feira de ofertas 07/12/2026",
+   "validade": "07/12/2026 a 07/12/2026",
+   "vigente": false,
+   "fonte": "https://www.instagram.com/p/DgoE4DHkdHh/",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/capa-b809bc0c.jpg",
+     "tipo": "jpg",
+     "bytes": 424413,
+     "sha256": "b809bc0c672a42402b038e9f4969b85f33c9567781d4c932a8d4f3f950484b26"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/pagina-02-0c27609e.jpg",
+     "tipo": "jpg",
+     "bytes": 426168,
+     "sha256": "0c27609e081e3718cd2db414a23717cbcc8437b1f9ba29cae13473eda31535e1"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/pagina-03-12a479e3.jpg",
+     "tipo": "jpg",
+     "bytes": 456696,
+     "sha256": "12a479e3b5b47084752a9e7d269e8f1130a2ffdab5677ff2a3c3a8c731073d00"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/pagina-04-3308e786.jpg",
+     "tipo": "jpg",
+     "bytes": 415373,
+     "sha256": "3308e78609bc48f0fd46f1e50e3d69a347e29ff508bbd947075b331cc82b1cc8"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/pagina-05-b683d7b6.jpg",
+     "tipo": "jpg",
+     "bytes": 446866,
+     "sha256": "b683d7b6ad48368e2cb37b9b61e14033d923c6d667307473597ece31e7806748"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/pagina-06-38b6f763.jpg",
+     "tipo": "jpg",
+     "bytes": 427605,
+     "sha256": "38b6f763439f9fe5ae9a1591460ed5f999eb8fabc666d18ab471421d7e92f677"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/pagina-07-aebb968b.jpg",
+     "tipo": "jpg",
+     "bytes": 426729,
+     "sha256": "aebb968b02fbab2f63859d6c8440b4e09807300c5f5c503c70bc79cf996de7d4"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/pagina-08-cf4933dc.jpg",
+     "tipo": "jpg",
+     "bytes": 426981,
+     "sha256": "cf4933dc4fae99bf7f3c4e4fbe17e21c56e327f6f932f98c7a03a5ddc081e448"
+    }
+   ]
+  },
+  {
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc",
    "tipo": "mercado",
    "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Segunda-feira de ofertas 14/12/2026",
    "validade": "14/12/2026 a 14/12/2026",
    "vigente": false,
    "fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/",
-   "status": "não deu para baixar — só o link da fonte",
-   "arquivos_salvos": []
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/capa-90d14fbc.jpg",
+     "tipo": "jpg",
+     "bytes": 330586,
+     "sha256": "90d14fbc5647de7c07ceabf02e7d1ac737afb49950f6b0883a7bb53b16aa36f5"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-02-441eace3.jpg",
+     "tipo": "jpg",
+     "bytes": 292563,
+     "sha256": "441eace38b8ec87d646d70b301af4fabc94f736e111d02c0c0aa140a8a87501e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-03-3df888d2.jpg",
+     "tipo": "jpg",
+     "bytes": 310987,
+     "sha256": "3df888d2fe9607767855bec1b135f487aa48b42faacb501775a99ecf895ca41c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-04-0197b9ab.jpg",
+     "tipo": "jpg",
+     "bytes": 302262,
+     "sha256": "0197b9ab0ffcf444f787bc68e0e599dd26a61c2d2d8a8f101efa640fe073a461"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-05-bc75b120.jpg",
+     "tipo": "jpg",
+     "bytes": 323306,
+     "sha256": "bc75b120bb968a9f1959b7d15e895b423d9c9fc45de3640da3e6064f20a60bdc"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-06-4fc6db5c.jpg",
+     "tipo": "jpg",
+     "bytes": 338097,
+     "sha256": "4fc6db5c252740f9b93f7e1013c3f9dd7122fe57e995e09ff3ed7fc94f44de8f"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-07-cb65aba3.jpg",
+     "tipo": "jpg",
+     "bytes": 302893,
+     "sha256": "cb65aba304728963d05fb573623e19953dde8bd494f07bf5f4f141fbe90611ca"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-08-dadd2c51.jpg",
+     "tipo": "jpg",
+     "bytes": 287703,
+     "sha256": "dadd2c5192034b700d84e56bad03f7402a190620c9bbe0b130ca828cc83beaa8"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-09-8ee1e9ac.jpg",
+     "tipo": "jpg",
+     "bytes": 274341,
+     "sha256": "8ee1e9ac4d735aa6d272f22866d33c07d0f585121a22c296e4c38ccbb69a1375"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/pagina-10-14261b91.jpg",
+     "tipo": "jpg",
+     "bytes": 297147,
+     "sha256": "14261b918510b78d6f84abe1734875735271a55b921711e74ce268aff6abde71"
+    }
+   ]
   },
   {
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-super-ofer",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p",
+   "tipo": "mercado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Super Ofertas 04–06/12/2026",
+   "validade": "04/12/2026 a 06/12/2026",
+   "vigente": false,
+   "fonte": "https://www.instagram.com/p/DggIQJ2BP8P/",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/capa-cb60f7ba.jpg",
+     "tipo": "jpg",
+     "bytes": 455916,
+     "sha256": "cb60f7ba100f0772546492daa5feff9ed20f2174dbfb699eb1170914f650299c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-02-839862d1.jpg",
+     "tipo": "jpg",
+     "bytes": 507409,
+     "sha256": "839862d10f889a0edc45a4b0afcc76ced520aaa6b688edd6b89c670615fefb9c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-03-b925b0f7.jpg",
+     "tipo": "jpg",
+     "bytes": 479975,
+     "sha256": "b925b0f77295e853cbd412c30386edd11f258de2a276739f5a86fde8330199ea"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-04-3ffe77d6.jpg",
+     "tipo": "jpg",
+     "bytes": 474922,
+     "sha256": "3ffe77d6af4f298cd26cb132f05ae804b33ab61d3aa71ac46a74ff0ed5430ab9"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-05-ef859692.jpg",
+     "tipo": "jpg",
+     "bytes": 475426,
+     "sha256": "ef859692a466f1f257913203bf78cf769350322dffa2d8f5a25b221b750a01a2"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-06-76d7ea9c.jpg",
+     "tipo": "jpg",
+     "bytes": 463479,
+     "sha256": "76d7ea9c94b3c0473d14fafb7d940de7f9a1b2bc7259a1c0245fa3a90a1a9ed2"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-07-b82f336b.jpg",
+     "tipo": "jpg",
+     "bytes": 406033,
+     "sha256": "b82f336b3e2adbbe07175f4634e4e7d7f1f8cff9710310314f3f8cec894d267a"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-08-970aa7c5.jpg",
+     "tipo": "jpg",
+     "bytes": 488886,
+     "sha256": "970aa7c57d87528f3e03e35844f97e1099a93ecb3105eb33cabfa6173e155f45"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-09-48d16371.jpg",
+     "tipo": "jpg",
+     "bytes": 467604,
+     "sha256": "48d16371faa2f6ea4f85cf8f9b6277ef0d4a11c5c594b1af1b451860cfd9b40e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/pagina-10-f911faff.jpg",
+     "tipo": "jpg",
+     "bytes": 489539,
+     "sha256": "f911faff29319906f1d0a05ba841827bfbb7b6c0430284188d9fcc522fd48cc5"
+    }
+   ]
+  },
+  {
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp",
    "tipo": "mercado",
    "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Super Ofertas 11–13/12/2026",
    "validade": "11/12/2026 a 13/12/2026",
    "vigente": false,
    "fonte": "https://www.instagram.com/p/DgyUxPTGnPP/",
-   "status": "não deu para baixar — só o link da fonte",
-   "arquivos_salvos": []
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/capa-2383d17e.jpg",
+     "tipo": "jpg",
+     "bytes": 718748,
+     "sha256": "2383d17e71e3252c7e9666c8831f27b078e6a4771f6b902e0e76fefc0b724af8"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-02-6689c2d8.jpg",
+     "tipo": "jpg",
+     "bytes": 706501,
+     "sha256": "6689c2d88fb992e9190e273f7cffbe0eabecafa88e6e15aa849878196a9d5bd5"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-03-4ee583f6.jpg",
+     "tipo": "jpg",
+     "bytes": 689432,
+     "sha256": "4ee583f68f7ea8ae667165473af7f971ffa32d56ed4dd5f59905e83ae1ea0fe2"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-04-2a2fff6f.jpg",
+     "tipo": "jpg",
+     "bytes": 762438,
+     "sha256": "2a2fff6f0c25ff8d951d7115885c2823991f94f332c9cbf79a1dd7430226d980"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-05-d971f125.jpg",
+     "tipo": "jpg",
+     "bytes": 677924,
+     "sha256": "d971f1252ad4058f5f7d59cb04f2eaa6b72bd03ae4d800dbace6ae56170983d9"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-06-9bafa55e.jpg",
+     "tipo": "jpg",
+     "bytes": 647896,
+     "sha256": "9bafa55ec3436fe56f3d9a35302cc7e962d263fc42cf6da49c2286ebb9b2f341"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-07-0cdecce8.jpg",
+     "tipo": "jpg",
+     "bytes": 702999,
+     "sha256": "0cdecce87f4c4afd2c2ee9a8c93964908aa2accbfdb4e5f3b6acf255bb9e920c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-08-cf3159ec.jpg",
+     "tipo": "jpg",
+     "bytes": 625141,
+     "sha256": "cf3159ecec31cb8c04453e2105b8a812519d62f6f0ab3995f0c1dd8ac8349b55"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-09-59da9ede.jpg",
+     "tipo": "jpg",
+     "bytes": 672011,
+     "sha256": "59da9ede5f82de704e38b14c915ab998ac9f4c4cef2dbb26385d33dd39ba3b7a"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/pagina-10-6a7a452d.jpg",
+     "tipo": "jpg",
+     "bytes": 679977,
+     "sha256": "6a7a452d83a5179ea69a6669ee045f0450622371d897deb258f17e22d91153f9"
+    }
+   ]
   },
   {
    "id": "mercado-vandeco-scharlau-oferta-quinta-feira-10-12-2026",

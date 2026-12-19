@@ -718,6 +718,31 @@ def imagens_post_facebook(url_post, item=None):
     return [url]
 
 
+def id_encarte_post(mercado, titulo, url):
+    """Id único do encarte de post. O slug cortado em 60 fazia os
+    9 encartes do Maxireal virarem 4 no índice (títulos parecidos
+    colidiam: 'ofertas-da...' x4). O código do post no fim separa
+    um encarte do outro sem duplicar."""
+    m = re.search(r"/(?:p|reel|posts)/([A-Za-z0-9_-]+)", url or "")
+    codigo = (m.group(1).lower() if m else
+              hashlib.sha256((url or titulo).encode()).hexdigest()[:11])
+    return f"{slug(f'{mercado}-{titulo}', 48)}-{codigo}"
+
+
+def _guardado_no_site(url):
+    """Cópia já guardada em arquivos.json para este post (ex.: cópia
+    manual feita pela Muse quando o Instagram bloqueou o robô).
+    Devolve a entrada ou None."""
+    try:
+        indice = json.loads((AQUI / "arquivos.json").read_text("utf-8"))
+    except Exception:
+        return None
+    for e in indice.get("encartes", []):
+        if e.get("fonte_url") == url and e.get("arquivos"):
+            return e
+    return None
+
+
 def _coletar_encartes_posts(saida, arquivo_config, extrator, rede):
     """Encartes de post (Instagram/Facebook) listados no JSON de
     configuração: entra na lista da semana e as páginas são
@@ -738,12 +763,17 @@ def _coletar_encartes_posts(saida, arquivo_config, extrator, rede):
             vigente = ini <= hoje <= fim
         except Exception:
             pass
+        guardado = None if paginas else _guardado_no_site(item["url"])
         encarte = {"mercado": item["mercado"], "titulo": item["titulo"],
                    "inicio": item.get("inicio", ""), "fim": item.get("fim", ""),
                    "vigente": vigente, "link": item["url"],
-                   "capa": paginas[0] if paginas else "",
+                   "capa": paginas[0] if paginas else
+                   (guardado["arquivos"][0]["arquivo"] if guardado else ""),
                    "paginas": paginas, "fonte": item["url"],
-                   "id": slug(f"{item['mercado']}-{item['titulo']}")}
+                   "id": id_encarte_post(item["mercado"], item["titulo"],
+                                         item["url"])}
+        if guardado:
+            encarte["paginas_guardadas"] = len(guardado["arquivos"])
         if item.get("estado"):
             encarte["estado"] = item["estado"]
         saida["encartes"].append(encarte)
@@ -752,6 +782,11 @@ def _coletar_encartes_posts(saida, arquivo_config, extrator, rede):
                 f"{item['mercado']}: encarte '{item['titulo']}' copiado "
                 f"para dentro do site ({len(paginas)} página(s)), "
                 "não só link externo.")
+        elif guardado:
+            saida["avisos"].append(
+                f"{item['mercado']}: encarte '{item['titulo']}' já está "
+                f"copiado dentro do site ({len(guardado['arquivos'])} "
+                "página(s) guardadas); o robô segue vigiando a fonte.")
         else:
             saida["avisos"].append(
                 f"{item['mercado']}: não deu para copiar o encarte "
@@ -1234,6 +1269,20 @@ def arquivar_arquivos(saida):
                 if rotulo.startswith("pagina-") and falhas >= 2:
                     break          # acabou o folheto do Issuu
         antigo = por_id.get(id_encarte, {})
+        # migração de id: entrada antiga do mesmo mercado e mesma
+        # fonte, com id diferente (slug cortado que colidia), entra
+        # nesta e sai do índice — sem duplicar nem perder arquivo.
+        for outro_id, outra in list(por_id.items()):
+            if outro_id != id_encarte and outra.get("nome") == dados.get("nome") \
+                    and outra.get("fonte_url") \
+                    and outra.get("fonte_url") == dados.get("fonte_url"):
+                if not antigo:
+                    antigo = outra
+                else:
+                    antigo = {**outra, **antigo,
+                              "arquivos": (outra.get("arquivos", [])
+                                           + antigo.get("arquivos", []))}
+                del por_id[outro_id]
         # mesma página baixada de outra rede (ex.: capa do Facebook e
         # do Instagram) tem sha diferente mas é a MESMA página: o
         # rótulo novo (capa/pagina-NN) substitui o antigo, sem

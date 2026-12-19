@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T20:55:57.869360+00:00",
+ "atualizado_em": "2026-12-19T21:05:56.842582+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -1355,22 +1355,63 @@
    "fim": "20/12/2026",
    "vigente": true,
    "link": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "capa": "",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8/capa-cc35e525.jpg",
    "paginas": [],
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-arrastao-d"
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8",
+   "paginas_guardadas": 10
   },
   {
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
-   "titulo": "Ofertas da Semana 24–26/11/2026",
-   "inicio": "24/11/2026",
-   "fim": "26/11/2026",
+   "titulo": "Ofertas da Semana 01–03/12/2026",
+   "inicio": "01/12/2026",
+   "fim": "03/12/2026",
    "vigente": false,
-   "link": "https://www.instagram.com/p/DgIIumKhq7h/",
-   "capa": "",
+   "link": "https://www.instagram.com/p/DgZ36esB1ef/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef/capa-a334a1ee.jpg",
    "paginas": [],
-   "fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-ofertas-da"
+   "fonte": "https://www.instagram.com/p/DgZ36esB1ef/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef",
+   "paginas_guardadas": 10
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Super Ofertas 04–06/12/2026",
+   "inicio": "04/12/2026",
+   "fim": "06/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DggIQJ2BP8P/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p/capa-cb60f7ba.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DggIQJ2BP8P/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p",
+   "paginas_guardadas": 10
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Segunda-feira de ofertas 07/12/2026",
+   "inicio": "07/12/2026",
+   "fim": "07/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgoE4DHkdHh/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh/capa-b809bc0c.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgoE4DHkdHh/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh",
+   "paginas_guardadas": 8
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 08–10/12/2026",
+   "inicio": "08/12/2026",
+   "fim": "10/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgqqbRbkUri/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri/capa-7691c903.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgqqbRbkUri/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri",
+   "paginas_guardadas": 10
   },
   {
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
@@ -1379,10 +1420,11 @@
    "fim": "13/12/2026",
    "vigente": false,
    "link": "https://www.instagram.com/p/DgyUxPTGnPP/",
-   "capa": "",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp/capa-2383d17e.jpg",
    "paginas": [],
    "fonte": "https://www.instagram.com/p/DgyUxPTGnPP/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-super-ofer"
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp",
+   "paginas_guardadas": 10
   },
   {
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
@@ -1391,10 +1433,37 @@
    "fim": "14/12/2026",
    "vigente": false,
    "link": "https://www.instagram.com/p/Dg8PPGrhvNc/",
-   "capa": "",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc/capa-90d14fbc.jpg",
    "paginas": [],
    "fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/",
-   "id": "maxireal-atacados-portao-sapiranga-estancia-velha-segunda-fe"
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc",
+   "paginas_guardadas": 10
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 15–17/12/2026",
+   "inicio": "15/12/2026",
+   "fim": "17/12/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/Dg8tlW_EbfU/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu/capa-e85f02dc.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu",
+   "paginas_guardadas": 10
+  },
+  {
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 24–26/11/2026",
+   "inicio": "24/11/2026",
+   "fim": "26/11/2026",
+   "vigente": false,
+   "link": "https://www.instagram.com/p/DgIIumKhq7h/",
+   "capa": "encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h/capa-80ed4c34.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
+   "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h",
+   "paginas_guardadas": 10
   }
  ],
  "precos_lojas": [
