@@ -206,6 +206,13 @@ html,body{overflow-x:clip;max-width:100%}
 <button class="btn primario" onclick="pesquisarGitHub()">🔎 Pesquisar no GitHub</button>
 <button class="btn" onclick="meusReposGitHub()">⭐ Meus repositórios</button></div>
 <p id="msgGit" role="status"></p><div id="gitResultados"></div>
+<h3 style="margin:22px 0 4px">▶️ Exemplos do YouTube — canal, aulas e vídeo de produto</h3>
+<p>Exemplos de site de canal e de vídeo, montando na sua frente igual aos meus sites: vídeo tocando dentro da página, lista de vídeos com busca, indicadores e menu inferior. <b>Ver montando</b> cria a cópia editável; troque o link do vídeo pelo seu no bloco de vídeo. Também dá para pesquisar exemplos e ideias direto no YouTube.</p>
+<div class="exemplosGrade" id="exemplosYoutube"></div>
+<div class="gitBusca"><input id="ytBusca" placeholder="Ex.: site profissional, loja virtual, portfólio" onkeydown="if(event.key==='Enter')pesquisarYouTube()">
+<button class="btn primario" onclick="pesquisarYouTube()">▶️ Pesquisar no YouTube</button>
+<button class="btn" onclick="pesquisarYouTube('como criar site profissional passo a passo')">💡 Ideias de site</button></div>
+<p id="msgYt" role="status"></p>
 </div></section>
 <div class="layout">
 <aside>
@@ -802,6 +809,8 @@ body.montando .tela{display:block!important}
 .tipo-subtitulo{padding:8px 4px!important;margin-bottom:0!important}
 .tipo-faq,.tipo-depoimento,.tipo-formulario,.tipo-mapa,.tipo-galeria,.tipo-numero,.tipo-grafico{background:var(--superficie);color:#16202a;border:1px solid var(--borda);padding:22px!important;box-shadow:var(--sombra)}
 .tipo-whatsapp,.tipo-botao{padding:0!important;min-height:60px;display:grid}
+.tipo-video{background:#000;padding:0!important;overflow:hidden}
+.tipo-video iframe,.tipo-video video{width:100%;aspect-ratio:16/9;height:auto!important;min-height:0!important;border:0;display:block}
 .tipo-whatsapp a,.tipo-botao a{font-weight:900;font-size:1.1em}
 @media(max-width:700px){
  main.app{padding:0 10px 104px}
@@ -1314,6 +1323,56 @@ function carregarExemplo(id,melhorar){
  registrarHistorico("criado","Exemplo dos meus sites: "+e.nome+(melhorar?" (melhorado)":""));
  verMontando(e.nome+(melhorar?" — exemplo melhorado":" — exemplo"))}
 
+/* ===== Exemplos do YouTube (canal, aulas, vídeo de produto) ===== */
+const EXEMPLOS_YOUTUBE=[
+ {id:"canal",emoji:"▶️",nome:"Meu canal no YouTube",desc:"Site do canal Matheus F: vídeo mais novo tocando na página, lista de vídeos com busca e indicadores.",url:"https://www.youtube.com/@matheus4424",tipo:"dados",estilo:"escuro",
+  descricao:"vídeos de emprego, economia e dados do Brasil, com fonte e explicação simples",itens:"vídeo mais novo, empresas fechando, quem investiu",
+  video:"https://www.youtube.com/watch?v=1v02G6BPpgw",
+  ind:"71|empresas no vídeo mais novo|#ofertas\n~23.009|vagas afetadas|#ofertas\nToda semana|vídeo novo com dados|#como\nCom fonte|número sem fonte não entra|#confianca",
+  cards:[["71 empresas fechando ou cortando vagas","vídeo mais novo","~23.009 vagas afetadas, lista completa com fonte.","novo"],["Quem investiu no Brasil","25 casos","Quem abriu, ampliou e contratou.","investimento"],["Promessas e prazos","21 promessas","Com data para cobrar se cumpriu.","prazo"],["CAGED explicado simples","todo mês","Emprego formal sem economês.","CAGED"],["Split payment da manicure","R$ 50 de exemplo","A reforma tributária explicada com dinheiro de verdade.","explicação"],["Inscreva-se no canal","Matheus F","Vídeo novo toda semana, com dados e fonte.","canal"]]},
+ {id:"aulas",emoji:"🎓",nome:"Canal de aulas",desc:"Aulas em vídeo organizadas por tema, com busca, passos para começar e dúvidas frequentes.",url:"https://www.youtube.com/results?search_query=aulas+para+iniciantes",tipo:"servicos",estilo:"azul",
+  descricao:"aulas em vídeo para aprender do zero, passo a passo e sem enrolação",itens:"aula 1, aula 2, exercícios",
+  video:"https://www.youtube.com/watch?v=1v02G6BPpgw",
+  ind:"Do zero|sem saber nada antes|#como\nPasso a passo|uma aula de cada vez|#ofertas\nGrátis|assista quando quiser|#ofertas\nCom exercício|para fixar o que aprendeu|#como",
+  cards:[["Aula 1 — por onde começar","comece aqui","O básico explicado devagar, sem pular etapa.","aula 1"],["Aula 2 — mão na massa","prática guiada","Faça junto com o vídeo, pausando quando precisar.","aula 2"],["Aula 3 — erros comuns","evite travar","Os erros que todo iniciante comete e como sair deles.","aula 3"],["Exercícios da semana","para fixar","Pequenos desafios com resposta no próximo vídeo.","exercício"],["Dúvidas dos alunos","respondidas em vídeo","Mande a sua dúvida no contato.","dúvidas"],["Próxima turma","avise-me","Deixe o contato e receba o aviso.","turma"]]},
+ {id:"produto-video",emoji:"🛍️",nome:"Vídeo de produto da loja",desc:"Loja com vídeo mostrando o produto funcionando, preço, selo de oferta e pedido no WhatsApp.",url:"https://www.youtube.com/results?search_query=loja+virtual+exemplo",tipo:"loja",estilo:"verde",
+  descricao:"produtos mostrados em vídeo, com preço claro e pedido fácil pelo WhatsApp",itens:"produto do vídeo, mais vendidos, oferta da semana",
+  video:"https://www.youtube.com/watch?v=1v02G6BPpgw",
+  ind:"▶️|produto funcionando em vídeo|#ofertas\nPix|pagamento fácil|#contato\nWhatsApp|pedido rápido|#contato\nTroca fácil|no bairro|#como",
+  cards:[["Produto do vídeo","R$ 49,90","Veja funcionando no vídeo acima antes de comprar.","no vídeo"],["Mais vendido da loja","R$ 39,90","O que os clientes mais pedem toda semana.","mais vendido"],["Oferta da semana","R$ 34,90","Preço especial só esta semana.","oferta"],["Kit presente","a partir de R$ 59,90","Montamos do seu jeito, com cartão.","presente"],["Personalizado","R$ 29,90","Com a sua foto ou frase, pronto em 2 dias.","personalizado"],["Peça pelo WhatsApp","resposta rápida","Tire a dúvida e feche o pedido na conversa.","pedido"]]}];
+function renderExemplosYoutube(){
+ const caixa=$("exemplosYoutube");if(!caixa)return;
+ caixa.innerHTML=EXEMPLOS_YOUTUBE.map(e=>`<article class="exemploCard">
+ <h3>${e.emoji} ${esc(e.nome)}</h3><p>${esc(e.desc)}</p>
+ <div class="acoesEx"><button class="btn primario" onclick="carregarExemploYoutube('${e.id}',false)">▶️ Ver montando</button>
+ <button class="btn" onclick="carregarExemploYoutube('${e.id}',true)">🪄 Melhorar este exemplo</button>
+ <a class="btn" style="text-decoration:none;text-align:center" href="${esc(e.url)}" target="_blank" rel="noopener">▶️ Abrir no YouTube</a></div></article>`).join("")}
+function reempilharBlocos(){
+ let y=20;blocos.forEach(b=>{b.y=y;y+=(b.h||120)+22})}
+function carregarExemploYoutube(id,melhorar){
+ const e=EXEMPLOS_YOUTUBE.find(x=>x.id===id);if(!e)return;
+ $("autoTipo").value=e.tipo;$("autoNome").value=e.nome;$("autoDescricao").value=e.descricao;
+ $("autoItens").value=e.itens;$("autoEstilo").value=e.estilo;$("autoWhats").value="";$("autoPix").value="";
+ criarAutomatico(false);
+ const ind=blocos.find(b=>b.tipo==="indicadores");if(ind)ind.texto=e.ind;
+ const cards=blocos.filter(b=>b.tipo==="produto"||b.tipo==="card");
+ e.cards.forEach((c,i)=>{if(cards[i]){cards[i].texto=c.join("\n");cards[i].link=e.url}});
+ const busca=blocos.find(b=>b.tipo==="buscaapp");
+ if(busca)busca.texto="🔎 Procurar um vídeo|Ex.: "+e.cards[0][0].toLowerCase();
+ /* vídeo tocando dentro da página, logo depois do título dos destaques */
+ const posSub=blocos.findIndex(b=>b.tipo==="subtitulo");
+ const vb=novo("video",40,0,LARGURA-80,300,"Vídeo em destaque",{link:e.video});
+ blocos.splice(blocos.indexOf(vb),1);
+ blocos.splice(posSub>=0?posSub+1:3,0,vb);
+ reempilharBlocos();sel=null;registrar();render();
+ if(melhorar)melhorarSozinho(false);
+ registrarHistorico("criado","Exemplo do YouTube: "+e.nome+(melhorar?" (melhorado)":""));
+ verMontando(e.nome+(melhorar?" — exemplo do YouTube melhorado":" — exemplo do YouTube"))}
+function pesquisarYouTube(termo){
+ const q=(termo||$("ytBusca").value||"").trim()||"como criar um site profissional";
+ window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(q),"_blank","noopener");
+ $("msgYt").textContent="Abri a pesquisa “"+q+"” no YouTube em outra aba. Tire a ideia e monte aqui: o criador faz igual aos meus sites, sem copiar o vídeo de ninguém."}
+
 /* ===== Pesquisa no GitHub (só leitura, sem token) ===== */
 function cartaoRepo(r){return`<article class="exemploCard"><h3>⭐ ${esc(r.full_name||r.name)}</h3>
  <p>${esc(r.description||"Sem descrição.")}</p>
@@ -1364,7 +1423,7 @@ TEMAS.forEach(t=>{const b=document.createElement("button");b.className="tema";
 ligarEditor();sincronizarSite();
 try{const r=localStorage.getItem("criador-sites:rascunho");if(r&&JSON.parse(r).blocos?.length)aplicarProjeto(JSON.parse(r));else modelo("simples")}
 catch(e){modelo("simples")}
-historico=[];futuro=[];registrar();ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();renderExemplos();
+historico=[];futuro=[];registrar();ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();renderExemplos();renderExemplosYoutube();
 if(new URLSearchParams(location.search).get("montando")==="1"||location.hash==="#montando"){setTimeout(()=>verMontandoAgora(),350)}
-window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,abrirVisualizacao,fecharVisualizacao,assumirControle,verMontando,fecharMontagem,pausarMontagem,pularMontagem,carregarExemplo,pesquisarGitHub,meusReposGitHub,EXEMPLOS,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
+window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,abrirVisualizacao,fecharVisualizacao,assumirControle,verMontando,fecharMontagem,pausarMontagem,pularMontagem,carregarExemplo,carregarExemploYoutube,pesquisarYouTube,pesquisarGitHub,meusReposGitHub,EXEMPLOS,EXEMPLOS_YOUTUBE,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
 </script><script>window.RESULTADO_PRONTO={tipo:"site"};</script><script src="resultado-pronto.js?v=202612161535"></script></body></html>
