@@ -45,6 +45,29 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.live b{font-size:18px}.top h1{font-size:17px}canvas{height:260px}table{font-size:13px}.bar{min-width:52px}
 .bottomnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#071426f2;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .bottomnav button{background:transparent;color:var(--mut);padding:8px 1px;font-size:11px}.bottomnav button.on{color:#fff;background:#12325a}}
+
+/* Páginas separadas de verdade + pizza do rebalanceamento (19/12/2026) */
+.pagehead{padding:20px 0 4px}.pagehead h2{font-size:clamp(26px,5vw,38px);margin:0 0 4px;line-height:1.08}.pagehead p{color:var(--mut);margin:0;max-width:760px;line-height:1.5}
+canvas{height:auto;aspect-ratio:1100/340}
+.pizzaWrap{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:18px;align-items:center;margin-top:10px}
+#pizzaReb{width:100%;max-width:340px;aspect-ratio:1/1;height:auto;margin:auto;background:radial-gradient(circle at 50% 42%,#10263f,#050f1e 72%);cursor:pointer}
+.pizzaLegenda{display:grid;gap:10px}.pizzaLegenda button{text-align:left;background:#071426;border:1px solid var(--line);color:var(--txt);line-height:1.45}
+.pizzaLegenda button.on{border-color:var(--cyan);box-shadow:0 0 0 2px #22d3ee44}
+.pizzaControle{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:12px}
+.pizzaControle output{font-weight:900;color:var(--cyan);white-space:nowrap}
+@media(max-width:700px){.pizzaWrap{grid-template-columns:1fr}.pizzaControle{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .tabs{display:none}
+ .topin{gap:9px;padding:9px 0}.logo{width:36px;height:36px;font-size:21px;flex:0 0 auto}
+ .top h1{font-size:16px;white-space:nowrap}.top small{display:block;font-size:11px;line-height:1.25}
+ .live{flex:0 0 auto}.live b{font-size:16px;white-space:nowrap}.pill{font-size:11px;padding:2px 7px}
+ .hero{padding-top:16px}.hero h2{font-size:30px}.chips button{padding:9px 11px;font-size:14px}
+ .alert{font-size:14px;line-height:1.45}
+ canvas{height:auto}
+ table{font-size:12.5px}td,th{padding:9px 5px}.bar{min-width:36px}
+ .btns button{flex:1 1 44%}
+ section.page{padding-top:6px}
+}
 </style></head><body>
 <header class="top"><div class="wrap topin">
 <div class="logo">₳</div><div><h1>Cardano <span style="color:var(--mut)">ADA / BRL</span></h1><small id="fontePreco">cotação de referência 19/12/2026 · tentando atualizar…</small></div>
@@ -52,6 +75,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 </div></header>
 
 <main class="wrap">
+<div id="cabecalhoPainel">
 <div class="hero"><h2>Painel e simulador ADA</h2><p>Veja o mercado, teste aportes mês a mês e compare ganho <b>e perda</b> antes de pensar em dinheiro real. Igual painel de corretora — acompanhe pelo endereço público, mas aqui nada é comprado.</p></div>
 <div class="chips">
 <button onclick="irFerramenta('ferramenta-alerta')">🔔 Alerta de preço</button>
@@ -68,11 +92,12 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 
 <div class="kpis">
 <div class="kpi"><small>Preço ADA</small><b id="kPreco">R$ 0,75</b><span id="kUsd">US$ 0,1328</span></div>
-<div class="kpi"><small>Variação 24h</small><b class="pos" id="k24">+2,2%</b><span>máx. US$ 0,1365 · mín. US$ 0,1295</span></div>
+<div class="kpi"><small id="kVarLabel">Variação 24h</small><b class="pos" id="k24">+2,2%</b><span>máx. US$ 0,1365 · mín. US$ 0,1295</span></div>
 <div class="kpi"><small>Valor de mercado</small><b>R$ 28,3 bi</b><span>US$ 4,98 bi</span></div>
 <div class="kpi"><small>Volume 24h</small><b>R$ 1,3 bi</b><span>negociado no mundo</span></div>
 <div class="kpi"><small>Em circulação</small><b>36,9 bi ADA</b><span>máximo 45 bi</span></div>
 <div class="kpi"><small>Distância do topo</small><b class="neg">−96%</b><span>topo histórico US$ 3,09</span></div>
+</div>
 </div>
 
 <nav class="tabs" id="tabs">
@@ -97,6 +122,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 
 
 <section class="page" id="page-carteira">
+<div class="pagehead"><h2>👛 Minha carteira</h2><p>Tua carteira real pelo endereço público, sem colocar dinheiro novo: análise, pizza do rebalanceamento e histórico. Simulação educacional — nada é vendido aqui.</p></div>
 <div class="grid">
 <div class="card"><h3>👛 Acompanhar pelo endereço público</h3>
 <p class="hint">Cole <b>addr1...</b> (um endereço), <b>stake1...</b> (carteira inteira + recompensas) ou o <b>hexadecimal do Cardanoscan</b> (01fda4c3...) — o site converte sozinho. É somente leitura: o site não move ADA e não pede assinatura.</p>
@@ -113,7 +139,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 </div>
 <div class="card"><h3>Teus números para a estratégia</h3><p class="hint">Tudo editável. A análise recalcula na hora, mesmo sem consultar o endereço.</p>
 <label>Preço médio que pagou por ADA (R$) — opcional</label><input id="custoMedio" type="number" min="0" step="0.01" placeholder="ex.: 1,20">
-<label>Aporte mensal que consegue manter (R$)</label><input id="aporteCarteira" type="number" min="0" step="10" value="100">
+<label>Aporte mensal novo (R$) — 0 = não colocar mais dinheiro</label><input id="aporteCarteira" type="number" min="0" step="10" value="0">
 <label>Meta de valor da carteira (R$)</label><input id="metaCarteira" type="number" min="0" step="100" value="5000">
 <label>Patrimônio total aproximado (R$) — para medir concentração</label><input id="patrimonio" type="number" min="0" step="100" placeholder="ex.: 20000">
 <label>Perfil de risco</label><select id="perfil"><option value="5">Conservador — até 5% do patrimônio em cripto</option><option value="10" selected>Moderado — até 10%</option><option value="20">Arrojado — até 20%</option></select>
@@ -139,7 +165,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 <div id="estrategias" class="strategy"></div>
 </div>
 <div class="card" style="margin-top:16px"><h3>🔁 Teste de rebalanceamento — tirar 10% a cada +2%</h3>
-<p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido da posição e guarda em reais (reserva). Testa no histórico de preço carregado (30 dias quando a cotação ao vivo responde) e em ciclos futuros. Não vende nada de verdade.</p>
+<p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido da posição e guarda em reais (reserva). A <b>pizza</b> mostra em tempo real quanto fica em ADA e quanto vira reserva na tua carteira — arrasta os ciclos, toca numa fatia ou aperta ▶ Animar. Não vende nada de verdade e não precisa colocar dinheiro novo.</p>
 <div id="rebalanceamento"></div></div>
 <div class="card" style="margin-top:16px"><h3>🧾 Arquivo das corretoras — histórico de compra, venda e ganho</h3>
 <p class="hint">Envie o <b>CSV/TXT</b> exportado das corretoras (pode ser vários arquivos). A leitura é <b>só neste aparelho</b>: nada é enviado para o site, para a Receita ou para corretora. Colunas reconhecidas: data, moeda/ativo/par, tipo (compra/venda), quantidade, preço, total, taxa e corretora. Se vier CPF ou outro dado no arquivo, ele é ignorado — mas prefira exportar só o histórico de operações.</p>
@@ -176,6 +202,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 </section>
 
 <section class="page" id="page-simular">
+<div class="pagehead"><h2>🧮 Simular</h2><p>Teste valores e aportes mês a mês. Mexeu num número, o resultado recalcula na hora.</p></div>
 <div class="grid">
 <div class="card"><h3>Teus números</h3><p class="hint">Mexe em qualquer valor: o resultado recalcula na hora.</p>
 <div class="presets"><button class="sec" onclick="preset(100,50,12)">Começando<br>R$100+50/mês</button><button class="sec" onclick="preset(500,100,24)">Constante<br>R$500+100/mês</button><button class="sec" onclick="preset(2000,300,36)">Forte<br>R$2.000+300/mês</button></div>
@@ -205,6 +232,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 </div></div></section>
 
 <section class="page" id="page-cenarios">
+<div class="pagehead"><h2>⚖️ Cenários</h2><p>E se o preço cair ou subir? A mesma simulação, com ganho e perda lado a lado.</p></div>
 <div class="card"><h3>E se o preço mudar até o fim?</h3><p class="hint">Mesma simulação da aba Simular. A barra mostra o tamanho do ganho ou da perda.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Cenário</th><th>Preço final</th><th>Saldo</th><th>Resultado</th><th></th></tr></thead><tbody id="cenarios"></tbody></table></div>
 <p style="color:var(--mut)">Leitura honesta: para dobrar o dinheiro, o preço precisa mais que dobrar depois das taxas. Para perder metade, basta cair 50% — algo que a ADA já fez em 1 ano (−64%).</p></div>
@@ -300,6 +328,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 </div></section>
 
 <section class="page" id="page-aprender">
+<div class="pagehead"><h2>🎓 Aprender</h2><p>Como ler o painel e as regras de segurança, em palavras simples.</p></div>
 <div class="grid">
 <div class="card"><h3>Como ler este painel</h3><p><b>Exemplo:</b> R$ 500 hoje + R$ 100/mês por 24 meses = R$ 2.900 aportados. Se o preço ficar igual, o saldo fica perto disso, um pouco acima pelo staking e um pouco abaixo pelas taxas.</p><p>Se a ADA cair 50%, o saldo cai junto — staking de ~3% ao ano não compensa uma queda dessas.</p></div>
 <div class="card"><h3>Regras de segurança</h3><p>• Endereço público (addr1/stake1) é só leitura; frase-semente e chave privada nunca se colam em site nenhum.<br>• Nunca conecte carteira em site que promete lucro.<br>• Print de lucro de influencer não prova nada.<br>• Sem alavancagem: ela pode zerar a conta.<br>• Só dinheiro que não faz falta, se um dia decidir fora daqui.<br>• Confira preço e taxas na fonte oficial antes de qualquer decisão.</p></div>
@@ -316,10 +345,20 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--cyan);outl
 const $=id=>document.getElementById(id);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=(v,d=2)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let precoManual=false;
 let serieEvo=[], seriePreco=[[0,0.68],[1,0.69],[2,0.71],[3,0.70],[4,0.73],[5,0.75]];
-function ir(p){document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id==='page-'+p));
+const PAGINAS=['painel','carteira','simular','cenarios','ferramentas','aprender'];
+function ir(p){
+ if(!PAGINAS.includes(p))p='painel';
+ document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id==='page-'+p));
  document.querySelectorAll('#tabs button,#bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
- window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(()=>{desenharPreco();desenharEvo();});}
+ /* Página separada de verdade: hero, atalhos, aviso e KPIs só existem no Painel.
+    Nas outras páginas o conteúdo começa direto, sem rolar por cima do painel. */
+ $('cabecalhoPainel').style.display=(p==='painel')?'':'none';
+ try{history.replaceState(null,'','#'+p);}catch(e){}
+ window.scrollTo({top:0,behavior:'auto'});
+ requestAnimationFrame(()=>{desenharPreco();desenharEvo();if(typeof desenharPizza==='function')desenharPizza();});
+}
 document.querySelectorAll('#tabs button,#bottomnav button').forEach(b=>b.onclick=()=>ir(b.dataset.p));
 function preset(i,m,mes){$('inicial').value=i;$('mensal').value=m;$('meses').value=mes;calcular();}
 function calcular(){
@@ -370,10 +409,12 @@ function desenharPreco(){const c=$('graficoPreco');if(!c||!seriePreco.length)ret
  seriePreco.forEach((p,i)=>i?x.lineTo(px(i),py(p[1])):x.moveTo(px(i),py(p[1])));x.stroke();
  const ult=seriePreco[seriePreco.length-1];x.beginPath();x.fillStyle='#fff';x.arc(px(seriePreco.length-1),py(ult[1]),7,0,7);x.fill();
  $('graficoInfo').textContent='Último ponto: R$ '+num(ult[1],4);}
-function toqueGrafico(c,serie,info,fmt){const mover=e=>{const r=c.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);
+function toqueGrafico(c,serieFn,info,fmt){const mover=e=>{const serie=serieFn();if(!serie||!serie.length)return;
+ const r=c.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);
  const i=Math.max(0,Math.min(serie.length-1,Math.round((cx-r.left)/r.width*(serie.length-1))));info.textContent=fmt(serie[i],i);};
- c.addEventListener('mousemove',mover);c.addEventListener('touchmove',mover,{passive:true});}
-toqueGrafico($('graficoPreco'),seriePreco,$('graficoInfo'),p=>'Preço: R$ '+num(p[1],4));
+ c.addEventListener('mousemove',mover);c.addEventListener('touchstart',mover,{passive:true});c.addEventListener('touchmove',mover,{passive:true});}
+toqueGrafico($('graficoPreco'),()=>seriePreco,$('graficoInfo'),p=>'Preço: R$ '+num(p[1],4));
+toqueGrafico($('grafico'),()=>serieEvo,$('evoInfo'),p=>'Mês '+p.m+': aportado '+brl(p.a)+' · saldo '+brl(p.s));
 
 /* ===== Carteira por endereço público (somente leitura) ===== */
 let carteira={ada:0,recompensas:0,pool:null,tokens:null,endereco:'',stake:'',fonte:''};
@@ -473,11 +514,77 @@ function precosDiarios(){
  if(seriePreco[0][0]>1e11){const porDia={};seriePreco.forEach(p=>{porDia[new Date(p[0]).toISOString().slice(0,10)]=p[1]});return Object.values(porDia);}
  return seriePreco.map(p=>p[1]);
 }
+
+/* ===== Pizza interativa do rebalanceamento (carteira real, tempo real) =====
+   Mostra, ciclo a ciclo, quanto do patrimônio continua em ADA e quanto já
+   virou reserva em reais com a regra "tirar X% a cada +Y%". Sem aporte novo,
+   sem venda de verdade: é a foto da estratégia sobre o saldo informado. */
+let pizzaDados=null,pizzaFatia=null,pizzaTimer=null;
+function estadoPizza(n){
+ const d=pizzaDados;let ada=d.qtd,reserva=0,taxas=0,preco=d.preco;
+ for(let i=0;i<n;i++){preco*=1+d.ganho/100;const vender=ada*d.tirar/100,bruto=vender*preco,t=bruto*d.taxa/100;
+  ada-=vender;reserva+=bruto-t;taxas+=t;}
+ const valorAda=ada*preco,total=valorAda+reserva;
+ return {n,ada,reserva,taxas,preco,valorAda,total,
+  pctAda:total?valorAda/total*100:100,pctReserva:total?reserva/total*100:0,
+  hold:d.qtd*preco};
+}
+function desenharPizza(n){
+ const c=$('pizzaReb');if(!c||!pizzaDados)return;
+ const slider=$('pizzaCiclos');
+ if(n===undefined)n=slider?+slider.value:10;
+ n=Math.max(0,Math.min(10,Math.round(n)));
+ if(slider)slider.value=n;
+ const e=estadoPizza(n),x=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,R=Math.min(W,H)/2-26,r=R*0.58;
+ x.clearRect(0,0,W,H);
+ const fatias=[
+  {id:'ada',frac:e.pctAda/100,cor:'#22d3ee'},
+  {id:'reserva',frac:e.pctReserva/100,cor:'#22c55e'}];
+ let ang=-Math.PI/2;
+ fatias.forEach(f=>{
+  const fim=ang+f.frac*Math.PI*2,sel=pizzaFatia===f.id;
+  x.beginPath();x.arc(cx,cy,sel?R+8:R,ang,fim);x.arc(cx,cy,r,fim,ang,true);x.closePath();
+  x.globalAlpha=(!pizzaFatia||sel)?1:0.45;x.fillStyle=f.cor;x.fill();
+  x.globalAlpha=1;x.strokeStyle='#050f1e';x.lineWidth=5;x.stroke();ang=fim;
+ });
+ x.fillStyle='#eef4ff';x.textAlign='center';
+ x.font='900 44px system-ui';x.fillText(brl(e.total),cx,cy-4);
+ x.font='600 25px system-ui';x.fillStyle='#93a7c2';
+ x.fillText(e.n===0?'hoje, sem tirar nada':e.n+' retirada(s) de '+num(pizzaDados.tirar,0)+'%',cx,cy+34);
+ x.fillText('preço simulado '+brl(e.preco),cx,cy+68);
+ const out=$('pizzaCiclosOut');if(out)out.textContent=e.n===0?'0 ciclos (hoje)':e.n+' ciclo(s) de +'+num(pizzaDados.ganho,1)+'%';
+ const legA=$('pizzaLegAda'),legR=$('pizzaLegReserva'),info=$('pizzaInfo');
+ if(legA){legA.innerHTML='🩵 <b>Continua em ADA — '+num(e.pctAda,1)+'%</b><br>'+num(e.ada)+' ADA ≈ '+brl(e.valorAda);
+  legA.classList.toggle('on',pizzaFatia==='ada');}
+ if(legR){legR.innerHTML='🟢 <b>Reserva em reais — '+num(e.pctReserva,1)+'%</b><br>'+brl(e.reserva)+' guardados (já sem taxas)';
+  legR.classList.toggle('on',pizzaFatia==='reserva');}
+ if(info){
+  const dif=e.total-e.hold;
+  info.innerHTML=(pizzaDados.exemplo?'⚠️ Exemplo com 1.000 ADA — consulta teu endereço ou informa tua quantidade para a pizza usar <b>tua carteira real</b>. ':'Pizza com <b>teu saldo de '+num(pizzaDados.qtd)+' ADA</b>, sem colocar dinheiro novo. ')
+   +(e.n===0?'Arrasta o controle ou aperta ▶ Animar para ver cada retirada de '+num(pizzaDados.tirar,0)+'% a cada +'+num(pizzaDados.ganho,1)+'%.'
+    :'Depois de '+e.n+' retirada(s): restam '+num(e.ada)+' ADA ('+num(e.ada/pizzaDados.qtd*100,1)+'% das ADA de hoje) e '+brl(e.reserva)+' em reserva. Taxas no caminho: '+brl(e.taxas)+'. Contra não tirar nada ('+brl(e.hold)+'), diferença de <b class="'+(dif>=0?'pos':'neg')+'">'+brl(dif)+'</b> neste caminho de alta — a reserva é o que fica protegido se depois cair.');
+ }
+}
+function selecionarFatia(f){pizzaFatia=(pizzaFatia===f)?null:f;desenharPizza();}
+function pizzaClique(ev){
+ if(!pizzaDados)return;const c=$('pizzaReb'),r=c.getBoundingClientRect();
+ const px=(ev.clientX-r.left)/r.width*c.width-c.width/2,py=(ev.clientY-r.top)/r.height*c.height-c.height/2;
+ let ang=Math.atan2(py,px)+Math.PI/2;if(ang<0)ang+=Math.PI*2;
+ const e=estadoPizza(+($('pizzaCiclos')||{}).value||0);
+ selecionarFatia(ang/(Math.PI*2)<=e.pctAda/100?'ada':'reserva');
+}
+function animarPizza(){
+ if(pizzaTimer){clearInterval(pizzaTimer);pizzaTimer=null;}
+ let n=0;desenharPizza(0);
+ pizzaTimer=setInterval(()=>{n++;desenharPizza(n);if(n>=10){clearInterval(pizzaTimer);pizzaTimer=null;}},550);
+}
+
 function desenharRebalanceamento(adaQtd){
  const ganho=+$('rebGanho').value||2,tirar=+$('rebTirar').value||10,taxa=+$('rebTaxa').value||0;
  const qtd=adaQtd>0?adaQtd:1000,exemplo=!(adaQtd>0);
  const precos=precosDiarios(),r=testarRebalanceamento(qtd,precos,ganho,tirar,taxa);
  const dif=r.total-r.hold;
+ pizzaDados={qtd,preco:precoAtual(),ganho,tirar,taxa,exemplo};
  const ciclos=[1,5,10].map(n=>{
   let ada=qtd,reserva=0,preco=precoAtual(),taxas=0;
   for(let i=0;i<n;i++){preco*=1+ganho/100;const vender=ada*tirar/100,bruto=vender*preco,t=bruto*taxa/100;ada-=vender;reserva+=bruto-t;taxas+=t;}
@@ -485,7 +592,22 @@ function desenharRebalanceamento(adaQtd){
   return `<tr><td>${n} retirada(s)</td><td>${brl(preco)}</td><td>${num(ada)} ADA</td><td>${brl(reserva)}</td><td><b>${brl(total)}</b></td><td class="${total-hold>=0?'pos':'neg'}">${brl(total-hold)}</td></tr>`;
  }).join('');
  $('rebalanceamento').innerHTML=
- `<p>${exemplo?'Exemplo com <b>1.000 ADA</b> (informe tua quantidade ou consulte o endereço para usar teu saldo).':'Com teu saldo de <b>'+num(qtd)+' ADA</b>.'}
+ `<div class="pizzaWrap">
+   <canvas id="pizzaReb" width="560" height="560" onclick="pizzaClique(event)" aria-label="Pizza do rebalanceamento: toque numa fatia"></canvas>
+   <div>
+    <div class="pizzaLegenda">
+     <button type="button" id="pizzaLegAda" onclick="selecionarFatia('ada')"></button>
+     <button type="button" id="pizzaLegReserva" onclick="selecionarFatia('reserva')"></button>
+    </div>
+    <div class="pizzaControle">
+     <input id="pizzaCiclos" type="range" min="0" max="10" step="1" value="10" oninput="desenharPizza(+this.value)" aria-label="Ciclos de rebalanceamento">
+     <output id="pizzaCiclosOut"></output>
+    </div>
+    <div class="btns"><button type="button" onclick="animarPizza()">▶ Animar ciclo a ciclo</button><button type="button" class="ghost" onclick="desenharPizza(0)">↺ Voltar para hoje</button></div>
+    <p id="pizzaInfo" style="color:var(--mut);line-height:1.55"></p>
+   </div>
+  </div>
+ <p>${exemplo?'Exemplo com <b>1.000 ADA</b> (informe tua quantidade ou consulte o endereço para usar teu saldo).':'Com teu saldo de <b>'+num(qtd)+' ADA</b>.'}
  No histórico carregado (${precos.length} dia(s), de ${brl(precos[0])} a ${brl(r.precoFinal)}), a regra disparou <b>${r.gatilhos} vez(es)</b>.</p>
  <div class="resultgrid">
  <div class="mini"><small>ADA restante</small><b>${num(r.ada)} ADA</b></div>
@@ -498,6 +620,7 @@ function desenharRebalanceamento(adaQtd){
  <h4 style="margin:18px 0 6px">Se subir ${num(ganho,1)}% várias vezes seguidas</h4>
  <div style="overflow-x:auto"><table><tr><th>Ciclos</th><th>Preço</th><th>ADA restante</th><th>Reserva</th><th>Total</th><th>vs não tirar</th></tr>${ciclos}</table></div>
  <p style="color:var(--mut);line-height:1.55"><b>Leitura honesta:</b> tirar ${num(tirar,0)}% a cada +${num(ganho,1)}% protege parte do ganho se depois cair, mas numa alta forte rende menos que não tirar — e a posição encolhe rápido: após 10 retiradas restam só ${num(Math.pow(1-tirar/100,10)*100,1)}% das ADA. Cada retirada pode gerar taxa e imposto/declaração. Teste educacional, não é ordem de venda.</p>`;
+ desenharPizza(10);
 }
 function analisarCarteira(registrar){
  const manual=+$('qtdManual').value||0;
@@ -526,8 +649,11 @@ function analisarCarteira(registrar){
  $('cStaking').textContent=num(stakingAno)+' ADA';
  const faixa=p=>brl(preco*(1+p/100))+' → carteira '+brl(valor*(1+p/100));
  const trava=p=>{const q=adaQtd*0.10;return num(q)+' ADA ≈ '+brl(q*preco*(1+p/100))};
+ const cardAporte=aporte>0
+  ?['1) Aporte constante (DCA)',`${brl(aporte)}/mês ≈ ${num(adaMes)} ADA/mês neste preço`,`Em ${meses} meses: ${brl(totalAporte)} aportados e ~${num(adaHorizonte)} ADA no total, se o preço ficasse igual. Comprar todo mês espalha o preço médio e evita apostar tudo num dia só.`]
+  :['1) Sem colocar dinheiro novo','Aporte R$ 0 — estratégia só com o que já tem','A tentativa de ganho aqui é o rebalanceamento da pizza: a cada alta do percentual escolhido, tirar um pedaço para a reserva em reais, sem aportar mais. Isso não garante lucro: se a ADA só cair, nenhuma retirada dispara e o saldo cai junto.'];
  const cards=[
-  ['1) Aporte constante (DCA)',`${brl(aporte)}/mês ≈ ${num(adaMes)} ADA/mês neste preço`,`Em ${meses} meses: ${brl(totalAporte)} aportados e ~${num(adaHorizonte)} ADA no total, se o preço ficasse igual. Comprar todo mês espalha o preço médio e evita apostar tudo num dia só.`],
+  cardAporte,
   ['2) Meta e prazo',meta?(faltaMeta>0?`Faltam ${brl(faltaMeta)} para ${brl(meta)}`:`Meta de ${brl(meta)} já atingida neste preço`):'Defina uma meta',meta&&faltaMeta>0?(mesesMeta?`Só com aporte de ${brl(aporte)}/mês, sem contar alta/baixa: ~${mesesMeta} meses. Ou o preço precisaria ir a ${brl(meta/adaQtd)}.`:'Sem aporte mensal, a meta depende só do preço.'):'A meta transforma “quero ganhar” em número acompanhável.'],
   ['3) Faixas de alerta',`-30%: ${faixa(-30)}<br>-15%: ${faixa(-15)}<br>+50%: ${faixa(50)}<br>+100%: ${faixa(100)}`,'Defina antes o que faria em cada faixa. Decisão tomada no susto costuma ser a pior.'],
   ['4) Realização escalonada (simulação)',`Travar 10% a +50%: ${trava(50)}<br>10% a +100%: ${trava(100)}<br>10% a +300%: ${trava(300)}`,'Vender um pedaço em cada alta reduz o risco de devolver tudo numa queda — mas também reduz o ganho se continuar subindo. É simulação, não ordem de venda.'],
@@ -569,7 +695,7 @@ try{
 try{
  const q=new URLSearchParams(location.search);
  if(q.get('endereco')){try{$('enderecoPublico').value=validarEndereco(q.get('endereco'));}catch(_){}}
- if(q.get('preco')&&+q.get('preco')>0)$('preco').value=+q.get('preco');
+ if(q.get('preco')&&+q.get('preco')>0){$('preco').value=+q.get('preco');precoManual=true;}
  if(q.get('ada')&&+q.get('ada')>0){$('qtdManual').value=+q.get('ada');
   carteira.fonte='script Python (Koios, somente leitura)';
   carteira.endereco=$('enderecoPublico').value||'';
@@ -736,7 +862,7 @@ function exportarResumoOps(){
 
 
 /* ===== Ferramentas: alerta, relatório, comparar, reserva, backup, calendário, risco, diário ===== */
-function irFerramenta(id){ir('ferramentas');setTimeout(()=>{const e=$(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80);}
+function irFerramenta(id){ir('ferramentas');setTimeout(()=>{const e=$(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-76,behavior:'smooth'})},60);}
 function lerJSON(chave,padrao){try{const v=JSON.parse(localStorage.getItem(chave)||'null');return v===null?padrao:v}catch(e){return padrao}}
 function baixarArquivo(nome,texto,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:(tipo||'text/plain')+';charset=utf-8'}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 
@@ -1159,6 +1285,7 @@ function salvar(){const d={};['inicial','mensal','preco','meses','staking','taxa
 function limpar(){localStorage.removeItem('simulador-ada');location.reload();}
 try{const d=JSON.parse(localStorage.getItem('simulador-ada')||'{}');Object.keys(d).forEach(id=>{if($(id))$(id).value=d[id]});}catch(e){}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcular));
+$('preco').addEventListener('input',()=>{precoManual=true;analisarCarteira(false);});
 calcular();desenharPreco();
 /* Atualização ao vivo (sem chave). Se falhar, mantém a referência de 19/12/2026 e avisa. */
 (async()=>{try{
@@ -1169,7 +1296,8 @@ calcular();desenharPreco();
  $('varTopo').textContent=(var30>=0?'+':'')+num(var30,1)+'% 30d';$('varTopo').className='pill '+(var30>=0?'up':'down');
  $('fontePreco').textContent='preço atualizado agora · histórico 30 dias';
  $('graficoHint').textContent='Histórico real de 30 dias (CoinGecko). Toque ou passe o dedo/mouse para ver o valor.';
- if(!localStorage.getItem('simulador-ada')){$('preco').value=ult.toFixed(4);calcular();}
+ $('kVarLabel').textContent='Variação 30 dias';$('k24').textContent=(var30>=0?'+':'')+num(var30,1)+'%';$('k24').className=var30>=0?'pos':'neg';
+ if(!precoManual){$('preco').value=ult.toFixed(4);calcular();analisarCarteira(false);}
  desenharPreco();desenharRebalanceamento(+$('qtdManual').value||carteira.ada||0);verificarAlertas(ult,false);desenharComparar();desenharRisco();
 }catch(e){$('fontePreco').textContent='sem atualização ao vivo agora · referência 19/12/2026';}})();
 </script></body></html>
