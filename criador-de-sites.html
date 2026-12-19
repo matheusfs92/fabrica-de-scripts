@@ -142,6 +142,68 @@ html,body{overflow-x:clip;max-width:100%}
 .gitBusca{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:12px 0}
 #gitResultados{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 @media(max-width:640px){.gitBusca{grid-template-columns:1fr}.gitBusca .btn{width:100%}#montagemAoVivo{padding:7px}.montAcoes .btn{flex:1 1 45%}}
+
+/* ===== Vitrine nova (19/12 noite): igual aos sites do Matheus, visivel de cara ===== */
+.vitrine{max-width:1600px;margin:14px auto 0;padding:0 12px}
+.vitrineCard{position:relative;overflow:hidden;border-radius:28px;color:#fff;
+ background:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.45),transparent 60%),
+ radial-gradient(700px 420px at -10% 110%,rgba(34,197,94,.5),transparent 60%),
+ linear-gradient(135deg,#071a33,#0b3b2e 58%,#0b5d3b);
+ box-shadow:0 24px 60px rgba(2,20,12,.45);padding:26px 22px 22px}
+.vitrineGrade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:22px;align-items:center}
+.vitrineSelo{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+ border-radius:999px;padding:7px 14px;font-weight:800;font-size:.9rem}
+.vitrine h1{font-size:clamp(2rem,6.5vw,3.6rem);line-height:1.02;letter-spacing:-.035em;margin:14px 0 10px;max-width:13em}
+.vitrine h1 .verde{color:#4ade80}
+.vitrineLead{font-size:1.12rem;line-height:1.55;color:#e7f6ee;margin:0 0 16px;max-width:34em}
+.vitrineNumeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.vitrineNumeros div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:14px}
+.vitrineNumeros strong{display:block;font-size:1.9rem;line-height:1;letter-spacing:-.03em}
+.vitrineNumeros span{font-weight:700;color:#cdeedd;font-size:.92rem}
+.vitrineAcoes{display:flex;flex-wrap:wrap;gap:10px}
+.vitrineAcoes .btn{padding:16px 22px;font-size:1.08rem;border-radius:999px;min-height:56px}
+.vitrineAcoes .principal{background:#22c55e;border-color:#22c55e;color:#052e16;font-weight:900}
+.vitrineAcoes .fantasma{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.5);color:#fff;font-weight:850}
+.vitrineEstilos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vitrineEstilos button{border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:9px 15px;font-weight:800;min-height:44px}
+.vitrineEstilos button.ativo{outline:3px solid #fff;outline-offset:2px}
+.fone{justify-self:center;width:min(320px,100%);background:#0b1220;border:10px solid #111827;border-radius:38px;
+ box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;transform:rotate(1.5deg)}
+.foneTela{background:linear-gradient(180deg,#f4f8f5,#e8f3ec);color:#14231a;padding:12px 12px 0;display:grid;gap:10px}
+.foneTopo{display:flex;align-items:center;gap:9px;background:#0b3b2e;color:#fff;border-radius:16px;padding:10px 12px}
+.foneTopo .avatar{width:36px;height:36px;border-radius:12px;background:#22c55e;display:grid;place-items:center;font-size:1.15rem}
+.foneTopo strong{display:block;line-height:1.1}.foneTopo small{opacity:.85;font-weight:650}
+.foneTopo em{margin-left:auto;font-style:normal;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:800}
+.foneHero{border-radius:20px;color:#fff;padding:18px;background:linear-gradient(135deg,#0b2440,#0b5d3b);position:relative;overflow:hidden}
+.foneHero::after{content:"";position:absolute;right:-44px;top:-44px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.16)}
+.foneHero small{text-transform:uppercase;letter-spacing:.12em;font-weight:850;opacity:.9}
+.foneHero h2{margin:4px 0 6px;font-size:1.75rem;line-height:1.05;letter-spacing:-.03em;color:#fff}
+.foneHero p{margin:0 0 10px;opacity:.95}
+.foneChips{display:flex;flex-wrap:wrap;gap:6px}.foneChips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:750}
+.foneInd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foneInd div{background:#fff;border:1px solid #d7e5db;border-radius:16px;padding:11px}
+.foneInd strong{display:block;font-size:1.45rem;line-height:1;color:#0b5d3b}.foneInd span{font-weight:700;font-size:.82rem;color:#43564a}
+.foneBusca{background:#fff;border:2px solid #b9d2c2;border-radius:999px;padding:12px 16px;font-weight:750;color:#5b6f62}
+.foneCard{background:#fff;border:1px solid #d7e5db;border-radius:18px;overflow:hidden}
+.foneCard .capa{height:64px;background:linear-gradient(135deg,#0b5d3b,#38bdf8);display:flex;align-items:flex-end;padding:10px}
+.foneCard .capa span{background:#dcfce7;color:#14532d;border-radius:999px;padding:3px 10px;font-weight:850;font-size:.75rem}
+.foneCard .corpo{padding:11px 13px;display:grid;gap:2px}
+.foneCard strong{font-size:1.02rem}.foneCard .valor{color:#0b5d3b;font-weight:900;font-size:1.3rem}
+.foneCard small{color:#5b6f62;font-weight:650}
+.foneNav{display:flex;justify-content:space-around;background:#0b2440;color:#fff;border-radius:20px 20px 0 0;padding:9px 4px 12px;margin:2px -12px 0}
+.foneNav span{display:grid;justify-items:center;gap:1px;font-size:.68rem;font-weight:750;opacity:.85}
+.foneNav span.ativo{background:rgba(255,255,255,.2);border-radius:12px;padding:4px 10px;opacity:1}
+.foneNav b{font-size:1.05rem}
+@media(max-width:820px){.vitrineGrade{grid-template-columns:1fr}.fone{transform:none;width:min(340px,100%)}
+ .vitrineNumeros{grid-template-columns:1fr 1fr 1fr}.vitrineNumeros strong{font-size:1.45rem}
+ .vitrineAcoes .btn{flex:1 1 100%}.vitrine{padding:0 8px}.vitrineCard{padding:20px 16px;border-radius:24px}}
+@media(max-width:430px){.vitrineNumeros{grid-template-columns:1fr 1fr}.vitrineNumeros div:last-child{grid-column:1/-1}}
+/* Exemplos com capa colorida, igual card de aplicativo */
+.exemploCard{padding:0;overflow:hidden}
+.exemploCapa{min-height:96px;display:flex;align-items:flex-end;padding:14px;color:#fff;position:relative}
+.exemploCapa .icone{position:absolute;right:14px;top:12px;font-size:2.2rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.exemploCapa strong{font-size:1.25rem;letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.exemploCard .exemploCorpo{padding:14px;display:grid;gap:8px}
 </style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head><body>
 <header class="barra">
@@ -160,8 +222,40 @@ html,body{overflow-x:clip;max-width:100%}
   <button class="btn primario" onclick="baixar()">⬇ Baixar site</button>
 </header>
 
-<section class="intro"><h1>🎨 Criador de Sites Profissional</h1>
-<p>Descreva uma vez e o criador monta sozinho um site profissional completo, com interações automáticas e histórico dos 5 registros mais recentes. Depois ajuste os blocos, confira no celular e baixe ou publique grátis.</p></section>
+
+<section class="vitrine" aria-labelledby="tituloVitrine"><div class="vitrineCard"><div class="vitrineGrade">
+<div>
+<span class="vitrineSelo">✨ Novo visual · igual aos meus sites</span>
+<h1 id="tituloVitrine">Site profissional <span class="verde">montando na sua frente</span>, igual aos meus.</h1>
+<p class="vitrineLead">Aplicativo de telas separadas, número grande, busca com menor valor, atalhos de cartão inteiro e menu inferior no celular — o mesmo padrão do Encartes, da Calculadora, do ADA e do Emprego.</p>
+<div class="vitrineNumeros">
+<div><strong>5</strong><span>telas do aplicativo</span></div>
+<div><strong>19</strong><span>blocos montados sozinho</span></div>
+<div><strong>100</strong><span>nota de qualidade</span></div>
+</div>
+<div class="vitrineAcoes">
+<button class="btn principal" onclick="verMontandoAgora()">▶️ Ver montando agora</button>
+<button class="btn fantasma" onclick="document.querySelector('.automatico').scrollIntoView({behavior:'smooth'})">✨ Criar o meu site</button>
+</div>
+<div class="vitrineEstilos" aria-label="Trocar o estilo da vitrine">
+<button type="button" class="ativo" style="background:linear-gradient(135deg,#0b2440,#0b5d3b)" onclick="estiloVitrine(this,'verde')">🟢 Verde</button>
+<button type="button" style="background:linear-gradient(135deg,#0c2a4d,#0284c7)" onclick="estiloVitrine(this,'azul')">🔵 Azul</button>
+<button type="button" style="background:linear-gradient(135deg,#111827,#374151)" onclick="estiloVitrine(this,'escuro')">⚫ Escuro</button>
+<button type="button" style="background:linear-gradient(135deg,#831843,#ec4899)" onclick="estiloVitrine(this,'rosa')">🩷 Rosa</button>
+<button type="button" style="background:linear-gradient(135deg,#7c2d12,#ea580c)" onclick="estiloVitrine(this,'quente')">🟠 Terra</button>
+</div>
+</div>
+<div class="fone" aria-hidden="true"><div class="foneTela">
+<div class="foneTopo"><span class="avatar">🛍️</span><span><strong>Loja da Ana</strong><small>São Leopoldo, RS</small></span><em>aberto hoje</em></div>
+<div class="foneHero"><small>Loja · São Leopoldo</small><h2>Loja da Ana</h2><p>Roupas confortáveis para toda a família, com entrega no bairro.</p>
+<div class="foneChips"><span>camisetas</span><span>bonés</span><span>ecobags</span></div></div>
+<div class="foneInd"><div><strong>3</strong><span>destaques de hoje</span></div><div><strong>Pix</strong><span>pagamento fácil</span></div></div>
+<div class="foneBusca">🔎 Procurar um produto…</div>
+<div class="foneCard"><div class="capa"><span>mais vendido</span></div><div class="corpo"><strong>Camiseta básica premium</strong><span class="valor">R$ 49,90</span><small>Algodão macio, vários tamanhos e cores.</small></div></div>
+<div class="foneNav"><span class="ativo"><b>🏠</b>Início</span><span><b>⭐</b>Destaques</span><span><b>🔎</b>Buscar</span><span><b>❓</b>Dúvidas</span><span><b>💬</b>Contato</span></div>
+</div></div>
+</div></div></section>
+
 <section class="automatico" aria-labelledby="tituloAutomatico"><div class="painel">
 <h2 id="tituloAutomatico">✨ Criar site sozinho — automático e profissional</h2>
 <button class="btn primario" style="display:block;width:100%;padding:18px 12px;font-size:1.25rem;font-weight:800;background:#22c55e;border-color:#22c55e;color:#052e16;margin:10px 0" onclick="verMontandoAgora()">▶️ TOCA AQUI: ver o site se montando agora</button>
@@ -454,7 +548,8 @@ function conteudo(b){const t=esc(b.texto).replace(/\n/g,"<br>");
  if(b.tipo==="pix")return`<div style="display:grid;gap:8px;place-items:center;height:100%"><strong>◆ ${t}</strong><code style="word-break:break-all">${esc(b.link||"Chave Pix em breve")}</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(b.link||"")}');this.textContent='Chave copiada ✓'" style="padding:10px 18px;border:0;border-radius:999px;background:#00b7a5;color:#fff;font:inherit;font-weight:800;cursor:pointer">Copiar chave Pix</button></div>`;
  if(b.tipo==="produto"||b.tipo==="card"){const linhas=String(b.texto||"").split("\n");
   const selo=linhas[3]||"";const cta=b.tipo==="produto"?"Pedir agora →":"Ver detalhes →";
-  return`<article class="itemCard">${selo?`<span class="itemSelo">${esc(selo)}</span>`:""}<h3>${esc(linhas[0]||"Item")}</h3>
+  const iconeCard=(String(linhas[0]||"⭐").trim().match(/^\p{Extended_Pictographic}/u)||["⭐"])[0];
+  return`<article class="itemCard"><div class="itemCapa"><span class="itemIcone">${esc(iconeCard)}</span>${selo?`<span class="itemSelo">${esc(selo)}</span>`:""}</div><h3>${esc(linhas[0]||"Item")}</h3>
   ${linhas[1]?`<p class="itemValor">${esc(linhas[1])}</p>`:""}<p class="itemDesc">${esc(linhas[2]||"")}</p>
   ${b.link?`<a class="itemCta" href="${esc(b.link)}" ${/^https?:/.test(b.link)?'target="_blank" rel="noopener"':""}>${cta}</a>`:`<a class="itemCta" href="#contato">${cta}</a>`}</article>`}
  if(b.tipo==="galeria"){const urls=String(b.link||"").split(/[\n,]/).map(u=>u.trim()).filter(Boolean);
@@ -473,11 +568,16 @@ function conteudo(b){const t=esc(b.texto).replace(/\n/g,"<br>");
    document.getElementById("${id}fonte").textContent="Fonte: "+${JSON.stringify(url.trim())}}).catch(function(){var el=document.getElementById("${id}");if(el)el.textContent="Não deu para ler os dados."})})();<\/script>`}
  if(b.tipo==="divisor")return`<hr style="border:0;border-top:3px solid ${esc(b.cor)};margin:6px 0">`;
  if(b.tipo==="topoapp"){const [nome,cidade,selo]=String(b.texto||"").split("|");
-  return`<div class="museTopo"><strong>${esc(nome||site.nome)}</strong><span>${esc(cidade||"")}</span>${selo?`<em>${esc(selo)}</em>`:""}</div>`}
+  const partesNome=String(nome||site.nome).trim().split(/\s+/);
+  const iconeTopo=/^\p{Extended_Pictographic}/u.test(partesNome[0]||"")?partesNome[0]:(site.favicon||"🌐");
+  const nomeLimpo=(iconeTopo===partesNome[0]?partesNome.slice(1).join(" "):nome)||site.nome;
+  return`<div class="museTopo"><span class="museAvatar">${esc(iconeTopo)}</span><span class="museTopoNome"><strong>${esc(nomeLimpo)}</strong><small>${esc(cidade||"")}</small></span>${selo?`<em>${esc(selo)}</em>`:""}</div>`}
  if(b.tipo==="heroapp"){const p=String(b.texto||"").split("|");const chips=p.slice(3).filter(Boolean);
-  return`<div class="museHero"><small>${esc(p[0]||"")}</small><h1>${esc(p[1]||site.nome)}</h1><p>${esc(p[2]||"")}</p>
+  return`<div class="museHero"><div class="museHeroTexto"><small>${esc(p[0]||"")}</small><h1>${esc(p[1]||site.nome)}</h1><p>${esc(p[2]||"")}</p>
   ${chips.length?`<div class="museChips">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
-  <div class="museCtas"><a class="museCta1" href="#ofertas">Ver destaques ↓</a><a class="museCta2" href="#como">Como funciona</a></div></div>`}
+  <div class="museCtas"><a class="museCta1" href="#ofertas">Ver destaques ↓</a><a class="museCta2" href="#como">Como funciona</a></div></div>
+  <div class="museHeroArte" aria-hidden="true"><span class="museHeroIcone">${esc(site.favicon||"🌐")}</span>
+  <span class="museHeroSelo">⭐ em destaque</span><span class="museHeroSelo2">📱 feito para o celular</span></div></div>`}
  if(b.tipo==="indicadores"){const linhas=String(b.texto||"").split("\n").filter(Boolean);
   return`<div class="museIndicadores">${linhas.map(l=>{const [v,r,d]=l.split("|");
    return`<a href="${esc(d||"#inicio")}"><strong>${esc(v||"")}</strong><span>${esc(r||"")}</span><i>toca para ver →</i></a>`}).join("")}</div>`}
@@ -665,7 +765,7 @@ ${destaqueId?'var novoBloco=document.querySelector(".montandoNovo");if(novoBloco
    var menor=precos.length?Math.min.apply(null,precos):null;
    caixa.innerHTML=lista.length?lista.map(function(i){
     var p=precoNum(i.valor);var barato=menor!=null&&p===menor&&lista.length>1;
-    return '<article class="itemCard resultado'+(barato?" maisBarato":"")+'">'+(i.selo?'<span class="itemSelo">'+i.selo+'</span>':"")+
+    return '<article class="itemCard resultado'+(barato?" maisBarato":"")+'"><div class="itemCapa"><span class="itemIcone">⭐</span>'+(i.selo?'<span class="itemSelo">'+i.selo+'</span>':"")+'</div>'+
      (barato?'<span class="itemSelo barato">🏆 menor valor</span>':"")+"<h3>"+i.nome+"</h3>"+
      (i.valor?'<p class="itemValor">'+i.valor+"</p>":"")+'<p class="itemDesc">'+i.desc+"</p>"+
      '<a class="itemCta" href="'+i.link+'">Ver / pedir →</a></article>'}).join("")
@@ -824,6 +924,38 @@ body.montando .tela{display:block!important}
  .museAbas a{min-width:0;flex:1;padding:7px 2px}
  #whatsFlutuante{bottom:92px}
 }
+
+/* Visual novo do site gerado (19/12 noite): capa, arte e numeros iguais aos sites do Matheus */
+.museAvatar{width:44px;height:44px;flex:none;border-radius:14px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.35em}
+.museTopoNome{display:grid;line-height:1.15}.museTopoNome strong{font-size:1.22em;letter-spacing:-.02em}.museTopoNome small{opacity:.88;font-weight:650}
+.museHero{grid-template-columns:minmax(0,1.25fr) minmax(190px,.75fr);align-items:center}
+.museHeroTexto{display:grid;gap:14px;min-width:0}
+.museHeroArte{position:relative;min-height:230px;border-radius:24px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;overflow:hidden}
+.museHeroArte::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;top:-70px}
+.museHeroArte::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(34,197,94,.35);left:-50px;bottom:-60px}
+.museHeroIcone{position:relative;z-index:1;font-size:6rem;line-height:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.museHeroSelo,.museHeroSelo2{position:absolute;z-index:1;background:rgba(255,255,255,.92);color:#0b3b2e;border-radius:999px;padding:7px 13px;font-weight:850;font-size:.85em;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.museHeroSelo{left:14px;top:14px}.museHeroSelo2{right:14px;bottom:14px}
+.itemCard{padding:0;overflow:hidden;gap:0}
+.itemCapa{min-height:92px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px;
+ background:linear-gradient(135deg,#0b5d3b,#0ea5e9);position:relative;overflow:hidden}
+.itemCapa::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.18);right:-50px;top:-70px}
+.itemIcone{position:relative;z-index:1;font-size:2.3rem;line-height:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.itemCapa .itemSelo{position:relative;z-index:1;background:rgba(255,255,255,.94);color:#14532d}
+.itemCard h3{padding:16px 20px 0;font-size:1.28em}
+.itemCard .itemValor{padding:2px 20px 0;font-size:1.85em}
+.itemCard .itemDesc{padding:4px 20px 0}
+.itemCard .itemCta{margin:14px 20px 20px}
+.itemCard .itemSelo.barato{margin:12px 20px 0}
+.museIndicadores a{position:relative;overflow:hidden}
+.museIndicadores a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#22c55e,#0ea5e9)}
+.museIndicadores strong{color:#0b5d3b}
+.museAtalhos b{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#dcfce7,#bae6fd);display:grid;place-items:center}
+.telaTitulo{position:relative;padding-left:16px}
+body.appAtivo .tela.ativa .telaTitulo::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:7px;border-radius:99px;background:linear-gradient(180deg,#22c55e,#0ea5e9)}
+.tipo-subtitulo h2{font-size:1.6rem;letter-spacing:-.02em}
+.museAbas a.ativa{background:#22c55e;color:#052e16;outline:none}
+@media(max-width:700px){.museHero{grid-template-columns:1fr}.museHeroArte{min-height:170px}.museHeroIcone{font-size:4.6rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.revelar{opacity:1;transform:none;transition:none}}
 ${destaqueId?".montandoNovo{outline:5px solid #22c55e!important;outline-offset:3px;animation:montPop .55s ease}@keyframes montPop{0%{transform:scale(.94);opacity:.25}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}":""}
 ${css}
@@ -1191,6 +1323,22 @@ function criarAutomatico(mostrarMontagem){
  ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");
  if(mostrarMontagem===false)document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"});
  else verMontando(nome)}
+
+function estiloVitrine(botao,estilo){
+ const sel=$("autoEstilo");if(sel)sel.value=estilo;
+ document.querySelectorAll(".vitrineEstilos button").forEach(b=>b.classList.toggle("ativo",b===botao));
+ const cores={verde:["linear-gradient(135deg,#071a33,#0b3b2e 58%,#0b5d3b)","linear-gradient(135deg,#0b2440,#0b5d3b)","#0b3b2e"],
+  azul:["linear-gradient(135deg,#061a33,#0c2a4d 58%,#075985)","linear-gradient(135deg,#0c2a4d,#0284c7)","#0c2a4d"],
+  escuro:["linear-gradient(135deg,#030712,#111827 58%,#1f2937)","linear-gradient(135deg,#111827,#374151)","#111827"],
+  rosa:["linear-gradient(135deg,#2a0a1c,#831843 58%,#be185d)","linear-gradient(135deg,#831843,#ec4899)","#831843"],
+  quente:["linear-gradient(135deg,#2a1206,#7c2d12 58%,#c2410c)","linear-gradient(135deg,#7c2d12,#ea580c)","#7c2d12"]}[estilo];
+ if(!cores)return;
+ const card=document.querySelector(".vitrineCard");if(card)card.style.background=cores[0];
+ const hero=document.querySelector(".foneHero");if(hero)hero.style.background=cores[1];
+ const topo=document.querySelector(".foneTopo");if(topo)topo.style.background=cores[2];
+ const nav=document.querySelector(".foneNav");if(nav)nav.style.background=cores[2];
+ const capa=document.querySelector(".foneCard .capa");if(capa)capa.style.background=cores[1];
+ $("msgAutomatico").textContent="Estilo "+estilo+" escolhido. Toque em Ver montando agora e o site nasce nesse visual."}
 function ideiaAutomatica(){
  const ideias=[
   ["loja","Loja da Ana","roupas confortáveis para toda a família, com entrega no bairro","camisetas, bonés, ecobags","moderno"],
@@ -1291,11 +1439,15 @@ const EXEMPLOS=[
  {id:"memorial",emoji:"🕊️",nome:"Memorial Neiva",desc:"Fotos, vídeos e áudios de lembrança, guardados com carinho.",url:"https://matheusfs92.github.io/memorial-neiva/",tipo:"memorial",estilo:"rosa",descricao:"memória, fotos e histórias de quem a gente ama",itens:"fotos, vídeos, áudios de lembrança"},
  {id:"fabrica",emoji:"🏭",nome:"Fábrica de Scripts",desc:"Aprender Python e JavaScript do zero, com criadores e ferramentas.",url:"index.html",tipo:"servicos",estilo:"quente",descricao:"aprender a programar do zero e criar sites, aplicativos e scripts",itens:"Python do zero, JavaScript, criadores profissionais"}];
 function renderExemplos(){
+ const capasEx={emprego:"linear-gradient(135deg,#0c2a4d,#0284c7)",encartes:"linear-gradient(135deg,#0b3b2e,#22c55e)",
+  calculadora:"linear-gradient(135deg,#111827,#0f766e)",ada:"linear-gradient(135deg,#1e1b4b,#2563eb)",
+  memorial:"linear-gradient(135deg,#831843,#ec4899)",fabrica:"linear-gradient(135deg,#7c2d12,#ea580c)"};
  $("exemplosMeusSites").innerHTML=EXEMPLOS.map(e=>`<article class="exemploCard">
- <h3>${e.emoji} ${esc(e.nome)}</h3><p>${esc(e.desc)}</p>
+ <div class="exemploCapa" style="background:${capasEx[e.id]||capasEx.fabrica}"><span class="icone">${e.emoji}</span><strong>${esc(e.nome)}</strong></div>
+ <div class="exemploCorpo"><p>${esc(e.desc)}</p>
  <div class="acoesEx"><button class="btn primario" onclick="carregarExemplo('${e.id}',false)">▶️ Ver montando</button>
  <button class="btn" onclick="carregarExemplo('${e.id}',true)">🪄 Melhorar este exemplo</button>
- <a class="btn" style="text-decoration:none;text-align:center" href="${esc(e.url)}" target="_blank" rel="noopener">🌐 Abrir site real</a></div></article>`).join("")}
+ <a class="btn" style="text-decoration:none;text-align:center" href="${esc(e.url)}" target="_blank" rel="noopener">🌐 Abrir site real</a></div></div></article>`).join("")}
 function carregarExemplo(id,melhorar){
  const e=EXEMPLOS.find(x=>x.id===id);if(!e)return;
  $("autoTipo").value=e.tipo;$("autoNome").value=e.nome;$("autoDescricao").value=e.descricao;
@@ -1343,10 +1495,11 @@ const EXEMPLOS_YOUTUBE=[
 function renderExemplosYoutube(){
  const caixa=$("exemplosYoutube");if(!caixa)return;
  caixa.innerHTML=EXEMPLOS_YOUTUBE.map(e=>`<article class="exemploCard">
- <h3>${e.emoji} ${esc(e.nome)}</h3><p>${esc(e.desc)}</p>
+ <div class="exemploCapa" style="background:linear-gradient(135deg,#450a0a,#dc2626)"><span class="icone">${e.emoji}</span><strong>${esc(e.nome)}</strong></div>
+ <div class="exemploCorpo"><p>${esc(e.desc)}</p>
  <div class="acoesEx"><button class="btn primario" onclick="carregarExemploYoutube('${e.id}',false)">▶️ Ver montando</button>
  <button class="btn" onclick="carregarExemploYoutube('${e.id}',true)">🪄 Melhorar este exemplo</button>
- <a class="btn" style="text-decoration:none;text-align:center" href="${esc(e.url)}" target="_blank" rel="noopener">▶️ Abrir no YouTube</a></div></article>`).join("")}
+ <a class="btn" style="text-decoration:none;text-align:center" href="${esc(e.url)}" target="_blank" rel="noopener">▶️ Abrir no YouTube</a></div></div></article>`).join("")}
 function reempilharBlocos(){
  let y=20;blocos.forEach(b=>{b.y=y;y+=(b.h||120)+22})}
 function carregarExemploYoutube(id,melhorar){
