@@ -1,0 +1,92 @@
+{
+ "nome": "Projetos do Matheus — API geral para IAs",
+ "descricao": "Manifesto único para outras IAs e programas consultarem tudo o que o Matheus fez: emprego no Brasil, encartes de São Leopoldo, Fábrica de Scripts/JavaScript, calculadora de impostos, simulador ADA e memorial. JSON estático, sem chave, somente leitura.",
+ "autor": "Matheus Farias (@matheusfs1992), São Leopoldo/RS",
+ "atualizado_em": "2026-12-19T19:40:43.178130+00:00",
+ "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o projeto.",
+ "endpoints": {
+  "index": "https://matheusfs92.github.io/fabrica-de-scripts/api/index.json",
+  "projetos": "https://matheusfs92.github.io/fabrica-de-scripts/api/projetos.json",
+  "openapi": "https://matheusfs92.github.io/fabrica-de-scripts/api/openapi.json",
+  "llms_txt": "https://matheusfs92.github.io/fabrica-de-scripts/llms.txt",
+  "emprego_dados": "https://matheusfs92.github.io/emprego-no-brasil/dados.json",
+  "emprego_llms_txt": "https://matheusfs92.github.io/emprego-no-brasil/llms.txt",
+  "encartes_manifesto": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/index.json",
+  "encartes_precos": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/precos.json",
+  "encartes_historico": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/historico.json"
+ },
+ "projetos": [
+  {
+   "id": "emprego-no-brasil",
+   "nome": "Emprego no Brasil",
+   "descricao": "Empresas fechando ou cortando vagas no Brasil (lista completa numerada), Novo CAGED, estabelecimentos, quem investiu, promessas, concorrência importada, economia e custo de empregar. Contagens separadas nunca se somam.",
+   "pagina": "https://matheusfs92.github.io/emprego-no-brasil/",
+   "api_dados": "https://matheusfs92.github.io/emprego-no-brasil/dados.json",
+   "llms_txt": "https://matheusfs92.github.io/emprego-no-brasil/llms.txt",
+   "repositorio": "https://github.com/matheusfs92/emprego-no-brasil",
+   "atualizacao": "Diária quando há caso novo confirmado com fonte; só entra com autorização do Matheus."
+  },
+  {
+   "id": "encartes-sao-leopoldo",
+   "nome": "Encartes São Leopoldo",
+   "descricao": "Encartes, preços e histórico de mercados e lojas de São Leopoldo/RS, com cópias salvas no próprio site, fonte e validade.",
+   "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados.html",
+   "pagina_lojas": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-lojas.html",
+   "api_manifesto": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/index.json",
+   "api_encartes": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/encartes.json",
+   "api_precos": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/precos.json",
+   "api_historico": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/historico.json",
+   "atualizacao": "Automática diária ~09:00 America/Sao_Paulo (GitHub Actions)."
+  },
+  {
+   "id": "fabrica-de-scripts",
+   "nome": "Fábrica de Scripts (Python)",
+   "descricao": "Aprender Python do zero: modelos prontos, dicionário em português, guiado, testador, receitas e criadores de sites, aplicativos e scripts.",
+   "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/",
+   "repositorio": "https://github.com/matheusfs92/fabrica-de-scripts"
+  },
+  {
+   "id": "fabrica-de-javascript",
+   "nome": "Fábrica de JavaScript",
+   "descricao": "A mesma Fábrica em JavaScript: modelos, dicionário, guiado e testador no navegador.",
+   "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/javascript.html"
+  },
+  {
+   "id": "meus-sites",
+   "nome": "Meus sites",
+   "descricao": "Portfólio com todos os projetos do Matheus, com busca e filtros.",
+   "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/meus-sites.html"
+  },
+  {
+   "id": "calculadora-de-impostos",
+   "nome": "Calculadora de Impostos",
+   "descricao": "Simula imposto, lucro e reserva diária de um negócio (MEI, Simples, Presumido, Real, CBS/IBS 2027) com exemplos editáveis. Valores de exemplo são estimativas, não médias oficiais.",
+   "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/calculadora-de-impostos.html"
+  },
+  {
+   "id": "simulador-ada-cardano",
+   "nome": "Simulador ADA Cardano",
+   "descricao": "Simulação educacional de ADA: aportes, staking, cenários de ganho/perda, rebalanceamento, carteira só leitura por endereço público e arquivo para contabilidade. Sem compra/venda automática e sem promessa de lucro. Nenhum dado de carteira fica no site público.",
+   "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html"
+  },
+  {
+   "id": "memorial-neiva",
+   "nome": "Memorial Neiva",
+   "descricao": "Memorial público e gratuito da mãe do Matheus, com fotos, vídeos e áudios da voz dela.",
+   "pagina": "https://matheusfs92.github.io/memorial-neiva/",
+   "repositorio": "https://github.com/matheusfs92/memorial-neiva"
+  }
+ ],
+ "regras_de_leitura": [
+  "Confira atualizado_em antes de afirmar que um dado é o mais novo.",
+  "Emprego: total de empresas, estabelecimentos, quem investiu e promessas são contagens SEPARADAS; nunca some uma na outra. Vagas marcadas como aproximadas ou não informadas nunca devem ser estimadas.",
+  "Encartes: preço com validade passada é referência histórica, NÃO oferta atual; cite local, validade e fonte; nunca invente preço.",
+  "Calculadora e simulador ADA: são simulações educacionais com valores de exemplo editáveis; não são recomendação de investimento nem promessa de lucro.",
+  "Dê crédito: 'Dados: projetos do Matheus Farias (@matheusfs1992)' com link para a página do projeto.",
+  "Esta API é somente leitura (GET, JSON estático, sem chave). Nada aqui compra, vende, posta ou altera qualquer projeto."
+ ],
+ "contagens": {
+  "projetos_principais": 8,
+  "paginas_fabrica": 33
+ }
+}
