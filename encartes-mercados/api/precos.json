@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T16:56:17.489667+00:00",
+ "atualizado_em": "2026-12-19T18:00:04.241188+00:00",
  "cidade": "São Leopoldo/RS",
  "moeda": "BRL",
  "regras": [
@@ -9,7 +9,7 @@
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
  ],
- "total_precos": 103,
+ "total_precos": 108,
  "precos": [
   {
    "tipo": "loja",
@@ -494,6 +494,39 @@
   },
   {
    "tipo": "mercado",
+   "produto": "Cenoura (kg)",
+   "preco_brl": 2.99,
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "validade": "02/12/2026",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 1,49)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
+   "produto": "Laranja suco (kg)",
+   "preco_brl": 2.99,
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "validade": "02/12/2026",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 2,49)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
+   "produto": "Chuchu (kg)",
+   "preco_brl": 2.99,
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "validade": "02/12/2026",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 2,49)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
    "produto": "Cerveja Schin lata 473ml",
    "preco_brl": 3.19,
    "local": "São Jorge Vicentina — Rua Principal, 85",
@@ -633,6 +666,17 @@
    "validade": "10/12/2026",
    "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
+   "produto": "Maçã Fuji (kg)",
+   "preco_brl": 4.99,
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "validade": "02/12/2026",
+   "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 3,99)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
    "origem": "conferido em fonte"
   },
   {
@@ -1084,6 +1128,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
+   "origem": "conferido em fonte"
+  },
+  {
+   "tipo": "mercado",
+   "produto": "Carne moída de 2ª (kg)",
+   "preco_brl": 24.99,
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "validade": "14/12/2026",
+   "encarte": "Super Oferta 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
    "origem": "conferido em fonte"
   },
   {
