@@ -71,15 +71,26 @@ def categoria(nome, padrao="outros"):
     return padrao
 
 
+# São Leopoldo é UTC-3 fixo (o Brasil não tem mais horário de verão).
+# A API do Macromix manda as datas em UTC: o fim "2026-12-20T01:30Z" é
+# 19/12 às 22:30 aqui — sem converter, a validade aparece um dia a mais.
+FUSO_SAO_LEOPOLDO = timezone(timedelta(hours=-3))
+
+
+def parse_iso(iso):
+    dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
 def data_br(iso):
     try:
-        return datetime.fromisoformat(iso.replace("Z", "+00:00")).strftime("%d/%m/%Y")
+        return parse_iso(iso).astimezone(FUSO_SAO_LEOPOLDO).strftime("%d/%m/%Y")
     except Exception:
         return iso or ""
 
 
 def coletar_macromix(saida):
-    hoje = datetime.now(timezone.utc)
+    agora = datetime.now(timezone.utc)
     try:
         encartes = json.loads(baixar(MACROMIX_API + "/encartes"))
     except Exception as e:
@@ -88,7 +99,10 @@ def coletar_macromix(saida):
     for e in encartes:
         fim = e.get("dataFim") or ""
         try:
-            vigente = datetime.fromisoformat(fim.replace("Z", "+00:00")) >= hoje
+            # vigente de verdade: já começou E ainda não acabou.
+            # Encarte que começa depois (ex.: dia 21 visto no dia 19)
+            # não conta como vigente.
+            vigente = parse_iso(e.get("dataInicio", "")) <= agora <= parse_iso(fim)
         except Exception:
             vigente = False
         saida["encartes"].append({
@@ -105,8 +119,13 @@ def coletar_macromix(saida):
     atuais = 0
     for o in ofertas:
         try:
-            if datetime.fromisoformat((o.get("dataFinal") or "").replace("Z", "+00:00")) < hoje:
-                continue
+            if parse_iso(o.get("dataFinal") or "") < agora:
+                continue          # já venceu
+            try:
+                if parse_iso(o.get("dataInicio") or "") > agora:
+                    continue      # ainda não começou
+            except Exception:
+                pass
         except Exception:
             continue
         atuais += 1
@@ -211,11 +230,17 @@ def arquivar_historico(saida):
                 "mercado": p["mercado"], "categoria": p["categoria"],
                 "fonte": p.get("fonte", ""), "origem": p.get("encarte", "")})
             vistos.add(k); novos += 1
-    enc_vistos = {(sem_acento(e["titulo"]), e["inicio"]) for e in hist.get("encartes", [])}
+    enc_guardados = {(sem_acento(e["titulo"]), e["inicio"]): e
+                     for e in hist.get("encartes", [])}
     for e in saida["encartes"]:
         k = (sem_acento(e["titulo"]), e["inicio"])
-        if k not in enc_vistos:
-            hist.setdefault("encartes", []).append(e); enc_vistos.add(k)
+        if k in enc_guardados:
+            # mesmo encarte: atualiza fim/vigente/link/capa com a coleta
+            # de hoje (corrige validade gravada errada), sem duplicar
+            # nem apagar o registro guardado.
+            enc_guardados[k].update(e)
+        else:
+            hist.setdefault("encartes", []).append(e); enc_guardados[k] = e
     hist["precos"].sort(key=lambda p: (p["data"], p["produto"]))
     hist["atualizado_em"] = datetime.now(timezone.utc).isoformat()
     hist.setdefault("nota", "Histórico real: cada registro é um preço "
