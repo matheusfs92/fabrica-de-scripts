@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T15:29:19.484617+00:00",
+ "atualizado_em": "2026-12-19T15:34:48.769371+00:00",
  "nota": "Histórico real: cada registro é um preço publicado/conferido naquela data, com fonte. Nada é estimado. O coletor adiciona uma coleta nova a cada vez que roda.",
  "precos": [
   {
@@ -84,6 +84,258 @@
    "origem": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)"
   },
   {
+   "data": "2026-11-27",
+   "produto": "Arroz branco Maninho 5kg",
+   "preco": 17.69,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Cerveja Heineken lata 473ml",
+   "preco": 5.48,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Cerveja Schin lata 473ml",
+   "preco": 3.19,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Detergente Zavaski 500ml",
+   "preco": 1.58,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Doritos 183g",
+   "preco": 9.99,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Energético Red Horse 2L",
+   "preco": 7.79,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Leite condensado Italac 395g",
+   "preco": 4.88,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Leite integral Dalia 1L",
+   "preco": 3.88,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "Papel higiênico Florax 12 rolos x 20m",
+   "preco": 8.88,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "origem": "Black Friday 26–27/11/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Alface unidade",
+   "preco": 0.99,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Amaciante Downy 1L",
+   "preco": 9.49,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Cerveja Proibida lata 473ml",
+   "preco": 2.98,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Costela bovina (kg)",
+   "preco": 29.99,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Leite Santa Clara 1L",
+   "preco": 3.88,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Linguiça Borussia 500g",
+   "preco": 11.88,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Morango bandeja",
+   "preco": 4.88,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-11-29",
+   "produto": "Ovos brancos 30 unidades",
+   "preco": 11.88,
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "origem": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)"
+  },
+  {
+   "data": "2026-12-08",
+   "produto": "Bacon Fricasa pedaços (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "origem": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-08",
+   "produto": "Biscoito Bauducco Speculoos 84g",
+   "preco": 0.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "origem": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-08",
+   "produto": "Lentilha CBS 400g",
+   "preco": 3.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "origem": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-08",
+   "produto": "Lombo canadense Pamplona 180g",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "origem": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-08",
+   "produto": "Ovos brancos bandeja 20 un",
+   "preco": 8.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "origem": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-10",
+   "produto": "Alcatra e maminha pedaços (kg)",
+   "preco": 49.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "origem": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-10",
+   "produto": "Bolinha picanha/alcatra/maminha (kg)",
+   "preco": 59.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "origem": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-10",
+   "produto": "Coxa e sobrecoxa de frango congelada tradicional (kg)",
+   "preco": 7.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "origem": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-10",
+   "produto": "Manteiga Friolack com sal 200g",
+   "preco": 3.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "origem": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-10",
+   "produto": "Pepino em conserva Ivoti 250g",
+   "preco": 6.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "origem": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-10",
+   "produto": "Pão de sanduíche Panitts 450g",
+   "preco": 4.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "origem": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)"
+  },
+  {
    "data": "2026-12-11",
    "produto": "Carne moída bovina (kg) (clube ávila+)",
    "preco": 35.99,
@@ -154,6 +406,60 @@
    "categoria": "cesta",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
    "origem": "Sexta da Carne 11/12/2026 (vencido, referência)"
+  },
+  {
+   "data": "2026-12-15",
+   "produto": "Bacon Fricasa pedaços (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "origem": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-15",
+   "produto": "Lentilha CBS 400g",
+   "preco": 3.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "origem": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-15",
+   "produto": "Lombo canadense Pamplona 180g",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "origem": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-15",
+   "produto": "Ovos brancos bandeja 20 un",
+   "preco": 8.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "origem": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-15",
+   "produto": "Papel higiênico Florax folha dupla 12 rolos",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "higiene",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "origem": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)"
+  },
+  {
+   "data": "2026-12-15",
+   "produto": "Risoles grande de carne 150g",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "origem": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)"
   },
   {
    "data": "2026-12-16",
@@ -310,12 +616,192 @@
   },
   {
    "data": "2026-12-19",
+   "produto": "Bacon Aurora (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Bacon Pamplona Fatiado",
+   "preco": 13.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Biscoito Luanitos Maria",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Bombom Nestle Caixa",
+   "preco": 10.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Bombom Nestle Especialidades 10% Desc",
+   "preco": 10.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Bovina Alcatra (kg)",
+   "preco": 49.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Bovina Bolinha (kg)",
+   "preco": 64.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Bovina Maminha (kg)",
+   "preco": 49.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Cerveja Heineken",
+   "preco": 5.49,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Chopp Adoma Puro Malte",
+   "preco": 7.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Creme de Leite Ccgl",
+   "preco": 2.29,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Doce Leite Parmalat Uru",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Dueto Petitosa Ervilha/Milho",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
    "produto": "Leite Ninho UHT integral 1L",
    "preco": 6.29,
    "mercado": "Rissul Online",
    "categoria": "cesta",
    "fonte": "https://www.rissul.com.br/ofertas-nestle",
    "origem": "Ofertas Nestlé (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Lentilha Cbs Tp2",
+   "preco": 3.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Linguiça Alibem Fina Calabresa",
+   "preco": 4.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Linguiça Seara Calabresa",
+   "preco": 6.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Margarina Doriana Light",
+   "preco": 4.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Nata (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Nata Biolat",
+   "preco": 5.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Nata Petry",
+   "preco": 14.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
   },
   {
    "data": "2026-12-19",
@@ -352,6 +838,87 @@
    "categoria": "higiene",
    "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
    "origem": "Loja online (preço publicado, conferir)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Pepino Conserva Ivoti Tradicional",
+   "preco": 5.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Pizza Lebon Calabresa",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Pizza Lebon Frango com Requeijão",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Pizza Lebon Lombo com Requeijão",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Queijo Coalho Friolack com Orégano",
+   "preco": 16.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Refrigerante Pepsi",
+   "preco": 6.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Risoles a Milanesa",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Sui Pernil sem Pele (kg)",
+   "preco": 12.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
+  },
+  {
+   "data": "2026-12-19",
+   "produto": "Sui Salsichão Borrussia (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "origem": "Plataforma de ofertas (link da bio)"
   }
  ],
  "encartes": [
