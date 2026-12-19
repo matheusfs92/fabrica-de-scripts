@@ -580,7 +580,7 @@ function renderSalvos(tipo){
     const capa=e.arquivos.find(a=>a.tipo!=='pdf');
     const mb=(e.total_bytes/1048576).toFixed(1).replace('.',',');
     return `<article class="salvo">
-     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async"></a>`:''}
+     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
      <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
      <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
