@@ -43,8 +43,17 @@ Fontes reais, sem precisar da Muse:
     mesmo encarte em coautoria), Vandeco e São Jorge.
  9. Encartes de Facebook (encartes-facebook.json): mesmo esquema —
     post público/share, imagem principal em tamanho cheio copiada
-    para dentro do site (Rede Ávila, São Jorge; Nunes é vigiado na
-    página pública e entra aqui quando houver post de encarte).
+    para dentro do site (Rede Ávila, São Jorge, Diehl Atacadista;
+    Nunes é vigiado na página pública e entra aqui quando houver
+    post de encarte).
+10. Diehl Atacadista (Av. Arnaldo Pereira da Silva, 05, Santos
+    Dumont; facebook.com/diehlatacadista, link share enviado pelo
+    Matheus em 19/12/2026): oferta sai no Facebook (Segunda do
+    Frango, Terça e Quarta do Hortifruti). O script vigia o perfil
+    todo dia e os posts de encarte listados em encartes-facebook.json
+    são copiados para dentro do site com dedupe (mesmo post/imagem
+    não entra 2x); o vigia do perfil não cria encarte solto para não
+    duplicar o post já copiado.
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -82,6 +91,8 @@ ECO_INSTAGRAM = "https://www.instagram.com/ecoatacadista_/"
 ECONOMIX_INSTAGRAM = "https://www.instagram.com/supereconomix/"
 ECONOMIX_FACEBOOK = "https://www.facebook.com/Supereconomix"
 SAO_JORGE_INSTAGRAM = "https://www.instagram.com/saojorgevicentina/"
+DIEHL_FACEBOOK = "https://www.facebook.com/diehlatacadista"
+DIEHL_SHARE = "https://www.facebook.com/share/1NJkbMyiky/"
 OUTRAS_FONTES = [
     {"mercado": "Macromix Atacado (ofertas)", "url": "https://macromixatacado.com.br/ofertas"},
     {"mercado": "Rede Ávila Supermercados (ofertas)", "url": REDE_AVILA_URL},
@@ -92,6 +103,7 @@ OUTRAS_FONTES = [
     {"mercado": "Grupo Economix — Eco Atacadista, Av. Mauá (Instagram)", "url": ECO_INSTAGRAM},
     {"mercado": "Grupo Economix — Super Economix (Facebook)", "url": ECONOMIX_FACEBOOK},
     {"mercado": "São Jorge Vicentina — Rua Principal, 85 (Instagram)", "url": SAO_JORGE_INSTAGRAM},
+    {"mercado": "Diehl Atacadista — Santos Dumont (Facebook)", "url": DIEHL_FACEBOOK},
     {"mercado": "Atacadão São Leopoldo", "url": "https://ofertas.seusfolhetos.com.br/lojas/sao-leopoldo/atacadao/av-arnaldo-pereira-da-silva-1223"},
     {"mercado": "Rissul Online", "url": "https://www.rissul.com.br/"},
     {"mercado": "Zaffari", "url": "https://www.zaffari.com.br/ofertas"},
@@ -502,6 +514,34 @@ def coletar_grupo_economix(saida):
 def coletar_sao_jorge(saida):
     coletar_instagram_ofertas(saida, "São Jorge Vicentina",
                               "@saojorgevicentina", SAO_JORGE_INSTAGRAM)
+
+def coletar_diehl(saida):
+    """Diehl Atacadista (Santos Dumont): oferta sai no Facebook.
+    Vigia o perfil público todo dia; a cópia do encarte entra pelos
+    posts listados em encartes-facebook.json (dedupe por post/sha256
+    no arquivar_arquivos). O vigia não cria encarte a partir do
+    perfil para não duplicar post já copiado nem pegar foto de
+    perfil. Bloqueio -> aviso, sem inventar oferta."""
+    try:
+        html = baixar(DIEHL_FACEBOOK).replace("&amp;", "&")
+    except Exception as e:
+        saida["avisos"].append(
+            f"Diehl Atacadista: Facebook não abriu para o robô ({e}); "
+            "encartes listados continuam copiados neste site e o "
+            "script tenta de novo todo dia.")
+        return
+    if "diehlatacadista" not in html.lower() and "Diehl" not in html:
+        saida["avisos"].append(
+            "Diehl Atacadista: Facebook entregou só tela de login "
+            "para o robô; encartes listados seguem copiados neste "
+            "site, conferir oferta nova no link oficial.")
+    else:
+        saida["avisos"].append(
+            "Diehl Atacadista (Santos Dumont): Facebook oficial "
+            "vigiado todo dia; encarte novo entra em "
+            "encartes-facebook.json e é copiado para dentro do site "
+            "sem duplicar.")
+
 
 def imagens_post_instagram(url_post):
     """Páginas do encarte de um post público do Instagram, pela
@@ -1127,6 +1167,7 @@ def main():
     coletar_vandeco(saida)
     coletar_grupo_economix(saida)
     coletar_sao_jorge(saida)
+    coletar_diehl(saida)
     _coletar_encartes_posts(saida, "encartes-instagram.json",
                             imagens_post_instagram, "Instagram")
     _coletar_encartes_posts(saida, "encartes-facebook.json",
