@@ -320,3 +320,17 @@ carne moída 14/12/2026 e Ofertas do Hortifruti 02/12/2026
 (Facebook) e Quarta do Açougue 16/12/2026 (Instagram) — vencidos/
 referência, com preços conferidos no histórico. Post novo:
 adicionar no JSON da rede onde saiu.
+
+## Maxireal Atacados — Facebook/Instagram (19/12/2026)
+
+Link share enviado pelo Matheus (`facebook.com/share/1JsmBjryMG/`)
+= **Maxireal Atacados** (Sapiranga, Portão RS-240 e Estância
+Velha; `@maxirealatacados`). Mesmo esquema do Diehl/Monaco/
+Vasconcelos: `coletar_maxireal` vigia o perfil todo dia e os
+posts de encarte listados em `encartes-instagram.json` são
+copiados para dentro do site com dedupe. Entraram bastante
+encarte de dezembro/2026: Arrastão de Ofertas 18–20/12
+(vigente), Ofertas da Semana 15–17, 08–10, 01–03/12 e
+24–26/11, Segunda-feira 14 e 07/12, Super Ofertas 11–13 e
+04–06/12 (vencidos/referência). Post novo: adicionar em
+`encartes-instagram.json`.
