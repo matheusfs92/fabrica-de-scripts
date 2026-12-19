@@ -21,6 +21,21 @@ Fontes reais, sem precisar da Muse:
     saem no Facebook/Instagram. O script olha a página pública todo
     dia, tenta achar imagem de encarte e avisa quando a rede social
     bloqueia o robô — sem inventar oferta.
+ 5. Mercado Vandeco (Scharlau, @mercado_vandeco): oferta do dia no
+    Instagram e plataforma de ofertas no link da bio (linktr.ee ->
+    consulta.cpwhats.com.br/ofertas/...). O script olha o perfil
+    público todo dia, acha a plataforma e lê os produtos com preço
+    e validade dela direto para a comparação e o histórico.
+ 6. Grupo Economix: Super Economix (@supereconomix, lojas em São
+    Leopoldo) e Eco Atacadista (@ecoatacadista_, Av. Mauá, 2035,
+    Santos Dumont) são o mesmo grupo e publicam o mesmo encarte em
+    coautoria — o vigia olha os dois perfis, mas deduplica link da
+    bio, plataforma e produto igual para não contar a oferta 2x.
+    Não foi achado site próprio de ofertas; a oferta sai no
+    Instagram/Facebook oficial.
+ 7. São Jorge Vicentina (@saojorgevicentina, Rua Principal, 85,
+    Vicentina): mesmo vigia de Instagram — perfil público, link da
+    bio e plataforma de ofertas se houver.
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -33,7 +48,7 @@ Limite honesto: encarte do Macromix é imagem no Issuu; o preço de
 dentro da imagem não vira número automático (entra capa + link).
 Nunca inventa preço: só o que a fonte publica.
 """
-import hashlib, ipaddress, json, re, socket, sys, unicodedata
+import hashlib, html as html_lib, ipaddress, json, re, socket, sys, unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -53,11 +68,21 @@ REDE_AVILA_URL = "https://www.redeavila.com.br/ofertas"
 REDE_AVILA_VALIDADE_CONFERIDA = {"45ef114d": ("11/04/2024", "14/04/2024")}
 NUNES_FACEBOOK = "https://www.facebook.com/ComercialNunesLTDA"
 NUNES_INSTAGRAM = "https://www.instagram.com/comercial.nunes/"
+VANDECO_INSTAGRAM = "https://www.instagram.com/mercado_vandeco/"
+ECO_INSTAGRAM = "https://www.instagram.com/ecoatacadista_/"
+ECONOMIX_INSTAGRAM = "https://www.instagram.com/supereconomix/"
+ECONOMIX_FACEBOOK = "https://www.facebook.com/Supereconomix"
+SAO_JORGE_INSTAGRAM = "https://www.instagram.com/saojorgevicentina/"
 OUTRAS_FONTES = [
     {"mercado": "Macromix Atacado (ofertas)", "url": "https://macromixatacado.com.br/ofertas"},
     {"mercado": "Rede Ávila Supermercados (ofertas)", "url": REDE_AVILA_URL},
     {"mercado": "Supermercado Nunes — Campina (Facebook)", "url": NUNES_FACEBOOK},
     {"mercado": "Supermercado Nunes — Campina (Instagram)", "url": NUNES_INSTAGRAM},
+    {"mercado": "Mercado Vandeco — Scharlau (Instagram)", "url": VANDECO_INSTAGRAM},
+    {"mercado": "Grupo Economix — Super Economix (Instagram)", "url": ECONOMIX_INSTAGRAM},
+    {"mercado": "Grupo Economix — Eco Atacadista, Av. Mauá (Instagram)", "url": ECO_INSTAGRAM},
+    {"mercado": "Grupo Economix — Super Economix (Facebook)", "url": ECONOMIX_FACEBOOK},
+    {"mercado": "São Jorge Vicentina — Rua Principal, 85 (Instagram)", "url": SAO_JORGE_INSTAGRAM},
     {"mercado": "Atacadão São Leopoldo", "url": "https://ofertas.seusfolhetos.com.br/lojas/sao-leopoldo/atacadao/av-arnaldo-pereira-da-silva-1223"},
     {"mercado": "Rissul Online", "url": "https://www.rissul.com.br/"},
     {"mercado": "Zaffari", "url": "https://www.zaffari.com.br/ofertas"},
@@ -326,6 +351,148 @@ def coletar_nunes(saida):
     saida["avisos"].append(
         "Supermercado Nunes: imagens achadas no Facebook oficial e "
         "salvas neste site; validade conferir no encarte.")
+
+
+def produtos_plataforma_ofertas(html):
+    """Produtos com preço da plataforma de ofertas do link da bio
+    (consulta.cpwhats.com.br/ofertas/<loja>): a página lista nome,
+    preço de/por e validade ("Até 20/12"). Lê do texto da página,
+    sem inventar: só entra o que casar nome + preço + validade."""
+    texto = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    texto = html_lib.unescape(re.sub(r"<[^>]+>", "\n", texto))
+    linhas = [re.sub(r"\s+", " ", l).strip() for l in texto.splitlines()]
+    linhas = [l for l in linhas if l]
+    produtos, vistos = [], set()
+    padrao = re.compile(
+        r"^(?P<nome>.{3,80}?)\s+(?:de\s+)?R\$\s*[\d.]+,\d{2}\s+"
+        r"R\$\s*(?P<preco>[\d.]+,\d{2})(?P<kg>\s+o kg)?\s+"
+        r"Até\s+(?:\w+,\s*)?(?P<validade>\d{2}/\d{2})", re.I)
+    # nome e preços podem vir em linhas separadas: junta janelas curtas
+    for i in range(len(linhas)):
+        janela = " ".join(linhas[i:i + 4])
+        m = padrao.match(janela)
+        if not m:
+            continue
+        nome = re.sub(r"^(Valem hoje|Ofertas?)\b[^A-ZÀ-Ú]*", "", m.group("nome")).strip(" -·")
+        if len(nome) < 3 or sem_acento(nome) in vistos:
+            continue
+        vistos.add(sem_acento(nome))
+        if m.group("kg") and "(kg)" not in nome:
+            nome += " (kg)"
+        produtos.append({"produto": nome,
+                         "preco": float(m.group("preco").replace(".", "").replace(",", ".")),
+                         "validade": "até " + m.group("validade")})
+    return produtos
+
+
+def coletar_instagram_ofertas(saida, nome, handle, url, vistos_grupo=None):
+    """Vigia de Instagram de mercado: olha o perfil público todo dia,
+    procura o link da bio (linktr.ee) e, dentro dele, o botão de
+    ofertas. Achando plataforma de ofertas com preço publicado
+    (ex.: cpwhats), lê os produtos para a comparação/histórico.
+    Instagram costuma entregar só tela de login para robô — nesse
+    caso registra o aviso, sem inventar oferta. Com vistos_grupo
+    (Grupo Economix), link da bio/plataforma/produto já lido pelo
+    outro perfil do mesmo grupo é pulado: mesma oferta, 1 registro."""
+    try:
+        html = baixar(url).replace("\\/", "/").replace("&amp;", "&")
+    except Exception as e:
+        saida["avisos"].append(
+            f"{nome}: Instagram não abriu para o robô ({e}); "
+            f"oferta do dia conferir no {handle}.")
+        return
+    m = re.search(r"https://linktr\.ee/[A-Za-z0-9_.-]+", html)
+    if not m:
+        saida["avisos"].append(
+            f"{nome}: o Instagram não entregou o link da bio para o robô "
+            f"(tela de login/bloqueio). O script olha todo dia; oferta "
+            f"do dia conferir no {handle} e preço conferido entra no "
+            "histórico.")
+        return
+    link_bio = m.group(0)
+    if vistos_grupo is not None:
+        if link_bio in vistos_grupo:
+            saida["avisos"].append(
+                f"{nome}: mesmo link da bio do outro perfil do grupo "
+                "— deduplicado, oferta não conta 2x.")
+            return
+        vistos_grupo.add(link_bio)
+    saida["outras_fontes"].append(
+        {"mercado": f"{nome} — link da bio (ofertas)", "url": link_bio})
+    try:
+        pagina = baixar(link_bio).replace("\\/", "/").replace("&amp;", "&")
+    except Exception as e:
+        saida["avisos"].append(
+            f"{nome}: link da bio achado ({link_bio}), mas a página não "
+            f"abriu para o robô ({e}).")
+        return
+    ofertas = [u for u in re.findall(r"https://[^\"' ]+", pagina)
+               if "oferta" in sem_acento(u)
+               and not any(t in u for t in ("linktr.ee", "instagram.com",
+                                            "facebook.com", "wa.me"))]
+    if not ofertas:
+        saida["avisos"].append(
+            f"{nome}: link da bio ligado em Mercados acompanhados; "
+            "botão de ofertas conferir lá dentro.")
+        return
+    url_ofertas = ofertas[0]
+    if vistos_grupo is not None:
+        if url_ofertas in vistos_grupo:
+            saida["avisos"].append(
+                f"{nome}: mesma plataforma de ofertas do outro perfil "
+                "do grupo — deduplicado, preço não conta 2x.")
+            return
+        vistos_grupo.add(url_ofertas)
+    saida["outras_fontes"].append(
+        {"mercado": f"{nome} — plataforma de ofertas", "url": url_ofertas})
+    try:
+        produtos = produtos_plataforma_ofertas(baixar(url_ofertas))
+    except Exception as e:
+        produtos = []
+        saida["avisos"].append(
+            f"{nome}: plataforma de ofertas ligada, mas não abriu para "
+            f"o robô ({e}).")
+    for pr in produtos:
+        if vistos_grupo is not None:
+            chave = ("produto", sem_acento(pr["produto"]), pr["preco"])
+            if chave in vistos_grupo:
+                continue
+            vistos_grupo.add(chave)
+        saida["produtos"].append({
+            "produto": pr["produto"], "preco": pr["preco"], "mercado": nome,
+            "categoria": categoria(pr["produto"]),
+            "encarte": "Plataforma de ofertas (link da bio)",
+            "validade": pr["validade"], "fonte": url_ofertas, "imagem": ""})
+    if produtos:
+        saida["avisos"].append(
+            f"{nome}: {len(produtos)} ofertas com preço lidas da "
+            "plataforma do link da bio (comparação + histórico).")
+    else:
+        saida["avisos"].append(
+            f"{nome}: plataforma de ofertas ligada em Mercados "
+            "acompanhados; preço conferir lá dentro.")
+
+
+def coletar_vandeco(saida):
+    coletar_instagram_ofertas(saida, "Mercado Vandeco — Scharlau",
+                              "@mercado_vandeco", VANDECO_INSTAGRAM)
+
+
+def coletar_grupo_economix(saida):
+    """Super Economix + Eco Atacadista = Grupo Economix (mesmo
+    encarte em coautoria nos dois perfis). Olha os dois, mas com
+    conjunto de vistos compartilhado: bio, plataforma e produto
+    igual entram uma vez só."""
+    vistos = set()
+    coletar_instagram_ofertas(saida, "Grupo Economix — Super Economix",
+                              "@supereconomix", ECONOMIX_INSTAGRAM, vistos)
+    coletar_instagram_ofertas(saida, "Grupo Economix — Eco Atacadista",
+                              "@ecoatacadista_", ECO_INSTAGRAM, vistos)
+
+
+def coletar_sao_jorge(saida):
+    coletar_instagram_ofertas(saida, "São Jorge Vicentina",
+                              "@saojorgevicentina", SAO_JORGE_INSTAGRAM)
 
 def arquivar_historico(saida):
     """Guarda a coleta de hoje no historico.json (preços + encartes).
@@ -856,6 +1023,9 @@ def main():
     coletar_rissul(saida)
     coletar_rede_avila(saida)
     coletar_nunes(saida)
+    coletar_vandeco(saida)
+    coletar_grupo_economix(saida)
+    coletar_sao_jorge(saida)
     vistos, unicos = set(), []
     for p in saida["produtos"]:
         k = (p["mercado"], sem_acento(p["produto"]), p["preco"])
