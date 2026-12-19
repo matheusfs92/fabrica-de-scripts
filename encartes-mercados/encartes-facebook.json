@@ -1,5 +1,5 @@
 {
- "nota": "Encartes de Facebook para COPIAR para dentro deste site (não só link externo/share). O coletor lê o post público, pega a imagem principal em tamanho cheio (og:image sem corte), baixa para arquivos/, confere a assinatura e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Página de perfil sem post de encarte não entra (foto de perfil é descartada).",
+ "nota": "Encartes de Facebook para COPIAR para dentro deste site (não só link externo/share). O coletor lê o post público, pega a imagem principal em tamanho cheio (og:image sem corte); carrossel com \"instagram_url\" (mesmo post no Instagram) copia TODAS as páginas de lá, baixa para arquivos/, confere a assinatura e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Página de perfil sem post de encarte não entra (foto de perfil é descartada).",
  "encartes": [
   {
    "mercado": "Rede Ávila Supermercados",
@@ -48,7 +48,8 @@
    "titulo": "Carrinho Cheio Natal Monaco 18–20/12/2026",
    "inicio": "18/12/2026",
    "fim": "20/12/2026",
-   "url": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l"
+   "url": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l",
+   "instagram_url": "https://www.instagram.com/p/DhGHHFiBD2t/"
   }
  ]
 }
