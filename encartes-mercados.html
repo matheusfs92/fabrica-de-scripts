@@ -290,7 +290,7 @@ html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
 <div class="topo"><div class="topo-in">
 <a class="marca-link" href="#inicio" aria-label="Voltar ao início"><div class="logo">🛒</div>
 <div class="marca">Encartes São Leopoldo<small>ofertas e preços da cidade</small></div></a>
-<div class="acoes"><a class="btn-topo sites" href="meus-sites.html">Meus sites</a><button class="btn-topo" id="tema" type="button">🌙</button></div>
+<div class="acoes"><a class="btn-topo sites" href="meus-sites.html">Meus sites</a><a class="btn-topo" id="compartilhar-facebook" href="#" target="_blank" rel="noopener">Compartilhar no Facebook</a><button class="btn-topo" id="tema" type="button">🌙</button></div>
 </div></div>
 
 <header class="hero" data-pagina="inicio"><div class="wrap">
@@ -1035,6 +1035,8 @@ $('#importar-notas').addEventListener('change',async e=>{
   e.target.value='';
 });
 
+const btnFace=$('#compartilhar-facebook');
+if(btnFace)btnFace.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.origin+location.pathname);
 carregar();carregarHistorico();renderNotas();
 </script>
 <!--PN-INICIO--><script>
