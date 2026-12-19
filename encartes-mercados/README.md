@@ -345,3 +345,13 @@ preserva a cópia manual e avisa "já está copiado" em vez de
 "bloqueou". Na mesma correção, o id do encarte de post ganhou
 o código do post no fim (`id_encarte_post`): o slug cortado
 fazia os 9 do Maxireal virarem só 4 no índice.
+
+**Cache dos JSONs (correção 19/12/2026):** nunca voltar a
+buscar os JSONs com `?v=` só do dia. No dia da cópia manual
+do Maxireal, o celular já tinha o `arquivos.json?v=20261219`
+da manhã (4 encartes, sem imagem) e a página nova continuou
+mostrando o velho. As três páginas (`encartes-mercados`,
+`encartes-lojas`, `encartes-mercado`) usam `urlJson()` +
+`{cache:'no-cache'}`: o `?v=` do link da página entra no
+JSON e o navegador revalida no servidor (304 se não mudou).
+Miniaturas/imagens continuam em cache normal para não pesar.
