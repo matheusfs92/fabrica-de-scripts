@@ -1,13 +1,13 @@
 {
- "nome": "Rebalanceamento ADA — tirar 10% a cada +2% (exemplo)",
+ "nome": "Rebalanceamento ADA — tirar 10% do ganho a cada +2% (exemplo)",
  "autor": "Matheus Farias (@matheusfs1992), São Leopoldo/RS",
- "atualizado_em": "2026-12-19T19:44:47.160291+00:00",
+ "atualizado_em": "2026-12-19T19:53:44.667296+00:00",
  "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html",
  "aviso": "Simulação educacional: sem compra, sem venda automática, sem bot, sem alavancagem e sem promessa de lucro. Não é recomendação de investimento. Endereço público é só leitura; nunca cole frase-semente ou chave privada.",
  "privacidade": "Esta API não contém endereço de carteira, saldo real nem operações de ninguém. Exemplo com 1.000 ADA; use as fórmulas para outro saldo.",
  "regra": {
   "gatilho_alta_pct": 2.0,
-  "tirar_da_posicao_pct": 10.0,
+  "tirar_do_ganho_pct": 10.0,
   "taxa_por_operacao_pct": 0.5,
   "aporte_novo_brl": 0,
   "ciclos_tabela": 10
@@ -38,207 +38,207 @@
   {
    "ciclo": 1,
    "preco_ada_brl": 0.765,
-   "ada_restante": 900.0,
-   "valor_em_ada_brl": 688.5,
-   "reserva_reais_brl": 76.12,
-   "total_brl": 764.62,
-   "lucro_total_vs_hoje_brl": 14.62,
-   "lucro_travado_na_reserva_brl": 1.12,
-   "lucro_ainda_na_ada_brl": 13.5,
-   "taxas_acumuladas_brl": 0.38,
-   "pct_em_ada": 90.0,
-   "pct_em_reserva": 10.0,
+   "ada_restante": 998.039216,
+   "valor_em_ada_brl": 763.5,
+   "reserva_reais_brl": 1.49,
+   "total_brl": 764.99,
+   "lucro_total_vs_hoje_brl": 14.99,
+   "lucro_travado_na_reserva_brl": 0.02,
+   "lucro_ainda_na_ada_brl": 14.97,
+   "taxas_acumuladas_brl": 0.01,
+   "pct_em_ada": 99.8,
+   "pct_em_reserva": 0.2,
    "sem_tirar_nada_brl": 765.0,
-   "diferenca_vs_nao_tirar_brl": -0.38
+   "diferenca_vs_nao_tirar_brl": -0.01
   },
   {
    "ciclo": 2,
    "preco_ada_brl": 0.7803,
-   "ada_restante": 810.0,
-   "valor_em_ada_brl": 632.04,
-   "reserva_reais_brl": 145.99,
-   "total_brl": 778.04,
-   "lucro_total_vs_hoje_brl": 28.04,
-   "lucro_travado_na_reserva_brl": 3.49,
-   "lucro_ainda_na_ada_brl": 24.54,
-   "taxas_acumuladas_brl": 0.73,
-   "pct_em_ada": 81.2,
-   "pct_em_reserva": 18.8,
+   "ada_restante": 996.082276,
+   "valor_em_ada_brl": 777.24,
+   "reserva_reais_brl": 3.01,
+   "total_brl": 780.25,
+   "lucro_total_vs_hoje_brl": 30.25,
+   "lucro_travado_na_reserva_brl": 0.07,
+   "lucro_ainda_na_ada_brl": 30.18,
+   "taxas_acumuladas_brl": 0.02,
+   "pct_em_ada": 99.6,
+   "pct_em_reserva": 0.4,
    "sem_tirar_nada_brl": 780.3,
-   "diferenca_vs_nao_tirar_brl": -2.26
+   "diferenca_vs_nao_tirar_brl": -0.05
   },
   {
    "ciclo": 3,
    "preco_ada_brl": 0.795906,
-   "ada_restante": 729.0,
-   "valor_em_ada_brl": 580.22,
-   "reserva_reais_brl": 210.14,
-   "total_brl": 790.35,
-   "lucro_total_vs_hoje_brl": 40.35,
-   "lucro_travado_na_reserva_brl": 6.89,
-   "lucro_ainda_na_ada_brl": 33.47,
-   "taxas_acumuladas_brl": 1.06,
-   "pct_em_ada": 73.4,
-   "pct_em_reserva": 26.6,
+   "ada_restante": 994.129174,
+   "valor_em_ada_brl": 791.23,
+   "reserva_reais_brl": 4.56,
+   "total_brl": 795.79,
+   "lucro_total_vs_hoje_brl": 45.79,
+   "lucro_travado_na_reserva_brl": 0.16,
+   "lucro_ainda_na_ada_brl": 45.64,
+   "taxas_acumuladas_brl": 0.02,
+   "pct_em_ada": 99.4,
+   "pct_em_reserva": 0.6,
    "sem_tirar_nada_brl": 795.91,
-   "diferenca_vs_nao_tirar_brl": -5.55
+   "diferenca_vs_nao_tirar_brl": -0.11
   },
   {
    "ciclo": 4,
    "preco_ada_brl": 0.811824,
-   "ada_restante": 656.1,
-   "valor_em_ada_brl": 532.64,
-   "reserva_reais_brl": 269.03,
-   "total_brl": 801.66,
-   "lucro_total_vs_hoje_brl": 51.66,
-   "lucro_travado_na_reserva_brl": 11.1,
-   "lucro_ainda_na_ada_brl": 40.56,
-   "taxas_acumuladas_brl": 1.35,
-   "pct_em_ada": 66.4,
-   "pct_em_reserva": 33.6,
+   "ada_restante": 992.179901,
+   "valor_em_ada_brl": 805.48,
+   "reserva_reais_brl": 6.13,
+   "total_brl": 811.61,
+   "lucro_total_vs_hoje_brl": 61.61,
+   "lucro_travado_na_reserva_brl": 0.27,
+   "lucro_ainda_na_ada_brl": 61.34,
+   "taxas_acumuladas_brl": 0.03,
+   "pct_em_ada": 99.2,
+   "pct_em_reserva": 0.8,
    "sem_tirar_nada_brl": 811.82,
-   "diferenca_vs_nao_tirar_brl": -10.16
+   "diferenca_vs_nao_tirar_brl": -0.22
   },
   {
    "ciclo": 5,
    "preco_ada_brl": 0.828061,
-   "ada_restante": 590.49,
-   "valor_em_ada_brl": 488.96,
-   "reserva_reais_brl": 323.08,
-   "total_brl": 812.04,
-   "lucro_total_vs_hoje_brl": 62.04,
-   "lucro_travado_na_reserva_brl": 15.95,
-   "lucro_ainda_na_ada_brl": 46.09,
-   "taxas_acumuladas_brl": 1.62,
-   "pct_em_ada": 60.2,
-   "pct_em_reserva": 39.8,
+   "ada_restante": 990.23445,
+   "valor_em_ada_brl": 819.97,
+   "reserva_reais_brl": 7.74,
+   "total_brl": 827.71,
+   "lucro_total_vs_hoje_brl": 77.71,
+   "lucro_travado_na_reserva_brl": 0.41,
+   "lucro_ainda_na_ada_brl": 77.3,
+   "taxas_acumuladas_brl": 0.04,
+   "pct_em_ada": 99.1,
+   "pct_em_reserva": 0.9,
    "sem_tirar_nada_brl": 828.06,
-   "diferenca_vs_nao_tirar_brl": -16.02
+   "diferenca_vs_nao_tirar_brl": -0.35
   },
   {
    "ciclo": 6,
    "preco_ada_brl": 0.844622,
-   "ada_restante": 531.441,
-   "valor_em_ada_brl": 448.87,
-   "reserva_reais_brl": 372.71,
-   "total_brl": 821.57,
-   "lucro_total_vs_hoje_brl": 71.57,
-   "lucro_travado_na_reserva_brl": 21.29,
-   "lucro_ainda_na_ada_brl": 50.29,
-   "taxas_acumuladas_brl": 1.87,
-   "pct_em_ada": 54.6,
-   "pct_em_reserva": 45.4,
+   "ada_restante": 988.292814,
+   "valor_em_ada_brl": 834.73,
+   "reserva_reais_brl": 9.37,
+   "total_brl": 844.1,
+   "lucro_total_vs_hoje_brl": 94.1,
+   "lucro_travado_na_reserva_brl": 0.59,
+   "lucro_ainda_na_ada_brl": 93.51,
+   "taxas_acumuladas_brl": 0.05,
+   "pct_em_ada": 98.9,
+   "pct_em_reserva": 1.1,
    "sem_tirar_nada_brl": 844.62,
-   "diferenca_vs_nao_tirar_brl": -23.05
+   "diferenca_vs_nao_tirar_brl": -0.52
   },
   {
    "ciclo": 7,
    "preco_ada_brl": 0.861514,
-   "ada_restante": 478.2969,
-   "valor_em_ada_brl": 412.06,
-   "reserva_reais_brl": 418.26,
-   "total_brl": 830.32,
-   "lucro_total_vs_hoje_brl": 80.32,
-   "lucro_travado_na_reserva_brl": 26.99,
-   "lucro_ainda_na_ada_brl": 53.34,
-   "taxas_acumuladas_brl": 2.1,
-   "pct_em_ada": 49.6,
-   "pct_em_reserva": 50.4,
+   "ada_restante": 986.354985,
+   "valor_em_ada_brl": 849.76,
+   "reserva_reais_brl": 11.03,
+   "total_brl": 860.79,
+   "lucro_total_vs_hoje_brl": 110.79,
+   "lucro_travado_na_reserva_brl": 0.8,
+   "lucro_ainda_na_ada_brl": 109.99,
+   "taxas_acumuladas_brl": 0.06,
+   "pct_em_ada": 98.7,
+   "pct_em_reserva": 1.3,
    "sem_tirar_nada_brl": 861.51,
-   "diferenca_vs_nao_tirar_brl": -31.19
+   "diferenca_vs_nao_tirar_brl": -0.73
   },
   {
    "ciclo": 8,
    "preco_ada_brl": 0.878745,
-   "ada_restante": 430.46721,
-   "valor_em_ada_brl": 378.27,
-   "reserva_reais_brl": 460.08,
-   "total_brl": 838.35,
-   "lucro_total_vs_hoje_brl": 88.35,
-   "lucro_travado_na_reserva_brl": 32.93,
-   "lucro_ainda_na_ada_brl": 55.42,
-   "taxas_acumuladas_brl": 2.31,
-   "pct_em_ada": 45.1,
-   "pct_em_reserva": 54.9,
+   "ada_restante": 984.420955,
+   "valor_em_ada_brl": 865.05,
+   "reserva_reais_brl": 12.72,
+   "total_brl": 877.77,
+   "lucro_total_vs_hoje_brl": 127.77,
+   "lucro_travado_na_reserva_brl": 1.04,
+   "lucro_ainda_na_ada_brl": 126.74,
+   "taxas_acumuladas_brl": 0.06,
+   "pct_em_ada": 98.6,
+   "pct_em_reserva": 1.4,
    "sem_tirar_nada_brl": 878.74,
-   "diferenca_vs_nao_tirar_brl": -40.39
+   "diferenca_vs_nao_tirar_brl": -0.97
   },
   {
    "ciclo": 9,
    "preco_ada_brl": 0.896319,
-   "ada_restante": 387.420489,
-   "valor_em_ada_brl": 347.25,
-   "reserva_reais_brl": 498.47,
-   "total_brl": 845.73,
-   "lucro_total_vs_hoje_brl": 95.73,
-   "lucro_travado_na_reserva_brl": 39.04,
-   "lucro_ainda_na_ada_brl": 56.69,
-   "taxas_acumuladas_brl": 2.5,
-   "pct_em_ada": 41.1,
-   "pct_em_reserva": 58.9,
+   "ada_restante": 982.490718,
+   "valor_em_ada_brl": 880.63,
+   "reserva_reais_brl": 14.44,
+   "total_brl": 895.07,
+   "lucro_total_vs_hoje_brl": 145.07,
+   "lucro_travado_na_reserva_brl": 1.31,
+   "lucro_ainda_na_ada_brl": 143.76,
+   "taxas_acumuladas_brl": 0.07,
+   "pct_em_ada": 98.4,
+   "pct_em_reserva": 1.6,
    "sem_tirar_nada_brl": 896.32,
-   "diferenca_vs_nao_tirar_brl": -50.59
+   "diferenca_vs_nao_tirar_brl": -1.25
   },
   {
    "ciclo": 10,
    "preco_ada_brl": 0.914246,
-   "ada_restante": 348.67844,
-   "valor_em_ada_brl": 318.78,
-   "reserva_reais_brl": 533.72,
-   "total_brl": 852.49,
-   "lucro_total_vs_hoje_brl": 102.49,
-   "lucro_travado_na_reserva_brl": 45.23,
-   "lucro_ainda_na_ada_brl": 57.27,
-   "taxas_acumuladas_brl": 2.68,
-   "pct_em_ada": 37.4,
-   "pct_em_reserva": 62.6,
+   "ada_restante": 980.564266,
+   "valor_em_ada_brl": 896.48,
+   "reserva_reais_brl": 16.19,
+   "total_brl": 912.67,
+   "lucro_total_vs_hoje_brl": 162.67,
+   "lucro_travado_na_reserva_brl": 1.62,
+   "lucro_ainda_na_ada_brl": 161.05,
+   "taxas_acumuladas_brl": 0.08,
+   "pct_em_ada": 98.2,
+   "pct_em_reserva": 1.8,
    "sem_tirar_nada_brl": 914.25,
-   "diferenca_vs_nao_tirar_brl": -61.75
+   "diferenca_vs_nao_tirar_brl": -1.58
   }
  ],
  "se_depois_cair": {
   "apos_1_retiradas": {
    "queda_30pct": {
-    "total_brl": 558.07,
-    "vs_hoje_brl": -191.93
+    "total_brl": 535.94,
+    "vs_hoje_brl": -214.06
    },
    "queda_50pct": {
-    "total_brl": 420.37,
-    "vs_hoje_brl": -329.63
+    "total_brl": 383.24,
+    "vs_hoje_brl": -366.76
    },
    "queda_80pct": {
-    "total_brl": 213.82,
-    "vs_hoje_brl": -536.18
+    "total_brl": 154.19,
+    "vs_hoje_brl": -595.81
    }
   },
   "apos_5_retiradas": {
    "queda_30pct": {
-    "total_brl": 665.35,
-    "vs_hoje_brl": -84.65
+    "total_brl": 581.72,
+    "vs_hoje_brl": -168.28
    },
    "queda_50pct": {
-    "total_brl": 567.56,
-    "vs_hoje_brl": -182.44
+    "total_brl": 417.73,
+    "vs_hoje_brl": -332.27
    },
    "queda_80pct": {
-    "total_brl": 420.87,
-    "vs_hoje_brl": -329.13
+    "total_brl": 171.73,
+    "vs_hoje_brl": -578.27
    }
   },
   "apos_10_retiradas": {
    "queda_30pct": {
-    "total_brl": 756.87,
-    "vs_hoje_brl": 6.87
+    "total_brl": 643.73,
+    "vs_hoje_brl": -106.27
    },
    "queda_50pct": {
-    "total_brl": 693.11,
-    "vs_hoje_brl": -56.89
+    "total_brl": 464.43,
+    "vs_hoje_brl": -285.57
    },
    "queda_80pct": {
-    "total_brl": 597.48,
-    "vs_hoje_brl": -152.52
+    "total_brl": 195.49,
+    "vs_hoje_brl": -554.51
    }
   }
  },
- "leitura_honesta": "Em alta contínua, tirar rende menos que não tirar nada; a reserva é o que fica protegido se depois cair. Ganhos possíveis neste caminho simulado, sem promessa de lucro."
+ "leitura_honesta": "Tirar só 10% do ganho guarda uma fatia pequena em reais (protege pouco numa queda) e mantém ~98,1% das ADA após 10 retiradas. Ganhos possíveis neste caminho simulado, sem promessa de lucro."
 }
