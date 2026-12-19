@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ADA Cardano — Painel e Simulador | sem dinheiro real</title>
-<meta name="description" content="Painel profissional de simulação Cardano ADA: cotação, gráfico, aportes, staking, cenários de ganho e perda. Sem compra, sem carteira, sem dinheiro real.">
+<meta name="description" content="Painel Cardano ADA: cotação, gráfico, endereço público somente leitura, análise automática, estratégias simuladas, aportes, staking e cenários. Sem compra e sem chave privada.">
 <style>
 :root{--bg:#050b16;--panel:#0b1626;--panel2:#0e1d33;--line:#1c3350;--txt:#eef4ff;--mut:#93a7c2;--blue:#2f80ed;--cyan:#22d3ee;--green:#22c55e;--red:#f43f5e;--amber:#f59e0b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 420px at 85% -80px,#0033ad55,transparent),var(--bg);color:var(--txt)}
@@ -16,7 +16,8 @@ a{color:#8ec5ff}.wrap{max-width:1180px;margin:auto;padding:0 16px}
 .kpi small{color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:800}.kpi b{display:block;font-size:22px;margin-top:5px}.kpi span{color:var(--mut);font-size:13px}
 .grid{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}.card h3{margin:0 0 4px;font-size:19px}.card .hint{color:var(--mut);font-size:13px;margin:0 0 8px}
 label{display:block;font-weight:750;margin:14px 0 6px;font-size:14px}label output{float:right;color:var(--cyan)}
-input[type=number]{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a70;background:#071426;color:#fff;font-size:18px}
+input[type=number],input[type=text],input[type=password],select{width:100%;padding:13px;border-radius:12px;border:1px solid #2b4a70;background:#071426;color:#fff;font-size:18px}
+input[type=text]{font-size:14px;word-break:break-all}.addr{word-break:break-all;color:var(--mut);font-size:13px}.strategy{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.strategy .mini b{font-size:17px}.strategy p{color:var(--mut);margin:6px 0 0;line-height:1.45}.status{border:1px solid var(--line);background:#071426;border-radius:14px;padding:13px;margin-top:14px;line-height:1.5}
 input[type=range]{width:100%;accent-color:var(--blue);height:34px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{border:0;border-radius:12px;padding:12px 15px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,#0033ad,#2f80ed);color:#fff}button.sec{background:#162b47}button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.presets button{padding:10px 6px;font-size:13px}
@@ -31,9 +32,9 @@ section.page{display:none;padding:16px 0 90px}section.page.on{display:block}
 .risk{height:14px;border-radius:999px;background:linear-gradient(90deg,#22c55e,#f59e0b,#f43f5e);position:relative;margin:12px 0 6px}.risk i{position:absolute;top:-4px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #0b1626;transform:translateX(-50%)}
 .bottomnav{display:none}
 footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.resultgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.resultgrid{grid-template-columns:repeat(2,1fr)}.strategy{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.live b{font-size:18px}.top h1{font-size:17px}canvas{height:260px}table{font-size:13px}.bar{min-width:52px}
-.bottomnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#071426f2;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#071426f2;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .bottomnav button{background:transparent;color:var(--mut);padding:8px 2px;font-size:12px}.bottomnav button.on{color:#fff;background:#12325a}}
 </style></head><body>
 <header class="top"><div class="wrap topin">
@@ -42,8 +43,8 @@ footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 </div></header>
 
 <main class="wrap">
-<div class="hero"><h2>Painel e simulador ADA</h2><p>Veja o mercado, teste aportes mês a mês e compare ganho <b>e perda</b> antes de pensar em dinheiro real. Igual painel de corretora — mas aqui nada é comprado.</p></div>
-<div class="alert">⚠️ Simulação educacional: sem compra, sem venda, sem carteira, sem bot, sem alavancagem e sem promessa de lucro. Cripto pode cair forte. Não é recomendação de investimento.</div>
+<div class="hero"><h2>Painel e simulador ADA</h2><p>Veja o mercado, teste aportes mês a mês e compare ganho <b>e perda</b> antes de pensar em dinheiro real. Igual painel de corretora — acompanhe pelo endereço público, mas aqui nada é comprado.</p></div>
+<div class="alert">⚠️ Simulação educacional: sem compra, sem venda, sem bot, sem alavancagem e sem promessa de lucro. Endereço público é só leitura — <b>nunca</b> cole frase-semente, chave privada ou senha. Cripto pode cair forte. Não é recomendação de investimento.</div>
 
 <div class="kpis">
 <div class="kpi"><small>Preço ADA</small><b id="kPreco">R$ 0,75</b><span id="kUsd">US$ 0,1328</span></div>
@@ -55,7 +56,7 @@ footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 </div>
 
 <nav class="tabs" id="tabs">
-<button data-p="painel" class="on">📈 Painel</button><button data-p="simular">🧮 Simular</button><button data-p="cenarios">⚖️ Cenários</button><button data-p="aprender">🎓 Aprender</button>
+<button data-p="painel" class="on">📈 Painel</button><button data-p="carteira">👛 Minha carteira</button><button data-p="simular">🧮 Simular</button><button data-p="cenarios">⚖️ Cenários</button><button data-p="aprender">🎓 Aprender</button>
 </nav>
 
 <section class="page on" id="page-painel">
@@ -73,6 +74,50 @@ footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 <div class="risk"><i style="left:78%"></i></div><p><b>Risco alto.</b> Em 1 ano caiu cerca de 64%. Quem entra precisa aguentar ver o saldo cair pela metade sem vender no desespero — na simulação, teste o cenário “cai 50%”.</p>
 <button onclick="ir('cenarios')">Ver cenários de perda →</button></div>
 </div></section>
+
+
+<section class="page" id="page-carteira">
+<div class="grid">
+<div class="card"><h3>👛 Acompanhar pelo endereço público</h3>
+<p class="hint">Cole <b>addr1...</b> (um endereço) ou <b>stake1...</b> (carteira inteira + recompensas). É somente leitura: o site não move ADA e não pede assinatura.</p>
+<label>Endereço público Cardano</label>
+<input id="enderecoPublico" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="addr1... ou stake1...">
+<div class="btns"><button id="btnConsultar" onclick="consultarCarteira()">🔎 Consultar e analisar</button><button class="ghost" onclick="apagarCarteira()">Apagar deste aparelho</button></div>
+<div class="status" id="statusCarteira">O endereço fica salvo só neste aparelho. Ao consultar, ele é enviado à API pública Koios para ler saldo, recompensas, delegação e tokens.</div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">Se a consulta direta for bloqueada</summary>
+<p style="color:var(--mut);line-height:1.5">A Koios gratuita sem chave limita a leitura direto do navegador. Duas saídas sem entregar a carteira: (1) colar abaixo uma chave gratuita da Koios — ela fica só neste aparelho e libera a leitura; ou (2) baixar o script em Python, que consulta do computador/celular sem esse bloqueio.</p>
+<label>Chave gratuita Koios (opcional)</label><input id="koiosKey" type="password" autocomplete="off" placeholder="só se você tiver uma">
+<div class="btns"><a href="simulador-ada-carteira.py" download><button type="button" class="sec">⬇️ Baixar script Python</button></a><button type="button" class="ghost" onclick="abrirExplorer()">Ver no explorador ↗</button></div>
+</details>
+<label>Ou quantidade de ADA (corretora / consulta bloqueada)</label><input id="qtdManual" type="number" min="0" step="0.000001" placeholder="ex.: 1250">
+</div>
+<div class="card"><h3>Teus números para a estratégia</h3><p class="hint">Tudo editável. A análise recalcula na hora, mesmo sem consultar o endereço.</p>
+<label>Preço médio que pagou por ADA (R$) — opcional</label><input id="custoMedio" type="number" min="0" step="0.01" placeholder="ex.: 1,20">
+<label>Aporte mensal que consegue manter (R$)</label><input id="aporteCarteira" type="number" min="0" step="10" value="100">
+<label>Meta de valor da carteira (R$)</label><input id="metaCarteira" type="number" min="0" step="100" value="5000">
+<label>Patrimônio total aproximado (R$) — para medir concentração</label><input id="patrimonio" type="number" min="0" step="100" placeholder="ex.: 20000">
+<label>Perfil de risco</label><select id="perfil"><option value="5">Conservador — até 5% do patrimônio em cripto</option><option value="10" selected>Moderado — até 10%</option><option value="20">Arrojado — até 20%</option></select>
+<label>Horizonte <output id="horizonteOut"></output></label><input id="horizonte" type="range" min="3" max="60" value="24">
+<div class="btns"><button onclick="analisarCarteira(true)">⚙️ Montar estratégias</button><button class="sec" onclick="copiarAnalise()">📋 Copiar análise</button></div>
+</div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Análise automática</h3><p class="hint" id="carteiraResumo">Consulte o endereço ou informe a quantidade de ADA.</p>
+<div class="big" id="carteiraValor">—</div><p class="addr" id="carteiraEndereco"></p>
+<div class="resultgrid">
+<div class="mini"><small>Saldo</small><b id="cSaldo">—</b></div>
+<div class="mini"><small>Recompensas disponíveis</small><b id="cRecompensas">—</b></div>
+<div class="mini"><small>Delegação / pool</small><b id="cPool" style="font-size:14px;word-break:break-all">—</b></div>
+<div class="mini"><small>Tokens diferentes</small><b id="cTokens">—</b></div>
+<div class="mini"><small>Resultado vs custo médio</small><b id="cPl">—</b></div>
+<div class="mini"><small>Preço para bater a meta</small><b id="cMetaPreco">—</b></div>
+<div class="mini"><small>Concentração no patrimônio</small><b id="cConcentracao">—</b></div>
+<div class="mini"><small>Staking simulado/ano (3%)</small><b id="cStaking">—</b></div>
+</div>
+<div id="estrategias" class="strategy"></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Histórico neste aparelho</h3><p class="hint">Cada consulta/análise guarda data, saldo e valor só aqui, para acompanhar a evolução. Nada vai para o site.</p><div id="historicoCarteira"></div>
+<div class="btns"><button class="ghost" onclick="limparHistoricoCarteira()">Limpar histórico</button></div></div>
+</section>
 
 <section class="page" id="page-simular">
 <div class="grid">
@@ -113,14 +158,14 @@ footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 <section class="page" id="page-aprender">
 <div class="grid">
 <div class="card"><h3>Como ler este painel</h3><p><b>Exemplo:</b> R$ 500 hoje + R$ 100/mês por 24 meses = R$ 2.900 aportados. Se o preço ficar igual, o saldo fica perto disso, um pouco acima pelo staking e um pouco abaixo pelas taxas.</p><p>Se a ADA cair 50%, o saldo cai junto — staking de ~3% ao ano não compensa uma queda dessas.</p></div>
-<div class="card"><h3>Regras de segurança</h3><p>• Nunca conecte carteira em site que promete lucro.<br>• Print de lucro de influencer não prova nada.<br>• Sem alavancagem: ela pode zerar a conta.<br>• Só dinheiro que não faz falta, se um dia decidir fora daqui.<br>• Confira preço e taxas na fonte oficial antes de qualquer decisão.</p></div>
+<div class="card"><h3>Regras de segurança</h3><p>• Endereço público (addr1/stake1) é só leitura; frase-semente e chave privada nunca se colam em site nenhum.<br>• Nunca conecte carteira em site que promete lucro.<br>• Print de lucro de influencer não prova nada.<br>• Sem alavancagem: ela pode zerar a conta.<br>• Só dinheiro que não faz falta, se um dia decidir fora daqui.<br>• Confira preço e taxas na fonte oficial antes de qualquer decisão.</p></div>
 </div></section>
 
 <footer>Dados de referência conferidos em 19/12/2026 (preço ~US$ 0,1328 / R$ 0,75; mercado US$ 4,98 bi). A página tenta atualizar o preço ao abrir; se não conseguir, mantém a referência e avisa no topo. <a href="meus-sites.html">← Meus sites</a></footer>
 </main>
 
 <nav class="bottomnav" id="bottomnav">
-<button data-p="painel" class="on">📈<br>Painel</button><button data-p="simular">🧮<br>Simular</button><button data-p="cenarios">⚖️<br>Cenários</button><button data-p="aprender">🎓<br>Aprender</button>
+<button data-p="painel" class="on">📈<br>Painel</button><button data-p="carteira">👛<br>Carteira</button><button data-p="simular">🧮<br>Simular</button><button data-p="cenarios">⚖️<br>Cenários</button><button data-p="aprender">🎓<br>Aprender</button>
 </nav>
 
 <script>
@@ -185,6 +230,135 @@ function toqueGrafico(c,serie,info,fmt){const mover=e=>{const r=c.getBoundingCli
  const i=Math.max(0,Math.min(serie.length-1,Math.round((cx-r.left)/r.width*(serie.length-1))));info.textContent=fmt(serie[i],i);};
  c.addEventListener('mousemove',mover);c.addEventListener('touchmove',mover,{passive:true});}
 toqueGrafico($('graficoPreco'),seriePreco,$('graficoInfo'),p=>'Preço: R$ '+num(p[1],4));
+
+/* ===== Carteira por endereço público (somente leitura) ===== */
+let carteira={ada:0,recompensas:0,pool:null,tokens:null,endereco:'',stake:'',fonte:''};
+const lovelace=v=>Number(v||0)/1e6;
+function precoAtual(){return Math.max(+$('preco').value||0.75,0.0001)}
+function validarEndereco(e){
+ e=(e||'').trim();
+ if(/\s/.test(e)||/^(xprv|ed25519|mnemonic)/i.test(e))throw new Error('Isso parece frase-semente/chave privada. Nunca cole isso aqui — só o endereço público addr1... ou stake1...');
+ if(!/^(addr1|stake1)[a-z0-9]{20,}$/.test(e))throw new Error('Endereço inválido: precisa começar com addr1... ou stake1..., sem espaços.');
+ return e;
+}
+async function koios(caminho,dados){
+ const headers={'Content-Type':'application/json'};const k=$('koiosKey').value.trim();
+ if(k)headers.Authorization='Bearer '+k;
+ const r=await fetch('https://api.koios.rest/api/v1'+caminho,{method:'POST',headers,body:JSON.stringify(dados)});
+ if(!r.ok)throw new Error('Koios respondeu '+r.status);
+ return r.json();
+}
+async function consultarCarteira(){
+ const btn=$('btnConsultar');let e;
+ try{e=validarEndereco($('enderecoPublico').value)}catch(err){$('statusCarteira').innerHTML='⚠️ '+err.message;return}
+ btn.disabled=true;btn.textContent='Consultando…';
+ $('statusCarteira').textContent='Lendo a blockchain pública (saldo, recompensas, delegação e tokens)…';
+ try{
+  let stake=e.startsWith('stake1')?e:'',saldoEndereco=null;
+  if(e.startsWith('addr1')){
+   const info=await koios('/address_info?select=address,balance,stake_address',{_addresses:[e]});
+   if(!info.length)throw new Error('Endereço sem saldo registrado.');
+   saldoEndereco=lovelace(info[0].balance);stake=info[0].stake_address||'';
+  }
+  let total=saldoEndereco||0,recompensas=0,pool=null;
+  if(stake){
+   const conta=await koios('/account_info_cached',{_stake_addresses:[stake]});
+   if(conta.length){total=lovelace(conta[0].total_balance);recompensas=lovelace(conta[0].rewards_available);pool=conta[0].delegated_pool||null;}
+  }
+  let tokens=null;
+  try{
+   const ativos=stake?await koios('/account_assets',{_stake_addresses:[stake]}):await koios('/address_assets',{_addresses:[e]});
+   tokens=Array.isArray(ativos)?ativos.length:null;
+  }catch(_){tokens=null}
+  carteira={ada:total,recompensas,pool,tokens,endereco:e,stake,fonte:'Koios (blockchain pública)'};
+  $('qtdManual').value=total;
+  localStorage.setItem('ada-endereco-publico',e);
+  if($('koiosKey').value.trim())localStorage.setItem('ada-koios-key',$('koiosKey').value.trim());
+  $('statusCarteira').innerHTML='✅ Consulta feita somente leitura. Saldo da '+(stake?'carteira inteira (stake)':'endereço')+': <b>'+num(total,6)+' ADA</b>.';
+  analisarCarteira(true);
+ }catch(err){
+  $('statusCarteira').innerHTML='⚠️ Não consegui ler direto do navegador ('+err.message+'). A Koios gratuita sem chave costuma bloquear essa leitura. Saídas: colar a chave gratuita da Koios em “Se a consulta direta for bloqueada”, baixar o script Python, ver no explorador — ou informar a quantidade de ADA abaixo que a análise e as estratégias funcionam igual.';
+  if(+$('qtdManual').value>0)analisarCarteira(false);
+ }finally{btn.disabled=false;btn.textContent='🔎 Consultar e analisar'}
+}
+function abrirExplorer(){
+ try{const e=validarEndereco($('enderecoPublico').value);
+  window.open('https://cardanoscan.io/'+(e.startsWith('stake1')?'stakekey/':'address/')+e,'_blank');
+ }catch(err){$('statusCarteira').innerHTML='⚠️ '+err.message}
+}
+function apagarCarteira(){
+ localStorage.removeItem('ada-endereco-publico');localStorage.removeItem('ada-koios-key');
+ $('enderecoPublico').value='';$('koiosKey').value='';
+ $('statusCarteira').textContent='Endereço e chave apagados deste aparelho.';
+}
+function analisarCarteira(registrar){
+ const manual=+$('qtdManual').value||0;
+ const adaQtd=manual>0?manual:carteira.ada;
+ const preco=precoAtual(),valor=adaQtd*preco;
+ const custo=+$('custoMedio').value||0,aporte=+$('aporteCarteira').value||0,meta=+$('metaCarteira').value||0;
+ const patrimonio=+$('patrimonio').value||0,limite=+$('perfil').value||10,meses=+$('horizonte').value||24;
+ $('horizonteOut').textContent=meses+' meses';
+ if(!adaQtd){$('carteiraResumo').textContent='Consulte o endereço ou informe a quantidade de ADA para montar as estratégias.';return}
+ const pl=custo?adaQtd*(preco-custo):null,plPct=custo?(preco/custo-1)*100:null;
+ const concentracao=patrimonio?valor/patrimonio*100:null;
+ const faltaMeta=Math.max(meta-valor,0);
+ const mesesMeta=aporte>0?Math.ceil(faltaMeta/aporte):null;
+ const adaMes=preco?aporte/preco:0,totalAporte=aporte*meses,adaHorizonte=adaQtd+adaMes*meses;
+ const stakingAno=adaQtd*0.03;
+ $('carteiraValor').textContent=brl(valor);
+ $('carteiraResumo').textContent=num(adaQtd,6)+' ADA a '+brl(preco)+' · fonte: '+(carteira.fonte||'quantidade informada por você')+' · atualizado '+new Date().toLocaleString('pt-BR');
+ $('carteiraEndereco').textContent=carteira.endereco?('Endereço: '+carteira.endereco+(carteira.stake&&carteira.stake!==carteira.endereco?' · stake: '+carteira.stake:'')):'';
+ $('cSaldo').textContent=num(adaQtd)+' ADA';
+ $('cRecompensas').textContent=carteira.recompensas?num(carteira.recompensas,6)+' ADA':'—';
+ $('cPool').textContent=carteira.pool||(carteira.endereco?'não delegada / não informado':'—');
+ $('cTokens').textContent=carteira.tokens===null||carteira.tokens===undefined?'—':carteira.tokens;
+ $('cPl').innerHTML=pl===null?'informe o custo médio':`<span class="${pl>=0?'pos':'neg'}">${brl(pl)} (${num(plPct,1)}%)</span>`;
+ $('cMetaPreco').textContent=meta&&adaQtd?brl(meta/adaQtd):'—';
+ $('cConcentracao').innerHTML=concentracao===null?'informe o patrimônio':`<span class="${concentracao<=limite?'pos':'neg'}">${num(concentracao,1)}% (limite ${limite}%)</span>`;
+ $('cStaking').textContent=num(stakingAno)+' ADA';
+ const faixa=p=>brl(preco*(1+p/100))+' → carteira '+brl(valor*(1+p/100));
+ const trava=p=>{const q=adaQtd*0.10;return num(q)+' ADA ≈ '+brl(q*preco*(1+p/100))};
+ const cards=[
+  ['1) Aporte constante (DCA)',`${brl(aporte)}/mês ≈ ${num(adaMes)} ADA/mês neste preço`,`Em ${meses} meses: ${brl(totalAporte)} aportados e ~${num(adaHorizonte)} ADA no total, se o preço ficasse igual. Comprar todo mês espalha o preço médio e evita apostar tudo num dia só.`],
+  ['2) Meta e prazo',meta?(faltaMeta>0?`Faltam ${brl(faltaMeta)} para ${brl(meta)}`:`Meta de ${brl(meta)} já atingida neste preço`):'Defina uma meta',meta&&faltaMeta>0?(mesesMeta?`Só com aporte de ${brl(aporte)}/mês, sem contar alta/baixa: ~${mesesMeta} meses. Ou o preço precisaria ir a ${brl(meta/adaQtd)}.`:'Sem aporte mensal, a meta depende só do preço.'):'A meta transforma “quero ganhar” em número acompanhável.'],
+  ['3) Faixas de alerta',`-30%: ${faixa(-30)}<br>-15%: ${faixa(-15)}<br>+50%: ${faixa(50)}<br>+100%: ${faixa(100)}`,'Defina antes o que faria em cada faixa. Decisão tomada no susto costuma ser a pior.'],
+  ['4) Realização escalonada (simulação)',`Travar 10% a +50%: ${trava(50)}<br>10% a +100%: ${trava(100)}<br>10% a +300%: ${trava(300)}`,'Vender um pedaço em cada alta reduz o risco de devolver tudo numa queda — mas também reduz o ganho se continuar subindo. É simulação, não ordem de venda.'],
+  ['5) Staking',carteira.pool?'Carteira delegada':'Delegação não confirmada',`A ~3% ao ano simulado: ${num(stakingAno)} ADA/ano (${brl(stakingAno*preco)}). Confira saturação e taxa da pool; staking não compensa queda forte de preço e ADA delegada continua sua, sem trava.`],
+  ['6) Tamanho da posição',concentracao===null?'Informe o patrimônio total':`${num(concentracao,1)}% do patrimônio em ADA (teu limite: ${limite}%)`,concentracao!==null&&concentracao>limite?'Acima do limite do perfil: o script sugere pausar aportes novos em cripto até a proporção voltar ao limite, em vez de vender no desespero.':'Dentro do limite do perfil: aporte constante mantém a estratégia sem concentrar demais num ativo só.']
+ ];
+ $('estrategias').innerHTML=cards.map(c=>`<div class="mini"><small>${c[0]}</small><b>${c[1]}</b><p>${c[2]}</p></div>`).join('');
+ if(registrar)registrarHistorico(adaQtd,valor);
+ desenharHistoricoCarteira();
+}
+function registrarHistorico(adaQtd,valor){
+ let h=[];try{h=JSON.parse(localStorage.getItem('ada-historico-carteira')||'[]')}catch(e){}
+ const ultimo=h[h.length-1];
+ if(ultimo&&Math.abs(ultimo.ada-adaQtd)<0.000001&&Date.now()-ultimo.t<3600000)return;
+ h.push({t:Date.now(),ada:adaQtd,valor,preco:precoAtual()});h=h.slice(-60);
+ localStorage.setItem('ada-historico-carteira',JSON.stringify(h));
+}
+function desenharHistoricoCarteira(){
+ let h=[];try{h=JSON.parse(localStorage.getItem('ada-historico-carteira')||'[]')}catch(e){}
+ if(!h.length){$('historicoCarteira').innerHTML='<p style="color:var(--mut)">Nenhum registro ainda. Consulte o endereço ou monte as estratégias.</p>';return}
+ const primeiro=h[0],ultimo=h[h.length-1],dif=ultimo.valor-primeiro.valor;
+ $('historicoCarteira').innerHTML=`<p>Desde o primeiro registro: <b class="${dif>=0?'pos':'neg'}">${brl(dif)}</b> (${h.length} registro(s) neste aparelho).</p>`+
+ '<div style="overflow-x:auto"><table><tr><th>Data</th><th>Saldo</th><th>Preço</th><th>Valor</th></tr>'+
+ h.slice().reverse().slice(0,12).map(x=>`<tr><td>${new Date(x.t).toLocaleString('pt-BR')}</td><td>${num(x.ada)} ADA</td><td>${brl(x.preco)}</td><td><b>${brl(x.valor)}</b></td></tr>`).join('')+'</table></div>';
+}
+function limparHistoricoCarteira(){localStorage.removeItem('ada-historico-carteira');desenharHistoricoCarteira();}
+function copiarAnalise(){
+ const txt='Carteira ADA — '+$('carteiraResumo').textContent+'\nValor: '+$('carteiraValor').textContent+'\n'+
+  [...document.querySelectorAll('#estrategias .mini')].map(x=>x.innerText).join('\n\n')+
+  '\n\nSimulação educacional, sem promessa de lucro. Não é recomendação de investimento.';
+ navigator.clipboard&&navigator.clipboard.writeText(txt);alert('Análise copiada.');
+}
+try{
+ const e=localStorage.getItem('ada-endereco-publico');if(e)$('enderecoPublico').value=e;
+ const k=localStorage.getItem('ada-koios-key');if(k)$('koiosKey').value=k;
+}catch(e){}
+['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));
+desenharHistoricoCarteira();
+
 function salvar(){const d={};['inicial','mensal','preco','meses','staking','taxa','meta'].forEach(id=>d[id]=$(id).value);
  localStorage.setItem('simulador-ada',JSON.stringify(d));alert('Simulação salva neste aparelho.');}
 function limpar(){localStorage.removeItem('simulador-ada');location.reload();}
