@@ -168,3 +168,16 @@ qualidade agora cobra os 7 itens do padrão Muse. Os blocos novos
 (topo, destaque, indicadores, busca, atalhos, passos, fonte/aviso e
 menu inferior) também estão na paleta para montar à mão; o texto de
 cada um usa linhas com `|` separando as partes.
+
+### Correção da montagem no celular (19/12/2026, noite)
+
+O Matheus abriu o link `?montando=1` e não viu nada montando. Causas
+corrigidas: a grade da tela de montagem tinha 4 linhas para 3 partes
+(o palco do site ficava numa faixa fina e os botões esticavam); os
+blocos entravam com a animação "revelar" (invisíveis até rolar); e o
+link montava o rascunho antigo guardado no aparelho, fora do padrão.
+Agora o palco ocupa a tela toda entre o título e os botões, os blocos
+aparecem na hora durante a montagem, o link/botão verde cria um site
+novo no padrão Muse se o rascunho não estiver no padrão, e a abertura
+automática é agendada no começo do script (abre mesmo se outra parte
+da inicialização falhar).
