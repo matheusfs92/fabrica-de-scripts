@@ -255,39 +255,74 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 .pn-metodo .pn-painel p{margin:0;color:var(--suave);font-size:14.5px}
 .pn-formula{background:var(--cartao2);border:1px dashed var(--linha);border-radius:14px;padding:13px 15px;font-weight:750;font-size:14.5px;margin-top:11px}
 :focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+
+/* ===== páginas separadas (telas menores, cartões clicáveis) ===== */
+.pagina-oculta{display:none!important}
+a.pn-kpi,a.stat{text-decoration:none;color:inherit;display:block}
+a.pn-kpi{cursor:pointer;transition:transform .15s,box-shadow .15s}
+a.pn-kpi:active,a.stat:active{transform:scale(.98)}
+.pn-kpi .abrir{display:block;margin-top:9px;font-weight:950;color:var(--verde2);font-size:13.5px}
+html[data-tema=escuro] .pn-kpi .abrir{color:var(--lima)}
+a.stat .abrir{display:block;font-size:11px;font-weight:900;opacity:.92;margin-top:2px}
+.grade-paginas{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:760px){.grade-paginas{grid-template-columns:repeat(3,1fr)}}
+.cartao-pagina{background:var(--cartao);border:1px solid var(--linha);border-radius:20px;padding:18px;text-decoration:none;box-shadow:0 6px 20px rgba(11,60,38,.06);display:flex;flex-direction:column;gap:6px;min-height:132px}
+.cartao-pagina:active{transform:scale(.98)}
+.cartao-pagina .icone{font-size:34px;line-height:1}
+.cartao-pagina b{font-size:18px;line-height:1.2}
+.cartao-pagina small{color:var(--suave);font-size:13.5px;line-height:1.4;flex:1}
+.cartao-pagina .abrir{font-weight:950;color:var(--verde2);font-size:14px}
+html[data-tema=escuro] .cartao-pagina .abrir{color:var(--lima)}
+.voltar-inicio{display:inline-flex;gap:6px;align-items:center;font-weight:900;color:var(--verde2);text-decoration:none;margin:4px 0 2px}
+html[data-tema=escuro] .voltar-inicio{color:var(--lima)}
+.marca-link{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;min-width:0}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
 </head>
 <body>
 <div class="topo"><div class="topo-in">
-<div class="logo">🛒</div>
-<div class="marca">Encartes São Leopoldo<small>ofertas e preços da cidade</small></div>
+<a class="marca-link" href="#inicio" aria-label="Voltar ao início"><div class="logo">🛒</div>
+<div class="marca">Encartes São Leopoldo<small>ofertas e preços da cidade</small></div></a>
 <div class="acoes"><a class="btn-topo sites" href="meus-sites.html">Meus sites</a><button class="btn-topo" id="tema" type="button">🌙</button></div>
 </div></div>
 
-<header class="hero"><div class="wrap">
+<header class="hero" data-pagina="inicio"><div class="wrap">
 <span class="selo-cidade">📍 São Leopoldo · RS</span>
 <h1>Não pague mais caro<br>sem <em>comparar</em> antes</h1>
 <p>Encartes vigentes dos mercados, lojas e comércios da cidade e os preços da cesta básica e da higiene lado a lado — sempre com fonte e validade.</p>
 <label class="busca"><span>🔎</span><input id="busca" type="search" placeholder="Buscar: arroz, papel higiênico, frango…" autocomplete="off"><button type="button" id="ir-busca">Buscar</button></label>
 <div class="stats">
-<div class="stat"><b id="n-encartes">–</b><small>encartes vigentes</small></div>
-<div class="stat"><b id="n-precos">–</b><small>preços comparados</small></div>
-<div class="stat"><b id="n-atualizado">–</b><small>última coleta</small></div>
+<a class="stat" href="#encartes"><b id="n-encartes">–</b><small>encartes vigentes</small><span class="abrir">abrir →</span></a>
+<a class="stat" href="#precos"><b id="n-precos">–</b><small>preços comparados</small><span class="abrir">comparar →</span></a>
+<a class="stat" href="#historico"><b id="n-atualizado">–</b><small>última coleta</small><span class="abrir">histórico →</span></a>
 </div>
 </div></header>
 
 <main class="wrap">
+<section id="inicio" data-pagina="inicio">
+<div class="cab"><div><h2>🧭 O que tu quer ver?</h2><p>Cada assunto tem a sua página. Toca num cartão para abrir — sem rolar a página inteira.</p></div></div>
+<div class="grade-paginas">
+<a class="cartao-pagina" href="#panorama"><span class="icone">📊</span><b>Panorama da cesta</b><small>Quanto custa o carrinho acompanhado, maiores altas e quedas.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#ofertas"><span class="icone">🏆</span><b>Menores preços</b><small>Os mais baratos agora, para montar tua lista.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#encartes"><span class="icone">📄</span><b>Encartes</b><small>Encartes da semana e os salvos neste site, página a página.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#precos"><span class="icone">⚖️</span><b>Comparar preços</b><small>Cesta básica e higiene lado a lado, menor preço em verde.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#historico"><span class="icone">📈</span><b>Histórico</b><small>Evolução dos preços e encartes que já passaram.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#notas"><span class="icone">🧾</span><b>Minhas notas</b><small>Notas fiscais, gasto do mês e tua inflação pessoal.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="encartes-lojas.html"><span class="icone">🏬</span><b>Lojas e comércios</b><small>Móveis, eletro, construção, farmácia e moda da cidade.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="encartes-lojas.html#consulta"><span class="icone">🔎</span><b>Consultar tudo</b><small>Busca de uma vez em mercados, lojas e histórico.</small><span class="abrir">Abrir →</span></a>
+</div>
+</section>
+
 <!--PN-INICIO-->
-<section id="panorama">
+<section id="panorama" data-pagina="panorama">
 <div class="cab"><div><span class="pn-eyebrow">Panorama da cesta · São Leopoldo</span>
 <h2>📊 Quanto custa acompanhar os preços aqui</h2>
 <p>Indicadores calculados dos preços guardados neste site, com fonte e data. Sem número inventado: quando falta coleta, a gente diz que falta.</p></div></div>
 <div class="pn-kpis">
-<div class="pn-kpi"><small>🛒 Carrinho acompanhado</small><b id="pn-carrinho">–</b><span id="pn-carrinho-sub">soma do menor preço de cada produto</span></div>
-<div class="pn-kpi amarelo"><small>🧺 Alimentação e cesta</small><b id="pn-cesta">–</b><span id="pn-cesta-sub">produtos da cesta</span></div>
-<div class="pn-kpi lima"><small>🧴 Higiene e limpeza</small><b id="pn-higiene">–</b><span id="pn-higiene-sub">produtos de higiene</span></div>
-<div class="pn-kpi vermelho"><small>📈 Variação acompanhada</small><b id="pn-variacao">–</b><span id="pn-variacao-sub">produtos com 2 coletas ou mais</span></div>
+<a class="pn-kpi" href="#precos"><small>🛒 Carrinho acompanhado</small><b id="pn-carrinho">–</b><span id="pn-carrinho-sub">soma do menor preço de cada produto</span><span class="abrir">toca para abrir →</span></a>
+<a class="pn-kpi amarelo" href="#precos"><small>🧺 Alimentação e cesta</small><b id="pn-cesta">–</b><span id="pn-cesta-sub">produtos da cesta</span><span class="abrir">toca para abrir →</span></a>
+<a class="pn-kpi lima" href="#precos"><small>🧴 Higiene e limpeza</small><b id="pn-higiene">–</b><span id="pn-higiene-sub">produtos de higiene</span><span class="abrir">toca para abrir →</span></a>
+<a class="pn-kpi vermelho" href="#historico"><small>📈 Variação acompanhada</small><b id="pn-variacao">–</b><span id="pn-variacao-sub">produtos com 2 coletas ou mais</span><span class="abrir">toca para abrir →</span></a>
 </div>
 <div class="pn-duas">
 <div class="pn-painel"><h3>↗ Maiores altas</h3><p class="sub">Última coleta contra a anterior, mesmo produto e mercado.</p><div id="pn-altas"><p class="nota">Carregando…</p></div></div>
@@ -300,25 +335,25 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 <p class="nota" style="margin-top:10px">O “carrinho acompanhado” soma 1 unidade do menor preço encontrado de cada produto — serve para comparar a evolução da nossa própria cesta ao longo do tempo, não é o custo de vida oficial nem o IPCA.</p>
 </section>
 <!--PN-FIM-->
-<section id="destaques">
+<section id="destaques" data-pagina="ofertas">
 <div class="cab"><div><h2>🏆 Menores preços</h2><p>Os mais baratos que encontramos agora. Toca em adicionar e monta tua lista.</p></div></div>
 <div class="trilho" id="trilho-destaques"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
 </section>
 
-<section id="encartes">
+<section id="encartes" data-pagina="encartes">
 <div class="cab"><div><h2>📄 Encartes da semana</h2><p>Macromix Atacado — lojas Centro, Padre Reus e Scharlau. Toca para folhear completo.</p></div>
 <a class="ver" href="https://macromixatacado.com.br/ofertas" target="_blank" rel="noopener">Site oficial ↗</a></div>
 <div class="trilho" id="trilho-encartes"><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div></div>
 </section>
 
 
-<section id="salvos">
+<section id="salvos" data-pagina="encartes">
 <div class="cab"><div><h2>💾 Encartes salvos neste site</h2><p>Guardados aqui dentro, no teu site — abre mesmo se o site da loja sair do ar. Cada arquivo é conferido (só imagem/PDF, com impressão digital sha256) e o encarte antigo não é apagado: fica para olhar no futuro e comparar.</p></div></div>
 <div class="salvos" id="grade-salvos"><div class="vazio">Carregando encartes salvos…</div></div>
 <p class="nota" id="nota-salvos" style="margin-top:12px"></p>
 </section>
 
-<section id="lojas-chamada">
+<section id="lojas-chamada" data-pagina="encartes">
 <a href="encartes-lojas.html#consulta" style="display:flex;gap:14px;align-items:center;background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;box-shadow:var(--sombra);text-decoration:none">
 <span style="font-size:38px">🏬</span>
 <span style="flex:1;min-width:0"><b style="display:block;font-size:19px">Lojas, comércios e consultar tudo</b>
@@ -326,7 +361,7 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 <span style="font-weight:950;color:var(--verde2);white-space:nowrap">Consultar →</span></a>
 </section>
 
-<section id="precos">
+<section id="precos" data-pagina="precos">
 <div class="cab"><div><h2>⚖️ Comparar preços</h2><p>Menor preço de cada produto em verde. Encarte vencido fica marcado como referência, nunca como oferta.</p></div></div>
 <div class="chips" id="chips">
 <button class="chip ativo" data-cat="todos" type="button">Tudo</button>
@@ -344,7 +379,7 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 </section>
 
 
-<section id="historico">
+<section id="historico" data-pagina="historico">
 <div class="cab"><div><h2>📈 Histórico e aumentos</h2><p>Cada preço guardado com a data em que foi publicado ou conferido. Nada é estimado: o gráfico enche a cada coleta nova.</p></div></div>
 <div class="cartao-hist">
 <div class="stats-hist">
@@ -365,7 +400,7 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 <div class="lista" id="encartes-passados"></div>
 </section>
 
-<section id="adicionar">
+<section id="adicionar" data-pagina="precos">
 <details class="adicionar">
 <summary>➕ Viu um preço na loja? Adiciona aqui</summary>
 <p class="nota">Fica salvo só neste aparelho e entra na comparação na hora — bom para anotar o preço da prateleira e comparar em casa.</p>
@@ -379,7 +414,7 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 </section>
 
 
-<section id="notas">
+<section id="notas" data-pagina="notas">
 <div class="cab"><div><h2>🧾 Minhas notas e gastos</h2><p>Lê a nota fiscal, guarda os itens e mostra quanto tu gastou no mês e quanto os teus produtos subiram. Fica só neste aparelho — nada é enviado.</p></div></div>
 <div class="upload">
 <label><span class="grande">📄</span>Enviar XML da nota<small>arquivo .xml da NF-e/NFC-e, com todos os itens</small>
@@ -419,17 +454,17 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 <p class="nota">Também tem o script para o computador: <a href="encartes-mercados/notas_fiscais.py" download><b>notas_fiscais.py</b></a> — lê uma pasta de XMLs de uma vez e gera o relatório do mês e da inflação pessoal.</p>
 </section>
 
-<section id="fontes">
+<section id="fontes" data-pagina="encartes">
 <div class="cab"><div><h2>🏪 Mercados acompanhados</h2><p>Links oficiais para conferir a oferta antes de sair de casa.</p></div></div>
 <div class="fontes" id="grade-fontes"></div>
 </section>
 
-<section>
+<section data-pagina="encartes">
 <div class="aviso"><b>⚠️ Antes de ir:</b> preço de loja online pode ser diferente do preço na loja física, e oferta de encarte vale enquanto durar o estoque. Confere a validade no encarte e, se o preço estiver diferente na prateleira, vale o menor preço anunciado.</div>
 <p class="nota" style="margin-top:14px">Esta página se atualiza sozinha: um script busca os encartes no site oficial do Macromix e os preços publicados, e grava os dados que a página lê. Os encartes ficam salvos neste site (seção 💾), página a página, para abrir aqui e olhar no futuro. Preço que está só dentro da imagem do encarte não vira número automático — e preço só entra na tabela com fonte publicada ou conferida.</p>
 </section>
 <!--PN-INICIO-->
-<section id="metodologia">
+<section id="metodologia" data-pagina="historico">
 <div class="cab"><div><span class="pn-eyebrow">Transparência</span>
 <h2>🔬 Como a gente coleta e calcula</h2>
 <p>Para qualquer pessoa conferir, repetir e cobrar a gente se algo estiver errado.</p></div></div>
@@ -453,12 +488,13 @@ html[data-tema=escuro] .pn-selo.queda{background:#173b25;color:#8fe6ae}
 </button>
 
 <nav class="menu">
-<a href="#destaques" class="ativo"><span>🏆</span>Ofertas</a>
-<a href="#encartes"><span>📄</span>Encartes</a>
-<a href="encartes-lojas.html"><span>🏬</span>Lojas</a><a href="#precos"><span>⚖️</span>Preços</a>
-<a href="#historico"><span>📈</span>Histórico</a>
-<a href="#notas"><span>🧾</span>Notas</a>
-<a href="meus-sites.html"><span>🏠</span>Meus sites</a>
+<a href="#inicio" data-menu="inicio"><span>🏠</span>Início</a>
+<a href="#ofertas" data-menu="ofertas"><span>🏆</span>Ofertas</a>
+<a href="#encartes" data-menu="encartes"><span>📄</span>Encartes</a>
+<a href="encartes-lojas.html"><span>🏬</span>Lojas</a>
+<a href="#precos" data-menu="precos"><span>⚖️</span>Preços</a>
+<a href="#historico" data-menu="historico"><span>📈</span>Histórico</a>
+<a href="#notas" data-menu="notas"><span>🧾</span>Notas</a>
 </nav>
 
 <div class="fundo-gaveta" id="fundo-gaveta"></div>
@@ -663,8 +699,8 @@ $('#fundo-gaveta').addEventListener('click',()=>abrirGaveta(false));
 $('#limpar-lista').addEventListener('click',()=>{salvarLista([]);renderGaveta();toast('Lista limpa')});
 /* busca e filtros */
 $('#busca').addEventListener('input',renderPrecos);
-$('#ir-busca').addEventListener('click',()=>$('#precos').scrollIntoView({behavior:'smooth'}));
-$('#busca').addEventListener('keydown',e=>{if(e.key==='Enter')$('#precos').scrollIntoView({behavior:'smooth'})});
+$('#ir-busca').addEventListener('click',()=>{location.hash='precos'});
+$('#busca').addEventListener('keydown',e=>{if(e.key==='Enter')location.hash='precos'});
 document.querySelectorAll('#chips .chip').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('ativo'));
   b.classList.add('ativo');categoria=b.dataset.cat;renderPrecos();}));
@@ -680,7 +716,7 @@ $('#form-adicionar').addEventListener('submit',e=>{
     encarte:'Preço visto por ti',validade:new Date().toLocaleDateString('pt-BR')});
   localStorage.setItem('encartes-meus-precos',JSON.stringify(lista));
   e.target.reset();renderDestaques();renderPrecos();toast('✅ Preço adicionado à comparação');
-  $('#precos').scrollIntoView({behavior:'smooth'});
+  location.hash='precos';
 });
 /* tema */
 const botaoTema=$('#tema');
@@ -688,13 +724,6 @@ function tema(t,salvar){document.documentElement.dataset.tema=t;botaoTema.textCo
   if(salvar)localStorage.setItem('encartes-tema',t)}
 botaoTema.addEventListener('click',()=>{tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true);if(historico.precos.length)renderHistorico();renderNotas()});
 tema(document.documentElement.dataset.tema||'claro',false);
-/* menu inferior ativo */
-const linksMenu=[...document.querySelectorAll('.menu a[href^="#"]')];
-addEventListener('scroll',()=>{
-  let atual=linksMenu[0];
-  linksMenu.forEach(a=>{const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<160)atual=a});
-  linksMenu.forEach(a=>a.classList.toggle('ativo',a===atual));
-},{passive:true});
 
 /* ===== histórico de preços e encartes ===== */
 let historico={precos:[],encartes:[]};
@@ -1007,4 +1036,28 @@ try{
 }catch(e){const t=$('pn-tabela');if(t)t.innerHTML='<tr><td colspan="5">Não deu para carregar os preços guardados agora.</td></tr>'}
 })();
 </script><!--PN-FIM-->
+
+<script>
+/* ===== páginas separadas: cada tela mostra só a sua parte ===== */
+(function(){
+  var MAPA={'inicio':'inicio','panorama':'panorama','ofertas':'ofertas','destaques':'ofertas','encartes':'encartes','salvos':'encartes','fontes':'encartes','lojas-chamada':'encartes','precos':'precos','adicionar':'precos','historico':'historico','metodologia':'historico','notas':'notas'};
+  function paginaAtual(){
+    var h=(location.hash||'').replace('#','');
+    return MAPA[h]||'inicio';
+  }
+  function mostrar(){
+    var pag=paginaAtual();
+    document.querySelectorAll('[data-pagina]').forEach(function(el){
+      el.classList.toggle('pagina-oculta',el.dataset.pagina!==pag);
+    });
+    document.querySelectorAll('.menu a[data-menu]').forEach(function(a){
+      a.classList.toggle('ativo',a.dataset.menu===pag);
+    });
+    document.body.dataset.paginaAtual=pag;
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',mostrar);
+  mostrar();
+})();
+</script>
 </body></html>
