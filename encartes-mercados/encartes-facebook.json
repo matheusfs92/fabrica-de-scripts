@@ -1,8 +1,47 @@
 {
  "nota": "Encartes de Facebook para COPIAR para dentro deste site (não só link externo/share). O coletor lê o post público, pega a imagem principal em tamanho cheio (og:image sem corte), baixa para arquivos/, confere a assinatura e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Página de perfil sem post de encarte não entra (foto de perfil é descartada).",
  "encartes": [
-  {"mercado": "Rede Ávila Supermercados", "titulo": "Terça e Quarta do Horti 15–16/12/2026", "inicio": "15/12/2026", "fim": "16/12/2026", "url": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl"},
-  {"mercado": "Rede Ávila Supermercados", "titulo": "Sexta da Carne 11/12/2026", "inicio": "11/12/2026", "fim": "11/12/2026", "url": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl"},
-  {"mercado": "São Jorge Vicentina — Rua Principal, 85", "titulo": "Fecha Mês até 29/11/2026 (vídeo Facebook)", "inicio": "", "fim": "29/11/2026", "url": "https://www.facebook.com/reel/1991012211871677/"}
+  {
+   "mercado": "Rede Ávila Supermercados",
+   "titulo": "Terça e Quarta do Horti 15–16/12/2026",
+   "inicio": "15/12/2026",
+   "fim": "16/12/2026",
+   "url": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl"
+  },
+  {
+   "mercado": "Rede Ávila Supermercados",
+   "titulo": "Sexta da Carne 11/12/2026",
+   "inicio": "11/12/2026",
+   "fim": "11/12/2026",
+   "url": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl"
+  },
+  {
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Fecha Mês até 29/11/2026 (vídeo Facebook)",
+   "inicio": "",
+   "fim": "29/11/2026",
+   "url": "https://www.facebook.com/reel/1991012211871677/"
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 14/12/2026",
+   "inicio": "14/12/2026",
+   "fim": "14/12/2026",
+   "url": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l"
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 07/12/2026",
+   "inicio": "07/12/2026",
+   "fim": "07/12/2026",
+   "url": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql"
+  },
+  {
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Terça e Quarta do Hortifruti 01–02/12/2026",
+   "inicio": "01/12/2026",
+   "fim": "02/12/2026",
+   "url": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql"
+  }
  ]
 }
