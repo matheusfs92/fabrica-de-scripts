@@ -70,6 +70,12 @@ Fontes reais, sem precisar da Muse:
     19/12/2026): mesmo esquema — vigia diário do perfil + posts de
     encarte copiados de encartes-facebook.json/encartes-instagram.json
     (Super Oferta 14/12, Hortifruti 02/12, Quarta do Açougue 16/12).
+13. Maxireal Atacados (Sapiranga, Portão RS-240 e Estância Velha;
+    facebook.com/maxirealatacados e @maxirealatacados, link share
+    enviado pelo Matheus em 19/12/2026): mesmo esquema — vigia
+    diário do perfil + bastante encarte copiado de
+    encartes-instagram.json (Arrastão 18–20/12/2026 vigente e os
+    anteriores de dezembro, vencidos/referência).
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
 Também baixa e arquiva encartes, promoções e preços das lojas e
 comércios em historico-lojas.json (com data, fonte e impressão
@@ -114,6 +120,9 @@ MONACO_SHARE = "https://www.facebook.com/share/p/1AXojneNnN/"
 VASCONCELOS_FACEBOOK = "https://www.facebook.com/people/Supermercado-Vasconcelos/100063652221667/"
 VASCONCELOS_SHARE = "https://www.facebook.com/share/1A9WUfYB1Y/"
 VASCONCELOS_INSTAGRAM = "https://www.instagram.com/supermercado.vasconcelos/"
+MAXIREAL_FACEBOOK = "https://www.facebook.com/maxirealatacados"
+MAXIREAL_SHARE = "https://www.facebook.com/share/1JsmBjryMG/"
+MAXIREAL_INSTAGRAM = "https://www.instagram.com/maxirealatacados/"
 OUTRAS_FONTES = [
     {"mercado": "Macromix Atacado (ofertas)", "url": "https://macromixatacado.com.br/ofertas"},
     {"mercado": "Rede Ávila Supermercados (ofertas)", "url": REDE_AVILA_URL},
@@ -128,6 +137,8 @@ OUTRAS_FONTES = [
     {"mercado": "Monaco Atacado — São Borja, 606 (Facebook)", "url": MONACO_FACEBOOK},
     {"mercado": "Supermercado Vasconcelos — Campina (Facebook)", "url": VASCONCELOS_FACEBOOK},
     {"mercado": "Supermercado Vasconcelos — Campina (Instagram)", "url": VASCONCELOS_INSTAGRAM},
+    {"mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha (Facebook)", "url": MAXIREAL_FACEBOOK},
+    {"mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha (Instagram)", "url": MAXIREAL_INSTAGRAM},
     {"mercado": "Atacadão São Leopoldo", "url": "https://ofertas.seusfolhetos.com.br/lojas/sao-leopoldo/atacadao/av-arnaldo-pereira-da-silva-1223"},
     {"mercado": "Rissul Online", "url": "https://www.rissul.com.br/"},
     {"mercado": "Zaffari", "url": "https://www.zaffari.com.br/ofertas"},
@@ -617,6 +628,33 @@ def coletar_vasconcelos(saida):
             "Supermercado Vasconcelos (Campina): Facebook/Instagram oficial "
             "vigiado todo dia; encarte novo entra em "
             "encartes-facebook.json/encartes-instagram.json e é copiado "
+            "para dentro do site sem duplicar.")
+
+
+def coletar_maxireal(saida):
+    """Maxireal Atacados (Sapiranga, Portão e Estância Velha):
+    oferta sai no Facebook/Instagram. Mesmo esquema do
+    Diehl/Monaco/Vasconcelos: vigia o perfil todo dia e os posts
+    de encarte listados em encartes-instagram.json são copiados
+    para dentro do site com dedupe; bloqueio -> aviso, sem inventar."""
+    try:
+        html = baixar(MAXIREAL_FACEBOOK).replace("&amp;", "&")
+    except Exception as e:
+        saida["avisos"].append(
+            f"Maxireal Atacados: Facebook não abriu para o robô ({e}); "
+            "encartes listados continuam copiados neste site e o "
+            "script tenta de novo todo dia.")
+        return
+    if "maxireal" not in html.lower():
+        saida["avisos"].append(
+            "Maxireal Atacados: Facebook entregou só tela de login "
+            "para o robô; encartes listados seguem copiados neste "
+            "site, conferir oferta nova no link oficial.")
+    else:
+        saida["avisos"].append(
+            "Maxireal Atacados (Portão/Sapiranga/Estância Velha): "
+            "Facebook/Instagram oficial vigiado todo dia; encarte "
+            "novo entra em encartes-instagram.json e é copiado "
             "para dentro do site sem duplicar.")
 
 
@@ -1265,6 +1303,7 @@ def main():
     coletar_diehl(saida)
     coletar_monaco(saida)
     coletar_vasconcelos(saida)
+    coletar_maxireal(saida)
     _coletar_encartes_posts(saida, "encartes-instagram.json",
                             imagens_post_instagram, "Instagram")
     _coletar_encartes_posts(saida, "encartes-facebook.json",
