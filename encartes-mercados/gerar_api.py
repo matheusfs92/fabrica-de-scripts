@@ -73,6 +73,9 @@ def encartes_todos(dados, lojas, arquivos):
     for e in arquivos.get("encartes", []):
         salvos[e.get("id")] = {
             "status": e.get("status"),
+            "tipo_copia": e.get("tipo_copia") or "encarte",
+            "rotulo_copia": e.get("rotulo_copia"),
+            "capturado_em": e.get("capturado_em"),
             "arquivos_salvos": [
                 {"url": BASE + a["arquivo"], "tipo": a.get("tipo"),
                  "bytes": a.get("bytes"), "sha256": a.get("sha256")}
@@ -87,7 +90,10 @@ def encartes_todos(dados, lojas, arquivos):
         out.append({"tipo": "loja", "local": loja.get("nome"), "titulo": loja.get("encarte"),
                     "validade": loja.get("validade"), "vigente": loja.get("vigente"),
                     "categoria": loja.get("categoria"), "endereco": loja.get("local"),
-                    "link_fonte": loja.get("link"), "fonte": loja.get("fonte_oficial")})
+                    "link_fonte": loja.get("link"), "fonte": loja.get("fonte_oficial"),
+                    "encarte_id": loja.get("encarte_id"),
+                    "tipo_copia": loja.get("tipo_copia") or "encarte",
+                    "visualizacao": "local neste site (folheador), nunca site externo/agregador"})
     # cópias salvas dentro do site (histórico completo, mesmo vencido)
     copias = []
     for e in arquivos.get("encartes", []):
