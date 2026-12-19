@@ -1,11 +1,55 @@
 {
  "nota": "Encartes de Instagram para COPIAR para dentro deste site (não só link externo). O coletor lê a página pública de incorporação do post, baixa cada página do carrossel para arquivos/, confere a assinatura do arquivo e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Encarte vencido fica guardado como referência, nunca apagado.",
  "encartes": [
-  {"mercado": "Grupo Economix — Super Economix + Eco Atacadista", "titulo": "Natal Encantado — ofertas da ceia", "inicio": "17/12/2026", "fim": "20/12/2026", "url": "https://www.instagram.com/p/DhDKnZ5Fexc/"},
-  {"mercado": "Mercado Vandeco — Scharlau", "titulo": "Oferta terça-feira 15/12/2026", "inicio": "15/12/2026", "fim": "15/12/2026", "url": "https://www.instagram.com/p/Dg80gDWN7H4/"},
-  {"mercado": "Mercado Vandeco — Scharlau", "titulo": "Oferta quinta-feira 10/12/2026", "inicio": "10/12/2026", "fim": "10/12/2026", "url": "https://www.instagram.com/p/DgyXOpZNUTM/"},
-  {"mercado": "Mercado Vandeco — Scharlau", "titulo": "Oferta terça-feira 08/12/2026", "inicio": "08/12/2026", "fim": "08/12/2026", "url": "https://www.instagram.com/p/DgqtNSmN1dP/"},
-  {"mercado": "São Jorge Vicentina — Rua Principal, 85", "titulo": "Fim de ano / Natal (vídeo 18/12/2026)", "inicio": "", "fim": "", "estado": "conferir", "url": "https://www.instagram.com/reel/DhFY5XYOtbQ/"},
-  {"mercado": "São Jorge Vicentina — Rua Principal, 85", "titulo": "Black Friday 26–27/11/2026", "inicio": "26/11/2026", "fim": "27/11/2026", "url": "https://www.instagram.com/reel/DgMtDrSub1a/"}
+  {
+   "mercado": "Grupo Economix — Super Economix + Eco Atacadista",
+   "titulo": "Natal Encantado — ofertas da ceia",
+   "inicio": "17/12/2026",
+   "fim": "20/12/2026",
+   "url": "https://www.instagram.com/p/DhDKnZ5Fexc/"
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta terça-feira 15/12/2026",
+   "inicio": "15/12/2026",
+   "fim": "15/12/2026",
+   "url": "https://www.instagram.com/p/Dg80gDWN7H4/"
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta-feira 10/12/2026",
+   "inicio": "10/12/2026",
+   "fim": "10/12/2026",
+   "url": "https://www.instagram.com/p/DgyXOpZNUTM/"
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta terça-feira 08/12/2026",
+   "inicio": "08/12/2026",
+   "fim": "08/12/2026",
+   "url": "https://www.instagram.com/p/DgqtNSmN1dP/"
+  },
+  {
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Fim de ano / Natal (vídeo 18/12/2026)",
+   "inicio": "",
+   "fim": "",
+   "estado": "conferir",
+   "url": "https://www.instagram.com/reel/DhFY5XYOtbQ/"
+  },
+  {
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Black Friday 26–27/11/2026",
+   "inicio": "26/11/2026",
+   "fim": "27/11/2026",
+   "url": "https://www.instagram.com/reel/DgMtDrSub1a/"
+  },
+  {
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "titulo": "Quarta do Açougue 16/12/2026",
+   "inicio": "16/12/2026",
+   "fim": "16/12/2026",
+   "url": "https://www.instagram.com/p/Dg_Lzj3MczQ/"
+  }
  ]
 }
