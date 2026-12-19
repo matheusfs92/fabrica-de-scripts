@@ -217,3 +217,22 @@ nunca finge que copiou.
 - A página tem botão **Compartilhar no Facebook** no topo, que
   monta o link de compartilhamento sozinho com o endereço
   atual da página.
+
+## Buscar um produto (todos os lugares + menor preço)
+
+Nas duas páginas (`encartes-mercados.html` e `encartes-lojas.html`), o
+cartão **🔎 Procurar um produto** fica visível em qualquer tela:
+escrever "ovos" mostra todos os lugares onde o produto foi achado
+(mercados, lojas e histórico guardado, sem duplicar o mesmo registro),
+vigente primeiro e do menor preço para o maior, com o mais barato em
+destaque 🏆. Preço vencido aparece como referência, nunca como oferta
+atual. A busca entende plural ("ovos" acha "ovo") e relevância
+("massa com ovos" não ganha como menor preço de ovos), mostra preço
+por unidade quando a embalagem informa (bandeja 20 un, 5kg, 500g...)
+e avisa quando outra embalagem sai mais barata por unidade.
+Abaixo do resultado: **📈 evolução do valor no tempo** (série por
+produto+lugar, com gráfico e variação) e **⚖️ comparação entre
+mercados e lojas por dia ou por mês** (menor preço de cada lugar em
+cada período). Tudo calculado dos JSON guardados neste site
+(`dados.json`, `precos-conferidos.json`, `lojas-comercios.json`,
+`historico.json`, `historico-lojas.json`) — sem fonte, não entra.
