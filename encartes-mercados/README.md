@@ -104,3 +104,21 @@ site** e o cartão do encarte abre o arquivo local.
 - Limite honesto: se a fonte bloquear o robô (ex.: Panvel, HTTP 403),
   o encarte fica marcado "não deu para baixar" com o link da fonte e
   o script tenta de novo na próxima rodada.
+
+## Páginas separadas (telas menores)
+
+A página não é mais uma rolagem gigante: cada assunto é uma tela
+própria, aberta pelo menu inferior ou pelos cartões clicáveis do
+início (o cartão inteiro é o botão). Os indicadores do panorama
+também são clicáveis e abrem a página do assunto.
+
+- Mercados (`encartes-mercados.html`): `#inicio` (cartões),
+  `#panorama`, `#ofertas`, `#encartes` (semana + salvos + fontes),
+  `#precos` (comparar + adicionar preço), `#historico`
+  (evolução + metodologia) e `#notas`.
+- Lojas (`encartes-lojas.html`): `#inicio`, `#panorama`,
+  `#consulta`, `#promocoes`, `#lojas` (lojas + salvos) e
+  `#evolucao` (evolução + histórico arquivado + metodologia).
+- Link antigo continua valendo: `#salvos`, `#destaques`,
+  `#metodologia` etc. abrem a página certa. Sem JavaScript, todas
+  as seções aparecem de uma vez (nada fica escondido).
