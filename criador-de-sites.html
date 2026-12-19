@@ -166,7 +166,7 @@ html,body{overflow-x:clip;max-width:100%}
 <h2 id="tituloAutomatico">✨ Criar site sozinho — automático e profissional</h2>
 <button class="btn primario" style="display:block;width:100%;padding:18px 12px;font-size:1.25rem;font-weight:800;background:#22c55e;border-color:#22c55e;color:#052e16;margin:10px 0" onclick="verMontandoAgora()">▶️ TOCA AQUI: ver o site se montando agora</button>
 <p>Preencha o básico e toque no botão verde. Ele monta <b>do jeito que a Muse montou os teus sites</b> (Encartes, Calculadora, ADA, Emprego): topo de aplicativo, destaque grande, indicadores clicáveis, busca que funciona, atalhos de cartão inteiro, como funciona, fonte e aviso honesto, e menu inferior no celular. Nada é publicado sem você mandar.</p>
-<div class="passosAuto"><span><b>1 · Descreva</b><br>Tipo, nome e o que você faz.</span><span><b>2 · Ele monta no padrão Muse</b><br>Topo fixo, número grande, indicadores, busca, atalhos, fonte e menu do celular.</span><span><b>3 · Você assume o controle</b><br>Veja montando, ajuste, baixe ou publique.</span></div>
+<div class="passosAuto"><span><b>1 · Descreva</b><br>Tipo, nome e o que você faz.</span><span><b>2 · Ele monta igual aos meus sites</b><br>Aplicativo de telas separadas igual aos meus sites: Início, Destaques, Buscar, Como funciona e Contato, com indicadores, busca com menor valor e menu inferior.</span><span><b>3 · Você assume o controle</b><br>Veja montando, ajuste, baixe ou publique.</span></div>
 <div class="autoGrade">
 <div><label for="autoTipo">Tipo de site</label><select id="autoTipo"><option value="loja">🛍️ Loja</option><option value="restaurante">🍽️ Restaurante / delivery</option><option value="servicos">🛠️ Serviços</option><option value="portfolio">💼 Portfólio</option><option value="igreja">⛪ Igreja / comunidade</option><option value="memorial">🕊️ Memorial</option><option value="dados">📊 Notícias / dados</option><option value="simples">🏠 Página simples</option></select></div>
 <div><label for="autoNome">Nome do site ou negócio</label><input id="autoNome" placeholder="Ex.: Loja da Ana"></div>
@@ -445,10 +445,17 @@ function conteudo(b){const t=esc(b.texto).replace(/\n/g,"<br>");
  if(b.tipo==="whatsapp"){const num=String(b.link||"").replace(/\D/g,"");const href=num?`https://wa.me/${num}?text=${encodeURIComponent("Olá! Vim pelo site.")}`:"#";
   return`<a href="${href}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:grid;place-items:center;height:100%">💬 ${t}</a>`}
  if(b.tipo==="pix")return`<div style="display:grid;gap:8px;place-items:center;height:100%"><strong>◆ ${t}</strong><code style="word-break:break-all">${esc(b.link||"Chave Pix em breve")}</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(b.link||"")}');this.textContent='Chave copiada ✓'" style="padding:10px 18px;border:0;border-radius:999px;background:#00b7a5;color:#fff;font:inherit;font-weight:800;cursor:pointer">Copiar chave Pix</button></div>`;
- if(b.tipo==="produto"){const linhas=b.texto.split("\n");return`<div style="display:grid;gap:7px;height:100%"><strong style="font-size:1.15em">${esc(linhas[0]||"Produto")}</strong><span style="font-size:1.35em;font-weight:800">${esc(linhas[1]||"")}</span><span>${esc(linhas.slice(2).join(" "))}</span>${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener" style="margin-top:auto;text-align:center;padding:11px;border-radius:999px;background:#22c55e;color:#fff;text-decoration:none;font-weight:800">Pedir agora</a>`:""}</div>`}
+ if(b.tipo==="produto"||b.tipo==="card"){const linhas=String(b.texto||"").split("\n");
+  const selo=linhas[3]||"";const cta=b.tipo==="produto"?"Pedir agora →":"Ver detalhes →";
+  return`<article class="itemCard">${selo?`<span class="itemSelo">${esc(selo)}</span>`:""}<h3>${esc(linhas[0]||"Item")}</h3>
+  ${linhas[1]?`<p class="itemValor">${esc(linhas[1])}</p>`:""}<p class="itemDesc">${esc(linhas[2]||"")}</p>
+  ${b.link?`<a class="itemCta" href="${esc(b.link)}" ${/^https?:/.test(b.link)?'target="_blank" rel="noopener"':""}>${cta}</a>`:`<a class="itemCta" href="#contato">${cta}</a>`}</article>`}
  if(b.tipo==="galeria"){const urls=String(b.link||"").split(/[\n,]/).map(u=>u.trim()).filter(Boolean);
   return urls.length?`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;height:100%">${urls.map(u=>`<img src="${esc(u)}" alt="${esc(b.texto)}" style="object-fit:${b.ajuste};border-radius:10px" loading="lazy">`).join("")}</div>`
-  :`<div style="height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#ddd6fe,#fbcfe8);color:#3b0764;font-size:1.4rem;min-height:180px;text-align:center">🖼️🖼️🖼️<br><small style="font-size:.85rem">Galeria de fotos</small></div>`}
+  :(()=>{const linhas=String(b.texto||"Galeria").split("\n").filter(Boolean);
+   const legendas=linhas.length>1?linhas.slice(1):["Foto em destaque","Detalhe do trabalho","Antes e depois","Nosso espaço","Resultado final","Cliente satisfeito"];
+   const cores=["linear-gradient(135deg,#0b5d3b,#22c55e)","linear-gradient(135deg,#0c4a6e,#38bdf8)","linear-gradient(135deg,#7c2d12,#fb923c)","linear-gradient(135deg,#831843,#f472b6)","linear-gradient(135deg,#312e81,#818cf8)","linear-gradient(135deg,#164e2e,#a3e635)"];
+   return`<div class="galeriaGrade"><h2>${esc(linhas[0]||"Galeria")}</h2><div>${legendas.slice(0,6).map((l,i)=>`<figure style="background:${cores[i%6]}"><span>🖼️</span><figcaption>${esc(l)}</figcaption></figure>`).join("")}</div></div>`})()}
  if(b.tipo==="contagem"){const alvo=b.link||"2027-01-01T00:00";const id="cont"+b.id;
   return`<div style="display:grid;place-items:center;height:100%"><div>${t}</div><strong id="${id}" style="font-size:1.7em">--</strong></div><script>(function(){var alvo=new Date(${JSON.stringify(alvo)});function tick(){var el=document.getElementById("${id}");if(!el)return;var d=alvo-new Date();if(d<=0){el.textContent="Chegou! 🎉";return}var dias=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;el.textContent=dias+"d "+h+"h "+m+"m "+s+"s"}tick();setInterval(tick,1000)})();<\/script>`}
  if(b.tipo==="numero"||b.tipo==="grafico"){const [url,campo]=String(b.link||"dados.json|total").split("|");const id="dado"+b.id;
@@ -581,8 +588,38 @@ function corTextoFundo(fundo){const m=String(fundo||"#ffffff").match(/^#([0-9a-f
  const n=parseInt(m[1],16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
  return(0.299*r+0.587*g+0.114*b)<140?"#f9fafb":"#16202a"}
 function gerarHTML(destaqueId,semRevelar){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);const inter=interacoesSite();const usados=new Set();
- const css=blocos.map((b,i)=>`.b${b.id}{left:${(b.x/LARGURA*100).toFixed(2)}%;top:${b.y}px;width:${(b.w/LARGURA*100).toFixed(2)}%;min-height:${b.h}px;z-index:${i+1};color:${b.cor};background:${b.fundo};font-size:${b.fonte}px;font-family:${b.familia||site.fonte};font-weight:${b.peso};text-align:${b.align};padding:${b.padding}px;border-radius:${b.raio}px;border:${b.borda}px solid ${b.bordaCor};box-shadow:${sombraCSS(b.sombra)};opacity:${b.opacidade/100}}`).join("\n");
- const corpo=ordenados.map(b=>{const id=idSecao(b,usados);return`  <section${id?` id="${id}"`:""} class="bloco tipo-${b.tipo} b${b.id}${inter.animacoes&&!semRevelar&&!destaqueId?" revelar":""}${b.id===destaqueId?" montandoNovo":""}">${conteudo(b)}</section>`}).join("\n");
+ /* Modo aplicativo (padrao Muse de verdade): com topo + destaque, a saida e um
+    aplicativo de telas separadas igual aos sites do Matheus (Encartes,
+    Calculadora, ADA, Emprego): Inicio, Destaques, Buscar, Como funciona e
+    Contato, trocando pelo menu inferior, sem pagina gigante. */
+ const app=blocos.some(b=>b.tipo==="topoapp")&&blocos.some(b=>b.tipo==="heroapp");
+ const itensApp=ordenados.filter(b=>b.tipo==="produto"||b.tipo==="card").map(b=>{
+  const l=String(b.texto||"").split("\n");return{nome:l[0]||"Item",valor:l[1]||"",desc:l[2]||"",selo:l[3]||"",link:b.link||"#contato"}});
+ const css=app?"":blocos.map((b,i)=>`.b${b.id}{left:${(b.x/LARGURA*100).toFixed(2)}%;top:${b.y}px;width:${(b.w/LARGURA*100).toFixed(2)}%;min-height:${b.h}px;z-index:${i+1};color:${b.cor};background:${b.fundo};font-size:${b.fonte}px;font-family:${b.familia||site.fonte};font-weight:${b.peso};text-align:${b.align};padding:${b.padding}px;border-radius:${b.raio}px;border:${b.borda}px solid ${b.bordaCor};box-shadow:${sombraCSS(b.sombra)};opacity:${b.opacidade/100}}`).join("\n");
+ const secaoBloco=b=>{const id=idSecao(b,usados);
+  const estilo=app&&["topoapp","heroapp","abasapp"].includes(b.tipo)?` style="background:${esc(b.fundo)};color:${esc(b.cor)}"`:
+   app&&b.fundo&&b.fundo!=="transparent"&&["indicadores","atalhos","passos","buscaapp","confianca"].includes(b.tipo)?` style="background:${esc(b.fundo)};color:${esc(b.cor)}"`:"";
+  return`  <section${id?` id="${id}"`:""} class="bloco tipo-${b.tipo} b${b.id}${inter.animacoes&&!semRevelar&&!destaqueId?" revelar":""}${b.id===destaqueId?" montandoNovo":""}"${estilo}>${conteudo(b)}</section>`};
+ let corpo;
+ if(!app)corpo=ordenados.map(secaoBloco).join("\n");
+ else{
+  const telaDe=b=>["heroapp","indicadores","atalhos","menu","titulo"].includes(b.tipo)?"inicio":
+   ["produto","card","subtitulo","galeria","numero","grafico","lista","imagem","video","contagem"].includes(b.tipo)?"ofertas":
+   b.tipo==="buscaapp"?"buscar":
+   ["passos","confianca","texto"].includes(b.tipo)?"como":"contato";
+  const telas={inicio:[],ofertas:[],buscar:[],como:[],contato:[]};let abas=null,topo=null;
+  ordenados.forEach(b=>{if(b.tipo==="abasapp"){abas=b;return}if(b.tipo==="topoapp"){topo=b;return}telas[telaDe(b)].push(b)});
+  const grade=lista=>{let html="",grupo=[];
+   const fecha=()=>{if(grupo.length){html+=`<div class="gradeItens">${grupo.map(secaoBloco).join("")}</div>`;grupo=[]}};
+   lista.forEach(b=>{if(b.tipo==="produto"||b.tipo==="card")grupo.push(b);else{fecha();html+=secaoBloco(b)}});fecha();return html};
+  const selos=[...new Set(itensApp.map(i=>i.selo).filter(Boolean))];
+  const resultados=`<div class="buscaResultados"><div class="buscaChips"><button type="button" class="chip ativo" data-selo="">Todos</button>${selos.map(x=>`<button type="button" class="chip" data-selo="${esc(x)}">${esc(x)}</button>`).join("")}</div><p class="buscaContagem" id="buscaContagem" aria-live="polite"></p><div class="gradeItens" id="resultadosBusca"></div></div>`;
+  corpo=(topo?secaoBloco(topo):"")+
+   [["inicio","🏠 Início"],["ofertas","⭐ Destaques"],["buscar","🔎 Buscar"],["como","👣 Como funciona"],["contato","💬 Contato"]]
+   .filter(([nome])=>telas[nome].length||nome==="buscar")
+   .map(([nome,rotulo])=>`<div class="tela" data-tela="${nome}" id="tela-${nome}"><h2 class="telaTitulo">${rotulo}</h2>${grade(telas[nome])}${nome==="buscar"?resultados:""}</div>`).join("\n")+
+   (abas?secaoBloco(abas):"");
+ }
  const whatsBloco=blocos.find(b=>b.tipo==="whatsapp"&&String(b.link||"").replace(/\D/g,"").length>=10);
  const whatsNum=whatsBloco?String(whatsBloco.link).replace(/\D/g,""):"";
  const extras=[
@@ -603,16 +640,62 @@ ${destaqueId?'var novoBloco=document.querySelector(".montandoNovo");if(novoBloco
    revelar.forEach(function(el){obs.observe(el)});
    setTimeout(function(){revelar.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight+80)el.classList.add("visivel")})},700);
   }else revelar.forEach(function(el){el.classList.add("visivel")});
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(ev){var alvo=document.querySelector(a.getAttribute("href"));
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(ev){
+   var hash=a.getAttribute("href").replace("#","");
+   if(window.__trocarTela&&MAPA_TELA[hash]&&document.querySelector(".tela")&&!document.body.classList.contains("montando")){
+    ev.preventDefault();window.__trocarTela(MAPA_TELA[hash]);return}
+   var alvo=document.querySelector(a.getAttribute("href"));
    if(alvo){ev.preventDefault();alvo.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"))}})});
+  var ITENS=${JSON.stringify(itensApp)};
+  function norm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+  function precoNum(v){var m=String(v||"").replace(/\./g,"").match(/\d+,\d{2}|\d+/);return m?parseFloat(m[0].replace(",",".")):null}
+  var seloAtivo="";
+  function desenharResultados(termoBruto){
+   var caixa=document.getElementById("resultadosBusca"),cont=document.getElementById("buscaContagem");
+   if(!caixa)return;var termo=norm(termoBruto||"").trim();
+   var lista=ITENS.filter(function(i){return(!seloAtivo||i.selo===seloAtivo)&&(!termo||norm(i.nome+" "+i.valor+" "+i.desc+" "+i.selo).indexOf(termo)>=0)});
+   var precos=lista.map(function(i){return precoNum(i.valor)}).filter(function(n){return n!=null});
+   var menor=precos.length?Math.min.apply(null,precos):null;
+   caixa.innerHTML=lista.length?lista.map(function(i){
+    var p=precoNum(i.valor);var barato=menor!=null&&p===menor&&lista.length>1;
+    return '<article class="itemCard resultado'+(barato?" maisBarato":"")+'">'+(i.selo?'<span class="itemSelo">'+i.selo+'</span>':"")+
+     (barato?'<span class="itemSelo barato">🏆 menor valor</span>':"")+"<h3>"+i.nome+"</h3>"+
+     (i.valor?'<p class="itemValor">'+i.valor+"</p>":"")+'<p class="itemDesc">'+i.desc+"</p>"+
+     '<a class="itemCta" href="'+i.link+'">Ver / pedir →</a></article>'}).join("")
+    :'<p class="buscaVazia">Nada achado com esse nome. Tente outra palavra ou toque em Todos.</p>';
+   if(cont)cont.textContent=lista.length?(lista.length+" item(ns)"+(termo?' com "'+termoBruto.trim()+'"':"")+(seloAtivo?" em "+seloAtivo:"")+(menor!=null?" · menor valor R$ "+menor.toFixed(2).replace(".",","):"")):"";
+  }
+  document.querySelectorAll(".buscaChips .chip").forEach(function(chip){
+   chip.addEventListener("click",function(){seloAtivo=chip.getAttribute("data-selo")||"";
+    document.querySelectorAll(".buscaChips .chip").forEach(function(c){c.classList.toggle("ativo",c===chip)});
+    var campo=document.querySelector(".museBusca input");desenharResultados(campo?campo.value:"")})});
+  desenharResultados("");
   window.__buscarSite=function(id){var campo=document.getElementById(id),msg=document.getElementById(id+"msg");if(!campo)return;
-   var termo=campo.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+   if(document.getElementById("resultadosBusca")){desenharResultados(campo.value);
+    if(msg)msg.textContent=campo.value.trim()?"Resultado logo abaixo, com o menor valor destacado.":"Mostrando tudo. Digite para filtrar.";
+    return}
+   var termo=norm(campo.value).trim();
    var blocos=[].slice.call(document.querySelectorAll("main .bloco"));var achados=0;
-   blocos.forEach(function(b){var txt=b.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-    var mostrar=!termo||txt.indexOf(termo)>=0||b.querySelector(".museBusca,.museTopo,.museAbas");
+   blocos.forEach(function(b){var mostrar=!termo||norm(b.textContent).indexOf(termo)>=0||b.querySelector(".museBusca,.museTopo,.museAbas");
     b.style.display=mostrar?"":"none";if(termo&&mostrar&&!b.querySelector(".museBusca"))achados++});
-   if(msg)msg.textContent=termo?(achados?("Achei "+achados+" parte(s) com \""+campo.value.trim()+"\". Apague a busca para ver tudo."):"Não achei \""+campo.value.trim()+"\" nesta página. Tente outra palavra."):"";
-   if(termo&&achados)document.querySelector("main").scrollIntoView({behavior:"smooth"})};
+   if(msg)msg.textContent=termo?(achados?("Achei "+achados+" parte(s). Apague a busca para ver tudo."):"Não achei nesta página. Tente outra palavra."):""};
+  var MAPA_TELA={inicio:"inicio",ofertas:"ofertas",buscar:"buscar",atalhos:"inicio",indicadores:"inicio",como:"como",confianca:"como",duvidas:"contato",contato:"contato",galeria:"ofertas",sobre:"como"};
+  function trocarTela(nome,rolar){
+   var telas=document.querySelectorAll(".tela");if(!telas.length)return false;
+   var achou=false;telas.forEach(function(t){var ativa=t.getAttribute("data-tela")===nome;
+    t.classList.toggle("ativa",ativa);if(ativa)achou=true});
+   if(!achou)return false;
+   document.body.classList.add("appAtivo");
+   document.querySelectorAll(".museAbas a").forEach(function(a){
+    var destino=MAPA_TELA[(a.getAttribute("href")||"").replace("#","")]||"inicio";
+    a.classList.toggle("ativa",destino===nome)});
+   if(rolar!==false)scrollTo({top:0,behavior:"smooth"});
+   try{history.replaceState(null,"","#"+nome)}catch(e){}
+   return true}
+  window.__trocarTela=trocarTela;
+  if(document.querySelector(".tela")&&!document.body.classList.contains("montando")){
+   var inicial=MAPA_TELA[(location.hash||"").replace("#","")]||"inicio";
+   trocarTela(inicial,false)}
   document.querySelectorAll('.museBusca input').forEach(function(campo){
    campo.addEventListener("input",function(){window.__buscarSite(campo.id)});
    campo.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();window.__buscarSite(campo.id)}})});
@@ -651,47 +734,86 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:18px}.menu-link:hover{
 #fotoAmpliada{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:22px;z-index:9999}#fotoAmpliada[hidden]{display:none}
 #fotoAmpliada img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}#fotoAmpliada button{position:absolute;right:18px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#111;font-size:30px;cursor:pointer}
 
-/* ===== Padrão Muse (igual aos sites do Matheus) ===== */
-.museTopo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;height:100%}
-.museTopo strong{font-size:1.25em;letter-spacing:-.02em}.museTopo span{opacity:.85;font-weight:600}
+/* ===== Padrão Muse: aplicativo de telas separadas, igual aos sites do Matheus ===== */
+:root{--superficie:#ffffff;--superficie2:#f1f5f9;--borda:rgba(100,116,139,.28);--sombra:0 10px 30px rgba(15,23,42,.12);--verde:#16a34a}
+main.app{position:static;height:auto;max-width:1120px;margin:0 auto;padding:0 16px 110px;display:block}
+main.app .bloco{position:static;width:100%;margin:14px 0;border-radius:22px}
+.telaTitulo{display:none}
+body.appAtivo .tela{display:none}
+body.appAtivo .tela.ativa{display:block;animation:telaEntra .3s ease}
+body.appAtivo .tela.ativa .telaTitulo{display:block;font-size:1.5rem;margin:18px 2px 4px;letter-spacing:-.02em}
+body.montando .tela{display:block!important}
+@keyframes telaEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tipo-topoapp{position:sticky;top:10px;z-index:80;border-radius:18px!important;padding:14px 18px!important;box-shadow:var(--sombra)}
+.museTopo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.museTopo strong{font-size:1.3em;letter-spacing:-.02em}.museTopo span{opacity:.85;font-weight:600}
 .museTopo em{margin-left:auto;font-style:normal;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-weight:750;font-size:.85em}
-.museHero{display:grid;gap:14px;align-content:center;height:100%}
-.museHero small{text-transform:uppercase;letter-spacing:.14em;font-weight:800;opacity:.85}
-.museHero h1{font-size:clamp(2.4rem,7vw,4.2rem)!important;line-height:1.02!important}
-.museHero p{margin:0;font-size:1.2em;line-height:1.5;max-width:38em;opacity:.94}
+.tipo-heroapp{padding:38px 30px!important;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.tipo-heroapp::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14)}
+.museHero{display:grid;gap:14px;position:relative;z-index:1}
+.museHero small{text-transform:uppercase;letter-spacing:.14em;font-weight:800;opacity:.88}
+.museHero h1{font-size:clamp(2.4rem,7vw,4.3rem)!important;line-height:1.02!important;max-width:14em}
+.museHero p{margin:0;font-size:1.2em;line-height:1.55;max-width:38em;opacity:.95}
 .museChips{display:flex;flex-wrap:wrap;gap:8px}.museChips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:7px 14px;border-radius:999px;font-weight:700}
 .museCtas{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .museCtas a{text-decoration:none;font-weight:850;padding:15px 24px;border-radius:999px;font-size:1.05em;min-height:52px;display:inline-flex;align-items:center}
 .museCta1{background:#22c55e;color:#052e16}.museCta2{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.5)}
-.museIndicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;height:100%}
-.museIndicadores a{background:rgba(255,255,255,.65);color:inherit;text-decoration:none;border-radius:18px;padding:18px;display:grid;gap:2px;align-content:center;border:1px solid rgba(127,127,127,.25)}
-.museIndicadores strong{font-size:2.1em;line-height:1.05;letter-spacing:-.03em}
-.museIndicadores span{font-weight:700;opacity:.85}.museIndicadores i{font-style:normal;font-size:.85em;font-weight:750;opacity:.65}
-.museBusca{display:grid;gap:12px;align-content:center;height:100%}
-.museBusca>div{display:flex;gap:8px}.museBusca input{flex:1;min-width:0;padding:16px 18px;border:2px solid #94a3b8;border-radius:999px;font:inherit;font-size:1.1em}
+.tipo-indicadores,.tipo-atalhos,.tipo-passos,.tipo-buscaapp,.tipo-confianca{padding:22px!important;box-shadow:var(--sombra)}
+.museIndicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.museIndicadores a{background:var(--superficie);color:#16202a;text-decoration:none;border-radius:18px;padding:18px;display:grid;gap:2px;align-content:center;border:1px solid var(--borda);box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.museIndicadores strong{font-size:2.15em;line-height:1.05;letter-spacing:-.03em}
+.museIndicadores span{font-weight:700;opacity:.85}.museIndicadores i{font-style:normal;font-size:.85em;font-weight:750;color:var(--verde)}
+.museBusca{display:grid;gap:12px}
+.museBusca>div{display:flex;gap:8px}.museBusca input{flex:1;min-width:0;padding:16px 18px;border:2px solid #94a3b8;border-radius:999px;font:inherit;font-size:1.1em;background:#fff;color:#16202a}
 .museBusca button{padding:16px 24px;border:0;border-radius:999px;background:#0b5d3b;color:#fff;font:inherit;font-weight:850;cursor:pointer;min-height:54px}
 .museBusca p{margin:0;font-weight:700;min-height:1.4em}
-.museAtalhos,.musePassos{display:grid;gap:14px;height:100%;align-content:center}
-.museAtalhos>div,.musePassos>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.museAtalhos a{background:rgba(255,255,255,.65);color:inherit;text-decoration:none;border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:18px;display:grid;gap:4px}
-.museAtalhos b{font-size:1.9em}.museAtalhos strong{font-size:1.15em}.museAtalhos span{opacity:.85}.museAtalhos i{font-style:normal;font-weight:800;opacity:.65}
-.musePassos article{background:rgba(255,255,255,.65);border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:18px;display:grid;gap:5px;align-content:start}
+.buscaChips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.buscaChips .chip{padding:10px 18px;border-radius:999px;border:2px solid var(--borda);background:var(--superficie);color:inherit;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.buscaChips .chip.ativo{background:#0b5d3b;color:#fff;border-color:#0b5d3b}
+.buscaContagem{font-weight:800;margin:8px 2px}
+.buscaVazia{grid-column:1/-1;background:var(--superficie2);border-radius:18px;padding:22px;font-weight:700}
+.gradeItens{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:14px 0}
+.gradeItens .bloco{margin:0!important}
+.itemCard{background:var(--superficie);color:#16202a;border:1px solid var(--borda);border-radius:20px;padding:20px;display:grid;gap:7px;align-content:start;box-shadow:0 6px 20px rgba(15,23,42,.09);height:100%}
+.itemCard h3{margin:0;font-size:1.22em;line-height:1.3}
+.itemSelo{justify-self:start;background:#dcfce7;color:#14532d;border-radius:999px;padding:4px 12px;font-weight:850;font-size:.82em}
+.itemSelo.barato{background:#fef08a;color:#713f12}
+.itemCard.maisBarato{outline:3px solid #eab308}
+.itemValor{margin:0;font-size:1.55em;font-weight:900;letter-spacing:-.02em;color:#0b5d3b}
+.itemDesc{margin:0;opacity:.86;line-height:1.55}
+.itemCta{margin-top:auto;text-align:center;padding:13px 18px;border-radius:999px;background:#22c55e;color:#052e16;text-decoration:none;font-weight:850;min-height:48px;display:grid;place-items:center}
+.museAtalhos,.musePassos{display:grid;gap:14px}
+.museAtalhos>div,.musePassos>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.museAtalhos a{background:var(--superficie);color:#16202a;text-decoration:none;border:1px solid var(--borda);border-radius:18px;padding:18px;display:grid;gap:4px;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.museAtalhos b{font-size:1.9em}.museAtalhos strong{font-size:1.15em}.museAtalhos span{opacity:.85}.museAtalhos i{font-style:normal;font-weight:800;color:var(--verde)}
+.musePassos article{background:var(--superficie);color:#16202a;border:1px solid var(--borda);border-radius:18px;padding:18px;display:grid;gap:5px;align-content:start}
 .musePassos article b{width:42px;height:42px;border-radius:50%;background:#0b5d3b;color:#fff;display:grid;place-items:center;font-size:1.25em}
 .musePassos strong{font-size:1.15em}.musePassos p{margin:0;opacity:.88}
-.museConfianca{display:grid;gap:8px;align-content:center;height:100%;border-left:8px solid #d97706}
+.museConfianca{display:grid;gap:8px;border-left:8px solid #d97706}
 .museConfianca p{margin:0;line-height:1.6}
-.museAbas{display:flex;gap:4px;height:100%;align-items:center;justify-content:space-around}
-.museAbas a{color:inherit;text-decoration:none;display:grid;justify-items:center;gap:1px;padding:6px 8px;border-radius:14px;font-weight:700}
+.galeriaGrade{display:grid;gap:12px}.galeriaGrade>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.galeriaGrade figure{margin:0;border-radius:18px;min-height:150px;display:grid;place-items:center;align-content:center;gap:6px;color:#fff;text-align:center;padding:16px}
+.galeriaGrade figure span{font-size:2rem}.galeriaGrade figcaption{font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.tipo-abasapp{position:fixed!important;left:50%;transform:translateX(-50%);bottom:10px;width:min(680px,calc(100% - 16px))!important;z-index:90;border-radius:24px!important;padding:8px!important;box-shadow:0 18px 44px rgba(0,0,0,.38);margin:0!important}
+.museAbas{display:flex;gap:4px;align-items:center;justify-content:space-around}
+.museAbas a{color:inherit;text-decoration:none;display:grid;justify-items:center;gap:1px;padding:8px 10px;border-radius:16px;font-weight:700;min-width:56px;min-height:52px}
+.museAbas a.ativa{background:rgba(255,255,255,.2);outline:2px solid rgba(255,255,255,.45)}
 .museAbas b{font-size:1.35em}.museAbas span{font-size:.78em}
+.tipo-subtitulo{padding:8px 4px!important;margin-bottom:0!important}
+.tipo-faq,.tipo-depoimento,.tipo-formulario,.tipo-mapa,.tipo-galeria,.tipo-numero,.tipo-grafico{background:var(--superficie);color:#16202a;border:1px solid var(--borda);padding:22px!important;box-shadow:var(--sombra)}
+.tipo-whatsapp,.tipo-botao{padding:0!important;min-height:60px;display:grid}
+.tipo-whatsapp a,.tipo-botao a{font-weight:900;font-size:1.1em}
 @media(max-width:700px){
- .tipo-topoapp{position:sticky!important;top:8px;z-index:60}
- .tipo-abasapp{position:fixed!important;left:8px;right:8px;bottom:8px;width:auto!important;z-index:70;border-radius:22px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
- body{padding-bottom:92px}
- .museIndicadores{grid-template-columns:1fr 1fr}
- .museAtalhos>div,.musePassos>div{grid-template-columns:1fr}
- .museBusca>div{flex-direction:column}.museBusca button{width:100%}
+ main.app{padding:0 10px 104px}
+ .tipo-heroapp{padding:28px 20px!important}
  .museHero h1{font-size:clamp(2.1rem,11vw,3rem)!important}
  .museCtas a{flex:1;justify-content:center}
+ .museIndicadores{grid-template-columns:1fr 1fr}
+ .gradeItens{grid-template-columns:1fr}
+ .museAtalhos>div,.musePassos>div{grid-template-columns:1fr}
+ .museBusca>div{flex-direction:column}.museBusca button{width:100%}
+ .museAbas a{min-width:0;flex:1;padding:7px 2px}
+ #whatsFlutuante{bottom:92px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.revelar{opacity:1;transform:none;transition:none}}
 ${destaqueId?".montandoNovo{outline:5px solid #22c55e!important;outline-offset:3px;animation:montPop .55s ease}@keyframes montPop{0%{transform:scale(.94);opacity:.25}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}":""}
@@ -710,8 +832,8 @@ ${css}
 }
 </style>
 </head>
-<body>
-<main>
+<body${destaqueId?' class="montando"':""}>
+<main${app?' class="app"':""}>
 ${corpo}
 </main>
 ${extras}
@@ -744,7 +866,11 @@ function qualidadeSite(){const html=gerarHTML();const texto=blocos.map(b=>b.text
   ["Padrão Muse: atalhos de cartão inteiro",tem("atalhos")],
   ["Padrão Muse: como funciona em passos",tem("passos")],
   ["Padrão Muse: fonte e aviso honesto",tem("confianca")],
-  ["Padrão Muse: menu inferior no celular",tem("abasapp")&&html.includes("tipo-abasapp")]
+  ["Padrão Muse: menu inferior no celular",tem("abasapp")&&html.includes("tipo-abasapp")],
+  ["Aplicativo de telas separadas (Início, Destaques, Buscar, Como, Contato)",html.includes('data-tela="buscar"')&&html.includes("__trocarTela")],
+  ["Busca com resultado, filtro e menor valor",html.includes("resultadosBusca")&&html.includes("menor valor")],
+  ["Cards completos com selo, valor e botão",html.includes("itemSelo")&&html.includes("itemCta")],
+  ["Conteúdo de verdade (6 destaques ou mais)",blocos.filter(b=>b.tipo==="produto"||b.tipo==="card").length>=6]
  ];
  const nota=Math.round(itens.filter(i=>i[1]).length/itens.length*100);
  const faltam=itens.filter(i=>!i[1]).map(i=>i[0].toLowerCase());
@@ -951,14 +1077,25 @@ function criarAutomatico(mostrarMontagem){
  const itens=($("autoItens").value.split(",").map(x=>x.trim()).filter(Boolean));
  const whats=$("autoWhats").value.replace(/\D/g,"");const pix=$("autoPix").value.trim();
  const estilo=$("autoEstilo").value;
- const padroes={loja:["Produto escolhido com carinho","Atendimento rápido no WhatsApp","Pagamento fácil com Pix"],
-  restaurante:["Prato do dia caprichado","Lanche feito na hora","Sobremesa para fechar bem"],
-  servicos:["Orçamento sem compromisso","Serviço caprichado","Retorno rápido no WhatsApp"],
-  portfolio:["Trabalho em destaque","Projeto recente","Resultado para o cliente"],
-  igreja:["Encontro de domingo","Estudo durante a semana","Ação social no bairro"],
-  memorial:["Uma lembrança bonita","Frase que ficou","História da família"],
-  dados:["Número principal","O que mudou","Fonte e data"],simples:["O que eu faço","Como funciona","Por que confiar"]};
- const escolhidos=[0,1,2].map(i=>capitalizar(itens[i]||padroes[tipo][i]));
+ const padroes={loja:["Camiseta básica premium","Boné bordado","Ecobag de algodão","Caneca personalizada","Kit presente","Produto da semana"],
+  restaurante:["Prato do dia","Lanche especial","Sobremesa do dia","Marmita caprichada","Suco natural","Combo família"],
+  servicos:["Orçamento sem compromisso","Manutenção completa","Instalação e reparo","Pintura e acabamento","Montagem de móveis","Urgência no bairro"],
+  portfolio:["Trabalho em destaque","Projeto recente","Antes e depois","Resultado para o cliente","Projeto completo","Novo trabalho"],
+  igreja:["Encontro de domingo","Estudo durante a semana","Ação social no bairro","Grupo de jovens","Visita e oração","Como chegar"],
+  memorial:["Fotos de família","Frase que ficou","História da família","Vídeos de lembrança","Áudios da voz","Recados de quem ama"],
+  dados:["Número principal","O que mudou","Quem investiu","Promessas e prazos","Por cidade e estado","Fonte e data"],
+  simples:["O que eu faço","Como funciona","Por que confiar","Atendimento no bairro","Preço claro","Falar comigo"]};
+ const escolhidos=[0,1,2,3,4,5].map(i=>capitalizar(itens[i]||padroes[tipo][i]));
+ const detalhes={
+  loja:[["R$ 49,90","Algodão macio, vários tamanhos e cores. Troca fácil no bairro.","mais vendido"],["R$ 39,90","Ajuste regulável e bordado caprichado.","novo"],["R$ 34,90","Resistente, reutilizável e cabe a feira toda.","oferta"],["R$ 29,90","Com a sua foto ou frase, pronta em 2 dias.","personalizado"],["a partir de R$ 59,90","Montamos do seu jeito, com cartão de presente.","para presentear"],["consulte no WhatsApp","Toda semana um produto com preço especial.","semana"]],
+  restaurante:[["R$ 24,90","Arroz soltinho, feijão temperado, carne e salada.","hoje"],["R$ 18,90","Feito na hora, do seu jeito, com molho da casa.","mais pedido"],["R$ 12,00","Para fechar bem a refeição.","do dia"],["R$ 16,90","Comida caseira para levar, bem servida.","para levar"],["R$ 9,90","Fruta de verdade, feito na hora.","natural"],["R$ 79,90","Serve 4 pessoas, com refrigerante.","família"]],
+  servicos:[["grátis","A gente olha, explica e só faz se você aprovar.","sem compromisso"],["a partir de R$ 120","Revisão completa, com garantia do serviço.","garantia"],["a partir de R$ 80","Preço e prazo combinados antes de começar.","rápido"],["a partir de R$ 200","Acabamento limpo, sem sujeira na casa.","capricho"],["a partir de R$ 90","Montagem firme e nivelada, no mesmo dia.","mesmo dia"],["chame no WhatsApp","Atendemos o bairro com retorno rápido.","urgente"]],
+  portfolio:[["resultado visível","O trabalho que mais chamou atenção dos clientes.","destaque"],["entregue no prazo","Projeto recente, feito do começo ao fim.","recente"],["compare aqui","Veja a diferença que um trabalho bem feito faz.","antes e depois"],["cliente satisfeito","Resultado feito para o cliente confiar e indicar.","confiança"],["do zero ao pronto","Planejamento, execução e entrega acompanhados.","completo"],["vaga aberta","Estou pegando trabalhos novos este mês.","novo"]],
+  igreja:[["domingo 9h e 19h","Culto para toda a família, com espaço para crianças.","principal"],["quarta 20h","Estudo simples e direto, para crescer na fé.","semana"],["sábado de manhã","Ajuda para famílias do bairro. Participe.","social"],["sexta 20h","Encontro dos jovens, com música e conversa.","jovens"],["chame no contato","A gente visita, ora junto e acompanha.","cuidado"],["mapa no fim da página","Endereço e caminho para chegar sem erro.","endereço"]],
+  memorial:[["fotos guardadas","Momentos de família salvos neste site.","fotos"],["para reler sempre","As frases que ficaram e continuam vivas.","lembrança"],["contada com carinho","A história de uma vida, para as próximas gerações.","história"],["vídeos guardados","A voz, o riso e o jeito, guardados aqui.","vídeos"],["áudios da voz","Para ouvir quando a saudade apertar.","áudios"],["deixe o seu","Quem ama pode deixar uma mensagem aqui.","recados"]],
+  dados:[["número grande, com fonte","O dado principal aparece grande, sem esconder.","principal"],["comparado com antes","Subiu ou desceu, e quanto, explicado simples.","mudança"],["contagem separada","Investimento e contratação, sem misturar com corte.","investimento"],["com prazo visível","Promessa tem data: a gente acompanha se cumpriu.","prazo"],["mapa e lista completa","Nenhum caso fica de fora da lista.","completo"],["sem inventar número","Sem fonte confiável, a gente escreve que não tem.","honesto"]],
+  simples:[["feito com capricho","Trabalho bem feito, do começo ao fim.","destaque"],["passo a passo","Você sabe o que vai acontecer antes de fechar.","claro"],["preço antes","Valor e prazo combinados, sem surpresa.","confiança"],["perto de você","Atendo a região com retorno rápido.","bairro"],["sem enrolação","Explico em linguagem simples, sem termo difícil.","simples"],["WhatsApp aberto","Chame e tire a dúvida sem compromisso.","contato"]]};
+ const detalheItem=i=>(detalhes[tipo]||detalhes.simples)[i%6];
  const emojis={loja:"🛍️",restaurante:"🍽️",servicos:"🛠️",portfolio:"💼",igreja:"⛪",memorial:"🕊️",dados:"📊",simples:"🌐"};
  const descricoes={loja:"Produtos selecionados, atendimento rápido e pedido fácil pelo WhatsApp em "+cidade+".",
   restaurante:"Comida caprichada, cardápio claro e pedido fácil pelo WhatsApp em "+cidade+".",
@@ -1001,14 +1138,12 @@ function criarAutomatico(mostrarMontagem){
   dados:"🔎 Procurar um dado ou assunto|Ex.: "+escolhidos[0].toLowerCase(),
   simples:"🔎 Procurar nesta página|Digite o que você procura"};
  empilha("buscaapp",170,buscaPorTipo[tipo]);
- empilha("atalhos",300,"🧭 O que tu quer ver?\n"+emojis[tipo]+"|"+(tipo==="restaurante"?"Ver o cardápio":tipo==="dados"?"Ver os dados":tipo==="memorial"?"Ver as lembranças":"Ver destaques")+"|O principal, direto ao ponto|#ofertas\n🔎|Procurar|Ache rápido pelo nome|#buscar\n👣|Como funciona|Passo a passo, sem enrolação|#como\n💬|Falar comigo|WhatsApp ou formulário|#contato");
+ empilha("atalhos",300,"🧭 O que tu quer ver?\n"+emojis[tipo]+"|"+(tipo==="restaurante"?"Ver o cardápio":tipo==="dados"?"Ver os dados":tipo==="memorial"?"Ver as lembranças":"Ver destaques")+"|O principal, direto ao ponto|#ofertas\n🔎|Procurar|Ache rápido pelo nome|#buscar\n👣|Como funciona|Passo a passo, sem enrolação|#como\n🛡️|Fonte e aviso|O que é confirmado e o que é exemplo|#confianca\n❓|Tirar dúvida|Perguntas frequentes|#duvidas\n💬|Falar comigo|WhatsApp ou formulário|#contato");
  empilha("subtitulo",54,tipo==="restaurante"?"🍽️ Cardápio em destaque":tipo==="memorial"?"🕊️ Lembranças em destaque":tipo==="dados"?"📊 O que os dados mostram":"⭐ Em destaque");
- escolhidos.forEach((item,i)=>{
-  const texto=tipo==="loja"||tipo==="restaurante"?item+"\nConsulte o valor\nFeito com capricho. Chame para pedir.":
-   tipo==="dados"?item+"\nAtualizado com fonte\nVeja o número, a data e o que isso muda.":
-   item+"\n"+["Capricho em cada detalhe.","Atendimento claro, sem enrolação.","Resultado feito para você confiar."][i];
-  add(tipo==="loja"||tipo==="restaurante"?"produto":"card",40+i*305,y,270,225,texto,{link:whats?"https://wa.me/"+whats:""})});
- y+=247;
+ escolhidos.forEach((item,i)=>{const d=detalheItem(i);
+  add(tipo==="loja"||tipo==="restaurante"?"produto":"card",40+(i%3)*305,y+Math.floor(i/3)*247,270,225,
+   item+"\n"+d[0]+"\n"+d[1]+"\n"+d[2],{link:whats?"https://wa.me/"+whats:"#contato"})});
+ y+=494;
  const passosPorTipo={
   dados:"Como ler esta página\nVeja o número|O dado principal aparece grande, sem esconder.\nConfira a fonte|Data e origem ficam visíveis.\nEntenda o que muda|A explicação vem em linguagem simples.",
   memorial:"Como visitar\nVeja as fotos|As lembranças ficam guardadas aqui.\nLeia as histórias|Frases e momentos de quem a gente ama.\nCompartilhe|Mande o endereço para a família.",
@@ -1016,7 +1151,7 @@ function criarAutomatico(mostrarMontagem){
  empilha("passos",280,passosPorTipo[tipo]||"Como funciona\nEscolha|Veja os destaques ou procure pelo nome.\nChame no WhatsApp|Tire a dúvida e peça o orçamento.\nCombine sem surpresa|Preço e prazo claros, antes de fechar.");
  if(tipo==="dados"){add("numero",40,y,420,200,"Número principal",{link:"dados.json|total"});
   add("grafico",500,y,420,260,"Por categoria",{link:"dados.json|por_categoria"});y+=282}
- else empilha("galeria",270,"Fotos de "+nome);
+ else empilha("galeria",270,"📸 Fotos e momentos\n"+escolhidos.slice(0,6).join("\n"));
  const confiancaPorTipo={
   dados:"🛡️ Fonte e aviso honesto\nTodo número desta página precisa de fonte e data. Sem fonte confiável, a gente escreve que não tem — nunca inventa número. Dado antigo fica marcado como referência, não como atual.",
   memorial:"🛡️ Guardado com carinho\nAs fotos, vídeos e áudios ficam salvos neste site para a família olhar no futuro, mesmo se a rede social apagar.",
@@ -1026,7 +1161,7 @@ function criarAutomatico(mostrarMontagem){
  empilha("depoimento",150,tipo==="memorial"?"“Quem a gente ama continua presente nas histórias que contamos.”\n— Família":
   tipo==="dados"?"“Número grande, fonte visível e explicação simples: dá para entender e conferir.”\n— Leitor da página":
   "“Atendimento rápido, preço justo e resultado caprichado. Recomendo de olhos fechados!”\n— Cliente de "+cidade);
- empilha("faq",310,"Dúvidas frequentes\nComo faço para começar?|Chame no WhatsApp ou mande uma mensagem pelo formulário.\nVocês atendem onde?|Atendemos "+cidade+" e região. Confirme pelo contato.\nQuais formas de pagamento?|Pix, cartão ou dinheiro, conforme combinado antes.");
+ empilha("faq",310,"Dúvidas frequentes\nComo faço para começar?|Chame no WhatsApp ou mande uma mensagem pelo formulário. A gente responde e combina tudo antes.\nVocês atendem onde?|Atendemos "+cidade+" e região. Confirme pelo contato se o seu bairro entra.\nQuais formas de pagamento?|Pix, cartão ou dinheiro, conforme combinado antes de fechar.\nE se eu precisar trocar ou cancelar?|Chame no contato que a gente resolve junto, sem burocracia.");
  if(whats)add("whatsapp",40,y,420,64,"Chamar no WhatsApp",{link:whats});
  else add("botao",40,y,420,64,"Falar comigo",{link:"#contato"});
  if(pix)add("pix",500,y,420,150,"Pague com Pix",{link:pix});
@@ -1157,6 +1292,24 @@ function carregarExemplo(id,melhorar){
  $("autoTipo").value=e.tipo;$("autoNome").value=e.nome;$("autoDescricao").value=e.descricao;
  $("autoItens").value=e.itens;$("autoEstilo").value=e.estilo;$("autoWhats").value="";$("autoPix").value="";
  criarAutomatico(false);
+ const reais={
+  emprego:{ind:"71|empresas fechando ou cortando|#ofertas\n~23.009|vagas afetadas|#ofertas\n25|quem investiu|#ofertas\n21|promessas acompanhadas|#como",
+   cards:[["Empresas fechando","71 empresas","Lista completa, nenhuma de fora, com cidade e vagas.","notícia ruim"],["Quem investiu","25 casos","Quem abriu, ampliou e contratou, contagem separada.","investimento"],["Promessas e prazos","21 promessas","Com data para cobrar se cumpriu ou não.","prazo"],["Estabelecimentos","14 casos","Lojas e bares pequenos, fora da conta principal.","separado"],["Concorrência importada","2 casos","Tilápia do Vietnã e botijão chinês pressionando.","importado"],["CAGED outubro/2026","+3.271 vagas","Pior outubro desde 2020, com fonte do MTE.","CAGED"]]},
+  encartes:{ind:"43|encartes guardados no site|#ofertas\n168|arquivos salvos com cópia|#ofertas\n09:00|coleta automática todo dia|#como\nMenor preço|busca com comparação|#buscar",
+   cards:[["Café Melitta 500g","R$ 21,99 clube","Maxireal, Arrastão 18–20/12. Normal R$ 23,99.","oferta"],["Café Iguaçu solúvel","R$ 18,99 clube","Lata leve 200g pague 190g, no Maxireal.","oferta"],["Ovos bandeja 20","R$ 8,99","Mercado Vandeco, 15/12 — referência, já venceu.","histórico"],["Encartes salvos","dentro do site","Cópia guardada: não some quando a loja troca.","guardado"],["Histórico de preços","subiu ou desceu","Evolução por produto e por mercado.","histórico"],["Busca menor preço","🏆 mais barato","Digite o produto e veja onde está mais barato.","busca"]]},
+  calculadora:{ind:"4|regimes comparados|#ofertas\nR$ 50|exemplo da manicure|#como\n2027|CBS e IBS simulados|#como\nPDF|só do negócio escolhido|#contato",
+   cards:[["Simular imposto","por mês e por cliente","MEI, Simples, Presumido e Real lado a lado.","simulação"],["Custo de empregar","folha completa","Salário, encargos e o fim da escala 6x1.","custo"],["Lucro estimado","o que sobra","Receita menos custo, imposto e reserva.","lucro"],["Nota simulada","sem valor fiscal","Para entender o split payment sem medo.","nota"],["Entregador iFood","moto e bike","Custo por entrega com números editáveis.","delivery"],["Planilha pronta","baixar e usar","Modelo profissional para acompanhar o mês.","planilha"]]},
+  ada:{ind:"Só simulação|nada é comprado|#confianca\n+2%|gatilho da estratégia|#como\n10% do ganho|o que sai para a reserva|#como\nAPI|para outras IAs lerem|#como",
+   cards:[["Minha carteira","por endereço público","Saldo e recompensas, só leitura, sem senha.","carteira"],["Rebalanceamento","+2% tira 10% do ganho","Pizza em tempo real: ADA × reserva em reais.","estratégia"],["Cenários","−80% até +300%","O que acontece com o saldo em cada caminho.","cenário"],["Alerta de preço","sem vender sozinho","Avisa no gatilho; quem decide é você.","alerta"],["Arquivo contabilidade",".zip completo","Operações, imposto estimado e bens e direitos.","imposto"],["Risco","nota de 0 a 100","Oscilação, concentração e reserva.","risco"]]},
+  memorial:{ind:"63|fotos guardadas|#ofertas\n47|vídeos de lembrança|#ofertas\n601|áudios da voz dela|#ofertas\nPara sempre|site gratuito no GitHub|#como",
+   cards:[["Fotos","63 fotos","Momentos de família salvos para sempre.","fotos"],["Vídeos","47 vídeos","A voz, o riso e o jeito dela.","vídeos"],["Áudios","601 áudios","Só a voz dela, para ouvir na saudade.","áudios"],["Recados","deixe o seu","Quem ama deixa uma mensagem aqui.","recados"],["Guardado no GitHub","grátis e durável","Não depende de rede social nem de assinatura.","guardado"],["Feito com carinho","pela família","Memória viva para as próximas gerações.","família"]]},
+  fabrica:{ind:"164|comandos de Python|#ofertas\n119|comandos de JavaScript|#ofertas\n3|criadores profissionais|#ofertas\nDo zero|sem saber código|#como",
+   cards:[["Python do zero","164 comandos","Dicionário em português, com exemplo testado.","Python"],["JavaScript","119 comandos","Página separada, do mesmo tamanho.","JavaScript"],["Criador de Sites","monta sozinho","Aplicativo de telas, igual aos meus sites.","criador"],["Criador de Aplicativos","24 modelos","Loja, agenda, delivery e jogos.","criador"],["Calculadora de Impostos","profissional","Imposto, custo e lucro de verdade.","ferramenta"],["Encartes São Leopoldo","menor preço","Mercados acompanhados por script todo dia.","ferramenta"]]}};
+ const real=reais[id];
+ if(real){const ind=blocos.find(b=>b.tipo==="indicadores");if(ind)ind.texto=real.ind;
+  const cards=blocos.filter(b=>b.tipo==="produto"||b.tipo==="card");
+  real.cards.forEach((c,i)=>{if(cards[i])cards[i].texto=c.join("\n")});
+  render()}
  if(melhorar)melhorarSozinho(false);
  registrarHistorico("criado","Exemplo dos meus sites: "+e.nome+(melhorar?" (melhorado)":""));
  verMontando(e.nome+(melhorar?" — exemplo melhorado":" — exemplo"))}
