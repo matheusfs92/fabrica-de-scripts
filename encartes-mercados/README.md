@@ -14,6 +14,10 @@ da mesma API (`/ofertas`, só entra oferta dentro da validade) e os preços
 publicados em JSON-LD nas páginas do Rissul Online. Grava `dados.json`,
 que a página lê.
 
+Regra de validade: a data é mostrada no horário de São Leopoldo
+(UTC-3) e encarte que ainda não começou não conta como vigente —
+ele aparece como "começa DD/MM" até o dia de começar.
+
 ## Preços conferidos à mão
 
 `precos-conferidos.json` guarda preço conferido em fonte com link e data.
