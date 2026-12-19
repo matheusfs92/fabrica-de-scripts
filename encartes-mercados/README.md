@@ -254,3 +254,19 @@ via API, sem raspar HTML. JSON estático, sem chave, gerado pelo
 Regra de leitura (vai dentro do JSON): preço vencido é referência
 histórica, nunca oferta atual; nunca inventar preço; citar local,
 validade e fonte.
+
+## Diehl Atacadista — Facebook (19/12/2026)
+
+Link share enviado pelo Matheus (`facebook.com/share/1NJkbMyiky/`)
+= perfil oficial **Diehl Atacadista** (`@diehlatacadista`, Av.
+Arnaldo Pereira da Silva, 05, Santos Dumont). Oferta sai no
+Facebook (Segunda do Frango, Terça e Quarta do Hortifruti). O
+`coletor.py` vigia o perfil todo dia (`coletar_diehl`, ligado em
+Mercados acompanhados) e os posts de encarte listados em
+`encartes-facebook.json` são copiados para dentro do site com
+dedupe por post/sha256 — o vigia do perfil não cria encarte solto
+para não duplicar post já copiado nem pegar foto de perfil.
+Entraram copiados: Segunda do Frango 14/12 e 07/12/2026 e Horti
+01–02/12/2026 (vencidos/referência), com 4 preços conferidos de
+14/12 no histórico. Post novo: adicionar em
+`encartes-facebook.json`.
