@@ -1,0 +1,85 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "Projetos do Matheus — API geral",
+  "version": "1.0",
+  "description": "Manifesto único para outras IAs e programas consultarem tudo o que o Matheus fez: emprego no Brasil, encartes de São Leopoldo, Fábrica de Scripts/JavaScript, calculadora de impostos, simulador ADA e memorial. JSON estático, sem chave, somente leitura."
+ },
+ "servers": [
+  {
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/"
+  }
+ ],
+ "paths": {
+  "https://matheusfs92.github.io/fabrica-de-scripts/api/index.json": {
+   "get": {
+    "summary": "index",
+    "responses": {
+     "200": {
+      "description": "JSON"
+     }
+    }
+   }
+  },
+  "https://matheusfs92.github.io/fabrica-de-scripts/api/projetos.json": {
+   "get": {
+    "summary": "projetos",
+    "responses": {
+     "200": {
+      "description": "JSON"
+     }
+    }
+   }
+  },
+  "https://matheusfs92.github.io/fabrica-de-scripts/api/openapi.json": {
+   "get": {
+    "summary": "openapi",
+    "responses": {
+     "200": {
+      "description": "JSON"
+     }
+    }
+   }
+  },
+  "https://matheusfs92.github.io/emprego-no-brasil/dados.json": {
+   "get": {
+    "summary": "emprego_dados",
+    "responses": {
+     "200": {
+      "description": "JSON"
+     }
+    }
+   }
+  },
+  "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/index.json": {
+   "get": {
+    "summary": "encartes_manifesto",
+    "responses": {
+     "200": {
+      "description": "JSON"
+     }
+    }
+   }
+  },
+  "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/precos.json": {
+   "get": {
+    "summary": "encartes_precos",
+    "responses": {
+     "200": {
+      "description": "JSON"
+     }
+    }
+   }
+  },
+  "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/historico.json": {
+   "get": {
+    "summary": "encartes_historico",
+    "responses": {
+     "200": {
+      "description": "JSON"
+     }
+    }
+   }
+  }
+ }
+}
