@@ -373,3 +373,37 @@ id do índice e a duplicata sai (19/12: histórico de 50 para 34
 encartes, todos com cópia local). Encarte cuja cópia ainda não
 baixou fica `registro_local: false` e a página esconde imagem
 quebrada (`onerror`) em vez de mostrar o alt.
+
+## Lojas: visualização sempre local, sem propaganda (19/12/2026)
+
+Pedido do Matheus ao abrir a Quero-Quero e cair no agregador
+PortaFolhetos com "PUBLICIDADE": **propaganda de terceiro não
+aparece no site dele — ele não autorizou**. A propaganda era do
+site externo, não deste site (aqui não há script/embed de anúncio;
+a única monetização aprovada é o botão Pix de apoio do projeto de
+emprego). Correção:
+
+- Nenhum botão de ver/folhear leva para site de loja, agregador
+  (PortaFolhetos/afolhetos) ou rede social. O destino local vem do
+  cadastro da loja (`encarte_id` em `lojas-comercios.json`), então
+  nem cache velho nem falha do `arquivos.json` fazem o botão cair
+  para fora. Fonte externa fica só registrada nos dados
+  (`fonte_url`, `link`, `fonte_oficial`) para auditoria.
+- Cartão da loja mostra a capa guardada neste site e abre o
+  folheador local (`encartes-mercado.html?tipo=loja&...`).
+- Sem encarte baixável, guarda **print da fonte oficial**
+  (`tipo_copia: "print"`, rótulo na página, data de captura):
+  imagem oficial da campanha/post ou, quando houver Chrome
+  headless, screenshot da página oficial (`tirar_print` no
+  coletor; GitHub Actions tem Chrome). Nunca finge que print é
+  encarte/PDF e nunca inventa preço.
+- Colombo: carrossel oficial de 3 páginas copiado
+  (`copia_post_url`). Lebes: catálogo de 14 páginas copiado do
+  post oficial. Quero-Quero: capa do folheto Super Natal
+  (01–31/12/2026) + imagem oficial da feira guardadas; as páginas
+  internas o agregador não entrega ao robô — fica dito na página,
+  sem mandar o Matheus para o agregador. Panvel e Magazine Luiza
+  (Achadinhos da Lu): print/imagem oficial guardado neste site.
+- Mercados: cartões de "fontes acompanhadas" e salvos sem cópia
+  também não levam para fora; abrem a página local do mercado ou
+  dizem "não deu para guardar ainda".
