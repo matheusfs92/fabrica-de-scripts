@@ -1,7 +1,7 @@
 {
  "nome": "Simulador ADA Cardano — dados da página",
  "autor": "Matheus Farias (@matheusfs1992), São Leopoldo/RS",
- "atualizado_em": "2026-12-19T19:44:47.160291+00:00",
+ "atualizado_em": "2026-12-19T19:53:44.667296+00:00",
  "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html",
  "aviso": "Simulação educacional: sem compra, sem venda automática, sem bot, sem alavancagem e sem promessa de lucro. Não é recomendação de investimento. Endereço público é só leitura; nunca cole frase-semente ou chave privada.",
  "privacidade": "Esta API não contém endereço de carteira, saldo real nem operações de ninguém. Exemplo com 1.000 ADA; use as fórmulas para outro saldo.",
@@ -42,7 +42,7 @@
    "aporte_mensal_brl": 0,
    "rebalanceamento": {
     "gatilho_alta_pct": 2.0,
-    "tirar_da_posicao_pct": 10.0,
+    "tirar_do_ganho_pct": 10.0,
     "taxa_por_operacao_pct": 0.5,
     "aporte_novo_brl": 0,
     "ciclos_tabela": 10
