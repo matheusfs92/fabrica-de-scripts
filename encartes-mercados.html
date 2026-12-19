@@ -718,10 +718,11 @@ async function carregar(){
     await carregarSalvos('mercado');
     $('#trilho-encartes').innerHTML=encartes.map(e=>{
       const [classe,rotulo]=estadoEncarte(e);
-      const salvo=salvoPorTitulo(e.titulo);
+      const salvo=salvoDoEncarte(e);
       const capaLocal=salvo&&salvo.arquivos.find(a=>a.tipo!=='pdf');
+      const capaSrc=capaLocal?(capaLocal.miniatura||capaLocal.arquivo):(e.capa_miniatura||e.capa_local||e.capa);
       return `<a class="encarte" href="${esc(salvo?linkFolhear(salvo.nome,salvo.id||salvo.titulo):linkFolhear(e.mercado))}">
-       <div class="capa">${(capaLocal||e.capa)?`<img src="${esc(capaLocal?(capaLocal.miniatura||capaLocal.arquivo):e.capa)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async">`:''}
+       <div class="capa">${capaSrc?`<img src="${esc(capaSrc)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
        <span class="estado ${classe}">${rotulo}</span></div>
        <div class="corpo"><h3>${esc(e.titulo)}</h3>
        <div class="validade">${esc(e.mercado)}<br>🗓️ ${e.inicio?esc(e.inicio)+' a '+esc(e.fim):'validade não publicada — conferir na loja'}</div>
@@ -743,6 +744,11 @@ async function carregar(){
 /* ===== encartes salvos neste site (arquivos locais) ===== */
 let arquivosSalvos={encartes:[]};
 const salvoPorTitulo=t=>arquivosSalvos.encartes.find(e=>e.titulo===t&&e.arquivos.length);
+/* cópia guardada dentro do próprio site: casa por id, senão por
+   mercado+título. É ela que a página mostra — capa externa assinada
+   (Instagram/Facebook) expira e quebra, então nunca é a primeira opção. */
+const salvoDoEncarte=e=>arquivosSalvos.encartes.find(s=>s.arquivos.length&&
+  ((e.id&&s.id===e.id)||(s.nome===e.mercado&&s.titulo===e.titulo)))||salvoPorTitulo(e.titulo);
 const salvoPorNome=n=>arquivosSalvos.encartes.find(e=>e.nome===n&&e.arquivos.length);
 /* pagina separada de cada mercado/loja para folhear os encartes dele */
 const linkFolhear=(nome,encarte,pagina,tipo)=>'encartes-mercado.html?'+new URLSearchParams(
@@ -759,7 +765,7 @@ function renderMercados(){
     const nVig=dele.filter(e=>estadoSalvo(e).includes('vigente')).length;
     const nPag=dele.reduce((s,e)=>s+e.arquivos.length,0);
     return `<a class="mercado-card" href="${esc(linkFolhear(n))}">
-     ${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy" decoding="async">`:''}
+     ${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
      <div class="corpo"><h3>${esc(n)}</h3>
      <div class="meta">${dele.length} encarte(s) · ${nVig} vigente(s) · ${nPag} página(s) salvas</div>
      <span class="folhear">📖 Abrir a página dele →</span></div></a>`}).join('')
@@ -772,7 +778,7 @@ function renderSalvos(tipo){
     const capa=e.arquivos.find(a=>a.tipo!=='pdf');
     const mb=(e.total_bytes/1048576).toFixed(1).replace('.',',');
     return `<article class="salvo">
-     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async"></a>`:''}
+     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
      <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
      <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB
@@ -952,18 +958,32 @@ function renderHistorico(){
        <div class="info"><b>${esc(s.produto)}</b><small>${esc(s.mercado)} · ${dinheiro(v.ant.preco)} em ${dataCurta(v.ant.data)} → ${dinheiro(v.atu.preco)} em ${dataCurta(v.atu.data)}</small></div>
        <span class="variacao ${v.pct>0.05?'sobe':v.pct<-0.05?'desce':'igual'}">${v.pct>0.05?'🔺 +':v.pct<-0.05?'🔻 −':'➖ '}${Math.abs(v.pct).toFixed(1).replace('.',',')}%</span></div>`).join('')
     :`<p class="nota" style="margin:0">📅 O histórico começou em <b>${historico.precos.length?dataLonga([...historico.precos].sort((a,b)=>a.data.localeCompare(b.data))[0].data):'—'}</b> e ainda nenhum produto foi coletado duas vezes, então não dá para afirmar aumento nem queda ainda. A cada coleta nova do script, esta lista mostra o que subiu e o que desceu — sem inventar preço do passado.</p>`;
-  /* passado é só quem já venceu: encarte que ainda vai começar fica fora */
+  /* passado é só quem já venceu: encarte que ainda vai começar fica fora.
+     A capa e o clique usam a cópia guardada DENTRO deste site
+     (arquivos.json), não a capa/link externos que expiram e quebram.
+     Sem repetir o mesmo encarte se o histórico tiver duplicata antiga. */
   const hojeHist=new Date();hojeHist.setHours(0,0,0,0);
+  const vistosHist=new Set();
   const passados=[...(historico.encartes||[])].filter(e=>{
       if(e.vigente)return false;
       const [d,m,a]=(e.inicio||'').split('/').map(Number);
-      return !(a&&new Date(a,m-1,d)>hojeHist);})
-    .sort((a,b)=>b.fim.split('/').reverse().join('').localeCompare(a.fim.split('/').reverse().join('')));
-  $('#encartes-passados').innerHTML=passados.length?passados.map(e=>`
-    <a class="encarte-passado" href="${esc(e.link)}" target="_blank" rel="noopener">
-     ${e.capa?`<img src="${esc(e.capa)}" alt="Capa: ${esc(e.titulo)}" loading="lazy" decoding="async">`:''}
-     <span><b>${esc(e.titulo)}</b><small>${esc(e.mercado)} · 🗓️ ${esc(e.inicio)} a ${esc(e.fim)} · vencido, guardado para comparar</small></span>
-     <span style="margin-left:auto;font-weight:900">→</span></a>`).join('')
+      if(a&&new Date(a,m-1,d)>hojeHist)return false;
+      const chave=(e.id||'')+'|'+e.mercado+'|'+e.titulo+'|'+(e.inicio||'')+'|'+(e.fim||'');
+      const chaveSemId=e.mercado+'|'+e.titulo+'|'+(e.inicio||'')+'|'+(e.fim||'');
+      if(vistosHist.has(chave)||vistosHist.has(chaveSemId))return false;
+      vistosHist.add(chave);vistosHist.add(chaveSemId);return true;})
+    .sort((a,b)=>(b.fim||'').split('/').reverse().join('').localeCompare((a.fim||'').split('/').reverse().join('')));
+  $('#encartes-passados').innerHTML=passados.length?passados.map(e=>{
+    const salvo=salvoDoEncarte(e);
+    const capaLocal=salvo&&salvo.arquivos.find(a=>a.tipo!=='pdf');
+    const capaSrc=capaLocal?(capaLocal.miniatura||capaLocal.arquivo):(e.capa_miniatura||e.capa_local||e.capa);
+    const destino=salvo?linkFolhear(salvo.nome,salvo.id||salvo.titulo):linkFolhear(e.mercado);
+    const registro=salvo?` · 💾 guardado neste site (${salvo.arquivos.length} pág.)`:'';
+    return `
+    <a class="encarte-passado" href="${esc(destino)}">
+     ${capaSrc?`<img src="${esc(capaSrc)}" alt="Capa: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+     <span><b>${esc(e.titulo)}</b><small>${esc(e.mercado)} · 🗓️ ${esc(e.inicio)} a ${esc(e.fim)} · vencido, guardado para comparar${registro}</small></span>
+     <span style="margin-left:auto;font-weight:900">→</span></a>`}).join('')
     :'<div class="vazio">Nenhum encarte vencido guardado ainda.</div>';
 }
 $('#seletor-hist').addEventListener('change',e=>{
@@ -971,6 +991,8 @@ $('#seletor-hist').addEventListener('change',e=>{
 async function carregarHistorico(){
   try{historico=await fetch(urlJson('encartes-mercados/historico.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){historico={precos:[],encartes:[]}}
+  /* as capas do histórico vêm da cópia guardada neste site */
+  if(!arquivosSalvos.encartes.length)await carregarSalvos('mercado');
   renderHistorico();
 }
 
