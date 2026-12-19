@@ -98,6 +98,9 @@ footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 <label>Patrimônio total aproximado (R$) — para medir concentração</label><input id="patrimonio" type="number" min="0" step="100" placeholder="ex.: 20000">
 <label>Perfil de risco</label><select id="perfil"><option value="5">Conservador — até 5% do patrimônio em cripto</option><option value="10" selected>Moderado — até 10%</option><option value="20">Arrojado — até 20%</option></select>
 <label>Horizonte <output id="horizonteOut"></output></label><input id="horizonte" type="range" min="3" max="60" value="24">
+<label>Rebalanceamento: tirar quando subir (%)</label><input id="rebGanho" type="number" min="0.1" step="0.1" value="2">
+<label>Rebalanceamento: tirar da posição (%)</label><input id="rebTirar" type="number" min="1" max="90" step="1" value="10">
+<label>Taxa por operação no teste (%)</label><input id="rebTaxa" type="number" min="0" step="0.1" value="0.5">
 <div class="btns"><button onclick="analisarCarteira(true)">⚙️ Montar estratégias</button><button class="sec" onclick="copiarAnalise()">📋 Copiar análise</button></div>
 </div>
 </div>
@@ -115,6 +118,9 @@ footer{color:var(--mut);padding:26px 0 90px;font-size:13px}
 </div>
 <div id="estrategias" class="strategy"></div>
 </div>
+<div class="card" style="margin-top:16px"><h3>🔁 Teste de rebalanceamento — tirar 10% a cada +2%</h3>
+<p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido da posição e guarda em reais (reserva). Testa no histórico de preço carregado (30 dias quando a cotação ao vivo responde) e em ciclos futuros. Não vende nada de verdade.</p>
+<div id="rebalanceamento"></div></div>
 <div class="card" style="margin-top:16px"><h3>Histórico neste aparelho</h3><p class="hint">Cada consulta/análise guarda data, saldo e valor só aqui, para acompanhar a evolução. Nada vai para o site.</p><div id="historicoCarteira"></div>
 <div class="btns"><button class="ghost" onclick="limparHistoricoCarteira()">Limpar histórico</button></div></div>
 </section>
@@ -291,6 +297,52 @@ function apagarCarteira(){
  $('enderecoPublico').value='';$('koiosKey').value='';
  $('statusCarteira').textContent='Endereço e chave apagados deste aparelho.';
 }
+
+function testarRebalanceamento(qtd,precos,ganhoPct,tirarPct,taxaPct){
+ let ada=qtd,reserva=0,taxas=0,gatilhos=0,referencia=precos[0];
+ const eventos=[];
+ for(let i=1;i<precos.length;i++){
+  const preco=precos[i];
+  if(preco>=referencia*(1+ganhoPct/100)){
+   const vender=ada*tirarPct/100,bruto=vender*preco,taxa=bruto*taxaPct/100;
+   ada-=vender;reserva+=bruto-taxa;taxas+=taxa;gatilhos++;referencia=preco;
+   eventos.push({i,preco,vender,liquido:bruto-taxa});
+  }
+ }
+ const precoFinal=precos[precos.length-1];
+ return {ada,reserva,taxas,gatilhos,eventos,precoFinal,total:ada*precoFinal+reserva,hold:qtd*precoFinal};
+}
+function precosDiarios(){
+ if(!seriePreco.length)return[precoAtual()];
+ if(seriePreco[0][0]>1e11){const porDia={};seriePreco.forEach(p=>{porDia[new Date(p[0]).toISOString().slice(0,10)]=p[1]});return Object.values(porDia);}
+ return seriePreco.map(p=>p[1]);
+}
+function desenharRebalanceamento(adaQtd){
+ const ganho=+$('rebGanho').value||2,tirar=+$('rebTirar').value||10,taxa=+$('rebTaxa').value||0;
+ const qtd=adaQtd>0?adaQtd:1000,exemplo=!(adaQtd>0);
+ const precos=precosDiarios(),r=testarRebalanceamento(qtd,precos,ganho,tirar,taxa);
+ const dif=r.total-r.hold;
+ const ciclos=[1,5,10].map(n=>{
+  let ada=qtd,reserva=0,preco=precoAtual(),taxas=0;
+  for(let i=0;i<n;i++){preco*=1+ganho/100;const vender=ada*tirar/100,bruto=vender*preco,t=bruto*taxa/100;ada-=vender;reserva+=bruto-t;taxas+=t;}
+  const total=ada*preco+reserva,hold=qtd*preco;
+  return `<tr><td>${n} retirada(s)</td><td>${brl(preco)}</td><td>${num(ada)} ADA</td><td>${brl(reserva)}</td><td><b>${brl(total)}</b></td><td class="${total-hold>=0?'pos':'neg'}">${brl(total-hold)}</td></tr>`;
+ }).join('');
+ $('rebalanceamento').innerHTML=
+ `<p>${exemplo?'Exemplo com <b>1.000 ADA</b> (informe tua quantidade ou consulte o endereço para usar teu saldo).':'Com teu saldo de <b>'+num(qtd)+' ADA</b>.'}
+ No histórico carregado (${precos.length} dia(s), de ${brl(precos[0])} a ${brl(r.precoFinal)}), a regra disparou <b>${r.gatilhos} vez(es)</b>.</p>
+ <div class="resultgrid">
+ <div class="mini"><small>ADA restante</small><b>${num(r.ada)} ADA</b></div>
+ <div class="mini"><small>Guardado em reserva</small><b>${brl(r.reserva)}</b></div>
+ <div class="mini"><small>Total com rebalanceamento</small><b>${brl(r.total)}</b></div>
+ <div class="mini"><small>Sem tirar nada (hold)</small><b>${brl(r.hold)}</b></div>
+ <div class="mini"><small>Diferença no histórico</small><b class="${dif>=0?'pos':'neg'}">${brl(dif)}</b></div>
+ <div class="mini"><small>Taxas pagas no teste</small><b>${brl(r.taxas)}</b></div>
+ </div>
+ <h4 style="margin:18px 0 6px">Se subir ${num(ganho,1)}% várias vezes seguidas</h4>
+ <div style="overflow-x:auto"><table><tr><th>Ciclos</th><th>Preço</th><th>ADA restante</th><th>Reserva</th><th>Total</th><th>vs não tirar</th></tr>${ciclos}</table></div>
+ <p style="color:var(--mut);line-height:1.55"><b>Leitura honesta:</b> tirar ${num(tirar,0)}% a cada +${num(ganho,1)}% protege parte do ganho se depois cair, mas numa alta forte rende menos que não tirar — e a posição encolhe rápido: após 10 retiradas restam só ${num(Math.pow(1-tirar/100,10)*100,1)}% das ADA. Cada retirada pode gerar taxa e imposto/declaração. Teste educacional, não é ordem de venda.</p>`;
+}
 function analisarCarteira(registrar){
  const manual=+$('qtdManual').value||0;
  const adaQtd=manual>0?manual:carteira.ada;
@@ -298,7 +350,7 @@ function analisarCarteira(registrar){
  const custo=+$('custoMedio').value||0,aporte=+$('aporteCarteira').value||0,meta=+$('metaCarteira').value||0;
  const patrimonio=+$('patrimonio').value||0,limite=+$('perfil').value||10,meses=+$('horizonte').value||24;
  $('horizonteOut').textContent=meses+' meses';
- if(!adaQtd){$('carteiraResumo').textContent='Consulte o endereço ou informe a quantidade de ADA para montar as estratégias.';return}
+ if(!adaQtd){$('carteiraResumo').textContent='Consulte o endereço ou informe a quantidade de ADA para montar as estratégias.';desenharRebalanceamento(0);return}
  const pl=custo?adaQtd*(preco-custo):null,plPct=custo?(preco/custo-1)*100:null;
  const concentracao=patrimonio?valor/patrimonio*100:null;
  const faltaMeta=Math.max(meta-valor,0);
@@ -327,6 +379,7 @@ function analisarCarteira(registrar){
   ['6) Tamanho da posição',concentracao===null?'Informe o patrimônio total':`${num(concentracao,1)}% do patrimônio em ADA (teu limite: ${limite}%)`,concentracao!==null&&concentracao>limite?'Acima do limite do perfil: o script sugere pausar aportes novos em cripto até a proporção voltar ao limite, em vez de vender no desespero.':'Dentro do limite do perfil: aporte constante mantém a estratégia sem concentrar demais num ativo só.']
  ];
  $('estrategias').innerHTML=cards.map(c=>`<div class="mini"><small>${c[0]}</small><b>${c[1]}</b><p>${c[2]}</p></div>`).join('');
+ desenharRebalanceamento(adaQtd);
  if(registrar)registrarHistorico(adaQtd,valor);
  desenharHistoricoCarteira();
 }
@@ -356,7 +409,7 @@ try{
  const e=localStorage.getItem('ada-endereco-publico');if(e)$('enderecoPublico').value=e;
  const k=localStorage.getItem('ada-koios-key');if(k)$('koiosKey').value=k;
 }catch(e){}
-['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));
+['qtdManual','custoMedio','aporteCarteira','metaCarteira','patrimonio','perfil','horizonte','rebGanho','rebTirar','rebTaxa'].forEach(id=>$(id).addEventListener('input',()=>analisarCarteira(false)));
 desenharHistoricoCarteira();
 
 function salvar(){const d={};['inicial','mensal','preco','meses','staking','taxa','meta'].forEach(id=>d[id]=$(id).value);
@@ -375,6 +428,6 @@ calcular();desenharPreco();
  $('fontePreco').textContent='preço atualizado agora · histórico 30 dias';
  $('graficoHint').textContent='Histórico real de 30 dias (CoinGecko). Toque ou passe o dedo/mouse para ver o valor.';
  if(!localStorage.getItem('simulador-ada')){$('preco').value=ult.toFixed(4);calcular();}
- desenharPreco();
+ desenharPreco();desenharRebalanceamento(+$('qtdManual').value||carteira.ada||0);
 }catch(e){$('fontePreco').textContent='sem atualização ao vivo agora · referência 19/12/2026';}})();
 </script></body></html>
