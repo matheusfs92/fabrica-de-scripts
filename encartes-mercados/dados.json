@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T15:29:10.373709+00:00",
+ "atualizado_em": "2026-12-19T15:34:34.997902+00:00",
  "cidade": "São Leopoldo/RS",
  "encartes": [
   {
@@ -101,7 +101,298 @@
    "fonte": "https://macromixatacado.com.br/ofertas"
   }
  ],
- "produtos": [],
+ "produtos": [
+  {
+   "produto": "Creme de Leite Ccgl",
+   "preco": 2.29,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Margarina Doriana Light",
+   "preco": 4.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 23/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Doce Leite Parmalat Uru",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 14/10",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Pizza Lebon Frango com Requeijão",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Sui Salsichão Borrussia (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Biscoito Luanitos Maria",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Dueto Petitosa Ervilha/Milho",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 02/05",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Risoles a Milanesa",
+   "preco": 2.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 03/01",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Lentilha Cbs Tp2",
+   "preco": 3.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Linguiça Alibem Fina Calabresa",
+   "preco": 4.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 28/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Cerveja Heineken",
+   "preco": 5.49,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Nata Biolat",
+   "preco": 5.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Pepino Conserva Ivoti Tradicional",
+   "preco": 5.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Linguiça Seara Calabresa",
+   "preco": 6.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 22/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Refrigerante Pepsi",
+   "preco": 6.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Chopp Adoma Puro Malte",
+   "preco": 7.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Pizza Lebon Calabresa",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Pizza Lebon Lombo com Requeijão",
+   "preco": 9.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Bombom Nestle Caixa",
+   "preco": 10.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Bombom Nestle Especialidades 10% Desc",
+   "preco": 10.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Sui Pernil sem Pele (kg)",
+   "preco": 12.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 03/01",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Bacon Pamplona Fatiado",
+   "preco": 13.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 21/01",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Nata Petry",
+   "preco": 14.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 02/01",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Queijo Coalho Friolack com Orégano",
+   "preco": 16.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 03/01",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Bacon Aurora (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 31/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Nata (kg)",
+   "preco": 19.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 03/01",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Bovina Alcatra (kg)",
+   "preco": 49.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Bovina Maminha (kg)",
+   "preco": 49.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  },
+  {
+   "produto": "Bovina Bolinha (kg)",
+   "preco": 64.99,
+   "mercado": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "encarte": "Plataforma de ofertas (link da bio)",
+   "validade": "até 20/12",
+   "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+   "imagem": ""
+  }
+ ],
  "outras_fontes": [
   {
    "mercado": "Macromix Atacado (ofertas)",
@@ -120,6 +411,26 @@
    "url": "https://www.instagram.com/comercial.nunes/"
   },
   {
+   "mercado": "Mercado Vandeco — Scharlau (Instagram)",
+   "url": "https://www.instagram.com/mercado_vandeco/"
+  },
+  {
+   "mercado": "Grupo Economix — Super Economix (Instagram)",
+   "url": "https://www.instagram.com/supereconomix/"
+  },
+  {
+   "mercado": "Grupo Economix — Eco Atacadista, Av. Mauá (Instagram)",
+   "url": "https://www.instagram.com/ecoatacadista_/"
+  },
+  {
+   "mercado": "Grupo Economix — Super Economix (Facebook)",
+   "url": "https://www.facebook.com/Supereconomix"
+  },
+  {
+   "mercado": "São Jorge Vicentina — Rua Principal, 85 (Instagram)",
+   "url": "https://www.instagram.com/saojorgevicentina/"
+  },
+  {
    "mercado": "Atacadão São Leopoldo",
    "url": "https://ofertas.seusfolhetos.com.br/lojas/sao-leopoldo/atacadao/av-arnaldo-pereira-da-silva-1223"
   },
@@ -134,11 +445,27 @@
   {
    "mercado": "Bourbon Supermercados",
    "url": "https://www.bourbonsupermercados.com.br/"
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau — link da bio (ofertas)",
+   "url": "https://linktr.ee/larayascomp"
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau — plataforma de ofertas",
+   "url": "https://consulta.cpwhats.com.br/ofertas/qqpscsx"
+  },
+  {
+   "mercado": "Grupo Economix — Super Economix — link da bio (ofertas)",
+   "url": "https://linktr.ee/cartaoeconomix"
   }
  ],
  "avisos": [
   "Macromix: encartes atuais são imagem (Issuu); a API de produtos com preço está sem oferta vigente — preço do encarte conferir na capa/link.",
   "Rede Ávila: a página oficial de ofertas está desatualizada — o encarte guardado é de 11/04/2024 a 14/04/2024 (vencido, só referência/histórico). Oferta atual da rede sai nas redes sociais; preço conferido de lá entra na comparação.",
-  "Supermercado Nunes (Campina): sem site de ofertas; o Facebook não entrega o encarte legível para o robô (só miniatura/tela de login). O script olha todo dia e guarda se um dia publicar aberto; por enquanto, conferir no Facebook/Instagram oficial."
+  "Supermercado Nunes (Campina): sem site de ofertas; o Facebook não entrega o encarte legível para o robô (só miniatura/tela de login). O script olha todo dia e guarda se um dia publicar aberto; por enquanto, conferir no Facebook/Instagram oficial.",
+  "Mercado Vandeco — Scharlau: 29 ofertas com preço lidas da plataforma do link da bio (comparação + histórico).",
+  "Grupo Economix — Super Economix: link da bio ligado em Mercados acompanhados; botão de ofertas conferir lá dentro.",
+  "Grupo Economix — Eco Atacadista: o Instagram não entregou o link da bio para o robô (tela de login/bloqueio). O script olha todo dia; oferta do dia conferir no @ecoatacadista_ e preço conferido entra no histórico.",
+  "São Jorge Vicentina: o Instagram não entregou o link da bio para o robô (tela de login/bloqueio). O script olha todo dia; oferta do dia conferir no @saojorgevicentina e preço conferido entra no histórico."
  ]
 }
