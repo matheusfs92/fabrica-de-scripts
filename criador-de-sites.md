@@ -120,4 +120,5 @@ favicon.
   Sites já salvos entram na primeira abertura, respeitando o limite de 5.
   Histórico não é conta nem nuvem: para guardar em outro aparelho, baixe o
   JSON do histórico e/ou o HTML/JSON do projeto.
+- **Visualizar / assumir controle:** tela cheia como visitante, com computador/tablet/celular, salvar, baixar e botão para voltar e editar os blocos.
 - **Blocos novos:** perguntas frequentes e depoimento, também na paleta.
