@@ -95,6 +95,13 @@ const mercadoPedido=params.get('mercado')||'';
 const encartePedido=params.get('encarte')||'';
 let paginaAtual=Math.max(1,parseInt(params.get('pagina')||'1',10)||1);
 let encarteAberto=null;
+/* Os JSONs mudam varias vezes no mesmo dia (ex.: copia manual de encarte a tarde).
+   Cache so por dia prendia o celular na versao da manha e o encarte novo nao aparecia.
+   Por isso: o ?v= da pagina entra no JSON e o navegador revalida (no-cache = confere
+   no servidor; se nao mudou, volta 304 e reaproveita). Imagens seguem em cache normal. */
+const versaoPagina=new URLSearchParams(location.search).get('v')||'';
+const urlJson=u=>u+'?v='+encodeURIComponent(versaoPagina||new Date().toISOString().slice(0,13).replace(/[-T]/g,''));
+const semCache={cache:'no-cache'};
 
 function estadoDe(e){
   /* futuro não é vigente nem vencido; sem validade publicada é conferir */
@@ -107,7 +114,7 @@ function estadoDe(e){
 }
 const linkMercado=(nome,encarte,pagina)=>'encartes-mercado.html?'+new URLSearchParams(
   Object.assign(tipo==='loja'?{tipo:'loja'}:{},{mercado:nome},
-    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219folhear'})).toString();
+    encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219maxireal2'})).toString();
 
 function cartaoEncarte(e){
   const [classe,rotulo]=estadoDe(e);
@@ -183,7 +190,7 @@ function ligarFolheador(){
 
 async function carregar(){
   let arquivos={encartes:[]};
-  try{arquivos=await fetch('encartes-mercados/arquivos.json?v='+new Date().toISOString().slice(0,10).replace(/-/g,'')).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  try{arquivos=await fetch(urlJson('encartes-mercados/arquivos.json'),semCache).then(r=>{if(!r.ok)throw 0;return r.json()})}
   catch(e){$('#conteudo').innerHTML='<div class="vazio">Não consegui carregar os encartes agora. Tenta de novo em instantes.</div>';return}
   const doTipo=arquivos.encartes.filter(e=>e.tipo===tipo);
   const nomes=[...new Set(doTipo.map(e=>e.nome))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
