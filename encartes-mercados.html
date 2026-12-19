@@ -144,6 +144,26 @@ html[data-tema=escuro] .menu a.ativo{color:var(--lima)}
 .toast.mostra{opacity:1;transform:translate(-50%,0)}
 .esqueleto{flex:0 0 218px;height:230px;border-radius:var(--raio);background:linear-gradient(100deg,var(--cartao2) 40%,var(--cartao) 50%,var(--cartao2) 60%);background-size:200% 100%;animation:brilho 1.2s infinite}
 @keyframes brilho{to{background-position:-200% 0}}
+
+/* historico */
+.cartao-hist{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:18px;box-shadow:var(--sombra)}
+.stats-hist{display:flex;gap:10px;margin-bottom:16px}
+.stat-hist{flex:1;background:var(--cartao2);border-radius:15px;padding:11px 8px;text-align:center}
+.stat-hist b{display:block;font-size:21px;line-height:1.15}.stat-hist small{color:var(--suave);font-size:12.5px;font-weight:650}
+.stat-hist .alta{color:var(--vermelho)}.stat-hist .queda{color:var(--verde2)}
+html[data-tema=escuro] .stat-hist .queda{color:var(--lima)}
+.seletor-produto{width:100%;background:var(--fundo);color:var(--texto);border:1.5px solid var(--linha);border-radius:13px;padding:13px;font-weight:750;font-size:16px;margin-bottom:8px}
+#grafico{width:100%;height:auto;display:block}
+.variacao{display:inline-flex;font-weight:900;border-radius:999px;padding:5px 13px;font-size:14.5px}
+.variacao.sobe{background:#fde8e5;color:#b3271a}.variacao.desce{background:#e7f6ec;color:#0b6b3a}.variacao.igual{background:var(--cartao2);color:var(--suave)}
+html[data-tema=escuro] .variacao.sobe{background:#40201c;color:#ff9d92}
+html[data-tema=escuro] .variacao.desce{background:#173b25;color:#8fe6ae}
+.linha-var{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-var:last-child{border-bottom:0}
+.linha-var .info{flex:1;min-width:0}.linha-var small{color:var(--suave);display:block}
+.encarte-passado{display:flex;gap:13px;align-items:center;background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:12px;text-decoration:none}
+.encarte-passado img{width:62px;height:78px;object-fit:cover;object-position:top;border-radius:11px;flex:none;background:#dfe7dc}
+.encarte-passado b{display:block;line-height:1.3}.encarte-passado small{color:var(--suave)}
 @media(min-width:760px){
  .trilho{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0 8px}
  .encarte{flex:1 1 240px;max-width:262px}.destaque{flex:1 1 200px;max-width:252px}
@@ -203,6 +223,28 @@ html[data-tema=escuro] .menu a.ativo{color:var(--lima)}
 <div class="lista" id="lista-precos"><div class="vazio">Carregando preços…</div></div>
 </section>
 
+
+<section id="historico">
+<div class="cab"><div><h2>📈 Histórico e aumentos</h2><p>Cada preço guardado com a data em que foi publicado ou conferido. Nada é estimado: o gráfico enche a cada coleta nova.</p></div></div>
+<div class="cartao-hist">
+<div class="stats-hist">
+<div class="stat-hist"><b id="h-registros">–</b><small>preços guardados</small></div>
+<div class="stat-hist"><b id="h-produtos">–</b><small>produtos acompanhados</small></div>
+<div class="stat-hist"><b id="h-alta">–</b><small>maior alta</small></div>
+<div class="stat-hist"><b id="h-queda">–</b><small>maior queda</small></div>
+</div>
+<label class="nota" for="seletor-hist" style="font-weight:800">Produto para ver no gráfico:</label>
+<select class="seletor-produto" id="seletor-hist"></select>
+<div id="resumo-hist" style="margin:6px 0 4px"></div>
+<svg id="grafico" viewBox="0 0 640 300" role="img" aria-label="Gráfico do histórico de preço do produto escolhido"></svg>
+<p class="nota" id="nota-hist" style="margin:4px 0 0"></p>
+</div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🔺 Subiu ou desceu?</h2><p>Última coleta contra a anterior, produto a produto.</p></div></div>
+<div class="cartao-hist" id="lista-variacoes"><p class="nota">Carregando histórico…</p></div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🗂️ Encartes que já passaram</h2><p>Guardados para comparar a oferta de hoje com a de antes.</p></div></div>
+<div class="lista" id="encartes-passados"></div>
+</section>
+
 <section id="adicionar">
 <details class="adicionar">
 <summary>➕ Viu um preço na loja? Adiciona aqui</summary>
@@ -239,7 +281,7 @@ html[data-tema=escuro] .menu a.ativo{color:var(--lima)}
 <a href="#destaques" class="ativo"><span>🏆</span>Ofertas</a>
 <a href="#encartes"><span>📄</span>Encartes</a>
 <a href="#precos"><span>⚖️</span>Preços</a>
-<a href="#fontes"><span>🏪</span>Mercados</a>
+<a href="#historico"><span>📈</span>Histórico</a>
 <a href="meus-sites.html"><span>🏠</span>Meus sites</a>
 </nav>
 
@@ -421,7 +463,7 @@ $('#form-adicionar').addEventListener('submit',e=>{
 const botaoTema=$('#tema');
 function tema(t,salvar){document.documentElement.dataset.tema=t;botaoTema.textContent=t==='escuro'?'☀️':'🌙';
   if(salvar)localStorage.setItem('encartes-tema',t)}
-botaoTema.addEventListener('click',()=>tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true));
+botaoTema.addEventListener('click',()=>{tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true);if(historico.precos.length)renderHistorico()});
 tema(document.documentElement.dataset.tema||'claro',false);
 /* menu inferior ativo */
 const linksMenu=[...document.querySelectorAll('.menu a[href^="#"]')];
@@ -430,6 +472,97 @@ addEventListener('scroll',()=>{
   linksMenu.forEach(a=>{const s=$(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<160)atual=a});
   linksMenu.forEach(a=>a.classList.toggle('ativo',a===atual));
 },{passive:true});
-carregar();
+
+/* ===== histórico de preços e encartes ===== */
+let historico={precos:[],encartes:[]};
+const dataCurta=iso=>{const[a,m,d]=iso.split('-');return d+'/'+m};
+const dataLonga=iso=>{const[a,m,d]=iso.split('-');return d+'/'+m+'/'+a};
+function seriesHistorico(){
+  const mapa=new Map();
+  [...historico.precos].sort((a,b)=>a.data.localeCompare(b.data)).forEach(p=>{
+    const k=p.produto+'|'+p.mercado;
+    if(!mapa.has(k))mapa.set(k,{produto:p.produto,mercado:p.mercado,categoria:p.categoria,pontos:[]});
+    const s=mapa.get(k),ultimo=s.pontos[s.pontos.length-1];
+    if(ultimo&&ultimo.data===p.data)ultimo.preco=p.preco;else s.pontos.push({data:p.data,preco:p.preco,fonte:p.fonte});
+  });
+  return [...mapa.values()].sort((a,b)=>b.pontos.length-a.pontos.length||a.produto.localeCompare(b.produto,'pt-BR'));
+}
+function variacaoSerie(s){
+  if(s.pontos.length<2)return null;
+  const ant=s.pontos[s.pontos.length-2],atu=s.pontos[s.pontos.length-1];
+  return{ant,atu,pct:(atu.preco-ant.preco)/ant.preco*100,dif:atu.preco-ant.preco};
+}
+function desenharGrafico(s){
+  const svg=$('#grafico'),W=640,H=300,pad={e:58,d:22,t:34,b:44};
+  const pts=s.pontos;
+  let min=Math.min(...pts.map(p=>p.preco)),max=Math.max(...pts.map(p=>p.preco));
+  if(min===max){min*=0.92;max*=1.08}else{const folga=(max-min)*0.18;min-=folga;max+=folga}
+  const x=i=>pts.length===1?(pad.e+W-pad.d)/2:pad.e+i*(W-pad.e-pad.d)/(pts.length-1);
+  const y=v=>pad.t+(max-v)*(H-pad.t-pad.b)/(max-min);
+  const cor=getComputedStyle(document.documentElement).getPropertyValue('--verde2').trim()||'#128a52';
+  const suave=getComputedStyle(document.documentElement).getPropertyValue('--suave').trim()||'#888';
+  const linha=getComputedStyle(document.documentElement).getPropertyValue('--linha').trim()||'#ddd';
+  let g='';
+  for(let i=0;i<=3;i++){const v=min+(max-min)*i/3,yy=y(v);
+    g+=`<line x1="${pad.e}" y1="${yy}" x2="${W-pad.d}" y2="${yy}" stroke="${linha}" stroke-width="1"/>`+
+       `<text x="${pad.e-8}" y="${yy+5}" text-anchor="end" font-size="15" fill="${suave}">${dinheiro(v).replace('R$ ','')}</text>`}
+  if(pts.length>1){
+    const caminho=pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p.preco).toFixed(1)).join(' ');
+    g+=`<path d="${caminho} L${x(pts.length-1)} ${H-pad.b} L${x(0)} ${H-pad.b} Z" fill="${cor}" opacity="0.13"/>`+
+       `<path d="${caminho}" fill="none" stroke="${cor}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  pts.forEach((p,i)=>{
+    g+=`<circle cx="${x(i)}" cy="${y(p.preco)}" r="7" fill="${cor}" stroke="#fff" stroke-width="3"/>`+
+       `<text x="${x(i)}" y="${y(p.preco)-16}" text-anchor="middle" font-size="17" font-weight="800" fill="${cor}">${dinheiro(p.preco)}</text>`+
+       `<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="15" fill="${suave}">${dataCurta(p.data)}</text>`;
+  });
+  svg.innerHTML=g;
+  const v=variacaoSerie(s),primeiro=pts[0],ultimo=pts[pts.length-1];
+  const selo=!v?'<span class="variacao igual">primeira coleta guardada</span>'
+    :v.pct>0.05?`<span class="variacao sobe">🔺 subiu ${v.pct.toFixed(1).replace('.',',')}% (${dinheiro(v.dif)})</span>`
+    :v.pct<-0.05?`<span class="variacao desce">🔻 desceu ${Math.abs(v.pct).toFixed(1).replace('.',',')}% (${dinheiro(Math.abs(v.dif))})</span>`
+    :'<span class="variacao igual">➖ sem mudança</span>';
+  $('#resumo-hist').innerHTML=`<b style="font-size:18px">${icone(s.produto)} ${esc(s.produto)}</b> <span class="nota">· ${esc(s.mercado)}</span><br>${selo} <span class="nota">${pts.length===1?'coletado em '+dataLonga(ultimo.data):'de '+dataLonga(primeiro.data)+' a '+dataLonga(ultimo.data)+' · '+pts.length+' coletas'}</span>`;
+  $('#nota-hist').textContent=pts.length<2
+    ?'Este produto tem só uma coleta guardada por enquanto. Na próxima coleta o gráfico mostra se subiu ou desceu — preço antigo sem fonte não entra.'
+    :'Cada ponto é um preço publicado ou conferido naquela data, com fonte guardada no histórico.';
+}
+function renderHistorico(){
+  const series=seriesHistorico();
+  $('#h-registros').textContent=historico.precos.length;
+  $('#h-produtos').textContent=series.length;
+  const vars=series.map(s=>({s,v:variacaoSerie(s)})).filter(x=>x.v);
+  const alta=vars.filter(x=>x.v.pct>0.05).sort((a,b)=>b.v.pct-a.v.pct)[0];
+  const queda=vars.filter(x=>x.v.pct<-0.05).sort((a,b)=>a.v.pct-b.v.pct)[0];
+  $('#h-alta').innerHTML=alta?`<span class="alta">+${alta.v.pct.toFixed(1).replace('.',',')}%</span>`:'–';
+  $('#h-queda').innerHTML=queda?`<span class="queda">−${Math.abs(queda.v.pct).toFixed(1).replace('.',',')}%</span>`:'–';
+  const sel=$('#seletor-hist'),antes=sel.value;
+  sel.innerHTML=series.map((s,i)=>`<option value="${i}">${esc(s.produto)} — ${esc(s.mercado)} (${s.pontos.length} ${s.pontos.length===1?'coleta':'coletas'})</option>`).join('');
+  if(antes&&series[antes])sel.value=antes;
+  if(series.length)desenharGrafico(series[Number(sel.value)||0]);
+  $('#lista-variacoes').innerHTML=vars.length
+    ?vars.sort((a,b)=>b.v.pct-a.v.pct).map(({s,v})=>`
+      <div class="linha-var"><div style="font-size:24px">${icone(s.produto)}</div>
+       <div class="info"><b>${esc(s.produto)}</b><small>${esc(s.mercado)} · ${dinheiro(v.ant.preco)} em ${dataCurta(v.ant.data)} → ${dinheiro(v.atu.preco)} em ${dataCurta(v.atu.data)}</small></div>
+       <span class="variacao ${v.pct>0.05?'sobe':v.pct<-0.05?'desce':'igual'}">${v.pct>0.05?'🔺 +':v.pct<-0.05?'🔻 −':'➖ '}${Math.abs(v.pct).toFixed(1).replace('.',',')}%</span></div>`).join('')
+    :`<p class="nota" style="margin:0">📅 O histórico começou em <b>${historico.precos.length?dataLonga([...historico.precos].sort((a,b)=>a.data.localeCompare(b.data))[0].data):'—'}</b> e ainda nenhum produto foi coletado duas vezes, então não dá para afirmar aumento nem queda ainda. A cada coleta nova do script, esta lista mostra o que subiu e o que desceu — sem inventar preço do passado.</p>`;
+  const passados=[...(historico.encartes||[])].filter(e=>!e.vigente)
+    .sort((a,b)=>b.fim.split('/').reverse().join('').localeCompare(a.fim.split('/').reverse().join('')));
+  $('#encartes-passados').innerHTML=passados.length?passados.map(e=>`
+    <a class="encarte-passado" href="${esc(e.link)}" target="_blank" rel="noopener">
+     ${e.capa?`<img src="${esc(e.capa)}" alt="Capa: ${esc(e.titulo)}" loading="lazy">`:''}
+     <span><b>${esc(e.titulo)}</b><small>${esc(e.mercado)} · 🗓️ ${esc(e.inicio)} a ${esc(e.fim)} · vencido, guardado para comparar</small></span>
+     <span style="margin-left:auto;font-weight:900">→</span></a>`).join('')
+    :'<div class="vazio">Nenhum encarte vencido guardado ainda.</div>';
+}
+$('#seletor-hist').addEventListener('change',e=>{
+  const series=seriesHistorico();if(series[e.target.value])desenharGrafico(series[e.target.value])});
+async function carregarHistorico(){
+  try{historico=await fetch('encartes-mercados/historico.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})}
+  catch(e){historico={precos:[],encartes:[]}}
+  renderHistorico();
+}
+
+carregar();carregarHistorico();
 </script>
 </body></html>
