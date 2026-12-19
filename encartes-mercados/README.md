@@ -54,3 +54,22 @@ Encarte de rede pode variar por loja — confirmar antes de ir.
   dia às 09:00 (São Leopoldo) no GitHub e commita o histórico novo
   só se algo mudou — funciona sem a Muse e sem gastar crédito.
   Para rodar na mão: `python3 encartes-mercados/coletor.py`.
+
+## Evolução dos valores das lojas + consultar tudo
+
+- Na página `encartes-lojas.html`, a seção **📈 Evolução dos valores
+  das lojas** mostra gráfico por produto da loja (seletor, selo
+  subiu/desceu, maior alta/queda e lista de variações), igual ao
+  histórico dos mercados. O `coletor.py` calcula o resumo em
+  `historico-lojas.json` → `evolucao` (coletas, menor/maior preço,
+  variação total e da última conferência).
+- Preço de loja entra com a data da conferência registrada em
+  `lojas-comercios.json` (`atualizado_em`): rodar o script sem
+  conferir fonte nova não inventa coleta nem ponto no gráfico.
+  O preço "de" anunciado no encarte aparece como desconto da
+  oferta, nunca como coleta antiga, porque não tem data.
+- A seção **🔎 Consultar tudo à venda** busca de uma vez em
+  mercados (`dados.json`), lojas (`lojas-comercios.json`), encartes
+  e históricos guardados (`historico.json` + `historico-lojas.json`),
+  com filtro Tudo/Mercados/Lojas/Encartes/Histórico, sem acento e
+  do menor preço para o maior. A página de mercados liga para ela.
