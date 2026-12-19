@@ -11,11 +11,16 @@ Fontes reais, sem precisar da Muse:
  2. Rissul Online: páginas de categoria com preços publicados
     (JSON-LD) — arroz, papel higiênico e ofertas.
 Grava dados.json ao lado; encartes-mercados.html lê e compara.
+Também baixa e arquiva encartes, promoções e preços das lojas e
+comércios em historico-lojas.json (com data, fonte e impressão
+digital da página baixada), para comparar no futuro mesmo depois
+que a promoção acabar. Roda sozinho todo dia no GitHub Actions
+(.github/workflows/encartes.yml) e commita o histórico novo.
 Limite honesto: encarte do Macromix é imagem no Issuu; o preço de
 dentro da imagem não vira número automático (entra capa + link).
 Nunca inventa preço: só o que a fonte publica.
 """
-import json, re, sys, unicodedata
+import hashlib, json, re, sys, unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -249,6 +254,107 @@ def verificar_lojas():
           f"links vivos {vivos} | quebrados {quebrados}")
 
 
+
+def baixar_bytes(url, limite=2_000_000):
+    """Baixa a página do encarte (até 2 MB) para arquivar a evidência:
+    tamanho, impressão digital (sha256), título e imagem de capa
+    (og:image) quando a página publica. Não republica a página."""
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (coletor-encartes-matheus)"})
+    with urlopen(req, timeout=25) as r:
+        corpo = r.read(limite + 1)[:limite]
+        return r.status, corpo
+
+
+def arquivar_lojas():
+    """Baixa e arquiva encartes, promoções, produtos e preços das lojas
+    e comércios em historico-lojas.json. Cada rodada do coletor guarda
+    uma foto datada do que estava publicado; registro antigo nunca é
+    apagado e o mesmo produto/preço no mesmo dia não duplica. É isso
+    que permite, no futuro, ver quanto custava e qual era a promoção."""
+    caminho_lojas = AQUI / "lojas-comercios.json"
+    if not caminho_lojas.exists():
+        print("arquivo lojas: lojas-comercios.json não existe ainda"); return
+    dados = json.loads(caminho_lojas.read_text("utf-8"))
+    caminho = AQUI / "historico-lojas.json"
+    try:
+        hist = json.loads(caminho.read_text("utf-8"))
+    except Exception:
+        hist = {"encartes": [], "promocoes": [], "produtos": [], "paginas_baixadas": []}
+    hoje = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m-%d")
+
+    enc_vistos = {(e["loja"], sem_acento(e["encarte"]), e["validade"])
+                  for e in hist.get("encartes", [])}
+    promo_vistos = {(p["data"], p["loja"], sem_acento(p["texto"]))
+                    for p in hist.get("promocoes", [])}
+    prod_vistos = {(p["data"], p["loja"], sem_acento(p["produto"]), p["preco"])
+                   for p in hist.get("produtos", [])}
+    pag_vistos = {(p["data"], p["loja"], p["url"], p["sha256"])
+                  for p in hist.get("paginas_baixadas", [])}
+    novos = {"encartes": 0, "promocoes": 0, "produtos": 0, "paginas": 0}
+
+    for loja in dados.get("lojas", []):
+        nome = loja.get("nome", "")
+        k = (nome, sem_acento(loja.get("encarte", "")), loja.get("validade", ""))
+        if k not in enc_vistos:
+            hist.setdefault("encartes", []).append({
+                "primeira_vez_visto": hoje, "loja": nome,
+                "categoria": loja.get("categoria", ""), "local": loja.get("local", ""),
+                "encarte": loja.get("encarte", ""), "validade": loja.get("validade", ""),
+                "vigente_na_coleta": bool(loja.get("vigente")),
+                "capa": loja.get("capa", []), "link": loja.get("link", ""),
+                "fonte_oficial": loja.get("fonte_oficial", "")})
+            enc_vistos.add(k); novos["encartes"] += 1
+        if loja.get("promocao"):
+            k = (hoje, nome, sem_acento(loja["promocao"]))
+            if k not in promo_vistos:
+                hist.setdefault("promocoes", []).append({
+                    "data": hoje, "loja": nome, "texto": loja["promocao"],
+                    "validade": loja.get("validade", ""), "link": loja.get("link", "")})
+                promo_vistos.add(k); novos["promocoes"] += 1
+        for pr in loja.get("produtos", []):
+            k = (hoje, nome, sem_acento(pr.get("nome", "")), pr.get("preco"))
+            if pr.get("nome") and pr.get("preco") and k not in prod_vistos:
+                hist.setdefault("produtos", []).append({
+                    "data": hoje, "loja": nome, "produto": pr["nome"],
+                    "preco": pr["preco"], "preco_anterior": pr.get("de"),
+                    "obs": pr.get("obs", ""), "fonte": pr.get("fonte", "")})
+                prod_vistos.add(k); novos["produtos"] += 1
+        # baixa a página do encarte e arquiva a evidência (não a página)
+        url = loja.get("link", "")
+        if url:
+            try:
+                codigo, corpo = baixar_bytes(url)
+                texto = corpo.decode("utf-8", "ignore")
+                titulo = re.search(r"<title[^>]*>(.*?)</title>", texto, re.S | re.I)
+                capa = re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)', texto, re.I) \
+                    or re.search(r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image', texto, re.I)
+                registro = {
+                    "data": hoje, "loja": nome, "url": url, "http": codigo,
+                    "bytes_baixados": len(corpo),
+                    "sha256": hashlib.sha256(corpo).hexdigest(),
+                    "titulo_pagina": re.sub(r"\s+", " ", titulo.group(1)).strip()[:200] if titulo else "",
+                    "capa_url": capa.group(1) if capa else ""}
+                k = (hoje, nome, url, registro["sha256"])
+                if k not in pag_vistos:
+                    hist.setdefault("paginas_baixadas", []).append(registro)
+                    pag_vistos.add(k); novos["paginas"] += 1
+            except Exception as e:
+                print(f"arquivo lojas: não baixou {nome} ({getattr(e, 'code', e)}) {url}")
+
+    for chave in ("encartes", "promocoes", "produtos", "paginas_baixadas"):
+        hist.setdefault(chave, [])
+    hist["produtos"].sort(key=lambda p: (p["data"], p["loja"], p["preco"]))
+    hist["atualizado_em"] = datetime.now(timezone.utc).isoformat()
+    hist["nota"] = ("Arquivo histórico real: cada registro é um encarte, promoção ou "
+                    "preço publicado naquela data, com fonte. Página baixada fica "
+                    "registrada por tamanho e sha256 (a página em si não é republicada). "
+                    "Nada é estimado e nada antigo é apagado.")
+    caminho.write_text(json.dumps(hist, ensure_ascii=False, indent=1), "utf-8")
+    print(f"arquivo lojas: +{novos['encartes']} encartes, +{novos['promocoes']} promoções, "
+          f"+{novos['produtos']} produtos/preços, +{novos['paginas']} páginas baixadas | "
+          f"total {len(hist['encartes'])} encartes, {len(hist['produtos'])} preços guardados")
+
+
 def main():
     saida = {"atualizado_em": datetime.now(timezone.utc).isoformat(),
              "cidade": "São Leopoldo/RS", "encartes": [], "produtos": [],
@@ -265,6 +371,7 @@ def main():
     (AQUI / "dados.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), "utf-8")
     arquivar_historico(saida)
     verificar_lojas()
+    arquivar_lojas()
     print(f"encartes: {len(saida['encartes'])} | produtos com preço: {len(saida['produtos'])}")
     for a in saida["avisos"]:
         print("aviso:", a)
