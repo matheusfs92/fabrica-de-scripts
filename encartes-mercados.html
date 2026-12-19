@@ -164,6 +164,21 @@ html[data-tema=escuro] .variacao.desce{background:#173b25;color:#8fe6ae}
 .encarte-passado{display:flex;gap:13px;align-items:center;background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:12px;text-decoration:none}
 .encarte-passado img{width:62px;height:78px;object-fit:cover;object-position:top;border-radius:11px;flex:none;background:#dfe7dc}
 .encarte-passado b{display:block;line-height:1.3}.encarte-passado small{color:var(--suave)}
+
+/* notas fiscais */
+.upload{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.upload label{background:var(--cartao);border:2px dashed var(--linha);border-radius:var(--raio);padding:20px 14px;text-align:center;cursor:pointer;font-weight:850}
+.upload label small{display:block;color:var(--suave);font-weight:600;margin-top:4px;font-size:13.5px}
+.upload .grande{font-size:34px;display:block}
+.upload input{display:none}
+#grafico-meses{width:100%;height:auto;display:block}
+.linha-nota{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)}
+.linha-nota:last-child{border-bottom:0}
+.linha-nota .info{flex:1;min-width:0}.linha-nota small{color:var(--suave);display:block}
+.apagar{border:0;background:#fde8e5;color:#b3271a;border-radius:10px;padding:8px 11px;font-weight:850;cursor:pointer}
+html[data-tema=escuro] .apagar{background:#40201c;color:#ff9d92}
+.acoes-notas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acoes-notas button,.acoes-notas label{border-radius:14px;padding:14px;font-weight:900;text-align:center;cursor:pointer;font-size:15.5px}
 @media(min-width:760px){
  .trilho{flex-wrap:wrap;overflow:visible;margin:0;padding:4px 0 8px}
  .encarte{flex:1 1 240px;max-width:262px}.destaque{flex:1 1 200px;max-width:252px}
@@ -258,6 +273,47 @@ html[data-tema=escuro] .variacao.desce{background:#173b25;color:#8fe6ae}
 </details>
 </section>
 
+
+<section id="notas">
+<div class="cab"><div><h2>🧾 Minhas notas e gastos</h2><p>Lê a nota fiscal, guarda os itens e mostra quanto tu gastou no mês e quanto os teus produtos subiram. Fica só neste aparelho — nada é enviado.</p></div></div>
+<div class="upload">
+<label><span class="grande">📄</span>Enviar XML da nota<small>arquivo .xml da NF-e/NFC-e, com todos os itens</small>
+<input type="file" id="arquivo-xml" accept=".xml,text/xml" multiple></label>
+<label><span class="grande">📷</span>Foto com QR code<small>lê a chave da nota pela foto ou câmera</small>
+<input type="file" id="arquivo-foto" accept="image/*" capture="environment"></label>
+</div>
+<p class="nota" id="aviso-qr" style="margin:-4px 0 14px">O QR da foto guarda só a chave da nota, não os itens. Para os itens entrarem, envia o XML (a loja pode te mandar, ou baixa no portal da SEFAZ com a chave).</p>
+<div class="cartao-hist">
+<div class="stats-hist">
+<div class="stat-hist"><b id="nf-mes">–</b><small>gasto neste mês</small></div>
+<div class="stat-hist"><b id="nf-notas">0</b><small>notas guardadas</small></div>
+<div class="stat-hist"><b id="nf-media">–</b><small>média por nota</small></div>
+<div class="stat-hist"><b id="nf-inflacao">–</b><small>tua inflação pessoal</small></div>
+</div>
+<svg id="grafico-meses" viewBox="0 0 640 260" role="img" aria-label="Gráfico de gastos por mês"></svg>
+<div id="comparacao-mes" style="margin-top:8px"></div>
+</div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">📈 Tua inflação pessoal</h2><p>Mesmo produto da tua nota, preço de um mês contra o outro.</p></div></div>
+<div class="cartao-hist" id="inflacao-pessoal"><p class="nota">Carregando…</p></div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🗂️ Notas guardadas</h2><p>Toca numa nota para ver os itens.</p></div></div>
+<div class="cartao-hist" id="lista-notas"></div>
+<details class="adicionar" style="margin-top:16px">
+<summary>✍️ Adicionar nota na mão</summary>
+<p class="nota">Sem XML? Anota loja, data e total. Sem os itens ela entra no gasto do mês, mas não na inflação pessoal.</p>
+<form class="grade" id="form-nota">
+<input id="nota-loja" placeholder="Loja — ex.: Macromix" required>
+<input id="nota-data" type="date" required>
+<input id="nota-total" placeholder="Total — ex.: 187,40" inputmode="decimal" required>
+<button type="submit">Guardar nota</button>
+</form>
+</details>
+<div class="acoes-notas">
+<button class="btn-verde" id="exportar-notas" type="button">⬇️ Baixar meus gastos</button>
+<label class="btn-claro">⬆️ Importar gastos<input type="file" id="importar-notas" accept=".json,application/json" hidden></label>
+</div>
+<p class="nota">Também tem o script para o computador: <a href="encartes-mercados/notas_fiscais.py" download><b>notas_fiscais.py</b></a> — lê uma pasta de XMLs de uma vez e gera o relatório do mês e da inflação pessoal.</p>
+</section>
+
 <section id="fontes">
 <div class="cab"><div><h2>🏪 Mercados acompanhados</h2><p>Links oficiais para conferir a oferta antes de sair de casa.</p></div></div>
 <div class="fontes" id="grade-fontes"></div>
@@ -282,6 +338,7 @@ html[data-tema=escuro] .variacao.desce{background:#173b25;color:#8fe6ae}
 <a href="#encartes"><span>📄</span>Encartes</a>
 <a href="#precos"><span>⚖️</span>Preços</a>
 <a href="#historico"><span>📈</span>Histórico</a>
+<a href="#notas"><span>🧾</span>Notas</a>
 <a href="meus-sites.html"><span>🏠</span>Meus sites</a>
 </nav>
 
@@ -463,7 +520,7 @@ $('#form-adicionar').addEventListener('submit',e=>{
 const botaoTema=$('#tema');
 function tema(t,salvar){document.documentElement.dataset.tema=t;botaoTema.textContent=t==='escuro'?'☀️':'🌙';
   if(salvar)localStorage.setItem('encartes-tema',t)}
-botaoTema.addEventListener('click',()=>{tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true);if(historico.precos.length)renderHistorico()});
+botaoTema.addEventListener('click',()=>{tema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true);if(historico.precos.length)renderHistorico();renderNotas()});
 tema(document.documentElement.dataset.tema||'claro',false);
 /* menu inferior ativo */
 const linksMenu=[...document.querySelectorAll('.menu a[href^="#"]')];
@@ -563,6 +620,183 @@ async function carregarHistorico(){
   renderHistorico();
 }
 
-carregar();carregarHistorico();
+
+/* ===== notas fiscais, gastos do mês e inflação pessoal ===== */
+function notasGuardadas(){return ler('encartes-minhas-notas',[])}
+function salvarNotas(n){localStorage.setItem('encartes-minhas-notas',JSON.stringify(n));renderNotas()}
+const nomeMes=ym=>{const[a,m]=ym.split('-');return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][Number(m)-1]+'/'+a.slice(2)};
+function tagTexto(raiz,nome){
+  const els=raiz.getElementsByTagName('*');
+  for(const el of els)if(el.localName===nome&&el.textContent.trim())return el.textContent.trim();
+  return '';
+}
+function lerXmlNota(textoXml){
+  const doc=new DOMParser().parseFromString(textoXml,'text/xml');
+  if(doc.querySelector('parsererror'))throw new Error('XML inválido');
+  let chave='';
+  for(const el of doc.getElementsByTagName('*'))
+    if(el.localName==='infNFe'){chave=(el.getAttribute('Id')||'').replace(/\D/g,'');break}
+  if(!chave)chave=tagTexto(doc,'chNFe').replace(/\D/g,'');
+  const data=(tagTexto(doc,'dhEmi')||tagTexto(doc,'dEmi')).slice(0,10);
+  let loja='';
+  for(const el of doc.getElementsByTagName('*'))
+    if(el.localName==='emit'){loja=tagTexto(el,'xNome');break}
+  const itens=[];
+  for(const det of doc.getElementsByTagName('*')){
+    if(det.localName!=='det')continue;
+    const nome=tagTexto(det,'xProd');if(!nome)continue;
+    const qtd=parseFloat(tagTexto(det,'qCom'))||1;
+    const unit=parseFloat(tagTexto(det,'vUnCom'))||0;
+    const totalItem=parseFloat(tagTexto(det,'vProd'))||qtd*unit;
+    itens.push({produto:nome,quantidade:qtd,preco_unitario:unit||totalItem/qtd,total:Math.round(totalItem*100)/100});
+  }
+  const total=parseFloat(tagTexto(doc,'vNF'))||itens.reduce((s,i)=>s+i.total,0);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(data)||!itens.length)throw new Error('sem data ou sem itens');
+  return{chave,data,loja:loja||'Loja não informada',total:Math.round(total*100)/100,itens,origem:'xml'};
+}
+function inflacaoPessoal(notas){
+  const precos=new Map();
+  notas.forEach(n=>{const mes=n.data.slice(0,7);
+    (n.itens||[]).forEach(i=>{
+      const k=semAcento(i.produto).trim();
+      if(!precos.has(k))precos.set(k,{produto:i.produto,meses:new Map()});
+      const s=precos.get(k),atual=s.meses.get(mes);
+      if(atual===undefined||i.preco_unitario<atual)s.meses.set(mes,i.preco_unitario);
+    })});
+  const vars=[];
+  precos.forEach(s=>{if(s.meses.size<2)return;
+    const meses=[...s.meses.keys()].sort();
+    const m1=meses[0],m2=meses[meses.length-1],p1=s.meses.get(m1),p2=s.meses.get(m2);
+    vars.push({produto:s.produto,m1,m2,p1,p2,pct:(p2-p1)/p1*100})});
+  return vars.sort((a,b)=>b.pct-a.pct);
+}
+function renderNotas(){
+  const notas=[...notasGuardadas()].sort((a,b)=>b.data.localeCompare(a.data));
+  const hoje=new Date(),mesAtual=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0');
+  const porMes=new Map();
+  notas.forEach(n=>porMes.set(n.data.slice(0,7),(porMes.get(n.data.slice(0,7))||0)+n.total));
+  const meses=[...porMes.keys()].sort();
+  $('#nf-mes').textContent=dinheiro(porMes.get(mesAtual)||0);
+  $('#nf-notas').textContent=notas.length;
+  $('#nf-media').textContent=notas.length?dinheiro(notas.reduce((s,n)=>s+n.total,0)/notas.length):'–';
+  const vars=inflacaoPessoal(notas);
+  const media=vars.length?vars.reduce((s,v)=>s+v.pct,0)/vars.length:null;
+  $('#nf-inflacao').innerHTML=media===null?'–':
+    `<span class="${media>0.05?'alta':media<-0.05?'queda':''}">${media>0?'+':''}${media.toFixed(1).replace('.',',')}%</span>`;
+  /* grafico de barras por mes */
+  const svg=$('#grafico-meses'),W=640,H=260,pad={e:16,d:16,t:36,b:40};
+  if(!meses.length){
+    svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="19" fill="#888">Nenhuma nota guardada ainda — envia o primeiro XML aqui em cima 🧾</text>`;
+  }else{
+    const ultimos=meses.slice(-8),max=Math.max(...ultimos.map(m=>porMes.get(m)))*1.15;
+    const largura=(W-pad.e-pad.d)/ultimos.length;
+    const cor=getComputedStyle(document.documentElement).getPropertyValue('--verde2').trim()||'#128a52';
+    const suave=getComputedStyle(document.documentElement).getPropertyValue('--suave').trim()||'#888';
+    svg.innerHTML=ultimos.map((m,i)=>{
+      const v=porMes.get(m),alt=(H-pad.t-pad.b)*v/max,x=pad.e+i*largura+largura*0.16,y=H-pad.b-alt;
+      return `<rect x="${x}" y="${y}" width="${largura*0.68}" height="${alt}" rx="9" fill="${m===mesAtual?cor:cor}" opacity="${m===mesAtual?1:0.45}"/>`+
+      `<text x="${x+largura*0.34}" y="${y-9}" text-anchor="middle" font-size="16" font-weight="800" fill="${cor}">${dinheiro(v).replace(',00','')}</text>`+
+      `<text x="${x+largura*0.34}" y="${H-13}" text-anchor="middle" font-size="15" fill="${suave}">${nomeMes(m)}</text>`}).join('');
+  }
+  /* comparacao mes atual x anterior */
+  const anterior=meses.filter(m=>m<mesAtual).pop();
+  if(anterior&&(porMes.get(mesAtual)||0)>0){
+    const dif=(porMes.get(mesAtual)-porMes.get(anterior))/porMes.get(anterior)*100;
+    $('#comparacao-mes').innerHTML=`<span class="variacao ${dif>0.05?'sobe':dif<-0.05?'desce':'igual'}">${dif>0.05?'🔺':dif<-0.05?'🔻':'➖'} ${Math.abs(dif).toFixed(1).replace('.',',')}% ${dif>=0?'a mais':'a menos'} que ${nomeMes(anterior)}</span> <span class="nota">(${dinheiro(porMes.get(anterior))} em ${nomeMes(anterior)} → ${dinheiro(porMes.get(mesAtual))} neste mês; gasto maior pode ser compra maior, não só preço)</span>`;
+  }else $('#comparacao-mes').innerHTML=notas.length?'<span class="nota">Guarda notas do mês que vem para comparar mês contra mês.</span>':'';
+  /* inflacao pessoal */
+  $('#inflacao-pessoal').innerHTML=vars.length
+    ?vars.map(v=>`<div class="linha-var"><div style="font-size:24px">${icone(v.produto)}</div>
+      <div class="info"><b>${esc(v.produto)}</b><small>${dinheiro(v.p1)} em ${nomeMes(v.m1)} → ${dinheiro(v.p2)} em ${nomeMes(v.m2)}</small></div>
+      <span class="variacao ${v.pct>0.05?'sobe':v.pct<-0.05?'desce':'igual'}">${v.pct>0.05?'🔺 +':v.pct<-0.05?'🔻 −':'➖ '}${Math.abs(v.pct).toFixed(1).replace('.',',')}%</span></div>`).join('')
+      +`<p class="nota" style="margin:12px 0 0">Média dos ${vars.length} produtos que aparecem em 2 meses ou mais: <b>${media>0?'+':''}${media.toFixed(1).replace('.',',')}%</b> no período. É a tua inflação de verdade, da tua cesta.</p>`
+    :'<p class="nota" style="margin:0">Ainda nenhum produto das tuas notas aparece em 2 meses diferentes. Guarda as notas dos próximos meses que a comparação aparece sozinha — sem chute, só preço da tua nota.</p>';
+  /* lista de notas */
+  $('#lista-notas').innerHTML=notas.length?notas.map((n,x)=>`
+    <div class="linha-nota"><div style="font-size:25px">🧾</div>
+     <div class="info"><b>${esc(n.loja)}</b>
+      <small>${dataLonga(n.data)} · ${(n.itens||[]).length} itens${n.origem==='manual'?' · anotada na mão':n.origem==='foto'?' · chave lida da foto':''}</small>
+      ${(n.itens||[]).length?`<details><summary class="nota" style="cursor:pointer;font-weight:750">ver itens</summary>
+        <small>${n.itens.map(i=>`${esc(i.produto)} — ${i.quantidade} × ${dinheiro(i.preco_unitario)}`).join('<br>')}</small></details>`:''}
+     </div>
+     <b style="white-space:nowrap">${dinheiro(n.total)}</b>
+     <button class="apagar" type="button" data-apagar-nota="${esc(n.chave||n.data+'|'+n.loja+'|'+n.total)}">apagar</button>
+    </div>`).join('')
+    :'<p class="nota" style="margin:0">Nenhuma nota ainda. Envia o XML da última compra e vê o gasto do mês aparecer.</p>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-apagar-nota]');if(!b)return;
+  const id=b.dataset.apagarNota;
+  salvarNotas(notasGuardadas().filter(n=>(n.chave||n.data+'|'+n.loja+'|'+n.total)!==id));
+  toast('Nota apagada');
+});
+$('#arquivo-xml').addEventListener('change',async e=>{
+  const notas=notasGuardadas(),chaves=new Set(notas.map(n=>n.chave).filter(Boolean));
+  let novas=0,erros=0,repetidas=0;
+  for(const arq of e.target.files){
+    try{
+      const nota=lerXmlNota(await arq.text());
+      if(nota.chave&&chaves.has(nota.chave)){repetidas++;continue}
+      notas.push(nota);chaves.add(nota.chave);novas++;
+    }catch(err){erros++}
+  }
+  salvarNotas(notas);e.target.value='';
+  toast(novas?`✅ ${novas} nota(s) guardada(s)${repetidas?' · '+repetidas+' já estava':''}${erros?' · '+erros+' não li':''}`
+             :repetidas?'Essa nota já estava guardada':'Não consegui ler esse arquivo — é o XML da nota?');
+});
+$('#arquivo-foto').addEventListener('change',async e=>{
+  const arq=e.target.files[0];e.target.value='';if(!arq)return;
+  if(!('BarcodeDetector' in window)){
+    $('#aviso-qr').innerHTML='⚠️ Este navegador não lê QR de foto. Abre a página no Chrome do celular, ou digita a chave de 44 dígitos da nota no formulário abaixo e guarda o total na mão.';
+    toast('Este navegador não lê QR de foto');return;
+  }
+  try{
+    const detector=new BarcodeDetector({formats:['qr_code']});
+    const bitmap=await createImageBitmap(arq);
+    const codigos=await detector.detect(bitmap);
+    const conteudo=codigos.length?codigos[0].rawValue:'';
+    const m=conteudo.replace(/\D/g,'').match(/\d{44}/);
+    if(!m){toast('Não achei o QR nessa foto — tenta mais perto, sem reflexo');return}
+    const chave=m[0],notas=notasGuardadas();
+    if(notas.some(n=>n.chave===chave)){toast('Essa nota já está guardada');return}
+    $('#aviso-qr').innerHTML='📷 <b>Chave lida da foto:</b> '+chave+'<br>Agora completa loja, data e total aqui embaixo — ou envia o XML para os itens entrarem também.';
+    $('#form-nota').dataset.chave=chave;
+    document.querySelector('#notas details.adicionar').open=true;
+    $('#nota-loja').focus();
+    toast('📷 Chave da nota lida!');
+  }catch(err){toast('Não consegui ler o QR dessa foto')}
+});
+$('#form-nota').addEventListener('submit',e=>{
+  e.preventDefault();
+  const total=parseFloat($('#nota-total').value.replace(/\./g,'').replace(',','.'));
+  if(!total||total<=0){toast('Confere o total: usa vírgula, ex.: 187,40');return}
+  const notas=notasGuardadas(),chave=e.target.dataset.chave||'';
+  if(chave&&notas.some(n=>n.chave===chave)){toast('Essa nota já está guardada');return}
+  notas.push({chave,data:$('#nota-data').value,loja:$('#nota-loja').value.trim(),
+    total:Math.round(total*100)/100,itens:[],origem:chave?'foto':'manual'});
+  delete e.target.dataset.chave;e.target.reset();salvarNotas(notas);
+  toast('✅ Nota guardada');
+});
+$('#exportar-notas').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({notas:notasGuardadas()},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='meus-gastos-notas.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('#importar-notas').addEventListener('change',async e=>{
+  try{
+    const dados=JSON.parse(await e.target.files[0].text());
+    const entrada=Array.isArray(dados)?dados:dados.notas;
+    if(!Array.isArray(entrada))throw 0;
+    const notas=notasGuardadas(),chaves=new Set(notas.map(n=>n.chave).filter(Boolean));
+    let novas=0;
+    entrada.forEach(n=>{if(n&&n.data&&n.total&&!(n.chave&&chaves.has(n.chave))){
+      notas.push({chave:n.chave||'',data:n.data,loja:n.loja||'Loja',total:Number(n.total),
+        itens:Array.isArray(n.itens)?n.itens:[],origem:n.origem||'importada'});novas++}});
+    salvarNotas(notas);toast('✅ '+novas+' nota(s) importada(s)');
+  }catch(err){toast('Não consegui importar esse arquivo')}
+  e.target.value='';
+});
+
+carregar();carregarHistorico();renderNotas();
 </script>
 </body></html>
