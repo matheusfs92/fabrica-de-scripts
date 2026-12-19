@@ -657,6 +657,42 @@
    "preco": 9.49,
    "produto": "Amaciante Downy 1L",
    "validade": "29/11/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "preco": 5.99,
+   "produto": "Galinha caipira congelada (kg)",
+   "validade": "14/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "preco": 15.99,
+   "produto": "Filé de peito de frango congelado (kg)",
+   "validade": "14/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "preco": 36.99,
+   "produto": "Coração de frango congelado (kg)",
+   "validade": "14/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "mercado": "Diehl Atacadista — Santos Dumont",
+   "preco": 28.99,
+   "produto": "Carne moída (kg)",
+   "validade": "14/12/2026"
   }
  ]
 }
