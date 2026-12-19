@@ -1143,6 +1143,10 @@ def main():
     verificar_lojas()
     arquivar_lojas()
     arquivar_arquivos(saida)
+    try:
+        import gerar_api; gerar_api.gerar()
+    except Exception as e:
+        print("aviso: API pública não gerada:", e)
     print(f"encartes: {len(saida['encartes'])} | produtos com preço: {len(saida['produtos'])}")
     for a in saida["avisos"]:
         print("aviso:", a)
