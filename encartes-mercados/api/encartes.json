@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T16:13:44.332504+00:00",
+ "atualizado_em": "2026-12-19T16:30:09.644383+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -8,9 +8,9 @@
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
  ],
- "total_encartes": 27,
- "total_copias_salvas": 27,
- "total_arquivos_salvos": 74,
+ "total_encartes": 30,
+ "total_copias_salvas": 30,
+ "total_arquivos_salvos": 71,
  "encartes": [
   {
    "tipo": "mercado",
@@ -53,7 +53,7 @@
    "fim": "20/12/2026",
    "vigente": true,
    "link_fonte": "https://www.instagram.com/p/DhDKnZ5Fexc/",
-   "capa_fonte": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwFjkukN&_nc_oc=Adpco1V8roO7OjLFClygymJYZpGcH3XMhUvecd_PeGwVlafFcukTiiSnjhGZZZ0bsCY&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=BlcqaaPwozr_tyD3PZ6o7A&_nc_ss=7b30f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQU0I3VIHXuwhnj_HYh-BDNfE8j2MbIzwAFUUlgaOsUMbQ&oe=6B2C8C00",
+   "capa_fonte": "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGUp4Fw&_nc_oc=AdqSaJDMc1jkkZYkf_O8CkCgqITWq3F4609yw8G6LP0VBnsuzOFkcI2wjdPicOoRViTqUypKvNcoLDrMWWGZYvhg&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=_B12zK8DXcXgUYgTdGoPcw&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQViIZsWeyf4t8MUaUIPtgjTOIgqUDfuVauxzUALkPGboQ&oe=6B2C8C00",
    "fonte": "https://www.instagram.com/p/DhDKnZ5Fexc/"
   },
   {
@@ -86,8 +86,30 @@
    "fim": "",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
-   "capa_fonte": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=r-zMI5_5MScQ7kNvwFpqDZ-&_nc_oc=Adpnb2XbDtejVIM2k0DmtB2OUHOfyvCmXRPMShKKlmqrBFUdvlwvfd9J-gakE7icYpM&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=xWW7EKBO_MbbTuRe8cE91g&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQW3zVV_F4OKJQ-nTBU2X-al0o2gqcNs9J-uw8RpPCfYJA&oe=6B2C865F",
+   "capa_fonte": "https://scontent-ord5-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=r-zMI5_5MScQ7kNvwEqlMsb&_nc_oc=AdrcH_iiPoOTMkWZf8uYhJ8VHvdvrImptZeEuU-yb5y2siW30aNinhAQ8gzVSwJ1N6m8fasETxORIxP0CGgrrgpI&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=KgLwgP4rYSkwTZrB0nTPsw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUM1fEDIqWjewAHYcD17NiCWsgEXjDXdlMyMlBsg9i6sg&oe=6B2C865F",
    "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/"
+  },
+  {
+   "tipo": "mercado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Terça e Quarta do Hortifruti 01–02/12/2026",
+   "inicio": "01/12/2026",
+   "fim": "02/12/2026",
+   "vigente": false,
+   "link_fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
+   "capa_fonte": "https://scontent-mia5-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwHUmaAX&_nc_oc=Adp8OcxD0sen_zWjmNTB79jnX6VCKi2QAIW4GH9x8TRZ9aiACy3PAYWa_OgGw3b9EhGgBvpOfeXAY1oGiSdL4fWO&_nc_zt=14&_nc_ht=scontent-mia5-1.xx&_nc_gid=4GNc_7RdKw-s3SR_Gsx2bQ&_nc_ss=7b30f&oh=00_AQXFRp_m2gUTJ_ffQ4FW_M0KE3a4TPPL-v7M9KS0lYRlBA&oe=6B2C8932",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql"
+  },
+  {
+   "tipo": "mercado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 07/12/2026",
+   "inicio": "07/12/2026",
+   "fim": "07/12/2026",
+   "vigente": false,
+   "link_fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
+   "capa_fonte": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=xv-1akTIt80Q7kNvwEEcymT&_nc_oc=AdqRuzjGDaimhzecjG2EBSfQN1EoFeDaUU4_Nor-sxHwWGqadn1usvbCZMBfsiaYUVhkr4VzB7bq6jPHqjKJAUjA&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=orYiHfoLTNrlF25TKwa6aQ&_nc_ss=7b30f&oh=00_AQWGxIsdwijXObjciC03yYJZpeMKAbWXUEVh-ktRX6da_w&oe=6B2C7F1E",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql"
   },
   {
    "tipo": "mercado",
@@ -97,7 +119,7 @@
    "fim": "08/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "capa_fonte": "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwEKuQaw&_nc_oc=AdrmkOkZaZM9P87X2zHQwrEkJ83yCw0iaCXe-ihDgRuRQDOAH-kdhtCRwhNTv7Lr7n8&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=HghiWzzSwkSbH63uZQC27A&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWK_9QIW_1O4og3stnoDFIXOiIQmS2UBbRXNh1EKIR_VA&oe=6B2C8052",
+   "capa_fonte": "https://scontent-iad3-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwFYFUbr&_nc_oc=AdpGQqCRwUMUtyj-9J4atKxvzNiPKne7A1Wu_NS6PmRpqHu2y3QylyuuY-g74njDCOIHFfVaq9n00Y1MWOw07HDW&_nc_zt=14&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=MpcnlpfJzraMojS_umAEYg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQW74I-60K_CrbiTpl6266MsJBWEVU_Xjz8I4jYNyOcatw&oe=6B2C8052",
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/"
   },
   {
@@ -108,7 +130,7 @@
    "fim": "10/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "capa_fonte": "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHPn-67&_nc_oc=AdqLYbZRRASn4HmxlqxeAu43ErlF-sMYW68j6wzt8D_VuqHd2hf0dofYdmnS_l9jUWg&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=ywuhVm8wYYZbi5H5IW8C1g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQX3iZlfcPAcHeUNbGSsmo1XsQz3l-mnODyrPWYjgdBPxw&oe=6B2C97B3",
+   "capa_fonte": "https://scontent-sjc6-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwGJW99r&_nc_oc=Adqb_a75tIn8ivob6XZAUym06pqVgHc3zfSCiJD2lcc0U6hx1-yITzb45Ovk7JRrDg70YSvpX9wLFZi1gUvDUrUb&_nc_zt=14&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=WcHiqn0U0sS0Tqr8-9LNFA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQXqNWPF1TkjxSX4Zz12ppEwgR1cvikS1xdwxgDpptMnbw&oe=6B2C97B3",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/"
   },
   {
@@ -119,7 +141,7 @@
    "fim": "11/12/2026",
    "vigente": false,
    "link_fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "capa_fonte": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwEf221D&_nc_oc=AdqWhPsCpe3aXh6lMDx4QKDzLBiGyiiVl_5r5_r7pUyCtaOP3qlm-7HsBuHBh8nXl4Q&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=yRl2AW-ZZzZ-Xuf5cjeKCw&_nc_ss=7b30f&oh=00_AQWLtE4HWmotWxIg1qeXf6o7khWJRTROavtHcgHDlSg7Mg&oe=6B2C66A2",
+   "capa_fonte": "https://scontent-atl3-2.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwEnkTXh&_nc_oc=Adrr9YSNsTumtBTLTIE25oIwg7Y4vaYjbm9W65Mpyjt1SRuusoNqJY8XLTi2ELB7TzMUu6iki1AJV5Kvbwu5LJFv&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=DsGzThrdWruAnGRtUohpFA&_nc_ss=7b30f&oh=00_AQUWxv9n1OCxXdMdl4TkSdwmd0JU05WQcxKpT1WAKsjL6g&oe=6B2C9EE2",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl"
   },
   {
@@ -135,13 +157,24 @@
   },
   {
    "tipo": "mercado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 14/12/2026",
+   "inicio": "14/12/2026",
+   "fim": "14/12/2026",
+   "vigente": false,
+   "link_fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "capa_fonte": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwGm3T8N&_nc_oc=AdpvpY5TbuFX0UKvK6Rw7Kv5y73rI7TuhqbU1QqHlPVK8lEGBf2hbFGoYUGIklYxsOQSw9AEXskx8_JbFKjsupw0&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=I3W9NaAFOIxtf4eBe7ylOw&_nc_ss=7b30f&oh=00_AQVrAzLPVKE6zT9mXV9GPrD2coAgYEZcakRc2aWrBhHUCQ&oe=6B2C990E",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l"
+  },
+  {
+   "tipo": "mercado",
    "local": "Mercado Vandeco — Scharlau",
    "titulo": "Oferta terça-feira 15/12/2026",
    "inicio": "15/12/2026",
    "fim": "15/12/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "capa_fonte": "https://scontent-dfw5-1.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwHe8BRL&_nc_oc=Adrh1sZBdydsHFbOneNZFvLmo0mmNASU6xRF6aB4AriqO2eABcue0yzC6ekTwK9Fi30&_nc_zt=14&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=Nhe6lT84wT2fnPvdimKe-g&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVv0wqo8C_CS5KsuoIqS5K8RfloPsOY8NLLmyHlU0jfRA&oe=6B2C6A45",
+   "capa_fonte": "https://scontent-mia5-2.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwFaeSDv&_nc_oc=AdoZ2RIvC1D33Fq3Cff8foEkd-k0wPKoC-zzdAD4-NUe55yP8A3zdknNoAfnB0W9nUM8Dcmsvp-w08_PWF9agHOD&_nc_zt=14&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=0MmoEkJkl1VmvUwvz9bsqg&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV4g1LBO67sb7Fi4RgbtLF7UpNGa_Se1g9s8wBQxw6ObQ&oe=6B2C6A45",
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/"
   },
   {
@@ -174,7 +207,7 @@
    "fim": "16/12/2026",
    "vigente": false,
    "link_fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "capa_fonte": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwGz_U6W&_nc_oc=AdqBSA9QSIYVaos1eZfv7ZMLyp69HssqO_d4PZu2qI-3i7XReBXNNb8LUUI6cH-FFaw&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=y33i125mMEI5jr4Y7Sj3Wg&_nc_ss=7b30f&oh=00_AQXtjv7_uaVpnPusB6y2XfxzTzsmulycv7lKixLvAqvqxQ&oe=6B2C9919",
+   "capa_fonte": "https://scontent-dfw5-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwHiU56q&_nc_oc=AdrAJhMZ7hcAmLnjfYfsTSGUMRp0fdzzE0vhe5XhHpkhyzPcUhIVAsQH95q2Tp49XNsWr_KXOneMepxNvL6yDHWg&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=sng7i6pASlFEieUpu-94Sg&_nc_ss=7b30f&oh=00_AQWw0gDDHurcVBriaQ4r-IdtjfQehZcT7oLMpjGNaseHpQ&oe=6B2C9919",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl"
   },
   {
@@ -196,7 +229,7 @@
    "fim": "27/11/2026",
    "vigente": false,
    "link_fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "capa_fonte": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=3mIhlTPjYLkQ7kNvwGgjYsT&_nc_oc=AdpsKJSr3JHE-TZ9tbbaTefcBsJ3mE6Q7zH4VMlb1Kggsh7nkxVywEG35OgDExkXZ_M&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=-ROyJpibMBDedBfNOiBAag&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQV7qx7HIsBDkPISnLrpg424op1aoxaWh99KM1ekNjf_iQ&oe=6B2C721F",
+   "capa_fonte": "https://scontent-dfw5-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=3mIhlTPjYLkQ7kNvwEEzhUC&_nc_oc=Adolbj0vmPhfW014WLTxgIlx2Fvs8KFnlDvH2vve-8xrHv6Pblb7kCzBLg4yM_N-g71JiXUlMlCTekN4Et4yTJXa&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=Bhp3Y9HYjzLILaRxwLXSoA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQU7aWpv7B85SyZX2faKZB9ZI7MZb0sBHU2_CoMeflHp6w&oe=6B2C721F",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/"
   },
   {
@@ -207,7 +240,7 @@
    "fim": "29/11/2026",
    "vigente": false,
    "link_fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "capa_fonte": "https://scontent-dfw5-1.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=5yLaBp5DlQsQ7kNvwHi6hkj&_nc_oc=AdpM8bfoBeHnnrGysUSBnCnACB-aURK0ELB3CyNmZWz54SM8W97hit4SQkDU9TW_sOE&_nc_zt=23&_nc_ht=scontent-dfw5-1.xx&_nc_gid=nxT19_IWqjqzZnqtu5-QJA&_nc_ss=7b30f&oh=00_AQV9OyhPqQAx85C8NKZzp0t5jvDuit2JtUADuuqk6hLenQ&oe=6B2C6554",
+   "capa_fonte": "https://scontent-den2-1.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=5yLaBp5DlQsQ7kNvwGeV0jH&_nc_oc=AdroycFZUvQXeAEcC44kRnDkKQ77D27JDAr7TstS1i78_iT0Vf6xCicNKcAxoeMTvYVcGejqCmxgAdcdehNGRoBR&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=PeY8v-sUYl45xLTvHw0_5g&_nc_ss=7b30f&oh=00_AQVgql2j0uqnjubjJ1EkrW7LVdFWl74SSxzw78N7b2Tmog&oe=6B2C9D94",
    "fonte": "https://www.facebook.com/reel/1991012211871677/"
   },
   {
@@ -474,45 +507,8 @@
    "validade": "conferir no site",
    "vigente": true,
    "fonte": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml",
-   "status": "salvo neste site",
-   "arquivos_salvos": [
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-01-2099ca91.jpg",
-     "tipo": "jpg",
-     "bytes": 47146,
-     "sha256": "2099ca917766b2ceb9d7b7a64d859c7f75bd1efbd69e3e32596d16c9d6cc2a4a"
-    },
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-02-66e0c7a5.webp",
-     "tipo": "webp",
-     "bytes": 19980,
-     "sha256": "66e0c7a5802159f1c4a9805f3ba382b656aa447c68c6960f419263ad218256c3"
-    },
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-03-55bf64d7.webp",
-     "tipo": "webp",
-     "bytes": 31570,
-     "sha256": "55bf64d74d8416bd04950d3d15f4031a1c71929f46b9a1db3f00fd989b85d6b8"
-    },
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-04-4d212a1b.webp",
-     "tipo": "webp",
-     "bytes": 14486,
-     "sha256": "4d212a1b4607ee15bafe4f69436e695e783695ac1f478b1689905be0e6a4ff07"
-    },
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-05-e512679c.webp",
-     "tipo": "webp",
-     "bytes": 28950,
-     "sha256": "e512679c5c6af801771d420662aeee2b9806290fbd1c61e0aaeb5d96b92f82f7"
-    },
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-06-b68596b6.webp",
-     "tipo": "webp",
-     "bytes": 48610,
-     "sha256": "b68596b66e0c793024503a0e7d5971d43290339a78a89eaa5317c85a67728fd2"
-    }
-   ]
+   "status": "não deu para baixar — só o link da fonte",
+   "arquivos_salvos": []
   },
   {
    "id": "tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo",
@@ -793,6 +789,60 @@
      "tipo": "jpg",
      "bytes": 660932,
      "sha256": "b31be42b06d4f9a307b49cc12a96ecfc1d7b39398884f13033758be920b900c7"
+    }
+   ]
+  },
+  {
+   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-07-12-2026",
+   "tipo": "mercado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 07/12/2026",
+   "validade": "07/12/2026 a 07/12/2026",
+   "vigente": false,
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-07-12-2026/capa-3c38092c.jpg",
+     "tipo": "jpg",
+     "bytes": 268296,
+     "sha256": "3c38092c246bb063d3ce61b5de83e9d44f6ddc36e755ef2051ff3071d2571646"
+    }
+   ]
+  },
+  {
+   "id": "diehl-atacadista-santos-dumont-segunda-do-frango-14-12-2026",
+   "tipo": "mercado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Segunda do Frango 14/12/2026",
+   "validade": "14/12/2026 a 14/12/2026",
+   "vigente": false,
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-14-12-2026/capa-013f4b84.jpg",
+     "tipo": "jpg",
+     "bytes": 265360,
+     "sha256": "013f4b8460ee977ef697257aec32ba706c20c743207a2669e4e1a34788430846"
+    }
+   ]
+  },
+  {
+   "id": "diehl-atacadista-santos-dumont-terca-e-quarta-do-hortifruti",
+   "tipo": "mercado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "titulo": "Terça e Quarta do Hortifruti 01–02/12/2026",
+   "validade": "01/12/2026 a 02/12/2026",
+   "vigente": false,
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
+   "status": "salvo neste site",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-hortifruti/capa-d52359de.jpg",
+     "tipo": "jpg",
+     "bytes": 221204,
+     "sha256": "d52359deaaa8e3a2120ef313d0104e43bdb462285aae0349f8c979881bbfabb8"
     }
    ]
   },
