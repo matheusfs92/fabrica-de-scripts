@@ -98,6 +98,31 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 .automatico input,.automatico select,.automatico textarea{background:#fff;color:#17202b;border-color:#94a3b8}
 .automatico input::placeholder,.automatico textarea::placeholder{color:#64748b;opacity:1}
 @media(max-width:560px){.automatico .interacoes label,.automatico .autoResumo span{width:100%;justify-content:flex-start;font-size:1rem;padding:11px 13px}.automatico .autoAcoes .btn{width:100%;text-align:center}}
+/* Celular de verdade (19/12): nada corta dos lados, prévia cabe na tela */
+html,body{overflow-x:clip;max-width:100%}
+#previaWrap{overflow-x:hidden}
+#previa{max-width:100%}
+#previa.celular{width:min(390px,100%);height:min(700px,78dvh)}
+#visualPalco{grid-template-columns:minmax(0,1fr)}
+#visualFrame{min-width:0;max-width:100%}
+#visualFrame.celular{width:min(390px,100%)}
+#visualFrame.tablet{width:min(768px,100%)}
+#tela{max-width:100%}
+.ajustarCelular{display:none;width:100%;margin-bottom:8px}
+@media(max-width:720px){
+ .layout{padding:6px;gap:8px}.painel{padding:12px}
+ #palcoWrap{overflow-x:hidden;padding:8px;min-height:0}
+ #previa{height:72dvh}
+ #previa.celular{border-width:6px;border-radius:24px}
+ #visualizarControle{padding:6px;gap:6px}
+ #visualPalco{padding:6px}
+ #visualFrame{min-height:0;height:100%}
+ #visualFrame.celular{border-width:6px;border-radius:24px}
+ .visualTopo{gap:6px}.visualTopo .btn{flex:1 1 30%;padding:9px 6px;font-size:.92rem}
+ .abas .btn{flex:1 1 30%}
+ .ajustarCelular{display:block}
+ .duas,.tres{grid-template-columns:1fr 1fr}
+}
 </style><link rel="stylesheet" href="fabrica-visual.css?v=202612161455">
 </head><body>
 <header class="barra">
@@ -217,6 +242,7 @@ input[type=color]{height:42px;padding:4px}input[type=range]{padding:0}
 </aside>
 
 <main>
+  <button class="btn ativo ajustarCelular" onclick="ajustarZoomCelular(true)">📱 Ajustar o editor à largura do celular</button>
   <div id="palcoWrap"><div id="tela"><div id="mundo"><img id="referencia" alt="Desenho de referência"><div id="gradeFundo"></div><div class="guia" id="guiaV"></div><div class="guia" id="guiaH"></div><canvas id="desenho" style="position:absolute;inset:0;display:none;touch-action:none;z-index:998"></canvas></div></div></div>
   <section class="painel" style="margin-top:12px"><h2>Prévia ao vivo</h2>
     <div class="abas"><button class="btn ativo" onclick="abrirVisualizacao()">👀 Visualizar / assumir controle</button><button class="btn ativo" id="prevComp" onclick="previaModo('comp')">🖥️ Computador</button>
@@ -344,10 +370,10 @@ function conteudo(b){const t=esc(b.texto).replace(/\n/g,"<br>");
    return /produto|cardapio|servico|oferta|trabalho/.test(m)?"#ofertas":/contato|pedido|fale/.test(m)?"#contato":/foto|galeria/.test(m)?"#galeria":/duvida|pergunta/.test(m)?"#duvidas":/sobre|historia/.test(m)?"#sobre":"#inicio"};
   return`<nav aria-label="Menu do site" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;height:100%">${itens.map(x=>`<a class="menu-link" href="${destino(x)}" style="color:inherit;text-decoration:none;font-weight:750;padding:8px 12px;border-radius:999px">${esc(x)}</a>`).join("")}</nav>`}
  if(b.tipo==="faq"){const linhas=String(b.texto||"").split("\n").filter(Boolean);const titulo=linhas[0]||"Dúvidas frequentes";
-  return`<div style="display:grid;gap:10px"><h2>${esc(titulo)}</h2>${linhas.slice(1).map(l=>{const [q,...r]=l.split("|");return`<details style="background:rgba(255,255,255,.72);border:1px solid rgba(15,23,42,.12);border-radius:14px;padding:14px 16px"><summary style="cursor:pointer;font-weight:800">${esc(q||"Pergunta")}</summary><p style="margin:10px 0 0">${esc(r.join("|")||"Fale com a gente para saber mais.")}</p></details>`}).join("")}</div>`}
+  return`<div style="display:grid;gap:10px"><h2>${esc(titulo)}</h2>${linhas.slice(1).map(l=>{const [q,...r]=l.split("|");return`<details style="background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.4);color:inherit;border-radius:14px;padding:14px 16px"><summary style="cursor:pointer;font-weight:800">${esc(q||"Pergunta")}</summary><p style="margin:10px 0 0">${esc(r.join("|")||"Fale com a gente para saber mais.")}</p></details>`}).join("")}</div>`}
  if(b.tipo==="depoimento"){const linhas=String(b.texto||"").split("\n");return`<figure style="margin:0;display:grid;gap:10px;align-content:center;height:100%"><div aria-hidden="true" style="font-size:1.25em;letter-spacing:2px">★★★★★</div><blockquote style="margin:0;font-size:1.15em;line-height:1.55">${esc(linhas[0]||"")}</blockquote><figcaption style="opacity:.78;font-weight:700">${esc(linhas.slice(1).join(" "))}</figcaption></figure>`}
- if(b.tipo==="imagem")return b.link?`<img src="${esc(b.link)}" alt="${esc(b.texto)}" style="object-fit:${b.ajuste}" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#cfe3a8,#7dd3fc);font-size:2.2rem">🖼️</div>`;
- if(b.tipo==="video"){const u=videoURL(b.link);if(!u)return`<div style="height:100%;display:grid;place-items:center;background:#111827;color:#fff;font-size:2rem">▶️ Vídeo</div>`;
+ if(b.tipo==="imagem")return b.link?`<img src="${esc(b.link)}" alt="${esc(b.texto)}" style="object-fit:${b.ajuste}" loading="lazy">`:`<div style="height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#cfe3a8,#7dd3fc);color:#164e2e;font-size:2.2rem;min-height:180px">🖼️</div>`;
+ if(b.tipo==="video"){const u=videoURL(b.link);if(!u)return`<div style="height:100%;display:grid;place-items:center;background:#111827;color:#fff;font-size:2rem;min-height:200px">▶️ Vídeo</div>`;
   return/\.mp4($|\?)/i.test(u)?`<video src="${esc(u)}" controls preload="metadata"></video>`:`<iframe src="${esc(u)}" allowfullscreen loading="lazy" title="Vídeo"></iframe>`}
  if(b.tipo==="mapa"){const q=b.link||b.texto;const src=/google\.[^/]+\/maps\/embed/.test(q)?q:"https://www.google.com/maps?q="+encodeURIComponent(q)+"&output=embed";
   return`<iframe src="${esc(src)}" loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
@@ -362,7 +388,7 @@ function conteudo(b){const t=esc(b.texto).replace(/\n/g,"<br>");
  if(b.tipo==="produto"){const linhas=b.texto.split("\n");return`<div style="display:grid;gap:7px;height:100%"><strong style="font-size:1.15em">${esc(linhas[0]||"Produto")}</strong><span style="font-size:1.35em;font-weight:800">${esc(linhas[1]||"")}</span><span>${esc(linhas.slice(2).join(" "))}</span>${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener" style="margin-top:auto;text-align:center;padding:11px;border-radius:999px;background:#22c55e;color:#fff;text-decoration:none;font-weight:800">Pedir agora</a>`:""}</div>`}
  if(b.tipo==="galeria"){const urls=String(b.link||"").split(/[\n,]/).map(u=>u.trim()).filter(Boolean);
   return urls.length?`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;height:100%">${urls.map(u=>`<img src="${esc(u)}" alt="${esc(b.texto)}" style="object-fit:${b.ajuste};border-radius:10px" loading="lazy">`).join("")}</div>`
-  :`<div style="height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#ddd6fe,#fbcfe8);font-size:1.4rem">🖼️🖼️🖼️<br><small style="font-size:.85rem">Galeria de fotos</small></div>`}
+  :`<div style="height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#ddd6fe,#fbcfe8);color:#3b0764;font-size:1.4rem;min-height:180px;text-align:center">🖼️🖼️🖼️<br><small style="font-size:.85rem">Galeria de fotos</small></div>`}
  if(b.tipo==="contagem"){const alvo=b.link||"2027-01-01T00:00";const id="cont"+b.id;
   return`<div style="display:grid;place-items:center;height:100%"><div>${t}</div><strong id="${id}" style="font-size:1.7em">--</strong></div><script>(function(){var alvo=new Date(${JSON.stringify(alvo)});function tick(){var el=document.getElementById("${id}");if(!el)return;var d=alvo-new Date();if(d<=0){el.textContent="Chegou! 🎉";return}var dias=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;el.textContent=dias+"d "+h+"h "+m+"m "+s+"s"}tick();setInterval(tick,1000)})();<\/script>`}
  if(b.tipo==="numero"||b.tipo==="grafico"){const [url,campo]=String(b.link||"dados.json|total").split("|");const id="dado"+b.id;
@@ -426,6 +452,12 @@ function duplicar(){const b=escolhido();if(!b)return;const c={...b,id:idSeq++,x:
 function limpar(){blocos=[];sel=null;registrar();render()}
 function mudarZoom(d){zoom=Math.min(1.6,Math.max(.25,Math.round((zoom+d)*100)/100));render()}
 function zoomAjustar(){zoom=Math.min(1,($("palcoWrap").clientWidth-30)/LARGURA);render()}
+function ajustarZoomCelular(rolar){if(innerWidth>720){zoomAjustar();return}
+ zoom=Math.max(.2,Math.min(1,($("palcoWrap").clientWidth-18)/LARGURA));render();
+ if(rolar)$("palcoWrap").scrollIntoView({behavior:"smooth",block:"start"})}
+let larguraAnterior=innerWidth;
+addEventListener("resize",()=>{if(Math.abs(innerWidth-larguraAnterior)<40)return;larguraAnterior=innerWidth;
+ if(innerWidth<=720)ajustarZoomCelular()});
 function alternarGrade(){grade=!grade;$("btnGrade").classList.toggle("ativo",grade);render()}
 function alternarEncaixe(){encaixe=!encaixe;$("btnEncaixe").classList.toggle("ativo",encaixe)}
 function previaModo(modo){const p=$("previa");p.classList.toggle("celular",modo==="celular");p.classList.toggle("tablet",modo==="tablet");
@@ -453,6 +485,9 @@ function idSecao(b,usados){let id="";const texto=(b.texto||"").toLowerCase();
  else if((b.tipo==="whatsapp"||b.tipo==="formulario"||b.tipo==="pix")&&!usados.has("contato"))id="contato";
  else if((b.tipo==="texto"||b.tipo==="subtitulo")&&/sobre|história|historia|conheça|conheca/.test(texto)&&!usados.has("sobre"))id="sobre";
  if(id)usados.add(id);return id}
+function corTextoFundo(fundo){const m=String(fundo||"#ffffff").match(/^#([0-9a-f]{6})$/i);if(!m)return"#16202a";
+ const n=parseInt(m[1],16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+ return(0.299*r+0.587*g+0.114*b)<140?"#f9fafb":"#16202a"}
 function gerarHTML(){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);const inter=interacoesSite();const usados=new Set();
  const css=blocos.map((b,i)=>`.b${b.id}{left:${(b.x/LARGURA*100).toFixed(2)}%;top:${b.y}px;width:${(b.w/LARGURA*100).toFixed(2)}%;min-height:${b.h}px;z-index:${i+1};color:${b.cor};background:${b.fundo};font-size:${b.fonte}px;font-family:${b.familia||site.fonte};font-weight:${b.peso};text-align:${b.align};padding:${b.padding}px;border-radius:${b.raio}px;border:${b.borda}px solid ${b.bordaCor};box-shadow:${sombraCSS(b.sombra)};opacity:${b.opacidade/100}}`).join("\n");
  const corpo=ordenados.map(b=>{const id=idSecao(b,usados);return`  <section${id?` id="${id}"`:""} class="bloco b${b.id}${inter.animacoes?" revelar":""}">${conteudo(b)}</section>`}).join("\n");
@@ -472,7 +507,9 @@ function gerarHTML(){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);c
   if(topo)topo.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});
   var revelar=document.querySelectorAll(".revelar");
   if("IntersectionObserver" in window){var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("visivel");obs.unobserve(e.target)}})},{threshold:.08});
-   revelar.forEach(function(el){obs.observe(el)})}else revelar.forEach(function(el){el.classList.add("visivel")});
+   revelar.forEach(function(el){obs.observe(el)});
+   setTimeout(function(){revelar.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight+80)el.classList.add("visivel")})},700);
+  }else revelar.forEach(function(el){el.classList.add("visivel")});
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(ev){var alvo=document.querySelector(a.getAttribute("href"));
    if(alvo){ev.preventDefault();alvo.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"))}})});
   var caixa=document.getElementById("fotoAmpliada");
@@ -495,12 +532,12 @@ function gerarHTML(){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);c
 ${faviconHTML()}
 <noscript><style>.revelar{opacity:1!important;transform:none!important}</style></noscript>
 <style>
-*{box-sizing:border-box}body{margin:0;background:${site.fundo};color:#16202a;font-family:${site.fonte};line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}body{margin:0;background:${site.fundo};color:${corTextoFundo(site.fundo)};overflow-x:clip;max-width:100%;font-family:${site.fonte};line-height:1.6;-webkit-font-smoothing:antialiased}
 main{position:relative;max-width:${LARGURA}px;margin:0 auto;height:${alturaTotal()}px}
-.bloco{position:absolute;overflow:hidden;word-break:break-word}.bloco h1{margin:0;font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;letter-spacing:-.02em}.bloco h2{margin:0;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.25}.bloco ul{margin:.2em 0;padding-left:1.2em}.bloco li{margin:.35em 0}
+.bloco{position:absolute;overflow:hidden;overflow-wrap:anywhere}.bloco h1{margin:0;font-size:clamp(1.8rem,6vw,3rem);overflow-wrap:anywhere;line-height:1.12;letter-spacing:-.02em}.bloco h2{margin:0;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.25}.bloco ul{margin:.2em 0;padding-left:1.2em}.bloco li{margin:.35em 0}
 .bloco img,.bloco iframe,.bloco video{width:100%;height:100%;border:0;display:block;object-fit:cover}
 .bloco a{transition:filter .15s,transform .15s}.bloco a:hover{filter:brightness(1.07)}.bloco a:active{transform:scale(.98)}
-footer{max-width:${LARGURA}px;margin:0 auto;padding:28px 20px 40px;border-top:1px solid rgba(15,23,42,.12);opacity:.85;font-size:.95rem}footer strong{font-size:1.05rem}
+footer{max-width:${LARGURA}px;margin:0 auto;padding:28px 20px 40px;border-top:1px solid rgba(127,127,127,.35);opacity:.85;font-size:.95rem}footer strong{font-size:1.05rem}
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:18px}.menu-link:hover{background:rgba(255,255,255,.16)}
 .revelar{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}.revelar.visivel{opacity:1;transform:none}
 #barraLeitura{position:fixed;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#22c55e,#38bdf8);transform-origin:0 50%;transform:scaleX(0);z-index:9998}
@@ -511,7 +548,18 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:18px}.menu-link:hover{
 #fotoAmpliada img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}#fotoAmpliada button{position:absolute;right:18px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#111;font-size:30px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.revelar{opacity:1;transform:none;transition:none}}
 ${css}
-@media(max-width:700px){main{height:auto;padding:14px;display:grid;gap:14px}.bloco{position:static;width:auto!important;min-height:0!important}}
+@media(max-width:700px){
+ main{height:auto;width:100%;max-width:100%;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .bloco{position:static;width:100%!important;max-width:100%;min-height:0!important;padding:16px!important}
+ .bloco h1{font-size:clamp(1.7rem,8.5vw,2.4rem)}
+ .bloco h2{font-size:clamp(1.15rem,5.5vw,1.45rem)}
+ .menu-link{padding:8px 10px!important;font-size:.95rem}
+ .bloco iframe,.bloco video{height:260px;min-height:220px}
+ .bloco img{max-width:100%}
+ #voltarTopo{right:12px;bottom:86px}
+ #whatsFlutuante{right:12px;bottom:14px;width:56px;height:56px}
+ footer{padding:22px 16px 96px}
+}
 </style>
 </head>
 <body>
@@ -802,7 +850,7 @@ function criarAutomatico(){
  registrarHistorico("automatico","Site criado sozinho: "+tipo+" · "+cidade);
  $("msgAutomatico").textContent="✅ Pronto! Criei “"+nome+"” com "+blocos.length+" blocos, interações automáticas e qualidade "+qualidadeSite()+"/100. Veja a prévia abaixo; nada foi publicado.";
  $("autoResumo").innerHTML=`<span>✅ <b>${esc(nome)}</b> criado</span><span>🧩 ${blocos.length} blocos</span><span>⭐ Qualidade ${qualidadeSite()}/100</span><span>🕘 Guardado no histórico</span>`;
- previaModo(innerWidth<720?"celular":"comp");
+ ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");
  document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"})}
 function ideiaAutomatica(){
  const ideias=[
@@ -827,6 +875,7 @@ function melhorarSozinho(){
  site.interacoes={animacoes:true,menu:true,topo:true,whats:true,galeria:true,progresso:true};feitos.push("interações automáticas");
  sincronizarSite();registrar();render();registrarHistorico("melhorado","Melhorado sozinho: "+feitos.join(", "));
  $("msgAutomatico").textContent="🪄 Melhorei sozinho: "+feitos.join(", ")+". Qualidade agora: "+qualidadeSite()+"/100.";
+ ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");
  document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"})}
 
 function abrirVisualizacao(){const caixa=$("visualizarControle");$("visualFrame").srcdoc=gerarHTML();
@@ -835,7 +884,7 @@ function abrirVisualizacao(){const caixa=$("visualizarControle");$("visualFrame"
 function fecharVisualizacao(){$("visualizarControle").hidden=true;document.body.style.overflow=""}
 function modoVisualizacao(modo){const f=$("visualFrame");f.classList.toggle("celular",modo==="celular");f.classList.toggle("tablet",modo==="tablet");
  $("visCelular").classList.toggle("ativo",modo==="celular");$("visTablet").classList.toggle("ativo",modo==="tablet");$("visComp").classList.toggle("ativo",modo==="comp")}
-function assumirControle(){fecharVisualizacao();mostrarAba("blocos");
+function assumirControle(){fecharVisualizacao();mostrarAba("blocos");ajustarZoomCelular();
  document.querySelector("#palcoWrap").scrollIntoView({behavior:"smooth",block:"center"});
  $("msg").textContent="Controle seu: arraste os blocos, toque num bloco para editar ou use Modelos/Tema."}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("visualizarControle").hidden)fecharVisualizacao()});
@@ -852,6 +901,6 @@ TEMAS.forEach(t=>{const b=document.createElement("button");b.className="tema";
 ligarEditor();sincronizarSite();
 try{const r=localStorage.getItem("criador-sites:rascunho");if(r&&JSON.parse(r).blocos?.length)aplicarProjeto(JSON.parse(r));else modelo("simples")}
 catch(e){modelo("simples")}
-historico=[];futuro=[];registrar();zoomAjustar();migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();
+historico=[];futuro=[];registrar();ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");migrarHistoricoSalvos();criadorPronto=true;renderHistorico();sincronizarInteracoes();
 window.__criador={gerarHTML,modelo,aplicarTema,projeto,aplicarProjeto,qualidadeSite,conversar,previaModo,criarAutomatico,melhorarSozinho,abrirVisualizacao,fecharVisualizacao,assumirControle,lerHistorico,registrarHistorico,get blocos(){return blocos},get site(){return site}};
 </script><script>window.RESULTADO_PRONTO={tipo:"site"};</script><script src="resultado-pronto.js?v=202612161535"></script></body></html>
