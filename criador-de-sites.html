@@ -165,8 +165,8 @@ html,body{overflow-x:clip;max-width:100%}
 <section class="automatico" aria-labelledby="tituloAutomatico"><div class="painel">
 <h2 id="tituloAutomatico">✨ Criar site sozinho — automático e profissional</h2>
 <button class="btn primario" style="display:block;width:100%;padding:18px 12px;font-size:1.25rem;font-weight:800;background:#22c55e;border-color:#22c55e;color:#052e16;margin:10px 0" onclick="verMontandoAgora()">▶️ TOCA AQUI: ver o site se montando agora</button>
-<p>Preencha o básico e toque no botão verde. Ele escolhe tema, textos, seções, contato, perguntas frequentes, SEO e interações. Nada é publicado sem você mandar.</p>
-<div class="passosAuto"><span><b>1 · Descreva</b><br>Tipo, nome e o que você faz.</span><span><b>2 · Ele monta sozinho</b><br>Visual, textos e interações prontos.</span><span><b>3 · Você assume o controle</b><br>Visualize, ajuste, baixe ou publique.</span></div>
+<p>Preencha o básico e toque no botão verde. Ele monta <b>do jeito que a Muse montou os teus sites</b> (Encartes, Calculadora, ADA, Emprego): topo de aplicativo, destaque grande, indicadores clicáveis, busca que funciona, atalhos de cartão inteiro, como funciona, fonte e aviso honesto, e menu inferior no celular. Nada é publicado sem você mandar.</p>
+<div class="passosAuto"><span><b>1 · Descreva</b><br>Tipo, nome e o que você faz.</span><span><b>2 · Ele monta no padrão Muse</b><br>Topo fixo, número grande, indicadores, busca, atalhos, fonte e menu do celular.</span><span><b>3 · Você assume o controle</b><br>Veja montando, ajuste, baixe ou publique.</span></div>
 <div class="autoGrade">
 <div><label for="autoTipo">Tipo de site</label><select id="autoTipo"><option value="loja">🛍️ Loja</option><option value="restaurante">🍽️ Restaurante / delivery</option><option value="servicos">🛠️ Serviços</option><option value="portfolio">💼 Portfólio</option><option value="igreja">⛪ Igreja / comunidade</option><option value="memorial">🕊️ Memorial</option><option value="dados">📊 Notícias / dados</option><option value="simples">🏠 Página simples</option></select></div>
 <div><label for="autoNome">Nome do site ou negócio</label><input id="autoNome" placeholder="Ex.: Loja da Ana"></div>
@@ -382,7 +382,8 @@ html,body{overflow-x:clip;max-width:100%}
 <script>
 "use strict";
 const LARGURA=960;
-const TIPOS={menu:["☰ Menu","Links do topo"],titulo:["🔠 Título","Letra grande"],subtitulo:["🔡 Subtítulo","Letra média"],texto:["📝 Texto","Parágrafo"],imagem:["🖼️ Imagem","Por link"],botao:["🔘 Botão","Com link"],card:["🃏 Card","Caixa de destaque"],lista:["📋 Lista","Um item por linha"],video:["🎬 Vídeo","YouTube, Vimeo ou MP4"],mapa:["🗺️ Mapa","Cidade ou endereço"],formulario:["✉️ Formulário","Nome, e-mail, mensagem"],divisor:["➖ Divisor","Linha separadora"],whatsapp:["💬 WhatsApp","Botão de conversa"],pix:["◆ Pix","Chave para copiar"],produto:["🛒 Produto","Preço + pedido"],galeria:["🖼️ Galeria","Várias fotos"],contagem:["⏳ Contagem","Para uma data"],grafico:["📊 Gráfico","De um dados.json"],numero:["🔢 Número vivo","De um dados.json"],faq:["❓ Perguntas frequentes","Abre e fecha sozinho"],depoimento:["⭐ Depoimento","Opinião de cliente"],rodape:["🦶 Rodapé","Fim da página"]};
+const TIPOS={menu:["☰ Menu","Links do topo"],titulo:["🔠 Título","Letra grande"],subtitulo:["🔡 Subtítulo","Letra média"],texto:["📝 Texto","Parágrafo"],imagem:["🖼️ Imagem","Por link"],botao:["🔘 Botão","Com link"],card:["🃏 Card","Caixa de destaque"],lista:["📋 Lista","Um item por linha"],video:["🎬 Vídeo","YouTube, Vimeo ou MP4"],mapa:["🗺️ Mapa","Cidade ou endereço"],formulario:["✉️ Formulário","Nome, e-mail, mensagem"],divisor:["➖ Divisor","Linha separadora"],whatsapp:["💬 WhatsApp","Botão de conversa"],pix:["◆ Pix","Chave para copiar"],produto:["🛒 Produto","Preço + pedido"],galeria:["🖼️ Galeria","Várias fotos"],contagem:["⏳ Contagem","Para uma data"],grafico:["📊 Gráfico","De um dados.json"],numero:["🔢 Número vivo","De um dados.json"],faq:["❓ Perguntas frequentes","Abre e fecha sozinho"],depoimento:["⭐ Depoimento","Opinião de cliente"],rodape:["🦶 Rodapé","Fim da página"],
+topoapp:["📱 Topo de aplicativo","Nome, cidade e selo — fixo no celular"],heroapp:["🌟 Destaque grande","Título gigante, frase e botões"],indicadores:["🔢 Indicadores clicáveis","Números grandes que levam à seção"],buscaapp:["🔎 Busca grande","Procura e filtra na página"],atalhos:["🧭 Atalhos","Cartões inteiros clicáveis"],passos:["👣 Como funciona","Passo 1, 2 e 3"],confianca:["🛡️ Fonte e aviso honesto","Metodologia e limites"],abasapp:["📲 Menu inferior","Abas do celular, igual aplicativo"]};
 const FONTES=[["system-ui,-apple-system,'Segoe UI',Arial,sans-serif","Moderna do aparelho"],["Arial,Helvetica,sans-serif","Arial"],["Georgia,'Times New Roman',serif","Clássica (Georgia)"],["Verdana,Geneva,sans-serif","Verdana"],["'Trebuchet MS',Arial,sans-serif","Trebuchet"],["'Courier New',monospace","Máquina de escrever"],["Impact,'Arial Black',sans-serif","Impacto (título)"]];
 const TEMAS=[
  {nome:"Claro limpo",fundo:"#ffffff",texto:"#16202a",destaque:"#2563eb",card:"#eef4ff",menu:"#16202a"},
@@ -396,12 +397,20 @@ let blocos=[],sel=null,idSeq=1,desenhando=false,zoom=1,grade=true,encaixe=true;
 let historico=[],futuro=[],registrando=false;
 const $=id=>document.getElementById(id),tela=$("tela"),mundo=$("mundo");
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function padrao(tipo){return{menu:"Início | Sobre | Contato",titulo:"Título do meu site",subtitulo:"Um subtítulo bonito",texto:"Escreva aqui o seu texto.",imagem:"Imagem",botao:"Clique aqui",card:"Card\nTexto do card.",lista:"Item 1\nItem 2\nItem 3",video:"Vídeo",mapa:"São Leopoldo, RS",formulario:"Fale comigo",divisor:"",whatsapp:"Pedir pelo WhatsApp",pix:"Apoie com Pix",produto:"Caneca personalizada\nR$ 29,90\nCom a sua foto ou frase.",galeria:"Galeria",contagem:"Faltam",grafico:"Gráfico",numero:"Número",faq:"Dúvidas frequentes\nComo faço um pedido?|Chame no WhatsApp e conte o que você precisa.\nQuais formas de pagamento?|Pix, cartão ou dinheiro, conforme combinado.\nVocês entregam?|Entregamos na região; confirme o prazo pelo WhatsApp.",depoimento:"“Atendimento rápido, preço justo e resultado caprichado. Recomendo!”\n— Cliente satisfeita",rodape:"Feito com a Fábrica de JavaScript"}[tipo]||"Texto"}
+function padrao(tipo){return{menu:"Início | Sobre | Contato",titulo:"Título do meu site",subtitulo:"Um subtítulo bonito",texto:"Escreva aqui o seu texto.",imagem:"Imagem",botao:"Clique aqui",card:"Card\nTexto do card.",lista:"Item 1\nItem 2\nItem 3",video:"Vídeo",mapa:"São Leopoldo, RS",formulario:"Fale comigo",divisor:"",whatsapp:"Pedir pelo WhatsApp",pix:"Apoie com Pix",produto:"Caneca personalizada\nR$ 29,90\nCom a sua foto ou frase.",galeria:"Galeria",contagem:"Faltam",grafico:"Gráfico",numero:"Número",faq:"Dúvidas frequentes\nComo faço um pedido?|Chame no WhatsApp e conte o que você precisa.\nQuais formas de pagamento?|Pix, cartão ou dinheiro, conforme combinado.\nVocês entregam?|Entregamos na região; confirme o prazo pelo WhatsApp.",depoimento:"“Atendimento rápido, preço justo e resultado caprichado. Recomendo!”\n— Cliente satisfeita",rodape:"Feito com a Fábrica de JavaScript",
+topoapp:"🌐 Meu site|São Leopoldo, RS|Atualizado hoje",
+heroapp:"Bem-vindo|Meu site|Uma frase clara do que você ganha aqui.|Atendimento rápido|Preço claro|Perto de você",
+indicadores:"3|destaques de hoje|#ofertas\nWhatsApp|resposta rápida|#contato\nPix|pagamento fácil|#contato\nPerto|da sua casa|#contato",
+buscaapp:"🔎 Procurar…|Digite o que você procura",
+atalhos:"🧭 O que tu quer ver?\n🛍️|Ver destaques|O principal, direto ao ponto|#ofertas\n🔎|Procurar|Ache rápido pelo nome|#buscar\n❓|Tirar dúvida|Perguntas frequentes|#duvidas\n💬|Falar comigo|WhatsApp ou formulário|#contato",
+passos:"Como funciona\nEscolha|Veja os destaques ou procure pelo nome.\nChame|Fale no WhatsApp e tire a dúvida.\nCombine|Preço e prazo claros, sem surpresa.",
+confianca:"🛡️ Fonte e aviso honesto\nPreço, prazo e disponibilidade são confirmados no contato, antes de fechar. Se algo mudar, a gente avisa aqui — sem inventar número.",
+abasapp:"🏠 Início|#inicio\n🛍️ Destaques|#ofertas\n🔎 Buscar|#buscar\n❓ Dúvidas|#duvidas\n💬 Contato|#contato"}[tipo]||"Texto"}
 function novo(tipo,x,y,w,h,texto,extra){const b=Object.assign({id:idSeq++,tipo,x:x??40,y:y??(40+blocos.length*24),w:w??360,h:h??(tipo==="titulo"?76:tipo==="menu"||tipo==="rodape"?54:tipo==="divisor"?18:tipo==="formulario"?300:130),
- texto:texto??padrao(tipo),link:"",cor:tipo==="menu"?"#ffffff":"#16202a",fundo:tipo==="botao"?"#2563eb":tipo==="whatsapp"?"#22c55e":tipo==="pix"?"#e0f7f4":tipo==="produto"?"#ffffff":tipo==="menu"?"#16202a":tipo==="card"?"#eef4ff":"transparent",
- fonte:tipo==="titulo"?40:tipo==="subtitulo"?26:18,familia:"",peso:tipo==="titulo"||tipo==="botao"?"800":"400",
- align:tipo==="botao"||tipo==="titulo"||tipo==="subtitulo"?"center":"left",padding:tipo==="divisor"?0:14,raio:tipo==="botao"?999:14,
- borda:0,bordaCor:"#94a3b8",sombra:tipo==="card"?"leve":"nenhuma",opacidade:100,ajuste:"cover"},extra||{});
+ texto:texto??padrao(tipo),link:"", cor:["menu","topoapp","heroapp","abasapp"].includes(tipo)?"#ffffff":"#16202a",fundo:tipo==="botao"?"#2563eb":tipo==="whatsapp"?"#22c55e":tipo==="pix"?"#e0f7f4":tipo==="produto"?"#ffffff":tipo==="menu"||tipo==="topoapp"||tipo==="abasapp"?"#0b2440":tipo==="heroapp"?"linear-gradient(135deg,#0b2440,#0b5d3b)":tipo==="card"||tipo==="indicadores"||tipo==="atalhos"||tipo==="passos"?"#eef4ff":tipo==="confianca"?"#fff7e6":tipo==="buscaapp"?"#ffffff":"transparent",
+  fonte:tipo==="titulo"||tipo==="heroapp"?40:tipo==="subtitulo"?26:18,familia:"",peso:tipo==="titulo"||tipo==="botao"?"800":"400",
+ align:tipo==="botao"||tipo==="titulo"||tipo==="subtitulo"?"center":"left",padding:tipo==="divisor"?0:14, raio:tipo==="botao"?999:["heroapp","indicadores","atalhos","passos","confianca","buscaapp"].includes(tipo)?22:14,
+ borda:0,bordaCor:"#94a3b8", sombra:["card","heroapp","indicadores","atalhos","passos","confianca","buscaapp","topoapp"].includes(tipo)?"leve":"nenhuma",opacidade:100,ajuste:"cover"},extra||{});
  if(tipo==="botao"||tipo==="whatsapp")b.cor="#ffffff";blocos.push(b);sel=b.id;registrar();render();return b}
 function escolhido(){return blocos.find(b=>b.id===sel)}
 function sombraCSS(s){return s==="forte"?"0 18px 40px rgba(0,0,0,.35)":s==="leve"?"0 6px 18px rgba(0,0,0,.16)":"none"}
@@ -410,7 +419,7 @@ function videoURL(u){let m=String(u||"").match(/(?:youtube\.com\/(?:watch\?v=|sh
 function conteudo(b){const t=esc(b.texto).replace(/\n/g,"<br>");
  if(b.tipo==="menu"){const itens=String(b.texto||"").split("|").map(x=>x.trim()).filter(Boolean);
   const destino=x=>{const m=x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-   return /produto|cardapio|servico|oferta|trabalho/.test(m)?"#ofertas":/contato|pedido|fale/.test(m)?"#contato":/foto|galeria/.test(m)?"#galeria":/duvida|pergunta/.test(m)?"#duvidas":/sobre|historia/.test(m)?"#sobre":"#inicio"};
+   return /produto|cardapio|servico|oferta|trabalho|destaque/.test(m)?"#ofertas":/contato|pedido|fale/.test(m)?"#contato":/foto|galeria/.test(m)?"#galeria":/duvida|pergunta/.test(m)?"#duvidas":/busca|procur/.test(m)?"#buscar":/como funciona/.test(m)?"#como":/sobre|historia/.test(m)?"#sobre":"#inicio"};
   return`<nav aria-label="Menu do site" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;height:100%">${itens.map(x=>`<a class="menu-link" href="${destino(x)}" style="color:inherit;text-decoration:none;font-weight:750;padding:8px 12px;border-radius:999px">${esc(x)}</a>`).join("")}</nav>`}
  if(b.tipo==="faq"){const linhas=String(b.texto||"").split("\n").filter(Boolean);const titulo=linhas[0]||"Dúvidas frequentes";
   return`<div style="display:grid;gap:10px"><h2>${esc(titulo)}</h2>${linhas.slice(1).map(l=>{const [q,...r]=l.split("|");return`<details style="background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.4);color:inherit;border-radius:14px;padding:14px 16px"><summary style="cursor:pointer;font-weight:800">${esc(q||"Pergunta")}</summary><p style="margin:10px 0 0">${esc(r.join("|")||"Fale com a gente para saber mais.")}</p></details>`}).join("")}</div>`}
@@ -441,6 +450,29 @@ function conteudo(b){const t=esc(b.texto).replace(/\n/g,"<br>");
    else{var pares=Array.isArray(v)?v.map((n,i)=>[i+1,n]):Object.entries(v||{});var max=Math.max(1,...pares.map(p=>+p[1]||0));el.innerHTML=pares.map(p=>'<div title="'+p[0]+': '+p[1]+'" style="flex:1;background:#2563eb;border-radius:6px 6px 0 0;height:'+Math.max(4,(+p[1]||0)/max*100)+'%"></div>').join("")}
    document.getElementById("${id}fonte").textContent="Fonte: "+${JSON.stringify(url.trim())}}).catch(function(){var el=document.getElementById("${id}");if(el)el.textContent="Não deu para ler os dados."})})();<\/script>`}
  if(b.tipo==="divisor")return`<hr style="border:0;border-top:3px solid ${esc(b.cor)};margin:6px 0">`;
+ if(b.tipo==="topoapp"){const [nome,cidade,selo]=String(b.texto||"").split("|");
+  return`<div class="museTopo"><strong>${esc(nome||site.nome)}</strong><span>${esc(cidade||"")}</span>${selo?`<em>${esc(selo)}</em>`:""}</div>`}
+ if(b.tipo==="heroapp"){const p=String(b.texto||"").split("|");const chips=p.slice(3).filter(Boolean);
+  return`<div class="museHero"><small>${esc(p[0]||"")}</small><h1>${esc(p[1]||site.nome)}</h1><p>${esc(p[2]||"")}</p>
+  ${chips.length?`<div class="museChips">${chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
+  <div class="museCtas"><a class="museCta1" href="#ofertas">Ver destaques ↓</a><a class="museCta2" href="#como">Como funciona</a></div></div>`}
+ if(b.tipo==="indicadores"){const linhas=String(b.texto||"").split("\n").filter(Boolean);
+  return`<div class="museIndicadores">${linhas.map(l=>{const [v,r,d]=l.split("|");
+   return`<a href="${esc(d||"#inicio")}"><strong>${esc(v||"")}</strong><span>${esc(r||"")}</span><i>toca para ver →</i></a>`}).join("")}</div>`}
+ if(b.tipo==="buscaapp"){const [titulo,ph]=String(b.texto||"").split("|");const id="busca"+b.id;
+  return`<div class="museBusca"><h2>${esc(titulo||"🔎 Procurar")}</h2><div><input id="${id}" type="search" placeholder="${esc(ph||"Digite aqui")}" aria-label="Procurar neste site"><button type="button" onclick="window.__buscarSite&&window.__buscarSite('${id}')">Procurar</button></div><p id="${id}msg" aria-live="polite"></p></div>`}
+ if(b.tipo==="atalhos"){const linhas=String(b.texto||"").split("\n").filter(Boolean);
+  return`<div class="museAtalhos"><h2>${esc(linhas[0]||"🧭 O que tu quer ver?")}</h2><div>${linhas.slice(1).map(l=>{const [e,t,d,href]=l.split("|");
+   return`<a href="${esc(href||"#inicio")}"><b>${esc(e||"➡️")}</b><strong>${esc(t||"")}</strong><span>${esc(d||"")}</span><i>abrir →</i></a>`}).join("")}</div></div>`}
+ if(b.tipo==="passos"){const linhas=String(b.texto||"").split("\n").filter(Boolean);
+  return`<div class="musePassos"><h2>${esc(linhas[0]||"Como funciona")}</h2><div>${linhas.slice(1).map((l,i)=>{const [t,d]=l.split("|");
+   return`<article><b>${i+1}</b><strong>${esc(t||"")}</strong><p>${esc(d||"")}</p></article>`}).join("")}</div></div>`}
+ if(b.tipo==="confianca"){const linhas=String(b.texto||"").split("\n").filter(Boolean);
+  return`<div class="museConfianca"><h2>${esc(linhas[0]||"🛡️ Fonte e aviso honesto")}</h2>${linhas.slice(1).map(l=>`<p>${esc(l)}</p>`).join("")}</div>`}
+ if(b.tipo==="abasapp"){const linhas=String(b.texto||"").split("\n").filter(Boolean);
+  return`<nav class="museAbas" aria-label="Menu do celular">${linhas.map(l=>{const [t,href]=l.split("|");
+   const partes=String(t||"").trim().split(/\s+/);const emoji=partes[0]||"•";const rotulo=partes.slice(1).join(" ")||t;
+   return`<a href="${esc(href||"#inicio")}"><b>${esc(emoji)}</b><span>${esc(rotulo||"")}</span></a>`}).join("")}</nav>`}
  return t}
 function estiloBloco(b){return`left:${b.x}px;top:${b.y}px;width:${b.w}px;min-height:${b.h}px;color:${b.cor};background:${b.fundo};font-size:${b.fonte}px;font-family:${b.familia||site.fonte};font-weight:${b.peso};text-align:${b.align};padding:${b.padding}px;border-radius:${b.raio}px;border:${b.borda}px solid ${b.bordaCor};box-shadow:${sombraCSS(b.sombra)};opacity:${b.opacidade/100}`}
 function alturaTotal(){return Math.max(620,...blocos.map(b=>b.y+b.h+40))}
@@ -505,8 +537,12 @@ function alternarGrade(){grade=!grade;$("btnGrade").classList.toggle("ativo",gra
 function alternarEncaixe(){encaixe=!encaixe;$("btnEncaixe").classList.toggle("ativo",encaixe)}
 function previaModo(modo){const p=$("previa");p.classList.toggle("celular",modo==="celular");p.classList.toggle("tablet",modo==="tablet");
  $("prevCel").classList.toggle("ativo",modo==="celular");$("prevTab").classList.toggle("ativo",modo==="tablet");$("prevComp").classList.toggle("ativo",modo==="comp")}
-function aplicarTema(t){site.fundo=t.fundo;blocos.forEach(b=>{if(b.tipo==="menu"||b.tipo==="rodape"){b.fundo=t.menu;b.cor="#ffffff"}
- else if(b.tipo==="botao"){b.fundo=t.destaque;b.cor="#ffffff"}else if(b.tipo==="card"){b.fundo=t.card;b.cor=t.texto}
+function aplicarTema(t){site.fundo=t.fundo;blocos.forEach(b=>{if(["menu","rodape","topoapp","abasapp"].includes(b.tipo)){b.fundo=t.menu;b.cor="#ffffff"}
+ else if(b.tipo==="heroapp"){b.fundo="linear-gradient(135deg,"+t.menu+","+t.destaque+")";b.cor="#ffffff"}
+ else if(b.tipo==="botao"){b.fundo=t.destaque;b.cor="#ffffff"}
+ else if(["card","indicadores","atalhos","passos"].includes(b.tipo)){b.fundo=t.card;b.cor=t.texto}
+ else if(b.tipo==="confianca"){b.fundo="#fff7e6";b.cor="#3a2a10"}
+ else if(b.tipo==="buscaapp"){b.fundo="#ffffff";b.cor="#16202a"}
  else if(b.tipo!=="imagem"&&b.tipo!=="video"&&b.tipo!=="mapa")b.cor=t.texto});
  sincronizarSite();registrar();render();$("msg").textContent="Tema aplicado: "+t.nome}
 function sincronizarSite(){$("nomeSite").value=site.nome;$("descricaoSite").value=site.descricao||"";$("faviconSite").value=site.favicon||"";
@@ -521,7 +557,12 @@ function faviconHTML(){const f=(site.favicon||"").trim();if(!f)return"";
  return`<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${encodeURIComponent(f)}</text></svg>">`}
 function interacoesSite(){return Object.assign({animacoes:true,menu:true,topo:true,whats:true,galeria:true,progresso:true},site.interacoes||{})}
 function idSecao(b,usados){let id="";const texto=(b.texto||"").toLowerCase();
- if(b.tipo==="titulo"&&!usados.has("inicio"))id="inicio";
+ if((b.tipo==="heroapp"||b.tipo==="titulo")&&!usados.has("inicio"))id="inicio";
+ else if(b.tipo==="buscaapp"&&!usados.has("buscar"))id="buscar";
+ else if(b.tipo==="atalhos"&&!usados.has("atalhos"))id="atalhos";
+ else if(b.tipo==="passos"&&!usados.has("como"))id="como";
+ else if(b.tipo==="confianca"&&!usados.has("confianca"))id="confianca";
+ else if(b.tipo==="indicadores"&&!usados.has("indicadores"))id="indicadores";
  else if((b.tipo==="produto"||b.tipo==="card")&&!usados.has("ofertas"))id="ofertas";
  else if(b.tipo==="galeria"&&!usados.has("galeria"))id="galeria";
  else if(b.tipo==="faq"&&!usados.has("duvidas"))id="duvidas";
@@ -533,7 +574,7 @@ function corTextoFundo(fundo){const m=String(fundo||"#ffffff").match(/^#([0-9a-f
  return(0.299*r+0.587*g+0.114*b)<140?"#f9fafb":"#16202a"}
 function gerarHTML(destaqueId){const ordenados=[...blocos].sort((a,b)=>a.y-b.y||a.x-b.x);const inter=interacoesSite();const usados=new Set();
  const css=blocos.map((b,i)=>`.b${b.id}{left:${(b.x/LARGURA*100).toFixed(2)}%;top:${b.y}px;width:${(b.w/LARGURA*100).toFixed(2)}%;min-height:${b.h}px;z-index:${i+1};color:${b.cor};background:${b.fundo};font-size:${b.fonte}px;font-family:${b.familia||site.fonte};font-weight:${b.peso};text-align:${b.align};padding:${b.padding}px;border-radius:${b.raio}px;border:${b.borda}px solid ${b.bordaCor};box-shadow:${sombraCSS(b.sombra)};opacity:${b.opacidade/100}}`).join("\n");
- const corpo=ordenados.map(b=>{const id=idSecao(b,usados);return`  <section${id?` id="${id}"`:""} class="bloco b${b.id}${inter.animacoes?" revelar":""}${b.id===destaqueId?" montandoNovo":""}">${conteudo(b)}</section>`}).join("\n");
+ const corpo=ordenados.map(b=>{const id=idSecao(b,usados);return`  <section${id?` id="${id}"`:""} class="bloco tipo-${b.tipo} b${b.id}${inter.animacoes?" revelar":""}${b.id===destaqueId?" montandoNovo":""}">${conteudo(b)}</section>`}).join("\n");
  const whatsBloco=blocos.find(b=>b.tipo==="whatsapp"&&String(b.link||"").replace(/\D/g,"").length>=10);
  const whatsNum=whatsBloco?String(whatsBloco.link).replace(/\D/g,""):"";
  const extras=[
@@ -556,6 +597,17 @@ ${destaqueId?'var novoBloco=document.querySelector(".montandoNovo");if(novoBloco
   }else revelar.forEach(function(el){el.classList.add("visivel")});
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(ev){var alvo=document.querySelector(a.getAttribute("href"));
    if(alvo){ev.preventDefault();alvo.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"))}})});
+  window.__buscarSite=function(id){var campo=document.getElementById(id),msg=document.getElementById(id+"msg");if(!campo)return;
+   var termo=campo.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+   var blocos=[].slice.call(document.querySelectorAll("main .bloco"));var achados=0;
+   blocos.forEach(function(b){var txt=b.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    var mostrar=!termo||txt.indexOf(termo)>=0||b.querySelector(".museBusca,.museTopo,.museAbas");
+    b.style.display=mostrar?"":"none";if(termo&&mostrar&&!b.querySelector(".museBusca"))achados++});
+   if(msg)msg.textContent=termo?(achados?("Achei "+achados+" parte(s) com \""+campo.value.trim()+"\". Apague a busca para ver tudo."):"Não achei \""+campo.value.trim()+"\" nesta página. Tente outra palavra."):"";
+   if(termo&&achados)document.querySelector("main").scrollIntoView({behavior:"smooth"})};
+  document.querySelectorAll('.museBusca input').forEach(function(campo){
+   campo.addEventListener("input",function(){window.__buscarSite(campo.id)});
+   campo.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();window.__buscarSite(campo.id)}})});
   var caixa=document.getElementById("fotoAmpliada");
   if(caixa){var img=caixa.querySelector("img");
    document.querySelectorAll(".bloco img").forEach(function(foto){foto.style.cursor="zoom-in";foto.addEventListener("click",function(){img.src=foto.currentSrc||foto.src;caixa.hidden=false;document.body.style.overflow="hidden"})});
@@ -590,6 +642,49 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:18px}.menu-link:hover{
 #whatsFlutuante{position:fixed;right:18px;bottom:20px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff;text-decoration:none;font-size:29px;box-shadow:0 14px 34px rgba(0,0,0,.3);z-index:9997}
 #fotoAmpliada{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:22px;z-index:9999}#fotoAmpliada[hidden]{display:none}
 #fotoAmpliada img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}#fotoAmpliada button{position:absolute;right:18px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#111;font-size:30px;cursor:pointer}
+
+/* ===== Padrão Muse (igual aos sites do Matheus) ===== */
+.museTopo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;height:100%}
+.museTopo strong{font-size:1.25em;letter-spacing:-.02em}.museTopo span{opacity:.85;font-weight:600}
+.museTopo em{margin-left:auto;font-style:normal;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-weight:750;font-size:.85em}
+.museHero{display:grid;gap:14px;align-content:center;height:100%}
+.museHero small{text-transform:uppercase;letter-spacing:.14em;font-weight:800;opacity:.85}
+.museHero h1{font-size:clamp(2.4rem,7vw,4.2rem)!important;line-height:1.02!important}
+.museHero p{margin:0;font-size:1.2em;line-height:1.5;max-width:38em;opacity:.94}
+.museChips{display:flex;flex-wrap:wrap;gap:8px}.museChips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:7px 14px;border-radius:999px;font-weight:700}
+.museCtas{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.museCtas a{text-decoration:none;font-weight:850;padding:15px 24px;border-radius:999px;font-size:1.05em;min-height:52px;display:inline-flex;align-items:center}
+.museCta1{background:#22c55e;color:#052e16}.museCta2{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.5)}
+.museIndicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;height:100%}
+.museIndicadores a{background:rgba(255,255,255,.65);color:inherit;text-decoration:none;border-radius:18px;padding:18px;display:grid;gap:2px;align-content:center;border:1px solid rgba(127,127,127,.25)}
+.museIndicadores strong{font-size:2.1em;line-height:1.05;letter-spacing:-.03em}
+.museIndicadores span{font-weight:700;opacity:.85}.museIndicadores i{font-style:normal;font-size:.85em;font-weight:750;opacity:.65}
+.museBusca{display:grid;gap:12px;align-content:center;height:100%}
+.museBusca>div{display:flex;gap:8px}.museBusca input{flex:1;min-width:0;padding:16px 18px;border:2px solid #94a3b8;border-radius:999px;font:inherit;font-size:1.1em}
+.museBusca button{padding:16px 24px;border:0;border-radius:999px;background:#0b5d3b;color:#fff;font:inherit;font-weight:850;cursor:pointer;min-height:54px}
+.museBusca p{margin:0;font-weight:700;min-height:1.4em}
+.museAtalhos,.musePassos{display:grid;gap:14px;height:100%;align-content:center}
+.museAtalhos>div,.musePassos>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.museAtalhos a{background:rgba(255,255,255,.65);color:inherit;text-decoration:none;border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:18px;display:grid;gap:4px}
+.museAtalhos b{font-size:1.9em}.museAtalhos strong{font-size:1.15em}.museAtalhos span{opacity:.85}.museAtalhos i{font-style:normal;font-weight:800;opacity:.65}
+.musePassos article{background:rgba(255,255,255,.65);border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:18px;display:grid;gap:5px;align-content:start}
+.musePassos article b{width:42px;height:42px;border-radius:50%;background:#0b5d3b;color:#fff;display:grid;place-items:center;font-size:1.25em}
+.musePassos strong{font-size:1.15em}.musePassos p{margin:0;opacity:.88}
+.museConfianca{display:grid;gap:8px;align-content:center;height:100%;border-left:8px solid #d97706}
+.museConfianca p{margin:0;line-height:1.6}
+.museAbas{display:flex;gap:4px;height:100%;align-items:center;justify-content:space-around}
+.museAbas a{color:inherit;text-decoration:none;display:grid;justify-items:center;gap:1px;padding:6px 8px;border-radius:14px;font-weight:700}
+.museAbas b{font-size:1.35em}.museAbas span{font-size:.78em}
+@media(max-width:700px){
+ .tipo-topoapp{position:sticky!important;top:8px;z-index:60}
+ .tipo-abasapp{position:fixed!important;left:8px;right:8px;bottom:8px;width:auto!important;z-index:70;border-radius:22px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+ body{padding-bottom:92px}
+ .museIndicadores{grid-template-columns:1fr 1fr}
+ .museAtalhos>div,.musePassos>div{grid-template-columns:1fr}
+ .museBusca>div{flex-direction:column}.museBusca button{width:100%}
+ .museHero h1{font-size:clamp(2.1rem,11vw,3rem)!important}
+ .museCtas a{flex:1;justify-content:center}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.revelar{opacity:1;transform:none;transition:none}}
 ${destaqueId?".montandoNovo{outline:5px solid #22c55e!important;outline-offset:3px;animation:montPop .55s ease}@keyframes montPop{0%{transform:scale(.94);opacity:.25}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}":""}
 ${css}
@@ -624,7 +719,7 @@ function qualidadeSite(){const html=gerarHTML();const texto=blocos.map(b=>b.text
   ["Nome do site preenchido",!!(site.nome&&site.nome!=="Meu site")],
   ["Descrição para o Google (50+ letras)",(site.descricao||"").length>=50],
   ["Ícone da aba definido",!!(site.favicon||"").trim()],
-  ["Título principal na página",tem("titulo")],
+  ["Título principal na página",tem("titulo")||tem("heroapp")],
   ["Texto de verdade, sem exemplo genérico",!placeholder&&texto.length>60],
   ["Jeito de falar com você (WhatsApp, formulário ou botão)",tem("whatsapp")||tem("formulario")||tem("botao")],
   ["Foto ou galeria",tem("imagem")||tem("galeria")],
@@ -634,7 +729,14 @@ function qualidadeSite(){const html=gerarHTML();const texto=blocos.map(b=>b.text
   ["Responsivo no celular (empilha os blocos)",html.includes("@media(max-width:700px)")],
   ["SEO: título, descrição e compartilhamento",html.includes('property="og:title"')&&html.includes('name="description"')],
   ["Interações automáticas ligadas",Object.values(interacoesSite()).some(Boolean)&&html.includes("barraLeitura")||html.includes("voltarTopo")||html.includes("revelar")],
-  ["Perguntas frequentes ou depoimento",tem("faq")||tem("depoimento")]
+  ["Perguntas frequentes ou depoimento",tem("faq")||tem("depoimento")],
+  ["Padrão Muse: topo de aplicativo + destaque grande",tem("topoapp")&&tem("heroapp")],
+  ["Padrão Muse: indicadores clicáveis",tem("indicadores")],
+  ["Padrão Muse: busca que funciona na página",tem("buscaapp")&&html.includes("__buscarSite")],
+  ["Padrão Muse: atalhos de cartão inteiro",tem("atalhos")],
+  ["Padrão Muse: como funciona em passos",tem("passos")],
+  ["Padrão Muse: fonte e aviso honesto",tem("confianca")],
+  ["Padrão Muse: menu inferior no celular",tem("abasapp")&&html.includes("tipo-abasapp")]
  ];
  const nota=Math.round(itens.filter(i=>i[1]).length/itens.length*100);
  const faltam=itens.filter(i=>!i[1]).map(i=>i[0].toLowerCase());
@@ -699,7 +801,7 @@ function modelo(m,montar){blocos=[];sel=null;const W=LARGURA-80,add=(t,x,y,w,h,t
  if(m==="igreja"){site.nome="Nossa igreja";site.descricao="Horários, endereço e mensagens.";add("titulo",40,40,W,84,"Nossa igreja");add("subtitulo",40,140,W,56,"Você é bem-vindo aqui");add("card",40,230,420,170,"Horários\nDomingo 9h e 19h\nQuarta 20h");add("lista",500,230,420,170,"Culto de domingo\nEstudo na quarta\nAção social no sábado");add("mapa",40,440,420,230,"São Leopoldo, RS");add("formulario",500,440,420,320,"Pedido de oração");add("rodape",40,800,W,54)}
  if(m==="curriculo"){site.nome="Meu currículo";site.descricao="Experiência, habilidades e contato.";add("titulo",40,40,W,84,"Meu nome");add("subtitulo",40,140,W,56,"Minha profissão");add("texto",40,220,520,180,"Resumo: conte sua experiência em poucas linhas, o que você sabe fazer e o que procura.");add("lista",600,220,320,180,"Habilidade 1\nHabilidade 2\nHabilidade 3");add("card",40,440,520,170,"Experiência\nEmpresa — cargo — período\nO que você fazia.");add("whatsapp",600,440,320,62,"Chamar no WhatsApp");add("botao",600,530,320,58,"Baixar currículo");add("rodape",40,650,W,54,"Cidade — e-mail — telefone só se quiser publicar")}
  if(m==="dados"){site.nome="Página de dados";site.descricao="Números e gráfico ligados a um dados.json.";add("titulo",40,40,W,84,"Dados atualizados");add("numero",40,160,420,190,"Total",{link:"dados.json|total"});add("grafico",500,160,420,260,"Por categoria",{link:"dados.json|por_categoria"});add("texto",40,470,W,120,"No bloco de número/gráfico, o link é assim: endereço-do-dados.json|campo. Exemplo: https://exemplo.com/dados.json|total_empresas");add("rodape",40,630,W,54)}
- sincronizarSite();registrar();render();if(criadorPronto){registrarHistorico("criado","Modelo usado: "+m);if(montar!==false)verMontando("Modelo "+m)}}
+ sincronizarSite();registrar();render();melhorarSozinho(false);if(criadorPronto){registrarHistorico("criado","Modelo usado: "+m+" (convertido ao padrão Muse)");if(montar!==false)verMontando("Modelo "+m)}}
 function modoDesenho(){desenhando=true;const c=$("desenho");c.style.display="block";c.width=LARGURA;c.height=alturaTotal();
  const ctx=c.getContext("2d");let ini=null;const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/zoom,y:(e.clientY-r.top)/zoom}};
  c.onpointerdown=e=>{ini=pos(e)};c.onpointermove=e=>{if(!ini)return;const p=pos(e);ctx.clearRect(0,0,c.width,c.height);
@@ -863,37 +965,76 @@ function criarAutomatico(mostrarMontagem){
  site.interacoes={animacoes:$("intAnimacoes").checked,menu:$("intMenu").checked,topo:$("intTopo").checked,
   whats:$("intWhats").checked,galeria:$("intGaleria").checked,progresso:$("intProgresso").checked};
  const W=LARGURA-80,add=(t,x,y,w,h,txt,extra)=>novo(t,x,y,w,h,txt,extra);
- add("menu",40,20,W,56,tipo==="memorial"?"Início | História | Fotos":"Início | Sobre | "+(tipo==="restaurante"?"Cardápio":tipo==="dados"?"Dados":"Produtos")+" | Dúvidas | Contato");
- add("titulo",40,105,W,92,nome);
- add("subtitulo",40,210,W,58,descricaoBase?capitalizar(descricaoBase):descricoes[tipo].split(".")[0]);
- add("texto",40,285,W,118,"Sobre "+nome+"\n"+(descricaoBase?capitalizar(descricaoBase)+". ":"")+
-  (tipo==="memorial"?"Aqui ficam as lembranças, as fotos e as histórias que merecem continuar vivas.":
-   "Atendemos "+cidade+" com atenção de verdade, preço claro e retorno rápido. Veja abaixo, tire suas dúvidas e chame quando quiser."));
- add("subtitulo",40,430,W,54,tipo==="restaurante"?"Cardápio em destaque":tipo==="memorial"?"Lembranças em destaque":tipo==="dados"?"O que os dados mostram":"Em destaque");
+ /* ===== Padrão Muse: montado igual aos sites do Matheus =====
+    topo de aplicativo → destaque grande → indicadores clicáveis → busca →
+    atalhos → destaques → como funciona → galeria/dados → fonte e aviso
+    honesto → depoimento → dúvidas → contato → mapa → rodapé → menu inferior */
+ let y=20;const empilha=(t,h,txt,extra)=>{const b=add(t,40,y,W,h,txt,extra);y+=h+22;return b};
+ const rotuloTipo={loja:"Loja",restaurante:"Restaurante e delivery",servicos:"Serviços",portfolio:"Portfólio",igreja:"Comunidade",memorial:"Memorial",dados:"Dados e notícias",simples:"Página profissional"}[tipo];
+ const fraseHero=descricaoBase?capitalizar(descricaoBase):descricoes[tipo].split(".")[0];
+ empilha("topoapp",64,emojis[tipo]+" "+nome+"|"+cidade+"|"+(tipo==="dados"?"Atualizado com fonte":"Atendimento em "+cidade.split(",")[0]));
+ empilha("heroapp",330,rotuloTipo+" · "+cidade+"|"+nome+"|"+fraseHero+".|"+escolhidos.join("|"));
+ const indicadoresPorTipo={
+  loja:"3|destaques de hoje|#ofertas\nWhatsApp|pedido rápido|#contato\nPix|pagamento fácil|#contato\n"+cidade.split(",")[0]+"|perto de você|#contato",
+  restaurante:"Hoje|cardápio em destaque|#ofertas\nWhatsApp|pedido rápido|#contato\nPix|pagamento fácil|#contato\n"+cidade.split(",")[0]+"|entrega na região|#contato",
+  servicos:"Grátis|orçamento sem compromisso|#contato\nWhatsApp|retorno rápido|#contato\nAntes|preço e prazo claros|#como\n"+cidade.split(",")[0]+"|atendimento local|#contato",
+  portfolio:String(escolhidos.length)+"|trabalhos em destaque|#ofertas\nAntes e depois|resultado visível|#galeria\nWhatsApp|conversar sobre o projeto|#contato\n"+cidade.split(",")[0]+"|clientes da região|#contato",
+  igreja:"Domingo|encontro principal|#ofertas\nSemana|estudo e ação social|#como\nMapa|como chegar|#contato\nVocê|é bem-vindo aqui|#inicio",
+  memorial:"Fotos|lembranças guardadas|#galeria\nHistórias|para continuar vivas|#ofertas\nCom carinho|feito pela família|#inicio\nPara sempre|neste endereço|#inicio",
+  dados:"Fonte|em cada número|#confianca\nData|visível na página|#confianca\nSem inventar|número sem fonte não entra|#confianca\nSimples|linguagem que todo mundo entende|#como",
+  simples:"3|destaques principais|#ofertas\nWhatsApp|falar comigo|#contato\nClaro|preço e prazo antes|#como\n"+cidade.split(",")[0]+"|perto de você|#contato"};
+ empilha("indicadores",170,indicadoresPorTipo[tipo]);
+ const buscaPorTipo={loja:"🔎 Procurar um produto|Ex.: "+escolhidos[0].toLowerCase(),
+  restaurante:"🔎 Procurar no cardápio|Ex.: "+escolhidos[0].toLowerCase(),
+  servicos:"🔎 Procurar um serviço|Ex.: "+escolhidos[0].toLowerCase(),
+  portfolio:"🔎 Procurar um trabalho|Ex.: "+escolhidos[0].toLowerCase(),
+  igreja:"🔎 Procurar horário ou encontro|Ex.: domingo",
+  memorial:"🔎 Procurar uma lembrança|Ex.: fotos",
+  dados:"🔎 Procurar um dado ou assunto|Ex.: "+escolhidos[0].toLowerCase(),
+  simples:"🔎 Procurar nesta página|Digite o que você procura"};
+ empilha("buscaapp",170,buscaPorTipo[tipo]);
+ empilha("atalhos",300,"🧭 O que tu quer ver?\n"+emojis[tipo]+"|"+(tipo==="restaurante"?"Ver o cardápio":tipo==="dados"?"Ver os dados":tipo==="memorial"?"Ver as lembranças":"Ver destaques")+"|O principal, direto ao ponto|#ofertas\n🔎|Procurar|Ache rápido pelo nome|#buscar\n👣|Como funciona|Passo a passo, sem enrolação|#como\n💬|Falar comigo|WhatsApp ou formulário|#contato");
+ empilha("subtitulo",54,tipo==="restaurante"?"🍽️ Cardápio em destaque":tipo==="memorial"?"🕊️ Lembranças em destaque":tipo==="dados"?"📊 O que os dados mostram":"⭐ Em destaque");
  escolhidos.forEach((item,i)=>{
   const texto=tipo==="loja"||tipo==="restaurante"?item+"\nConsulte o valor\nFeito com capricho. Chame para pedir.":
    tipo==="dados"?item+"\nAtualizado com fonte\nVeja o número, a data e o que isso muda.":
    item+"\n"+["Capricho em cada detalhe.","Atendimento claro, sem enrolação.","Resultado feito para você confiar."][i];
-  add(tipo==="loja"||tipo==="restaurante"?"produto":"card",40+i*305,500,270,225,texto,{link:whats?"https://wa.me/"+whats:""})});
- add("lista",40,760,W,150,"Por que escolher "+nome+"\nAtendimento humano e retorno rápido\nPreço e prazo combinados antes\nCapricho do começo ao fim");
- add("galeria",40,940,W,270,"Fotos de "+nome);
- add("depoimento",40,1240,W,150,tipo==="memorial"?"“Quem a gente ama continua presente nas histórias que contamos.”\n— Família":
+  add(tipo==="loja"||tipo==="restaurante"?"produto":"card",40+i*305,y,270,225,texto,{link:whats?"https://wa.me/"+whats:""})});
+ y+=247;
+ const passosPorTipo={
+  dados:"Como ler esta página\nVeja o número|O dado principal aparece grande, sem esconder.\nConfira a fonte|Data e origem ficam visíveis.\nEntenda o que muda|A explicação vem em linguagem simples.",
+  memorial:"Como visitar\nVeja as fotos|As lembranças ficam guardadas aqui.\nLeia as histórias|Frases e momentos de quem a gente ama.\nCompartilhe|Mande o endereço para a família.",
+  igreja:"Como participar\nVeja os horários|Encontros da semana na página.\nChegue pelo mapa|Endereço e caminho no fim da página.\nSeja bem-vindo|Chame no contato se tiver dúvida."};
+ empilha("passos",280,passosPorTipo[tipo]||"Como funciona\nEscolha|Veja os destaques ou procure pelo nome.\nChame no WhatsApp|Tire a dúvida e peça o orçamento.\nCombine sem surpresa|Preço e prazo claros, antes de fechar.");
+ if(tipo==="dados"){add("numero",40,y,420,200,"Número principal",{link:"dados.json|total"});
+  add("grafico",500,y,420,260,"Por categoria",{link:"dados.json|por_categoria"});y+=282}
+ else empilha("galeria",270,"Fotos de "+nome);
+ const confiancaPorTipo={
+  dados:"🛡️ Fonte e aviso honesto\nTodo número desta página precisa de fonte e data. Sem fonte confiável, a gente escreve que não tem — nunca inventa número. Dado antigo fica marcado como referência, não como atual.",
+  memorial:"🛡️ Guardado com carinho\nAs fotos, vídeos e áudios ficam salvos neste site para a família olhar no futuro, mesmo se a rede social apagar.",
+  loja:"🛡️ Preço e aviso honesto\nValor, estoque e entrega são confirmados no WhatsApp antes de fechar o pedido. Se o preço mudar, vale o combinado na conversa.",
+  restaurante:"🛡️ Preço e aviso honesto\nCardápio, valor e tempo de entrega são confirmados no WhatsApp antes de fechar o pedido."};
+ empilha("confianca",180,confiancaPorTipo[tipo]||"🛡️ Fonte e aviso honesto\nPreço, prazo e disponibilidade são confirmados no contato, antes de fechar. Se algo mudar, a gente avisa aqui — sem inventar número nem promessa.");
+ empilha("depoimento",150,tipo==="memorial"?"“Quem a gente ama continua presente nas histórias que contamos.”\n— Família":
+  tipo==="dados"?"“Número grande, fonte visível e explicação simples: dá para entender e conferir.”\n— Leitor da página":
   "“Atendimento rápido, preço justo e resultado caprichado. Recomendo de olhos fechados!”\n— Cliente de "+cidade);
- add("faq",40,1420,W,310,"Dúvidas frequentes\nComo faço para começar?|Chame no WhatsApp ou mande uma mensagem pelo formulário.\nVocês atendem onde?|Atendemos "+cidade+" e região. Confirme pelo contato.\nQuais formas de pagamento?|Pix, cartão ou dinheiro, conforme combinado antes.");
- if(whats)add("whatsapp",40,1760,420,64,"Chamar no WhatsApp",{link:whats});
- else add("botao",40,1760,420,64,"Falar comigo",{link:"#contato"});
- if(pix)add("pix",500,1760,420,150,"Pague com Pix",{link:pix});
- else add("formulario",500,1760,420,320,"Mande sua mensagem");
- add("mapa",40,2120,W,250,cidade);
- add("rodape",40,2400,W,58,nome+" · "+cidade);
- const temas={moderno:TEMAS[4],claro:TEMAS[0],escuro:TEMAS[1],verde:TEMAS[2],rosa:TEMAS[3],azul:TEMAS[4],quente:TEMAS[5]};
+ empilha("faq",310,"Dúvidas frequentes\nComo faço para começar?|Chame no WhatsApp ou mande uma mensagem pelo formulário.\nVocês atendem onde?|Atendemos "+cidade+" e região. Confirme pelo contato.\nQuais formas de pagamento?|Pix, cartão ou dinheiro, conforme combinado antes.");
+ if(whats)add("whatsapp",40,y,420,64,"Chamar no WhatsApp",{link:whats});
+ else add("botao",40,y,420,64,"Falar comigo",{link:"#contato"});
+ if(pix)add("pix",500,y,420,150,"Pague com Pix",{link:pix});
+ else add("formulario",500,y,420,320,"Mande sua mensagem");
+ y+=342;
+ empilha("mapa",250,cidade);
+ empilha("rodape",58,nome+" · "+cidade);
+ empilha("abasapp",72,"🏠 Início|#inicio\n"+emojis[tipo]+" Destaques|#ofertas\n🔎 Buscar|#buscar\n❓ Dúvidas|#duvidas\n💬 Contato|#contato");
  blocos.forEach(b=>{if(["produto","card","galeria","faq","depoimento","pix","formulario"].includes(b.tipo)){b.sombra="leve";b.raio=Math.max(b.raio||0,20)}
-  if(b.tipo==="titulo"){b.fonte=48;b.peso="800"}if(b.tipo==="menu"){b.raio=18;b.sombra="leve"}});
+  if(b.tipo==="menu"){b.raio=18;b.sombra="leve"}});
+  const temas={moderno:TEMAS[4],claro:TEMAS[0],escuro:TEMAS[1],verde:TEMAS[2],rosa:TEMAS[3],azul:TEMAS[4],quente:TEMAS[5]};
  sincronizarSite();registrar();render();
  const tema=temas[estilo]||TEMAS[4];aplicarTema(tema);sel=null;render();
  $("nomeProjeto").value=nomeArquivo("").replace(/\.$/,"")||"meu-site";
  registrarHistorico("automatico","Site criado sozinho: "+tipo+" · "+cidade);
- $("msgAutomatico").textContent="✅ Pronto! Criei “"+nome+"” com "+blocos.length+" blocos, interações automáticas e qualidade "+qualidadeSite()+"/100. Veja montando bloco a bloco; nada foi publicado.";
+ $("msgAutomatico").textContent="✅ Pronto! Criei “"+nome+"” no padrão Muse, com "+blocos.length+" blocos e qualidade "+qualidadeSite()+"/100. Veja montando bloco a bloco; nada foi publicado.";
  $("autoResumo").innerHTML=`<span>✅ <b>${esc(nome)}</b> criado</span><span>🧩 ${blocos.length} blocos</span><span>⭐ Qualidade ${qualidadeSite()}/100</span><span>🕘 Guardado no histórico</span>`;
  ajustarZoomCelular();previaModo(innerWidth<720?"celular":"comp");
  if(mostrarMontagem===false)document.querySelector("#previaWrap").scrollIntoView({behavior:"smooth",block:"center"});
@@ -910,6 +1051,22 @@ function ideiaAutomatica(){
  criarAutomatico()}
 function melhorarSozinho(mostrarMontagem){
  const feitos=[];
+ /* Ensinado pela Muse: site genérico vira padrão dos sites do Matheus */
+ const temTipo=t=>blocos.some(b=>b.tipo===t);
+ const topoFaltando=[];
+ if(!temTipo("topoapp"))topoFaltando.push(["topoapp",64,"🌐 "+(site.nome||"Meu site")+"|São Leopoldo, RS|Atualizado hoje"]);
+ if(!temTipo("heroapp"))topoFaltando.push(["heroapp",330,"Página profissional|"+(site.nome||"Meu site")+"|"+(site.descricao||"Uma frase clara do que você ganha aqui.")+"|Atendimento rápido|Preço claro|Perto de você"]);
+ if(!temTipo("indicadores"))topoFaltando.push(["indicadores",170,padrao("indicadores")]);
+ if(!temTipo("buscaapp"))topoFaltando.push(["buscaapp",170,padrao("buscaapp")]);
+ if(!temTipo("atalhos"))topoFaltando.push(["atalhos",300,padrao("atalhos")]);
+ if(topoFaltando.length){const altura=topoFaltando.reduce((a,x)=>a+x[1]+22,0);
+  blocos.forEach(b=>b.y+=altura);let yy=20;
+  const novos=topoFaltando.map(([t,h,txt])=>{const b=novo(t,40,yy,LARGURA-80,h,txt);yy+=h+22;return b});
+  blocos=[...novos,...blocos.filter(b=>!novos.includes(b))];
+  feitos.push("padrão Muse no topo (topo, destaque, indicadores, busca e atalhos)")}
+ if(!temTipo("passos")){novo("passos",40,alturaTotal()-20,LARGURA-80,280,padrao("passos"));feitos.push("como funciona")}
+ if(!temTipo("confianca")){novo("confianca",40,alturaTotal()-20,LARGURA-80,180,padrao("confianca"));feitos.push("fonte e aviso honesto")}
+ if(!temTipo("abasapp")){novo("abasapp",40,alturaTotal()-20,LARGURA-80,72,padrao("abasapp"));feitos.push("menu inferior do celular")}
  if(!site.nome||site.nome==="Meu site"){site.nome="Minha página profissional";feitos.push("nome")}
  if((site.descricao||"").length<50){site.descricao="Conheça "+site.nome+", veja o que fazemos, tire dúvidas e fale com a gente pelo WhatsApp ou formulário.";feitos.push("descrição do Google")}
  if(!(site.favicon||"").trim()){site.favicon="🌐";feitos.push("ícone da aba")}
