@@ -1,0 +1,31 @@
+# Coletor de encartes São Leopoldo — roda sozinho todo dia.
+# Baixa encartes/promoções/preços (mercados + lojas), arquiva no
+# histórico e commita só se algo mudou. Sem a Muse, sem crédito.
+name: Encartes São Leopoldo (coletor diário)
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 12:00 UTC = 09:00 em São Leopoldo
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rodar o coletor (baixa e arquiva)
+        run: python3 encartes-mercados/coletor.py
+      - name: Guardar o histórico novo (só se mudou)
+        run: |
+          git config user.name "coletor-encartes"
+          git config user.email "actions@github.com"
+          git add encartes-mercados/dados.json encartes-mercados/historico.json encartes-mercados/historico-lojas.json
+          if git diff --cached --quiet; then
+            echo "Nada novo hoje — nenhum commit."
+          else
+            git commit -m "Encartes: coleta e arquivo do dia $(date -u +%F)"
+            git push
+          fi
