@@ -286,3 +286,24 @@ e o coletor copia TODAS as páginas (capa + 5 internas de preço)
 para dentro do site, sem duplicar o encarte nem a capa. Post
 novo: adicionar em `encartes-facebook.json` (com `instagram_url`
 quando o carrossel também sair no Instagram).
+
+## Página separada por mercado/loja (folhear) — 19/12/2026
+
+Pedido do Matheus: encarte separado por mercado, abrindo uma página
+nova a partir da página de encartes para olhar os encartes daquele
+mercado. Página: `encartes-mercado.html` (lê `arquivos.json`).
+
+- Sem parâmetro: índice com um cartão por mercado.
+- `?mercado=<nome>`: página só daquele mercado — folheador do
+  encarte atual (página anterior/seguinte, contador, miniaturas,
+  ampliar, baixar, arrastar para o lado no celular, setas do
+  teclado) + os outros encartes dele embaixo.
+- `&encarte=<id>&pagina=<n>`: abre direto naquele encarte/página
+  (é para onde os botões "pág. N" apontam).
+- `?tipo=loja&mercado=<nome>`: mesmo folheador para as lojas.
+- Na página de mercados, a seção de encartes ganhou
+  "🏪 Escolhe o mercado" (cartão por mercado) e tocar num encarte
+  abre a página do mercado dele, não mais a imagem solta. Nos
+  encartes salvos (mercados e lojas), capa/"Folhear"/"pág. N"
+  também abrem o folheador. Mercado novo coletado entra sozinho:
+  a lista vem do `arquivos.json`, nada é fixo no código.
