@@ -1,8 +1,8 @@
 {
  "nome": "Simulador ADA Cardano — API da página",
- "descricao": "Dados e estratégias da página do Simulador ADA do Matheus, para outras IAs e programas consultarem: referência de mercado, as 6 estratégias, a regra de rebalanceamento (tirar 10% a cada +2%, sem dinheiro novo) com tabela ciclo a ciclo e cenários de queda. JSON estático, sem chave, somente leitura.",
+ "descricao": "Dados e estratégias da página do Simulador ADA do Matheus, para outras IAs e programas consultarem: referência de mercado, as 6 estratégias, a regra de rebalanceamento (tirar 10% do ganho a cada +2% de alta, sem dinheiro novo) com tabela ciclo a ciclo e cenários de queda. JSON estático, sem chave, somente leitura.",
  "autor": "Matheus Farias (@matheusfs1992), São Leopoldo/RS",
- "atualizado_em": "2026-12-19T19:44:47.160291+00:00",
+ "atualizado_em": "2026-12-19T19:53:44.667296+00:00",
  "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html",
  "aviso": "Simulação educacional: sem compra, sem venda automática, sem bot, sem alavancagem e sem promessa de lucro. Não é recomendação de investimento. Endereço público é só leitura; nunca cole frase-semente ou chave privada.",
  "privacidade": "Esta API não contém endereço de carteira, saldo real nem operações de ninguém. Exemplo com 1.000 ADA; use as fórmulas para outro saldo.",
@@ -17,7 +17,7 @@
   "Confira data_referencia: preço/mercado são referência de 19/12/2026, não cotação ao vivo. Para preço atual, consulte uma fonte ao vivo (a página usa CoinGecko).",
   "Ganhos da tabela são possíveis num caminho simulado de alta, comparados com o valor de hoje — nunca apresente como lucro garantido nem lucro desde a compra.",
   "Se a ADA cair em vez de subir, nenhuma retirada dispara e o saldo cai junto.",
-  "A reserva em reais NÃO é tudo lucro: a maior parte é o próprio dinheiro que saiu da ADA; o lucro travado é o campo lucro_travado_na_reserva_brl.",
+  "A reserva em reais NÃO é tudo lucro: ela é 10% do ganho de cada alta (menos taxa); o lucro travado comparado com hoje é o campo lucro_travado_na_reserva_brl.",
   "Nada é vendido automaticamente; cada retirada real pode ter taxa, imposto e declaração (resumo em dados.json).",
   "Dê crédito a Matheus Farias (@matheusfs1992) e link para a página."
  ]
