@@ -174,3 +174,32 @@ também são clicáveis e abrem a página do assunto.
   85, Vicentina): mesmo vigia de Instagram do Vandeco. Preços
   conferidos da Black Friday 26–27/11/2026 e do Fecha Mês até
   29/11/2026 (vencidos/referência) estão no histórico.
+
+## Cópia do encarte DENTRO do site (não só link externo)
+
+Pedido do Matheus (19/12/2026): encarte guardado no site dele.
+`encartes-instagram.json` lista os posts de encarte (Grupo
+Economix/Eco, Vandeco, São Jorge); o `coletor.py` lê a página
+pública de incorporação do post, baixa cada página do carrossel
+para `arquivos/<encarte>/`, confere a assinatura do arquivo e
+grava sha256 em `arquivos.json`. A página abre a cópia local
+(seção 💾 Encartes salvos neste site); o link do Instagram fica
+só como fonte registrada. Economix + Eco é o mesmo encarte em
+coautoria: entra 1 cópia só. Post novo de encarte: adicionar um
+item no JSON. Se o Instagram bloquear o robô, fica marcado
+"não deu para baixar" e o script tenta de novo todo dia —
+nunca finge que copiou.
+
+## Correção 19/12/2026 — datas antigas e barra de pesquisa
+
+- Preço com validade já passada (ex.: encarte da Rede Ávila de
+  abril/2024) é referência: não entra em menor preço, destaques
+  nem no carrinho do panorama (só coleta dos últimos 45 dias) e
+  na comparação aparece sempre no fim, marcado vencido.
+- Encarte vencido há mais de 14 dias sai da lista "Encartes da
+  semana" e fica só em salvos/histórico (nada é apagado).
+- Barra de pesquisa: digitar já mostra os resultados embaixo da
+  barra (produto, mercado e preço, vigente primeiro); tocar ou
+  apertar Buscar/Enter abre a comparação filtrada. Busca aceita
+  várias palavras e procura em produto, mercado, encarte e
+  categoria, sem acento.
