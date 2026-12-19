@@ -228,3 +228,8 @@ avatar no topo de aplicativo, faixa colorida nos indicadores, ícone em
 quadrado nos atalhos, título de tela com barra colorida e aba ativa
 verde no menu inferior. Os exemplos dos meus sites e do YouTube
 ganharam capa colorida com ícone grande.
+Ferramentas do editor também ganharam CSS novo: barra e painéis em
+padrão de aplicativo, abas em pílula, paleta de blocos com faixa
+colorida por grupo (aplicativo, texto, foto/vídeo, ação, dados, loja),
+**busca de bloco** ("Procurar um bloco…") e ferramentas rápidas na
+vitrine (ideia automática, melhorar, visualizar/controle, histórico).
