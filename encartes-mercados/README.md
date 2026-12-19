@@ -279,7 +279,10 @@ Borja, 606, Rio Branco). O script **não tinha pegado** — entrou
 agora: `coletar_monaco` vigia o perfil todo dia e o post
 "Carrinho Cheio Natal Monaco 18–20/12/2026" (vigente) está em
 `encartes-facebook.json`, copiado para dentro do site com dedupe.
-Limite: post em carrossel no Facebook entrega ao robô só a imagem
-principal (capa); as páginas internas de preço não são copiadas
-automaticamente — conferir no post oficial. Post novo: adicionar
-em `encartes-facebook.json`.
+O post é carrossel de 6 páginas e o Facebook só entrega a capa
+ao robô; o mesmo post no Instagram (@monacoatacado,
+instagram.com/p/DhGHHFiBD2t) entrou como `instagram_url` no item
+e o coletor copia TODAS as páginas (capa + 5 internas de preço)
+para dentro do site, sem duplicar o encarte nem a capa. Post
+novo: adicionar em `encartes-facebook.json` (com `instagram_url`
+quando o carrossel também sair no Instagram).
