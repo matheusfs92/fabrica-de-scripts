@@ -5,7 +5,7 @@ Gera JSON estático (sem chave, somente leitura) em simulador-ada/api/:
   index.json           manifesto: endpoints + regras de leitura
   dados.json           dados de referência da página + parâmetros + ferramentas
   estrategias.json     as 6 estratégias da página + fórmulas
-  rebalanceamento.json regra tirar 10% a cada +2%, tabela ciclo a ciclo
+  rebalanceamento.json regra tirar 10% do ganho a cada +2% de alta, tabela ciclo a ciclo
                        (exemplo de 1.000 ADA) + cenários de queda depois
   openapi.json         descrição OpenAPI 3.0
 
@@ -49,15 +49,16 @@ REF = {
     "fonte_ao_vivo": "CoinGecko (a página busca ao abrir; sem chave)",
 }
 
-REGRA = {"gatilho_alta_pct": 2.0, "tirar_da_posicao_pct": 10.0,
+REGRA = {"gatilho_alta_pct": 2.0, "tirar_do_ganho_pct": 10.0,
          "taxa_por_operacao_pct": 0.5, "aporte_novo_brl": 0,
          "ciclos_tabela": 10}
 
 
 def rebalanceamento(qtd, preco, ganho, tirar, taxa, ciclos):
     """Mesma conta da página (pizzaDados): a cada ciclo o preço sobe
-    `ganho`%, vende `tirar`% das ADA restantes, reserva recebe o
-    líquido da taxa. Lucro comparado com o valor de hoje."""
+    `ganho`% e tira `tirar`% DO GANHO dessa alta (não da posição):
+    bruto = ada*(preco_novo-preco_antigo)*tirar/100. Reserva recebe
+    o líquido da taxa. Lucro comparado com o valor de hoje."""
     hoje = qtd * preco
     ada, reserva, taxas, lucro_travado, p = qtd, 0.0, 0.0, 0.0, preco
     linhas = []
@@ -81,9 +82,11 @@ def rebalanceamento(qtd, preco, ganho, tirar, taxa, ciclos):
         })
         if n == ciclos:
             break
+        p_ant = p
         p *= 1 + ganho / 100
-        vender = ada * tirar / 100
-        bruto = vender * p
+        ganho_ciclo = ada * (p - p_ant)
+        bruto = ganho_ciclo * tirar / 100
+        vender = bruto / p
         t = bruto * taxa / 100
         ada -= vender
         reserva += bruto - t
@@ -112,7 +115,7 @@ def main():
     PASTA.mkdir(parents=True, exist_ok=True)
     qtd_ex, preco = 1000.0, REF["preco_brl"]
     linhas = rebalanceamento(qtd_ex, preco, REGRA["gatilho_alta_pct"],
-                             REGRA["tirar_da_posicao_pct"],
+                             REGRA["tirar_do_ganho_pct"],
                              REGRA["taxa_por_operacao_pct"],
                              REGRA["ciclos_tabela"])
 
@@ -134,7 +137,8 @@ def main():
         "descricao": ("Dados e estratégias da página do Simulador ADA do "
                       "Matheus, para outras IAs e programas consultarem: "
                       "referência de mercado, as 6 estratégias, a regra de "
-                      "rebalanceamento (tirar 10% a cada +2%, sem dinheiro "
+                      "rebalanceamento (tirar 10% do ganho a cada +2% de alta, "
+                      "sem dinheiro "
                       "novo) com tabela ciclo a ciclo e cenários de queda. "
                       "JSON estático, sem chave, somente leitura."),
         **comum,
@@ -149,7 +153,7 @@ def main():
             "Confira data_referencia: preço/mercado são referência de 19/12/2026, não cotação ao vivo. Para preço atual, consulte uma fonte ao vivo (a página usa CoinGecko).",
             "Ganhos da tabela são possíveis num caminho simulado de alta, comparados com o valor de hoje — nunca apresente como lucro garantido nem lucro desde a compra.",
             "Se a ADA cair em vez de subir, nenhuma retirada dispara e o saldo cai junto.",
-            "A reserva em reais NÃO é tudo lucro: a maior parte é o próprio dinheiro que saiu da ADA; o lucro travado é o campo lucro_travado_na_reserva_brl.",
+            "A reserva em reais NÃO é tudo lucro: ela é 10% do ganho de cada alta (menos taxa); o lucro travado comparado com hoje é o campo lucro_travado_na_reserva_brl.",
             "Nada é vendido automaticamente; cada retirada real pode ter taxa, imposto e declaração (resumo em dados.json).",
             "Dê crédito a Matheus Farias (@matheusfs1992) e link para a página.",
         ],
@@ -203,11 +207,12 @@ def main():
             "nome": "Rebalanceamento sem dinheiro novo",
             "regra": REGRA,
             "descricao": ("Não colocar dinheiro novo. A cada alta de 2% no "
-                          "preço, tirar 10% da posição em ADA e guardar em "
-                          "reais (reserva). Protege parte do ganho se depois "
-                          "cair; em alta forte rende menos que não tirar "
-                          "nada e a posição encolhe rápido (após 10 "
-                          "retiradas restam 34,9% das ADA)."),
+                          "preço, tirar 10% DO GANHO dessa alta e guardar em "
+                          "reais (reserva). Exemplo: 1.000 ADA a R$ 0,75 "
+                          "sobem 2% = ganho de R$ 15; tira só R$ 1,50. "
+                          "Mexe pouco na posição (após 10 retiradas restam "
+                          "~98,1% das ADA) e protege só uma fatia pequena "
+                          "numa queda; quase todo o ganho continua na ADA."),
             "tabela_exemplo": API + "rebalanceamento.json",
         },
         "estrategias_da_carteira": [
@@ -229,9 +234,10 @@ def main():
             "resultado_vs_custo_brl": "quantidade_ada * (preco_brl - custo_medio_brl)",
             "preco_para_meta_brl": "meta_brl / quantidade_ada",
             "staking_ano_ada": "quantidade_ada * 0.03",
-            "rebalanceamento_ciclo": ("preco *= 1.02; vender = ada * 0.10; "
-                                      "reserva += vender * preco * (1 - 0.005); "
-                                      "ada -= vender"),
+            "rebalanceamento_ciclo": ("preco_antigo = preco; preco *= 1.02; "
+                                      "ganho = ada * (preco - preco_antigo); "
+                                      "bruto = ganho * 0.10; vender = bruto / preco; "
+                                      "reserva += bruto * (1 - 0.005); ada -= vender"),
             "lucro_total_vs_hoje_brl": "(ada_restante * preco + reserva) - valor_de_hoje",
             "lucro_travado_brl": "soma de vender * (preco_da_retirada - preco_de_hoje) - taxas",
         },
@@ -239,7 +245,7 @@ def main():
     }
 
     reb = {
-        "nome": "Rebalanceamento ADA — tirar 10% a cada +2% (exemplo)",
+        "nome": "Rebalanceamento ADA — tirar 10% do ganho a cada +2% (exemplo)",
         **comum,
         "regra": REGRA,
         "exemplo": {"quantidade_ada": qtd_ex, "preco_inicial_brl": preco,
@@ -247,10 +253,11 @@ def main():
                     "observacao": "Exemplo de 1.000 ADA. Para outro saldo, multiplique os valores em R$ e ADA pela proporção (a conta é linear) ou aplique a fórmula de estrategias.json."},
         "tabela_ciclo_a_ciclo": linhas,
         "se_depois_cair": quedas_depois(linhas, qtd_ex * preco),
-        "leitura_honesta": ("Em alta contínua, tirar rende menos que não "
-                            "tirar nada; a reserva é o que fica protegido "
-                            "se depois cair. Ganhos possíveis neste caminho "
-                            "simulado, sem promessa de lucro."),
+        "leitura_honesta": ("Tirar só 10% do ganho guarda uma fatia pequena "
+                            "em reais (protege pouco numa queda) e mantém "
+                            "~98,1% das ADA após 10 retiradas. Ganhos "
+                            "possíveis neste caminho simulado, sem promessa "
+                            "de lucro."),
     }
 
     openapi = {
