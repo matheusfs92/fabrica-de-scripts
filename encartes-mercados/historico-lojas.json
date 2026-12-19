@@ -1,0 +1,498 @@
+{
+ "encartes": [
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Lojas Lebes",
+   "categoria": "moveis",
+   "local": "Rua Independência, 618 — Centro",
+   "encarte": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
+   "validade": "01 a 31/12/2026",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#0b6b3a",
+    "#d93a2b",
+    "🎄 Natalzão Lebes"
+   ],
+   "link": "https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/",
+   "fonte_oficial": "https://www.lebes.com.br/listas/garanta-seu-presente"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Lojas Quero-Quero",
+   "categoria": "construcao",
+   "local": "Av. São Borja, 712",
+   "encarte": "Folheto de Natal + Grande Feira de Natal",
+   "validade": "folheto 01 a 31/12/2026 · feira prorrogada até 19/12/2026",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#0b5d3b",
+    "#ffc928",
+    "🎄 Super Natal Quero-Quero"
+   ],
+   "link": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
+   "fonte_oficial": "https://www.facebook.com/lojasqueroquero/posts/pfbid0kNLt26xg4YUVpu5nJNtUyEghCegyPPiCzih1cdLHMfqKd7Trj1ZGmExYKy9uXAqXl"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "categoria": "moveis",
+   "local": "Av. Independência, 762 — Centro · Av. Feitoria, 4825",
+   "encarte": "Natal Colombo — amigo secreto",
+   "validade": "01 a 31/12/2026",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#8f1d1d",
+    "#d4a017",
+    "🎄 Natal Colombo"
+   ],
+   "link": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4",
+   "fonte_oficial": "https://www.colombo.com.br/nossas-lojas/rs/sao-leopoldo/loja-58"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Magazine Luiza",
+   "categoria": "moveis",
+   "local": "Loja de São Leopoldo (em frente à Caixa, segundo a loja)",
+   "encarte": "Achadinhos da Lu — Natal",
+   "validade": "anunciado em dezembro/2026, conferir na loja",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#0b4f9e",
+    "#39b6ff",
+    "🛍️ Achadinhos da Lu"
+   ],
+   "link": "https://www.facebook.com/reel/2605712276608776/",
+   "fonte_oficial": "https://www.facebook.com/reel/2295539694356649/"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Lojas Renner",
+   "categoria": "moda",
+   "local": "Rua Primeiro de Março, 821",
+   "encarte": "Ofertas de moda no site oficial",
+   "validade": "conferir no site",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#7a1020",
+    "#e63950",
+    "👕 Ofertas Renner"
+   ],
+   "link": "https://www.lojasrenner.com.br/",
+   "fonte_oficial": "https://www.lojasrenner.com.br/"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Tumelero",
+   "categoria": "construcao",
+   "local": "Rua Pedro Péres, 481 — Rio Branco",
+   "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
+   "validade": "até 25/12/2026 · quinzena até 27/12/2026",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#0b4f9e",
+    "#f2762e",
+    "🧱 Temporada de Fim de Ano"
+   ],
+   "link": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
+   "fonte_oficial": "http://www.tumelero.com.br/"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Panvel Farmácias",
+   "categoria": "farmacia",
+   "local": "Av. João Correa, 532",
+   "encarte": "Natal Panvel — ofertas no site",
+   "validade": "conferir no site",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#8f1d1d",
+    "#0b6b3a",
+    "🎁 Natal Panvel"
+   ],
+   "link": "https://www.panvel.com/panvel/ofertas/natal-panvel/2835?volume=150ml",
+   "fonte_oficial": "https://www.panvel.com/panvel/ofertas?currentPage=16"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Farmácias São João",
+   "categoria": "farmacia",
+   "local": "Rua Independência, 345 — Centro (e outras na cidade)",
+   "encarte": "Natal de Ofertas + ofertas exclusivas site/app",
+   "validade": "15 a 31/12/2026 (cupom da campanha)",
+   "vigente_na_coleta": true,
+   "capa": [
+    "#0b5d3b",
+    "#d4a017",
+    "🎄 Natal de Ofertas"
+   ],
+   "link": "https://www.instagram.com/p/DhD8VijmKls/",
+   "fonte_oficial": "https://www.saojoaofarmacias.com.br/"
+  },
+  {
+   "primeira_vez_visto": "2026-12-19",
+   "loja": "Agafarma São Miguel",
+   "categoria": "farmacia",
+   "local": "Farmácia de bairro em São Leopoldo",
+   "encarte": "Promoções nas redes da loja",
+   "validade": "sem encarte vigente confirmado em 19/12/2026",
+   "vigente_na_coleta": false,
+   "capa": [
+    "#5c6b62",
+    "#9db3a4",
+    "🌿 Agafarma São Miguel"
+   ],
+   "link": "https://www.instagram.com/reel/DgAMfejEsrB/",
+   "fonte_oficial": "https://www.instagram.com/reel/DgLukTmB-Lm/"
+  }
+ ],
+ "promocoes": [
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Quero-Quero",
+   "texto": "Toda a loja em até 12x sem acréscimo no cartão Quero-Quero (Super Natal).",
+   "validade": "folheto 01 a 31/12/2026 · feira prorrogada até 19/12/2026",
+   "link": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "texto": "Móveis em até 20x sem juros e Carnê Fácil em até 24x sem entrada (Natal Colombo).",
+   "validade": "01 a 31/12/2026",
+   "link": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "texto": "Até 10x sem juros no cartão Tumelero (Temporada de Fim de Ano, até 25/12).",
+   "validade": "até 25/12/2026 · quinzena até 27/12/2026",
+   "link": "https://www.instagram.com/reel/Dg-FmZKMJrs/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Farmácias São João",
+   "texto": "Cupom PRESENTE no site/app: R$ 12 off acima de R$ 129,90 · R$ 24 off acima de R$ 199,90 · R$ 36 off acima de R$ 269,90 (15 a 31/12).",
+   "validade": "15 a 31/12/2026 (cupom da campanha)",
+   "link": "https://www.instagram.com/p/DhD8VijmKls/"
+  }
+ ],
+ "produtos": [
+  {
+   "data": "2026-12-19",
+   "loja": "Farmácias São João",
+   "produto": "Gloss Franciny Ehlke Chocochilli",
+   "preco": 22.9,
+   "preco_anterior": 43.9,
+   "obs": "site/app",
+   "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Farmácias São João",
+   "produto": "Panettone Nestlé Sensação 450g",
+   "preco": 27.99,
+   "preco_anterior": 44.9,
+   "obs": "site/app",
+   "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Farmácias São João",
+   "produto": "Kit Eudora H colônia 100ml + balm pós-barba",
+   "preco": 79.99,
+   "preco_anterior": 159.99,
+   "obs": "site/app · Natal de Ofertas",
+   "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Farmácias São João",
+   "produto": "Garrafa Stanley Quick Flip Polar 710ml",
+   "preco": 149.9,
+   "preco_anterior": 269.0,
+   "obs": "site/app",
+   "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "produto": "Grill sanduicheira Agratto",
+   "preco": 69.9,
+   "preco_anterior": null,
+   "obs": "amigo secreto · 01 a 31/12",
+   "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "produto": "Faqueiro Tramontina 24 peças",
+   "preco": 79.9,
+   "preco_anterior": null,
+   "obs": "amigo secreto · 01 a 31/12",
+   "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "produto": "Batedeira Mondial",
+   "preco": 119.9,
+   "preco_anterior": null,
+   "obs": "amigo secreto · 01 a 31/12",
+   "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "produto": "Liquidificador Cadence Liqui",
+   "preco": 129.9,
+   "preco_anterior": null,
+   "obs": "amigo secreto · 01 a 31/12",
+   "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "produto": "Micro-ondas Brastemp 23L",
+   "preco": 499.0,
+   "preco_anterior": 709.0,
+   "obs": "à vista · 15 a 20/12",
+   "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "produto": "Geladeira Electrolux 380L Frost Free Inverter",
+   "preco": 2599.0,
+   "preco_anterior": 3399.0,
+   "obs": "à vista · 15 a 20/12",
+   "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Lebes",
+   "produto": "Jogo americano redondo 4 peças 38cm",
+   "preco": 29.9,
+   "preco_anterior": null,
+   "obs": "à vista ou 6x R$ 4,98",
+   "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Lebes",
+   "produto": "Chinelos Havaianas",
+   "preco": 34.9,
+   "preco_anterior": null,
+   "obs": "a partir de · 01 a 31/12",
+   "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Lebes",
+   "produto": "Conjunto lingerie (sutiã + calcinha)",
+   "preco": 79.8,
+   "preco_anterior": null,
+   "obs": "sutiã R$ 59,90 + calcinha R$ 19,90 · 01 a 31/12",
+   "fonte": "https://www.instagram.com/p/Dg-EP11gIs9/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Lebes",
+   "produto": "Conjunto 6 pratos rasos 29cm",
+   "preco": 149.9,
+   "preco_anterior": 239.9,
+   "obs": "à vista ou 6x R$ 24,98",
+   "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Lebes",
+   "produto": "Freezer Consul 528L 2 portas",
+   "preco": 3599.9,
+   "preco_anterior": null,
+   "obs": "à vista · 01 a 31/12",
+   "fonte": "https://www.threads.com/@renatodokarate/post/DgnnsOfnD5E"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Quero-Quero",
+   "produto": "Tinta emborrachada Coral Mactra",
+   "preco": 299.0,
+   "preco_anterior": null,
+   "obs": "Black no Natal · conferir validade na loja",
+   "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Quero-Quero",
+   "produto": "Roçadeira Mestra 43cc",
+   "preco": 599.0,
+   "preco_anterior": null,
+   "obs": "Black no Natal · conferir validade na loja",
+   "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Quero-Quero",
+   "produto": "Vaso sanitário Acqua Idea All",
+   "preco": 699.0,
+   "preco_anterior": null,
+   "obs": "Black no Natal · conferir validade na loja",
+   "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Quero-Quero",
+   "produto": "Martelete perfurador Makita",
+   "preco": 799.0,
+   "preco_anterior": null,
+   "obs": "Black no Natal · conferir validade na loja",
+   "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Panvel Farmácias",
+   "produto": "Kits presenteáveis Panvel (beleza, casa e higiene)",
+   "preco": 19.99,
+   "preco_anterior": null,
+   "obs": "a partir de · site, app e loja",
+   "fonte": "https://www.doisamaisfarma.com.br/noticias/panvel-une-carinho-e-rotina-com-opcoes-exclusivas-de-presenteaveis-para-o-natal/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "produto": "Cadeira de praia Mor",
+   "preco": 69.9,
+   "preco_anterior": null,
+   "obs": "até 25/12",
+   "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "produto": "Ventilador de mesa Ventisol 30cm",
+   "preco": 109.9,
+   "preco_anterior": null,
+   "obs": "até 25/12",
+   "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "produto": "Aparador de grama Tekna TT1800 1800W",
+   "preco": 199.9,
+   "preco_anterior": null,
+   "obs": "até 25/12",
+   "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "produto": "Tinta Ducryl Rende Mais branco fosco 18L",
+   "preco": 349.9,
+   "preco_anterior": null,
+   "obs": "até 25/12",
+   "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "produto": "Conjunto para banheiro Pop Madri 60cm",
+   "preco": 379.9,
+   "preco_anterior": null,
+   "obs": "até 25/12",
+   "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "produto": "Espreguiçadeira Tramontina reclinável",
+   "preco": 469.9,
+   "preco_anterior": null,
+   "obs": "até 25/12",
+   "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/"
+  }
+ ],
+ "paginas_baixadas": [
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Lebes",
+   "url": "https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/",
+   "http": 200,
+   "bytes_baixados": 419596,
+   "sha256": "79cbec39e0c67fe136d05194a406b17c9a5ccc8e65b4cfb1bca142620f22b30b",
+   "titulo_pagina": "Lebes - Folheto NATAL de 01/12/2026 - Promoções PDF",
+   "capa_url": "https://na.leafletscdn.com/thumbor/Glo-bit0pZixX4ZmNlYxbWfrIB0=/0x0/filters:format(webp):quality(65)/com.br/data/229/485775/0.jpg?t=1796159120"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Quero-Quero",
+   "url": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
+   "http": 200,
+   "bytes_baixados": 420416,
+   "sha256": "55dda034069dc70b999c9c1d7d9181d2cf647e25418d5386210af7eab9ca95c5",
+   "titulo_pagina": "Lojas Quero-Quero - Folheto NATAL de 01/12/2026",
+   "capa_url": "https://na.leafletscdn.com/thumbor/GXhtGTdpGMG1xoxXjlHMpp6K8v0=/0x0/filters:format(webp):quality(65)/com.br/data/157/485508/0.jpg?t=1796053444"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Colombo",
+   "url": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4",
+   "http": 200,
+   "bytes_baixados": 949928,
+   "sha256": "638e28309255adba426429097c82fd4b001644c3447e899ee3961409ac7e14ee",
+   "titulo_pagina": "Ofertas e Promoções | Lojas Colombo",
+   "capa_url": ""
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Magazine Luiza",
+   "url": "https://www.facebook.com/reel/2605712276608776/",
+   "http": 200,
+   "bytes_baixados": 503430,
+   "sha256": "1a146b982ff38e213c3c6e4f7bd935979b27db499afa9af4df1aecd69fea3122",
+   "titulo_pagina": "Facebook",
+   "capa_url": "https://scontent-sjc6-1.xx.fbcdn.net/v/t15.5256-10/896799170_2605712309942106_7492340893791911869_n.jpg?_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=596eb7&amp;_nc_ohc=KdivO8Xr9eoQ7kNvwFb66Q2&amp;_nc_oc=AdoZG-6uW_lT5hwzx4GWMKou5AhTUHx-lslCiQvk3SCB0vDEd9q8AtT9ZwzHgs8FzW61HCO9d2ndUnpB6dtPuRjo&amp;_nc_zt=23&amp;_nc_ht=scontent-sjc6-1.xx&amp;_nc_gid=6llDA4eDBBuwsY8a5zDqqA&amp;_nc_ss=7b30f&amp;oh=00_AQWr8h-MojiusDCI9MUdU5X2s3FTx_ajYrVD69yJui3SrQ&amp;oe=6B2BE9A7"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Lojas Renner",
+   "url": "https://www.lojasrenner.com.br/",
+   "http": 200,
+   "bytes_baixados": 190103,
+   "sha256": "054a6e016a4fe50eebfb32810806801c9b8a6ccf59b437638934bbe44f3c6fbd",
+   "titulo_pagina": "Moda Feminina, Masculina, Infantil e Perfumes | Renner",
+   "capa_url": ""
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Tumelero",
+   "url": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
+   "http": 200,
+   "bytes_baixados": 706893,
+   "sha256": "0e34fe2678d19f73b43fb36bace53679f3abb963d7002556e0fcc760d0be96cd",
+   "titulo_pagina": "Instagram",
+   "capa_url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958141645_18650228047025432_3817581841758714934_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=vY2CuL_QBh8Q7kNvwHhy4-0&amp;_nc_oc=AdoK2CHAwQjkyCLfqFr19r80ou-OpwCXv6LRcekzjB28vUkPk7eZQKP_gSKmS9mq4Y51a2L9AlQH-8kbNyCdT-AN&amp;_nc_zt=23&amp;_nc_ht=scontent-dfw5-1.cdninstagram.com&amp;_nc_gid=ThfeLiXy5A6mBdj77Q5-MA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQVJkqlDKlzBmrlJuGYlGAvQ9tImgzrfBVCoqcrjDV9j5Q&amp;oe=6B2BF0B9"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Farmácias São João",
+   "url": "https://www.instagram.com/p/DhD8VijmKls/",
+   "http": 200,
+   "bytes_baixados": 703969,
+   "sha256": "3a10217c9cc0b3dda076d33f7cb45357029ed665e62186dcb56d6c09ee5c3a57",
+   "titulo_pagina": "Instagram",
+   "capa_url": "https://scontent-den2-1.cdninstagram.com/v/t51.82787-15/958367828_18511753060107372_7014233574543864844_n.jpg?stp=c216.0.648.648a_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=fCyeLldBxlkQ7kNvwFEQjUJ&amp;_nc_oc=AdrkXHfGXqUEk-ZR0_1UTS6tz_Ivj5OCRoqPSaehT8nxvoUFWsZd9swoeGhCsi-GfiQQbo9Mp-rd1TcZYx3SvVj9&amp;_nc_zt=23&amp;_nc_ht=scontent-den2-1.cdninstagram.com&amp;_nc_gid=TQxDQ5MxdHkwkJ8viTikgw&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlAhUKLDwVChUCAAAA&amp;oh=00_AQWwAndLUyEkpmMf6G_JLxKuBtZLNonsUzSQFSeSrYkwsQ&amp;oe=6B2C13A6"
+  },
+  {
+   "data": "2026-12-19",
+   "loja": "Agafarma São Miguel",
+   "url": "https://www.instagram.com/reel/DgAMfejEsrB/",
+   "http": 200,
+   "bytes_baixados": 707975,
+   "sha256": "88d60d75dae23ccba48cc9e0de0d026ec12f8d8911d766e9dbb408213b48db50",
+   "titulo_pagina": "Instagram",
+   "capa_url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/918032885_18132506519485327_1216513595979478628_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=oM1UrIPCNnMQ7kNvwH1l0-G&amp;_nc_oc=AdqCQlpWCVoCOItUfp1SJN7mx-5UIDTGgwnHM1ED8zh7pOlV75TFW0KdkWpbUJvhqUwJulTexk4iuAXI3sUMjCLR&amp;_nc_zt=23&amp;_nc_ht=scontent-dfw5-1.cdninstagram.com&amp;_nc_gid=qvl-LAy45mBnYd1bERN-bQ&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQX6-EA6OmqK_nSmrQrVTsqF-DGi94lQIohpv3DxhqCtOg&amp;oe=6B2BE97A"
+  }
+ ],
+ "atualizado_em": "2026-12-19T07:02:32.679875+00:00",
+ "nota": "Arquivo histórico real: cada registro é um encarte, promoção ou preço publicado naquela data, com fonte. Página baixada fica registrada por tamanho e sha256 (a página em si não é republicada). Nada é estimado e nada antigo é apagado."
+}
