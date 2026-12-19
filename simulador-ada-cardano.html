@@ -56,6 +56,23 @@ canvas{height:auto;aspect-ratio:1100/340}
 .pizzaControle{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:12px}
 .pizzaControle output{font-weight:900;color:var(--cyan);white-space:nowrap}
 @media(max-width:700px){.pizzaWrap{grid-template-columns:1fr}.pizzaControle{grid-template-columns:1fr}}
+/* Lucro claro na pizza (19/12/2026): hoje x depois, de onde vem o ganho */
+.lucroBox{margin-top:14px;border:1px solid #14532d;background:linear-gradient(180deg,#052e1b66,#071426);border-radius:16px;padding:14px}
+.lucroBox h4{margin:0 0 10px;font-size:18px}
+.lucroFluxo{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.lucroPasso{background:#071426;border:1px solid var(--line);border-radius:14px;padding:12px}
+.lucroPasso small{color:var(--mut);display:block;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.lucroPasso b{font-size:clamp(20px,4vw,28px);display:block;margin:4px 0}
+.lucroPasso span{color:var(--mut);font-size:13px;line-height:1.45;display:block}
+.lucroSeta{display:grid;place-items:center;font-size:28px;color:var(--cyan);font-weight:950}
+.lucroTotal{margin-top:12px;text-align:center;background:#052e1b;border:1px solid #22c55e66;border-radius:14px;padding:14px}
+.lucroTotal small{color:#86efac;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.lucroTotal b{display:block;font-size:clamp(34px,7vw,52px);color:#4ade80;line-height:1.05}
+.lucroTotal span{color:#bbf7d0;font-size:14px}
+.lucroDeOnde{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.lucroDeOnde .mini b{font-size:20px}
+.lucroAviso{color:#fde68a;line-height:1.55;margin:12px 0 0}
+@media(max-width:700px){.lucroFluxo{grid-template-columns:1fr}.lucroSeta{transform:rotate(90deg);font-size:22px}.lucroDeOnde{grid-template-columns:1fr}}
 @media(max-width:600px){
  .tabs{display:none}
  .topin{gap:9px;padding:9px 0}.logo{width:36px;height:36px;font-size:21px;flex:0 0 auto}
@@ -164,8 +181,8 @@ canvas{height:auto;aspect-ratio:1100/340}
 </div>
 <div id="estrategias" class="strategy"></div>
 </div>
-<div class="card" style="margin-top:16px"><h3>🔁 Teste de rebalanceamento — tirar 10% a cada +2%</h3>
-<p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido da posição e guarda em reais (reserva). A <b>pizza</b> mostra em tempo real quanto fica em ADA e quanto vira reserva na tua carteira — arrasta os ciclos, toca numa fatia ou aperta ▶ Animar. Não vende nada de verdade e não precisa colocar dinheiro novo.</p>
+<div class="card" style="margin-top:16px"><h3>🔁 Rebalanceamento e lucro — tirar 10% a cada +2%</h3>
+<p class="hint">Regra testada: toda vez que a ADA sobe o percentual escolhido desde a última retirada, tira o percentual escolhido da posição e guarda em reais (reserva). A <b>pizza</b> mostra quanto fica em ADA e quanto vira reserva, e o <b>quadro verde logo abaixo dela mostra o lucro</b>: quanto tinhas hoje, quanto passas a ter, quanto é lucro ainda na ADA e quanto já ficou travado em reais. Arrasta os ciclos, toca numa fatia ou aperta ▶ Animar. Não vende nada de verdade e não precisa colocar dinheiro novo.</p>
 <div id="rebalanceamento"></div></div>
 <div class="card" style="margin-top:16px"><h3>🧾 Arquivo das corretoras — histórico de compra, venda e ganho</h3>
 <p class="hint">Envie o <b>CSV/TXT</b> exportado das corretoras (pode ser vários arquivos). A leitura é <b>só neste aparelho</b>: nada é enviado para o site, para a Receita ou para corretora. Colunas reconhecidas: data, moeda/ativo/par, tipo (compra/venda), quantidade, preço, total, taxa e corretora. Se vier CPF ou outro dado no arquivo, ele é ignorado — mas prefira exportar só o histórico de operações.</p>
@@ -521,14 +538,21 @@ function precosDiarios(){
    sem venda de verdade: é a foto da estratégia sobre o saldo informado. */
 let pizzaDados=null,pizzaFatia=null,pizzaTimer=null;
 function estadoPizza(n){
- const d=pizzaDados;let ada=d.qtd,reserva=0,taxas=0,preco=d.preco;
+ const d=pizzaDados;let ada=d.qtd,reserva=0,taxas=0,preco=d.preco,lucroTravado=0;const passos=[];
  for(let i=0;i<n;i++){preco*=1+d.ganho/100;const vender=ada*d.tirar/100,bruto=vender*preco,t=bruto*d.taxa/100;
-  ada-=vender;reserva+=bruto-t;taxas+=t;}
- const valorAda=ada*preco,total=valorAda+reserva;
- return {n,ada,reserva,taxas,preco,valorAda,total,
+  ada-=vender;reserva+=bruto-t;taxas+=t;
+  /* Lucro travado nesta retirada = o pedaço vendido vale mais que valia hoje, menos a taxa */
+  const lucroPasso=vender*(preco-d.preco)-t;lucroTravado+=lucroPasso;
+  passos.push({ciclo:i+1,preco,vender,entrou:bruto-t,lucroPasso,ada,reserva,total:ada*preco+reserva});}
+ const valorAda=ada*preco,total=valorAda+reserva,hoje=d.qtd*d.preco;
+ const lucroAda=ada*(preco-d.preco),lucro=total-hoje,hold=d.qtd*preco;
+ return {n,ada,reserva,taxas,preco,valorAda,total,hoje,lucro,lucroAda,lucroTravado,passos,
+  lucroPct:hoje?lucro/hoje*100:0,altaPct:d.preco?(preco/d.preco-1)*100:0,
   pctAda:total?valorAda/total*100:100,pctReserva:total?reserva/total*100:0,
-  hold:d.qtd*preco};
+  hold,holdLucro:hold-hoje};
 }
+const brlSinal=v=>(v>0?'+':v<0?'−':'')+brl(Math.abs(v));
+const pctSinal=v=>(v>0?'+':v<0?'−':'')+num(Math.abs(v),1)+'%';
 function desenharPizza(n){
  const c=$('pizzaReb');if(!c||!pizzaDados)return;
  const slider=$('pizzaCiclos');
@@ -547,11 +571,15 @@ function desenharPizza(n){
   x.globalAlpha=(!pizzaFatia||sel)?1:0.45;x.fillStyle=f.cor;x.fill();
   x.globalAlpha=1;x.strokeStyle='#050f1e';x.lineWidth=5;x.stroke();ang=fim;
  });
- x.fillStyle='#eef4ff';x.textAlign='center';
- x.font='900 44px system-ui';x.fillText(brl(e.total),cx,cy-4);
- x.font='600 25px system-ui';x.fillStyle='#93a7c2';
- x.fillText(e.n===0?'hoje, sem tirar nada':e.n+' retirada(s) de '+num(pizzaDados.tirar,0)+'%',cx,cy+34);
- x.fillText('preço simulado '+brl(e.preco),cx,cy+68);
+ x.textAlign='center';
+ x.font='800 24px system-ui';x.fillStyle='#86efac';
+ x.fillText(e.n===0?'HOJE':'LUCRO NESTE CAMINHO',cx,cy-58);
+ x.font='950 50px system-ui';x.fillStyle=e.lucro>=0?'#4ade80':'#fb7185';
+ x.fillText(e.n===0?brl(e.hoje):brlSinal(e.lucro),cx,cy-6);
+ x.font='700 27px system-ui';x.fillStyle='#eef4ff';
+ x.fillText('total '+brl(e.total),cx,cy+36);
+ x.font='600 24px system-ui';x.fillStyle='#93a7c2';
+ x.fillText(e.n===0?'sem tirar nada':e.n+' retirada(s) · preço '+brl(e.preco),cx,cy+70);
  const out=$('pizzaCiclosOut');if(out)out.textContent=e.n===0?'0 ciclos (hoje)':e.n+' ciclo(s) de +'+num(pizzaDados.ganho,1)+'%';
  const legA=$('pizzaLegAda'),legR=$('pizzaLegReserva'),info=$('pizzaInfo');
  if(legA){legA.innerHTML='🩵 <b>Continua em ADA — '+num(e.pctAda,1)+'%</b><br>'+num(e.ada)+' ADA ≈ '+brl(e.valorAda);
@@ -563,6 +591,26 @@ function desenharPizza(n){
   info.innerHTML=(pizzaDados.exemplo?'⚠️ Exemplo com 1.000 ADA — consulta teu endereço ou informa tua quantidade para a pizza usar <b>tua carteira real</b>. ':'Pizza com <b>teu saldo de '+num(pizzaDados.qtd)+' ADA</b>, sem colocar dinheiro novo. ')
    +(e.n===0?'Arrasta o controle ou aperta ▶ Animar para ver cada retirada de '+num(pizzaDados.tirar,0)+'% a cada +'+num(pizzaDados.ganho,1)+'%.'
     :'Depois de '+e.n+' retirada(s): restam '+num(e.ada)+' ADA ('+num(e.ada/pizzaDados.qtd*100,1)+'% das ADA de hoje) e '+brl(e.reserva)+' em reserva. Taxas no caminho: '+brl(e.taxas)+'. Contra não tirar nada ('+brl(e.hold)+'), diferença de <b class="'+(dif>=0?'pos':'neg')+'">'+brl(dif)+'</b> neste caminho de alta — a reserva é o que fica protegido se depois cair.');
+ }
+ const lucroEl=$('pizzaLucro');
+ if(lucroEl){
+  const ultimo=e.passos[e.passos.length-1];
+  lucroEl.innerHTML=
+  '<h4>💰 Onde aparece o lucro? Aqui, passo a passo</h4>'
+  +'<div class="lucroFluxo">'
+  +'<div class="lucroPasso"><small>1 · Hoje (começo)</small><b>'+brl(e.hoje)+'</b><span>'+num(pizzaDados.qtd)+' ADA × '+brl(pizzaDados.preco)+' por ADA. Este é o teu dinheiro de hoje, ainda sem lucro nesta simulação.</span></div>'
+  +'<div class="lucroSeta">➜</div>'
+  +'<div class="lucroPasso"><small>2 · Depois de '+e.n+' retirada(s)</small><b>'+brl(e.total)+'</b><span>Preço simulado sobe para '+brl(e.preco)+' ('+brlSinal(e.altaPct).replace('R$','')+'%). Fica '+brl(e.valorAda)+' em ADA + '+brl(e.reserva)+' guardados em reais.</span></div>'
+  +'</div>'
+  +'<div class="lucroTotal"><small>'+(e.n===0?'Lucro até aqui':'Lucro total neste caminho')+'</small><b>'+brlSinal(e.lucro)+'</b><span>'+brl(e.total)+' − '+brl(e.hoje)+' de hoje = '+brlSinal(e.lucro)+' ('+pctSinal(e.lucroPct)+' sobre o valor de hoje)</span></div>'
+  +'<div class="lucroDeOnde">'
+  +'<div class="mini"><small>🩵 Lucro ainda dentro da ADA que ficou</small><b class="'+(e.lucroAda>=0?'pos':'neg')+'">'+brlSinal(e.lucroAda)+'</b><br><span style="color:var(--mut)">'+num(e.ada)+' ADA valem '+brl(e.valorAda)+' agora. Se o preço cair, este pedaço do lucro pode sumir.</span></div>'
+  +'<div class="mini"><small>🟢 Lucro já travado nas retiradas</small><b class="'+(e.lucroTravado>=0?'pos':'neg')+'">'+brlSinal(e.lucroTravado)+'</b><br><span style="color:var(--mut)">Já saiu da ADA nas retiradas, descontadas as taxas de '+brl(e.taxas)+'. Este pedaço não cai mais com o preço.</span></div>'
+  +'<div class="mini"><small>🏦 Dinheiro guardado em reais</small><b>'+brl(e.reserva)+'</b><br><span style="color:var(--mut)">Atenção: isto <b>não é tudo lucro</b>. A maior parte é o teu próprio dinheiro que saiu da ADA; o lucro dentro dele é só '+brlSinal(e.lucroTravado)+'.</span></div>'
+  +'</div>'
+  +(ultimo?'<p style="color:var(--mut);line-height:1.55">Última retirada (ciclo '+ultimo.ciclo+'): vendeu '+num(ultimo.vender)+' ADA a '+brl(ultimo.preco)+', entraram <b>'+brl(ultimo.entrou)+'</b> na reserva e o lucro travado nessa retirada foi <b class="pos">'+brlSinal(ultimo.lucroPasso)+'</b>.</p>':'<p style="color:var(--mut);line-height:1.55">Arrasta o controle para 1, 2, 3… ciclos ou aperta ▶ Animar: o lucro aparece aqui a cada retirada.</p>')
+  +'<p style="color:var(--mut);line-height:1.55">Se <b>não tirasse nada</b>, neste mesmo caminho de alta terias '+brl(e.hold)+' (lucro de '+brlSinal(e.holdLucro)+'). Tirar rende <b class="'+(dif>=0?'pos':'neg')+'">'+brlSinal(dif)+'</b> a mais/menos que não tirar — em troca, '+num(e.pctReserva,1)+'% já fica protegido em reais se depois cair.</p>'
+  +'<p class="lucroAviso">⚠️ Este lucro é <b>comparado com o valor de hoje</b> nesta simulação de alta. Não é o lucro desde que compraste: para esse, preenche “Preço médio que pagou por ADA” acima. E é só simulação — nada foi vendido e o preço pode cair em vez de subir.</p>';
  }
 }
 function selecionarFatia(f){pizzaFatia=(pizzaFatia===f)?null:f;desenharPizza();}
@@ -607,6 +655,7 @@ function desenharRebalanceamento(adaQtd){
     <p id="pizzaInfo" style="color:var(--mut);line-height:1.55"></p>
    </div>
   </div>
+  <div class="lucroBox" id="pizzaLucro" aria-live="polite"></div>
  <p>${exemplo?'Exemplo com <b>1.000 ADA</b> (informe tua quantidade ou consulte o endereço para usar teu saldo).':'Com teu saldo de <b>'+num(qtd)+' ADA</b>.'}
  No histórico carregado (${precos.length} dia(s), de ${brl(precos[0])} a ${brl(r.precoFinal)}), a regra disparou <b>${r.gatilhos} vez(es)</b>.</p>
  <div class="resultgrid">
