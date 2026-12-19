@@ -1,7 +1,7 @@
 {
  "nome": "Simulador ADA Cardano — estratégias",
  "autor": "Matheus Farias (@matheusfs1992), São Leopoldo/RS",
- "atualizado_em": "2026-12-19T19:44:47.160291+00:00",
+ "atualizado_em": "2026-12-19T19:53:44.667296+00:00",
  "pagina": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html",
  "aviso": "Simulação educacional: sem compra, sem venda automática, sem bot, sem alavancagem e sem promessa de lucro. Não é recomendação de investimento. Endereço público é só leitura; nunca cole frase-semente ou chave privada.",
  "privacidade": "Esta API não contém endereço de carteira, saldo real nem operações de ninguém. Exemplo com 1.000 ADA; use as fórmulas para outro saldo.",
@@ -9,12 +9,12 @@
   "nome": "Rebalanceamento sem dinheiro novo",
   "regra": {
    "gatilho_alta_pct": 2.0,
-   "tirar_da_posicao_pct": 10.0,
+   "tirar_do_ganho_pct": 10.0,
    "taxa_por_operacao_pct": 0.5,
    "aporte_novo_brl": 0,
    "ciclos_tabela": 10
   },
-  "descricao": "Não colocar dinheiro novo. A cada alta de 2% no preço, tirar 10% da posição em ADA e guardar em reais (reserva). Protege parte do ganho se depois cair; em alta forte rende menos que não tirar nada e a posição encolhe rápido (após 10 retiradas restam 34,9% das ADA).",
+  "descricao": "Não colocar dinheiro novo. A cada alta de 2% no preço, tirar 10% DO GANHO dessa alta e guardar em reais (reserva). Exemplo: 1.000 ADA a R$ 0,75 sobem 2% = ganho de R$ 15; tira só R$ 1,50. Mexe pouco na posição (após 10 retiradas restam ~98,1% das ADA) e protege só uma fatia pequena numa queda; quase todo o ganho continua na ADA.",
   "tabela_exemplo": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada/api/rebalanceamento.json"
  },
  "estrategias_da_carteira": [
@@ -54,7 +54,7 @@
   "resultado_vs_custo_brl": "quantidade_ada * (preco_brl - custo_medio_brl)",
   "preco_para_meta_brl": "meta_brl / quantidade_ada",
   "staking_ano_ada": "quantidade_ada * 0.03",
-  "rebalanceamento_ciclo": "preco *= 1.02; vender = ada * 0.10; reserva += vender * preco * (1 - 0.005); ada -= vender",
+  "rebalanceamento_ciclo": "preco_antigo = preco; preco *= 1.02; ganho = ada * (preco - preco_antigo); bruto = ganho * 0.10; vender = bruto / preco; reserva += bruto * (1 - 0.005); ada -= vender",
   "lucro_total_vs_hoje_brl": "(ada_restante * preco + reserva) - valor_de_hoje",
   "lucro_travado_brl": "soma de vender * (preco_da_retirada - preco_de_hoje) - taxas"
  },
