@@ -307,3 +307,16 @@ mercado. Página: `encartes-mercado.html` (lê `arquivos.json`).
   encartes salvos (mercados e lojas), capa/"Folhear"/"pág. N"
   também abrem o folheador. Mercado novo coletado entra sozinho:
   a lista vem do `arquivos.json`, nada é fixo no código.
+
+## Supermercado Vasconcelos — Facebook/Instagram (19/12/2026)
+
+Link share enviado pelo Matheus (`facebook.com/share/1A9WUfYB1Y/`)
+= **Supermercado Vasconcelos** (Av. Henrique Bier, 1091, Campina;
+`@supermercado.vasconcelos`). Mesmo esquema do Diehl/Monaco:
+`coletar_vasconcelos` vigia o perfil todo dia e os posts de encarte
+listados em `encartes-facebook.json`/`encartes-instagram.json` são
+copiados para dentro do site com dedupe. Entraram: Super Oferta
+carne moída 14/12/2026 e Ofertas do Hortifruti 02/12/2026
+(Facebook) e Quarta do Açougue 16/12/2026 (Instagram) — vencidos/
+referência, com preços conferidos no histórico. Post novo:
+adicionar no JSON da rede onde saiu.
