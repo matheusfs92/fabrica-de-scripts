@@ -567,7 +567,8 @@ def imagens_da_pagina(url_pagina):
         chave = sem_acento(src)
         if any(t in chave for t in ("encarte", "folheto", "catalogo", "oferta",
                                     "campanha", "banner", "tabloide", "jornal")) \
-                and not any(t in chave for t in ("logo", "icon", "sprite", "avatar")):
+                and not any(t in chave for t in ("logo", "icon", "sprite", "avatar",
+                                                 "selo", "badge", "sticker")):
             candidatos.append(src)
     vistos, urls = set(), []
     for c in candidatos:
