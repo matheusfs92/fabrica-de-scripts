@@ -181,3 +181,21 @@ aparecem na hora durante a montagem, o link/botão verde cria um site
 novo no padrão Muse se o rascunho não estiver no padrão, e a abertura
 automática é agendada no começo do script (abre mesmo se outra parte
 da inicialização falhar).
+
+### Reconstrução: aplicativo de telas separadas (19/12/2026, noite)
+
+O Matheus achou o resultado "muito ruim, nem perto" dos sites dele —
+e tinha razão: era uma página gigante de blocos empilhados com texto
+genérico ("Consulte o valor"). O gerador foi reconstruído: com topo +
+destaque, o site gerado é um **aplicativo de telas separadas** igual
+aos sites dele — **Início, Destaques, Buscar, Como funciona e
+Contato** — trocando pelo menu inferior (indicadores e atalhos também
+trocam de tela), sem página gigante. A busca mostra **resultados em
+cards, filtro por selo e o menor valor destacado** (🏆). São **6
+destaques com selo, valor e descrição de verdade** por tipo de site,
+galeria com legendas, 6 atalhos e dúvidas mais completas. Os exemplos
+dos meus sites carregam os **dados reais** de cada site (71 empresas,
+café a R$ 21,99, 601 áudios, 164 comandos…). Sem JavaScript, todas as
+telas aparecem uma embaixo da outra; na montagem bloco a bloco, todas
+ficam visíveis para acompanhar. A nota de qualidade cobra telas,
+busca com resultado, cards completos e 6 destaques.
