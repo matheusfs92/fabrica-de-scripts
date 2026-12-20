@@ -490,6 +490,8 @@ a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-
 </div>
 <div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🔺 Subiu ou desceu?</h2><p>Última coleta contra a anterior, produto a produto.</p></div></div>
 <div class="cartao-hist" id="lista-variacoes"><p class="nota">Carregando histórico…</p></div>
+<div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">📅 Inflação ano a ano dos encartes</h2><p>Mesmo produto, tamanho e mercado, ano contra ano. Índice dos encartes acompanhados — não é inflação oficial. Encarte vencido nunca é excluído: fica guardado para esta comparação.</p></div></div>
+<div class="cartao-hist" id="inflacao-ano-a-ano"><p class="nota">Carregando comparação ano a ano…</p></div>
 <div class="cab" style="margin-top:24px"><div><h2 style="font-size:22px">🗂️ Encartes que já passaram</h2><p>Guardados para comparar a oferta de hoje com a de antes.</p></div></div>
 <div class="lista" id="encartes-passados"></div>
 </section>
@@ -565,7 +567,7 @@ a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-
 <p>Para qualquer pessoa conferir, repetir e cobrar a gente se algo estiver errado.</p></div></div>
 <div class="pn-metodo">
 <div class="pn-painel"><h3>1 · De onde vem o preço</h3><p>De encarte oficial, loja online do mercado ou conferência com fonte publicada. Cada preço guardado leva produto, mercado, data e link da fonte. Preço que está só dentro da imagem do encarte não vira número automático.</p></div>
-<div class="pn-painel"><h3>2 · O que fica guardado</h3><p>Encartes e preços antigos não são apagados: ficam salvos neste site com a data, para comparar a oferta de hoje com a de antes. Encarte vencido é marcado como referência, nunca como oferta atual.</p></div>
+<div class="pn-painel"><h3>2 · O que fica guardado</h3><p>Regra permanente: nenhum encarte vencido, cópia, página, print ou preço histórico é excluído automaticamente. Fica salvo neste site com data, validade, fonte e sha256, pesquisável e folheável como referência — só sai da oferta vigente e do menor preço atual. É isso que permite comparar a inflação ano a ano daqui a anos.</p></div>
 <div class="pn-painel"><h3>3 · Embalagem menor, preço igual?</h3><p>Quando dá, compara pelo peso ou volume: um pacote de 400&nbsp;g a R$&nbsp;8,00 equivale a R$&nbsp;10,00 em 500&nbsp;g. Se a embalagem encolheu e o preço não, isso é aumento disfarçado — a comparação tem que ser na mesma quantidade.</p></div>
 </div>
 <div class="pn-formula">Variação de um produto = (preço novo ÷ preço anterior − 1) × 100. &nbsp;Exemplo: de R$&nbsp;10,00 para R$&nbsp;11,00 = <b>+10%</b>. Alta aparece em vermelho, queda em verde.</div>
@@ -996,6 +998,15 @@ async function carregarHistorico(){
   /* as capas do histórico vêm da cópia guardada neste site */
   if(!arquivosSalvos.encartes.length)await carregarSalvos('mercado');
   renderHistorico();
+  try{
+    const anual=await fetch(urlJson('encartes-mercados/api/inflacao-ano-a-ano.json'),semCache).then(r=>r.json());
+    const pares=(anual.produtos||[]).filter(i=>i.anos_comparaveis>1);
+    const resumo=anual.resumo_cesta_higiene||{};
+    $('#inflacao-ano-a-ano').innerHTML=
+      `<p class="nota" style="margin-top:0">Anos guardados: <b>${(anual.anos_presentes||[]).join(', ')||'—'}</b> · cesta: ${resumo.cesta?.pares_comparaveis||0} par(es) comparável(is)${resumo.cesta?.variacao_media_pct!=null?' · variação média '+resumo.cesta.variacao_media_pct+'%':''} · higiene: ${resumo.higiene?.pares_comparaveis||0} par(es)${resumo.higiene?.variacao_media_pct!=null?' · variação média '+resumo.higiene.variacao_media_pct+'%':''}</p>`+
+      (pares.length?pares.slice(0,30).map(i=>`<div class="linha-var"><div class="info"><b>${esc(i.produto)}</b><small>${esc(i.local)} · ${i.anos.map(a=>a.ano+': '+dinheiro(a.preco_mediana)+' ('+a.coletas+' coleta'+(a.coletas>1?'s':'')+')').join(' → ')}</small></div><span class="variacao ${i.anos[i.anos.length-1].variacao_pct>0?'sobe':'desce'}">${i.anos[i.anos.length-1].variacao_pct>0?'🔺 +':'🔻 '}${i.anos[i.anos.length-1].variacao_pct}%</span></div>`).join('')
+        :`<p class="nota" style="margin:0">Ainda não há o mesmo produto+tamanho+mercado em anos diferentes para comparar sem chute. O histórico de ${(anual.anos_presentes||[]).join(' e ')} já está guardado e nunca será excluído; quando a coleta de outro ano chegar, a comparação aparece aqui sozinha.</p>`);
+  }catch(e){$('#inflacao-ano-a-ano').innerHTML='<p class="nota">Comparação ano a ano indisponível agora; o histórico continua guardado.</p>'}
 }
 
 
