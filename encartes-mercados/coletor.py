@@ -94,6 +94,11 @@ com sucesso; ou os produtos do dados.json anterior), marcando cada
 produto como preservado + fonte bloqueada + última conferência.
 Oferta vencida preservada continua referência, nunca vigente, e
 produto preservado NÃO entra no histórico como coleta de hoje.
+Regra permanente 20/12/2026 (Matheus): nenhum encarte vencido, cópia,
+página, print, preço histórico ou metadado é excluído automaticamente.
+Vencido sai da oferta vigente/menor preço atual e fica guardado como
+referência histórica pesquisável/folheável, para comparar a inflação
+ano a ano baseada nos encartes. Ver preservacao.py.
 """
 import hashlib, html as html_lib, ipaddress, json, os, re, shutil, socket, subprocess, sys, tempfile, unicodedata
 from datetime import datetime, timezone, timedelta
@@ -102,6 +107,8 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+import preservacao
 MACROMIX_API = "https://macromix-cms.azurewebsites.net"
 RISSUL_PAGINAS = [
     ("cesta", "https://www.rissul.com.br/mercearia/cereais/arroz"),
@@ -1078,8 +1085,11 @@ def arquivar_historico(saida):
             # duplicata do mesmo encarte: fica a versão com cópia
             # local registrada e mais campos, a outra sai do registro
             atual = enc_guardados[k]
+            # duplicata não é excluída: fica em registros históricos
+            hist.setdefault("encartes_registros_historicos", []).append(e)
             if (e.get("registro_local"), len(e)) > \
                     (atual.get("registro_local"), len(atual)):
+                hist["encartes_registros_historicos"].append(atual)
                 unicos[unicos.index(atual)] = e
                 enc_guardados[k] = e
             continue
@@ -1095,7 +1105,10 @@ def arquivar_historico(saida):
             enc_guardados[k].update(e)
         else:
             hist.setdefault("encartes", []).append(e); enc_guardados[k] = e
+    for p in hist["precos"]:
+        preservacao.enriquecer_preco(p)
     hist["precos"].sort(key=lambda p: (p["data"], p["produto"]))
+    hist["regra_preservacao"] = preservacao.REGRA
     hist["atualizado_em"] = datetime.now(timezone.utc).isoformat()
     hist.setdefault("nota", "Histórico real: cada registro é um preço "
                     "publicado/conferido naquela data, com fonte. Nada é estimado.")
@@ -1281,7 +1294,10 @@ def arquivar_lojas():
     for p in hist["produtos"]:
         if not p.get("categoria"):
             p["categoria"] = categoria_loja.get(p["loja"], "")
+    for p in hist["produtos"]:
+        preservacao.enriquecer_preco(p)
     hist["produtos"].sort(key=lambda p: (p["data"], p["loja"], p["preco"]))
+    hist["regra_preservacao"] = preservacao.REGRA
     hist["evolucao"] = calcular_evolucao_lojas(hist)
     hist["atualizado_em"] = datetime.now(timezone.utc).isoformat()
     hist["nota"] = ("Arquivo histórico real: cada registro é um encarte, promoção ou "
@@ -1650,7 +1666,10 @@ def arquivar_arquivos(saida):
                     antigo = {**outra, **antigo,
                               "arquivos": (outra.get("arquivos", [])
                                            + antigo.get("arquivos", []))}
-                del por_id[outro_id]
+                antigo.setdefault("ids_historicos", [])
+                if outro_id not in antigo["ids_historicos"]:
+                    antigo["ids_historicos"].append(outro_id)
+                del por_id[outro_id]  # só o id antigo sai; arquivos e registro ficam
         # mesma página baixada de outra rede (ex.: capa do Facebook e
         # do Instagram) tem sha diferente mas é a MESMA página: o
         # rótulo novo (capa/pagina-NN) substitui o antigo, sem
@@ -1672,9 +1691,19 @@ def arquivar_arquivos(saida):
             return True
         juntos = {a["sha256"]: a for a in antigo.get("arquivos", [])
                   if manter_antigo(a)}
+        # Regra permanente: página substituída (mesmo rótulo, outra
+        # cópia) NÃO é excluída — vai para arquivos_historicos.
+        historicos = {a["sha256"]: a for a in
+                      antigo.get("arquivos_historicos", [])}
+        for a in antigo.get("arquivos", []):
+            if not manter_antigo(a):
+                historicos[a["sha256"]] = {**a, "preservado_permanente": True}
         for a in arquivos:
             juntos[a["sha256"]] = a
         entrada = {**antigo, **dados, "id": id_encarte,
+                   "arquivos_historicos": sorted(historicos.values(),
+                                                 key=lambda a: a["arquivo"]),
+                   "ids_historicos": antigo.get("ids_historicos", []),
                    "arquivos": sorted(juntos.values(),
                                       key=lambda a: a["arquivo"]),
                    "total_bytes": sum(a["bytes"] for a in juntos.values()),
@@ -1742,7 +1771,16 @@ def arquivar_arquivos(saida):
             "fonte_url": loja.get("copia_post_url") or loja.get("link", "")},
             urls, rotulos, print_bytes=print_bytes)
 
+    indice["encartes"] = list(por_id.values())
+    orfaos, dups, unicos = preservacao.reconciliar_orfaos(
+        indice, AQUI.parent)
+    por_id = {e["id"]: e for e in indice["encartes"]}
+    if orfaos:
+        print(f"preservação: {orfaos} arquivo(s) fora do índice "
+              f"reconciliados sem apagar ({dups} duplicados exatos "
+              f"registrados, {unicos} cópias únicas restauradas)")
     for e in por_id.values():
+        preservacao.enriquecer_encarte(e)
         for a in e.get("arquivos", []):
             gerar_miniatura(a)
     indice["encartes"] = sorted(por_id.values(),
@@ -1753,7 +1791,10 @@ def arquivar_arquivos(saida):
                       "imagem/PDF baixado da fonte, conferido pela assinatura do "
                       "arquivo e com sha256. Abrir aqui não depende do site da "
                       "loja continuar no ar. HTML de terceiro nunca é guardado. "
-                      "Encarte antigo não é apagado.")
+                      "Encarte antigo não é apagado. " + preservacao.REGRA)
+    (AQUI / "inventario-preservacao.json").write_text(
+        json.dumps(preservacao.inventario(indice),
+                   ensure_ascii=False, indent=1), "utf-8")
     caminho_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=1), "utf-8")
     total_arquivos = sum(len(e["arquivos"]) for e in indice["encartes"])
     total_mb = sum(e["total_bytes"] for e in indice["encartes"]) / 1048576
