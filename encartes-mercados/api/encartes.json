@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-20T16:06:35.082219+00:00",
+ "atualizado_em": "2026-12-20T16:12:15.324070+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -7,6 +7,8 @@
   "Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.",
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.",
+  "Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual.",
+  "inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.",
   "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  ],
  "total_encartes": 43,
@@ -534,7 +536,14 @@
      "bytes": 47022,
      "sha256": "98dcad8a70fdc8255dac8c3442e7633c3e98520fab2f000cff3cd22b26f83fa8"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-31",
+   "coletado_em": "2026-12-20T13:14:09.676827+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "lojas-colombo-natal-colombo-amigo-secreto",
@@ -567,7 +576,14 @@
      "bytes": 278078,
      "sha256": "70044b439986d9015dbdae494467ccf3848b82e59fb9cbb8b66cf03a56d957ac"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-31",
+   "coletado_em": "2026-12-20T13:14:04.533710+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas",
@@ -666,7 +682,21 @@
      "bytes": 264611,
      "sha256": "e059067fa3540c0323a65788d5cad6da87a7d80e07b576efd56e5f6d9fb1c3df"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-01-4f358b36.webp",
+     "tipo": "webp",
+     "bytes": 290470,
+     "sha256": "4f358b369bb6ab46ff4e877b490cbd51c2070711435ada62e8d6e2e9c2cac846"
+    }
+   ],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-31",
+   "coletado_em": "2026-12-20T13:13:58.656356+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "lojas-quero-quero-folheto-de-natal-grande-feira-de-natal",
@@ -693,7 +723,14 @@
      "bytes": 267737,
      "sha256": "6ea4ca67fbc7f0ae07ed295e3a490f71fe56ddbfd4e4a6b0e681bc901b49e3a2"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:41.900244+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "lojas-renner-ofertas-de-moda-no-site-oficial",
@@ -768,7 +805,14 @@
      "bytes": 7348,
      "sha256": "00efd2df0dc315ff072451e9e02e30278c3ef85187274f929c188a34566e146b"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-19T07:12:50.689747+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "magazine-luiza-achadinhos-da-lu-natal",
@@ -789,7 +833,14 @@
      "bytes": 427746,
      "sha256": "e28a61050a501e5faeeb7e4fdc5130955f99b9c0c2b957a0382d5ccd2bc663fc"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:14:05.836304+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "panvel-farmacias-natal-panvel-ofertas-no-site",
@@ -810,7 +861,14 @@
      "bytes": 353838,
      "sha256": "612094d86da0ff1c6d9ee8d5ecc5d972f73c41e2527e8ffe39c7001e0ffddc04"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:14:09.085161+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo",
@@ -831,7 +889,14 @@
      "bytes": 44648,
      "sha256": "532475f14448f85192615e54b74d0cd509e7602a35f901e5483afdfcb7287043"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-25",
+   "validade_fim": "2026-12-27",
+   "coletado_em": "2026-12-20T13:14:07.671430+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "agafarma-sao-miguel-promocoes-nas-redes-da-loja",
@@ -852,7 +917,14 @@
      "bytes": 70946,
      "sha256": "abdd6277d7977209000ffc6b535f4d8afda19cca6e3c817e9cd7de77b42751a2"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-19",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-20T13:14:10.832649+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc",
@@ -921,7 +993,14 @@
      "bytes": 373780,
      "sha256": "f901c99936772503e21635ec75dbaf76a15ca420e9f3f41eb40708d9b64c70bf"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-17",
+   "validade_fim": "2026-12-20",
+   "coletado_em": "2026-12-20T13:13:52.798820+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1",
@@ -984,7 +1063,14 @@
      "bytes": 811059,
      "sha256": "3358b8ac1850260ddbd7a38b5d1dbd1c95f7589835aee4427a4523ee39e7db21"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-17",
+   "validade_fim": "2026-12-23",
+   "coletado_em": "2026-12-19T07:12:29.244938+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-natal-macromix-especial-presentes-14-a-23-12-14-12",
@@ -1047,7 +1133,14 @@
      "bytes": 400069,
      "sha256": "b8ddc179624ff98f27b3a2cb692ce44cd4292d968b4796d956189f37b0915ff2"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-23",
+   "coletado_em": "2026-12-19T07:12:25.852339+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dheujaqasv8",
@@ -1122,7 +1215,14 @@
      "bytes": 503281,
      "sha256": "b0e55a26e6ac32a35adf8eb2c40b250c470a1621189551a0858c81f1e539421b"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-18",
+   "validade_fim": "2026-12-20",
+   "coletado_em": "2026-12-19T21:03:22.529507+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l",
@@ -1173,7 +1273,21 @@
      "bytes": 205485,
      "sha256": "493434976f42edc1c592d90547764a0e100e6591791ecfc4f0268b6fbb95854a"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/capa-9fe73cda.jpg",
+     "tipo": "jpg",
+     "bytes": 231733,
+     "sha256": "9fe73cda7fb3fb29fb2c678b81a79a77aa52fe442964343b320a498ef8ece479"
+    }
+   ],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-18",
+   "validade_fim": "2026-12-20",
+   "coletado_em": "2026-12-20T13:13:53.619852+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql",
@@ -1194,7 +1308,14 @@
      "bytes": 268296,
      "sha256": "3c38092c246bb063d3ce61b5de83e9d44f6ddc36e755ef2051ff3071d2571646"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-07",
+   "validade_fim": "2026-12-07",
+   "coletado_em": "2026-12-20T13:13:54.789771+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l",
@@ -1215,7 +1336,14 @@
      "bytes": 265360,
      "sha256": "013f4b8460ee977ef697257aec32ba706c20c743207a2669e4e1a34788430846"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-14",
+   "coletado_em": "2026-12-20T13:13:55.273630+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql",
@@ -1236,7 +1364,14 @@
      "bytes": 221204,
      "sha256": "d52359deaaa8e3a2120ef313d0104e43bdb462285aae0349f8c979881bbfabb8"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-01",
+   "validade_fim": "2026-12-02",
+   "coletado_em": "2026-12-20T13:13:54.622415+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-cooperado-ocergs-10-a-19-12-10-12-2026",
@@ -1257,7 +1392,14 @@
      "bytes": 2326839,
      "sha256": "ee6318522259c32fa74be3ad6d871821b4c9f8e5486ef2962f7feeb86cc5a418"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-10",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:13.877215+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei",
@@ -1284,7 +1426,14 @@
      "bytes": 782744,
      "sha256": "d0d700d4856242b70dde823ecb3a6cc3167f5f52805bfc91e9b440f93cd6f8f3"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-16",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-19T07:12:33.881161+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a",
@@ -1305,7 +1454,14 @@
      "bytes": 1257357,
      "sha256": "fef08a781f46c653331d0db2c83f8d7ce69a6fee2cbefa3cf7f62588f8b15b35"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-18",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:16.741065+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-macromix-vem-fazer-negocio-21-12-21-12-2026",
@@ -1326,7 +1482,14 @@
      "bytes": 903598,
      "sha256": "73ef14807ec6c6edd0ef6768050011ac74dffa006ee5f400b219f0c58c2508cc"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-21",
+   "validade_fim": "2026-12-21",
+   "coletado_em": "2026-12-19T07:12:22.490555+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1",
@@ -1389,7 +1552,14 @@
      "bytes": 825440,
      "sha256": "89c756c85389c8765f3e39d8c6010d706d7ea367ecee9f7ae4890b91933aa08e"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-10",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-19T07:12:37.101092+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026",
@@ -1416,7 +1586,14 @@
      "bytes": 660932,
      "sha256": "b31be42b06d4f9a307b49cc12a96ecfc1d7b39398884f13033758be920b900c7"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:20.053761+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgz36esb1ef",
@@ -1491,7 +1668,14 @@
      "bytes": 400306,
      "sha256": "018a57313c1c540963e130426b20a0dade1b9fc4b63cb54197c194ff3e11351e"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-01",
+   "validade_fim": "2026-12-03",
+   "coletado_em": "2026-12-19T21:05:16.964407+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgqqbrbkuri",
@@ -1566,7 +1750,14 @@
      "bytes": 596451,
      "sha256": "a3318ed51ac6e0eb4b213cc756fcb4e0a145c996c19bf8c206bd9488b1c1a1f9"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-08",
+   "validade_fim": "2026-12-10",
+   "coletado_em": "2026-12-19T21:04:31.627259+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8tlw_ebfu",
@@ -1641,7 +1832,14 @@
      "bytes": 616307,
      "sha256": "b22a243fc44ec7fc48e98216b72b00d96c1392ce44f5965eca9430a7db0bb357"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-15",
+   "validade_fim": "2026-12-17",
+   "coletado_em": "2026-12-19T21:03:39.617794+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgiiumkhq7h",
@@ -1716,7 +1914,14 @@
      "bytes": 387311,
      "sha256": "5c843cc714acdc2d433719041928af8735fbc75f29b7a3c10fad02e1a511a962"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-11-24",
+   "validade_fim": "2026-11-26",
+   "coletado_em": "2026-12-19T21:05:32.220248+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgoe4dhkdhh",
@@ -1779,7 +1984,14 @@
      "bytes": 426981,
      "sha256": "cf4933dc4fae99bf7f3c4e4fbe17e21c56e327f6f932f98c7a03a5ddc081e448"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-07",
+   "validade_fim": "2026-12-07",
+   "coletado_em": "2026-12-19T21:04:48.646794+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dg8ppgrhvnc",
@@ -1854,7 +2066,14 @@
      "bytes": 297147,
      "sha256": "14261b918510b78d6f84abe1734875735271a55b921711e74ce268aff6abde71"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-14",
+   "coletado_em": "2026-12-19T21:03:58.416861+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dggiqj2bp8p",
@@ -1929,7 +2148,14 @@
      "bytes": 489539,
      "sha256": "f911faff29319906f1d0a05ba841827bfbb7b6c0430284188d9fcc522fd48cc5"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-04",
+   "validade_fim": "2026-12-06",
+   "coletado_em": "2026-12-19T21:05:02.077502+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "maxireal-atacados-portao-sapiranga-estancia-velh-dgyuxptgnpp",
@@ -2004,7 +2230,14 @@
      "bytes": 679977,
      "sha256": "6a7a452d83a5179ea69a6669ee045f0450622371d897deb258f17e22d91153f9"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-11",
+   "validade_fim": "2026-12-13",
+   "coletado_em": "2026-12-19T21:04:13.175552+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm",
@@ -2025,7 +2258,14 @@
      "bytes": 263904,
      "sha256": "bc6f99dc637be276621ede669fbcc6aeaa8df61db0c4effb39ba07f98cad2697"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-10",
+   "validade_fim": "2026-12-10",
+   "coletado_em": "2026-12-20T13:13:54.942951+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp",
@@ -2046,7 +2286,14 @@
      "bytes": 245150,
      "sha256": "79eef1b3e5ef927875fa50f3f5c80fc492898a3bd1e36f3ffb8c0c43ef32294a"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-08",
+   "validade_fim": "2026-12-08",
+   "coletado_em": "2026-12-20T13:13:54.862333+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4",
@@ -2067,7 +2314,14 @@
      "bytes": 280383,
      "sha256": "1af3c23401bb159b800896fca2d4fd72b921a0264df17bd69ffc54d56f050b3f"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-15",
+   "validade_fim": "2026-12-15",
+   "coletado_em": "2026-12-20T13:13:55.763384+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "rede-avila-ofertas-45ef114d",
@@ -2106,7 +2360,14 @@
      "bytes": 2052063,
      "sha256": "f9eb2d5dab69e80b639b4db40a52145699309c1407bd637a799e924ea94bf8f0"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2024-04-11",
+   "validade_fim": "2024-04-14",
+   "coletado_em": "2026-12-19T15:26:34.673609+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl",
@@ -2127,7 +2388,14 @@
      "bytes": 518179,
      "sha256": "6ef5d23cc327e010ef2c5cf08759f30e6ab9c9ac4efbbf8ac63934e5f6e5d78d"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-11",
+   "validade_fim": "2026-12-11",
+   "coletado_em": "2026-12-20T13:13:55.064144+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl",
@@ -2148,7 +2416,14 @@
      "bytes": 645628,
      "sha256": "6b5807baeac0d7349a84e6a7312e5ba6c77c1473f15c829a71c7bf39eab2ba1c"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-15",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-20T13:13:56.548957+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal",
@@ -2169,7 +2444,14 @@
      "bytes": 297456,
      "sha256": "e9afe781ff4472da98797fdd404728b442bde935aaddc63795c6d4608412e503"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-02",
+   "validade_fim": "2026-12-02",
+   "coletado_em": "2026-12-20T13:13:54.711815+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq",
@@ -2190,7 +2472,14 @@
      "bytes": 209818,
      "sha256": "aa8bd37c876fbdab7818ba189abbc415c313b656866353d9329d5746903d7ad0"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-16",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-20T13:13:56.450764+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl",
@@ -2211,7 +2500,14 @@
      "bytes": 125765,
      "sha256": "cea381db748f09e4cd004f4d5ec80f53a7b0537c862a0f78076bb9e76ad7943c"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-14",
+   "coletado_em": "2026-12-20T13:13:55.454257+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a",
@@ -2232,7 +2528,14 @@
      "bytes": 89040,
      "sha256": "9c84ae7dd8093a08a592c1ce191efb63f067ded5fd159b9c3334e58e64d321c4"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-11-26",
+   "validade_fim": "2026-11-27",
+   "coletado_em": "2026-12-20T13:13:57.598377+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677",
@@ -2253,7 +2556,14 @@
      "bytes": 59728,
      "sha256": "00b3e734d8cc7bfc476ef5da65028acd211750f51273e6de0a5dd1c649936df5"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:13:57.709337+00:00",
+   "preservacao_permanente": true
   },
   {
    "id": "sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq",
@@ -2274,7 +2584,14 @@
      "bytes": 126547,
      "sha256": "4c3701519b225f4e151dcb72e352278cc4932466123550a0edec117c5ec7cbb5"
     }
-   ]
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:13:54.561634+00:00",
+   "preservacao_permanente": true
   }
  ]
 }
