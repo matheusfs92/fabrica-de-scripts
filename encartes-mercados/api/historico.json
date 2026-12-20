@@ -1,12 +1,13 @@
 {
- "atualizado_em": "2026-12-20T13:14:27.324440+00:00",
+ "atualizado_em": "2026-12-20T16:06:35.082219+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
   "Nunca invente preço: só use preco_brl presente nos registros, citando local, validade e fonte.",
   "Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.",
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
-  "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração."
+  "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.",
+  "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  ],
  "total_precos_mercados": 115,
  "total_precos_lojas": 26,
