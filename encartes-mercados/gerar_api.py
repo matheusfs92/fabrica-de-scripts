@@ -45,7 +45,12 @@ def precos_normalizados(dados, conferidos, lojas):
                     "preco_brl": p.get("preco"), "local": p.get("mercado"),
                     "categoria": p.get("categoria"), "validade": p.get("validade"),
                     "encarte": p.get("encarte"), "fonte": p.get("fonte"),
-                    "origem": "coleta automática"})
+                    "preservado": bool(p.get("preservado")),
+                    "fonte_bloqueada": bool(p.get("fonte_bloqueada")),
+                    "ultima_conferencia": p.get("ultima_conferencia"),
+                    "estado_validade": p.get("estado_validade"),
+                    "origem": ("preservado: fonte bloqueada, último dado bom"
+                               if p.get("preservado") else "coleta automática")})
     for p in conferidos.get("produtos", []):
         out.append({"tipo": "mercado", "produto": p.get("produto"),
                     "preco_brl": p.get("preco"), "local": p.get("mercado"),
@@ -123,6 +128,7 @@ def gerar():
         "Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.",
         "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
         "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.",
+        "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica.",
     ]
     endpoints = {
         "index": API + "index.json",
