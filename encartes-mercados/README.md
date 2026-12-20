@@ -449,3 +449,34 @@ Correção no `coletor.py`:
 - Teste: `python3 teste_preservacao.py` (offline, simula o 429;
   prova preservação, marcação, vencida=referência, sem duplicar na
   segunda rodada e sem inventar produto sem dado guardado).
+
+## Preservação permanente — encarte vencido nunca é excluído (20/12/2026)
+
+Decisão do Matheus: **não excluir nenhum encarte vencido**, para daqui a
+anos comparar a inflação ano a ano baseada nos encartes guardados.
+
+- Nenhum script, limpeza, backup ou atualização apaga encarte vencido,
+  cópia, página, print, preço histórico ou metadado. Vencido só sai da
+  oferta vigente e do menor preço atual; continua pesquisável e
+  folheável localmente como referência histórica.
+- Página substituída por cópia nova (mesmo rótulo) vai para
+  `arquivos_historicos`; id antigo de migração fica em `ids_historicos`;
+  arquivo no disco fora do índice é reconciliado por `preservacao.py`
+  (duplicado exato registrado como `copias_duplicadas`, cópia única
+  restaurada) — nada é apagado sem autorização explícita do Matheus.
+- Inventário com sha256 de tudo: `inventario-preservacao.json`
+  (também na API). Metadados mínimos por encarte/preço: local, cidade,
+  coleta, validade início/fim, fonte, arquivo local, sha256, produto
+  normalizado, marca, tamanho/unidade, preço, preço por unidade,
+  clube/normal, última conferência/preservado. Faltante = "não informado".
+- Comparação ano a ano: página de Histórico e
+  `api/inflacao-ano-a-ano.json` — mesmo produto+tamanho+local, mediana
+  das coletas de cada ano, variação em R$ e %, nº de coletas, resumo
+  cesta/higiene. É índice dos encartes acompanhados, **não** inflação
+  oficial. Sem o mesmo produto em anos diferentes, mostra aviso e não
+  estima nada.
+- Teste: `python3 teste_preservacao_permanente.py` (offline).
+- Auditoria de 20/12/2026: 43 encartes/186 arquivos no índice; 50
+  arquivos no disco fora do índice foram reconciliados sem apagar
+  (48 duplicados exatos registrados + 2 cópias únicas restauradas:
+  Lebes e Monaco). Inventário total: 236 arquivos registrados.
