@@ -7,11 +7,12 @@ Abrir: https://matheusfs92.github.io/fabrica-de-scripts/captacao-local.html
 ## Como usar, passo a passo
 
 1. **Meus dados**: confere nome, Instagram, WhatsApp, cidade, serviços e preços. Toca em salvar.
-2. **Captar clientes**: escolhe cidade, nicho e quantidade. Toca em gerar pedido, copia e cola na IA que tu usas.
-3. Cola a resposta inteira da IA no painel e toca em importar. Empresa repetida não entra de novo.
-4. **Minhas empresas**: toca numa empresa para ver mensagem de abordagem, pedido da prévia, status, follow-up, valores e notas.
-5. **Hoje**: mostra follow-ups e novos contatos para fazer no dia.
-6. **Resultados**: mostra contatos, respostas, fechamentos, conversão, receita e ticket médio.
+2. **1 · Captar clientes, busca gratuita**: escolhe nicho, bairro e cidade e toca em **Buscar grátis no OpenStreetMap**. Marca as empresas que fazem sentido e importa. Telefone, site ou Instagram que o mapa não tiver aparecem como “não informado” — o painel não inventa WhatsApp.
+3. **Google Places (opcional)**: só com a tua própria chave, colada no painel e guardada só no teu aparelho. Pode cobrar depois da cota gratuita. Sem chave, a busca gratuita continua funcionando. Não raspa Google Maps.
+4. **Pedir para a IA**: gera o pedido, copia, abre Claude/ChatGPT/Gemini pelos botões, cola lá e depois cola a resposta inteira de volta no painel para importar. Empresa repetida não entra de novo. Para outro lote, pede “continuar” na mesma conversa da IA.
+5. **2 · Minhas empresas**: toca numa empresa para usar ações rápidas, mensagens de venda (1ª abordagem, follow-up, preço, fechamento), pedido da prévia e prompt master do vídeo curto.
+6. **Hoje**: mostra follow-ups e novos contatos para fazer no dia.
+7. **3 · Resultados**: mostra contatos, respostas, fechamentos, conversão, receita e ticket médio.
 
 ## Cuidados
 
@@ -24,7 +25,7 @@ Abrir: https://matheusfs92.github.io/fabrica-de-scripts/captacao-local.html
 
 ## Onde os dados ficam
 
-Ficam salvos no navegador do aparelho, sem conta. Para trocar de aparelho ou guardar cópia, usa **Baixar backup** em Meus dados. A planilha CSV abre no Excel e em outros programas de planilha.
+Ficam salvos no navegador do aparelho, sem conta. A chave do Google, se tu colares, fica só no aparelho e fora do backup. Para trocar de aparelho ou guardar cópia, usa **Baixar backup** em Meus dados. A planilha CSV abre no Excel e em outros programas de planilha.
 
 Os exemplos iniciais são fictícios e marcados como exemplo. Dá para apagar em Meus dados.
 
