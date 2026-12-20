@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-20T16:12:15.324070+00:00",
+ "atualizado_em": "2026-12-20T16:30:01.535411+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -528,7 +528,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:09.676827+00:00",
+   "capturado_em": "2026-12-20T16:29:47.382167+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site/arquivo-01-98dcad8a.jpg",
@@ -537,7 +537,14 @@
      "sha256": "98dcad8a70fdc8255dac8c3442e7633c3e98520fab2f000cff3cd22b26f83fa8"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site/arquivo-01-98dcad8a.jpg",
+     "tipo": "jpg",
+     "bytes": 47022,
+     "sha256": "98dcad8a70fdc8255dac8c3442e7633c3e98520fab2f000cff3cd22b26f83fa8"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-31",
@@ -556,7 +563,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:14:04.533710+00:00",
+   "capturado_em": "2026-12-20T16:29:40.053760+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-01-e5849cf8.jpg",
@@ -577,7 +584,26 @@
      "sha256": "70044b439986d9015dbdae494467ccf3848b82e59fb9cbb8b66cf03a56d957ac"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-01-e5849cf8.jpg",
+     "tipo": "jpg",
+     "bytes": 272357,
+     "sha256": "e5849cf801839b902e774491bc76a7d2a3e5495c3bfe4ac798d261092d81fe47"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-02-55d151f9.jpg",
+     "tipo": "jpg",
+     "bytes": 272652,
+     "sha256": "55d151f95defd7919ec73290cd5182b74a8404ac28f2acce6e00567d7d8ced90"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-03-70044b43.jpg",
+     "tipo": "jpg",
+     "bytes": 278078,
+     "sha256": "70044b439986d9015dbdae494467ccf3848b82e59fb9cbb8b66cf03a56d957ac"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-31",
@@ -596,7 +622,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:58.656356+00:00",
+   "capturado_em": "2026-12-20T16:29:35.437555+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-01-77811b1e.jpg",
@@ -689,6 +715,90 @@
      "tipo": "webp",
      "bytes": 290470,
      "sha256": "4f358b369bb6ab46ff4e877b490cbd51c2070711435ada62e8d6e2e9c2cac846"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-01-77811b1e.jpg",
+     "tipo": "jpg",
+     "bytes": 236403,
+     "sha256": "77811b1e3d3ed85fb1b421acbc7d1c3bd8b51461e2a22fa38abd1253f6e981d2"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-02-7b5f0e10.jpg",
+     "tipo": "jpg",
+     "bytes": 244677,
+     "sha256": "7b5f0e10f565dd9516c2b5b25b847aedc090434f7c73a8aa7d0b94f8b0d147bd"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-03-2f484206.jpg",
+     "tipo": "jpg",
+     "bytes": 232247,
+     "sha256": "2f4842065da60c516857878ad2b01b9b0b9a22a249f6c0fd4582d6d00c3c4fd3"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-04-d4753753.jpg",
+     "tipo": "jpg",
+     "bytes": 176865,
+     "sha256": "d47537538f18b4d7bb6da36f559192b86e80277c8b15a41a853ac523e04b4440"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-05-18f909a0.jpg",
+     "tipo": "jpg",
+     "bytes": 278549,
+     "sha256": "18f909a05aeadbb6e2b03314bb5e6ceb4b6db991291d30710213e157897d8113"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-06-874ff9f3.jpg",
+     "tipo": "jpg",
+     "bytes": 246699,
+     "sha256": "874ff9f350f944996a060992119c249252c6ef3fbd3ef57f59582f7cb7785e56"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-07-e244dacf.jpg",
+     "tipo": "jpg",
+     "bytes": 211279,
+     "sha256": "e244dacfffa5534552a1f5cfa4e6d00f0955e243bf6f55aa13ddf50e4c07f00f"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-08-a344ae88.jpg",
+     "tipo": "jpg",
+     "bytes": 214595,
+     "sha256": "a344ae88b28f8f8316e6a3ff247f4e912fe6077eb0eea554680accf5c9bf1362"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-09-bd9446e0.jpg",
+     "tipo": "jpg",
+     "bytes": 252221,
+     "sha256": "bd9446e0286ae06127e1cb23ecd689487383eb0a44eeb74c1068d41ba1f2ce62"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-10-a0744188.jpg",
+     "tipo": "jpg",
+     "bytes": 268580,
+     "sha256": "a07441887b971542edfafc00af366e99a3012a0e5b392e750efbd38f9a89e755"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-11-f9645c9c.jpg",
+     "tipo": "jpg",
+     "bytes": 231481,
+     "sha256": "f9645c9c37997200ad0740841e3d4570f8bff7f3b9d4e0cbc37f4ee3fbece28e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-12-cc5357e1.jpg",
+     "tipo": "jpg",
+     "bytes": 284644,
+     "sha256": "cc5357e1e6dd3a4394493eed0085a18c9583ea4ff903b52813c7861ec41c29df"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-13-3450d916.jpg",
+     "tipo": "jpg",
+     "bytes": 294702,
+     "sha256": "3450d916b1b7ba849b414d8113429d7cb5f05ddefbac4482edec5018e418cd29"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-14-e059067f.jpg",
+     "tipo": "jpg",
+     "bytes": 264611,
+     "sha256": "e059067fa3540c0323a65788d5cad6da87a7d80e07b576efd56e5f6d9fb1c3df"
     }
    ],
    "ids_historicos": [],
@@ -724,7 +834,20 @@
      "sha256": "6ea4ca67fbc7f0ae07ed295e3a490f71fe56ddbfd4e4a6b0e681bc901b49e3a2"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-quero-quero-folheto-de-natal-grande-feira-de-natal/arquivo-01-a798126b.webp",
+     "tipo": "webp",
+     "bytes": 193564,
+     "sha256": "a798126b67f5a456985beedbbaaa3dda962d961cdc560bbe27fc1476c42f7abd"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-quero-quero-folheto-de-natal-grande-feira-de-natal/print-01-6ea4ca67.jpg",
+     "tipo": "jpg",
+     "bytes": 267737,
+     "sha256": "6ea4ca67fbc7f0ae07ed295e3a490f71fe56ddbfd4e4a6b0e681bc901b49e3a2"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-31",
@@ -806,7 +929,68 @@
      "sha256": "00efd2df0dc315ff072451e9e02e30278c3ef85187274f929c188a34566e146b"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-01-7c39eb24.jpg",
+     "tipo": "jpg",
+     "bytes": 81834,
+     "sha256": "7c39eb2478c3875ce29fed112e74b13e1c8c917c31bdf693685b03fa124ed99e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-02-4429167b.jpg",
+     "tipo": "jpg",
+     "bytes": 86424,
+     "sha256": "4429167beac366a186c6c076a243600514c60427f046025d0b63655c733850b6"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-03-d5d3913a.jpg",
+     "tipo": "jpg",
+     "bytes": 8078,
+     "sha256": "d5d3913a34fcc9de3acf35135e21d2b70c83dc6882fb5f1d30c6a32e9c0637c6"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-04-256920dd.jpg",
+     "tipo": "jpg",
+     "bytes": 12942,
+     "sha256": "256920dd7f48c59e646259835daa3bdcc48241f9adcc4f341b659d04065d6706"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-05-6f50d87e.jpg",
+     "tipo": "jpg",
+     "bytes": 9165,
+     "sha256": "6f50d87e3cfbfded8ac4fe423bae54e3db8d7b9fbf57bb14a16b6ad5822bff2d"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-06-8a2d6471.jpg",
+     "tipo": "jpg",
+     "bytes": 6400,
+     "sha256": "8a2d6471966fd58f9676f3d5c2915d8289f0cdcdd36bc608ae357b246024da61"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-07-bb5de387.jpg",
+     "tipo": "jpg",
+     "bytes": 11202,
+     "sha256": "bb5de387b101df5f72af3c97fbe0522017a16a6424ca2f1125f6d64d2f469418"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-08-b8b1b80e.jpg",
+     "tipo": "jpg",
+     "bytes": 4029,
+     "sha256": "b8b1b80e64e074c5fd8cdc757d0a48e11fdd96a9dcc2810d9c43b50747b62eec"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-09-b5503dcf.jpg",
+     "tipo": "jpg",
+     "bytes": 4465,
+     "sha256": "b5503dcfa0603e3710ed0c8f2d3a9f0ec6effce5dddb62ce67b41bf967e19dad"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-renner-ofertas-de-moda-no-site-oficial/arquivo-10-00efd2df.jpg",
+     "tipo": "jpg",
+     "bytes": 7348,
+     "sha256": "00efd2df0dc315ff072451e9e02e30278c3ef85187274f929c188a34566e146b"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "não informado",
@@ -825,7 +1009,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:05.836304+00:00",
+   "capturado_em": "2026-12-20T16:29:41.597840+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/magazine-luiza-achadinhos-da-lu-natal/arquivo-01-e28a6105.jpg",
@@ -834,7 +1018,14 @@
      "sha256": "e28a61050a501e5faeeb7e4fdc5130955f99b9c0c2b957a0382d5ccd2bc663fc"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/magazine-luiza-achadinhos-da-lu-natal/arquivo-01-e28a6105.jpg",
+     "tipo": "jpg",
+     "bytes": 427746,
+     "sha256": "e28a61050a501e5faeeb7e4fdc5130955f99b9c0c2b957a0382d5ccd2bc663fc"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "não informado",
@@ -853,7 +1044,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:09.085161+00:00",
+   "capturado_em": "2026-12-20T16:29:46.795478+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/print-01-612094d8.jpg",
@@ -862,7 +1053,50 @@
      "sha256": "612094d86da0ff1c6d9ee8d5ecc5d972f73c41e2527e8ffe39c7001e0ffddc04"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/print-01-612094d8.jpg",
+     "tipo": "jpg",
+     "bytes": 353838,
+     "sha256": "612094d86da0ff1c6d9ee8d5ecc5d972f73c41e2527e8ffe39c7001e0ffddc04"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-01-2099ca91.jpg",
+     "tipo": "jpg",
+     "bytes": 47146,
+     "sha256": "2099ca917766b2ceb9d7b7a64d859c7f75bd1efbd69e3e32596d16c9d6cc2a4a"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-02-66e0c7a5.webp",
+     "tipo": "webp",
+     "bytes": 19980,
+     "sha256": "66e0c7a5802159f1c4a9805f3ba382b656aa447c68c6960f419263ad218256c3"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-03-55bf64d7.webp",
+     "tipo": "webp",
+     "bytes": 31570,
+     "sha256": "55bf64d74d8416bd04950d3d15f4031a1c71929f46b9a1db3f00fd989b85d6b8"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-04-4d212a1b.webp",
+     "tipo": "webp",
+     "bytes": 14486,
+     "sha256": "4d212a1b4607ee15bafe4f69436e695e783695ac1f478b1689905be0e6a4ff07"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-05-e512679c.webp",
+     "tipo": "webp",
+     "bytes": 28950,
+     "sha256": "e512679c5c6af801771d420662aeee2b9806290fbd1c61e0aaeb5d96b92f82f7"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-06-b68596b6.webp",
+     "tipo": "webp",
+     "bytes": 48610,
+     "sha256": "b68596b66e0c793024503a0e7d5971d43290339a78a89eaa5317c85a67728fd2"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "não informado",
@@ -881,7 +1115,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:07.671430+00:00",
+   "capturado_em": "2026-12-20T16:29:45.376117+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo/arquivo-01-532475f1.jpg",
@@ -890,7 +1124,14 @@
      "sha256": "532475f14448f85192615e54b74d0cd509e7602a35f901e5483afdfcb7287043"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo/arquivo-01-532475f1.jpg",
+     "tipo": "jpg",
+     "bytes": 44648,
+     "sha256": "532475f14448f85192615e54b74d0cd509e7602a35f901e5483afdfcb7287043"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-25",
@@ -909,7 +1150,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:10.832649+00:00",
+   "capturado_em": "2026-12-20T16:29:48.129056+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/agafarma-sao-miguel-promocoes-nas-redes-da-loja/arquivo-01-abdd6277.jpg",
@@ -918,7 +1159,14 @@
      "sha256": "abdd6277d7977209000ffc6b535f4d8afda19cca6e3c817e9cd7de77b42751a2"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/agafarma-sao-miguel-promocoes-nas-redes-da-loja/arquivo-01-abdd6277.jpg",
+     "tipo": "jpg",
+     "bytes": 70946,
+     "sha256": "abdd6277d7977209000ffc6b535f4d8afda19cca6e3c817e9cd7de77b42751a2"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-19",
@@ -937,7 +1185,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:52.798820+00:00",
+   "capturado_em": "2026-12-20T16:29:28.777697+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/capa-223d10cd.jpg",
@@ -994,7 +1242,62 @@
      "sha256": "f901c99936772503e21635ec75dbaf76a15ca420e9f3f41eb40708d9b64c70bf"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/capa-223d10cd.jpg",
+     "tipo": "jpg",
+     "bytes": 331942,
+     "sha256": "223d10cdfde148491f5955ff583cc26f35bd89c9502d5737b3af12063ea9e660"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-02-d4750a89.jpg",
+     "tipo": "jpg",
+     "bytes": 344592,
+     "sha256": "d4750a89e98215bff801847bb104d770a41ad01cbb214c72e0fe4478263e6b6f"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-03-533067f7.jpg",
+     "tipo": "jpg",
+     "bytes": 351518,
+     "sha256": "533067f74e081f3299d5d02fd94e4e509ac50c2d8fad1c8753222f90d7c2511c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-04-4ad10ec0.jpg",
+     "tipo": "jpg",
+     "bytes": 341734,
+     "sha256": "4ad10ec06d65685ff8c6940d4266984f590a060794da4eaecf4cc0571bdd643d"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-05-938254ae.jpg",
+     "tipo": "jpg",
+     "bytes": 337602,
+     "sha256": "938254aedd51adbbbec6132d9e402db8994b03dcafcb05dc30783721065a532c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-06-cccb46be.jpg",
+     "tipo": "jpg",
+     "bytes": 343161,
+     "sha256": "cccb46bebcc5d6fb9ee55c2c1b30f07015d546ee3c7aa2b6aa4879c33de68fb3"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-07-ffa6881d.jpg",
+     "tipo": "jpg",
+     "bytes": 354523,
+     "sha256": "ffa6881dbefbc0aab4ff1131c34c701bfc125114c997e0c088a67cac5fb5628c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-08-19b792b7.jpg",
+     "tipo": "jpg",
+     "bytes": 372209,
+     "sha256": "19b792b7aafb06b4629fd278a6871d9d3b4bded9fcbb17712f0f3fbcc10227cc"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-09-f901c999.jpg",
+     "tipo": "jpg",
+     "bytes": 373780,
+     "sha256": "f901c99936772503e21635ec75dbaf76a15ca420e9f3f41eb40708d9b64c70bf"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-17",
@@ -1064,7 +1367,56 @@
      "sha256": "3358b8ac1850260ddbd7a38b5d1dbd1c95f7589835aee4427a4523ee39e7db21"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/capa-060a6140.png",
+     "tipo": "png",
+     "bytes": 1692938,
+     "sha256": "060a61406708abc4b6d8c34a555dbcd5316d1f792424054b11c7013c1dc247da"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-02-706d1c6e.jpg",
+     "tipo": "jpg",
+     "bytes": 778406,
+     "sha256": "706d1c6e1bad47ae1a4f8c7859aa6be78000e886dec678ef767a67067b49edca"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-03-a26d62d6.jpg",
+     "tipo": "jpg",
+     "bytes": 663198,
+     "sha256": "a26d62d69ba66cb5d38c7487d23121a853201b26ea183bb13ef8f2eb55a7b69b"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-04-02b18580.jpg",
+     "tipo": "jpg",
+     "bytes": 654651,
+     "sha256": "02b1858033b8ebb2883b0fc93ab884a1f230155e0f3d1499571e3f16e7d2d4d4"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-05-360f616d.jpg",
+     "tipo": "jpg",
+     "bytes": 638799,
+     "sha256": "360f616d294bdd41fe03fc88fd868d4f464b5c98fd87c5dda340ee1c3bc13ebe"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-06-f6fb5f5a.jpg",
+     "tipo": "jpg",
+     "bytes": 643279,
+     "sha256": "f6fb5f5a1775136a8f451980017362b66dd5f2bb3621aabb9c6eec9938dab659"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-07-cceaf416.jpg",
+     "tipo": "jpg",
+     "bytes": 645956,
+     "sha256": "cceaf4161df80da6ff60de8adee6a66f9f867a097a1f6bdf74d449c570d620c4"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-17-a-23-12-17-1/pagina-08-3358b8ac.jpg",
+     "tipo": "jpg",
+     "bytes": 811059,
+     "sha256": "3358b8ac1850260ddbd7a38b5d1dbd1c95f7589835aee4427a4523ee39e7db21"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-17",
@@ -1134,7 +1486,56 @@
      "sha256": "b8ddc179624ff98f27b3a2cb692ce44cd4292d968b4796d956189f37b0915ff2"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/capa-14267c6a.png",
+     "tipo": "png",
+     "bytes": 2281283,
+     "sha256": "14267c6a666b834d4324155bb13ff1a05a1fa408038f824b2a16fca5fe188d93"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-02-6e2d51a0.jpg",
+     "tipo": "jpg",
+     "bytes": 597986,
+     "sha256": "6e2d51a049230c7afc3e7c50adff7d3463c2684dc29f8a451eb5d4e341c16da7"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-03-70267620.jpg",
+     "tipo": "jpg",
+     "bytes": 607265,
+     "sha256": "702676209ea91a3f5d3218a58b5045e5e1c84f76169f99c56f62c5702ad0b254"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-04-74000129.jpg",
+     "tipo": "jpg",
+     "bytes": 455158,
+     "sha256": "74000129c4a56ee8af67fbc6086fc61432251a30b76be8250390e7b16a9910ca"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-05-2055cb85.jpg",
+     "tipo": "jpg",
+     "bytes": 393835,
+     "sha256": "2055cb85847a6b7b73bc70a07265e51825a90cf54365a7f5815481896de88dc8"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-06-a13f9700.jpg",
+     "tipo": "jpg",
+     "bytes": 458154,
+     "sha256": "a13f9700aede25e9bafb0dc13967c5df9d1d5acdb4a28b783f7dbf05201c6a0e"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-07-389513d6.jpg",
+     "tipo": "jpg",
+     "bytes": 617023,
+     "sha256": "389513d64a14a6a0e4c01f71e80edac28169ca56eff7173a7ebde4de8288676d"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-natal-macromix-especial-presentes-14-a-23-12-14-12/pagina-08-b8ddc179.jpg",
+     "tipo": "jpg",
+     "bytes": 400069,
+     "sha256": "b8ddc179624ff98f27b3a2cb692ce44cd4292d968b4796d956189f37b0915ff2"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-14",
@@ -1235,7 +1636,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:53.619852+00:00",
+   "capturado_em": "2026-12-20T16:29:30.305347+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/capa-fccbdcd4.jpg",
@@ -1276,6 +1677,42 @@
    ],
    "arquivos_historicos_salvos": [
     {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/capa-fccbdcd4.jpg",
+     "tipo": "jpg",
+     "bytes": 244321,
+     "sha256": "fccbdcd4ff393dd0208de253ea41c26e7f86c4a9f4f4ca4857fb9e81858ed38f"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-02-700c08a9.jpg",
+     "tipo": "jpg",
+     "bytes": 216640,
+     "sha256": "700c08a952cdaab781a58d3eec82b7badfdf0702eafba5fb20586236e6452a51"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-03-2646e4dc.jpg",
+     "tipo": "jpg",
+     "bytes": 246498,
+     "sha256": "2646e4dc6d26d5e6d5c97851f0fb71fd8f9958a4cbd9de27984c0b0c881fc71c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-04-2b937bb4.jpg",
+     "tipo": "jpg",
+     "bytes": 232134,
+     "sha256": "2b937bb4567af163ce1de680b8f31c18cd1a25fd65dbf89ebb8a32106b0d3c3c"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-05-59ceff37.jpg",
+     "tipo": "jpg",
+     "bytes": 187365,
+     "sha256": "59ceff37ba258cce4e6fb8273af37a33b279739000d75355f515251c857c91d6"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-06-49343497.jpg",
+     "tipo": "jpg",
+     "bytes": 205485,
+     "sha256": "493434976f42edc1c592d90547764a0e100e6591791ecfc4f0268b6fbb95854a"
+    },
+    {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/capa-9fe73cda.jpg",
      "tipo": "jpg",
      "bytes": 231733,
@@ -1300,7 +1737,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.789771+00:00",
+   "capturado_em": "2026-12-20T16:29:32.442781+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/capa-3c38092c.jpg",
@@ -1309,7 +1746,14 @@
      "sha256": "3c38092c246bb063d3ce61b5de83e9d44f6ddc36e755ef2051ff3071d2571646"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/capa-3c38092c.jpg",
+     "tipo": "jpg",
+     "bytes": 268296,
+     "sha256": "3c38092c246bb063d3ce61b5de83e9d44f6ddc36e755ef2051ff3071d2571646"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-07",
@@ -1328,7 +1772,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.273630+00:00",
+   "capturado_em": "2026-12-20T16:29:32.790599+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/capa-013f4b84.jpg",
@@ -1337,7 +1781,14 @@
      "sha256": "013f4b8460ee977ef697257aec32ba706c20c743207a2669e4e1a34788430846"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/capa-013f4b84.jpg",
+     "tipo": "jpg",
+     "bytes": 265360,
+     "sha256": "013f4b8460ee977ef697257aec32ba706c20c743207a2669e4e1a34788430846"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-14",
@@ -1356,7 +1807,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.622415+00:00",
+   "capturado_em": "2026-12-20T16:29:32.006921+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/capa-d52359de.jpg",
@@ -1365,7 +1816,14 @@
      "sha256": "d52359deaaa8e3a2120ef313d0104e43bdb462285aae0349f8c979881bbfabb8"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/capa-d52359de.jpg",
+     "tipo": "jpg",
+     "bytes": 221204,
+     "sha256": "d52359deaaa8e3a2120ef313d0104e43bdb462285aae0349f8c979881bbfabb8"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-01",
@@ -1393,7 +1851,14 @@
      "sha256": "ee6318522259c32fa74be3ad6d871821b4c9f8e5486ef2962f7feeb86cc5a418"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-cooperado-ocergs-10-a-19-12-10-12-2026/capa-ee631852.png",
+     "tipo": "png",
+     "bytes": 2326839,
+     "sha256": "ee6318522259c32fa74be3ad6d871821b4c9f8e5486ef2962f7feeb86cc5a418"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-10",
@@ -1427,7 +1892,20 @@
      "sha256": "d0d700d4856242b70dde823ecb3a6cc3167f5f52805bfc91e9b440f93cd6f8f3"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/capa-1d10b669.png",
+     "tipo": "png",
+     "bytes": 5368192,
+     "sha256": "1d10b66966b88472e0cae77b1f61522180d3c1607f7b6af13d15de98fabace37"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-na-quarta-do-fei/pagina-02-d0d700d4.jpg",
+     "tipo": "jpg",
+     "bytes": 782744,
+     "sha256": "d0d700d4856242b70dde823ecb3a6cc3167f5f52805bfc91e9b440f93cd6f8f3"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-16",
@@ -1455,7 +1933,14 @@
      "sha256": "fef08a781f46c653331d0db2c83f8d7ce69a6fee2cbefa3cf7f62588f8b15b35"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-fim-de-semana-natal-o-melhor-mix-pra-celebrar-18-a/capa-fef08a78.png",
+     "tipo": "png",
+     "bytes": 1257357,
+     "sha256": "fef08a781f46c653331d0db2c83f8d7ce69a6fee2cbefa3cf7f62588f8b15b35"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-18",
@@ -1483,7 +1968,14 @@
      "sha256": "73ef14807ec6c6edd0ef6768050011ac74dffa006ee5f400b219f0c58c2508cc"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-fazer-negocio-21-12-21-12-2026/capa-73ef1480.jpg",
+     "tipo": "jpg",
+     "bytes": 903598,
+     "sha256": "73ef14807ec6c6edd0ef6768050011ac74dffa006ee5f400b219f0c58c2508cc"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-21",
@@ -1553,7 +2045,56 @@
      "sha256": "89c756c85389c8765f3e39d8c6010d706d7ea367ecee9f7ae4890b91933aa08e"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/capa-4963c0b0.png",
+     "tipo": "png",
+     "bytes": 1610889,
+     "sha256": "4963c0b0270d7ef7094ded8f1d97c20310e9b35ee6ff08887731c79a22e2b996"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-02-d996598f.jpg",
+     "tipo": "jpg",
+     "bytes": 776651,
+     "sha256": "d996598fc99f6621d4da017f762f939b76afa6fbdb25aec90390b7fc58cd01a8"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-03-8baf1e5d.jpg",
+     "tipo": "jpg",
+     "bytes": 710963,
+     "sha256": "8baf1e5d69eb67aaca20f601f50f120287a139cd4dc12f2c5ac5891cc89d1e96"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-04-151ab2f3.jpg",
+     "tipo": "jpg",
+     "bytes": 630744,
+     "sha256": "151ab2f3a1086cff7f8add734a911d70ef44a6f5e503d80c2a33374c6d1407d9"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-05-fe0ed89d.jpg",
+     "tipo": "jpg",
+     "bytes": 649875,
+     "sha256": "fe0ed89d9e7b066337907d67324866aa5ef08eae30e154c912fb92642b337200"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-06-b6e2e2e3.jpg",
+     "tipo": "jpg",
+     "bytes": 674649,
+     "sha256": "b6e2e2e388eddfcb60297424bc09338967404b398b2f37768fc79a1237dff100"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-07-b74b968b.jpg",
+     "tipo": "jpg",
+     "bytes": 669441,
+     "sha256": "b74b968b8a008fc1338dbde7e06745ad4875de1a81334f042d8cba0431fadc03"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-macromix-vem-que-tem-natal-macromix-10-a-16-12-10-1/pagina-08-89c756c8.jpg",
+     "tipo": "jpg",
+     "bytes": 825440,
+     "sha256": "89c756c85389c8765f3e39d8c6010d706d7ea367ecee9f7ae4890b91933aa08e"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-10",
@@ -1587,7 +2128,20 @@
      "sha256": "b31be42b06d4f9a307b49cc12a96ecfc1d7b39398884f13033758be920b900c7"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/capa-734a7617.png",
+     "tipo": "png",
+     "bytes": 2073069,
+     "sha256": "734a7617969191b2235be086844d83d76140e04a6b161e2f73c9f570e1b7b728"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-verao-macromix-cooperado-14-a-19-12-14-12-2026/pagina-02-b31be42b.jpg",
+     "tipo": "jpg",
+     "bytes": 660932,
+     "sha256": "b31be42b06d4f9a307b49cc12a96ecfc1d7b39398884f13033758be920b900c7"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-14",
@@ -2250,7 +2804,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.942951+00:00",
+   "capturado_em": "2026-12-20T16:29:32.629973+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/capa-bc6f99dc.jpg",
@@ -2259,7 +2813,14 @@
      "sha256": "bc6f99dc637be276621ede669fbcc6aeaa8df61db0c4effb39ba07f98cad2697"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/capa-bc6f99dc.jpg",
+     "tipo": "jpg",
+     "bytes": 263904,
+     "sha256": "bc6f99dc637be276621ede669fbcc6aeaa8df61db0c4effb39ba07f98cad2697"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-10",
@@ -2278,7 +2839,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.862333+00:00",
+   "capturado_em": "2026-12-20T16:29:32.535265+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/capa-79eef1b3.jpg",
@@ -2287,7 +2848,14 @@
      "sha256": "79eef1b3e5ef927875fa50f3f5c80fc492898a3bd1e36f3ffb8c0c43ef32294a"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/capa-79eef1b3.jpg",
+     "tipo": "jpg",
+     "bytes": 245150,
+     "sha256": "79eef1b3e5ef927875fa50f3f5c80fc492898a3bd1e36f3ffb8c0c43ef32294a"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-08",
@@ -2306,7 +2874,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.763384+00:00",
+   "capturado_em": "2026-12-20T16:29:32.938109+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/capa-1af3c234.jpg",
@@ -2315,7 +2883,14 @@
      "sha256": "1af3c23401bb159b800896fca2d4fd72b921a0264df17bd69ffc54d56f050b3f"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/capa-1af3c234.jpg",
+     "tipo": "jpg",
+     "bytes": 280383,
+     "sha256": "1af3c23401bb159b800896fca2d4fd72b921a0264df17bd69ffc54d56f050b3f"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-15",
@@ -2361,7 +2936,32 @@
      "sha256": "f9eb2d5dab69e80b639b4db40a52145699309c1407bd637a799e924ea94bf8f0"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/capa-66e45428.jpg",
+     "tipo": "jpg",
+     "bytes": 2216171,
+     "sha256": "66e4542856febecf9a0b80bc942d9bd249e7c096817266a20a44c5c48fa5d772"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/pagina-02-a214d30d.jpg",
+     "tipo": "jpg",
+     "bytes": 2135398,
+     "sha256": "a214d30d51823f2f29a0adabaa281135b083446712b8e8d9031f7fc49f5759c4"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/pagina-03-6a61550b.jpg",
+     "tipo": "jpg",
+     "bytes": 1955847,
+     "sha256": "6a61550b55d7f7a2e4b0cc9f261d7129e6b14e5a43e66174507de7fbe36fb9d7"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-ofertas-45ef114d/pagina-04-f9eb2d5d.jpg",
+     "tipo": "jpg",
+     "bytes": 2052063,
+     "sha256": "f9eb2d5dab69e80b639b4db40a52145699309c1407bd637a799e924ea94bf8f0"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2024-04-11",
@@ -2380,7 +2980,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.064144+00:00",
+   "capturado_em": "2026-12-20T16:29:32.723477+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/capa-6ef5d23c.jpg",
@@ -2389,7 +2989,14 @@
      "sha256": "6ef5d23cc327e010ef2c5cf08759f30e6ab9c9ac4efbbf8ac63934e5f6e5d78d"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/capa-6ef5d23c.jpg",
+     "tipo": "jpg",
+     "bytes": 518179,
+     "sha256": "6ef5d23cc327e010ef2c5cf08759f30e6ab9c9ac4efbbf8ac63934e5f6e5d78d"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-11",
@@ -2408,7 +3015,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:56.548957+00:00",
+   "capturado_em": "2026-12-20T16:29:33.673172+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/capa-6b5807ba.jpg",
@@ -2417,7 +3024,14 @@
      "sha256": "6b5807baeac0d7349a84e6a7312e5ba6c77c1473f15c829a71c7bf39eab2ba1c"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/capa-6b5807ba.jpg",
+     "tipo": "jpg",
+     "bytes": 645628,
+     "sha256": "6b5807baeac0d7349a84e6a7312e5ba6c77c1473f15c829a71c7bf39eab2ba1c"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-15",
@@ -2436,7 +3050,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.711815+00:00",
+   "capturado_em": "2026-12-20T16:29:32.120379+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/capa-e9afe781.jpg",
@@ -2445,7 +3059,14 @@
      "sha256": "e9afe781ff4472da98797fdd404728b442bde935aaddc63795c6d4608412e503"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/capa-e9afe781.jpg",
+     "tipo": "jpg",
+     "bytes": 297456,
+     "sha256": "e9afe781ff4472da98797fdd404728b442bde935aaddc63795c6d4608412e503"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-02",
@@ -2464,7 +3085,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:56.450764+00:00",
+   "capturado_em": "2026-12-20T16:29:33.541817+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/capa-aa8bd37c.webp",
@@ -2473,7 +3094,14 @@
      "sha256": "aa8bd37c876fbdab7818ba189abbc415c313b656866353d9329d5746903d7ad0"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/capa-aa8bd37c.webp",
+     "tipo": "webp",
+     "bytes": 209818,
+     "sha256": "aa8bd37c876fbdab7818ba189abbc415c313b656866353d9329d5746903d7ad0"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-16",
@@ -2492,7 +3120,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.454257+00:00",
+   "capturado_em": "2026-12-20T16:29:32.857717+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/capa-cea381db.jpg",
@@ -2501,7 +3129,14 @@
      "sha256": "cea381db748f09e4cd004f4d5ec80f53a7b0537c862a0f78076bb9e76ad7943c"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/capa-cea381db.jpg",
+     "tipo": "jpg",
+     "bytes": 125765,
+     "sha256": "cea381db748f09e4cd004f4d5ec80f53a7b0537c862a0f78076bb9e76ad7943c"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-12-14",
@@ -2520,7 +3155,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:57.598377+00:00",
+   "capturado_em": "2026-12-20T16:29:34.891174+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/capa-9c84ae7d.jpg",
@@ -2529,7 +3164,14 @@
      "sha256": "9c84ae7dd8093a08a592c1ce191efb63f067ded5fd159b9c3334e58e64d321c4"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/capa-9c84ae7d.jpg",
+     "tipo": "jpg",
+     "bytes": 89040,
+     "sha256": "9c84ae7dd8093a08a592c1ce191efb63f067ded5fd159b9c3334e58e64d321c4"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "2026-11-26",
@@ -2548,7 +3190,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:57.709337+00:00",
+   "capturado_em": "2026-12-20T16:29:34.976815+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/capa-00b3e734.jpg",
@@ -2557,7 +3199,14 @@
      "sha256": "00b3e734d8cc7bfc476ef5da65028acd211750f51273e6de0a5dd1c649936df5"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/capa-00b3e734.jpg",
+     "tipo": "jpg",
+     "bytes": 59728,
+     "sha256": "00b3e734d8cc7bfc476ef5da65028acd211750f51273e6de0a5dd1c649936df5"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "não informado",
@@ -2576,7 +3225,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.561634+00:00",
+   "capturado_em": "2026-12-20T16:29:31.873942+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/capa-4c370151.jpg",
@@ -2585,7 +3234,14 @@
      "sha256": "4c3701519b225f4e151dcb72e352278cc4932466123550a0edec117c5ec7cbb5"
     }
    ],
-   "arquivos_historicos_salvos": [],
+   "arquivos_historicos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/capa-4c370151.jpg",
+     "tipo": "jpg",
+     "bytes": 126547,
+     "sha256": "4c3701519b225f4e151dcb72e352278cc4932466123550a0edec117c5ec7cbb5"
+    }
+   ],
    "ids_historicos": [],
    "cidade": "não informado",
    "validade_inicio": "não informado",
