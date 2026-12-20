@@ -25,7 +25,7 @@ jobs:
         run: |
           git config user.name "coletor-encartes"
           git config user.email "actions@github.com"
-          git add encartes-mercados/dados.json encartes-mercados/historico.json encartes-mercados/historico-lojas.json encartes-mercados/arquivos.json encartes-mercados/arquivos encartes-mercados/api encartes-mercados/llms.txt llms.txt api
+          git add encartes-mercados/ultimo-bom.json encartes-mercados/dados.json encartes-mercados/historico.json encartes-mercados/historico-lojas.json encartes-mercados/arquivos.json encartes-mercados/arquivos encartes-mercados/api encartes-mercados/llms.txt llms.txt api
           if git diff --cached --quiet; then
             echo "Nada novo hoje — nenhum commit."
           else
