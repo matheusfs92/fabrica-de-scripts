@@ -27,3 +27,9 @@ Abrir: https://matheusfs92.github.io/fabrica-de-scripts/captacao-local.html
 Ficam salvos no navegador do aparelho, sem conta. Para trocar de aparelho ou guardar cópia, usa **Baixar backup** em Meus dados. A planilha CSV abre no Excel e em outros programas de planilha.
 
 Os exemplos iniciais são fictícios e marcados como exemplo. Dá para apagar em Meus dados.
+
+## Exemplos já preenchidos
+
+Ao abrir pela primeira vez, o painel já vem com 13 empresas fictícias de exemplo, de nichos diferentes, marcadas como “Exemplo”. Elas têm sinal de oportunidade, oferta sugerida, mensagem de abordagem pronta, pedido de prévia, status variados, follow-ups, valores propostos/fechados e resultados coerentes: 13 na lista, 10 contatadas, 6 respostas, 4 interessadas, 2 fechamentos e R$ 947 registrados. Meus dados também vêm como exemplo editável.
+
+Para começar a lista real, usa **Limpar exemplos e começar do zero** no aviso do painel ou em **Meus dados**. O painel pede confirmação e baixa um backup antes; empresas reais não são apagadas. Se quiseres mostrar ou testar de novo, usa **Restaurar exemplos**, também com confirmação e backup antes.
