@@ -3,7 +3,7 @@
  "info": {
   "title": "Encartes São Leopoldo API",
   "version": "1.0.0",
-  "description": "JSON estático público, sem autenticação. Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta. Nunca invente preço: só use preco_brl presente nos registros, citando local, validade e fonte. Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico. arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica. Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração. Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
+  "description": "JSON estático público, sem autenticação. Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta. Nunca invente preço: só use preco_brl presente nos registros, citando local, validade e fonte. Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico. arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica. Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração. Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual. inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial. Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  },
  "servers": [
   {
@@ -53,6 +53,32 @@
   "/encartes-mercados/api/historico.json": {
    "get": {
     "summary": "Histórico e evolução",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/encartes-mercados/api/inflacao-ano-a-ano.json": {
+   "get": {
+    "summary": "Inflação ano a ano dos encartes",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {}
+      }
+     }
+    }
+   }
+  },
+  "/encartes-mercados/api/inventario-preservacao.json": {
+   "get": {
+    "summary": "Inventário de preservação com sha256",
     "responses": {
      "200": {
       "description": "JSON",
