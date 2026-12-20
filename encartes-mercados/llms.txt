@@ -9,6 +9,8 @@
 - Encartes + cópias salvas neste site: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/encartes.json
 - Preços normalizados: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/precos.json
 - Histórico/evolução de preços: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/historico.json
+- Inflação ano a ano dos encartes: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/inflacao-ano-a-ano.json
+- Inventário de preservação (sha256): https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/inventario-preservacao.json
 - OpenAPI: https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/openapi.json
 
 ## Páginas
@@ -21,6 +23,8 @@
 - Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.
 - arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.
 - Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.
+- Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual.
+- inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.
 - Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica.
 
-Atualizado em: 2026-12-20T16:06:35.082219+00:00
+Atualizado em: 2026-12-20T16:12:15.324070+00:00
