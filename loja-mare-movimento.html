@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maré &amp; Movimento — Biquínis, Maiôs e Academia Feminina</title>
+<meta name="description" content="Biquínis, maiôs e roupas de academia feminina. Escolha tamanho e cor, monte seu pedido e finalize pelo WhatsApp.">
+<meta property="og:title" content="Maré &amp; Movimento — Moda Praia e Academia">
+<meta property="og:description" content="Biquínis, maiôs e academia feminina com pedido fácil pelo WhatsApp.">
+<meta property="og:image" content="loja-mare-movimento/img/capa.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="loja-mare-movimento/img/icone.png">
+<style>
+:root{--fundo:#fff8f1;--cartao:#fff;--texto:#17323a;--suave:#5c737b;--borda:#eadfd2;--teal:#0b7d86;--teal2:#075e66;--coral:#ff6b5e;--areia:#f6e7d7;--verde:#128c4a;--sombra:0 10px 30px rgba(23,50,58,.12);--raio:20px}
+html[data-tema="escuro"]{--fundo:#10222a;--cartao:#18313c;--texto:#f3f7f7;--suave:#b8c9ce;--borda:#2a4753;--areia:#1d3a45;--sombra:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);overflow-x:clip;padding-bottom:92px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}
+.topo{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--fundo) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+.topo-in{max-width:1120px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;object-fit:cover}.marca{font-weight:900;font-size:1.15rem;line-height:1.05}.marca small{display:block;font-weight:600;color:var(--suave);font-size:.78rem;margin-top:3px}
+.topo-acoes{margin-left:auto;display:flex;gap:8px}.icone-btn{min-width:46px;min-height:46px;border-radius:14px;border:1px solid var(--borda);background:var(--cartao);color:var(--texto);font-size:1.15rem;position:relative}
+.selo-carrinho{position:absolute;top:-6px;right:-6px;background:var(--coral);color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:.75rem;font-weight:800;display:grid;place-items:center;padding:0 5px}
+main{max-width:1120px;margin:auto;padding:16px}.tela{display:none}.tela.ativa{display:block;animation:entra .28s ease}@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{border-radius:28px;overflow:hidden;background:linear-gradient(135deg,var(--teal2),var(--teal) 55%,#14a3a8);color:#fff;box-shadow:var(--sombra)}
+.hero-foto{width:100%;height:min(52vw,430px);object-fit:cover}.hero-txt{padding:24px}.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.02;margin:8px 0}.hero p{font-size:1.05rem;line-height:1.5;max-width:640px}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px}.pilula{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:999px;font-weight:700;font-size:.88rem}
+.btn{min-height:50px;border:0;border-radius:16px;padding:12px 18px;font-weight:850;background:var(--coral);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--cartao);color:var(--texto);border:1px solid var(--borda)}.btn.teal{background:var(--teal)}.btn.whats{background:var(--verde)}.btn:active{transform:scale(.98)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+h2.titulo{font-size:clamp(1.55rem,5vw,2.3rem);margin:30px 0 6px}.sub{color:var(--suave);line-height:1.5;margin:0 0 16px}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:760px){.grade{grid-template-columns:repeat(4,1fr)}.grade3{grid-template-columns:repeat(3,1fr)}}
+.cat{border:0;text-align:left;border-radius:24px;overflow:hidden;background:var(--cartao);color:var(--texto);box-shadow:var(--sombra);padding:0}.cat img{height:190px;width:100%;object-fit:cover}.cat div{padding:16px}.cat strong{font-size:1.25rem}.cat span{display:block;color:var(--suave);margin-top:5px;line-height:1.4}
+.produto{background:var(--cartao);border:1px solid var(--borda);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px rgba(23,50,58,.07);display:flex;flex-direction:column}
+.foto-wrap{position:relative}.produto .foto{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}
+.selo{position:absolute;left:10px;top:10px;background:var(--coral);color:#fff;font-weight:850;font-size:.78rem;padding:6px 10px;border-radius:999px}.selo.teal{background:var(--teal)}
+.fav{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:1.25rem;color:#b23a48}
+.prod-info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}.prod-info h3{margin:0;font-size:1.02rem;line-height:1.25}.cat-nome{color:var(--teal);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.preco{font-size:1.45rem;font-weight:950}.preco small{font-size:.8rem;color:var(--suave);font-weight:700}.desc{color:var(--suave);font-size:.92rem;line-height:1.42;flex:1}
+.prod-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.prod-acoes .btn{min-height:46px;padding:9px 8px;font-size:.92rem}
+.beneficios{display:grid;gap:12px}@media(min-width:760px){.beneficios{grid-template-columns:repeat(4,1fr)}}
+.beneficio,.painel{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:18px;box-shadow:0 6px 20px rgba(23,50,58,.06)}
+.beneficio .ic{font-size:1.8rem}.beneficio strong{display:block;margin:8px 0 5px}.beneficio p,.painel p{color:var(--suave);line-height:1.5;margin:0}
+.passos{display:grid;gap:12px}@media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passo{background:var(--areia);border-radius:var(--raio);padding:18px}.passo b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;margin-bottom:10px}
+details{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:15px 17px;margin:10px 0}summary{font-weight:850;cursor:pointer;min-height:28px}details p{color:var(--suave);line-height:1.55}
+.aviso{background:var(--areia);border:1px dashed var(--teal);border-radius:16px;padding:14px 16px;line-height:1.5;color:var(--texto);margin:18px 0}
+.filtros{display:grid;gap:10px;margin:14px 0}.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chip{flex:0 0 auto;min-height:46px;border-radius:999px;border:1px solid var(--borda);background:var(--cartao);color:var(--texto);padding:10px 16px;font-weight:800}.chip.ativo{background:var(--teal);color:#fff;border-color:var(--teal)}
+select,input[type=search],input[type=text],input[type=tel],textarea{width:100%;min-height:52px;border:1px solid var(--borda);border-radius:15px;background:var(--cartao);color:var(--texto);padding:12px 14px}
+.linha-filtros{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:760px){.linha-filtros{grid-template-columns:repeat(3,1fr)}}
+.busca-grande{font-size:1.08rem!important;min-height:60px!important;border-radius:18px!important}
+.menor{background:linear-gradient(135deg,#fff3d6,#ffe3dc);color:#17323a;border-radius:18px;padding:16px;margin:14px 0;border:1px solid #f2c894}
+.item-carrinho{display:grid;grid-template-columns:84px 1fr;gap:14px;background:var(--cartao);border:1px solid var(--borda);border-radius:20px;padding:12px;margin:12px 0}.item-carrinho img{width:84px;height:84px;object-fit:cover;border-radius:14px}
+.qtd{display:inline-flex;align-items:center;gap:10px}.qtd button{width:42px;height:42px;border-radius:12px;border:1px solid var(--borda);background:var(--fundo);color:var(--texto);font-size:1.2rem;font-weight:900}
+.total-linha{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--borda)}.total-linha.final{font-size:1.35rem;font-weight:950;border:0}
+.vazio{text-align:center;padding:42px 18px;background:var(--cartao);border:1px dashed var(--borda);border-radius:22px;color:var(--suave)}
+.menu-inferior{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--cartao) 96%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--borda);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.menu-in{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.menu-in button{border:0;background:transparent;color:var(--suave);min-height:58px;border-radius:16px;font-weight:800;font-size:.78rem;position:relative}.menu-in button span{display:block;font-size:1.35rem;margin-bottom:2px}.menu-in button.ativo{background:var(--areia);color:var(--teal2)}html[data-tema=escuro] .menu-in button.ativo{color:#7fe3ea}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(8,25,31,.68);display:none;align-items:flex-end;justify-content:center}.modal.aberto{display:flex}
+.modal-caixa{background:var(--fundo);color:var(--texto);width:min(920px,100%);max-height:94dvh;overflow:auto;border-radius:28px 28px 0 0;padding:18px}@media(min-width:760px){.modal{align-items:center;padding:20px}.modal-caixa{border-radius:28px}}
+.modal-grade{display:grid;gap:18px}@media(min-width:760px){.modal-grade{grid-template-columns:1fr 1fr}}.modal-foto{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px}
+.fechar{float:right}.opcoes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.opcao{min-height:46px;min-width:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--borda);background:var(--cartao);color:var(--texto);font-weight:850}.opcao.ativo{background:var(--teal);color:#fff}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:100;background:#17323a;color:#fff;padding:14px 18px;border-radius:16px;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;font-weight:750}.toast.mostrar{opacity:1;transform:translate(-50%,0)}
+#voltarTopo{position:fixed;right:16px;bottom:104px;z-index:45;width:52px;height:52px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:1.3rem;box-shadow:var(--sombra);display:none}
+.rodape{max-width:1120px;margin:34px auto 0;padding:24px 16px;color:var(--suave);line-height:1.6;border-top:1px solid var(--borda)}
+label.campo{display:block;font-weight:800;margin:14px 0 7px}.ajuda{color:var(--suave);font-size:.92rem;line-height:1.5}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--borda);text-align:left}
+</style>
+</head>
+<body>
+<header class="topo"><div class="topo-in">
+<img class="logo" src="loja-mare-movimento/img/biquini-1.jpg" alt="">
+<div class="marca"><span id="nomeLojaTopo">Maré &amp; Movimento</span><small>Biquínis · Maiôs · Academia</small></div>
+<div class="topo-acoes">
+<button class="icone-btn" onclick="alternarTema()" aria-label="Trocar tema">🌙</button>
+<button class="icone-btn" onclick="mostrarTela('buscar')" aria-label="Buscar">🔎</button>
+<button class="icone-btn" onclick="mostrarTela('carrinho')" aria-label="Carrinho">🛍️<span class="selo-carrinho" id="seloCarrinho">0</span></button>
+</div></div></header>
+
+<main>
+<!-- INÍCIO -->
+<section class="tela ativa" id="tela-inicio">
+<div class="hero">
+<img class="hero-foto" src="loja-mare-movimento/img/capa.jpg" alt="Biquíni, maiô e conjunto de academia em fundo de areia">
+<div class="hero-txt">
+<div class="pilulas"><span class="pilula">☀️ Moda praia</span><span class="pilula">🏋️ Academia</span><span class="pilula">💬 Pedido pelo WhatsApp</span></div>
+<h1>Praia, treino e você se sentindo bem.</h1>
+<p>Biquínis, maiôs e conjuntos de academia para escolher com calma: veja foto, tamanho e cor, monte o pedido e finalize pelo WhatsApp.</p>
+<div class="acoes"><button class="btn" onclick="mostrarTela('catalogo')">Ver catálogo</button><button class="btn sec" onclick="mostrarTela('buscar')">🔎 Procurar peça</button></div>
+</div></div>
+
+<h2 class="titulo">O que você procura?</h2><p class="sub">Toque numa categoria para ver só aquelas peças.</p>
+<div class="grade grade3">
+<button class="cat" onclick="abrirCategoria('Biquínis')"><img src="loja-mare-movimento/img/biquini-2.jpg" alt="Biquíni verde"><div><strong>👙 Biquínis</strong><span>Cortininha, hot pant, esportivo e estampado.</span></div></button>
+<button class="cat" onclick="abrirCategoria('Maiôs')"><img src="loja-mare-movimento/img/maio-2.jpg" alt="Maiô turquesa"><div><strong>🩱 Maiôs</strong><span>Clássico, transpassado, listrado e com cinto.</span></div></button>
+<button class="cat" onclick="abrirCategoria('Academia')"><img src="loja-mare-movimento/img/academia-2.jpg" alt="Conjunto de academia lilás"><div><strong>🏋️ Academia</strong><span>Conjuntos com legging ou shorts, do P ao GG.</span></div></button>
+</div>
+
+<h2 class="titulo">Destaques da loja</h2><p class="sub">As peças mais procuradas para começar.</p>
+<div class="grade" id="destaques"></div>
+
+<h2 class="titulo">Comprar sem complicação</h2>
+<div class="beneficios">
+<div class="beneficio"><div class="ic">📏</div><strong>Guia de medidas</strong><p>Confira P, M, G e GG antes de pedir. Na dúvida, chama no WhatsApp.</p></div>
+<div class="beneficio"><div class="ic">🔄</div><strong>Troca de tamanho</strong><p>Condições combinadas na conversa, com a peça sem uso e com etiqueta.</p></div>
+<div class="beneficio"><div class="ic">💠</div><strong>Pix</strong><p>Pagamento por Pix confirmado antes do envio ou da retirada.</p></div>
+<div class="beneficio"><div class="ic">📦</div><strong>Envio ou retirada</strong><p>Frete e prazo são combinados pelo WhatsApp, sem surpresa no total.</p></div>
+</div>
+
+<h2 class="titulo">Como funciona</h2>
+<div class="passos">
+<div class="passo"><b>1</b><strong>Escolha a peça</strong><p>Veja foto, preço, cor e tamanho no catálogo.</p></div>
+<div class="passo"><b>2</b><strong>Monte o pedido</strong><p>Adicione ao carrinho e confira o total.</p></div>
+<div class="passo"><b>3</b><strong>Finalize no WhatsApp</strong><p>O pedido já vai escrito: é só enviar e combinar pagamento e entrega.</p></div>
+</div>
+
+<div class="aviso">ℹ️ Catálogo inicial demonstrativo: fotos e preços servem para apresentar a loja e serão trocados pelos produtos reais. Confira medidas, cor e disponibilidade antes de fechar o pedido.</div>
+
+<h2 class="titulo">Dúvidas frequentes</h2>
+<details><summary>Como escolho o tamanho?</summary><p>Veja o guia de medidas na tela “Como comprar”. Se ficar entre dois tamanhos, o maior costuma vestir com mais conforto.</p></details>
+<details><summary>Posso trocar se não servir?</summary><p>A troca de tamanho é combinada pelo WhatsApp, com a peça sem uso, sem lavagem e com etiqueta. Peças íntimas seguem as regras informadas na conversa.</p></details>
+<details><summary>Como pago?</summary><p>Por Pix, após confirmar disponibilidade, total e forma de entrega pelo WhatsApp.</p></details>
+<details><summary>Vocês entregam?</summary><p>Envio ou retirada são combinados na conversa. O frete aparece como “a combinar” no carrinho para não prometer valor sem saber o endereço.</p></details>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="tela" id="tela-catalogo">
+<h2 class="titulo" style="margin-top:6px">Catálogo</h2><p class="sub" id="resumoCatalogo"></p>
+<div class="filtros">
+<div class="chips" id="chipsCategoria"></div>
+<div class="linha-filtros">
+<select id="filtroTamanho" onchange="renderCatalogo()" aria-label="Filtrar por tamanho"><option value="">Todos os tamanhos</option><option>P</option><option>M</option><option>G</option><option>GG</option></select>
+<select id="filtroPreco" onchange="renderCatalogo()" aria-label="Filtrar por preço"><option value="">Todos os preços</option><option value="0-99">Até R$ 99</option><option value="100-149">R$ 100 a R$ 149</option><option value="150-9999">R$ 150 ou mais</option></select>
+<select id="ordenar" onchange="renderCatalogo()" aria-label="Ordenar"><option value="destaque">Mais procurados</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+</div>
+<label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" id="soFavoritos" onchange="renderCatalogo()" style="width:24px;height:24px"> ❤️ Mostrar só favoritos</label>
+</div>
+<div class="grade" id="gradeCatalogo"></div>
+<div class="vazio" id="catalogoVazio" style="display:none">Nenhuma peça com esses filtros.<br><br><button class="btn teal" onclick="limparFiltros()">Limpar filtros</button></div>
+</section>
+
+<!-- BUSCAR -->
+<section class="tela" id="tela-buscar">
+<h2 class="titulo" style="margin-top:6px">Procurar uma peça</h2><p class="sub">Digite nome, categoria ou cor. Exemplos: coral, maiô preto, legging, lilás.</p>
+<input class="busca-grande" type="search" id="campoBusca" placeholder="🔎 O que você procura?" oninput="renderBusca()">
+<div id="menorPreco"></div><p class="sub" id="resumoBusca" style="margin-top:16px"></p>
+<div class="grade" id="gradeBusca"></div>
+</section>
+
+<!-- CARRINHO -->
+<section class="tela" id="tela-carrinho">
+<h2 class="titulo" style="margin-top:6px">Seu pedido</h2><p class="sub">Confira tamanho, cor e quantidade antes de enviar.</p>
+<div id="itensCarrinho"></div>
+<div class="painel" id="resumoCarrinho"></div>
+<div class="acoes">
+<button class="btn whats" onclick="enviarWhatsApp()">💬 Enviar pedido no WhatsApp</button>
+<button class="btn sec" onclick="copiarPedido()">📋 Copiar pedido</button>
+<button class="btn sec" onclick="mostrarTela('catalogo')">Continuar comprando</button>
+</div>
+</section>
+
+<!-- COMO COMPRAR -->
+<section class="tela" id="tela-comprar">
+<h2 class="titulo" style="margin-top:6px">Como comprar</h2><p class="sub">Pedido simples, com confirmação humana antes do pagamento.</p>
+<div class="passos">
+<div class="passo"><b>1</b><strong>Escolha</strong><p>Catálogo ou busca, com tamanho e cor.</p></div>
+<div class="passo"><b>2</b><strong>Confira</strong><p>Carrinho mostra itens, quantidades e subtotal. Frete é a combinar.</p></div>
+<div class="passo"><b>3</b><strong>Envie</strong><p>WhatsApp recebe o pedido pronto. A loja confirma estoque, Pix e entrega.</p></div>
+</div>
+
+<h2 class="titulo">Guia de medidas</h2><p class="sub">Medidas aproximadas do corpo, em centímetros. Cada modelo pode vestir um pouco diferente.</p>
+<div class="painel" style="overflow-x:auto"><table><tr><th>Tamanho</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr>
+<tr><td><strong>P</strong></td><td>80–86</td><td>62–68</td><td>86–92</td></tr>
+<tr><td><strong>M</strong></td><td>87–93</td><td>69–75</td><td>93–99</td></tr>
+<tr><td><strong>G</strong></td><td>94–100</td><td>76–82</td><td>100–106</td></tr>
+<tr><td><strong>GG</strong></td><td>101–108</td><td>83–90</td><td>107–114</td></tr></table></div>
+
+<h2 class="titulo">Pagamento, entrega e troca</h2>
+<div class="beneficios">
+<div class="beneficio"><div class="ic">💠</div><strong>Pix</strong><p id="textoPix">Chave Pix informada na confirmação do pedido.</p></div>
+<div class="beneficio"><div class="ic">📦</div><strong>Entrega</strong><p id="textoEntrega">Envio ou retirada a combinar pelo WhatsApp.</p></div>
+<div class="beneficio"><div class="ic">🔄</div><strong>Troca</strong><p>Tamanho, sem uso e com etiqueta, conforme combinado na conversa.</p></div>
+<div class="beneficio"><div class="ic">💬</div><strong>Atendimento</strong><p id="textoCidade">Atendimento pelo WhatsApp da loja.</p></div>
+</div>
+<div class="acoes"><button class="btn whats" onclick="falarWhatsApp()">💬 Falar com a loja</button></div>
+<div class="aviso">ℹ️ Fotos e preços iniciais são demonstrativos/editáveis. A confirmação de modelo, cor, tamanho, estoque e valor final acontece no WhatsApp antes do pagamento.</div>
+
+<details><summary>🔧 Sou a loja: editar dados e fotos</summary>
+<p class="ajuda">Estas mudanças ficam salvas <strong>só neste aparelho</strong>. Para deixar valendo para todas as clientes, peça para atualizar a configuração da página ou siga o README da loja.</p>
+<label class="campo">Nome da loja</label><input type="text" id="editNome">
+<label class="campo">WhatsApp com DDD (só números)</label><input type="tel" id="editWhats" placeholder="Ex.: 5551999999999">
+<p class="ajuda" id="avisoWhats"></p>
+<label class="campo">Chave Pix (texto que aparece para a cliente)</label><input type="text" id="editPix">
+<label class="campo">Cidade / entrega</label><input type="text" id="editCidade">
+<div class="acoes"><button class="btn teal" onclick="salvarEdicao()">Salvar neste aparelho</button><button class="btn sec" onclick="restaurarEdicao()">Restaurar padrão</button></div>
+<label class="campo">Trocar foto de um produto (neste aparelho)</label>
+<select id="editProdutoFoto"></select>
+<input type="file" id="editFoto" accept="image/*" style="margin-top:10px">
+<p class="ajuda">Use só foto que você tem direito de usar: foto sua, do fornecedor com permissão ou banco de imagens licenciado. Não use foto de pessoa/marca do Instagram sem autorização.</p>
+</details>
+</section>
+</main>
+
+<footer class="rodape"><strong id="nomeLojaRodape">Maré &amp; Movimento</strong> — biquínis, maiôs e academia feminina.<br>Pedido pelo WhatsApp · Pix · envio ou retirada a combinar.<br><span style="font-size:.9rem">Catálogo inicial demonstrativo, editável pela loja.</span></footer>
+
+<nav class="menu-inferior"><div class="menu-in">
+<button data-tela="inicio" class="ativo" onclick="mostrarTela('inicio')"><span>🏠</span>Início</button>
+<button data-tela="catalogo" onclick="mostrarTela('catalogo')"><span>👙</span>Catálogo</button>
+<button data-tela="buscar" onclick="mostrarTela('buscar')"><span>🔎</span>Buscar</button>
+<button data-tela="carrinho" onclick="mostrarTela('carrinho')"><span>🛍️</span>Carrinho</button>
+<button data-tela="comprar" onclick="mostrarTela('comprar')"><span>💬</span>Comprar</button>
+</div></nav>
+
+<div class="modal" id="modalProduto" role="dialog" aria-modal="true"><div class="modal-caixa" id="modalConteudo"></div></div>
+<button id="voltarTopo" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DA LOJA — troque aqui para valer para todo mundo
+   nome: nome da loja | whatsapp: só números com 55+DDD (vazio = ainda não configurado)
+   pix/cidade: textos mostrados para a cliente
+============================================================ */
+const CONFIG_PADRAO={nome:"Maré & Movimento",whatsapp:"",pix:"Chave Pix informada na confirmação do pedido.",cidade:"Atendimento pelo WhatsApp da loja.",entrega:"Envio ou retirada a combinar pelo WhatsApp."};
+const PRODUTOS=[
+{id:"bq1",nome:"Biquíni Cortininha Coral",categoria:"Biquínis",preco:119.9,foto:"loja-mare-movimento/img/biquini-1.jpg",tamanhos:["P","M","G","GG"],cores:["Coral","Preto","Azul"],selo:"Mais vendido",desc:"Tecido canelado, amarração lateral e bojo removível. Clássico para praia e piscina."},
+{id:"bq2",nome:"Biquíni Hot Pant Verde",categoria:"Biquínis",preco:139.9,foto:"loja-mare-movimento/img/biquini-2.jpg",tamanhos:["P","M","G","GG"],cores:["Verde","Preto","Vinho"],selo:"Novo",desc:"Calcinha cintura alta e top estruturado para mais sustentação e conforto."},
+{id:"bq3",nome:"Biquíni Esportivo Azul Marinho",categoria:"Biquínis",preco:109.9,foto:"loja-mare-movimento/img/biquini-3.jpg",tamanhos:["P","M","G"],cores:["Azul marinho","Preto"],selo:"",desc:"Top nadador firme para nadar, treinar e curtir o dia sem se preocupar."},
+{id:"bq4",nome:"Biquíni Floral Terracota",categoria:"Biquínis",preco:129.9,foto:"loja-mare-movimento/img/biquini-4.jpg",tamanhos:["P","M","G","GG"],cores:["Terracota floral","Verde floral"],selo:"Promoção",desc:"Estampa floral com babado delicado e amarração lateral ajustável."},
+{id:"ma1",nome:"Maiô Clássico Preto",categoria:"Maiôs",preco:159.9,foto:"loja-mare-movimento/img/maio-1.jpg",tamanhos:["P","M","G","GG"],cores:["Preto","Azul marinho"],selo:"Mais vendido",desc:"Modelagem clássica, alças confortáveis e tecido com boa elasticidade."},
+{id:"ma2",nome:"Maiô Turquesa com Cinto",categoria:"Maiôs",preco:179.9,foto:"loja-mare-movimento/img/maio-2.jpg",tamanhos:["P","M","G","GG"],cores:["Turquesa","Preto"],selo:"Novo",desc:"Cinto que marca a cintura e cor vibrante para destacar no verão."},
+{id:"ma3",nome:"Maiô Transpassado Vinho",categoria:"Maiôs",preco:169.9,foto:"loja-mare-movimento/img/maio-3.jpg",tamanhos:["M","G","GG"],cores:["Vinho","Preto"],selo:"",desc:"Frente transpassada que valoriza o colo e abraça a cintura."},
+{id:"ma4",nome:"Maiô Listrado Náutico",categoria:"Maiôs",preco:149.9,foto:"loja-mare-movimento/img/maio-4.jpg",tamanhos:["P","M","G","GG"],cores:["Azul e branco","Preto e branco"],selo:"Promoção",desc:"Listras atemporais, amarração frontal e caimento confortável."},
+{id:"ac1",nome:"Conjunto Academia Preto",categoria:"Academia",preco:149.9,foto:"loja-mare-movimento/img/academia-1.jpg",tamanhos:["P","M","G","GG"],cores:["Preto","Grafite"],selo:"Mais vendido",desc:"Legging cintura alta e top nadador. Básico forte para treinar todo dia."},
+{id:"ac2",nome:"Conjunto Academia Lilás",categoria:"Academia",preco:159.9,foto:"loja-mare-movimento/img/academia-2.jpg",tamanhos:["P","M","G"],cores:["Lilás","Rosa claro"],selo:"Novo",desc:"Tecido macio sem costura aparente, legging e top combinando."},
+{id:"ac3",nome:"Conjunto Academia Verde Petróleo",categoria:"Academia",preco:149.9,foto:"loja-mare-movimento/img/academia-3.jpg",tamanhos:["P","M","G","GG"],cores:["Verde petróleo","Preto"],selo:"",desc:"Sustentação para musculação e cardio, com cintura alta que não enrola."},
+{id:"ac4",nome:"Conjunto Shorts Rosé",categoria:"Academia",preco:119.9,foto:"loja-mare-movimento/img/academia-4.jpg",tamanhos:["P","M","G","GG"],cores:["Rosé","Preto","Lilás"],selo:"Promoção",desc:"Shorts cintura alta e top canelado para treino leve e dias quentes."}
+];
+let config={...CONFIG_PADRAO,...JSON.parse(localStorage.getItem("mm_config")||"{}")};
+let carrinho=JSON.parse(localStorage.getItem("mm_carrinho")||"[]");
+let favoritos=new Set(JSON.parse(localStorage.getItem("mm_favoritos")||"[]"));
+let fotosTrocadas=JSON.parse(localStorage.getItem("mm_fotos")||"{}");
+let categoriaAtual="Todas",produtoAberto=null,tamanhoSel="",corSel="",qtdSel=1;
+const $=id=>document.getElementById(id);
+const moeda=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const semAcento=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const fotoDe=p=>fotosTrocadas[p.id]||p.foto;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("mostrar");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("mostrar"),3200)}
+function mostrarTela(nome){document.querySelectorAll(".tela").forEach(t=>t.classList.remove("ativa"));$("tela-"+nome).classList.add("ativa");document.querySelectorAll(".menu-in button").forEach(b=>b.classList.toggle("ativo",b.dataset.tela===nome));window.scrollTo({top:0,behavior:"smooth"});if(nome==="carrinho")renderCarrinho()}
+function abrirCategoria(cat){categoriaAtual=cat;renderChips();renderCatalogo();mostrarTela("catalogo")}
+function alternarTema(){const h=document.documentElement;const novo=h.dataset.tema==="escuro"?"claro":"escuro";h.dataset.tema=novo;localStorage.setItem("mm_tema",novo)}
+if(localStorage.getItem("mm_tema")==="escuro")document.documentElement.dataset.tema="escuro";
+window.addEventListener("scroll",()=>{$("voltarTopo").style.display=window.scrollY>700?"block":"none"});
+function aplicarConfig(){$("nomeLojaTopo").textContent=config.nome;$("nomeLojaRodape").textContent=config.nome;document.title=config.nome+" — Biquínis, Maiôs e Academia Feminina";$("textoPix").textContent=config.pix;$("textoCidade").textContent=config.cidade;$("textoEntrega").textContent=config.entrega;
+$("editNome").value=config.nome;$("editWhats").value=config.whatsapp;$("editPix").value=config.pix;$("editCidade").value=config.cidade;
+$("avisoWhats").textContent=config.whatsapp?"WhatsApp configurado neste aparelho.":"⚠️ WhatsApp ainda não configurado: os botões copiam o pedido em vez de abrir a conversa. Preencha o número real da loja."}
+function cardProduto(p){const fav=favoritos.has(p.id);return `<article class="produto"><div class="foto-wrap">${p.selo?`<span class="selo ${p.selo==="Novo"?"teal":""}">${p.selo}</span>`:""}<img class="foto" loading="lazy" src="${fotoDe(p)}" alt="${p.nome}" onclick="abrirProduto('${p.id}')"><button class="fav" onclick="alternarFavorito('${p.id}')" aria-label="Favoritar">${fav?"❤️":"🤍"}</button></div>
+<div class="prod-info"><span class="cat-nome">${p.categoria}</span><h3>${p.nome}</h3><div class="preco">${moeda(p.preco)} <small>no Pix</small></div><p class="desc">${p.desc}</p><div style="color:var(--suave);font-size:.9rem">Tamanhos ${p.tamanhos.join(" · ")}<br>Cores: ${p.cores.join(", ")}</div>
+<div class="prod-acoes"><button class="btn sec" onclick="abrirProduto('${p.id}')">Ver detalhes</button><button class="btn teal" onclick="adicionarRapido('${p.id}')">Adicionar</button></div></div></article>`}
+function renderDestaques(){$("destaques").innerHTML=PRODUTOS.filter(p=>p.selo).slice(0,4).map(cardProduto).join("")}
+function renderChips(){const cats=["Todas","Biquínis","Maiôs","Academia"];$("chipsCategoria").innerHTML=cats.map(c=>`<button class="chip ${categoriaAtual===c?"ativo":""}" onclick="categoriaAtual='${c}';renderChips();renderCatalogo()">${c}</button>`).join("")}
+function filtrados(){let lista=PRODUTOS.filter(p=>(categoriaAtual==="Todas"||p.categoria===categoriaAtual)&&(!$("filtroTamanho").value||p.tamanhos.includes($("filtroTamanho").value))&&(!$("soFavoritos").checked||favoritos.has(p.id)));
+const faixa=$("filtroPreco").value;if(faixa){const[a,b]=faixa.split("-").map(Number);lista=lista.filter(p=>p.preco>=a&&p.preco<=b)}
+const ord=$("ordenar").value;if(ord==="menor")lista.sort((a,b)=>a.preco-b.preco);if(ord==="maior")lista.sort((a,b)=>b.preco-a.preco);return lista}
+function renderCatalogo(){const lista=filtrados();$("gradeCatalogo").innerHTML=lista.map(cardProduto).join("");$("catalogoVazio").style.display=lista.length?"none":"block";$("resumoCatalogo").textContent=lista.length+" peça(s)"+(categoriaAtual!=="Todas"?" em "+categoriaAtual:"")+". Toque numa foto para escolher tamanho e cor."}
+function limparFiltros(){categoriaAtual="Todas";$("filtroTamanho").value="";$("filtroPreco").value="";$("ordenar").value="destaque";$("soFavoritos").checked=false;renderChips();renderCatalogo()}
+function renderBusca(){const q=semAcento($("campoBusca").value.trim());const lista=!q?PRODUTOS:PRODUTOS.filter(p=>semAcento(p.nome+" "+p.categoria+" "+p.cores.join(" ")+" "+p.desc).includes(q));
+$("gradeBusca").innerHTML=lista.map(cardProduto).join("");
+$("resumoBusca").textContent=q?lista.length+" resultado(s) para “"+$("campoBusca").value.trim()+"”.":"Todas as peças da loja:";
+if(lista.length){const menor=[...lista].sort((a,b)=>a.preco-b.preco)[0];$("menorPreco").innerHTML=`<div class="menor">🏆 <strong>Menor preço encontrado:</strong> ${menor.nome} — <strong>${moeda(menor.preco)}</strong><br><button class="btn teal" style="margin-top:10px" onclick="abrirProduto('${menor.id}')">Ver esta peça</button></div>`}else $("menorPreco").innerHTML=`<div class="vazio">Nada encontrado. Tente “biquíni”, “maiô”, “legging” ou uma cor.</div>`}
+function alternarFavorito(id){favoritos.has(id)?favoritos.delete(id):favoritos.add(id);localStorage.setItem("mm_favoritos",JSON.stringify([...favoritos]));renderDestaques();renderCatalogo();renderBusca();toast(favoritos.has(id)?"❤️ Salvo nos favoritos":"Removido dos favoritos")}
+function abrirProduto(id){produtoAberto=PRODUTOS.find(p=>p.id===id);tamanhoSel=produtoAberto.tamanhos.includes("M")?"M":produtoAberto.tamanhos[0];corSel=produtoAberto.cores[0];qtdSel=1;desenharModal();$("modalProduto").classList.add("aberto")}
+function fecharModal(){$("modalProduto").classList.remove("aberto")}
+$("modalProduto").addEventListener("click",e=>{if(e.target.id==="modalProduto")fecharModal()});
+function desenharModal(){const p=produtoAberto;$("modalConteudo").innerHTML=`<button class="icone-btn fechar" onclick="fecharModal()" aria-label="Fechar">✕</button><div class="modal-grade">
+<img class="modal-foto" src="${fotoDe(p)}" alt="${p.nome}"><div>
+<span class="cat-nome">${p.categoria}</span><h2 style="margin:6px 0">${p.nome}</h2><div class="preco">${moeda(p.preco)} <small>no Pix</small></div><p style="color:var(--suave);line-height:1.55">${p.desc}</p>
+<strong>Tamanho</strong><div class="opcoes">${p.tamanhos.map(t=>`<button class="opcao ${t===tamanhoSel?"ativo":""}" onclick="tamanhoSel='${t}';desenharModal()">${t}</button>`).join("")}</div>
+<strong>Cor</strong><div class="opcoes">${p.cores.map(c=>`<button class="opcao ${c===corSel?"ativo":""}" onclick="corSel='${c}';desenharModal()">${c}</button>`).join("")}</div>
+<strong>Quantidade</strong><div class="opcoes"><span class="qtd"><button onclick="qtdSel=Math.max(1,qtdSel-1);desenharModal()">−</button><strong>${qtdSel}</strong><button onclick="qtdSel=Math.min(9,qtdSel+1);desenharModal()">+</button></span></div>
+<div class="acoes"><button class="btn" onclick="adicionarAoCarrinho()">🛍️ Adicionar ao carrinho</button><button class="btn whats" onclick="comprarWhatsApp()">💬 Comprar no WhatsApp</button><button class="btn sec" onclick="compartilharProduto()">↗ Compartilhar</button></div>
+<p class="ajuda">Foto e preço demonstrativos até a loja trocar pelos produtos reais. Confirme medidas e disponibilidade na conversa.</p>
+</div></div>`}
+function adicionarRapido(id){produtoAberto=PRODUTOS.find(p=>p.id===id);tamanhoSel=produtoAberto.tamanhos.includes("M")?"M":produtoAberto.tamanhos[0];corSel=produtoAberto.cores[0];qtdSel=1;adicionarAoCarrinho(true)}
+function adicionarAoCarrinho(rapido){const p=produtoAberto;const chave=p.id+"|"+tamanhoSel+"|"+corSel;const item=carrinho.find(i=>i.chave===chave);
+if(item)item.qtd+=qtdSel;else carrinho.push({chave,id:p.id,nome:p.nome,preco:p.preco,tamanho:tamanhoSel,cor:corSel,qtd:qtdSel});
+salvarCarrinho();fecharModal();toast("🛍️ "+p.nome+" ("+tamanhoSel+") no carrinho");if(!rapido)mostrarTela("carrinho")}
+function salvarCarrinho(){localStorage.setItem("mm_carrinho",JSON.stringify(carrinho));$("seloCarrinho").textContent=carrinho.reduce((s,i)=>s+i.qtd,0)}
+function mudarQtd(chave,delta){const item=carrinho.find(i=>i.chave===chave);if(!item)return;item.qtd+=delta;if(item.qtd<1)carrinho=carrinho.filter(i=>i.chave!==chave);salvarCarrinho();renderCarrinho()}
+function removerItem(chave){carrinho=carrinho.filter(i=>i.chave!==chave);salvarCarrinho();renderCarrinho()}
+function subtotal(){return carrinho.reduce((s,i)=>s+i.preco*i.qtd,0)}
+function renderCarrinho(){const caixa=$("itensCarrinho");
+if(!carrinho.length){caixa.innerHTML=`<div class="vazio">🛍️ Seu carrinho está vazio.<br><br><button class="btn" onclick="mostrarTela('catalogo')">Ver catálogo</button></div>`}
+else caixa.innerHTML=carrinho.map(i=>{const p=PRODUTOS.find(x=>x.id===i.id);return `<div class="item-carrinho"><img src="${p?fotoDe(p):""}" alt=""><div><strong>${i.nome}</strong><br><span style="color:var(--suave)">Tamanho ${i.tamanho} · Cor ${i.cor}</span><br><strong>${moeda(i.preco*i.qtd)}</strong> <span style="color:var(--suave)">(${moeda(i.preco)} cada)</span>
+<div style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap"><span class="qtd"><button onclick="mudarQtd('${i.chave}',-1)">−</button><strong>${i.qtd}</strong><button onclick="mudarQtd('${i.chave}',1)">+</button></span><button class="btn sec" style="min-height:42px" onclick="removerItem('${i.chave}')">Remover</button></div></div></div>`}).join("");
+$("resumoCarrinho").innerHTML=`<div class="total-linha"><span>Subtotal</span><strong>${moeda(subtotal())}</strong></div><div class="total-linha"><span>Frete / retirada</span><strong>A combinar</strong></div><div class="total-linha final"><span>Total sem frete</span><span>${moeda(subtotal())}</span></div><p>Pagamento por Pix após a loja confirmar disponibilidade e entrega.</p>`}
+function textoPedido(){if(!carrinho.length)return "";const linhas=carrinho.map((i,n)=>`${n+1}. ${i.nome} — tamanho ${i.tamanho}, cor ${i.cor}, ${i.qtd}x ${moeda(i.preco)} = ${moeda(i.preco*i.qtd)}`);
+return `Olá, ${config.nome}! Quero fazer este pedido:\n\n${linhas.join("\n")}\n\nSubtotal: ${moeda(subtotal())}\nFrete/retirada: a combinar\n\nPode confirmar disponibilidade, total com entrega e chave Pix?`}
+async function copiarTexto(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();return true}}
+async function copiarPedido(){if(!carrinho.length)return toast("Carrinho vazio");await copiarTexto(textoPedido());toast("📋 Pedido copiado")}
+function abrirWhats(txt){const num=String(config.whatsapp||"").replace(/\D/g,"");if(!num){copiarTexto(txt);toast("WhatsApp da loja ainda não configurado — texto copiado");return}window.open("https://wa.me/"+num+"?text="+encodeURIComponent(txt),"_blank")}
+function enviarWhatsApp(){if(!carrinho.length)return toast("Carrinho vazio");abrirWhats(textoPedido())}
+function comprarWhatsApp(){const p=produtoAberto;abrirWhats(`Olá, ${config.nome}! Tenho interesse nesta peça:\n\n${p.nome} — tamanho ${tamanhoSel}, cor ${corSel}, ${qtdSel}x ${moeda(p.preco)} = ${moeda(p.preco*qtdSel)}\n\nEstá disponível? Pode me passar total com entrega e chave Pix?`)}
+function falarWhatsApp(){abrirWhats(`Olá, ${config.nome}! Vim pelo site e quero saber mais sobre as peças.`)}
+async function compartilharProduto(){const p=produtoAberto;const dados={title:p.nome+" — "+config.nome,text:p.nome+" por "+moeda(p.preco)+" na "+config.nome,url:location.href};
+if(navigator.share){try{await navigator.share(dados)}catch(e){}}else{await copiarTexto(dados.text+" "+dados.url);toast("🔗 Link copiado para compartilhar")}}
+function salvarEdicao(){config={nome:$("editNome").value.trim()||CONFIG_PADRAO.nome,whatsapp:$("editWhats").value.replace(/\D/g,""),pix:$("editPix").value.trim(),cidade:$("editCidade").value.trim(),entrega:config.entrega};
+localStorage.setItem("mm_config",JSON.stringify(config));aplicarConfig();toast("✅ Dados salvos neste aparelho")}
+function restaurarEdicao(){localStorage.removeItem("mm_config");config={...CONFIG_PADRAO};aplicarConfig();toast("Dados padrão restaurados")}
+$("editProdutoFoto").innerHTML=PRODUTOS.map(p=>`<option value="${p.id}">${p.nome}</option>`).join("");
+$("editFoto").addEventListener("change",e=>{const arq=e.target.files[0];if(!arq)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const escala=Math.min(1,700/img.width);c.width=img.width*escala;c.height=img.height*escala;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+fotosTrocadas[$("editProdutoFoto").value]=c.toDataURL("image/jpeg",.82);try{localStorage.setItem("mm_fotos",JSON.stringify(fotosTrocadas));toast("📷 Foto trocada neste aparelho")}catch(err){toast("Foto grande demais para guardar neste aparelho")}renderDestaques();renderCatalogo();renderBusca()};img.src=URL.createObjectURL(arq)});
+aplicarConfig();renderDestaques();renderChips();renderCatalogo();renderBusca();salvarCarrinho();renderCarrinho();
+</script>
+</body>
+</html>
