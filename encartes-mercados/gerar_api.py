@@ -17,6 +17,9 @@ Endpoints gerados em encartes-mercados/api/:
 E llms.txt na raiz do site + encartes-mercados/llms.txt.
 """
 import json
+import sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+import preservacao
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -65,6 +68,15 @@ def precos_normalizados(dados, conferidos, lojas):
                         "validade": loja.get("validade"), "encarte": loja.get("encarte"),
                         "obs": p.get("obs"), "fonte": p.get("fonte"),
                         "origem": "conferido em fonte"})
+    for p in out:
+        meta = preservacao.metadados_preco(
+            {"produto": p.get("produto"), "preco": p.get("preco_brl"),
+             "validade": p.get("validade"), "fonte": p.get("fonte"),
+             "obs": p.get("obs", ""), "preservado": p.get("preservado"),
+             "ultima_conferencia": p.get("ultima_conferencia")},
+            local=p.get("local"))
+        for k, v in meta.items():
+            p.setdefault(k, v)
     vistos, unicos = set(), []
     for p in out:
         k = (p["tipo"], p["local"], (p["produto"] or "").lower(), p["preco_brl"], p.get("validade"))
@@ -84,7 +96,16 @@ def encartes_todos(dados, lojas, arquivos):
             "arquivos_salvos": [
                 {"url": BASE + a["arquivo"], "tipo": a.get("tipo"),
                  "bytes": a.get("bytes"), "sha256": a.get("sha256")}
-                for a in e.get("arquivos", [])]}
+                for a in e.get("arquivos", [])],
+            "arquivos_historicos_salvos": [
+                {"url": BASE + a["arquivo"], "tipo": a.get("tipo"),
+                 "bytes": a.get("bytes"), "sha256": a.get("sha256")}
+                for a in e.get("arquivos_historicos", [])],
+            "ids_historicos": e.get("ids_historicos", []),
+            "cidade": e.get("cidade"), "validade_inicio": e.get("validade_inicio"),
+            "validade_fim": e.get("validade_fim"),
+            "coletado_em": e.get("coletado_em"),
+            "preservacao_permanente": True}
     out = []
     for e in dados.get("encartes", []):
         out.append({"tipo": "mercado", "local": e.get("mercado"), "titulo": e.get("titulo"),
@@ -128,6 +149,8 @@ def gerar():
         "Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.",
         "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
         "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.",
+        preservacao.REGRA,
+        "inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.",
         "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica.",
     ]
     endpoints = {
@@ -135,6 +158,8 @@ def gerar():
         "encartes": API + "encartes.json",
         "precos": API + "precos.json",
         "historico": API + "historico.json",
+        "inflacao_ano_a_ano": API + "inflacao-ano-a-ano.json",
+        "inventario_preservacao": API + "inventario-preservacao.json",
         "mercados": API + "mercados.json",
         "lojas": API + "lojas.json",
         "openapi": API + "openapi.json",
@@ -160,6 +185,17 @@ def gerar():
             "encartes_lojas": hist_lojas.get("encartes", []),
             "promocoes_lojas": hist_lojas.get("promocoes", []),
             "evolucao_lojas": hist_lojas.get("evolucao", [])})
+    registros_ano = ([{**p, "local": p.get("mercado")}
+                      for p in hist.get("precos", [])] +
+                     [{**p, "local": p.get("loja")}
+                      for p in hist_lojas.get("produtos", [])])
+    anual = preservacao.comparacao_ano_a_ano(registros_ano)
+    gravar(AQUI / "api" / "inflacao-ano-a-ano.json",
+           {"atualizado_em": agora, "cidade": "São Leopoldo/RS",
+            "regras": regras, **anual})
+    inventario = ler("inventario-preservacao.json", None) or \
+        preservacao.inventario(arquivos)
+    gravar(AQUI / "api" / "inventario-preservacao.json", inventario)
     gravar(AQUI / "api" / "mercados.json", dados)
     gravar(AQUI / "api" / "lojas.json", lojas)
     gravar(AQUI / "api" / "index.json",
@@ -183,6 +219,8 @@ def gerar():
                              ("encartes.json", "Encartes + cópias salvas"),
                              ("precos.json", "Preços normalizados"),
                              ("historico.json", "Histórico e evolução"),
+                             ("inflacao-ano-a-ano.json", "Inflação ano a ano dos encartes"),
+                             ("inventario-preservacao.json", "Inventário de preservação com sha256"),
                              ("mercados.json", "Dados brutos mercados"),
                              ("lojas.json", "Dados brutos lojas")]}
     gravar(AQUI / "api" / "openapi.json",
@@ -202,6 +240,8 @@ def gerar():
 - Encartes + cópias salvas neste site: {endpoints['encartes']}
 - Preços normalizados: {endpoints['precos']}
 - Histórico/evolução de preços: {endpoints['historico']}
+- Inflação ano a ano dos encartes: {endpoints['inflacao_ano_a_ano']}
+- Inventário de preservação (sha256): {endpoints['inventario_preservacao']}
 - OpenAPI: {endpoints['openapi']}
 
 ## Páginas
