@@ -1,7 +1,7 @@
 {
  "nome": "Encartes São Leopoldo — API pública",
  "descricao": "Encartes, preços e histórico de mercados e lojas de São Leopoldo/RS, coletados por script com fonte e data. JSON estático, sem chave, feito para IAs e programas lerem.",
- "atualizado_em": "2026-12-20T16:06:35.082219+00:00",
+ "atualizado_em": "2026-12-20T16:12:15.324070+00:00",
  "cidade": "São Leopoldo/RS",
  "moeda": "BRL",
  "endpoints": {
@@ -9,6 +9,8 @@
   "encartes": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/encartes.json",
   "precos": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/precos.json",
   "historico": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/historico.json",
+  "inflacao_ano_a_ano": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/inflacao-ano-a-ano.json",
+  "inventario_preservacao": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/inventario-preservacao.json",
   "mercados": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/mercados.json",
   "lojas": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/lojas.json",
   "openapi": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/api/openapi.json",
@@ -22,6 +24,8 @@
   "Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.",
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.",
+  "Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual.",
+  "inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.",
   "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  ],
  "contagens": {
