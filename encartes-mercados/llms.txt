@@ -21,5 +21,6 @@
 - Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.
 - arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.
 - Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.
+- Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica.
 
-Atualizado em: 2026-12-20T13:14:27.324440+00:00
+Atualizado em: 2026-12-20T16:06:35.082219+00:00
