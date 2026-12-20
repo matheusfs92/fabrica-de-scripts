@@ -1,0 +1,3186 @@
+{
+ "atualizado_em": "2026-12-20T16:12:15.324070+00:00",
+ "cidade": "São Leopoldo/RS",
+ "regras": [
+  "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
+  "Nunca invente preço: só use preco_brl presente nos registros, citando local, validade e fonte.",
+  "Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.",
+  "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
+  "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.",
+  "Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual.",
+  "inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.",
+  "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
+ ],
+ "regra": "Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual.",
+ "metodo": "Mesmo produto normalizado + tamanho + local + tipo de preço (clube/normal); preço do ano = mediana das coletas guardadas. Índice dos encartes acompanhados, NÃO é inflação oficial (IPCA).",
+ "anos_presentes": [
+  2024,
+  2026
+ ],
+ "aviso": null,
+ "resumo_cesta_higiene": {
+  "cesta": {
+   "pares_comparaveis": 0,
+   "variacao_media_pct": null,
+   "aviso": "ainda não há o mesmo produto em anos diferentes nesta categoria; nada é estimado"
+  },
+  "higiene": {
+   "pares_comparaveis": 0,
+   "variacao_media_pct": null,
+   "aviso": "ainda não há o mesmo produto em anos diferentes nesta categoria; nada é estimado"
+  }
+ },
+ "produtos": [
+  {
+   "produto": "Alcatra e maminha pedaços (kg)",
+   "produto_normalizado": "alcatra e maminha pedacos",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 49.99,
+     "preco_minimo": 49.99,
+     "preco_maximo": 49.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Alface americana (un)",
+   "produto_normalizado": "alface americana",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Alface crespa (un)",
+   "produto_normalizado": "alface crespa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Alface unidade",
+   "produto_normalizado": "alface unidade",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 0.99,
+     "preco_minimo": 0.99,
+     "preco_maximo": 0.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ameixa nacional (kg)",
+   "produto_normalizado": "ameixa nacional",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 10.99,
+     "preco_minimo": 10.99,
+     "preco_maximo": 10.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Maninho 5kg",
+   "produto_normalizado": "arroz branco maninho 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.69,
+     "preco_minimo": 17.69,
+     "preco_maximo": 17.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Namorado tipo 1 5kg",
+   "produto_normalizado": "arroz branco namorado tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Rissul Online",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.9,
+     "preco_minimo": 19.9,
+     "preco_maximo": 19.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Rozcato tipo 1 5kg",
+   "produto_normalizado": "arroz branco rozcato tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Rissul Online",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 21.69,
+     "preco_minimo": 21.69,
+     "preco_maximo": 21.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz Nosso Prato tipo 1 5kg (clube ávila+)",
+   "produto_normalizado": "arroz nosso prato tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 20.99,
+     "preco_minimo": 20.99,
+     "preco_maximo": 20.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz parboilizado Super Ouro tipo 1 5kg",
+   "produto_normalizado": "arroz parboilizado super ouro tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Rissul Online",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.79,
+     "preco_minimo": 19.79,
+     "preco_maximo": 19.79,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ave natalina temperada congelada (kg)",
+   "produto_normalizado": "ave natalina temperada congelada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.9,
+     "preco_minimo": 12.9,
+     "preco_maximo": 12.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bacon Fricasa pedaços (kg)",
+   "produto_normalizado": "bacon fricasa pedacos",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Banana prata (kg)",
+   "produto_normalizado": "banana prata",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Batata rosa (kg)",
+   "produto_normalizado": "batata rosa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Biscoito Bauducco Speculoos 84g",
+   "produto_normalizado": "biscoito bauducco speculoos 84g",
+   "marca": "não informado",
+   "tamanho": "84g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 0.99,
+     "preco_minimo": 0.99,
+     "preco_maximo": 0.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bolinha picanha/alcatra/maminha (kg)",
+   "produto_normalizado": "bolinha picanha alcatra maminha",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 59.99,
+     "preco_minimo": 59.99,
+     "preco_maximo": 59.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Brócolis (un)",
+   "produto_normalizado": "brocolis",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Café a vácuo Melitta 500g",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 23.99,
+     "preco_minimo": 23.99,
+     "preco_maximo": 23.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Café a vácuo Melitta 500g (clube Maxireal)",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 21.99,
+     "preco_minimo": 21.99,
+     "preco_maximo": 21.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Café solúvel Iguaçu lata leve 200g pague 190g",
+   "produto_normalizado": "cafe soluvel iguacu lata leve 200g pague 190g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Café solúvel Iguaçu lata leve 200g pague 190g (clube Maxireal)",
+   "produto_normalizado": "cafe soluvel iguacu lata leve 200g pague 190g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 18.99,
+     "preco_minimo": 18.99,
+     "preco_maximo": 18.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Carne bovina para panela (kg)",
+   "produto_normalizado": "carne bovina para panela",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 31.9,
+     "preco_minimo": 31.9,
+     "preco_maximo": 31.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Carne moída (kg)",
+   "produto_normalizado": "carne moida",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 28.99,
+     "preco_minimo": 28.99,
+     "preco_maximo": 28.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Carne moída bovina (kg) (clube ávila+)",
+   "produto_normalizado": "carne moida bovina",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 35.99,
+     "preco_minimo": 35.99,
+     "preco_maximo": 35.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Carne moída de 2ª (kg)",
+   "produto_normalizado": "carne moida de 2a",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 24.99,
+     "preco_minimo": 24.99,
+     "preco_maximo": 24.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Carré suíno com pele (kg)",
+   "produto_normalizado": "carre suino com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.99,
+     "preco_minimo": 11.99,
+     "preco_maximo": 11.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Cenoura (kg)",
+   "produto_normalizado": "cenoura",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Chuchu (kg)",
+   "produto_normalizado": "chuchu",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Coração de frango congelado (kg)",
+   "produto_normalizado": "coracao de frango congelado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 36.99,
+     "preco_minimo": 36.99,
+     "preco_maximo": 36.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Costela bovina (kg)",
+   "produto_normalizado": "costela bovina",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 29.99,
+     "preco_minimo": 29.99,
+     "preco_maximo": 29.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Costela especial bovina resfriada (kg)",
+   "produto_normalizado": "costela especial bovina resfriada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 44.9,
+     "preco_minimo": 44.9,
+     "preco_maximo": 44.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Costela minga bovina resfriada (kg)",
+   "produto_normalizado": "costela minga bovina resfriada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 32.9,
+     "preco_minimo": 32.9,
+     "preco_maximo": 32.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Costelinha suína com pele (kg)",
+   "produto_normalizado": "costelinha suina com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.9,
+     "preco_minimo": 19.9,
+     "preco_maximo": 19.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Coxa com sobrecoxa de frango (kg)",
+   "produto_normalizado": "coxa com sobrecoxa de frango",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Coxa e sobrecoxa de frango congelada tradicional (kg)",
+   "produto_normalizado": "coxa e sobrecoxa de frango congelada tradicional",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.99,
+     "preco_minimo": 7.99,
+     "preco_maximo": 7.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Creme de Leite Ccgl",
+   "produto_normalizado": "creme de leite ccgl",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.29,
+     "preco_minimo": 2.29,
+     "preco_maximo": 2.29,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Doce Leite Parmalat Uru",
+   "produto_normalizado": "doce leite parmalat uru",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Doritos 183g",
+   "produto_normalizado": "doritos 183g",
+   "marca": "não informado",
+   "tamanho": "183g",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo Orquídea 1kg (clube ávila+)",
+   "produto_normalizado": "farinha de trigo orquidea 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 3.59,
+     "preco_minimo": 3.59,
+     "preco_maximo": 3.59,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo Panfácil 5kg (clube ávila+)",
+   "produto_normalizado": "farinha de trigo panfacil 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 15.99,
+     "preco_minimo": 15.99,
+     "preco_maximo": 15.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Namorado 1kg",
+   "produto_normalizado": "feijao preto namorado 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Filé de peito de frango congelado (kg)",
+   "produto_normalizado": "file de peito de frango congelado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 15.99,
+     "preco_minimo": 15.99,
+     "preco_maximo": 15.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Galinha caipira congelada (kg)",
+   "produto_normalizado": "galinha caipira congelada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Diehl Atacadista — Santos Dumont",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.99,
+     "preco_minimo": 5.99,
+     "preco_maximo": 5.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Laranja suco (kg)",
+   "produto_normalizado": "laranja suco",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite condensado Italac 395g",
+   "produto_normalizado": "leite condensado italac 395g",
+   "marca": "não informado",
+   "tamanho": "395g",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.88,
+     "preco_minimo": 4.88,
+     "preco_maximo": 4.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite integral Dalia 1L",
+   "produto_normalizado": "leite integral dalia 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.88,
+     "preco_minimo": 3.88,
+     "preco_maximo": 3.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite Ninho UHT integral 1L",
+   "produto_normalizado": "leite ninho uht integral 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Rissul Online",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.29,
+     "preco_minimo": 6.29,
+     "preco_maximo": 6.29,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite Santa Clara 1L",
+   "produto_normalizado": "leite santa clara 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.88,
+     "preco_minimo": 3.88,
+     "preco_maximo": 3.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha CBS 400g",
+   "produto_normalizado": "lentilha cbs 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Linguiça Borussia 500g",
+   "produto_normalizado": "linguica borussia 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.88,
+     "preco_minimo": 11.88,
+     "preco_maximo": 11.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lombo canadense Pamplona 180g",
+   "produto_normalizado": "lombo canadense pamplona 180g",
+   "marca": "não informado",
+   "tamanho": "180g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Maçã Fuji (kg)",
+   "produto_normalizado": "maca fuji",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Manteiga Friolack com sal 200g",
+   "produto_normalizado": "manteiga friolack com sal 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Margarina Doriana Light",
+   "produto_normalizado": "margarina doriana light",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa Coroa com ovos 500g (clube ávila+)",
+   "produto_normalizado": "massa coroa com ovos 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 2.69,
+     "preco_minimo": 2.69,
+     "preco_maximo": 2.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Melancia inteira (un)",
+   "produto_normalizado": "melancia inteira",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.9,
+     "preco_minimo": 19.9,
+     "preco_maximo": 19.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Morango bandeja",
+   "produto_normalizado": "morango bandeja",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.88,
+     "preco_minimo": 4.88,
+     "preco_maximo": 4.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Morango bandeja 200g",
+   "produto_normalizado": "morango bandeja 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ovos brancos 30 unidades",
+   "produto_normalizado": "ovos brancos 30 unidades",
+   "marca": "não informado",
+   "tamanho": "30un",
+   "unidade": "un",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.88,
+     "preco_minimo": 11.88,
+     "preco_maximo": 11.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ovos brancos bandeja 20 un",
+   "produto_normalizado": "ovos brancos bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ovos brancos grandes bandeja 20 un",
+   "produto_normalizado": "ovos brancos grandes bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.9,
+     "preco_minimo": 9.9,
+     "preco_maximo": 9.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ovos vermelhos grandes bandeja 20 un",
+   "produto_normalizado": "ovos vermelhos grandes bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.9,
+     "preco_minimo": 11.9,
+     "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Paleta suína com pele (kg)",
+   "produto_normalizado": "paleta suina com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 10.9,
+     "preco_minimo": 10.9,
+     "preco_maximo": 10.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pão de sanduíche Panitts 450g",
+   "produto_normalizado": "pao de sanduiche panitts 450g",
+   "marca": "não informado",
+   "tamanho": "450g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pepino em conserva Ivoti 250g",
+   "produto_normalizado": "pepino em conserva ivoti 250g",
+   "marca": "não informado",
+   "tamanho": "250g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pernil suíno com pele (kg)",
+   "produto_normalizado": "pernil suino com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.9,
+     "preco_minimo": 11.9,
+     "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Picanha fatiada Bordon resfriada (kg)",
+   "produto_normalizado": "picanha fatiada bordon resfriada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 53.9,
+     "preco_minimo": 53.9,
+     "preco_maximo": 53.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pizza Lebon Frango com Requeijão",
+   "produto_normalizado": "pizza lebon frango com requeijao",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Risoles grande de carne 150g",
+   "produto_normalizado": "risoles grande de carne 150g",
+   "marca": "não informado",
+   "tamanho": "150g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Sui Salsichão Borrussia (kg)",
+   "produto_normalizado": "sui salsichao borrussia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Uva rosa (kg)",
+   "produto_normalizado": "uva rosa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 16.99,
+     "preco_minimo": 16.99,
+     "preco_maximo": 16.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Aparador de grama Tekna TT1800 1800W",
+   "produto_normalizado": "aparador de grama tekna tt1800 1800w",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Tumelero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 199.9,
+     "preco_minimo": 199.9,
+     "preco_maximo": 199.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Cadeira de praia Mor",
+   "produto_normalizado": "cadeira de praia mor",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Tumelero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 69.9,
+     "preco_minimo": 69.9,
+     "preco_maximo": 69.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Conjunto para banheiro Pop Madri 60cm",
+   "produto_normalizado": "conjunto para banheiro pop madri 60cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Tumelero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 379.9,
+     "preco_minimo": 379.9,
+     "preco_maximo": 379.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Espreguiçadeira Tramontina reclinável",
+   "produto_normalizado": "espreguicadeira tramontina reclinavel",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Tumelero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 469.9,
+     "preco_minimo": 469.9,
+     "preco_maximo": 469.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Martelete perfurador Makita",
+   "produto_normalizado": "martelete perfurador makita",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Quero-Quero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 799.0,
+     "preco_minimo": 799.0,
+     "preco_maximo": 799.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Roçadeira Mestra 43cc",
+   "produto_normalizado": "rocadeira mestra 43cc",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Quero-Quero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 599.0,
+     "preco_minimo": 599.0,
+     "preco_maximo": 599.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Tinta Ducryl Rende Mais branco fosco 18L",
+   "produto_normalizado": "tinta ducryl rende mais branco fosco 18l",
+   "marca": "não informado",
+   "tamanho": "18l",
+   "unidade": "l",
+   "local": "Tumelero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 349.9,
+     "preco_minimo": 349.9,
+     "preco_maximo": 349.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Tinta emborrachada Coral Mactra",
+   "produto_normalizado": "tinta emborrachada coral mactra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Quero-Quero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 299.0,
+     "preco_minimo": 299.0,
+     "preco_maximo": 299.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Vaso sanitário Acqua Idea All",
+   "produto_normalizado": "vaso sanitario acqua idea all",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Quero-Quero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 699.0,
+     "preco_minimo": 699.0,
+     "preco_maximo": 699.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ventilador de mesa Ventisol 30cm",
+   "produto_normalizado": "ventilador de mesa ventisol 30cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Tumelero",
+   "categoria": "construcao",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 109.9,
+     "preco_minimo": 109.9,
+     "preco_maximo": 109.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Garrafa Stanley Quick Flip Polar 710ml",
+   "produto_normalizado": "garrafa stanley quick flip polar 710ml",
+   "marca": "não informado",
+   "tamanho": "710ml",
+   "unidade": "L",
+   "local": "Farmácias São João",
+   "categoria": "farmacia",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 149.9,
+     "preco_minimo": 149.9,
+     "preco_maximo": 149.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Gloss Franciny Ehlke Chocochilli",
+   "produto_normalizado": "gloss franciny ehlke chocochilli",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Farmácias São João",
+   "categoria": "farmacia",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 22.9,
+     "preco_minimo": 22.9,
+     "preco_maximo": 22.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Kit Eudora H colônia 100ml + balm pós-barba",
+   "produto_normalizado": "kit eudora h colonia 100ml balm pos barba",
+   "marca": "não informado",
+   "tamanho": "100ml",
+   "unidade": "L",
+   "local": "Farmácias São João",
+   "categoria": "farmacia",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 79.99,
+     "preco_minimo": 79.99,
+     "preco_maximo": 79.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Kits presenteáveis Panvel (beleza, casa e higiene)",
+   "produto_normalizado": "kits presenteaveis panvel",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Panvel Farmácias",
+   "categoria": "farmacia",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Panettone Nestlé Sensação 450g",
+   "produto_normalizado": "panettone nestle sensacao 450g",
+   "marca": "não informado",
+   "tamanho": "450g",
+   "unidade": "kg",
+   "local": "Farmácias São João",
+   "categoria": "farmacia",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 27.99,
+     "preco_minimo": 27.99,
+     "preco_maximo": 27.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Amaciante Downy 1L",
+   "produto_normalizado": "amaciante downy 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.49,
+     "preco_minimo": 9.49,
+     "preco_maximo": 9.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Desinfetante Sanol 2L (clube ávila+)",
+   "produto_normalizado": "desinfetante sanol 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 5.89,
+     "preco_minimo": 5.89,
+     "preco_maximo": 5.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Detergente Zavaski 500ml",
+   "produto_normalizado": "detergente zavaski 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.58,
+     "preco_minimo": 1.58,
+     "preco_maximo": 1.58,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava louças Limpol 500ml (clube ávila+)",
+   "produto_normalizado": "lava loucas limpol 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava roupas em pó OMO lavagem perfeita 800g (clube ávila+)",
+   "produto_normalizado": "lava roupas em po omo lavagem perfeita 800g",
+   "marca": "não informado",
+   "tamanho": "800g",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 11.89,
+     "preco_minimo": 11.89,
+     "preco_maximo": 11.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Duetto folha dupla 20m 12 rolos",
+   "produto_normalizado": "papel higienico duetto folha dupla 20m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "local": "Rissul Online",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 15.9,
+     "preco_minimo": 15.9,
+     "preco_maximo": 15.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Florax 12 rolos x 20m",
+   "produto_normalizado": "papel higienico florax 12 rolos x 20m",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.88,
+     "preco_minimo": 8.88,
+     "preco_maximo": 8.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Florax folha dupla 12 rolos",
+   "produto_normalizado": "papel higienico florax folha dupla 12 rolos",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Mimmo folha dupla 30m 12 rolos",
+   "produto_normalizado": "papel higienico mimmo folha dupla 30m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "30m",
+   "unidade": "m",
+   "local": "Rissul Online",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 15.9,
+     "preco_minimo": 15.9,
+     "preco_maximo": 15.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Plush folha dupla 20m 12 rolos",
+   "produto_normalizado": "papel higienico plush folha dupla 20m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "local": "Rissul Online",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 13.99,
+     "preco_minimo": 13.99,
+     "preco_maximo": 13.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Stylus folha dupla 20m 12 rolos",
+   "produto_normalizado": "papel higienico stylus folha dupla 20m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "local": "Rissul Online",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 13.9,
+     "preco_minimo": 13.9,
+     "preco_maximo": 13.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Sabonete Ypê 85g (levando 4 un)",
+   "produto_normalizado": "sabonete ype 85g",
+   "marca": "não informado",
+   "tamanho": "85g",
+   "unidade": "kg",
+   "local": "Rede Ávila Supermercados",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2024,
+     "preco_mediana": 1.39,
+     "preco_minimo": 1.39,
+     "preco_maximo": 1.39,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Batedeira Mondial",
+   "produto_normalizado": "batedeira mondial",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Colombo",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 119.9,
+     "preco_minimo": 119.9,
+     "preco_maximo": 119.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Chinelos Havaianas",
+   "produto_normalizado": "chinelos havaianas",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Lebes",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 34.9,
+     "preco_minimo": 34.9,
+     "preco_maximo": 34.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Conjunto 6 pratos rasos 29cm",
+   "produto_normalizado": "conjunto 6 pratos rasos 29cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Lebes",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 149.9,
+     "preco_minimo": 149.9,
+     "preco_maximo": 149.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Conjunto lingerie (sutiã + calcinha)",
+   "produto_normalizado": "conjunto lingerie",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Lebes",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 79.8,
+     "preco_minimo": 79.8,
+     "preco_maximo": 79.8,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Faqueiro Tramontina 24 peças",
+   "produto_normalizado": "faqueiro tramontina 24 pecas",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Colombo",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 79.9,
+     "preco_minimo": 79.9,
+     "preco_maximo": 79.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Freezer Consul 528L 2 portas",
+   "produto_normalizado": "freezer consul 528l 2 portas",
+   "marca": "não informado",
+   "tamanho": "528l",
+   "unidade": "l",
+   "local": "Lojas Lebes",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3599.9,
+     "preco_minimo": 3599.9,
+     "preco_maximo": 3599.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Geladeira Electrolux 380L Frost Free Inverter",
+   "produto_normalizado": "geladeira electrolux 380l frost free inverter",
+   "marca": "não informado",
+   "tamanho": "380l",
+   "unidade": "l",
+   "local": "Lojas Colombo",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2599.0,
+     "preco_minimo": 2599.0,
+     "preco_maximo": 2599.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Grill sanduicheira Agratto",
+   "produto_normalizado": "grill sanduicheira agratto",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Colombo",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 69.9,
+     "preco_minimo": 69.9,
+     "preco_maximo": 69.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Jogo americano redondo 4 peças 38cm",
+   "produto_normalizado": "jogo americano redondo 4 pecas 38cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Lebes",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 29.9,
+     "preco_minimo": 29.9,
+     "preco_maximo": 29.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Liquidificador Cadence Liqui",
+   "produto_normalizado": "liquidificador cadence liqui",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Lojas Colombo",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 129.9,
+     "preco_minimo": 129.9,
+     "preco_maximo": 129.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Micro-ondas Brastemp 23L",
+   "produto_normalizado": "micro ondas brastemp 23l",
+   "marca": "não informado",
+   "tamanho": "23l",
+   "unidade": "l",
+   "local": "Lojas Colombo",
+   "categoria": "moveis",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 499.0,
+     "preco_minimo": 499.0,
+     "preco_maximo": 499.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bacon Aurora (kg)",
+   "produto_normalizado": "bacon aurora",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bacon Pamplona Fatiado",
+   "produto_normalizado": "bacon pamplona fatiado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 13.99,
+     "preco_minimo": 13.99,
+     "preco_maximo": 13.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Biscoito Luanitos Maria",
+   "produto_normalizado": "biscoito luanitos maria",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bombom Nestle Caixa",
+   "produto_normalizado": "bombom nestle caixa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 10.99,
+     "preco_minimo": 10.99,
+     "preco_maximo": 10.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bombom Nestle Especialidades 10% Desc",
+   "produto_normalizado": "bombom nestle especialidades 10 desc",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 10.99,
+     "preco_minimo": 10.99,
+     "preco_maximo": 10.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bovina Alcatra (kg)",
+   "produto_normalizado": "bovina alcatra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 49.99,
+     "preco_minimo": 49.99,
+     "preco_maximo": 49.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bovina Bolinha (kg)",
+   "produto_normalizado": "bovina bolinha",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 64.99,
+     "preco_minimo": 64.99,
+     "preco_maximo": 64.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bovina Maminha (kg)",
+   "produto_normalizado": "bovina maminha",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 49.99,
+     "preco_minimo": 49.99,
+     "preco_maximo": 49.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Cerveja Heineken",
+   "produto_normalizado": "cerveja heineken",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.49,
+     "preco_minimo": 5.49,
+     "preco_maximo": 5.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Cerveja Heineken lata 473ml",
+   "produto_normalizado": "cerveja heineken lata 473ml",
+   "marca": "não informado",
+   "tamanho": "473ml",
+   "unidade": "L",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.48,
+     "preco_minimo": 5.48,
+     "preco_maximo": 5.48,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Cerveja Proibida lata 473ml",
+   "produto_normalizado": "cerveja proibida lata 473ml",
+   "marca": "não informado",
+   "tamanho": "473ml",
+   "unidade": "L",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.98,
+     "preco_minimo": 2.98,
+     "preco_maximo": 2.98,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Cerveja Schin lata 473ml",
+   "produto_normalizado": "cerveja schin lata 473ml",
+   "marca": "não informado",
+   "tamanho": "473ml",
+   "unidade": "L",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.19,
+     "preco_minimo": 3.19,
+     "preco_maximo": 3.19,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Chopp Adoma Puro Malte",
+   "produto_normalizado": "chopp adoma puro malte",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.99,
+     "preco_minimo": 7.99,
+     "preco_maximo": 7.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Dueto Petitosa Ervilha/Milho",
+   "produto_normalizado": "dueto petitosa ervilha milho",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Energético Red Horse 2L",
+   "produto_normalizado": "energetico red horse 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.79,
+     "preco_minimo": 7.79,
+     "preco_maximo": 7.79,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha Cbs Tp2",
+   "produto_normalizado": "lentilha cbs tp2",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Linguiça Alibem Fina Calabresa",
+   "produto_normalizado": "linguica alibem fina calabresa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Linguiça Seara Calabresa",
+   "produto_normalizado": "linguica seara calabresa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Nata (kg)",
+   "produto_normalizado": "nata",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Nata Biolat",
+   "produto_normalizado": "nata biolat",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.99,
+     "preco_minimo": 5.99,
+     "preco_maximo": 5.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Nata Petry",
+   "produto_normalizado": "nata petry",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pepino Conserva Ivoti Tradicional",
+   "produto_normalizado": "pepino conserva ivoti tradicional",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.99,
+     "preco_minimo": 5.99,
+     "preco_maximo": 5.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pizza Lebon Calabresa",
+   "produto_normalizado": "pizza lebon calabresa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pizza Lebon Lombo com Requeijão",
+   "produto_normalizado": "pizza lebon lombo com requeijao",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Queijo Coalho Friolack com Orégano",
+   "produto_normalizado": "queijo coalho friolack com oregano",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 16.99,
+     "preco_minimo": 16.99,
+     "preco_maximo": 16.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Refrigerante Pepsi",
+   "produto_normalizado": "refrigerante pepsi",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Risoles a Milanesa",
+   "produto_normalizado": "risoles a milanesa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Sui Pernil sem Pele (kg)",
+   "produto_normalizado": "sui pernil sem pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.99,
+     "preco_minimo": 12.99,
+     "preco_maximo": 12.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  }
+ ]
+}
