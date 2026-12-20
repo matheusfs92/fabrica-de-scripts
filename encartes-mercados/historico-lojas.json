@@ -184,7 +184,19 @@
    "preco_anterior": 43.9,
    "obs": "site/app",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "categoria": "farmacia"
+   "categoria": "farmacia",
+   "produto_normalizado": "gloss franciny ehlke chocochilli",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Farmácias São João",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -194,7 +206,19 @@
    "preco_anterior": 44.9,
    "obs": "site/app",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "categoria": "farmacia"
+   "categoria": "farmacia",
+   "produto_normalizado": "panettone nestle sensacao 450g",
+   "marca": "não informado",
+   "tamanho": "450g",
+   "unidade": "kg",
+   "preco_por_unidade": 62.2,
+   "tipo_preco": "normal",
+   "local": "Farmácias São João",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -204,7 +228,19 @@
    "preco_anterior": 159.99,
    "obs": "site/app · Natal de Ofertas",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "categoria": "farmacia"
+   "categoria": "farmacia",
+   "produto_normalizado": "kit eudora h colonia 100ml balm pos barba",
+   "marca": "não informado",
+   "tamanho": "100ml",
+   "unidade": "L",
+   "preco_por_unidade": 799.9,
+   "tipo_preco": "normal",
+   "local": "Farmácias São João",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -214,7 +250,19 @@
    "preco_anterior": 269.0,
    "obs": "site/app",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "categoria": "farmacia"
+   "categoria": "farmacia",
+   "produto_normalizado": "garrafa stanley quick flip polar 710ml",
+   "marca": "não informado",
+   "tamanho": "710ml",
+   "unidade": "L",
+   "preco_por_unidade": 211.1268,
+   "tipo_preco": "normal",
+   "local": "Farmácias São João",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -224,7 +272,19 @@
    "preco_anterior": null,
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "grill sanduicheira agratto",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Colombo",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -234,7 +294,19 @@
    "preco_anterior": null,
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "faqueiro tramontina 24 pecas",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Colombo",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -244,7 +316,19 @@
    "preco_anterior": null,
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "batedeira mondial",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Colombo",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -254,7 +338,19 @@
    "preco_anterior": null,
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "liquidificador cadence liqui",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Colombo",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -264,7 +360,19 @@
    "preco_anterior": 709.0,
    "obs": "à vista · 15 a 20/12",
    "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "micro ondas brastemp 23l",
+   "marca": "não informado",
+   "tamanho": "23l",
+   "unidade": "l",
+   "preco_por_unidade": 21.6957,
+   "tipo_preco": "normal",
+   "local": "Lojas Colombo",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -274,7 +382,19 @@
    "preco_anterior": 3399.0,
    "obs": "à vista · 15 a 20/12",
    "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "geladeira electrolux 380l frost free inverter",
+   "marca": "não informado",
+   "tamanho": "380l",
+   "unidade": "l",
+   "preco_por_unidade": 6.8395,
+   "tipo_preco": "normal",
+   "local": "Lojas Colombo",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -284,7 +404,19 @@
    "preco_anterior": null,
    "obs": "à vista ou 6x R$ 4,98",
    "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "jogo americano redondo 4 pecas 38cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Lebes",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -294,7 +426,19 @@
    "preco_anterior": null,
    "obs": "a partir de · 01 a 31/12",
    "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "chinelos havaianas",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Lebes",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -304,7 +448,19 @@
    "preco_anterior": null,
    "obs": "sutiã R$ 59,90 + calcinha R$ 19,90 · 01 a 31/12",
    "fonte": "https://www.instagram.com/p/Dg-EP11gIs9/",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "conjunto lingerie",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Lebes",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -314,7 +470,19 @@
    "preco_anterior": 239.9,
    "obs": "à vista ou 6x R$ 24,98",
    "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "conjunto 6 pratos rasos 29cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Lebes",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -324,7 +492,19 @@
    "preco_anterior": null,
    "obs": "à vista · 01 a 31/12",
    "fonte": "https://www.threads.com/@renatodokarate/post/DgnnsOfnD5E",
-   "categoria": "moveis"
+   "categoria": "moveis",
+   "produto_normalizado": "freezer consul 528l 2 portas",
+   "marca": "não informado",
+   "tamanho": "528l",
+   "unidade": "l",
+   "preco_por_unidade": 6.818,
+   "tipo_preco": "normal",
+   "local": "Lojas Lebes",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -334,7 +514,19 @@
    "preco_anterior": null,
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "tinta emborrachada coral mactra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Quero-Quero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -344,7 +536,19 @@
    "preco_anterior": null,
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "rocadeira mestra 43cc",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Quero-Quero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -354,7 +558,19 @@
    "preco_anterior": null,
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "vaso sanitario acqua idea all",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Quero-Quero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -364,7 +580,19 @@
    "preco_anterior": null,
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "martelete perfurador makita",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Lojas Quero-Quero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -374,7 +602,19 @@
    "preco_anterior": null,
    "obs": "a partir de · site, app e loja",
    "fonte": "https://www.doisamaisfarma.com.br/noticias/panvel-une-carinho-e-rotina-com-opcoes-exclusivas-de-presenteaveis-para-o-natal/",
-   "categoria": "farmacia"
+   "categoria": "farmacia",
+   "produto_normalizado": "kits presenteaveis panvel",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Panvel Farmácias",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -384,7 +624,19 @@
    "preco_anterior": null,
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "cadeira de praia mor",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Tumelero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -394,7 +646,19 @@
    "preco_anterior": null,
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "ventilador de mesa ventisol 30cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Tumelero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -404,7 +668,19 @@
    "preco_anterior": null,
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "aparador de grama tekna tt1800 1800w",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Tumelero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -414,7 +690,19 @@
    "preco_anterior": null,
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "tinta ducryl rende mais branco fosco 18l",
+   "marca": "não informado",
+   "tamanho": "18l",
+   "unidade": "l",
+   "preco_por_unidade": 19.4389,
+   "tipo_preco": "normal",
+   "local": "Tumelero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -424,7 +712,19 @@
    "preco_anterior": null,
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "conjunto para banheiro pop madri 60cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Tumelero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   },
   {
    "data": "2026-12-19",
@@ -434,7 +734,19 @@
    "preco_anterior": null,
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/",
-   "categoria": "construcao"
+   "categoria": "construcao",
+   "produto_normalizado": "espreguicadeira tramontina reclinavel",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "local": "Tumelero",
+   "cidade": "não informado",
+   "data_coleta": "2026-12-19",
+   "validade": "não informado",
+   "ultima_conferencia": "2026-12-19",
+   "preservado": false
   }
  ],
  "paginas_baixadas": [
@@ -966,5 +1278,6 @@
    "variacao_total_pct": null,
    "variacao_ultima_pct": null
   }
- ]
+ ],
+ "regra_preservacao": "Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual."
 }
