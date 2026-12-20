@@ -26,7 +26,15 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:09.676827+00:00"
+   "capturado_em": "2026-12-20T13:14:09.676827+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-31",
+   "coletado_em": "2026-12-20T13:14:09.676827+00:00",
+   "fonte": "https://www.instagram.com/p/DhD8VijmKls/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -46,7 +54,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/950620378_18005511984012480_1785143891225845845_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTA4NDcxNjgyOTg5OTYwOAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=5qB9-MBdLDwQ7kNvwGhy9iT&_nc_oc=AdpAKqQ00Pw4tYbNT8tmML6Ypkx_4xSpecoa45MPZ0i1sdbyKrytbeb_7CGgK9C2gs8&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=0rGlQrklw5YCYLIJOZQq0Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUaLWIO4Xa0Q17a5KaGwr9vxuf8VAjZ1sthFr5STPm2Vg&oe=6B2DBB8C",
      "baixado_em": "2026-12-20T13:14:04.533710+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/mini-pagina-01-e5849cf8.jpg",
-     "miniatura_bytes": 49040
+     "miniatura_bytes": 49040,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/arquivo-01-e5849cf8.jpg",
+       "tipo": "jpg",
+       "bytes": 272357,
+       "sha256": "e5849cf801839b902e774491bc76a7d2a3e5495c3bfe4ac798d261092d81fe47",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-02-55d151f9.jpg",
@@ -57,7 +76,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/952329543_18005512005012480_1783647934761632311_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTA4NDgzNTk0ODEyOTc0NAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=PUIgLj6GGPwQ7kNvwHsjAqa&_nc_oc=AdqpbMWvdndIE6_hYy3rSDewXGhbbGlTl6mBGpn5P6azc4sb2_cu_upgBY7PxaR-20w&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=0rGlQrklw5YCYLIJOZQq0Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVK3XIPWqM5CLe97ovHZi4tIv3K4RWqVkyuSV1twT11Bw&oe=6B2DA9D3",
      "baixado_em": "2026-12-20T13:14:04.575574+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/mini-pagina-02-55d151f9.jpg",
-     "miniatura_bytes": 49917
+     "miniatura_bytes": 49917,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/arquivo-02-55d151f9.jpg",
+       "tipo": "jpg",
+       "bytes": 272652,
+       "sha256": "55d151f95defd7919ec73290cd5182b74a8404ac28f2acce6e00567d7d8ced90",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-03-70044b43.jpg",
@@ -68,7 +98,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/952145562_18005512023012480_1168456498331085574_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTA4NDk0NDcyMzE1MzIxNwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=4ryFPkx79NMQ7kNvwGLkKu4&_nc_oc=AdrdWTe0BRF1K9CIzJRg95dYs_WORFhGMLVZP6dftU99jhuGSWmHRhMLuRIqClGUVHU&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=0rGlQrklw5YCYLIJOZQq0Q&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUnbsNAyHDOxTJmPAZs3UuhVBtns8Iaj8MznrKWAipEsQ&oe=6B2DA109",
      "baixado_em": "2026-12-20T13:14:04.616055+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/mini-pagina-03-70044b43.jpg",
-     "miniatura_bytes": 49478
+     "miniatura_bytes": 49478,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/arquivo-03-70044b43.jpg",
+       "tipo": "jpg",
+       "bytes": 278078,
+       "sha256": "70044b439986d9015dbdae494467ccf3848b82e59fb9cbb8b66cf03a56d957ac",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 823087,
@@ -76,7 +117,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:14:04.533710+00:00"
+   "capturado_em": "2026-12-20T13:14:04.533710+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-31",
+   "coletado_em": "2026-12-20T13:14:04.533710+00:00",
+   "fonte": "https://www.instagram.com/p/DgxPaFQG4FR/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -96,7 +145,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/932734926_18120630293102924_4146732168155928037_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE3ODAzODA2ODg1NAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAxNC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=OSm32ZseqQ0Q7kNvwGaRUGS&_nc_oc=Ado_IZrXJtqy9uNaT9GcXXFc8RC-Qgvt9lCChEbD9eObrdRQ-VCpPJt-FOiM7A-RNc0&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVS6K6vwz7zht3KxKCxZc439yMTzW2BBs6bMHKGIM2SpQ&oe=6B2D8B34",
      "baixado_em": "2026-12-20T13:13:58.656356+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-01-77811b1e.jpg",
-     "miniatura_bytes": 64890
+     "miniatura_bytes": 64890,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-01-77811b1e.jpg",
+       "tipo": "jpg",
+       "bytes": 236403,
+       "sha256": "77811b1e3d3ed85fb1b421acbc7d1c3bd8b51461e2a22fa38abd1253f6e981d2",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-02-7b5f0e10.jpg",
@@ -107,7 +167,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/931883541_18120630254102924_2160804779109598537_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE3ODAzODExMDY5Mgu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAwMi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=0FVlvwvC4VAQ7kNvwHjQFXJ&_nc_oc=Adph0EthX3xEqKsVgTa1mRtAap6V6M-yLbtBrmyu2G2H4QS0DuNw6U8qiH2Bbz_GrxE&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVYtsfPVRP-7W4EweKMiQ6BVTxDYnwlvXWlwyXdo1nA4g&oe=6B2D9954",
      "baixado_em": "2026-12-20T13:13:58.849130+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-02-7b5f0e10.jpg",
-     "miniatura_bytes": 44730
+     "miniatura_bytes": 44730,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-02-7b5f0e10.jpg",
+       "tipo": "jpg",
+       "bytes": 244677,
+       "sha256": "7b5f0e10f565dd9516c2b5b25b847aedc090434f7c73a8aa7d0b94f8b0d147bd",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-03-2f484206.jpg",
@@ -118,7 +189,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/934052215_18120630272102924_3893890897024709724_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE3ODYyNTI5MzUyNgu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTk1LnNkci5yZWd1bGFyX3Bob3RvLkMzLiFBYkNRdDdrQkcxRyJ9&_nc_ohc=DmXFMmUi-CQQ7kNvwErz4sw&_nc_oc=AdpK9SqfLiHi3tBcUD3OmD2834tUSF7-gu0_O1FnRAUQfd__a9UhAqnGGGHtZCkYvnA&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUaYIrE8Lu3KoATSryoyNgzZXTH-mEfpfWhejIiCiYWKg&oe=6B2D9A8A",
      "baixado_em": "2026-12-20T13:13:59.069800+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-03-2f484206.jpg",
-     "miniatura_bytes": 53889
+     "miniatura_bytes": 53889,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-03-2f484206.jpg",
+       "tipo": "jpg",
+       "bytes": 232247,
+       "sha256": "2f4842065da60c516857878ad2b01b9b0b9a22a249f6c0fd4582d6d00c3c4fd3",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-04-d4753753.jpg",
@@ -129,7 +211,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/939222006_18120630245102924_7616986311655593259_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE3ODk2MDg4MzcyNAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAxMC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=FKSgi46Xa1IQ7kNvwEYqlus&_nc_oc=AdqpMUCGofJn9I76HWE492-XbQk6taQHzQqCi7BifxXBYx9sdbX-WE9FHk3THx5ZTNY&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWYYkT17NQe8Dgj-dPo4laexx74PSdNkr9fWxKp-9jetQ&oe=6B2D9541",
      "baixado_em": "2026-12-20T13:13:59.311990+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-04-d4753753.jpg",
-     "miniatura_bytes": 37110
+     "miniatura_bytes": 37110,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-04-d4753753.jpg",
+       "tipo": "jpg",
+       "bytes": 176865,
+       "sha256": "d47537538f18b4d7bb6da36f559192b86e80277c8b15a41a853ac523e04b4440",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-05-18f909a0.jpg",
@@ -140,7 +233,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/936059439_18120630257102924_4315111325179864316_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE3OTE3MDY0ODYzMgu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAxMi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=Q9nKUCo-RoMQ7kNvwFvIHWR&_nc_oc=AdqylWIfWBXgrxysLVL6TdQ5F1F2HbqZMP-Jk-8DakZXVpzizDHzvLgijs8PT2YQMbg&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQX9K3hO2EgwS4vAd0xpJJ-V0lFHznM9GEu9-KfBIY1XZA&oe=6B2DA928",
      "baixado_em": "2026-12-20T13:13:59.499771+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-05-18f909a0.jpg",
-     "miniatura_bytes": 52577
+     "miniatura_bytes": 52577,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-05-18f909a0.jpg",
+       "tipo": "jpg",
+       "bytes": 278549,
+       "sha256": "18f909a05aeadbb6e2b03314bb5e6ceb4b6db991291d30710213e157897d8113",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-06-874ff9f3.jpg",
@@ -151,7 +255,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/937175657_18120630275102924_2890586467462079210_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE3OTM4MDQ4MjU4MAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAwOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=27WG9F54dkgQ7kNvwG3t8my&_nc_oc=Adqo3ct16p6Qd2i4kbQUEs2tvAyMjRgr-tgYckWNj-96nuzBfJR-ndmsHyyOcfCXKjM&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXqDaugYhG3L0Bq72JMy0UymOJwgKFU5tbhhc_BY7mi-A&oe=6B2D8BA7",
      "baixado_em": "2026-12-20T13:13:59.734267+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-06-874ff9f3.jpg",
-     "miniatura_bytes": 51120
+     "miniatura_bytes": 51120,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-06-874ff9f3.jpg",
+       "tipo": "jpg",
+       "bytes": 246699,
+       "sha256": "874ff9f350f944996a060992119c249252c6ef3fbd3ef57f59582f7cb7785e56",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-07-e244dacf.jpg",
@@ -162,7 +277,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/938645087_18120630311102924_223830553107172144_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE3OTcyNDI4NjIyNwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAwNC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=X_F2_KcjesgQ7kNvwHK5Vrd&_nc_oc=Adrgd9LJNVh0G5c3FR4dj2Q31gshiPctotrKyAO7waA3-ATWms3nC1OCwAjUIXj4wIw&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWt_7XH1c8nDL72ljzQkjwSL_C9yVKUFw3XIEpXfiM0ww&oe=6B2D8BB6",
      "baixado_em": "2026-12-20T13:14:00.008417+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-07-e244dacf.jpg",
-     "miniatura_bytes": 45269
+     "miniatura_bytes": 45269,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-07-e244dacf.jpg",
+       "tipo": "jpg",
+       "bytes": 211279,
+       "sha256": "e244dacfffa5534552a1f5cfa4e6d00f0955e243bf6f55aa13ddf50e4c07f00f",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-08-a344ae88.jpg",
@@ -173,7 +299,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/933525093_18120630284102924_5495548067851703372_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE4MDI2MTIwNDg2NAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAxMS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=tTiagy3BtEcQ7kNvwEAHrJg&_nc_oc=AdoKvd8nAeLR3iBhfqcNQDpFNIlMdkrRRJVFQBA6ISlfA4mUO_uB4uDGQtrQ_VIvy0w&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWe2bC8ySTZbB2-UvG5BF4JqefFNmUEkJiXGj_ikx_waQ&oe=6B2D9964",
      "baixado_em": "2026-12-20T13:14:00.176995+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-08-a344ae88.jpg",
-     "miniatura_bytes": 40929
+     "miniatura_bytes": 40929,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-08-a344ae88.jpg",
+       "tipo": "jpg",
+       "bytes": 214595,
+       "sha256": "a344ae88b28f8f8316e6a3ff247f4e912fe6077eb0eea554680accf5c9bf1362",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-09-bd9446e0.jpg",
@@ -184,7 +321,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/939517198_18120630407102924_7139198311621744745_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE4MTgyMTMzODUxNQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAwOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05fLbaywwAcQ7kNvwGEqqHu&_nc_oc=AdqT3IPaIdVzv5mNNRnFRNFcG1y-VAp1P0_j2J1hqOSSrfJquuztJ8MTxoytCYgtk6g&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVAkm9qkLwy5iY_R8c8RzQv8TljXFIKOYf_JS0DRoCm_w&oe=6B2DA28C",
      "baixado_em": "2026-12-20T13:14:00.392038+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-09-bd9446e0.jpg",
-     "miniatura_bytes": 54209
+     "miniatura_bytes": 54209,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-09-bd9446e0.jpg",
+       "tipo": "jpg",
+       "bytes": 252221,
+       "sha256": "bd9446e0286ae06127e1cb23ecd689487383eb0a44eeb74c1068d41ba1f2ce62",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-10-a0744188.jpg",
@@ -195,7 +343,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/941155980_18120630302102924_3492082303269137882_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE4MTc2MjY4NDY5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAwOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=T6GSPhIUu1cQ7kNvwF0R0CC&_nc_oc=AdoW6tz3Rik_kKP0kL7mrmLzlXd7JKt_U5T0KE-r0s10-syz6LNCaOXu1wBWcpSLup0&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVKd5194Crzi0bCF3FGxvxJlueL6mmAEFvhJs9kcjW2Lw&oe=6B2DBCBC",
      "baixado_em": "2026-12-20T13:14:00.579763+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-10-a0744188.jpg",
-     "miniatura_bytes": 53423
+     "miniatura_bytes": 53423,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-10-a0744188.jpg",
+       "tipo": "jpg",
+       "bytes": 268580,
+       "sha256": "a07441887b971542edfafc00af366e99a3012a0e5b392e750efbd38f9a89e755",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-11-f9645c9c.jpg",
@@ -206,7 +365,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/941187918_18120630521102924_7615939676373008768_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE5MTc2MTk4OTgxNQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAwNi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=K5qn-g0-uvUQ7kNvwGQVrcs&_nc_oc=AdodDLLprTaPvBHAI11pXF0HVYoat8Vfgaa9GQab0G3h5VOfaSO3xnMYAoOFjpqZutc&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWA72n9q3ayrw2lhb3cIaQRg2lN3lH0HTMtP9_x7KUh6w&oe=6B2DA648",
      "baixado_em": "2026-12-20T13:14:00.809139+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-11-f9645c9c.jpg",
-     "miniatura_bytes": 49246
+     "miniatura_bytes": 49246,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-11-f9645c9c.jpg",
+       "tipo": "jpg",
+       "bytes": 231481,
+       "sha256": "f9645c9c37997200ad0740841e3d4570f8bff7f3b9d4e0cbc37f4ee3fbece28e",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-12-cc5357e1.jpg",
@@ -217,7 +387,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/934142868_18120630518102924_4882543737809941175_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE5MjA2Mzk2OTMxMAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAwOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=xBzqYCPi4gUQ7kNvwGrR7r1&_nc_oc=AdrtuM_IGlKrEW4BsxU8Y9gJ6LUgPox1p-BoQyCMCSc4ok8TtSH2rGDZLyiPvvkmzkM&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUEAmaRYYaHsghjaj0rZnHhmdm0UJp2v03uQpGwJkW-Mg&oe=6B2DA6A8",
      "baixado_em": "2026-12-20T13:14:01.017590+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-12-cc5357e1.jpg",
-     "miniatura_bytes": 57187
+     "miniatura_bytes": 57187,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-12-cc5357e1.jpg",
+       "tipo": "jpg",
+       "bytes": 284644,
+       "sha256": "cc5357e1e6dd3a4394493eed0085a18c9583ea4ff903b52813c7861ec41c29df",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-13-3450d916.jpg",
@@ -228,7 +409,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/937275016_18120630506102924_817528172079322407_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE5MjA4MDgwMjU2Mgu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAyMC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=Vpl4U_XCF0UQ7kNvwHGN_qL&_nc_oc=AdoyJHcJjC4ijyTibTR7PTO3_Lc52f4sdX6r_EctgXMOF9gGHsunLE2HoYceFR92d-E&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWD7wZVbwLAoZt1HV_4xaDCs65ehuSBA1ZPmA8iI3DhKQ&oe=6B2DAB40",
      "baixado_em": "2026-12-20T13:14:01.228320+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-13-3450d916.jpg",
-     "miniatura_bytes": 57812
+     "miniatura_bytes": 57812,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-13-3450d916.jpg",
+       "tipo": "jpg",
+       "bytes": 294702,
+       "sha256": "3450d916b1b7ba849b414d8113429d7cb5f05ddefbac4482edec5018e418cd29",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-14-e059067f.jpg",
@@ -239,7 +431,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/935519479_18120630509102924_17373971556828827_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQ4MDE5MjM5MDk4MzQ0OAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTAxMC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=IO7AfGBWPlsQ7kNvwH_HDWQ&_nc_oc=AdotYXkHaAGATD3gRVFHxUJvSlv7oFP6jD-skxSgw-ah0dZTCIfPnk0Z__ZyNNCKmiY&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=UO1z-sCzZIBnaJ1dNibMAA&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUF6ZxuXhi5ibbx0fuFg4QWQlWJB3QW4KORQM6XwQY3tw&oe=6B2DBFA7",
      "baixado_em": "2026-12-20T13:14:01.451841+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/mini-pagina-14-e059067f.jpg",
-     "miniatura_bytes": 52080
+     "miniatura_bytes": 52080,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-14-e059067f.jpg",
+       "tipo": "jpg",
+       "bytes": 264611,
+       "sha256": "e059067fa3540c0323a65788d5cad6da87a7d80e07b576efd56e5f6d9fb1c3df",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 3437553,
@@ -247,7 +450,25 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:58.656356+00:00"
+   "capturado_em": "2026-12-20T13:13:58.656356+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-31",
+   "coletado_em": "2026-12-20T13:13:58.656356+00:00",
+   "fonte": "https://www.instagram.com/p/DgZxl6Mm7mi/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/arquivo-01-4f358b36.webp",
+     "tipo": "webp",
+     "bytes": 290470,
+     "sha256": "4f358b369bb6ab46ff4e877b490cbd51c2070711435ada62e8d6e2e9c2cac846",
+     "url_original": "não informado",
+     "baixado_em": "não informado",
+     "preservado_permanente": true
+    }
+   ],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -278,7 +499,18 @@
      "url_final": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/939716302_1643490600879652_6205875569394106188_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=7mUVlx407EsQ7kNvwHcl1bT&_nc_oc=AdrYPdaYc8PosSpstj8Im8Vwy38TzR2OA_iDvOhzNbsVlwy9Vcaohw9Eq26NHsxtDd8&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=bX-GobSS2HMu_jIXO8iXaQ&_nc_ss=7b30f&oh=00_AQUUbmgEwABhb92z7JGrJG1x_CR8lBI0ywNNYc17Z2JTDw&oe=6B2DADB1",
      "baixado_em": "2026-12-20T13:14:04.118166+00:00",
      "miniatura": "encartes-mercados/arquivos/lojas-quero-quero-folheto-de-natal-grande-feira-de-natal/mini-print-01-6ea4ca67.jpg",
-     "miniatura_bytes": 51220
+     "miniatura_bytes": 51220,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/lojas-quero-quero-folheto-de-natal-grande-feira-de-natal/arquivo-01-6ea4ca67.jpg",
+       "tipo": "jpg",
+       "bytes": 267737,
+       "sha256": "6ea4ca67fbc7f0ae07ed295e3a490f71fe56ddbfd4e4a6b0e681bc901b49e3a2",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 461301,
@@ -286,7 +518,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:41.900244+00:00"
+   "capturado_em": "2026-12-19T07:12:41.900244+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-31",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:41.900244+00:00",
+   "fonte": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -413,7 +653,15 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-19T07:12:50.689747+00:00"
+   "capturado_em": "2026-12-19T07:12:50.689747+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-19T07:12:50.689747+00:00",
+   "fonte": "https://www.lojasrenner.com.br/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -441,7 +689,15 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:05.836304+00:00"
+   "capturado_em": "2026-12-20T13:14:05.836304+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:14:05.836304+00:00",
+   "fonte": "https://www.facebook.com/reel/2605712276608776/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -461,7 +717,18 @@
      "url_final": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-6/934301249_1195378926343102_8801340489616215078_n.jpg?stp=dst-jpg_tt6&cstp=mx1200x1200&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=9Wc-nNLKVxoQ7kNvwHwAemt&_nc_oc=AdrliRovdm6AP-PcWwFsjXRMej34Rh0olVM61dPURSh-S2BfK1VxJB0NiMT_3NtdUrE&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=qy1SZekPb2GXzaXAjfB7Pw&_nc_ss=7b30f&oh=00_AQWxEyvNrQeLsIkmldqbs2hK5iSDq9Fr69wEWskgwgK1ug&oe=6B2D9A2C",
      "baixado_em": "2026-12-20T13:14:09.085161+00:00",
      "miniatura": "encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/mini-print-01-612094d8.jpg",
-     "miniatura_bytes": 33545
+     "miniatura_bytes": 33545,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/panvel-farmacias-natal-panvel-ofertas-no-site/arquivo-01-612094d8.jpg",
+       "tipo": "jpg",
+       "bytes": 353838,
+       "sha256": "612094d86da0ff1c6d9ee8d5ecc5d972f73c41e2527e8ffe39c7001e0ffddc04",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 353838,
@@ -469,7 +736,15 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:09.085161+00:00"
+   "capturado_em": "2026-12-20T13:14:09.085161+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:14:09.085161+00:00",
+   "fonte": "https://www.facebook.com/permalink.php?story_fbid=pfbid02tWzrfyEnhZUYZvStoHAs8eYkxUQUT4oLfNCf5cF6meRafTQFjTciHgNdTmDfTSX8l&id=100076130182276",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -497,7 +772,15 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:07.671430+00:00"
+   "capturado_em": "2026-12-20T13:14:07.671430+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-25",
+   "validade_fim": "2026-12-27",
+   "coletado_em": "2026-12-20T13:14:07.671430+00:00",
+   "fonte": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "loja",
@@ -525,7 +808,15 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-20T13:14:10.832649+00:00"
+   "capturado_em": "2026-12-20T13:14:10.832649+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-19",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-20T13:14:10.832649+00:00",
+   "fonte": "https://www.instagram.com/reel/DgAMfejEsrB/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -545,7 +836,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/960687085_1161243240143900_7700157297552378907_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMDU4NzQyNjU5OQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3Mi5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=05NHmFAHdz8Q7kNvwGdlPP_&_nc_oc=Adon_VwPhTpKdD3onc6gIdgq1DRLb9QrlulN71KkgTpt4I1C9C72cCfkh7Ut3ycmCGc&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVruCJzVqJczNFGydP494vREPeoO5CD6J3OyZP3DbR5Kg&oe=6B2DA540",
      "baixado_em": "2026-12-20T13:13:52.798820+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-capa-223d10cd.jpg",
-     "miniatura_bytes": 72982
+     "miniatura_bytes": 72982,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/capa-223d10cd.jpg",
+       "tipo": "jpg",
+       "bytes": 331942,
+       "sha256": "223d10cdfde148491f5955ff583cc26f35bd89c9502d5737b3af12063ea9e660",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-02-d4750a89.jpg",
@@ -556,7 +858,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.71878-15/954542533_1802917157440387_8992132694745525853_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTMyNTc1NTEzMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=Ji_6WJ4__Q0Q7kNvwEdlsEL&_nc_oc=AdrCVmdcEogoosGRClM-jlem1WX3bnDA0PXUmbPzjcqF5ya77jT7jo6iM2awxiak9w4&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUmN7W-xL4fM5w8TmqRhP1JoItIUnafSJ9BjUbsV38CZw&oe=6B2D9C53",
      "baixado_em": "2026-12-20T13:13:52.936083+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-02-d4750a89.jpg",
-     "miniatura_bytes": 70096
+     "miniatura_bytes": 70096,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-02-d4750a89.jpg",
+       "tipo": "jpg",
+       "bytes": 344592,
+       "sha256": "d4750a89e98215bff801847bb104d770a41ad01cbb214c72e0fe4478263e6b6f",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-03-533067f7.jpg",
@@ -567,7 +880,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/958724978_3136072706731971_4135429243639100516_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMTk1NDgwNDEzMQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=gfvnmOLBJG8Q7kNvwHwzbX2&_nc_oc=AdoBDJuOVkBbxdD1GVOyvuX2pWdu5fBD0mxV4jcQKVnCiTGWsYXCyKyNIMsIYFXTnsw&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVyB24xTWERgmseQUD7AOeYt77V9FLkl4HVQIoEraV_bA&oe=6B2DB05C",
      "baixado_em": "2026-12-20T13:13:53.021270+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-03-533067f7.jpg",
-     "miniatura_bytes": 69294
+     "miniatura_bytes": 69294,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-03-533067f7.jpg",
+       "tipo": "jpg",
+       "bytes": 351518,
+       "sha256": "533067f74e081f3299d5d02fd94e4e509ac50c2d8fad1c8753222f90d7c2511c",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-04-4ad10ec0.jpg",
@@ -578,7 +902,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/966320707_1192216356498278_4451555481856025862_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwMzEyOTM0MjI2MQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=1Fal1thby2wQ7kNvwEQK-Mi&_nc_oc=Adp8zcUAnSU1SUvhVQ9aziggdS0oxQziUH0IXLDQRbkmBX-LQ4U6RTIi2h0UOaeu_G4&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQV_oRpxX8FmCPDf1Z7K4up58FYCzUVDYxrHGWuKH06azg&oe=6B2DA6E7",
      "baixado_em": "2026-12-20T13:13:53.110740+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-04-4ad10ec0.jpg",
-     "miniatura_bytes": 69568
+     "miniatura_bytes": 69568,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-04-4ad10ec0.jpg",
+       "tipo": "jpg",
+       "bytes": 341734,
+       "sha256": "4ad10ec06d65685ff8c6940d4266984f590a060794da4eaecf4cc0571bdd643d",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-05-938254ae.jpg",
@@ -589,7 +924,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/958141101_1100873116304644_7190221884431586663_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc5NjgwMzcxNwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=grJHal_84LoQ7kNvwEsyQe6&_nc_oc=Adq1Cp4rGSjGAEtaobLkeBgHK8PiTye5YQvE8e09BXgEMfJ8KQ_gkaqD1GFiZDtowSU&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUDm9m_BbQ7ZGiOf5YqjmKlzeR6PJWfg-kDirRwdx0YBA&oe=6B2DB5A4",
      "baixado_em": "2026-12-20T13:13:53.193718+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-05-938254ae.jpg",
-     "miniatura_bytes": 66514
+     "miniatura_bytes": 66514,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-05-938254ae.jpg",
+       "tipo": "jpg",
+       "bytes": 337602,
+       "sha256": "938254aedd51adbbbec6132d9e402db8994b03dcafcb05dc30783721065a532c",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-06-cccb46be.jpg",
@@ -600,7 +946,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t51.71878-15/958182384_2366169000839585_5297921835963564884_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNTc4MDA4NzU2Mwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=zawvGGyTpSYQ7kNvwHO7QWD&_nc_oc=AdrPDbthx7gf2RGNiWBvzBLu3w77ASKULTdjEbmXPSVcLJ6C8GKdmE81-66bQx3dNNc&_nc_zt=23&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXEAmc0jPvg8fjxuqFKQqKajLtCOzYaL5VOvqIzwUUsGA&oe=6B2DB810",
      "baixado_em": "2026-12-20T13:13:53.275151+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-06-cccb46be.jpg",
-     "miniatura_bytes": 69666
+     "miniatura_bytes": 69666,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-06-cccb46be.jpg",
+       "tipo": "jpg",
+       "bytes": 343161,
+       "sha256": "cccb46bebcc5d6fb9ee55c2c1b30f07015d546ee3c7aa2b6aa4879c33de68fb3",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-07-ffa6881d.jpg",
@@ -611,7 +968,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/958232174_1718137523295536_6657390233982183215_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNjUxODExNjI4Nwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=OeyzES7buZQQ7kNvwGUJqdk&_nc_oc=AdoANXtdCnmyLM5xAXkhWDiu7PrLtjlE1jef-UMGYCdL1R0bWZcTSI2ENG_5_yBiKig&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXiNshxX6C9CArL85skzinB3rj1q5y84qYov0cqwZBMPg&oe=6B2D9C1E",
      "baixado_em": "2026-12-20T13:13:53.359606+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-07-ffa6881d.jpg",
-     "miniatura_bytes": 70193
+     "miniatura_bytes": 70193,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-07-ffa6881d.jpg",
+       "tipo": "jpg",
+       "bytes": 354523,
+       "sha256": "ffa6881dbefbc0aab4ff1131c34c701bfc125114c997e0c088a67cac5fb5628c",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-08-19b792b7.jpg",
@@ -622,7 +990,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/955525350_4230394357095662_2681813246934135794_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwNzUzMzM2MzQwMwu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=mYZMPGgsSNQQ7kNvwFK_YVR&_nc_oc=AdoeF5Cnj2nWM6xkmvgGOVZKkOAymZOrBtoPlmZKeTfEC0yhXaAl98vhx8PunsQtPB0&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUNJ9xWAktlsbCsfT1aJA0fS-7_BXKF4xEJ1psxyF7x4Q&oe=6B2DA5E0",
      "baixado_em": "2026-12-20T13:13:53.443315+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-08-19b792b7.jpg",
-     "miniatura_bytes": 73871
+     "miniatura_bytes": 73871,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-08-19b792b7.jpg",
+       "tipo": "jpg",
+       "bytes": 372209,
+       "sha256": "19b792b7aafb06b4629fd278a6871d9d3b4bded9fcbb17712f0f3fbcc10227cc",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/pagina-09-f901c999.jpg",
@@ -633,7 +1012,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/953858474_1006406295467381_5703533713176225124_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMDcwODA3ODUwNjY3OAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTI3MS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=v9o_EN3SZ_QQ7kNvwGsf50J&_nc_oc=AdoR4keCv_j8aArw04lPalJa_KcQ9QRVNPqMEYR4vzHrDoI5wt4_VLrBlBl1_-d4D4E&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=f502ZhJRMdUfmJBgwJzq6A&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUuV0Zoj56Nv3bFbP0IQD9-BWmhZbpObsq5-h-6tT6_LA&oe=6B2D96B4",
      "baixado_em": "2026-12-20T13:13:53.532932+00:00",
      "miniatura": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-nat-dhdknz5fexc/mini-pagina-09-f901c999.jpg",
-     "miniatura_bytes": 74849
+     "miniatura_bytes": 74849,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-natal-encantado/pagina-09-f901c999.jpg",
+       "tipo": "jpg",
+       "bytes": 373780,
+       "sha256": "f901c99936772503e21635ec75dbaf76a15ca420e9f3f41eb40708d9b64c70bf",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 3151061,
@@ -641,7 +1031,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:52.798820+00:00"
+   "capturado_em": "2026-12-20T13:13:52.798820+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-17",
+   "validade_fim": "2026-12-20",
+   "coletado_em": "2026-12-20T13:13:52.798820+00:00",
+   "fonte": "https://www.instagram.com/p/DhDKnZ5Fexc/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -746,7 +1144,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:29.244938+00:00"
+   "capturado_em": "2026-12-19T07:12:29.244938+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-17",
+   "validade_fim": "2026-12-23",
+   "coletado_em": "2026-12-19T07:12:29.244938+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=ofertas_semanais_macromix_natal_5_ed_17_a_23_dez&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -851,7 +1257,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:25.852339+00:00"
+   "capturado_em": "2026-12-19T07:12:25.852339+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-23",
+   "coletado_em": "2026-12-19T07:12:25.852339+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=especial_presentes_de_natal_14_a_23_dez&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -979,7 +1393,15 @@
    "copiado_manual_em": "2026-12-19T21:03:34.605741+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:03:22.529507+00:00"
+   "capturado_em": "2026-12-19T21:03:22.529507+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-18",
+   "validade_fim": "2026-12-20",
+   "coletado_em": "2026-12-19T21:03:22.529507+00:00",
+   "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -999,7 +1421,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t39.99422-6/938677980_1182619940807415_1350763421337297309_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQyNzE2MjA5MAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=ygKtjVHddPUQ7kNvwGs9UHN&_nc_oc=AdrT9JxOAoDHhm-F0d0vAxR-z7H3Og43zTLG1S9Vh-T4R04mbRsQ3ICgCY672jRSTr0&_nc_zt=14&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=yzLHR5REa9rELyjcrEpIcQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWlTTm-ha0zuucbNkEwsD18YbXziXW54Y9Z1p5vdggR_g&oe=6B2DBD1D",
      "baixado_em": "2026-12-20T13:13:53.619852+00:00",
      "miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/mini-capa-fccbdcd4.jpg",
-     "miniatura_bytes": 59925
+     "miniatura_bytes": 59925,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/capa-fccbdcd4.jpg",
+       "tipo": "jpg",
+       "bytes": 244321,
+       "sha256": "fccbdcd4ff393dd0208de253ea41c26e7f86c4a9f4f4ca4857fb9e81858ed38f",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-02-700c08a9.jpg",
@@ -1010,7 +1443,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t39.99422-6/938667357_1204122032045049_7875391669367196227_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MTgxNDgxMTI2Ngu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=eyi-4jRHhiEQ7kNvwFdjM8N&_nc_oc=AdqKymy1HAYwi_8bmrQXss7i0BSV38Dy62OG2_HBBZxg2BEmeOGcEM0ymr-A7BqgzIk&_nc_zt=14&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=yzLHR5REa9rELyjcrEpIcQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUBitg5O31CyY1Vci7AVyi1Oc1js-TePuUM2rgtuLUlBQ&oe=6B2D9514",
      "baixado_em": "2026-12-20T13:13:53.691380+00:00",
      "miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/mini-pagina-02-700c08a9.jpg",
-     "miniatura_bytes": 54653
+     "miniatura_bytes": 54653,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/pagina-02-700c08a9.jpg",
+       "tipo": "jpg",
+       "bytes": 216640,
+       "sha256": "700c08a952cdaab781a58d3eec82b7badfdf0702eafba5fb20586236e6452a51",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-03-2646e4dc.jpg",
@@ -1021,7 +1465,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t39.99422-6/964347343_2048035265890554_2272122530709136576_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjA1ODE0MjEwMAu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=V4nlVlibUtgQ7kNvwEO1Bf5&_nc_oc=AdrnTvPsaDgkrZL28aOw7l2V2xh_nxFJ3f8PMbPveQ0sCyCWvfDZqTjyfcEntwvS6co&_nc_zt=14&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=yzLHR5REa9rELyjcrEpIcQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWmk5nt4S2zkANpep3N0uPhDsCssijzUuX4vV51hxqjfQ&oe=6B2D9334",
      "baixado_em": "2026-12-20T13:13:53.763723+00:00",
      "miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/mini-pagina-03-2646e4dc.jpg",
-     "miniatura_bytes": 59329
+     "miniatura_bytes": 59329,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/pagina-03-2646e4dc.jpg",
+       "tipo": "jpg",
+       "bytes": 246498,
+       "sha256": "2646e4dc6d26d5e6d5c97851f0fb71fd8f9958a4cbd9de27984c0b0c881fc71c",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-04-2b937bb4.jpg",
@@ -1032,7 +1487,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t39.99422-6/934570245_2259007678369546_2401640505864904167_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjQzNTU3NjI2Mgu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=2XlOEp3alP0Q7kNvwEcxg-W&_nc_oc=Adq66_8R2Uo_qmsiFut1LI3aVdjuTzbfseaLkaCfBEbwYJmmRU8hZDipRMkn2CIUEsM&_nc_zt=14&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=yzLHR5REa9rELyjcrEpIcQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQW59LhkBehmqwabZE8ptLW_OBkwIb48v7G3CUAVKmEVJA&oe=6B2DA171",
      "baixado_em": "2026-12-20T13:13:53.838102+00:00",
      "miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/mini-pagina-04-2b937bb4.jpg",
-     "miniatura_bytes": 57095
+     "miniatura_bytes": 57095,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/pagina-04-2b937bb4.jpg",
+       "tipo": "jpg",
+       "bytes": 232134,
+       "sha256": "2b937bb4567af163ce1de680b8f31c18cd1a25fd65dbf89ebb8a32106b0d3c3c",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-05-59ceff37.jpg",
@@ -1043,7 +1509,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t39.99422-6/936546090_1631622415432929_7492877849435587015_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MTY2Mzg5NTMwNQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=t-BsB6XECdcQ7kNvwHYDoRQ&_nc_oc=AdoeE7NnGTm0Ram4td1-7eKSw7Skq098a4P3Vq17mGd9bkDeF30COKgsvRSlIvEmjo4&_nc_zt=14&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=yzLHR5REa9rELyjcrEpIcQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQVqcMqhgVSmVvUEZhCTG8jFoLLSAcLymW2-5p1u_cya3A&oe=6B2DAAA9",
      "baixado_em": "2026-12-20T13:13:53.909013+00:00",
      "miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/mini-pagina-05-59ceff37.jpg",
-     "miniatura_bytes": 47746
+     "miniatura_bytes": 47746,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/pagina-05-59ceff37.jpg",
+       "tipo": "jpg",
+       "bytes": 187365,
+       "sha256": "59ceff37ba258cce4e6fb8273af37a33b279739000d75355f515251c857c91d6",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     },
     {
      "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/pagina-06-49343497.jpg",
@@ -1054,7 +1531,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t39.99422-6/938611444_1178289625169342_305979793097882549_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDk1OTc3MjUyNzg0NzY3NQu00253Du00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQu00253Du00253D&_nc_ohc=GrJqmflQt58Q7kNvwHOTYuA&_nc_oc=Adp-4uJ2ZIDjXggWWS1v6uk3_bv_bkb_ULlqBf2U571Ym_0qkm_bQ1Iq4F0OCLx3aSw&_nc_zt=14&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=yzLHR5REa9rELyjcrEpIcQ&_nc_ss=7b70f&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWMyGSG_ITMBG7YiP_1P54BknRUJKuxuwxuBeHMNk3VdA&oe=6B2DB082",
      "baixado_em": "2026-12-20T13:13:53.981277+00:00",
      "miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-nata-pfbid03eg9jt6zkl2vqctvyb65w1zsk7gzmcagzp6twfqnadxkpwdoz6znt1qbgxagjtv2l/mini-pagina-06-49343497.jpg",
-     "miniatura_bytes": 50399
+     "miniatura_bytes": 50399,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/pagina-06-49343497.jpg",
+       "tipo": "jpg",
+       "bytes": 205485,
+       "sha256": "493434976f42edc1c592d90547764a0e100e6591791ecfc4f0268b6fbb95854a",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 1332443,
@@ -1062,7 +1550,25 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:53.619852+00:00"
+   "capturado_em": "2026-12-20T13:13:53.619852+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-18",
+   "validade_fim": "2026-12-20",
+   "coletado_em": "2026-12-20T13:13:53.619852+00:00",
+   "fonte": "https://www.facebook.com/monacoatacadoevarejo/posts/pfbid03eg9jt6ZkL2VQctVYb65W1Zsk7GZmcaGzP6TWFqNADXKPWDoZ6zNt1qbgXagjtV2l",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-carrinho-cheio-natal-monaco-182/capa-9fe73cda.jpg",
+     "tipo": "jpg",
+     "bytes": 231733,
+     "sha256": "9fe73cda7fb3fb29fb2c678b81a79a77aa52fe442964343b320a498ef8ece479",
+     "url_original": "não informado",
+     "baixado_em": "não informado",
+     "preservado_permanente": true
+    }
+   ],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1082,7 +1588,18 @@
      "url_final": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/935832127_1483645560606197_2550126412262426202_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=6nRyE3bl2boQ7kNvwFwJDNB&_nc_oc=AdoDz4B72MkWvGLcUEqgTg277FzBNSZVr1DaHdTr0XydN9PCWkRYrQk7mxIGEcXI7qE&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=v93FheiJDAdZhQ7YAC4nAQ&_nc_ss=7b30f&oh=00_AQUdnDc_b_5FOQ96VW19AfGWHYdTZFGIYmiuBj9aOUHK2A&oe=6B2D985E",
      "baixado_em": "2026-12-20T13:13:54.789771+00:00",
      "miniatura": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/mini-capa-3c38092c.jpg",
-     "miniatura_bytes": 68760
+     "miniatura_bytes": 68760,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-07-12-2026/capa-3c38092c.jpg",
+       "tipo": "jpg",
+       "bytes": 268296,
+       "sha256": "3c38092c246bb063d3ce61b5de83e9d44f6ddc36e755ef2051ff3071d2571646",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 268296,
@@ -1090,7 +1607,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.789771+00:00"
+   "capturado_em": "2026-12-20T13:13:54.789771+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-07",
+   "validade_fim": "2026-12-07",
+   "coletado_em": "2026-12-20T13:13:54.789771+00:00",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0duXai27eJYfuhp6q5Ededv7tR5rm8vaE5KX8Qa6mur3RRu8RqmVgbv9F4AydCKNql",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1110,7 +1635,18 @@
      "url_final": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/961467530_2270924357172830_3206745629173163877_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=QeG1VkCCcAgQ7kNvwHefc3M&_nc_oc=Adro6jwWhYYBz2qRovvC84axRR4-q0dE0eYMI_Rg9avEU4qJSg8_1-mjQX_-IHZGB78&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=mTDru0v3n-wRKAaQc1P7Fg&_nc_ss=7b30f&oh=00_AQVASGGS2_i3PzW_vMD8x5r76SH2z0Tr6BOKWJnblIKlxg&oe=6B2DB24E",
      "baixado_em": "2026-12-20T13:13:55.273630+00:00",
      "miniatura": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/mini-capa-013f4b84.jpg",
-     "miniatura_bytes": 67802
+     "miniatura_bytes": 67802,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-14-12-2026/capa-013f4b84.jpg",
+       "tipo": "jpg",
+       "bytes": 265360,
+       "sha256": "013f4b8460ee977ef697257aec32ba706c20c743207a2669e4e1a34788430846",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 265360,
@@ -1118,7 +1654,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.273630+00:00"
+   "capturado_em": "2026-12-20T13:13:55.273630+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-14",
+   "coletado_em": "2026-12-20T13:13:55.273630+00:00",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1138,7 +1682,18 @@
      "url_final": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.99422-6/931751383_2172859629982005_2686584916801962798_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=dKEdjfgIMKcQ7kNvwHIrjTc&_nc_oc=AdoLGpgG8V7LR-pfh7d2bOz4e_SXgs-i3L7mzCeNrWTo3kgP1AGYddt7hknOsICkk6I&_nc_zt=14&_nc_ht=scontent-iad3-1.xx&_nc_gid=r5i-xWvWsuOUWF3bf-XA1A&_nc_ss=7b30f&oh=00_AQUKj1Oe_Qno-mkh7Wey5St3U_i0URSegfas4k1cvVguEQ&oe=6B2DA272",
      "baixado_em": "2026-12-20T13:13:54.622415+00:00",
      "miniatura": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/mini-capa-d52359de.jpg",
-     "miniatura_bytes": 56878
+     "miniatura_bytes": 56878,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-hortifruti/capa-d52359de.jpg",
+       "tipo": "jpg",
+       "bytes": 221204,
+       "sha256": "d52359deaaa8e3a2120ef313d0104e43bdb462285aae0349f8c979881bbfabb8",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 221204,
@@ -1146,7 +1701,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.622415+00:00"
+   "capturado_em": "2026-12-20T13:13:54.622415+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-01",
+   "validade_fim": "2026-12-02",
+   "coletado_em": "2026-12-20T13:13:54.622415+00:00",
+   "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0ArHTi1DDqzxMQtFag4kBNiqHpYbPtyU6DBjJ24WGgXJcNtxiQJkg3WT6tPTwgN3ql",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1174,7 +1737,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:13.877215+00:00"
+   "capturado_em": "2026-12-19T07:12:13.877215+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-10",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:13.877215+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=macromix_cooperado_ocergs_10_a_19_dez&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1213,7 +1784,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:33.881161+00:00"
+   "capturado_em": "2026-12-19T07:12:33.881161+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-16",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-19T07:12:33.881161+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=dia_do_feir_o_natal_16_dez&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1241,7 +1820,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:16.741065+00:00"
+   "capturado_em": "2026-12-19T07:12:16.741065+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-18",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:16.741065+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=vale_a_pena_vir_no_f_ndi_natal_macromix_18_a_19_de&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1269,7 +1856,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:22.490555+00:00"
+   "capturado_em": "2026-12-19T07:12:22.490555+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-21",
+   "validade_fim": "2026-12-21",
+   "coletado_em": "2026-12-19T07:12:22.490555+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=vem_fazer_neg_cio_macromix_21_dez&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1374,7 +1969,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:37.101092+00:00"
+   "capturado_em": "2026-12-19T07:12:37.101092+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-10",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-19T07:12:37.101092+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=semanal_natal_4_ed_10_a_16_dez&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1413,7 +2016,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T07:12:20.053761+00:00"
+   "capturado_em": "2026-12-19T07:12:20.053761+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-19",
+   "coletado_em": "2026-12-19T07:12:20.053761+00:00",
+   "fonte": "https://e.issuu.com/embed.html?d=cooperado_ver_o_14_a_19_dez&u=macromix",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1541,7 +2152,15 @@
    "copiado_manual_em": "2026-12-19T21:05:26.891134+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:05:16.964407+00:00"
+   "capturado_em": "2026-12-19T21:05:16.964407+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-01",
+   "validade_fim": "2026-12-03",
+   "coletado_em": "2026-12-19T21:05:16.964407+00:00",
+   "fonte": "https://www.instagram.com/p/DgZ36esB1ef/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1669,7 +2288,15 @@
    "copiado_manual_em": "2026-12-19T21:04:44.751343+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:04:31.627259+00:00"
+   "capturado_em": "2026-12-19T21:04:31.627259+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-08",
+   "validade_fim": "2026-12-10",
+   "coletado_em": "2026-12-19T21:04:31.627259+00:00",
+   "fonte": "https://www.instagram.com/p/DgqqbRbkUri/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1797,7 +2424,15 @@
    "copiado_manual_em": "2026-12-19T21:03:53.771666+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:03:39.617794+00:00"
+   "capturado_em": "2026-12-19T21:03:39.617794+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-15",
+   "validade_fim": "2026-12-17",
+   "coletado_em": "2026-12-19T21:03:39.617794+00:00",
+   "fonte": "https://www.instagram.com/p/Dg8tlW_EbfU/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -1925,7 +2560,15 @@
    "copiado_manual_em": "2026-12-19T21:05:42.399487+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:05:32.220248+00:00"
+   "capturado_em": "2026-12-19T21:05:32.220248+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-11-24",
+   "validade_fim": "2026-11-26",
+   "coletado_em": "2026-12-19T21:05:32.220248+00:00",
+   "fonte": "https://www.instagram.com/p/DgIIumKhq7h/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2031,7 +2674,15 @@
    "copiado_manual_em": "2026-12-19T21:04:57.257958+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:04:48.646794+00:00"
+   "capturado_em": "2026-12-19T21:04:48.646794+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-07",
+   "validade_fim": "2026-12-07",
+   "coletado_em": "2026-12-19T21:04:48.646794+00:00",
+   "fonte": "https://www.instagram.com/p/DgoE4DHkdHh/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2159,7 +2810,15 @@
    "copiado_manual_em": "2026-12-19T21:04:07.911764+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:03:58.416861+00:00"
+   "capturado_em": "2026-12-19T21:03:58.416861+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-14",
+   "coletado_em": "2026-12-19T21:03:58.416861+00:00",
+   "fonte": "https://www.instagram.com/p/Dg8PPGrhvNc/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2287,7 +2946,15 @@
    "copiado_manual_em": "2026-12-19T21:05:12.534531+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:05:02.077502+00:00"
+   "capturado_em": "2026-12-19T21:05:02.077502+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-04",
+   "validade_fim": "2026-12-06",
+   "coletado_em": "2026-12-19T21:05:02.077502+00:00",
+   "fonte": "https://www.instagram.com/p/DggIQJ2BP8P/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2415,7 +3082,15 @@
    "copiado_manual_em": "2026-12-19T21:04:26.599810+00:00",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T21:04:13.175552+00:00"
+   "capturado_em": "2026-12-19T21:04:13.175552+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-11",
+   "validade_fim": "2026-12-13",
+   "coletado_em": "2026-12-19T21:04:13.175552+00:00",
+   "fonte": "https://www.instagram.com/p/DgyUxPTGnPP/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2435,7 +3110,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t39.99422-6/939441733_29850763864561120_8997396838579444734_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTQwMTE3NjU0ODI2MzExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=dElNH5RaG_IQ7kNvwHIssXu&_nc_oc=AdpD5ph4ylCVpX_6X1DTfHPS3NQ-ZowBvtX1EWiMymDRqlITMWuj-PH4BsdB_17Exas&_nc_zt=14&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=qOa6wTJNZ6KRWyXSTGBRIw&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUCw1EQ0-KIwUaNY0_3v8gfQTkWvK2Ny6jxUupEYYOaog&oe=6B2DB0F3",
      "baixado_em": "2026-12-20T13:13:54.942951+00:00",
      "miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/mini-capa-bc6f99dc.jpg",
-     "miniatura_bytes": 58421
+     "miniatura_bytes": 58421,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-12-2026/capa-bc6f99dc.jpg",
+       "tipo": "jpg",
+       "bytes": 263904,
+       "sha256": "bc6f99dc637be276621ede669fbcc6aeaa8df61db0c4effb39ba07f98cad2697",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 263904,
@@ -2443,7 +3129,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.942951+00:00"
+   "capturado_em": "2026-12-20T13:13:54.942951+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-10",
+   "validade_fim": "2026-12-10",
+   "coletado_em": "2026-12-20T13:13:54.942951+00:00",
+   "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2463,7 +3157,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t39.99422-6/938246195_1011967325305063_5217305525891111667_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzI0NjA0MDU2MDUyMzA4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI3OS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=Mg9s09YqOpgQ7kNvwHlKTNQ&_nc_oc=Ado8Y-thA1iDhP6J-YhvwsI3tJ8VC7NgkMK1q_8NzqbwMRFeyX1Tc_PbLmSuhh_fOxM&_nc_zt=14&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=leKYojRTB8hdXSkpeV1Oug&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQVF28Mm0o7sV2zcDc6lnqxx_gITUpxXTeMW00PbuZ5AEQ&oe=6B2D9992",
      "baixado_em": "2026-12-20T13:13:54.862333+00:00",
      "miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/mini-capa-79eef1b3.jpg",
-     "miniatura_bytes": 60070
+     "miniatura_bytes": 60070,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-12-2026/capa-79eef1b3.jpg",
+       "tipo": "jpg",
+       "bytes": 245150,
+       "sha256": "79eef1b3e5ef927875fa50f3f5c80fc492898a3bd1e36f3ffb8c0c43ef32294a",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 245150,
@@ -2471,7 +3176,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.862333+00:00"
+   "capturado_em": "2026-12-20T13:13:54.862333+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-08",
+   "validade_fim": "2026-12-08",
+   "coletado_em": "2026-12-20T13:13:54.862333+00:00",
+   "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2491,7 +3204,18 @@
      "url_final": "https://scontent-iad3-1.cdninstagram.com/v/t39.99422-6/936037946_4459274877550096_4829096066625804019_n.png?stp=dst-jpg_e35_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MjM0NDY2NTc2MjQxMTAwMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTMyOS5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0JHMUcifQ%3D%3D&_nc_ohc=BBeRRTzBgzUQ7kNvwGdGwXU&_nc_oc=Adq1ct_VDb0XBZkXRCLA5GKMwwoBCM8QaxY0K4DYgfd2sDuVu4edm1rKjgEsz9GbqzM&_nc_zt=14&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_gid=HAlpNc-SryaL6xvU3I3A9Q&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQWFHYhQvaa3BS0BOYCeKy07llmjKiTggjJm23rgy7bLZg&oe=6B2DBBC5",
      "baixado_em": "2026-12-20T13:13:55.763384+00:00",
      "miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/mini-capa-1af3c234.jpg",
-     "miniatura_bytes": 62178
+     "miniatura_bytes": 62178,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-12-2026/capa-1af3c234.jpg",
+       "tipo": "jpg",
+       "bytes": 280383,
+       "sha256": "1af3c23401bb159b800896fca2d4fd72b921a0264df17bd69ffc54d56f050b3f",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 280383,
@@ -2499,7 +3223,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.763384+00:00"
+   "capturado_em": "2026-12-20T13:13:55.763384+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-15",
+   "validade_fim": "2026-12-15",
+   "coletado_em": "2026-12-20T13:13:55.763384+00:00",
+   "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2560,7 +3292,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-19T15:26:34.673609+00:00"
+   "capturado_em": "2026-12-19T15:26:34.673609+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2024-04-11",
+   "validade_fim": "2024-04-14",
+   "coletado_em": "2026-12-19T15:26:34.673609+00:00",
+   "fonte": "https://www.redeavila.com.br/ofertas",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2580,7 +3320,18 @@
      "url_final": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-6/937706970_1479251564397450_3564255490891933895_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=FlUolAkU7wwQ7kNvwGDRREw&_nc_oc=AdrowC282VelEwjCsww4pmORDVtaN8Wn3e4kiUZUWhbkW4YGE6iUnLp_6lrYSHfwbIs&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=DaFpmdKXsT8SvxU08e_dRg&_nc_ss=7b30f&oh=00_AQWJ7RUkofSSua01khAXDrkGRaJkPGTPQVbHBY5KzEqQMg&oe=6B2DB822",
      "baixado_em": "2026-12-20T13:13:55.064144+00:00",
      "miniatura": "encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/mini-capa-6ef5d23c.jpg",
-     "miniatura_bytes": 60321
+     "miniatura_bytes": 60321,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-2026/capa-6ef5d23c.jpg",
+       "tipo": "jpg",
+       "bytes": 518179,
+       "sha256": "6ef5d23cc327e010ef2c5cf08759f30e6ab9c9ac4efbbf8ac63934e5f6e5d78d",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 518179,
@@ -2588,7 +3339,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.064144+00:00"
+   "capturado_em": "2026-12-20T13:13:55.064144+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-11",
+   "validade_fim": "2026-12-11",
+   "coletado_em": "2026-12-20T13:13:55.064144+00:00",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2608,7 +3367,18 @@
      "url_final": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-6/937819738_1484172383905368_4682659611827189878_n.jpg?stp=dst-jpg_tt6&cstp=mx1639x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cae128&_nc_ohc=G7FzP9n00IgQ7kNvwG5R5p5&_nc_oc=Adpx0GaQy8eu6INUCt9cUnuK-fKcZr5tkCqxFuokVb4i1zt50e27rvOSgpWl4IIRCv4&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=moTwkLlRLRda7mrq6XQL7w&_nc_ss=7b30f&oh=00_AQVdG4kNqCInL84die417RxHNmlAPrSv06EmPANY172kLA&oe=6B2DB259",
      "baixado_em": "2026-12-20T13:13:56.548957+00:00",
      "miniatura": "encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/mini-capa-6b5807ba.jpg",
-     "miniatura_bytes": 68235
+     "miniatura_bytes": 68235,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-1516-12-202/capa-6b5807ba.jpg",
+       "tipo": "jpg",
+       "bytes": 645628,
+       "sha256": "6b5807baeac0d7349a84e6a7312e5ba6c77c1473f15c829a71c7bf39eab2ba1c",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 645628,
@@ -2616,7 +3386,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:56.548957+00:00"
+   "capturado_em": "2026-12-20T13:13:56.548957+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-15",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-20T13:13:56.548957+00:00",
+   "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2636,7 +3414,18 @@
      "url_final": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.99422-6/939670891_1051983174612139_1693805045553781069_n.png?stp=dst-jpg_tt6&cstp=mx1254x1254&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=Vt7MXAtcfrMQ7kNvwGDA1Q1&_nc_oc=AdrjnrtQ25u4lqXejp_XCHf3xVW384bsJyd7u9ri-sCPnoexl8NkeG79TYUTteiKGJs&_nc_zt=14&_nc_ht=scontent-iad3-1.xx&_nc_gid=SEIvqxUf_RyUoMiUlKy5wg&_nc_ss=7b30f&oh=00_AQXP15kvElZ5zmp9nQAlBKypWKp-Em-w-n3yN3RozC9AGQ&oe=6B2D90A4",
      "baixado_em": "2026-12-20T13:13:54.711815+00:00",
      "miniatura": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/mini-capa-e9afe781.jpg",
-     "miniatura_bytes": 71361
+     "miniatura_bytes": 71361,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hortifruti-02-12/capa-e9afe781.jpg",
+       "tipo": "jpg",
+       "bytes": 297456,
+       "sha256": "e9afe781ff4472da98797fdd404728b442bde935aaddc63795c6d4608412e503",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 297456,
@@ -2644,7 +3433,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.711815+00:00"
+   "capturado_em": "2026-12-20T13:13:54.711815+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-02",
+   "validade_fim": "2026-12-02",
+   "coletado_em": "2026-12-20T13:13:54.711815+00:00",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2664,7 +3461,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/960656230_18132313856512714_4984774845766516963_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MzAxMDExMTM2ODY0NTg0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXZrcm1DZy0ifQ%3D%3D&_nc_ohc=K4vNMfJixUwQ7kNvwHnKbIq&_nc_oc=Ados_e8wPTIAogNKbK_np3Tld-ECz0up-IW5Ln9uSJxG5zmjk4gMChNvSazrAs6uMYc&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=6XHSxXuthuG-anO1V3rjnA&_nc_ss=7b70f&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQV-Tudb3KQU0e_LAc-hfvzoRH36lP76OXXkKA2SFHyMiQ&oe=6B2D9386",
      "baixado_em": "2026-12-20T13:13:56.450764+00:00",
      "miniatura": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/mini-capa-aa8bd37c.jpg",
-     "miniatura_bytes": 71374
+     "miniatura_bytes": 71374,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acougue-16-12-202/capa-aa8bd37c.webp",
+       "tipo": "webp",
+       "bytes": 209818,
+       "sha256": "aa8bd37c876fbdab7818ba189abbc415c313b656866353d9329d5746903d7ad0",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 209818,
@@ -2672,7 +3480,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:56.450764+00:00"
+   "capturado_em": "2026-12-20T13:13:56.450764+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-16",
+   "validade_fim": "2026-12-16",
+   "coletado_em": "2026-12-20T13:13:56.450764+00:00",
+   "fonte": "https://www.instagram.com/p/Dg_Lzj3MczQ/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2692,7 +3508,18 @@
      "url_final": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.99422-6/936889441_2549708608851471_301111971225445630_n.png?stp=dst-jpg_tt6&cstp=mx1024x1280&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=b96d88&_nc_ohc=UtAwE3oJlMsQ7kNvwH-l6W_&_nc_oc=Ado9muAV9D0EWfAriR4flJRd3mc_Av-nEGjr4dJ3XEVV3Qf1o_9V-J6-W91FOQcw09Q&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=ibVUCfYOi7kekPDDrrhizQ&_nc_ss=7b30f&oh=00_AQURJ0tBselD5kpEFUbmpP7unK_oWlejqSTPLhtwJiDJQg&oe=6B2DC19C",
      "baixado_em": "2026-12-20T13:13:55.454257+00:00",
      "miniatura": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/mini-capa-cea381db.jpg",
-     "miniatura_bytes": 48412
+     "miniatura_bytes": 48412,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-carne-moida-14/capa-cea381db.jpg",
+       "tipo": "jpg",
+       "bytes": 125765,
+       "sha256": "cea381db748f09e4cd004f4d5ec80f53a7b0537c862a0f78076bb9e76ad7943c",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 125765,
@@ -2700,7 +3527,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:55.454257+00:00"
+   "capturado_em": "2026-12-20T13:13:55.454257+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-14",
+   "validade_fim": "2026-12-14",
+   "coletado_em": "2026-12-20T13:13:55.454257+00:00",
+   "fonte": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2720,7 +3555,18 @@
      "url_final": "https://scontent-iad6-1.cdninstagram.com/v/t51.71878-15/929644684_1621043990037364_3412177388274728283_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODgwMTEzMDU4MDk4MzEzMDIwMjIxMjg4ODU0MTM3MjIu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1YDLKNrADJUQ7kNvwHz57mO&_nc_oc=AdrqPpVpf_Ke2FTZiXhfthaUGvopc9REUq0d0GKymlBam6G8hrV9VN6mWZEqpSJZ9Ow&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=EnJey0kQuRDo9FYbyjTDlw&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVQdCSE4TyY4Hdzdet4uxKnSuyLFl3oTK_ajHzu-NGLXQ&oe=6B2D8B5F",
      "baixado_em": "2026-12-20T13:13:57.598377+00:00",
      "miniatura": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/mini-capa-9c84ae7d.jpg",
-     "miniatura_bytes": 70510
+     "miniatura_bytes": 70510,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-friday-2627-11-20/capa-9c84ae7d.jpg",
+       "tipo": "jpg",
+       "bytes": 89040,
+       "sha256": "9c84ae7dd8093a08a592c1ce191efb63f067ded5fd159b9c3334e58e64d321c4",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 89040,
@@ -2728,7 +3574,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:57.598377+00:00"
+   "capturado_em": "2026-12-20T13:13:57.598377+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "2026-11-26",
+   "validade_fim": "2026-11-27",
+   "coletado_em": "2026-12-20T13:13:57.598377+00:00",
+   "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2748,7 +3602,18 @@
      "url_final": "https://scontent-iad3-2.xx.fbcdn.net/v/t51.71878-15/937026892_1121107977584751_237400543816133690_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a27664&_nc_ohc=024Pb00kFSUQ7kNvwGUJgcG&_nc_oc=Adoz3KSF3hSHOL5zWy_PkKKqoTizu_fF4q4fblXIqqY50_OFKS-D_HREBmWLYBcPP-o&_nc_zt=23&_nc_ht=scontent-iad3-2.xx&_nc_gid=LWf5gOC09FbH7UWwxB3V9Q&_nc_ss=7b30f&oh=00_AQVhuxbl--y7ACL2Wa56B9oRBTtVVmUF0R_KKrCxsk_4pw&oe=6B2DB6D4",
      "baixado_em": "2026-12-20T13:13:57.709337+00:00",
      "miniatura": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/mini-capa-00b3e734.jpg",
-     "miniatura_bytes": 49462
+     "miniatura_bytes": 49462,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-ate-29-11-202/capa-00b3e734.jpg",
+       "tipo": "jpg",
+       "bytes": 59728,
+       "sha256": "00b3e734d8cc7bfc476ef5da65028acd211750f51273e6de0a5dd1c649936df5",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 59728,
@@ -2756,7 +3621,15 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:57.709337+00:00"
+   "capturado_em": "2026-12-20T13:13:57.709337+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:13:57.709337+00:00",
+   "fonte": "https://www.facebook.com/reel/1991012211871677/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   },
   {
    "tipo": "mercado",
@@ -2776,7 +3649,18 @@
      "url_final": "https://scontent-iad3-2.cdninstagram.com/v/t51.71878-15/958152638_1230731012636035_5258333282921562814_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDc1NjUzNDc0NjAxMTM0NDE1ODE0MDM3OTE3MTQxNDgu00253D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0u00253D&_nc_ohc=1p6G0sekFU8Q7kNvwG5BU73&_nc_oc=AdoF9cWv7ahDEpcByFWmSPO6E8uUZeCcs_zPy5EGcBswRIGoL-jCNmXQFhTX4hGwPN4&_nc_zt=23&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_gid=YavZb5JDYGHLPSbuYtAIsA&_nc_ss=7b70f&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQXdC-LKq5ht49MVwbsgyqXGxgyTCHS7kyQFzapmYI9atw&oe=6B2D9F9F",
      "baixado_em": "2026-12-20T13:13:54.561634+00:00",
      "miniatura": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/mini-capa-4c370151.jpg",
-     "miniatura_bytes": 83777
+     "miniatura_bytes": 83777,
+     "copias_duplicadas": [
+      {
+       "arquivo": "encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-natal-video/capa-4c370151.jpg",
+       "tipo": "jpg",
+       "bytes": 126547,
+       "sha256": "4c3701519b225f4e151dcb72e352278cc4932466123550a0edec117c5ec7cbb5",
+       "url_original": "não informado",
+       "baixado_em": "não informado",
+       "preservado_permanente": true
+      }
+     ]
     }
    ],
    "total_bytes": 126547,
@@ -2784,9 +3668,18 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-20T13:13:54.561634+00:00"
+   "capturado_em": "2026-12-20T13:13:54.561634+00:00",
+   "cidade": "não informado",
+   "validade_inicio": "não informado",
+   "validade_fim": "não informado",
+   "coletado_em": "2026-12-20T13:13:54.561634+00:00",
+   "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
+   "preservacao_permanente": true,
+   "arquivos_historicos": [],
+   "ids_historicos": []
   }
  ],
  "atualizado_em": "2026-12-20T13:14:10.832961+00:00",
- "nota": "Encartes guardados DENTRO deste site (pasta arquivos/): imagem/PDF baixado da fonte, conferido pela assinatura do arquivo e com sha256. Abrir aqui não depende do site da loja continuar no ar. HTML de terceiro nunca é guardado. Encarte antigo não é apagado."
+ "nota": "Encartes guardados DENTRO deste site (pasta arquivos/): imagem/PDF baixado da fonte, conferido pela assinatura do arquivo e com sha256. Abrir aqui não depende do site da loja continuar no ar. HTML de terceiro nunca é guardado. Encarte antigo não é apagado.",
+ "regra_preservacao": "Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual."
 }
