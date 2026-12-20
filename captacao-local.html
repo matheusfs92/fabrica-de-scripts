@@ -32,7 +32,29 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--brand);font-weight:750}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+main{scroll-margin-top:8px}
+.busca-resultados{display:grid;gap:10px;margin-top:14px}
+.busca-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.busca-item input[type="checkbox"]{width:22px;height:22px;min-height:22px;flex:0 0 auto;margin-top:3px;accent-color:var(--brand)}
+.busca-item h3{margin:0 0 4px;font-size:1rem}
+.busca-item .meta{font-size:.9rem}
+.fonte-busca{font-size:.86rem;color:var(--muted);margin-top:10px}
+.status-busca{font-weight:780;margin-top:12px}
+.status-busca.erro{color:var(--bad)}
+details.ajuda{margin-top:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+details.ajuda summary{cursor:pointer;font-weight:850;min-height:32px}
+details.ajuda ol{margin:10px 0 4px;padding-left:22px}
+details.ajuda li{margin:6px 0}
+.jornada-passos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.jornada-passo{border:1px solid var(--line);border-radius:16px;padding:13px;background:var(--surface-2);text-align:left;color:var(--text);width:100%}
+.jornada-passo strong{display:block;margin:7px 0 3px}
+.jornada-passo span{color:var(--muted);font-size:.88rem}
+.jornada-passo.feito{border-color:color-mix(in srgb,var(--good) 55%,var(--line));background:var(--good-soft)}
+.jornada-passo.atual{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+@media(max-width:680px){.jornada-passos{grid-template-columns:1fr 1fr}}
+.acoes-rapidas{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.acoes-rapidas .btn{flex:1 1 130px}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
 
 /* Topo / proposta de valor */
@@ -236,9 +258,9 @@ dialog::backdrop{background:rgba(3,20,24,.62);backdrop-filter:blur(3px)}
 <h1>Transforme empresas da tua cidade em <em>conversas de venda</em>.</h1>
 <p>Encontra pequenos negócios, prepara uma prévia sob medida e acompanha cada contato até o fechamento. Tudo organizado no celular, com abordagem manual e sem promessa de renda.</p>
 <div class="acoes-topo">
-<button class="btn amarelo" data-ir="captar">Captar clientes</button>
-<button class="btn claro" data-ir="empresas">Ver empresas de exemplo</button>
-<button class="btn suave" id="tema" type="button">Tema claro/escuro</button>
+<button class="btn amarelo" type="button" data-ir="captar">Captar clientes</button>
+<button class="btn claro" type="button" data-ir="empresas">Ver empresas de exemplo</button>
+<button class="btn suave" id="tema" type="button" aria-pressed="false">Tema escuro</button>
 </div>
 <div class="confianca" aria-label="Características do painel">
 <span>Sem spam</span><span>Dados salvos no aparelho</span><span>Mensagem personalizada</span>
@@ -269,19 +291,20 @@ dialog::backdrop{background:rgba(3,20,24,.62);backdrop-filter:blur(3px)}
 </div>
 </div></header>
 
-<main>
+<main id="painel">
 <nav class="abas" aria-label="Telas do painel">
-<button class="aba ativa" data-tela="hoje" aria-selected="true">Hoje</button>
-<button class="aba" data-tela="captar" aria-selected="false">Captar clientes</button>
-<button class="aba" data-tela="empresas" aria-selected="false">Minhas empresas</button>
-<button class="aba" data-tela="resultados" aria-selected="false">Resultados</button>
-<button class="aba" data-tela="dados" aria-selected="false">Meus dados</button>
+<button class="aba ativa" type="button" data-tela="hoje" aria-selected="true">Hoje</button>
+<button class="aba" type="button" data-tela="captar" aria-selected="false">1 · Captar clientes</button>
+<button class="aba" type="button" data-tela="empresas" aria-selected="false">2 · Minhas empresas</button>
+<button class="aba" type="button" data-tela="resultados" aria-selected="false">3 · Resultados</button>
+<button class="aba" type="button" data-tela="dados" aria-selected="false">Meus dados</button>
 </nav>
 
 <div class="banner-exemplos oculto" id="banner-exemplos" role="status"></div>
 
 <section class="tela ativa" id="tela-hoje">
 <div class="secao-cabeca"><div><p class="secao-tag">Resumo do dia</p><h2>O que merece tua atenção hoje</h2><p>Retornos vencidos primeiro, depois novos contatos. Poucas abordagens bem feitas valem mais que mensagem em massa.</p></div></div>
+<article class="cartao" id="jornada" style="margin-bottom:16px"></article>
 <div class="grade" id="resumo-hoje"></div>
 <div class="aviso"><strong>Jeito certo de usar:</strong> escolha poucos negócios, confira o contato público, personalize a mensagem e aborde manualmente. Nada aqui envia mensagem sozinho, raspa Google Maps ou promete ganho.</div>
 <div class="grade2">
@@ -292,6 +315,60 @@ dialog::backdrop{background:rgba(3,20,24,.62);backdrop-filter:blur(3px)}
 
 <section class="tela" id="tela-captar">
 <div class="secao-cabeca"><div><p class="secao-tag">Nova lista</p><h2>Captar clientes com critério</h2><p>Peça empresas reais para a IA, confira cada contato e importe só quem faz sentido abordar.</p></div></div>
+<div class="grade2" style="margin-bottom:16px">
+<article class="cartao"><h2>Buscar grátis no mapa</h2>
+<p class="meta">Empresas reais do OpenStreetMap, sem conta e sem chave. O mapa nem sempre tem telefone ou Instagram: quando faltar, o painel mostra “não informado” e não inventa WhatsApp.</p>
+<div class="linha">
+<div class="campo"><label for="osm-nicho">Nicho</label><select id="osm-nicho">
+<option value="mercados">mercados</option><option value="padarias">padarias</option><option value="farmácias">farmácias</option><option value="lojas">lojas</option><option value="salões de beleza">salões de beleza</option><option value="barbearias">barbearias</option><option value="restaurantes">restaurantes</option><option value="oficinas">oficinas</option><option value="pet shops">pet shops</option><option value="clínicas">clínicas</option><option value="academias">academias</option><option value="floriculturas">floriculturas</option><option value="imobiliárias">imobiliárias</option>
+</select></div>
+<div class="campo"><label for="osm-bairro">Bairro (opcional)</label><input id="osm-bairro" placeholder="Ex.: Campina"></div>
+</div>
+<div class="linha">
+<div class="campo"><label for="osm-cidade">Cidade</label><input id="osm-cidade" value="São Leopoldo/RS"></div>
+<div class="campo"><label for="osm-qtd">Mostrar até</label><input id="osm-qtd" type="number" min="1" max="40" value="15"></div>
+</div>
+<button class="btn" type="button" id="buscar-osm">Buscar grátis no OpenStreetMap</button>
+<p class="status-busca" id="osm-status" role="status"></p>
+<div class="busca-resultados" id="osm-resultados"></div>
+<div class="linha oculto" id="osm-acoes" style="margin-top:14px">
+<button class="btn" type="button" id="importar-osm">Importar selecionadas</button>
+<button class="btn suave" type="button" id="ver-empresas-osm">Ver minhas empresas</button>
+</div>
+<p class="fonte-busca">Fonte: © contribuidores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL), busca Nominatim + Overpass. Confere cada empresa antes de abordar: dado de mapa pode estar desatualizado.</p>
+</article>
+
+<article class="cartao"><h2>Google Places (opcional)</h2>
+<p class="meta">Só se tu quiseres: usa a <strong>tua própria chave</strong> do Google, guardada só neste navegador. Sem chave, a busca gratuita continua funcionando igual. Nada de raspar o Google Maps.</p>
+<div class="aviso"><strong>Custo e cota:</strong> a busca no Google Places pode cobrar por consulta depois da cota gratuita da tua conta, e telefone/site costumam cair numa faixa mais cara. Começa com poucas buscas e confere o uso no Google Cloud.</div>
+<div class="campo"><label for="google-chave">Tua chave do Google Places</label><input id="google-chave" type="password" autocomplete="off" placeholder="Cola aqui a tua chave"><small>Fica só neste aparelho, fora do backup. Não compartilha a chave com ninguém.</small></div>
+<div class="linha">
+<button class="btn suave" type="button" id="salvar-google-chave">Salvar chave neste aparelho</button>
+<button class="btn perigo" type="button" id="remover-google-chave">Remover chave</button>
+</div>
+<p class="meta" id="google-chave-status" role="status"></p>
+<div class="campo"><label for="google-consulta">O que buscar no Google</label><input id="google-consulta" value="mercados em São Leopoldo RS"><small>Ex.: padarias na Campina, São Leopoldo RS.</small></div>
+<button class="btn" type="button" id="buscar-google">Buscar no Google Places</button>
+<p class="status-busca" id="google-status" role="status"></p>
+<div class="busca-resultados" id="google-resultados"></div>
+<div class="linha oculto" id="google-acoes" style="margin-top:14px">
+<button class="btn" type="button" id="importar-google">Importar selecionadas</button>
+<button class="btn suave" type="button" id="ver-empresas-google">Ver minhas empresas</button>
+</div>
+<details class="ajuda"><summary>Como criar tua chave (passo a passo simples)</summary>
+<ol>
+<li>Entra no Google Cloud Console com tua conta Google e cria um projeto.</li>
+<li>Ativa a <strong>Places API (New)</strong> nesse projeto e configura o faturamento, se o Google pedir.</li>
+<li>Em “Credenciais”, cria uma <strong>chave de API</strong>.</li>
+<li>Restringe a chave: só Places API e, se der, só o endereço deste site.</li>
+<li>Cola a chave no campo acima e salva. Para apagar, usa “Remover chave”.</li>
+</ol>
+<p class="meta">Se der erro 403, quase sempre é API não ativada, faturamento desligado ou restrição da chave.</p>
+</details>
+<p class="fonte-busca">Resultados do Google exibem a atribuição “Dados: Google”. Telefone exibido é telefone público da ficha, não confirmação de WhatsApp.</p>
+</article>
+</div>
+
 <div class="grade2">
 <article class="cartao"><h2>1. Pedir empresas para a IA</h2>
 <p class="meta">Preenche cidade e nicho. O painel monta um pedido pronto para colares na IA que tu usas. Depois cola a resposta aqui.</p>
@@ -300,7 +377,13 @@ dialog::backdrop{background:rgba(3,20,24,.62);backdrop-filter:blur(3px)}
 <div class="campo"><label for="busca-qtd">Quantidade</label><input id="busca-qtd" type="number" min="1" max="50" value="10"><small>Uma lista curta é mais fácil de conferir e abordar bem.</small></div>
 <button class="btn" id="gerar-pedido">Gerar pedido para a IA</button>
 <div class="campo"><label for="pedido-ia">Pedido pronto</label><textarea id="pedido-ia" readonly placeholder="O pedido aparece aqui."></textarea></div>
-<button class="btn suave" data-copiar="pedido-ia">Copiar pedido</button>
+<div class="linha">
+<button class="btn suave" type="button" data-copiar="pedido-ia">Copiar pedido</button>
+<a class="btn suave" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a>
+<a class="btn suave" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a>
+<a class="btn suave" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir Gemini</a>
+</div>
+<p class="meta">Fluxo: gera o pedido, copia, abre a IA, cola lá e responde cidade/nicho se ela perguntar. Para o próximo lote, pede “continuar” na mesma conversa e cola a nova resposta aqui — duplicadas são ignoradas.</p>
 </article>
 
 <article class="cartao"><h2>2. Colar a resposta</h2>
@@ -459,17 +542,28 @@ function normalizarEstado(bruto){
  if(estado.perfil.exemplo===undefined)estado.perfil.exemplo=false;
  return estado;
 }
+function lerLocal(chave){try{return localStorage.getItem(chave)}catch(e){return null}}
+function gravarLocal(chave,valor){try{localStorage.setItem(chave,valor);return true}catch(e){return false}}
+function apagarLocal(chave){try{localStorage.removeItem(chave)}catch(e){}}
 let estado;
-try{estado=normalizarEstado(JSON.parse(localStorage.getItem(CHAVE)))}catch(e){estado=padrao()}
-function salvar(){localStorage.setItem(CHAVE,JSON.stringify(estado))}
+try{estado=normalizarEstado(JSON.parse(lerLocal(CHAVE)))}catch(e){estado=padrao()}
+function salvar(){gravarLocal(CHAVE,JSON.stringify(estado))}
 salvar();
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("mostra");setTimeout(()=>t.classList.remove("mostra"),2800)}
-function chaveEmpresa(e){return norm(e.instagram||e.telefone||(e.nome+" "+e.cidade))}
+function chaveEmpresa(e){
+ if(e.osmId)return "osm:"+e.osmId;
+ if(e.googleId)return "google:"+e.googleId;
+ const ig=norm(e.instagram).replace(/^@/,"");
+ if(ig&&!ig.includes("exemplo"))return "ig:"+ig;
+ const tel=String(e.telefone||"").replace(/\D/g,"");
+ if(tel.length>=8)return "tel:"+tel;
+ return "nome:"+norm(e.nome+" "+(e.bairro||"")+" "+e.cidade);
+}
 function importarEmpresas(lista){
  let novas=0,duplicadas=0;const chaves=new Set(estado.empresas.map(chaveEmpresa));
  for(const item of lista){
   if(!item||!String(item.nome||"").trim())continue;
-  const e={id:uid(),nome:String(item.nome).trim(),nicho:item.nicho||"",cidade:item.cidade||estado.perfil.cidade,bairro:item.bairro||"",instagram:item.instagram||"",site:item.site||"",telefone:item.telefone||item.whatsapp||"",sinal:item.sinal||item.oportunidade||"",oferta:item.oferta||"",status:STATUS.includes(item.status)?item.status:"novo",proximo:item.proximo||"",proposto:Number(item.proposto||0),fechado:Number(item.fechado||0),notas:item.notas||"",mensagem:item.mensagem||"",prompt:item.prompt||"",exemplo:!!item.exemplo,criado:hojeISO(),ultimoContato:item.ultimoContato||""};
+  const e={id:uid(),nome:String(item.nome).trim(),nicho:item.nicho||"",cidade:item.cidade||estado.perfil.cidade,bairro:item.bairro||"",endereco:item.endereco||"",instagram:item.instagram||"",site:item.site||"",telefone:item.telefone||item.whatsapp||"",sinal:item.sinal||item.oportunidade||"",oferta:item.oferta||"",fonte:item.fonte||"",fonteUrl:item.fonteUrl||"",osmId:item.osmId||"",googleId:item.googleId||"",status:STATUS.includes(item.status)?item.status:"novo",proximo:item.proximo||"",proposto:Number(item.proposto||0),fechado:Number(item.fechado||0),notas:item.notas||"",mensagem:item.mensagem||"",prompt:item.prompt||"",exemplo:!!item.exemplo,criado:hojeISO(),ultimoContato:item.ultimoContato||""};
   const k=chaveEmpresa(e);
   if(chaves.has(k)){duplicadas++;continue}
   chaves.add(k);estado.empresas.unshift(e);novas++;
@@ -520,21 +614,52 @@ function restaurarExemplosEstado(alvo){
 
 function mostrarTela(nome){
  document.querySelectorAll(".tela").forEach(t=>t.classList.toggle("ativa",t.id==="tela-"+nome));
- document.querySelectorAll(".aba").forEach(a=>{const ativa=a.dataset.tela===nome;a.classList.toggle("ativa",ativa);a.setAttribute("aria-selected",ativa?"true":"false");if(ativa)a.scrollIntoView({block:"nearest",inline:"center"})});
- window.scrollTo({top:0,behavior:"smooth"});
+ const barra=document.querySelector(".abas");
+ document.querySelectorAll(".aba").forEach(a=>{
+  const ativa=a.dataset.tela===nome;
+  a.classList.toggle("ativa",ativa);
+  a.setAttribute("aria-selected",ativa?"true":"false");
+  if(ativa&&barra)barra.scrollTo({left:Math.max(0,a.offsetLeft-(barra.clientWidth-a.offsetWidth)/2),behavior:"smooth"});
+ });
+ // Leva a pessoa até o painel: trocar a tela lá embaixo e ficar no topo
+ // fazia o botão parecer quebrado no celular.
+ const tela=document.getElementById("tela-"+nome);
+ if(tela){
+  const destino=Math.max(0,tela.getBoundingClientRect().top+window.scrollY-78);
+  window.scrollTo({top:destino,behavior:"smooth"});
+ }
 }
-document.querySelectorAll(".aba").forEach(a=>a.onclick=()=>mostrarTela(a.dataset.tela));
-document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>mostrarTela(b.dataset.ir));
-const temaSalvo=localStorage.getItem("captacaoTema");
-if(temaSalvo)document.documentElement.dataset.theme=temaSalvo;
-else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
-document.getElementById("tema").onclick=()=>{
- const novo=document.documentElement.dataset.theme==="dark"?"light":"dark";
- document.documentElement.dataset.theme=novo;localStorage.setItem("captacaoTema",novo);
-};
+document.querySelectorAll(".aba").forEach(a=>a.addEventListener("click",()=>mostrarTela(a.dataset.tela)));
+document.querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>mostrarTela(b.dataset.ir)));
+function aplicarTema(tema,avisar){
+ document.documentElement.dataset.theme=tema;
+ gravarLocal("captacaoTema",tema);
+ const botao=document.getElementById("tema");
+ if(botao){
+  botao.textContent=tema==="dark"?"☀️ Tema claro":"🌙 Tema escuro";
+  botao.setAttribute("aria-pressed",tema==="dark"?"true":"false");
+  botao.setAttribute("aria-label",tema==="dark"?"Mudar para tema claro":"Mudar para tema escuro");
+ }
+ if(avisar)toast(tema==="dark"?"Tema escuro ligado":"Tema claro ligado");
+}
+const temaSalvo=lerLocal("captacaoTema");
+aplicarTema(temaSalvo||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),false);
+document.getElementById("tema").addEventListener("click",()=>{
+ aplicarTema(document.documentElement.dataset.theme==="dark"?"light":"dark",true);
+});
 async function copiarTexto(texto,msg){
- try{await navigator.clipboard.writeText(texto);toast(msg||"Copiado")}
- catch(e){toast("Não consegui copiar. Seleciona o texto e copia manualmente.")}
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(texto);toast(msg||"Copiado");return}
+  throw new Error("clipboard indisponível");
+ }catch(e){
+  try{
+   const area=document.createElement("textarea");
+   area.value=texto;area.style.position="fixed";area.style.opacity="0";
+   document.body.appendChild(area);area.focus();area.select();
+   const ok=document.execCommand("copy");area.remove();
+   toast(ok?(msg||"Copiado"):"Não consegui copiar. Seleciona o texto e copia manualmente.");
+  }catch(e2){toast("Não consegui copiar. Seleciona o texto e copia manualmente.")}
+ }
 }
 document.querySelectorAll("[data-copiar]").forEach(b=>b.onclick=()=>copiarTexto(document.getElementById(b.dataset.copiar).value));
 
@@ -673,10 +798,18 @@ function abrirEmpresa(id){
  const e=estado.empresas.find(x=>x.id===id);if(!e)return;
  if(!e.mensagem)e.mensagem=mensagemPadrao(e);
  if(!e.prompt)e.prompt=promptPrevia(e);
+ if(!e.promptVideo)e.promptVideo=promptVideoEmpresa(e);
  const d=document.getElementById("detalhe");
  document.getElementById("detalhe-conteudo").innerHTML=`
  <div class="modal-cabeca"><div><span class="selo ${e.status}">${ROTULO[e.status]}</span>${e.exemplo?' <span class="selo exemplo">Exemplo fictício — não contatar</span>':""}<h2>${esc(e.nome)}</h2><p class="meta">${esc(e.nicho)} · ${esc(e.bairro?e.bairro+" · ":"")}${esc(e.cidade)}</p></div><button class="btn suave pequeno" onclick="document.getElementById('detalhe').close()">Fechar</button></div>
  ${e.exemplo?'<div class="aviso"><strong>Empresa fictícia de demonstração.</strong> Mensagem, prévia, valores e retorno já vêm preenchidos para testares. Não uses o contato de exemplo para abordar ninguém.</div>':""}
+ <div class="acoes-rapidas" role="group" aria-label="Ações rápidas">
+ <button class="btn pequeno" type="button" onclick="acaoRapidaEmpresa('${e.id}','contatado')">Marcar contatado</button>
+ <button class="btn suave pequeno" type="button" onclick="acaoRapidaEmpresa('${e.id}','respondeu')">Respondeu</button>
+ <button class="btn suave pequeno" type="button" onclick="acaoRapidaEmpresa('${e.id}','interessado')">Interessado</button>
+ <button class="btn suave pequeno" type="button" onclick="acaoRapidaEmpresa('${e.id}','fechou')">Fechou</button>
+ <button class="btn suave pequeno" type="button" onclick="acaoRapidaEmpresa('${e.id}','adiar')">Adiar retorno +3 dias</button>
+ </div>
  <div class="linha">
  <div class="campo"><label for="det-status">Status</label><select id="det-status">${STATUS.map(s=>`<option value="${s}" ${s===e.status?"selected":""}>${ROTULO[s]}</option>`).join("")}</select></div>
  <div class="campo"><label for="det-proximo">Próximo follow-up</label><input id="det-proximo" type="date" value="${esc(e.proximo||"")}"></div>
@@ -691,10 +824,19 @@ function abrirEmpresa(id){
  <div class="campo"><label for="det-proposto">Valor proposto (R$)</label><input id="det-proposto" type="number" min="0" value="${Number(e.proposto||0)}"></div>
  <div class="campo"><label for="det-fechado">Valor fechado (R$)</label><input id="det-fechado" type="number" min="0" value="${Number(e.fechado||0)}"></div>
  </div>
- <div class="campo"><label for="det-mensagem">Mensagem de abordagem pronta</label><textarea id="det-mensagem">${esc(e.mensagem)}</textarea><small>Personaliza antes de enviar. Nada é enviado automaticamente.</small></div>
+ <div class="acoes-rapidas" role="group" aria-label="Tipo de mensagem">
+ <button class="btn suave pequeno" type="button" onclick="usarMensagemVariante('${e.id}','primeira')">1ª abordagem</button>
+ <button class="btn suave pequeno" type="button" onclick="usarMensagemVariante('${e.id}','followup')">Follow-up</button>
+ <button class="btn suave pequeno" type="button" onclick="usarMensagemVariante('${e.id}','preco')">Responder preço</button>
+ <button class="btn suave pequeno" type="button" onclick="usarMensagemVariante('${e.id}','fechamento')">Fechamento</button>
+ </div>
+ <div class="campo"><label for="det-mensagem">Mensagem de venda pronta</label><textarea id="det-mensagem">${esc(e.mensagem)}</textarea><small>Personaliza antes de enviar. Nada é enviado automaticamente.</small></div>
  <div class="linha"><button class="btn suave" onclick="copiarTexto(document.getElementById('det-mensagem').value,'Mensagem copiada')">Copiar mensagem</button><button class="btn suave" onclick="regenerarMensagem('${e.id}')">Gerar de novo</button></div>
  <div class="campo"><label for="det-prompt">Pedido da prévia para a IA</label><textarea id="det-prompt">${esc(e.prompt)}</textarea></div>
- <button class="btn suave" onclick="copiarTexto(document.getElementById('det-prompt').value,'Pedido da prévia copiado')">Copiar pedido da prévia</button>
+ <button class="btn suave" type="button" onclick="copiarTexto(document.getElementById('det-prompt').value,'Pedido da prévia copiado')">Copiar pedido da prévia</button>
+ <div class="campo"><label for="det-prompt-video">Prompt master do vídeo curto</label><textarea id="det-prompt-video">${esc(e.promptVideo)}</textarea><small>Gancho, roteiro, cenas, legenda e chamada para WhatsApp, prontos para colar na IA de vídeo.</small></div>
+ <div class="linha"><button class="btn suave" type="button" onclick="copiarTexto(document.getElementById('det-prompt-video').value,'Prompt do vídeo copiado')">Copiar prompt do vídeo</button><button class="btn suave" type="button" onclick="regenerarMensagem('${e.id}')">Gerar prévia e vídeo de novo</button></div>
+ ${e.fonte?`<p class="meta">Fonte: ${esc(e.fonte)}${e.endereco?" · "+esc(e.endereco):""}${e.fonteUrl?` · <a href="${esc(e.fonteUrl)}" target="_blank" rel="noopener">ver na fonte</a>`:""}. Telefone da fonte não confirma WhatsApp.</p>`:""}
  <div class="campo"><label for="det-notas">Notas da conversa</label><textarea id="det-notas">${esc(e.notas||"")}</textarea></div>
  <div class="linha"><button class="btn" onclick="salvarEmpresa('${e.id}')">Salvar empresa</button><button class="btn perigo" onclick="apagarEmpresa('${e.id}')">Apagar</button></div>`;
  d.showModal();
@@ -705,6 +847,7 @@ function regenerarMensagem(id){
  e.oferta=document.getElementById("det-oferta").value.trim();
  document.getElementById("det-mensagem").value=mensagemPadrao(e);
  document.getElementById("det-prompt").value=promptPrevia(e);
+ const pv=document.getElementById("det-prompt-video");if(pv)pv.value=promptVideoEmpresa(e);
  toast("Mensagem e prévia geradas de novo");
 }
 function salvarEmpresa(id){
@@ -720,6 +863,7 @@ function salvarEmpresa(id){
  e.fechado=Number(document.getElementById("det-fechado").value||0);
  e.mensagem=document.getElementById("det-mensagem").value;
  e.prompt=document.getElementById("det-prompt").value;
+ const pv=document.getElementById("det-prompt-video");if(pv)e.promptVideo=pv.value;
  e.notas=document.getElementById("det-notas").value;
  if(antes==="novo"&&e.status!=="novo")e.ultimoContato=hojeISO();
  salvar();document.getElementById("detalhe").close();renderTudo();toast("Empresa salva");
@@ -768,8 +912,8 @@ document.getElementById("salvar-perfil").onclick=()=>{
 };
 document.getElementById("baixar-backup").onclick=()=>baixarBackup("captacao-local-backup");
 document.getElementById("baixar-csv").onclick=()=>{
- const cab=["nome","nicho","cidade","bairro","instagram","telefone","sinal","oferta","status","exemplo","proximo_followup","valor_proposto","valor_fechado","notas"];
- const linhas=estado.empresas.map(e=>[e.nome,e.nicho,e.cidade,e.bairro,e.instagram||e.site,e.telefone,e.sinal,e.oferta,ROTULO[e.status],e.exemplo?"sim":"não",e.proximo,e.proposto,e.fechado,e.notas].map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";"));
+ const cab=["nome","nicho","cidade","bairro","endereco","instagram","telefone","sinal","oferta","fonte","status","exemplo","proximo_followup","valor_proposto","valor_fechado","notas"];
+ const linhas=estado.empresas.map(e=>[e.nome,e.nicho,e.cidade,e.bairro,e.endereco||"",e.instagram||e.site,e.telefone,e.sinal,e.oferta,e.fonte||"",ROTULO[e.status],e.exemplo?"sim":"não",e.proximo,e.proposto,e.fechado,e.notas].map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";"));
  baixar("captacao-local-empresas.csv","\ufeff"+cab.join(";")+"\n"+linhas.join("\n"),"text/csv;charset=utf-8");
 };
 document.getElementById("restaurar-backup").onclick=async()=>{
@@ -785,9 +929,291 @@ document.getElementById("restaurar-backup").onclick=async()=>{
 };
 document.getElementById("apagar-exemplos").onclick=limparExemplosComSeguranca;
 document.getElementById("restaurar-exemplos").onclick=restaurarExemplosComSeguranca;
-function renderTudo(){renderBannerExemplos();renderHoje();renderEmpresas();renderResultados()}
+
+/* ---------- Busca gratuita (OpenStreetMap) + Google Places opcional ---------- */
+const OSM_FILTROS={
+ "mercados":'["shop"~"^(supermarket|convenience|grocery)$"]',
+ "padarias":'["shop"="bakery"]',
+ "farmácias":'["amenity"="pharmacy"]',
+ "lojas":'["shop"~"^(clothes|department_store|variety_store|gift|shoes|furniture|electronics|hardware|houseware)$"]',
+ "salões de beleza":'["shop"~"^(hairdresser|beauty)$"]',
+ "barbearias":'["shop"="hairdresser"]',
+ "restaurantes":'["amenity"~"^(restaurant|fast_food|cafe)$"]',
+ "oficinas":'["shop"="car_repair"]',
+ "pet shops":'["shop"="pet"]',
+ "clínicas":'["amenity"~"^(clinic|dentist|doctors)$"]',
+ "academias":'["leisure"="fitness_centre"]',
+ "floriculturas":'["shop"="florist"]',
+ "imobiliárias":'["office"="estate_agent"]'
+};
+let resultadosOSM=[],resultadosGoogle=[];
+function statusBusca(id,texto,erro){
+ const el=document.getElementById(id);
+ el.textContent=texto||"";
+ el.classList.toggle("erro",!!erro);
+}
+function sinalDaBusca(item,fonte){
+ const faltas=[];
+ if(!item.site)faltas.push("sem site registrado na fonte");
+ if(!item.instagram)faltas.push("sem Instagram registrado na fonte");
+ if(!item.telefone)faltas.push("sem telefone na fonte");
+ return `Encontrada via ${fonte}${faltas.length?"; "+faltas.join(", "):""}. Conferir se continua aberta e se o contato é público antes de abordar.`;
+}
+function renderResultadosBusca(destinoId,acoesId,lista,fonte){
+ const destino=document.getElementById(destinoId);
+ document.getElementById(acoesId).classList.toggle("oculto",!lista.length);
+ if(!lista.length){destino.innerHTML="";return}
+ destino.innerHTML=lista.map((e,i)=>`
+ <label class="busca-item">
+  <input type="checkbox" data-busca-idx="${i}" checked aria-label="Selecionar ${esc(e.nome)}">
+  <span>
+   <h3>${esc(e.nome)}</h3>
+   <span class="meta">${esc(e.nicho)}${e.bairro?" · "+esc(e.bairro):""} · ${esc(e.cidade)}<br>
+   ${e.endereco?esc(e.endereco)+"<br>":"Endereço: não informado na fonte<br>"}
+   Telefone público: ${e.telefone?esc(e.telefone):"não informado"} · Site: ${e.site?esc(e.site):"não informado"} · Instagram: ${e.instagram?esc(e.instagram):"não informado"}<br>
+   Fonte: ${esc(fonte)}${e.fonteUrl?` · <a href="${esc(e.fonteUrl)}" target="_blank" rel="noopener">ver na fonte</a>`:""}</span>
+  </span>
+ </label>`).join("");
+}
+function importarSelecionadas(destinoId,lista,statusId){
+ const marcados=[...document.querySelectorAll("#"+destinoId+" input[data-busca-idx]:checked")]
+  .map(c=>lista[Number(c.dataset.buscaIdx)]).filter(Boolean);
+ if(!marcados.length){statusBusca(statusId,"Marca pelo menos uma empresa para importar.",true);return}
+ const r=importarEmpresas(marcados);
+ renderTudo();
+ statusBusca(statusId,`Importadas ${r.novas} empresa(s) para Minhas empresas. Duplicadas ignoradas: ${r.duplicadas}.`);
+ toast(r.novas?`${r.novas} empresa(s) importada(s)`:"Nada novo: já estava na lista");
+}
+async function buscarOSM(){
+ const nicho=document.getElementById("osm-nicho").value;
+ const bairro=document.getElementById("osm-bairro").value.trim();
+ const cidade=document.getElementById("osm-cidade").value.trim()||"São Leopoldo/RS";
+ const qtd=Math.min(40,Math.max(1,Number(document.getElementById("osm-qtd").value)||15));
+ const botao=document.getElementById("buscar-osm");
+ botao.disabled=true;botao.textContent="Buscando no mapa...";
+ statusBusca("osm-status","Procurando o lugar e as empresas no OpenStreetMap...");
+ resultadosOSM=[];renderResultadosBusca("osm-resultados","osm-acoes",[],"OpenStreetMap");
+ try{
+  const consultaLugar=bairro?`${bairro}, ${cidade}, Brasil`:`${cidade}, Brasil`;
+  const geoResp=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="+encodeURIComponent(consultaLugar),
+   {headers:{"Accept":"application/json"}});
+  if(!geoResp.ok)throw new Error("geocodificação respondeu "+geoResp.status);
+  const lugares=await geoResp.json();
+  if(!lugares.length){
+   statusBusca("osm-status","Não encontrei esse lugar no mapa. Confere bairro e cidade e tenta de novo.",true);
+   return;
+  }
+  const lugar=lugares[0];
+  let area;
+  if(bairro){
+   area=`(around:3000,${lugar.lat},${lugar.lon})`;
+  }else if(Array.isArray(lugar.boundingbox)){
+   const [sul,norte,oeste,leste]=lugar.boundingbox;
+   area=`(${sul},${oeste},${norte},${leste})`;
+  }else{
+   area=`(around:8000,${lugar.lat},${lugar.lon})`;
+  }
+  const filtro=OSM_FILTROS[nicho]||'["shop"]';
+  const consulta=`[out:json][timeout:25];(nwr${filtro}["name"]${area};);out center tags ${qtd*2};`;
+  // Instâncias públicas do Overpass: se uma estiver lenta/limitada, tenta a próxima.
+  const servidores=["https://overpass.openstreetmap.fr/api/interpreter","https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
+  let dados=null,ultimoErro="";
+  for(const servidor of servidores){
+   try{
+    const controle=new AbortController();
+    const relogio=setTimeout(()=>controle.abort(),35000);
+    const resp=await fetch(servidor,{
+     method:"POST",signal:controle.signal,
+     headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+     body:"data="+encodeURIComponent(consulta)
+    });
+    clearTimeout(relogio);
+    if(resp.status===429){ultimoErro="limite de consultas do serviço gratuito";continue}
+    if(!resp.ok){ultimoErro="serviço do mapa respondeu "+resp.status;continue}
+    dados=await resp.json();
+    break;
+   }catch(e){ultimoErro=e.name==="AbortError"?"serviço do mapa demorou demais":e.message}
+  }
+  if(!dados)throw new Error(ultimoErro||"serviço do mapa indisponível");
+  const vistos=new Set();
+  resultadosOSM=(dados.elements||[]).filter(el=>el.tags&&el.tags.name).map(el=>{
+   const t=el.tags;
+   const rua=[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(", ");
+   const item={
+    nome:t.name,nicho,cidade:t["addr:city"]||cidade.replace(/\/RS$/,""),
+    bairro:t["addr:suburb"]||t["addr:neighbourhood"]||bairro||"",
+    endereco:rua||"",
+    telefone:t.phone||t["contact:phone"]||"",
+    site:t.website||t["contact:website"]||"",
+    instagram:t["contact:instagram"]||"",
+    fonte:"OpenStreetMap",osmId:el.type+"/"+el.id,
+    fonteUrl:"https://www.openstreetmap.org/"+el.type+"/"+el.id
+   };
+   item.sinal=sinalDaBusca(item,"OpenStreetMap");
+   return item;
+  }).filter(e=>{
+   const k=chaveEmpresa(e);
+   if(vistos.has(k))return false;
+   vistos.add(k);return true;
+  }).slice(0,qtd);
+  renderResultadosBusca("osm-resultados","osm-acoes",resultadosOSM,"OpenStreetMap");
+  if(!resultadosOSM.length){
+   statusBusca("osm-status",`Nenhuma empresa de ${nicho} encontrada no OpenStreetMap em ${bairro?bairro+", ":""}${cidade}. O mapa pode não ter esse nicho cadastrado aí: tenta outro bairro, outra cidade ou usa pedir para a IA/manual.`,true);
+  }else{
+   statusBusca("osm-status",`${resultadosOSM.length} empresa(s) encontrada(s) perto de ${lugar.display_name.split(",").slice(0,3).join(",")}. Desmarca quem não fizer sentido e importa.`);
+  }
+ }catch(e){
+  statusBusca("osm-status","A busca gratuita falhou agora: "+e.message+". Tenta de novo em instantes; pedir para a IA e adicionar manual continuam funcionando.",true);
+ }finally{
+  botao.disabled=false;botao.textContent="Buscar grátis no OpenStreetMap";
+ }
+}
+document.getElementById("buscar-osm").addEventListener("click",buscarOSM);
+document.getElementById("importar-osm").addEventListener("click",()=>importarSelecionadas("osm-resultados",resultadosOSM,"osm-status"));
+document.getElementById("ver-empresas-osm").addEventListener("click",()=>mostrarTela("empresas"));
+
+const CHAVE_GOOGLE="captacaoGoogleKeyV1";
+function atualizarStatusChaveGoogle(){
+ const tem=!!lerLocal(CHAVE_GOOGLE);
+ document.getElementById("google-chave-status").textContent=tem
+  ?"Chave salva neste aparelho. Ela não entra no backup nem sai daqui, a não ser na consulta ao Google."
+  :"Nenhuma chave salva. A busca gratuita do mapa funciona sem ela.";
+ document.getElementById("remover-google-chave").disabled=!tem;
+}
+document.getElementById("salvar-google-chave").addEventListener("click",()=>{
+ const chave=document.getElementById("google-chave").value.trim();
+ if(!chave){toast("Cola tua chave primeiro");return}
+ gravarLocal(CHAVE_GOOGLE,chave);
+ document.getElementById("google-chave").value="";
+ atualizarStatusChaveGoogle();
+ toast("Chave salva só neste aparelho");
+});
+document.getElementById("remover-google-chave").addEventListener("click",()=>{
+ apagarLocal(CHAVE_GOOGLE);
+ document.getElementById("google-chave").value="";
+ atualizarStatusChaveGoogle();
+ toast("Chave removida deste aparelho");
+});
+async function buscarGoogle(){
+ const chave=lerLocal(CHAVE_GOOGLE)||document.getElementById("google-chave").value.trim();
+ const consulta=document.getElementById("google-consulta").value.trim();
+ if(!chave){
+  statusBusca("google-status","Sem chave não dá para buscar no Google. Cola tua chave acima e salva, ou usa a busca gratuita do mapa.",true);
+  return;
+ }
+ if(!consulta){statusBusca("google-status","Escreve o que buscar, ex.: mercados em São Leopoldo RS.",true);return}
+ const botao=document.getElementById("buscar-google");
+ botao.disabled=true;botao.textContent="Buscando no Google...";
+ statusBusca("google-status","Consultando o Google Places com a tua chave...");
+ resultadosGoogle=[];renderResultadosBusca("google-resultados","google-acoes",[],"Google Places");
+ try{
+  const resp=await fetch("https://places.googleapis.com/v1/places:searchText",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "X-Goog-Api-Key":chave,
+    "X-Goog-FieldMask":"places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.websiteUri,places.businessStatus,places.googleMapsUri,places.types"
+   },
+   body:JSON.stringify({textQuery:consulta,languageCode:"pt-BR",regionCode:"BR",maxResultCount:15})
+  });
+  const dados=await resp.json().catch(()=>({}));
+  if(!resp.ok){
+   const detalhe=dados&&dados.error&&dados.error.message?dados.error.message:("resposta "+resp.status);
+   throw new Error(detalhe+" — confere se a Places API (New) está ativada, o faturamento ligado e a restrição da chave");
+  }
+  resultadosGoogle=(dados.places||[]).map(pl=>{
+   const item={
+    nome:(pl.displayName&&pl.displayName.text)||"Empresa sem nome",
+    nicho:consulta.split(/\s+em\s+/i)[0]||"negócio local",
+    cidade:"São Leopoldo/RS",bairro:"",
+    endereco:pl.formattedAddress||"",
+    telefone:pl.nationalPhoneNumber||"",
+    site:pl.websiteUri||"",instagram:"",
+    fonte:"Google Places",googleId:pl.id||"",fonteUrl:pl.googleMapsUri||""
+   };
+   item.sinal=sinalDaBusca(item,"Google Places")+(pl.businessStatus&&pl.businessStatus!=="OPERATIONAL"?` Situação no Google: ${pl.businessStatus}.`:"");
+   return item;
+  });
+  renderResultadosBusca("google-resultados","google-acoes",resultadosGoogle,"Google Places · Dados: Google");
+  statusBusca("google-status",resultadosGoogle.length
+   ?`${resultadosGoogle.length} empresa(s) encontrada(s). Dados: Google. Desmarca quem não fizer sentido e importa.`
+   :"O Google não devolveu empresas para essa consulta. Tenta escrever nicho + bairro + cidade.",!resultadosGoogle.length);
+ }catch(e){
+  statusBusca("google-status","A busca no Google falhou: "+e.message,true);
+ }finally{
+  botao.disabled=false;botao.textContent="Buscar no Google Places";
+ }
+}
+document.getElementById("buscar-google").addEventListener("click",buscarGoogle);
+document.getElementById("importar-google").addEventListener("click",()=>importarSelecionadas("google-resultados",resultadosGoogle,"google-status"));
+document.getElementById("ver-empresas-google").addEventListener("click",()=>mostrarTela("empresas"));
+atualizarStatusChaveGoogle();
+
+/* ---------- Jornada guiada, mensagens e prompt master de vídeo ---------- */
+function promptVideoEmpresa(e,p){
+ const perfil=p||estado.perfil;
+ const nome=e.nome.replace(/\s*\(Exemplo\)\s*/i,"");
+ return `Crie o roteiro e o pedido de geração de um vídeo curto vertical (9:16, 30 a 45 segundos) para divulgar "${nome}" (${e.nicho||"negócio local"}${e.bairro?", "+e.bairro:""}, ${e.cidade||perfil.cidade}).
+Sinal de oportunidade: ${e.sinal||"melhorar a divulgação"}.
+Estrutura obrigatória:
+1) Gancho nos 3 primeiros segundos, com texto grande na tela.
+2) Problema do cliente em linguagem simples.
+3) Apresentação do negócio com 3 benefícios concretos, sem inventar preço, promoção ou dado que eu não passei.
+4) Prova/confiança: atendimento local e pedido fácil pelo WhatsApp.
+5) Chamada final clara: chamar no WhatsApp / visitar a loja.
+Entregue: roteiro falado, texto de cada cena, descrição visual cena a cena, legenda pronta para Instagram/TikTok e 5 hashtags locais.
+Tom: próximo, profissional e sem promessa milagrosa. Quem oferece o serviço é ${nomeLimpo(perfil.nome)} (${perfil.servicos}).`;
+}
+function mensagemVariante(e,tipo,p){
+ const perfil=p||estado.perfil;
+ const nome=e.nome.replace(/\s*\(Exemplo\)\s*/i,"");
+ if(tipo==="followup")return `Olá, tudo bem? Sou ${nomeLimpo(perfil.nome)}, que falei da prévia para a ${nome}. Sem pressão: queres que eu te mostre rapidinho como ficaria ${e.oferta||"a página de divulgação"} de vocês? Se não for o momento, me diz que eu não insisto.`;
+ if(tipo==="preco")return `Claro, te passo sem enrolação: ${e.oferta||"site/catálogo simples"} fica a partir de ${dinheiro(e.proposto||perfil.precoSite)}, com visual profissional e pedido pelo WhatsApp. Vídeo curto de divulgação sai por ${dinheiro(perfil.precoVideo)} e encarte digital por ${dinheiro(perfil.precoEncarte)}. Se quiseres, monto uma prévia primeiro e tu decides depois de ver.`;
+ if(tipo==="fechamento")return `Fechado então, obrigado pela confiança! Para começar a ${nome}, preciso só de: logo ou nome certinho, produtos/serviços principais, fotos que tiveres e o WhatsApp que vai receber os pedidos. Te mostro a primeira versão, ajustamos juntos e só depois vai ao ar.`;
+ return mensagemPadrao(e,perfil);
+}
+function renderJornada(){
+ const caixa=document.getElementById("jornada");
+ if(!caixa)return;
+ const s=estatisticas();
+ const perfilReal=estado.perfil&&!estado.perfil.exemplo&&String(estado.perfil.nome||"").trim();
+ const passos=[
+  {titulo:"1. Teus dados",texto:perfilReal?"Nome, contato e preços prontos.":"Preenche nome, WhatsApp e preços reais.",feito:!!perfilReal,tela:"dados"},
+  {titulo:"2. Encontrar empresas",texto:s.reais?`${s.reais} empresa(s) real(is) na lista.`:"Busca grátis no mapa, Google opcional ou pedido para a IA.",feito:s.reais>0,tela:"captar"},
+  {titulo:"3. Abordar hoje",texto:s.contatadas?`${s.contatadas} já contatada(s). Mantém a fila andando.`:"Abre uma empresa, copia a mensagem e aborda manualmente.",feito:s.contatadas>0,tela:"empresas"},
+  {titulo:"4. Fechar e medir",texto:s.fechamentos?`${s.fechamentos} fechamento(s), ${dinheiro(s.receita)} registrados.`:"Registra retorno, proposta e fechamento para ver o funil.",feito:s.fechamentos>0,tela:"resultados"}
+ ];
+ const atual=passos.findIndex(p=>!p.feito);
+ caixa.innerHTML=`<div class="secao-cabeca" style="margin-bottom:4px"><div><p class="secao-tag">Jornada guiada</p><h2>Do primeiro contato ao fechamento</h2><p>Toca num passo para ir direto à tela certa. Exemplos fictícios servem para treinar; empresa real entra pela busca ou manual.</p></div></div>
+ <div class="jornada-passos">${passos.map((p,i)=>`
+  <button type="button" class="jornada-passo ${p.feito?"feito":i===atual?"atual":""}" data-jornada="${p.tela}">
+   <span class="selo ${p.feito?"fechou":i===atual?"interessado":""}">${p.feito?"Feito":i===atual?"Agora":"Depois"}</span>
+   <strong>${p.titulo}</strong><span>${p.texto}</span>
+  </button>`).join("")}</div>`;
+ caixa.querySelectorAll("[data-jornada]").forEach(b=>b.addEventListener("click",()=>mostrarTela(b.dataset.jornada)));
+}
+function acaoRapidaEmpresa(id,acao){
+ const e=estado.empresas.find(x=>x.id===id);if(!e)return;
+ if(acao==="adiar"){e.proximo=diasISO(3);toast("Follow-up adiado para "+dataBR(e.proximo))}
+ else{
+  e.status=acao;
+  if(acao!=="novo")e.ultimoContato=hojeISO();
+  if(acao==="contatado"&&!e.proximo)e.proximo=diasISO(3);
+  toast("Status atualizado: "+ROTULO[acao]);
+ }
+ salvar();renderTudo();abrirEmpresa(id);
+}
+function usarMensagemVariante(id,tipo){
+ const e=estado.empresas.find(x=>x.id===id);if(!e)return;
+ e.sinal=document.getElementById("det-sinal").value.trim();
+ e.oferta=document.getElementById("det-oferta").value.trim();
+ document.getElementById("det-mensagem").value=mensagemVariante(e,tipo);
+ toast("Mensagem pronta para copiar");
+}
+
+function renderTudo(){renderBannerExemplos();renderJornada();renderHoje();renderEmpresas();renderResultados()}
 preencherPerfil();renderTudo();
-window.__captacaoTeste={analisarResposta,importarEmpresas,estatisticas,chaveEmpresa,criarExemplos,normalizarEstado,limparExemplosEstado,restaurarExemplosEstado,perfilExemplo,STATUS,VERSAO_EXEMPLOS};
+window.__captacaoTeste={analisarResposta,importarEmpresas,estatisticas,chaveEmpresa,criarExemplos,normalizarEstado,limparExemplosEstado,restaurarExemplosEstado,perfilExemplo,STATUS,VERSAO_EXEMPLOS,promptVideoEmpresa,mensagemVariante,OSM_FILTROS};
 </script>
 </body>
 </html>
