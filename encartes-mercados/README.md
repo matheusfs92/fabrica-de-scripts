@@ -407,3 +407,45 @@ emprego). Correção:
 - Mercados: cartões de "fontes acompanhadas" e salvos sem cópia
   também não levam para fora; abrem a página local do mercado ou
   dizem "não deu para guardar ainda".
+
+## Correção 20/12/2026 — fonte bloqueada preserva o último dado bom
+
+Problema real: na coleta de 20/12/2026 o Instagram respondeu
+**HTTP 429** para Vandeco, Super Economix, Eco e São Jorge, e o
+coletor apagou as **29 ofertas da plataforma do Vandeco** dos dados
+ao vivo (preços da API caíram de **141 para 112**). Bloqueio de fonte
+não pode apagar o site.
+
+Correção no `coletor.py`:
+
+- `ultimo-bom.json` guarda, por fonte, os produtos da última coleta
+  com sucesso + `ultima_conferencia`. É atualizado a cada coleta boa
+  e commitado pelo GitHub Actions junto com os dados.
+- Se a fonte bloquear/falhar (Instagram 429/login, link da bio não
+  entregue, plataforma sem oferta legível, API do Macromix fora,
+  páginas do Rissul fora), `preservar_produtos` recoloca o último
+  dado bom (ou os produtos do `dados.json` anterior), marcando cada
+  item com `preservado`, `fonte_bloqueada`, `ultima_conferencia` e
+  `estado_validade` (`vigente`/`vencida`/`conferir`). Aviso honesto
+  entra em `avisos` e o selo aparece no cartão de preço e na busca:
+  "⚠️ fonte bloqueada hoje — última conferência DD/MM/AAAA".
+- Oferta vencida preservada continua **referência**, nunca vigente
+  nem menor preço. Validade `dd/mm` sem ano: janeiro/fevereiro
+  vistos em dezembro são do ano seguinte; mês antigo (ex.: "até
+  02/05" visto em dezembro) é oferta velha vencida.
+- Produto preservado **não** entra no `historico.json` como coleta
+  de hoje — não finge conferência que não houve.
+- Encarte de Macromix/Rede Ávila/Nunes também é preservado do
+  `dados.json` anterior se a fonte falhar, com `vigente`
+  recalculado pela validade.
+- API (`gerar_api.py`): `precos.json` traz `preservado`,
+  `fonte_bloqueada`, `ultima_conferencia`, `estado_validade` e regra
+  de leitura explicando que preservado não é conferência de hoje.
+- Restauração de 20/12 sem novas chamadas ao Instagram: as 29
+  ofertas do Vandeco voltaram da cópia local (última conferência
+  19/12/2026; 27 vigentes, 2 vencidas/referência) e a API voltou a
+  141 preços. Economix/Eco/São Jorge não tinham produto guardado —
+  nada foi inventado para eles, só o aviso de bloqueio.
+- Teste: `python3 teste_preservacao.py` (offline, simula o 429;
+  prova preservação, marcação, vencida=referência, sem duplicar na
+  segunda rodada e sem inventar produto sem dado guardado).
