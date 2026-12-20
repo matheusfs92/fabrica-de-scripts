@@ -6,76 +6,298 @@
 <title>Captação Local — Clientes para Sites e Vídeos</title>
 <meta name="description" content="Painel para captar pequenos negócios de São Leopoldo e região e vender site, catálogo, vídeo e encarte digital, com abordagem manual e personalizada.">
 <style>
-:root{color-scheme:light;--bg:#eef4f3;--surface:#fff;--surface2:#e7f0ee;--text:#14201d;--muted:#5d6f6a;--line:#d7e3df;--brand:#0f766e;--brand2:#0b3b4f;--accent:#f59e0b;--good:#15803d;--bad:#b91c1c;--shadow:0 12px 32px rgba(11,59,79,.12);--radius:18px}
-html[data-theme="dark"]{color-scheme:dark;--bg:#0c1514;--surface:#16211f;--surface2:#1d2c29;--text:#eef7f4;--muted:#a7bab4;--line:#2a3d38;--brand:#2dd4bf;--brand2:#123c4d;--accent:#fbbf24;--good:#4ade80;--bad:#f87171;--shadow:0 12px 32px rgba(0,0,0,.35)}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-a{color:var(--brand);font-weight:700}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.topo{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;padding:26px 18px 58px}
-.topo-in{max-width:1120px;margin:auto}.voltar{color:#d9fff7;text-decoration:none;font-size:.92rem}
-.topo h1{margin:10px 0 6px;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.08;letter-spacing:-.03em;max-width:760px}
-.topo p{margin:0;max-width:720px;color:#e6fff9}.acoes-topo{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{border:0;border-radius:999px;padding:11px 17px;font-weight:800;background:var(--brand);color:#fff;min-height:44px}
-.btn.claro{background:#fff;color:#0b3b4f}.btn.suave{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
-.btn.perigo{background:transparent;color:var(--bad);border:1px solid var(--bad)}.btn.pequeno{padding:8px 12px;min-height:38px;font-size:.92rem}
-main{max-width:1120px;margin:-38px auto 92px;padding:0 16px}
-.abas{display:flex;gap:8px;overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:20}
-.aba{flex:1 0 auto;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:11px 15px;font-weight:800}
-.aba.ativa{background:var(--brand);color:#fff}.tela{display:none;padding-top:20px}.tela.ativa{display:block}
-.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grade2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cartao{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
-.cartao h2,.cartao h3{margin-top:0}.numero{font-size:2.15rem;font-weight:900;letter-spacing:-.04em;line-height:1}
-.rotulo{color:var(--muted);font-weight:700}.aviso{border-left:5px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));padding:14px 16px;border-radius:12px;margin:16px 0}
-.campo{display:grid;gap:6px;margin:12px 0}.campo label{font-weight:800}.campo small{color:var(--muted)}
-input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:11px 12px}
-textarea{min-height:110px;resize:vertical}.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.linha>*{flex:1}.linha .btn{flex:0 1 auto}
-.selo{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--surface2);font-size:.82rem;font-weight:800}
-.selo.exemplo{background:#fef3c7;color:#92400e}.selo.atrasado{background:#fee2e2;color:#991b1b}
-.empresa{cursor:pointer}.empresa:hover{border-color:var(--brand)}.empresa h3{margin:6px 0 4px}.meta{color:var(--muted);font-size:.94rem}
-.barra{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:999px}
-.grafico{display:grid;gap:10px}.graf-linha{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center}
-.lista{display:grid;gap:12px}.vazio{text-align:center;color:var(--muted);padding:28px}.oculto{display:none!important}
-dialog{border:0;border-radius:20px;padding:0;max-width:min(760px,94vw);width:760px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
-dialog::backdrop{background:rgba(0,0,0,.55)}.modal{padding:20px;max-height:88vh;overflow:auto}
-.rodape{max-width:1120px;margin:auto;padding:0 16px 110px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#10201d;color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;transition:.25s;z-index:50;box-shadow:var(--shadow)}
+:root{
+ color-scheme:light;
+ --bg:#edf2f1;--surface:#ffffff;--surface-2:#f4f8f7;--surface-3:#e7efec;
+ --text:#12211d;--muted:#5b6d67;--line:#d8e3df;
+ --navy:#0a3446;--navy-2:#0d4a5f;--brand:#0f766e;--brand-dark:#0b5f59;--brand-soft:#dff3ef;
+ --amber:#d97706;--amber-soft:#fef3c7;--amber-text:#92400e;
+ --good:#15803d;--good-soft:#dcfce7;--bad:#b42318;--bad-soft:#fee4e2;
+ --blue:#175cd3;--blue-soft:#e0eaff;--violet:#6941c6;--violet-soft:#ebe9fe;
+ --shadow:0 16px 40px rgba(10,52,70,.12);--shadow-sm:0 6px 20px rgba(10,52,70,.08);
+ --radius:20px;--radius-sm:14px;
+}
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#0a1412;--surface:#14201d;--surface-2:#192723;--surface-3:#21332e;
+ --text:#eef7f4;--muted:#a9bcb5;--line:#2a3d37;
+ --navy:#082f3f;--navy-2:#0c465c;--brand:#2dd4bf;--brand-dark:#5eead4;--brand-soft:#123b36;
+ --amber:#fbbf24;--amber-soft:#453208;--amber-text:#fde68a;
+ --good:#4ade80;--good-soft:#12351f;--bad:#fda29b;--bad-soft:#4a1712;
+ --blue:#84adff;--blue-soft:#162c52;--violet:#bdb4fe;--violet-soft:#2d2452;
+ --shadow:0 16px 40px rgba(0,0,0,.38);--shadow-sm:0 6px 20px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);font-weight:750}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+
+/* Topo / proposta de valor */
+.topo{position:relative;overflow:hidden;color:#fff;background:
+ radial-gradient(circle at 88% 8%,rgba(245,158,11,.34),transparent 30%),
+ radial-gradient(circle at 8% 100%,rgba(45,212,191,.28),transparent 34%),
+ linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 52%,#0f766e 118%);
+ padding:22px 18px 34px}
+.topo::after{content:"";position:absolute;inset:auto -120px -190px auto;width:420px;height:420px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 54px rgba(255,255,255,.035),0 0 0 112px rgba(255,255,255,.025);pointer-events:none}
+.topo-in{position:relative;z-index:1;max-width:1160px;margin:auto}
+.topo-nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.marca{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
+.marca-simbolo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#fff;color:var(--navy);font-weight:950;letter-spacing:-.04em;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.marca strong{display:block;line-height:1.05;font-size:1.02rem}
+.marca small{display:block;color:#c9f5ec;font-size:.78rem;font-weight:700;margin-top:2px}
+.voltar{color:#e6fff9;text-decoration:none;font-size:.92rem;padding:9px 13px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.08)}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:34px;align-items:center;padding:42px 0 28px}
+.eyebrow{margin:0 0 12px;color:#99f6e4;font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{margin:0;font-size:clamp(2.15rem,4.6vw,3.55rem);line-height:1.02;letter-spacing:-.045em;max-width:720px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#fcd34d}
+.hero-copy>p{margin:18px 0 0;max-width:680px;color:#e6fff9;font-size:clamp(1rem,2vw,1.13rem)}
+.acoes-topo{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.confianca{display:flex;gap:9px 18px;flex-wrap:wrap;margin-top:20px;color:#d9fff7;font-size:.9rem;font-weight:700}
+.confianca span::before{content:"✓";margin-right:7px;color:#5eead4;font-weight:950}
+.preview{background:rgba(255,255,255,.96);color:#12211d;border-radius:24px;padding:20px;box-shadow:0 28px 60px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.65)}
+html[data-theme="dark"] .preview{background:#162622;color:var(--text);border-color:var(--line)}
+.preview-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.preview h2{margin:0;font-size:1.05rem;letter-spacing:-.02em}
+.preview .sub{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+.preview-metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.preview-metrica{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:13px}
+.preview-metrica strong{display:block;font-size:1.45rem;line-height:1;letter-spacing:-.04em}
+.preview-metrica span{display:block;margin-top:6px;color:var(--muted);font-size:.78rem;font-weight:750;line-height:1.25}
+.pipeline{display:grid;gap:9px}
+.pipeline-linha{display:grid;grid-template-columns:104px 1fr 28px;gap:10px;align-items:center;font-size:.88rem}
+.pipeline-linha strong{text-align:right}
+.proxima-acao{margin-top:16px;padding:13px 14px;border-radius:16px;background:var(--brand-soft);display:flex;gap:11px;align-items:flex-start}
+.proxima-acao b{display:block}
+.proxima-acao span{color:var(--muted);font-size:.9rem}
+.ponto{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--brand);margin-top:7px;box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 18%,transparent)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.passo{display:flex;gap:13px;padding:16px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:rgba(255,255,255,.09);backdrop-filter:blur(8px)}
+.passo-num{display:block;flex:0 0 34px;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:#f59e0b;color:#451a03;font-weight:950}
+.passo strong{display:block;line-height:1.2}
+.passo span{display:block;margin-top:4px;color:#d9fff7;font-size:.9rem;line-height:1.4}
+
+/* Estrutura */
+main{max-width:1160px;margin:0 auto 54px;padding:22px 16px 0}
+.abas{display:flex;gap:6px;overflow-x:auto;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);position:sticky;top:12px;z-index:30;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:1 0 auto;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:11px 16px;font-weight:850;min-height:44px;white-space:nowrap}
+.aba:hover{color:var(--text);background:var(--surface-2)}
+.aba.ativa{background:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(10,52,70,.2)}
+html[data-theme="dark"] .aba.ativa{background:var(--brand);color:#06231f}
+.tela{display:none;padding-top:26px}
+.tela.ativa{display:block}
+@keyframes entrar{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.secao-cabeca{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 2px 18px}
+.secao-cabeca h2{margin:0;font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.035em;line-height:1.12}
+.secao-cabeca p{margin:7px 0 0;color:var(--muted);max-width:720px}
+.secao-tag{margin:0 0 6px!important;color:var(--brand)!important;font-size:.76rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.cartao{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px}
+.cartao h2,.cartao h3{margin-top:0;letter-spacing:-.025em}
+.cartao h2{font-size:1.28rem}
+.cartao h3{font-size:1.08rem}
+.metrica{position:relative;overflow:hidden;padding:19px}
+.metrica::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--cor,var(--brand))}
+.metrica .icone{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-weight:950;margin-bottom:15px}
+.numero{font-size:2.25rem;font-weight:950;letter-spacing:-.05em;line-height:1}
+.numero.pequeno{font-size:1.72rem}
+.rotulo{color:var(--muted);font-weight:780;margin-top:7px}
+.metrica small{display:block;color:var(--muted);margin-top:5px}
+.aviso{border:1px solid color-mix(in srgb,var(--amber) 42%,var(--line));border-left:6px solid var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--surface));padding:15px 17px;border-radius:16px;margin:16px 0}
+.banner-exemplos{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:16px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--amber) 13%,var(--surface)),var(--surface));border-radius:18px;box-shadow:var(--shadow-sm)}
+.banner-exemplos strong{display:block;font-size:1.02rem}
+.banner-exemplos p{margin:4px 0 0;color:var(--muted)}
+.banner-acoes{display:flex;gap:9px;flex-wrap:wrap;flex:0 0 auto}
+
+/* Botões e campos */
+.btn{border:1px solid transparent;border-radius:999px;padding:11px 17px;font-weight:850;background:var(--brand);color:#fff;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(15,118,110,.2)}
+.btn:active{transform:none}
+.btn.claro{background:#fff;color:var(--navy)}
+.btn.amarelo{background:#f59e0b;color:#451a03}
+.btn.suave{background:var(--surface-2);color:var(--text);border-color:var(--line)}
+.btn.perigo{background:transparent;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.btn.pequeno{padding:8px 13px;min-height:38px;font-size:.92rem}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.campo{display:grid;gap:7px;margin:13px 0}
+.campo label{font-weight:830}
+.campo small{color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);padding:11px 13px;min-height:44px}
+textarea{min-height:112px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--brand) 24%,transparent);border-color:var(--brand)}
+.linha{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.linha>*{flex:1 1 150px}
+.linha .btn,.linha>.selo{flex:0 1 auto}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.selo{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--surface-3);color:var(--text);font-size:.79rem;font-weight:850;line-height:1.25}
+.selo.exemplo{background:var(--amber-soft);color:var(--amber-text);border:1px solid color-mix(in srgb,var(--amber) 38%,transparent)}
+.selo.atrasado{background:var(--bad-soft);color:var(--bad)}
+.selo.novo{background:var(--blue-soft);color:var(--blue)}
+.selo.contatado{background:var(--violet-soft);color:var(--violet)}
+.selo.respondeu{background:#e0f2fe;color:#075985}
+html[data-theme="dark"] .selo.respondeu{background:#0c2d42;color:#7dd3fc}
+.selo.interessado{background:var(--amber-soft);color:var(--amber-text)}
+.selo.fechou{background:var(--good-soft);color:var(--good)}
+.selo.recusou{background:var(--surface-3);color:var(--muted)}
+
+/* Empresas e tarefas */
+.lista{display:grid;gap:13px}
+.lista-empresas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.empresa{width:100%;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.empresa:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 55%,var(--line));box-shadow:var(--shadow)}
+.empresa-topo{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.empresa h3{margin:12px 0 5px;font-size:1.16rem}
+.meta{color:var(--muted);font-size:.94rem}
+.sinal{margin:13px 0;padding:12px 13px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.sinal small{display:block;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;margin-bottom:3px}
+.empresa-rodape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:.9rem}
+.empresa-rodape strong{color:var(--text)}
+.tarefa{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--text)}
+.tarefa:hover{border-color:var(--brand)}
+.tarefa h3{margin:7px 0 3px;font-size:1rem}
+.tarefa .meta{font-size:.89rem}
+.barra{height:13px;background:var(--surface-3);border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#f59e0b);border-radius:999px;transition:width .3s}
+.grafico{display:grid;gap:12px}
+.graf-linha{display:grid;grid-template-columns:112px 1fr 42px;gap:11px;align-items:center}
+.graf-linha span{text-align:right;font-weight:850}
+.vazio{text-align:center;color:var(--muted);padding:34px 22px}
+.vazio strong{display:block;color:var(--text);font-size:1.08rem;margin-bottom:6px}
+.vazio .btn{margin-top:14px}
+.oculto{display:none!important}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(780px,94vw);width:780px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(3,20,24,.62);backdrop-filter:blur(3px)}
+.modal{padding:22px;max-height:90vh;overflow:auto}
+.modal-cabeca{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.modal-cabeca h2{margin:10px 0 4px;font-size:1.55rem}
+.rodape{max-width:1160px;margin:auto;padding:0 16px 46px;color:var(--muted);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#10201d;color:#fff;padding:12px 18px;border-radius:999px;font-weight:830;transition:.25s;z-index:60;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 .toast.mostra{transform:translate(-50%,0)}
-@media(max-width:820px){.grade{grid-template-columns:1fr 1fr}.grade2{grid-template-columns:1fr}.abas{border-radius:20px}.aba{padding:10px 12px}}
-@media(max-width:520px){main{padding:0 12px}.grade{gap:10px}.cartao{padding:15px}.numero{font-size:1.75rem}.graf-linha{grid-template-columns:86px 1fr 36px}}
+
+@media(max-width:920px){
+ .hero{grid-template-columns:1fr;gap:24px;padding-top:34px}
+ .preview{max-width:680px}
+ .grade{grid-template-columns:1fr 1fr}
+ .grade2{grid-template-columns:1fr}
+ .passos{grid-template-columns:1fr}
+ .banner-exemplos{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:680px){
+ .topo{padding:18px 14px 28px}
+ .marca small{display:none}
+ .voltar{font-size:.86rem}
+ .hero{padding:30px 0 22px}
+ .hero h1{font-size:2.25rem}
+ .acoes-topo .btn{flex:1 1 150px}
+ .preview{padding:16px;border-radius:20px}
+ .preview-metricas{gap:8px}
+ .preview-metrica{padding:11px}
+ .preview-metrica strong{font-size:1.22rem}
+ .pipeline-linha{grid-template-columns:92px 1fr 26px}
+ main{padding:16px 12px 0;margin-bottom:38px}
+ .abas{top:8px;border-radius:22px}
+ .aba{flex:0 0 auto;padding:10px 14px}
+ .secao-cabeca{align-items:flex-start;flex-direction:column}
+ .lista-empresas{grid-template-columns:1fr}
+ .cartao{padding:17px}
+ .banner-acoes,.banner-acoes .btn{width:100%}
+ .linha>*{flex-basis:100%}
+ .linha .btn{flex:1 1 150px}
+ .graf-linha{grid-template-columns:88px 1fr 34px}
+ .modal{padding:18px}
+}
+@media(max-width:430px){
+ .grade{gap:10px}
+ .metrica{padding:15px}
+ .numero{font-size:1.82rem}
+ .numero.pequeno{font-size:1.42rem}
+ .preview-metricas{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .preview-metrica span{font-size:.72rem}
+ .passo{padding:14px}
+ .empresa-rodape{display:grid;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="topo"><div class="topo-in">
+<div class="topo-nav">
+<a class="marca" href="meus-sites.html" aria-label="Captação Local — voltar para Meus sites"><span class="marca-simbolo">CL</span><span><strong>Captação Local</strong><small>Clientes para sites e vídeos</small></span></a>
 <a class="voltar" href="meus-sites.html">← Meus sites</a>
-<h1>Captação Local</h1>
-<p>Clientes para sites, catálogos, vídeos e encartes digitais em São Leopoldo e região. Organiza a busca, a abordagem e o resultado — sem spam e sem promessa de renda.</p>
-<div class="acoes-topo"><button class="btn claro" data-ir="captar">Captar clientes</button><button class="btn claro" data-ir="empresas">Minhas empresas</button><button class="btn suave" id="tema">Tema claro/escuro</button></div>
+</div>
+
+<div class="hero">
+<div class="hero-copy">
+<p class="eyebrow">Prospecção para negócios locais</p>
+<h1>Transforme empresas da tua cidade em <em>conversas de venda</em>.</h1>
+<p>Encontra pequenos negócios, prepara uma prévia sob medida e acompanha cada contato até o fechamento. Tudo organizado no celular, com abordagem manual e sem promessa de renda.</p>
+<div class="acoes-topo">
+<button class="btn amarelo" data-ir="captar">Captar clientes</button>
+<button class="btn claro" data-ir="empresas">Ver empresas de exemplo</button>
+<button class="btn suave" id="tema" type="button">Tema claro/escuro</button>
+</div>
+<div class="confianca" aria-label="Características do painel">
+<span>Sem spam</span><span>Dados salvos no aparelho</span><span>Mensagem personalizada</span>
+</div>
+</div>
+
+<aside class="preview" aria-label="Exemplo visual do funil de captação">
+<div class="preview-topo"><div><h2>Funil de exemplo</h2><p class="sub">Dados fictícios já incluídos para testar</p></div><span class="selo exemplo">Exemplo</span></div>
+<div class="preview-metricas">
+<div class="preview-metrica"><strong>13</strong><span>empresas na lista</span></div>
+<div class="preview-metrica"><strong>10</strong><span>já contatadas</span></div>
+<div class="preview-metrica"><strong>R$ 947</strong><span>em fechamentos</span></div>
+</div>
+<div class="pipeline" aria-label="Etapas do funil de exemplo">
+<div class="pipeline-linha"><span>Na lista</span><div class="barra"><i style="width:100%"></i></div><strong>13</strong></div>
+<div class="pipeline-linha"><span>Contatadas</span><div class="barra"><i style="width:77%"></i></div><strong>10</strong></div>
+<div class="pipeline-linha"><span>Responderam</span><div class="barra"><i style="width:46%"></i></div><strong>6</strong></div>
+<div class="pipeline-linha"><span>Fecharam</span><div class="barra"><i style="width:15%"></i></div><strong>2</strong></div>
+</div>
+<div class="proxima-acao"><span class="ponto"></span><div><b>Próxima ação sugerida</b><span>Retomar quem respondeu e mostrar uma prévia simples, sem compromisso.</span></div></div>
+</aside>
+</div>
+
+<div class="passos" aria-label="Como funciona em três passos">
+<div class="passo"><span class="passo-num">1</span><div><strong>Encontre</strong><span>Escolha cidade e nicho e monte uma lista curta de negócios com oportunidade real.</span></div></div>
+<div class="passo"><span class="passo-num">2</span><div><strong>Personalize</strong><span>Use a mensagem e o pedido de prévia prontos, adaptando para cada empresa.</span></div></div>
+<div class="passo"><span class="passo-num">3</span><div><strong>Acompanhe</strong><span>Controle status, retorno, proposta e fechamento sem perder ninguém pelo caminho.</span></div></div>
+</div>
 </div></header>
 
 <main>
 <nav class="abas" aria-label="Telas do painel">
-<button class="aba ativa" data-tela="hoje">Hoje</button>
-<button class="aba" data-tela="captar">Captar clientes</button>
-<button class="aba" data-tela="empresas">Minhas empresas</button>
-<button class="aba" data-tela="resultados">Resultados</button>
-<button class="aba" data-tela="dados">Meus dados</button>
+<button class="aba ativa" data-tela="hoje" aria-selected="true">Hoje</button>
+<button class="aba" data-tela="captar" aria-selected="false">Captar clientes</button>
+<button class="aba" data-tela="empresas" aria-selected="false">Minhas empresas</button>
+<button class="aba" data-tela="resultados" aria-selected="false">Resultados</button>
+<button class="aba" data-tela="dados" aria-selected="false">Meus dados</button>
 </nav>
 
+<div class="banner-exemplos oculto" id="banner-exemplos" role="status"></div>
+
 <section class="tela ativa" id="tela-hoje">
+<div class="secao-cabeca"><div><p class="secao-tag">Resumo do dia</p><h2>O que merece tua atenção hoje</h2><p>Retornos vencidos primeiro, depois novos contatos. Poucas abordagens bem feitas valem mais que mensagem em massa.</p></div></div>
 <div class="grade" id="resumo-hoje"></div>
 <div class="aviso"><strong>Jeito certo de usar:</strong> escolha poucos negócios, confira o contato público, personalize a mensagem e aborde manualmente. Nada aqui envia mensagem sozinho, raspa Google Maps ou promete ganho.</div>
 <div class="grade2">
-<article class="cartao"><h2>Para fazer hoje</h2><div class="lista" id="tarefas-hoje"></div></article>
-<article class="cartao"><h2>Meta do dia</h2><p class="meta">Contatos feitos hoje em relação à tua meta.</p><div class="numero" id="meta-numero">0/10</div><div class="barra"><i id="meta-barra" style="width:0%"></i></div><div class="campo"><label for="meta-diaria">Meta de contatos por dia</label><input id="meta-diaria" type="number" min="1" max="100"></div></article>
+<article class="cartao"><h2>Para fazer hoje</h2><p class="meta">Toca numa empresa para abrir mensagem, prévia, status e valores.</p><div class="lista" id="tarefas-hoje"></div></article>
+<article class="cartao"><h2>Meta do dia</h2><p class="meta">Contatos registrados hoje em relação à tua meta.</p><div class="numero" id="meta-numero">0/8</div><div class="barra" style="margin:16px 0"><i id="meta-barra" style="width:0%"></i></div><div class="campo"><label for="meta-diaria">Meta de contatos por dia</label><input id="meta-diaria" type="number" min="1" max="100"><small>Começa pequeno e constante. Qualidade da conversa importa mais que volume.</small></div></article>
 </div>
 </section>
 
 <section class="tela" id="tela-captar">
+<div class="secao-cabeca"><div><p class="secao-tag">Nova lista</p><h2>Captar clientes com critério</h2><p>Peça empresas reais para a IA, confira cada contato e importe só quem faz sentido abordar.</p></div></div>
 <div class="grade2">
 <article class="cartao"><h2>1. Pedir empresas para a IA</h2>
 <p class="meta">Preenche cidade e nicho. O painel monta um pedido pronto para colares na IA que tu usas. Depois cola a resposta aqui.</p>
 <div class="campo"><label for="busca-cidade">Cidade</label><input id="busca-cidade" value="São Leopoldo/RS"></div>
-<div class="campo"><label for="busca-nicho">Nicho</label><select id="busca-nicho"><option>mercados</option><option>lojas</option><option>farmácias</option><option>oficinas</option><option>salões de beleza</option><option>restaurantes</option><option>padarias</option><option>pet shops</option><option>outro</option></select></div>
-<div class="campo"><label for="busca-qtd">Quantidade</label><input id="busca-qtd" type="number" min="1" max="50" value="10"></div>
+<div class="campo"><label for="busca-nicho">Nicho</label><select id="busca-nicho"><option>mercados</option><option>lojas</option><option>farmácias</option><option>oficinas</option><option>salões de beleza</option><option>restaurantes</option><option>padarias</option><option>pet shops</option><option>clínicas</option><option>academias</option><option>outro</option></select></div>
+<div class="campo"><label for="busca-qtd">Quantidade</label><input id="busca-qtd" type="number" min="1" max="50" value="10"><small>Uma lista curta é mais fácil de conferir e abordar bem.</small></div>
 <button class="btn" id="gerar-pedido">Gerar pedido para a IA</button>
 <div class="campo"><label for="pedido-ia">Pedido pronto</label><textarea id="pedido-ia" readonly placeholder="O pedido aparece aqui."></textarea></div>
 <button class="btn suave" data-copiar="pedido-ia">Copiar pedido</button>
@@ -100,16 +322,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}.modal{padding:20px;max-height:88vh;
 </section>
 
 <section class="tela" id="tela-empresas">
-<article class="cartao"><h2>Minhas empresas</h2>
-<div class="linha">
+<div class="secao-cabeca"><div><p class="secao-tag">Carteira de prospecção</p><h2>Minhas empresas</h2><p>Busca, filtra por etapa e abre cada cartão para preparar a conversa e registrar o retorno.</p></div></div>
+<article class="cartao"><div class="linha">
 <div class="campo"><label for="filtro-busca">Buscar</label><input id="filtro-busca" placeholder="Nome, bairro, nicho..."></div>
 <div class="campo"><label for="filtro-status">Status</label><select id="filtro-status"><option value="">Todos</option></select></div>
 <div class="campo"><label for="filtro-nicho">Nicho</label><select id="filtro-nicho"><option value="">Todos</option></select></div>
 </div></article>
-<div class="lista" id="lista-empresas" style="margin-top:16px"></div>
+<div class="lista-empresas" id="lista-empresas"></div>
 </section>
 
 <section class="tela" id="tela-resultados">
+<div class="secao-cabeca"><div><p class="secao-tag">Funil comercial</p><h2>Resultados sem maquiagem</h2><p>Contatos, respostas, fechamentos e receita registrados por ti. Exemplo fictício fica identificado e sai da conta quando houver empresa real.</p></div></div>
 <div class="grade" id="resumo-resultados"></div>
 <div class="grade2" style="margin-top:16px">
 <article class="cartao"><h2>Funil</h2><div class="grafico" id="grafico-funil"></div></article>
@@ -118,10 +341,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}.modal{padding:20px;max-height:88vh;
 </section>
 
 <section class="tela" id="tela-dados">
+<div class="secao-cabeca"><div><p class="secao-tag">Configuração</p><h2>Meus dados e segurança</h2><p>Teu nome, contatos, serviços e preços alimentam as mensagens. Tudo fica neste navegador, sem conta.</p></div></div>
 <div class="grade2">
-<article class="cartao"><h2>Meus dados</h2>
+<article class="cartao"><div class="linha" style="align-items:flex-start"><div><h2>Meus dados</h2><p class="meta">Edita e salva quando fores começar a lista real.</p></div><span class="selo exemplo oculto" id="perfil-exemplo-selo">Exemplo editável</span></div>
 <div class="campo"><label for="perfil-nome">Teu nome</label><input id="perfil-nome" placeholder="Matheus"></div>
-<div class="linha"><div class="campo"><label for="perfil-instagram">Instagram</label><input id="perfil-instagram" placeholder="@matheusfs1992"></div><div class="campo"><label for="perfil-whatsapp">WhatsApp</label><input id="perfil-whatsapp" placeholder="Teu WhatsApp de trabalho"></div></div>
+<div class="linha"><div class="campo"><label for="perfil-instagram">Instagram</label><input id="perfil-instagram" placeholder="@teu.perfil"></div><div class="campo"><label for="perfil-whatsapp">WhatsApp</label><input id="perfil-whatsapp" placeholder="Teu WhatsApp de trabalho"></div></div>
 <div class="campo"><label for="perfil-cidade">Cidade base</label><input id="perfil-cidade" value="São Leopoldo/RS"></div>
 <div class="campo"><label for="perfil-servicos">Serviços que tu ofereces</label><textarea id="perfil-servicos">Site simples, catálogo com pedido pelo WhatsApp, vídeo curto de divulgação e encarte digital.</textarea></div>
 <div class="linha"><div class="campo"><label for="preco-site">Site/catálogo (R$)</label><input id="preco-site" type="number" min="0" step="1" value="299"></div><div class="campo"><label for="preco-video">Vídeo curto (R$)</label><input id="preco-video" type="number" min="0" step="1" value="99"></div><div class="campo"><label for="preco-encarte">Encarte digital (R$)</label><input id="preco-encarte" type="number" min="0" step="1" value="79"></div></div>
@@ -129,20 +353,28 @@ dialog::backdrop{background:rgba(0,0,0,.55)}.modal{padding:20px;max-height:88vh;
 <p class="meta">Fica salvo só neste navegador, sem conta. Trocar de aparelho pede backup.</p>
 </article>
 
+<div class="lista">
 <article class="cartao"><h2>Backup e planilha</h2>
-<p class="meta">Guarda uma cópia dos teus dados e empresas. Importar backup substitui o painel atual.</p>
+<p class="meta">Guarda uma cópia dos teus dados e empresas. Importar backup substitui o painel atual depois da tua confirmação.</p>
 <div class="linha"><button class="btn" id="baixar-backup">Baixar backup</button><button class="btn suave" id="baixar-csv">Baixar planilha CSV</button></div>
 <div class="campo"><label for="arquivo-backup">Restaurar backup</label><input id="arquivo-backup" type="file" accept="application/json,.json"></div>
 <button class="btn suave" id="restaurar-backup">Restaurar do arquivo</button>
-<hr>
-<h3>Exemplos</h3><p class="meta">Os exemplos iniciais são fictícios e marcados como exemplo. Podes apagar quando começares a tua lista real.</p>
-<button class="btn perigo" id="apagar-exemplos">Apagar exemplos</button>
 </article>
+
+<article class="cartao"><h2>Exemplos do painel</h2>
+<p class="meta" id="gestao-exemplos-texto">Os exemplos são fictícios e marcados como “Exemplo”.</p>
+<div class="linha">
+<button class="btn perigo" id="apagar-exemplos">Limpar exemplos e começar do zero</button>
+<button class="btn suave" id="restaurar-exemplos">Restaurar exemplos</button>
+</div>
+<p class="meta">Antes de limpar ou restaurar, o painel pede confirmação e baixa um backup do estado atual. Empresas reais não são apagadas ao limpar exemplos.</p>
+</article>
+</div>
 </div>
 </section>
 </main>
 
-<footer class="rodape">Captação Local — feito para vender serviço de verdade para negócio local, com abordagem manual, contato conferido e sem promessa de renda.</footer>
+<footer class="rodape"><span><strong>Captação Local</strong> — serviço de verdade para negócio local.</span><span>Abordagem manual, contato conferido e sem promessa de renda.</span></footer>
 
 <dialog id="detalhe"><div class="modal" id="detalhe-conteudo"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -150,31 +382,94 @@ dialog::backdrop{background:rgba(0,0,0,.55)}.modal{padding:20px;max-height:88vh;
 <script>
 "use strict";
 const CHAVE="captacaoLocalV1";
+const VERSAO_EXEMPLOS=2;
 const STATUS=["novo","contatado","respondeu","interessado","fechou","recusou"];
 const ROTULO={novo:"Novo",contatado:"Contatado",respondeu:"Respondeu",interessado:"Interessado",fechou:"Fechou",recusou:"Recusou"};
 const hojeISO=()=>new Date().toISOString().slice(0,10);
+const diasISO=deslocamento=>{const d=new Date();d.setDate(d.getDate()+deslocamento);return d.toISOString().slice(0,10)};
+const dataBR=iso=>iso?iso.split("-").reverse().join("/"):"";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9@]+/g," ").trim();
 const dinheiro=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nomeLimpo=nome=>String(nome||"Matheus").replace(/\s*\(exemplo\)\s*/i,"").trim()||"Matheus";
 
-function exemplos(){return [
- {id:uid(),nome:"Mercado Exemplo do Bairro",nicho:"mercados",cidade:"São Leopoldo/RS",bairro:"Campina",instagram:"@mercado.exemplo",site:"",telefone:"",sinal:"Instagram sem encarte da semana",status:"novo",proximo:"",proposto:299,fechado:0,notas:"Exemplo fictício para testar o painel.",mensagem:"",prompt:"",exemplo:true,criado:hojeISO(),ultimoContato:""},
- {id:uid(),nome:"Salão Exemplo Beleza",nicho:"salões de beleza",cidade:"São Leopoldo/RS",bairro:"Centro",instagram:"@salao.exemplo",site:"",telefone:"",sinal:"Sem página de serviços e preços",status:"contatado",proximo:hojeISO(),proposto:199,fechado:0,notas:"Exemplo fictício para testar follow-up.",mensagem:"",prompt:"",exemplo:true,criado:hojeISO(),ultimoContato:hojeISO()},
- {id:uid(),nome:"Oficina Exemplo do Vale",nicho:"oficinas",cidade:"Novo Hamburgo/RS",bairro:"",instagram:"",site:"",telefone:"",sinal:"Só aparece no mapa, sem site",status:"interessado",proximo:"",proposto:349,fechado:0,notas:"Exemplo fictício para testar resultados.",mensagem:"",prompt:"",exemplo:true,criado:hojeISO(),ultimoContato:hojeISO()}
-]}
-function padrao(){return {perfil:{nome:"Matheus",instagram:"@matheusfs1992",whatsapp:"",cidade:"São Leopoldo/RS",servicos:"Site simples, catálogo com pedido pelo WhatsApp, vídeo curto de divulgação e encarte digital.",precoSite:299,precoVideo:99,precoEncarte:79},meta:10,empresas:exemplos()}}
+function perfilExemplo(){return {
+ nome:"Matheus (exemplo)",instagram:"@teu.perfil.exemplo",whatsapp:"Troca pelo teu WhatsApp",
+ cidade:"São Leopoldo/RS",
+ servicos:"Site simples, catálogo com pedido pelo WhatsApp, vídeo curto de divulgação e encarte digital.",
+ precoSite:299,precoVideo:99,precoEncarte:79,exemplo:true
+}}
+function perfilVazio(){return {
+ nome:"",instagram:"",whatsapp:"",cidade:"São Leopoldo/RS",
+ servicos:"Site simples, catálogo com pedido pelo WhatsApp, vídeo curto de divulgação e encarte digital.",
+ precoSite:299,precoVideo:99,precoEncarte:79,exemplo:false
+}}
+function mensagemPadrao(e,p){
+ const perfil=p||estado.perfil;
+ const oferta=e.oferta||"uma página simples para divulgar melhor teus produtos e serviços";
+ return `Olá, tudo bem? Sou ${nomeLimpo(perfil.nome)}, de ${perfil.cidade||"São Leopoldo/RS"}. Vi a ${e.nome.replace(/\s*\(Exemplo\)\s*/i,"")} e notei ${String(e.sinal||"uma oportunidade de divulgar melhor o negócio").replace(/\.$/,"").toLowerCase()}. Eu monto ${oferta}, com visual profissional e pedido pelo WhatsApp. Posso te mostrar uma prévia simples, sem compromisso, de como ficaria para vocês? Se fizer sentido, a gente conversa sobre valor e prazo.`;
+}
+function promptPrevia(e,p){
+ const perfil=p||estado.perfil;
+ return `Crie uma prévia profissional para a empresa "${e.nome}" (${e.nicho||"negócio local"}, ${e.bairro?e.bairro+", ":""}${e.cidade||perfil.cidade}). Sinal de oportunidade: ${e.sinal||"melhorar a divulgação"}. Oferta sugerida: ${e.oferta||"site/catálogo simples"}. Objetivo: mostrar uma página clara com produtos/serviços, chamada para WhatsApp e um roteiro de vídeo curto de divulgação. Use linguagem simples, visual moderno, preços editáveis e nenhum dado inventado. Serviços de ${nomeLimpo(perfil.nome)}: ${perfil.servicos} Valores de referência: site/catálogo ${dinheiro(perfil.precoSite)}, vídeo ${dinheiro(perfil.precoVideo)}, encarte ${dinheiro(perfil.precoEncarte)}.`;
+}
+function criarExemplos(perfil){
+ const p=perfil||perfilExemplo();
+ const definicoes=[
+  {nome:"Mercado Bairro Vivo (Exemplo)",nicho:"mercados",cidade:"São Leopoldo/RS",bairro:"Campina",instagram:"@exemplo.mercadobairrovivo",sinal:"Instagram ativo, mas sem encarte da semana nem catálogo de ofertas",oferta:"um encarte digital semanal ligado a um catálogo de ofertas",status:"novo",proximo:"",proposto:378,fechado:0,ultimoContato:"",notas:"Exemplo fictício. Começar mostrando uma capa de encarte com três ofertas."},
+  {nome:"Padaria Trigo Dourado (Exemplo)",nicho:"padarias",cidade:"São Leopoldo/RS",bairro:"Centro",instagram:"@exemplo.trigodourado",sinal:"Fotos boas dos produtos, mas nenhum cardápio ou encomenda organizada",oferta:"um cardápio digital com encomendas pelo WhatsApp",status:"contatado",proximo:diasISO(-2),proposto:299,fechado:0,ultimoContato:diasISO(-5),notas:"Exemplo fictício. Retomar com uma prévia curta do cardápio."},
+  {nome:"Salão Bella Forma (Exemplo)",nicho:"salões de beleza",cidade:"São Leopoldo/RS",bairro:"Rio dos Sinos",instagram:"@exemplo.bellaforma",sinal:"Agenda só por mensagem solta e preços difíceis de encontrar",oferta:"uma página de serviços com preços editáveis e botão de agendamento",status:"respondeu",proximo:diasISO(0),proposto:398,fechado:0,ultimoContato:diasISO(0),notas:"Exemplo fictício. Respondeu pedindo para ver como ficaria."},
+  {nome:"Oficina Vale Motors (Exemplo)",nicho:"oficinas",cidade:"Novo Hamburgo/RS",bairro:"Canudos",instagram:"@exemplo.valemotors",sinal:"Boa avaliação local, mas sem site para mostrar serviços e garantia",oferta:"um site simples com serviços, localização e pedido de orçamento",status:"interessado",proximo:diasISO(1),proposto:449,fechado:0,ultimoContato:diasISO(0),notas:"Exemplo fictício. Interessado em orçamento e prazo."},
+  {nome:"Farmácia Vida Leve (Exemplo)",nicho:"farmácias",cidade:"São Leopoldo/RS",bairro:"Feitoria",instagram:"@exemplo.vidaleve",sinal:"Promoções só em cartaz na loja, sem página para compartilhar",oferta:"um catálogo de ofertas com entrega e pedido pelo WhatsApp",status:"fechou",proximo:"",proposto:598,fechado:598,ultimoContato:diasISO(-8),notas:"Exemplo fictício de fechamento: catálogo + encarte digital."},
+  {nome:"Pet Amigo Fiel (Exemplo)",nicho:"pet shops",cidade:"São Leopoldo/RS",bairro:"Campina",instagram:"@exemplo.amigofielpet",sinal:"Banho e tosa divulgados sem tabela nem agendamento fácil",oferta:"uma página de banho, tosa e produtos com agendamento pelo WhatsApp",status:"novo",proximo:diasISO(2),proposto:378,fechado:0,ultimoContato:"",notas:"Exemplo fictício. Abordar depois dos retornos vencidos."},
+  {nome:"Restaurante Sabor da Praça (Exemplo)",nicho:"restaurantes",cidade:"São Leopoldo/RS",bairro:"Centro",instagram:"@exemplo.sabordapraca",sinal:"Cardápio em foto antiga e difícil de ler no celular",oferta:"um cardápio digital rápido, legível e com pedido pelo WhatsApp",status:"contatado",proximo:diasISO(3),proposto:497,fechado:0,ultimoContato:diasISO(-1),notas:"Exemplo fictício. Aguardar retorno antes de insistir."},
+  {nome:"Loja Casa & Cor (Exemplo)",nicho:"lojas",cidade:"São Leopoldo/RS",bairro:"Centro",instagram:"@exemplo.casaecorloja",sinal:"Produtos novos no Instagram, mas sem catálogo com preço e tamanho",oferta:"um catálogo pesquisável com preço, tamanho e pedido pelo WhatsApp",status:"respondeu",proximo:diasISO(1),proposto:399,fechado:0,ultimoContato:diasISO(0),notas:"Exemplo fictício. Pediu exemplos de catálogo."},
+  {nome:"Clínica Sorriso Leve (Exemplo)",nicho:"clínicas",cidade:"São Leopoldo/RS",bairro:"São José",instagram:"@exemplo.sorrisoleve",sinal:"Serviços explicados só em posts soltos, sem página de confiança",oferta:"um site institucional simples com serviços, equipe e agendamento",status:"interessado",proximo:diasISO(1),proposto:549,fechado:0,ultimoContato:diasISO(0),notas:"Exemplo fictício. Quer ver uma prévia antes de decidir."},
+  {nome:"Barbearia Navalha Prime (Exemplo)",nicho:"barbearias",cidade:"São Leopoldo/RS",bairro:"Santos Dumont",instagram:"@exemplo.navalhaprime",sinal:"Horários e serviços não aparecem de forma clara no perfil",oferta:"uma página de serviços com horários e agendamento pelo WhatsApp",status:"fechou",proximo:"",proposto:349,fechado:349,ultimoContato:diasISO(-12),notas:"Exemplo fictício de fechamento: página + vídeo curto."},
+  {nome:"Academia Corpo em Movimento (Exemplo)",nicho:"academias",cidade:"São Leopoldo/RS",bairro:"Scharlau",instagram:"@exemplo.corpoemmovimento",sinal:"Planos sem página comparativa para novos alunos",oferta:"uma página de planos com aula experimental pelo WhatsApp",status:"recusou",proximo:"",proposto:299,fechado:0,ultimoContato:diasISO(-6),notas:"Exemplo fictício. Recusou agora; não insistir."},
+  {nome:"Floricultura Jardim da Vila (Exemplo)",nicho:"floriculturas",cidade:"São Leopoldo/RS",bairro:"Vicentina",instagram:"@exemplo.jardimdavila",sinal:"Arranjos bonitos, mas sem catálogo para datas comemorativas",oferta:"um catálogo de arranjos por ocasião com encomenda pelo WhatsApp",status:"novo",proximo:"",proposto:278,fechado:0,ultimoContato:"",notas:"Exemplo fictício. Boa candidata antes de uma data comemorativa."},
+  {nome:"Imobiliária Lar Certo (Exemplo)",nicho:"imobiliárias",cidade:"São Leopoldo/RS",bairro:"Centro",instagram:"@exemplo.larcertoimoveis",sinal:"Imóveis divulgados em posts soltos, sem busca por bairro e preço",oferta:"um catálogo de imóveis pesquisável com contato direto pelo WhatsApp",status:"contatado",proximo:diasISO(-1),proposto:649,fechado:0,ultimoContato:diasISO(-4),notas:"Exemplo fictício. Retomar mostrando busca por bairro."}
+ ];
+ return definicoes.map((d,i)=>{
+  const e={id:"exemplo-"+(i+1)+"-"+uid(),site:"",telefone:"Contato de exemplo — não usar",exemplo:true,criado:diasISO(-14+i),mensagem:"",prompt:"",...d};
+  e.mensagem=mensagemPadrao(e,p);
+  e.prompt=promptPrevia(e,p);
+  return e;
+ });
+}
+function padrao(){const perfil=perfilExemplo();return {
+ perfil,meta:8,empresas:criarExemplos(perfil),
+ exemplosVersao:VERSAO_EXEMPLOS,exemplosApagados:false
+}}
+function perfilEhPadraoAntigo(p){
+ return p&&norm(p.nome)==="matheus"&&norm(p.instagram).replace("@","")==="matheusfs1992"&&!String(p.whatsapp||"").trim();
+}
+function normalizarEstado(bruto){
+ if(!bruto||!bruto.perfil||!Array.isArray(bruto.empresas))return padrao();
+ const estado=bruto;
+ estado.meta=Math.max(1,Number(estado.meta||8));
+ const reais=estado.empresas.filter(e=>!e.exemplo);
+ const exemplosAntigos=estado.empresas.filter(e=>e.exemplo);
+ if((estado.exemplosVersao||0)<VERSAO_EXEMPLOS&&!estado.exemplosApagados){
+  if(!reais.length&&perfilEhPadraoAntigo(estado.perfil))estado.perfil=perfilExemplo();
+  estado.empresas=[...reais,...criarExemplos(estado.perfil)];
+  estado.exemplosVersao=VERSAO_EXEMPLOS;
+ }
+ if(estado.perfil.exemplo===undefined)estado.perfil.exemplo=false;
+ return estado;
+}
 let estado;
-try{estado=JSON.parse(localStorage.getItem(CHAVE))||padrao()}catch(e){estado=padrao()}
-if(!estado.perfil||!Array.isArray(estado.empresas))estado=padrao();
+try{estado=normalizarEstado(JSON.parse(localStorage.getItem(CHAVE)))}catch(e){estado=padrao()}
 function salvar(){localStorage.setItem(CHAVE,JSON.stringify(estado))}
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("mostra");setTimeout(()=>t.classList.remove("mostra"),2600)}
+salvar();
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("mostra");setTimeout(()=>t.classList.remove("mostra"),2800)}
 function chaveEmpresa(e){return norm(e.instagram||e.telefone||(e.nome+" "+e.cidade))}
 function importarEmpresas(lista){
  let novas=0,duplicadas=0;const chaves=new Set(estado.empresas.map(chaveEmpresa));
  for(const item of lista){
   if(!item||!String(item.nome||"").trim())continue;
-  const e={id:uid(),nome:String(item.nome).trim(),nicho:item.nicho||"",cidade:item.cidade||estado.perfil.cidade,bairro:item.bairro||"",instagram:item.instagram||"",site:item.site||"",telefone:item.telefone||item.whatsapp||"",sinal:item.sinal||item.oportunidade||"",status:STATUS.includes(item.status)?item.status:"novo",proximo:item.proximo||"",proposto:Number(item.proposto||0),fechado:Number(item.fechado||0),notas:item.notas||"",mensagem:"",prompt:"",exemplo:!!item.exemplo,criado:hojeISO(),ultimoContato:item.ultimoContato||""};
+  const e={id:uid(),nome:String(item.nome).trim(),nicho:item.nicho||"",cidade:item.cidade||estado.perfil.cidade,bairro:item.bairro||"",instagram:item.instagram||"",site:item.site||"",telefone:item.telefone||item.whatsapp||"",sinal:item.sinal||item.oportunidade||"",oferta:item.oferta||"",status:STATUS.includes(item.status)?item.status:"novo",proximo:item.proximo||"",proposto:Number(item.proposto||0),fechado:Number(item.fechado||0),notas:item.notas||"",mensagem:item.mensagem||"",prompt:item.prompt||"",exemplo:!!item.exemplo,criado:hojeISO(),ultimoContato:item.ultimoContato||""};
   const k=chaveEmpresa(e);
   if(chaves.has(k)){duplicadas++;continue}
   chaves.add(k);estado.empresas.unshift(e);novas++;
@@ -188,31 +483,44 @@ function analisarResposta(texto){
  const linhas=bloco.split(/\n+/).map(l=>l.trim()).filter(l=>l.includes("|"));
  return linhas.map(l=>{const p=l.split("|").map(x=>x.trim());return {nome:p[0],nicho:p[1],cidade:p[2],bairro:p[3],instagram:p[4],telefone:p[5],sinal:p[6]}});
 }
-function estatisticas(empresas=estado.empresas){
- const reais=empresas.filter(e=>!e.exemplo);
- const base=reais.length?reais:empresas;
+function estatisticas(empresas){
+ const lista=empresas||estado.empresas;
+ const reais=lista.filter(e=>!e.exemplo);
+ const exemplos=lista.filter(e=>e.exemplo);
+ const base=reais.length?reais:lista;
  const contatadas=base.filter(e=>e.status!=="novo").length;
  const respostas=base.filter(e=>["respondeu","interessado","fechou"].includes(e.status)).length;
  const interessados=base.filter(e=>["interessado","fechou"].includes(e.status)).length;
  const fechamentos=base.filter(e=>e.status==="fechou").length;
  const receita=base.reduce((s,e)=>s+Number(e.fechado||0),0);
- return {total:base.length,contatadas,respostas,interessados,fechamentos,receita,
+ return {total:base.length,totalGeral:lista.length,reais:reais.length,exemplos:exemplos.length,
+  contatadas,respostas,interessados,fechamentos,receita,
   conversao:contatadas?fechamentos/contatadas*100:0,
   ticket:fechamentos?receita/fechamentos:0,
-  usandoExemplos:!reais.length&&empresas.length>0};
+  usandoExemplos:!reais.length&&lista.length>0};
 }
-function mensagemPadrao(e){
- const p=estado.perfil;
- return `Olá, tudo bem? Sou ${p.nome||"Matheus"}, de ${p.cidade||"São Leopoldo/RS"}. Vi a ${e.nome} e notei ${e.sinal||"uma oportunidade de divulgar melhor os produtos e serviços"}. Trabalho com ${p.servicos} Posso te mostrar uma prévia simples, sem compromisso, de como ficaria para vocês? Se fizer sentido, a gente conversa sobre valor e prazo. Meu Instagram é ${p.instagram||""}.`;
+function limparExemplosEstado(alvo){
+ const antes=alvo.empresas.length;
+ alvo.empresas=alvo.empresas.filter(e=>!e.exemplo);
+ alvo.exemplosApagados=true;
+ alvo.exemplosVersao=VERSAO_EXEMPLOS;
+ if(alvo.perfil&&alvo.perfil.exemplo)alvo.perfil=perfilVazio();
+ return {removidos:antes-alvo.empresas.length,reaisRestantes:alvo.empresas.length};
 }
-function promptPrevia(e){
- const p=estado.perfil;
- return `Crie uma prévia profissional para a empresa "${e.nome}" (${e.nicho||"negócio local"}, ${e.bairro?e.bairro+", ":""}${e.cidade||p.cidade}). Sinal de oportunidade: ${e.sinal||"melhorar a divulgação"}. Objetivo: mostrar um site/catálogo simples com pedido pelo WhatsApp e um roteiro de vídeo curto de divulgação. Use linguagem clara, visual moderno, preços editáveis e nenhum dado inventado. Serviços oferecidos por ${p.nome}: ${p.servicos} Valores de referência: site/catálogo ${dinheiro(p.precoSite)}, vídeo ${dinheiro(p.precoVideo)}, encarte ${dinheiro(p.precoEncarte)}.`;
+function restaurarExemplosEstado(alvo){
+ const reais=alvo.empresas.filter(e=>!e.exemplo);
+ const exemplosAntigos=alvo.empresas.length-reais.length;
+ if(!alvo.perfil||alvo.perfil.exemplo||!String(alvo.perfil.nome||"").trim())alvo.perfil=perfilExemplo();
+ const exemplos=criarExemplos(alvo.perfil);
+ alvo.empresas=[...reais,...exemplos];
+ alvo.exemplosApagados=false;
+ alvo.exemplosVersao=VERSAO_EXEMPLOS;
+ return {restaurados:exemplos.length,substituidos:exemplosAntigos,reaisPreservadas:reais.length};
 }
 
 function mostrarTela(nome){
  document.querySelectorAll(".tela").forEach(t=>t.classList.toggle("ativa",t.id==="tela-"+nome));
- document.querySelectorAll(".aba").forEach(a=>a.classList.toggle("ativa",a.dataset.tela===nome));
+ document.querySelectorAll(".aba").forEach(a=>{const ativa=a.dataset.tela===nome;a.classList.toggle("ativa",ativa);a.setAttribute("aria-selected",ativa?"true":"false");if(ativa)a.scrollIntoView({block:"nearest",inline:"center"})});
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".aba").forEach(a=>a.onclick=()=>mostrarTela(a.dataset.tela));
@@ -224,27 +532,90 @@ document.getElementById("tema").onclick=()=>{
  const novo=document.documentElement.dataset.theme==="dark"?"light":"dark";
  document.documentElement.dataset.theme=novo;localStorage.setItem("captacaoTema",novo);
 };
-async function copiarTexto(texto,msg="Copiado"){
- try{await navigator.clipboard.writeText(texto);toast(msg)}
+async function copiarTexto(texto,msg){
+ try{await navigator.clipboard.writeText(texto);toast(msg||"Copiado")}
  catch(e){toast("Não consegui copiar. Seleciona o texto e copia manualmente.")}
 }
 document.querySelectorAll("[data-copiar]").forEach(b=>b.onclick=()=>copiarTexto(document.getElementById(b.dataset.copiar).value));
 
-function renderHoje(){
- const s=estatisticas(),hoje=hojeISO();
- const vencidos=estado.empresas.filter(e=>e.proximo&&e.proximo<=hoje&&!["fechou","recusou"].includes(e.status));
- const novos=estado.empresas.filter(e=>e.status==="novo");
- const feitos=estado.empresas.filter(e=>e.ultimoContato===hoje&&e.status!=="novo").length;
- document.getElementById("resumo-hoje").innerHTML=[
-  ["Empresas na lista",s.total],["Para contatar",novos.length],["Follow-ups de hoje",vencidos.length],["Fechamentos",s.fechamentos]
- ].map(x=>`<article class="cartao"><div class="numero">${x[1]}</div><div class="rotulo">${x[0]}</div></article>`).join("");
- const tarefas=[...vencidos.map(e=>({e,tipo:e.proximo<hoje?"Follow-up atrasado":"Follow-up de hoje"})),...novos.slice(0,5).map(e=>({e,tipo:"Novo contato"}))];
- document.getElementById("tarefas-hoje").innerHTML=tarefas.length?tarefas.map(({e,tipo})=>`<button class="cartao empresa" style="text-align:left" onclick="abrirEmpresa('${e.id}')"><span class="selo ${tipo.includes("atrasado")?"atrasado":""}">${tipo}</span>${e.exemplo?' <span class="selo exemplo">Exemplo</span>':""}<h3>${esc(e.nome)}</h3><div class="meta">${esc(e.nicho)} · ${esc(e.bairro||e.cidade)} · ${esc(e.sinal)}</div></button>`).join(""):'<p class="vazio">Nada pendente. Capta empresas novas para encher a lista.</p>';
- document.getElementById("meta-diaria").value=estado.meta||10;
- document.getElementById("meta-numero").textContent=`${feitos}/${estado.meta||10}`;
- document.getElementById("meta-barra").style.width=Math.min(100,feitos/(estado.meta||10)*100)+"%";
+function baixar(nome,conteudo,tipo){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));
+ a.download=nome;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-document.getElementById("meta-diaria").onchange=e=>{estado.meta=Math.max(1,Number(e.target.value)||10);salvar();renderHoje()};
+function baixarBackup(prefixo){
+ const agora=new Date().toISOString().replace(/[:.]/g,"-").slice(0,19);
+ baixar((prefixo||"captacao-local-backup")+"-"+agora+".json",JSON.stringify(estado,null,2),"application/json");
+}
+function renderBannerExemplos(){
+ const s=estatisticas();
+ const banner=document.getElementById("banner-exemplos");
+ const textoGestao=document.getElementById("gestao-exemplos-texto");
+ document.getElementById("apagar-exemplos").disabled=!s.exemplos;
+ if(s.exemplos){
+  banner.classList.remove("oculto");
+  banner.innerHTML=`<div><strong>${s.exemplos} empresas de exemplo já estão preenchidas</strong><p>São fictícias, marcadas como “Exemplo”, com mensagens, prévias, retornos e resultados para tu testares o painel sem cadastrar nada.</p></div><div class="banner-acoes"><button class="btn suave pequeno" data-ir-banner="empresas">Ver exemplos</button><button class="btn perigo pequeno" id="limpar-exemplos-banner">Limpar e começar do zero</button></div>`;
+  banner.querySelector("[data-ir-banner]").onclick=()=>mostrarTela("empresas");
+  document.getElementById("limpar-exemplos-banner").onclick=limparExemplosComSeguranca;
+  textoGestao.textContent=`Agora há ${s.exemplos} empresa(s) fictícia(s) de exemplo e ${s.reais} empresa(s) real(is). Limpar remove só os exemplos.`;
+ }else{
+  banner.classList.add("oculto");banner.innerHTML="";
+  textoGestao.textContent="Nenhum exemplo está ativo agora. Podes restaurar o conjunto fictício quando quiseres testar ou mostrar o painel.";
+ }
+}
+function limparExemplosComSeguranca(){
+ const s=estatisticas();
+ if(!s.exemplos){toast("Não há exemplos para limpar");return}
+ const ok=confirm(`Limpar ${s.exemplos} empresa(s) de exemplo e começar do zero?\n\nUm backup do painel atual será baixado antes. ${s.reais?`As ${s.reais} empresa(s) reais serão preservadas.`:"Nenhuma empresa real será apagada."} Se teus dados ainda forem de exemplo, eles também serão limpos para preencheres os reais.`);
+ if(!ok)return;
+ baixarBackup("captacao-local-antes-de-limpar-exemplos");
+ const r=limparExemplosEstado(estado);
+ salvar();preencherPerfil();renderTudo();
+ toast(`${r.removidos} exemplos removidos. Backup baixado.`);
+}
+function restaurarExemplosComSeguranca(){
+ const s=estatisticas();
+ const ok=confirm(`Restaurar o conjunto de exemplos fictícios?\n\nUm backup do painel atual será baixado antes. ${s.reais?`As ${s.reais} empresa(s) reais e teus dados reais serão preservados.`:"Teus dados reais, se já preenchidos, serão preservados."} Exemplos antigos serão substituídos pelo conjunto novo.`);
+ if(!ok)return;
+ baixarBackup("captacao-local-antes-de-restaurar-exemplos");
+ const r=restaurarExemplosEstado(estado);
+ salvar();preencherPerfil();renderTudo();
+ toast(`${r.restaurados} exemplos restaurados. Backup baixado.`);
+}
+
+function cartaoMetrica(valor,rotulo,detalhe,cor,icone,pequeno){
+ return `<article class="cartao metrica" style="--cor:${cor}"><div class="icone" aria-hidden="true">${icone}</div><div class="numero${pequeno?" pequeno":""}">${valor}</div><div class="rotulo">${rotulo}</div>${detalhe?`<small>${detalhe}</small>`:""}</article>`;
+}
+function renderHoje(){
+ const hoje=hojeISO();
+ const vencidos=estado.empresas.filter(e=>e.proximo&&e.proximo<=hoje&&!["fechou","recusou"].includes(e.status))
+  .sort((a,b)=>a.proximo.localeCompare(b.proximo));
+ const novos=estado.empresas.filter(e=>e.status==="novo");
+ const fechamentos=estado.empresas.filter(e=>e.status==="fechou").length;
+ const feitos=estado.empresas.filter(e=>e.ultimoContato===hoje&&e.status!=="novo").length;
+ const exemplos=estado.empresas.filter(e=>e.exemplo).length;
+ document.getElementById("resumo-hoje").innerHTML=[
+  cartaoMetrica(estado.empresas.length,"Empresas na lista",exemplos?`${exemplos} de exemplo incluídas`:"Somente empresas reais","var(--brand)","◎"),
+  cartaoMetrica(novos.length,"Para contatar","Novos contatos aguardando abordagem","var(--blue)","→"),
+  cartaoMetrica(vencidos.length,"Follow-ups de hoje","Retornos vencidos ou marcados para hoje","var(--amber)","◷"),
+  cartaoMetrica(fechamentos,"Fechamentos","Clientes ganhos registrados no painel","var(--good)","✓")
+ ].join("");
+ const idsTarefas=new Set();
+ const tarefas=[];
+ for(const e of vencidos){tarefas.push({e,tipo:e.proximo<hoje?"Follow-up atrasado":"Follow-up de hoje"});idsTarefas.add(e.id)}
+ for(const e of novos){if(!idsTarefas.has(e.id)&&tarefas.length<8)tarefas.push({e,tipo:"Novo contato"})}
+ document.getElementById("tarefas-hoje").innerHTML=tarefas.length?tarefas.map(({e,tipo})=>`
+  <button class="tarefa" onclick="abrirEmpresa('${e.id}')">
+   <span class="ponto" aria-hidden="true"></span>
+   <span><span class="selo ${tipo.includes("atrasado")?"atrasado":""}">${tipo}</span>${e.exemplo?' <span class="selo exemplo">Exemplo</span>':""}
+   <h3>${esc(e.nome)}</h3><span class="meta">${esc(e.nicho)} · ${esc(e.bairro||e.cidade)} · ${esc(e.sinal)}</span></span>
+  </button>`).join(""):`<div class="vazio"><strong>Nada pendente por aqui</strong>Capta empresas novas para encher a lista e começar as conversas.<br><button class="btn pequeno" onclick="mostrarTela('captar')">Captar clientes</button></div>`;
+ document.getElementById("meta-diaria").value=estado.meta||8;
+ document.getElementById("meta-numero").textContent=`${feitos}/${estado.meta||8}`;
+ document.getElementById("meta-barra").style.width=Math.min(100,feitos/(estado.meta||8)*100)+"%";
+}
+document.getElementById("meta-diaria").onchange=e=>{estado.meta=Math.max(1,Number(e.target.value)||8);salvar();renderHoje()};
 
 document.getElementById("gerar-pedido").onclick=()=>{
  const cidade=document.getElementById("busca-cidade").value.trim()||"São Leopoldo/RS";
@@ -272,7 +643,7 @@ function preencherFiltros(){
  const fs=document.getElementById("filtro-status"),fn=document.getElementById("filtro-nicho");
  const vs=fs.value,vn=fn.value;
  fs.innerHTML='<option value="">Todos</option>'+STATUS.map(s=>`<option value="${s}">${ROTULO[s]}</option>`).join("");
- const nichos=[...new Set(estado.empresas.map(e=>e.nicho).filter(Boolean))].sort();
+ const nichos=[...new Set(estado.empresas.map(e=>e.nicho).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  fn.innerHTML='<option value="">Todos</option>'+nichos.map(n=>`<option>${esc(n)}</option>`).join("");
  fs.value=vs;fn.value=vn;
 }
@@ -281,16 +652,20 @@ function renderEmpresas(){
  const q=norm(document.getElementById("filtro-busca").value);
  const st=document.getElementById("filtro-status").value;
  const ni=document.getElementById("filtro-nicho").value;
- const lista=estado.empresas.filter(e=>(!st||e.status===st)&&(!ni||e.nicho===ni)&&(!q||norm([e.nome,e.nicho,e.cidade,e.bairro,e.instagram,e.sinal].join(" ")).includes(q)));
- document.getElementById("lista-empresas").innerHTML=lista.length?lista.map(e=>`
- <article class="cartao empresa" onclick="abrirEmpresa('${e.id}')" tabindex="0">
- <span class="selo">${ROTULO[e.status]}</span>${e.exemplo?' <span class="selo exemplo">Exemplo fictício</span>':""}
- ${e.proximo&&e.proximo<=hojeISO()&&!["fechou","recusou"].includes(e.status)?' <span class="selo atrasado">Follow-up</span>':""}
- <h3>${esc(e.nome)}</h3>
- <div class="meta">${esc(e.nicho||"Negócio local")} · ${esc(e.bairro?e.bairro+" · ":"")}${esc(e.cidade)}</div>
- <p>${esc(e.sinal||"Sem sinal registrado ainda.")}</p>
- <div class="meta">${esc(e.instagram||e.site||"Sem Instagram/site registrado")}${e.telefone?" · "+esc(e.telefone):""}${e.proposto?" · Proposta "+dinheiro(e.proposto):""}</div>
- </article>`).join(""):'<article class="cartao vazio">Nenhuma empresa com esse filtro.</article>';
+ const lista=estado.empresas.filter(e=>(!st||e.status===st)&&(!ni||e.nicho===ni)&&(!q||norm([e.nome,e.nicho,e.cidade,e.bairro,e.instagram,e.sinal,e.oferta].join(" ")).includes(q)));
+ document.getElementById("lista-empresas").innerHTML=lista.length?lista.map(e=>{
+  const followup=e.proximo&&e.proximo<=hojeISO()&&!["fechou","recusou"].includes(e.status);
+  return `<article class="cartao empresa" onclick="abrirEmpresa('${e.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirEmpresa('${e.id}')}" tabindex="0" role="button" aria-label="Abrir ${esc(e.nome)}">
+  <div class="empresa-topo"><div><span class="selo ${e.status}">${ROTULO[e.status]}</span>${e.exemplo?' <span class="selo exemplo">Exemplo fictício</span>':""}${followup?' <span class="selo atrasado">Follow-up</span>':""}</div><span class="meta">${esc(e.bairro||e.cidade)}</span></div>
+  <h3>${esc(e.nome)}</h3>
+  <div class="meta">${esc(e.nicho||"Negócio local")} · ${esc(e.cidade)}</div>
+  <div class="sinal"><small>Oportunidade</small>${esc(e.sinal||"Sem sinal registrado ainda.")}</div>
+  <div class="empresa-rodape">
+   <span>${esc(e.instagram||e.site||"Sem Instagram/site registrado")}</span>
+   <span>${e.fechado?`Fechado <strong>${dinheiro(e.fechado)}</strong>`:e.proposto?`Proposta <strong>${dinheiro(e.proposto)}</strong>`:"Sem valor registrado"}</span>
+   <span>${e.proximo?`Retorno <strong>${dataBR(e.proximo)}</strong>`:"Sem retorno marcado"}</span>
+  </div>
+  </article>`}).join(""):`<article class="cartao vazio" style="grid-column:1/-1"><strong>Nenhuma empresa com esse filtro</strong>Limpa a busca ou capta uma lista nova para continuar.<br><button class="btn pequeno" onclick="mostrarTela('captar')">Captar clientes</button></article>`;
 }
 ["filtro-busca","filtro-status","filtro-nicho"].forEach(id=>document.getElementById(id).addEventListener("input",renderEmpresas));
 
@@ -300,29 +675,38 @@ function abrirEmpresa(id){
  if(!e.prompt)e.prompt=promptPrevia(e);
  const d=document.getElementById("detalhe");
  document.getElementById("detalhe-conteudo").innerHTML=`
- <div class="linha"><div><span class="selo">${ROTULO[e.status]}</span>${e.exemplo?' <span class="selo exemplo">Exemplo fictício</span>':""}<h2>${esc(e.nome)}</h2><p class="meta">${esc(e.nicho)} · ${esc(e.bairro||"")} ${esc(e.cidade)}</p></div><button class="btn suave" onclick="document.getElementById('detalhe').close()">Fechar</button></div>
+ <div class="modal-cabeca"><div><span class="selo ${e.status}">${ROTULO[e.status]}</span>${e.exemplo?' <span class="selo exemplo">Exemplo fictício — não contatar</span>':""}<h2>${esc(e.nome)}</h2><p class="meta">${esc(e.nicho)} · ${esc(e.bairro?e.bairro+" · ":"")}${esc(e.cidade)}</p></div><button class="btn suave pequeno" onclick="document.getElementById('detalhe').close()">Fechar</button></div>
+ ${e.exemplo?'<div class="aviso"><strong>Empresa fictícia de demonstração.</strong> Mensagem, prévia, valores e retorno já vêm preenchidos para testares. Não uses o contato de exemplo para abordar ninguém.</div>':""}
  <div class="linha">
- <div class="campo"><label>Status</label><select id="det-status">${STATUS.map(s=>`<option value="${s}" ${s===e.status?"selected":""}>${ROTULO[s]}</option>`).join("")}</select></div>
- <div class="campo"><label>Próximo follow-up</label><input id="det-proximo" type="date" value="${esc(e.proximo||"")}"></div>
+ <div class="campo"><label for="det-status">Status</label><select id="det-status">${STATUS.map(s=>`<option value="${s}" ${s===e.status?"selected":""}>${ROTULO[s]}</option>`).join("")}</select></div>
+ <div class="campo"><label for="det-proximo">Próximo follow-up</label><input id="det-proximo" type="date" value="${esc(e.proximo||"")}"></div>
  </div>
  <div class="linha">
- <div class="campo"><label>Instagram/site</label><input id="det-instagram" value="${esc(e.instagram||e.site||"")}"></div>
- <div class="campo"><label>WhatsApp público</label><input id="det-telefone" value="${esc(e.telefone||"")}"></div>
+ <div class="campo"><label for="det-instagram">Instagram/site</label><input id="det-instagram" value="${esc(e.instagram||e.site||"")}"></div>
+ <div class="campo"><label for="det-telefone">WhatsApp público</label><input id="det-telefone" value="${esc(e.telefone||"")}"></div>
  </div>
- <div class="campo"><label>Sinal de oportunidade</label><input id="det-sinal" value="${esc(e.sinal||"")}"></div>
+ <div class="campo"><label for="det-sinal">Sinal de oportunidade</label><input id="det-sinal" value="${esc(e.sinal||"")}"></div>
+ <div class="campo"><label for="det-oferta">Oferta sugerida</label><input id="det-oferta" value="${esc(e.oferta||"")}" placeholder="Ex.: catálogo com pedido pelo WhatsApp"></div>
  <div class="linha">
- <div class="campo"><label>Valor proposto (R$)</label><input id="det-proposto" type="number" min="0" value="${Number(e.proposto||0)}"></div>
- <div class="campo"><label>Valor fechado (R$)</label><input id="det-fechado" type="number" min="0" value="${Number(e.fechado||0)}"></div>
+ <div class="campo"><label for="det-proposto">Valor proposto (R$)</label><input id="det-proposto" type="number" min="0" value="${Number(e.proposto||0)}"></div>
+ <div class="campo"><label for="det-fechado">Valor fechado (R$)</label><input id="det-fechado" type="number" min="0" value="${Number(e.fechado||0)}"></div>
  </div>
- <div class="campo"><label>Mensagem de abordagem</label><textarea id="det-mensagem">${esc(e.mensagem)}</textarea></div>
+ <div class="campo"><label for="det-mensagem">Mensagem de abordagem pronta</label><textarea id="det-mensagem">${esc(e.mensagem)}</textarea><small>Personaliza antes de enviar. Nada é enviado automaticamente.</small></div>
  <div class="linha"><button class="btn suave" onclick="copiarTexto(document.getElementById('det-mensagem').value,'Mensagem copiada')">Copiar mensagem</button><button class="btn suave" onclick="regenerarMensagem('${e.id}')">Gerar de novo</button></div>
- <div class="campo"><label>Pedido da prévia para a IA</label><textarea id="det-prompt">${esc(e.prompt)}</textarea></div>
+ <div class="campo"><label for="det-prompt">Pedido da prévia para a IA</label><textarea id="det-prompt">${esc(e.prompt)}</textarea></div>
  <button class="btn suave" onclick="copiarTexto(document.getElementById('det-prompt').value,'Pedido da prévia copiado')">Copiar pedido da prévia</button>
- <div class="campo"><label>Notas</label><textarea id="det-notas">${esc(e.notas||"")}</textarea></div>
+ <div class="campo"><label for="det-notas">Notas da conversa</label><textarea id="det-notas">${esc(e.notas||"")}</textarea></div>
  <div class="linha"><button class="btn" onclick="salvarEmpresa('${e.id}')">Salvar empresa</button><button class="btn perigo" onclick="apagarEmpresa('${e.id}')">Apagar</button></div>`;
  d.showModal();
 }
-function regenerarMensagem(id){const e=estado.empresas.find(x=>x.id===id);document.getElementById("det-mensagem").value=mensagemPadrao(e);document.getElementById("det-prompt").value=promptPrevia(e)}
+function regenerarMensagem(id){
+ const e=estado.empresas.find(x=>x.id===id);if(!e)return;
+ e.sinal=document.getElementById("det-sinal").value.trim();
+ e.oferta=document.getElementById("det-oferta").value.trim();
+ document.getElementById("det-mensagem").value=mensagemPadrao(e);
+ document.getElementById("det-prompt").value=promptPrevia(e);
+ toast("Mensagem e prévia geradas de novo");
+}
 function salvarEmpresa(id){
  const e=estado.empresas.find(x=>x.id===id);if(!e)return;
  const antes=e.status;
@@ -331,6 +715,7 @@ function salvarEmpresa(id){
  e.instagram=document.getElementById("det-instagram").value.trim();
  e.telefone=document.getElementById("det-telefone").value.trim();
  e.sinal=document.getElementById("det-sinal").value.trim();
+ e.oferta=document.getElementById("det-oferta").value.trim();
  e.proposto=Number(document.getElementById("det-proposto").value||0);
  e.fechado=Number(document.getElementById("det-fechado").value||0);
  e.mensagem=document.getElementById("det-mensagem").value;
@@ -340,20 +725,26 @@ function salvarEmpresa(id){
  salvar();document.getElementById("detalhe").close();renderTudo();toast("Empresa salva");
 }
 function apagarEmpresa(id){
- if(!confirm("Apagar esta empresa da lista?"))return;
- estado.empresas=estado.empresas.filter(e=>e.id!==id);salvar();
+ const e=estado.empresas.find(x=>x.id===id);
+ if(!confirm(`Apagar ${e?e.nome:"esta empresa"} da lista?`))return;
+ estado.empresas=estado.empresas.filter(x=>x.id!==id);salvar();
  document.getElementById("detalhe").close();renderTudo();toast("Empresa apagada");
 }
 
 function renderResultados(){
  const s=estatisticas();
  document.getElementById("resumo-resultados").innerHTML=[
-  ["Contatadas",s.contatadas],["Respostas",s.respostas],["Fechamentos",s.fechamentos],["Receita",dinheiro(s.receita)]
- ].map(x=>`<article class="cartao"><div class="numero">${x[1]}</div><div class="rotulo">${x[0]}</div></article>`).join("");
+  cartaoMetrica(s.contatadas,"Contatadas",s.usandoExemplos?"Com exemplos fictícios":"Somente empresas reais","var(--violet)","→"),
+  cartaoMetrica(s.respostas,"Respostas","Quem voltou a conversa","var(--blue)","↩"),
+  cartaoMetrica(s.fechamentos,"Fechamentos","Clientes ganhos no funil","var(--good)","✓"),
+  cartaoMetrica(dinheiro(s.receita),"Receita registrada","Soma dos valores fechados","var(--amber)","R$",true)
+ ].join("");
  const linhas=[["Na lista",s.total],["Contatadas",s.contatadas],["Responderam",s.respostas],["Interessadas",s.interessados],["Fecharam",s.fechamentos]];
  const max=Math.max(1,...linhas.map(x=>x[1]));
  document.getElementById("grafico-funil").innerHTML=linhas.map(x=>`<div class="graf-linha"><strong>${x[0]}</strong><div class="barra"><i style="width:${x[1]/max*100}%"></i></div><span>${x[1]}</span></div>`).join("");
- document.getElementById("leitura-resultados").textContent=(s.usandoExemplos?"Ainda só com exemplos fictícios. ":"")+
+ document.getElementById("leitura-resultados").textContent=
+  (s.usandoExemplos?`Ainda só com ${s.exemplos} exemplos fictícios: ${s.total} empresas, ${s.contatadas} contatadas, ${s.respostas} respostas e ${s.fechamentos} fechamentos. `:
+   s.exemplos?`Resultados calculados só com ${s.reais} empresa(s) real(is); ${s.exemplos} exemplo(s) fictício(s) ficaram fora da conta. `:"")+
   `Conversão de contato para fechamento: ${s.conversao.toFixed(1).replace(".",",")}%. Ticket médio: ${dinheiro(s.ticket)}.`;
 }
 
@@ -367,18 +758,18 @@ function preencherPerfil(){
  document.getElementById("preco-site").value=p.precoSite||0;
  document.getElementById("preco-video").value=p.precoVideo||0;
  document.getElementById("preco-encarte").value=p.precoEncarte||0;
+ document.getElementById("perfil-exemplo-selo").classList.toggle("oculto",!p.exemplo);
 }
 document.getElementById("salvar-perfil").onclick=()=>{
- estado.perfil={nome:document.getElementById("perfil-nome").value.trim(),instagram:document.getElementById("perfil-instagram").value.trim(),whatsapp:document.getElementById("perfil-whatsapp").value.trim(),cidade:document.getElementById("perfil-cidade").value.trim(),servicos:document.getElementById("perfil-servicos").value.trim(),precoSite:Number(document.getElementById("preco-site").value||0),precoVideo:Number(document.getElementById("preco-video").value||0),precoEncarte:Number(document.getElementById("preco-encarte").value||0)};
- salvar();toast("Dados salvos neste navegador");
+ const exemplo=perfilExemplo();
+ const novo={nome:document.getElementById("perfil-nome").value.trim(),instagram:document.getElementById("perfil-instagram").value.trim(),whatsapp:document.getElementById("perfil-whatsapp").value.trim(),cidade:document.getElementById("perfil-cidade").value.trim(),servicos:document.getElementById("perfil-servicos").value.trim(),precoSite:Number(document.getElementById("preco-site").value||0),precoVideo:Number(document.getElementById("preco-video").value||0),precoEncarte:Number(document.getElementById("preco-encarte").value||0)};
+ novo.exemplo=novo.nome===exemplo.nome&&novo.instagram===exemplo.instagram&&novo.whatsapp===exemplo.whatsapp;
+ estado.perfil=novo;salvar();preencherPerfil();toast(novo.exemplo?"Dados de exemplo salvos":"Dados salvos neste navegador");
 };
-function baixar(nome,conteudo,tipo){
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-document.getElementById("baixar-backup").onclick=()=>baixar("captacao-local-backup.json",JSON.stringify(estado,null,2),"application/json");
+document.getElementById("baixar-backup").onclick=()=>baixarBackup("captacao-local-backup");
 document.getElementById("baixar-csv").onclick=()=>{
- const cab=["nome","nicho","cidade","bairro","instagram","telefone","sinal","status","proximo_followup","valor_proposto","valor_fechado","notas"];
- const linhas=estado.empresas.map(e=>[e.nome,e.nicho,e.cidade,e.bairro,e.instagram||e.site,e.telefone,e.sinal,ROTULO[e.status],e.proximo,e.proposto,e.fechado,e.notas].map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";"));
+ const cab=["nome","nicho","cidade","bairro","instagram","telefone","sinal","oferta","status","exemplo","proximo_followup","valor_proposto","valor_fechado","notas"];
+ const linhas=estado.empresas.map(e=>[e.nome,e.nicho,e.cidade,e.bairro,e.instagram||e.site,e.telefone,e.sinal,e.oferta,ROTULO[e.status],e.exemplo?"sim":"não",e.proximo,e.proposto,e.fechado,e.notas].map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";"));
  baixar("captacao-local-empresas.csv","\ufeff"+cab.join(";")+"\n"+linhas.join("\n"),"text/csv;charset=utf-8");
 };
 document.getElementById("restaurar-backup").onclick=async()=>{
@@ -387,17 +778,16 @@ document.getElementById("restaurar-backup").onclick=async()=>{
  try{
   const novo=JSON.parse(await f.text());
   if(!novo.perfil||!Array.isArray(novo.empresas))throw new Error("formato");
-  if(!confirm("Restaurar backup e substituir o painel atual?"))return;
-  estado=novo;salvar();preencherPerfil();renderTudo();toast("Backup restaurado");
+  if(!confirm("Restaurar backup e substituir o painel atual? Um backup do estado atual será baixado antes."))return;
+  baixarBackup("captacao-local-antes-de-restaurar-backup");
+  estado=normalizarEstado(novo);salvar();preencherPerfil();renderTudo();toast("Backup restaurado");
  }catch(e){toast("Arquivo de backup inválido")}
 };
-document.getElementById("apagar-exemplos").onclick=()=>{
- estado.empresas=estado.empresas.filter(e=>!e.exemplo);salvar();renderTudo();toast("Exemplos apagados");
-};
-function renderTudo(){renderHoje();renderEmpresas();renderResultados()}
+document.getElementById("apagar-exemplos").onclick=limparExemplosComSeguranca;
+document.getElementById("restaurar-exemplos").onclick=restaurarExemplosComSeguranca;
+function renderTudo(){renderBannerExemplos();renderHoje();renderEmpresas();renderResultados()}
 preencherPerfil();renderTudo();
-window.__captacaoTeste={analisarResposta,importarEmpresas,estatisticas,chaveEmpresa,STATUS};
-
+window.__captacaoTeste={analisarResposta,importarEmpresas,estatisticas,chaveEmpresa,criarExemplos,normalizarEstado,limparExemplosEstado,restaurarExemplosEstado,perfilExemplo,STATUS,VERSAO_EXEMPLOS};
 </script>
 </body>
 </html>
