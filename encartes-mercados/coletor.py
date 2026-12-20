@@ -87,6 +87,13 @@ gráfico da página encartes-lojas.html. Roda sozinho todo dia no GitHub Actions
 Limite honesto: encarte do Macromix é imagem no Issuu; o preço de
 dentro da imagem não vira número automático (entra capa + link).
 Nunca inventa preço: só o que a fonte publica.
+Correção 20/12/2026 — fonte bloqueada NÃO apaga o site: se uma
+fonte bloquear/falhar (ex.: Instagram HTTP 429), o coletor preserva
+o último dado bom dela (ultimo-bom.json, atualizado a cada coleta
+com sucesso; ou os produtos do dados.json anterior), marcando cada
+produto como preservado + fonte bloqueada + última conferência.
+Oferta vencida preservada continua referência, nunca vigente, e
+produto preservado NÃO entra no histórico como coleta de hoje.
 """
 import hashlib, html as html_lib, ipaddress, json, os, re, shutil, socket, subprocess, sys, tempfile, unicodedata
 from datetime import datetime, timezone, timedelta
@@ -191,6 +198,152 @@ def data_br(iso):
         return iso or ""
 
 
+# ---------- preservação do último dado bom (correção 20/12/2026) ----------
+# Problema real: em 20/12/2026 o Instagram respondeu HTTP 429 para
+# Vandeco/Economix/Eco/São Jorge e a coleta do dia apagou as 29
+# ofertas da plataforma do Vandeco do site (preços da API 141 -> 112).
+# Regra: fonte bloqueada/falhando preserva o último dado bom, marcado
+# como preservado/fonte bloqueada/última conferência — nunca some,
+# nunca finge conferência de hoje, vencida continua referência.
+
+def hoje_local():
+    return (datetime.now(timezone.utc) - timedelta(hours=3)).date()
+
+
+def estado_validade(validade, hoje=None):
+    """'vigente' | 'vencida' | 'conferir' a partir do texto de validade.
+    Aceita dd/mm/aaaa e dd/mm (plataforma do Vandeco: "até 20/12").
+    Sem ano: janeiro/fevereiro vistos em dezembro são do ano seguinte;
+    o resto é do ano corrente (ex.: "até 02/05" visto em dezembro é
+    oferta velha vencida, não maio do ano que vem)."""
+    hoje = hoje or hoje_local()
+    datas = re.findall(r"(\d{2})/(\d{2})(?:/(\d{4}))?", str(validade or ""))
+    if not datas:
+        return "conferir"
+    dia, mes, ano = datas[-1]
+    dia, mes = int(dia), int(mes)
+    if ano:
+        ano = int(ano)
+    else:
+        ano = hoje.year + (1 if mes <= 2 and hoje.month == 12 else 0)
+    try:
+        fim = datetime(ano, mes, dia).date()
+    except ValueError:
+        return "conferir"
+    return "vigente" if fim >= hoje else "vencida"
+
+
+def carregar_ultimo_bom():
+    try:
+        return json.loads((AQUI / "ultimo-bom.json").read_text("utf-8"))
+    except Exception:
+        return {"fontes": {}}
+
+
+def _data_conferencia_iso(saida, nome):
+    fonte = (saida.get("_ultimo_bom") or {}).get("fontes", {}).get(nome) or {}
+    if fonte.get("ultima_conferencia"):
+        return fonte["ultima_conferencia"]
+    anterior = saida.get("_anterior") or {}
+    if anterior.get("atualizado_em"):
+        return data_br(anterior["atualizado_em"])
+    return ""
+
+
+def preservar_produtos(saida, nome, motivo):
+    """Fonte bloqueou/falhou: recoloca os produtos do último dado bom
+    (ultimo-bom.json; senão, os do dados.json anterior), marcados.
+    Sem duplicar produto que já esteja na coleta de hoje."""
+    fonte = (saida.get("_ultimo_bom") or {}).get("fontes", {}).get(nome) or {}
+    guardados = fonte.get("produtos") or [
+        p for p in (saida.get("_anterior") or {}).get("produtos", [])
+        if p.get("mercado") == nome]
+    if not guardados:
+        return 0
+    conferencia = _data_conferencia_iso(saida, nome)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", conferencia or ""):
+        a, m, d = conferencia.split("-")
+        conferencia_br = f"{d}/{m}/{a}"
+    else:
+        conferencia_br = conferencia
+    existentes = {(p["mercado"], sem_acento(p["produto"]), p["preco"])
+                  for p in saida["produtos"]}
+    recolocados = vencidas = 0
+    for p in guardados:
+        k = (nome, sem_acento(p["produto"]), p["preco"])
+        if k in existentes:
+            continue
+        novo = dict(p)
+        novo["mercado"] = nome
+        novo["preservado"] = True
+        novo["fonte_bloqueada"] = True
+        novo["ultima_conferencia"] = conferencia_br
+        novo["estado_validade"] = estado_validade(novo.get("validade"))
+        if novo["estado_validade"] == "vencida":
+            vencidas += 1
+        saida["produtos"].append(novo)
+        existentes.add(k)
+        recolocados += 1
+    if recolocados:
+        saida["avisos"].append(
+            f"{nome}: fonte bloqueada/falhou hoje ({motivo}); "
+            f"{recolocados} ofertas do último dado bom preservadas no "
+            f"site, última conferência {conferencia_br or 'anterior'} "
+            f"({vencidas} já vencidas, só referência). Não é "
+            "conferência de hoje — conferir na loja.")
+    return recolocados
+
+
+def preservar_encartes(saida, mercado, motivo):
+    """Mesma regra para encarte: API/página falhou, o encarte do
+    dados.json anterior fica (a cópia local já está em arquivos/),
+    com vigente recalculado pela validade — vencido não volta vigente."""
+    anteriores = [e for e in (saida.get("_anterior") or {}).get("encartes", [])
+                  if e.get("mercado") == mercado]
+    existentes = {(e.get("mercado"), sem_acento(e.get("titulo", "")))
+                  for e in saida["encartes"]}
+    recolocados = 0
+    for e in anteriores:
+        if (mercado, sem_acento(e.get("titulo", ""))) in existentes:
+            continue
+        novo = dict(e)
+        novo["preservado"] = True
+        novo["fonte_bloqueada"] = True
+        novo["vigente"] = estado_validade(novo.get("fim")) == "vigente"
+        if novo.get("estado") == "vigente" and not novo["vigente"]:
+            novo["estado"] = "vencido"
+        saida["encartes"].append(novo)
+        recolocados += 1
+    if recolocados:
+        saida["avisos"].append(
+            f"{mercado}: fonte falhou hoje ({motivo}); {recolocados} "
+            "encarte(s) do último dado bom preservados neste site.")
+    return recolocados
+
+
+def registrar_fonte_ok(saida, nome):
+    """Coleta com sucesso vira o novo último dado bom da fonte."""
+    produtos = [dict(p) for p in saida["produtos"]
+                if p.get("mercado") == nome and not p.get("preservado")]
+    if produtos:
+        saida.setdefault("_fontes_ok", {})[nome] = produtos
+
+
+def salvar_ultimo_bom(saida):
+    bom = saida.get("_ultimo_bom") or {"fontes": {}}
+    bom.setdefault("nota",
+        "Último dado bom por fonte: quando a fonte bloqueia/falha, o "
+        "coletor preserva estes produtos marcados como preservados "
+        "(fonte bloqueada + última conferência), em vez de apagar do "
+        "site. Atualizado a cada coleta com sucesso.")
+    for nome, produtos in (saida.get("_fontes_ok") or {}).items():
+        bom.setdefault("fontes", {})[nome] = {
+            "ultima_conferencia": hoje_local().isoformat(),
+            "produtos": produtos}
+    (AQUI / "ultimo-bom.json").write_text(
+        json.dumps(bom, ensure_ascii=False, indent=1), "utf-8")
+
+
 def coletar_macromix(saida):
     agora = datetime.now(timezone.utc)
     try:
@@ -198,6 +351,7 @@ def coletar_macromix(saida):
     except Exception as e:
         saida["avisos"].append(f"Macromix encartes: API não respondeu ({e})")
         encartes = []
+        preservar_encartes(saida, "Macromix Atacado", f"API de encartes: {e}")
     for e in encartes:
         fim = e.get("dataFim") or ""
         try:
@@ -217,6 +371,7 @@ def coletar_macromix(saida):
         ofertas = json.loads(baixar(MACROMIX_API + "/ofertas"))
     except Exception as e:
         saida["avisos"].append(f"Macromix ofertas: API não respondeu ({e})")
+        preservar_produtos(saida, "Macromix Atacado", f"API de ofertas: {e}")
         return
     atuais = 0
     for o in ofertas:
@@ -244,6 +399,7 @@ def coletar_macromix(saida):
                     "validade": f"{data_br(o.get('dataInicio',''))} a {data_br(o.get('dataFinal',''))}",
                     "fonte": "https://macromixatacado.com.br/ofertas",
                     "imagem": item.get("ImageUrl", "")})
+    registrar_fonte_ok(saida, "Macromix Atacado")
     if not atuais:
         saida["avisos"].append("Macromix: encartes atuais são imagem (Issuu); "
                                 "a API de produtos com preço está sem oferta vigente — "
@@ -276,9 +432,11 @@ def produtos_jsonld(html):
 
 
 def coletar_rissul(saida):
+    abriu = 0
     for cat, url in RISSUL_PAGINAS:
         try:
             html = baixar(url)
+            abriu += 1
         except Exception as e:
             saida["avisos"].append(f"Rissul {url}: não abriu ({e})")
             continue
@@ -289,6 +447,10 @@ def coletar_rissul(saida):
                 "produto": nome.strip(), "preco": round(preco, 2), "mercado": "Rissul Online",
                 "categoria": categoria(nome, cat), "encarte": "Loja online (preço publicado)",
                 "validade": "conferir na loja", "fonte": url, "imagem": ""})
+    if abriu:
+        registrar_fonte_ok(saida, "Rissul Online")
+    else:
+        preservar_produtos(saida, "Rissul Online", "páginas não abriram")
 
 
 def paginas_rede_avila(html):
@@ -328,6 +490,7 @@ def coletar_rede_avila(saida):
         html = baixar(REDE_AVILA_URL)
     except Exception as e:
         saida["avisos"].append(f"Rede Ávila ofertas: página não abriu ({e})")
+        preservar_encartes(saida, "Rede Ávila Supermercados", str(e))
         return
     paginas = paginas_rede_avila(html)
     if not paginas:
@@ -377,6 +540,7 @@ def coletar_nunes(saida):
         saida["avisos"].append(
             f"Supermercado Nunes: Facebook não abriu para o robô ({e}); "
             "oferta conferir no link oficial em Mercados acompanhados.")
+        preservar_encartes(saida, "Supermercado Nunes — Campina", str(e))
         return
     imagens, vistas = [], set()
     for url in re.findall(r"https://scontent[^\"' ]+\.(?:jpg|png)(?:\?[^\"' ]*)?", html):
@@ -456,6 +620,7 @@ def coletar_instagram_ofertas(saida, nome, handle, url, vistos_grupo=None):
         saida["avisos"].append(
             f"{nome}: Instagram não abriu para o robô ({e}); "
             f"oferta do dia conferir no {handle}.")
+        preservar_produtos(saida, nome, f"Instagram: {e}")
         return
     m = re.search(r"https://linktr\.ee/[A-Za-z0-9_.-]+", html)
     if not m:
@@ -464,6 +629,7 @@ def coletar_instagram_ofertas(saida, nome, handle, url, vistos_grupo=None):
             f"(tela de login/bloqueio). O script olha todo dia; oferta "
             f"do dia conferir no {handle} e preço conferido entra no "
             "histórico.")
+        preservar_produtos(saida, nome, "Instagram sem link da bio p/ robô")
         return
     link_bio = m.group(0)
     if vistos_grupo is not None:
@@ -481,6 +647,7 @@ def coletar_instagram_ofertas(saida, nome, handle, url, vistos_grupo=None):
         saida["avisos"].append(
             f"{nome}: link da bio achado ({link_bio}), mas a página não "
             f"abriu para o robô ({e}).")
+        preservar_produtos(saida, nome, f"link da bio: {e}")
         return
     ofertas = [u for u in re.findall(r"https://[^\"' ]+", pagina)
                if "oferta" in sem_acento(u)
@@ -490,6 +657,7 @@ def coletar_instagram_ofertas(saida, nome, handle, url, vistos_grupo=None):
         saida["avisos"].append(
             f"{nome}: link da bio ligado em Mercados acompanhados; "
             "botão de ofertas conferir lá dentro.")
+        preservar_produtos(saida, nome, "sem botão de ofertas no link da bio")
         return
     url_ofertas = ofertas[0]
     if vistos_grupo is not None:
@@ -520,6 +688,7 @@ def coletar_instagram_ofertas(saida, nome, handle, url, vistos_grupo=None):
             "encarte": "Plataforma de ofertas (link da bio)",
             "validade": pr["validade"], "fonte": url_ofertas, "imagem": ""})
     if produtos:
+        registrar_fonte_ok(saida, nome)
         saida["avisos"].append(
             f"{nome}: {len(produtos)} ofertas com preço lidas da "
             "plataforma do link da bio (comparação + histórico).")
@@ -527,6 +696,7 @@ def coletar_instagram_ofertas(saida, nome, handle, url, vistos_grupo=None):
         saida["avisos"].append(
             f"{nome}: plataforma de ofertas ligada em Mercados "
             "acompanhados; preço conferir lá dentro.")
+        preservar_produtos(saida, nome, "plataforma sem oferta legível hoje")
 
 
 def coletar_vandeco(saida):
@@ -857,6 +1027,8 @@ def arquivar_historico(saida):
               for p in hist.get("precos", [])}
     novos = 0
     for p in saida["produtos"]:
+        if p.get("preservado"):
+            continue  # fonte bloqueada: não finge coleta de hoje
         k = (hoje, sem_acento(p["produto"]), p["mercado"], p["preco"])
         if k not in vistos:
             hist.setdefault("precos", []).append({
@@ -1592,9 +1764,15 @@ def arquivar_arquivos(saida):
 
 
 def main():
+    try:
+        anterior = json.loads((AQUI / "dados.json").read_text("utf-8"))
+    except Exception:
+        anterior = {}
     saida = {"atualizado_em": datetime.now(timezone.utc).isoformat(),
              "cidade": "São Leopoldo/RS", "encartes": [], "produtos": [],
-             "outras_fontes": OUTRAS_FONTES, "avisos": []}
+             "outras_fontes": OUTRAS_FONTES, "avisos": [],
+             "_anterior": anterior, "_ultimo_bom": carregar_ultimo_bom(),
+             "_fontes_ok": {}}
     coletar_macromix(saida)
     coletar_rissul(saida)
     coletar_rede_avila(saida)
@@ -1624,7 +1802,9 @@ def main():
     registrados = registrar_copias_locais(saida["encartes"])
     print(f"registro local: {registrados}/{len(saida['encartes'])} "
           "encartes com cópia guardada neste site")
-    (AQUI / "dados.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), "utf-8")
+    salvar_ultimo_bom(saida)
+    publica = {k: v for k, v in saida.items() if not k.startswith("_")}
+    (AQUI / "dados.json").write_text(json.dumps(publica, ensure_ascii=False, indent=1), "utf-8")
     arquivar_historico(saida)
     verificar_lojas()
     arquivar_lojas()
