@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-20T16:06:35.082219+00:00",
+ "atualizado_em": "2026-12-20T16:12:15.324070+00:00",
  "cidade": "São Leopoldo/RS",
  "moeda": "BRL",
  "regras": [
@@ -8,6 +8,8 @@
   "Encarte de rede pode variar na loja física de São Leopoldo; preço online pode diferir do físico.",
   "arquivos_salvos são cópias guardadas neste site (imagem/PDF + sha256); encarte vencido continua guardado para comparação histórica.",
   "Atualização automática diária ~09:00 America/Sao_Paulo via GitHub Actions; atualizado_em indica a última geração.",
+  "Preservação permanente (20/12/2026): encarte vencido, cópia, página, print, preço histórico e metadado nunca são excluídos automaticamente. Vencido é referência histórica pesquisável e folheável localmente; só sai da oferta vigente/menor preço atual.",
+  "inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.",
   "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  ],
  "total_precos": 141,
@@ -23,7 +25,17 @@
    "encarte": "Natal Panvel — ofertas no site",
    "obs": "a partir de · site, app e loja",
    "fonte": "https://www.doisamaisfarma.com.br/noticias/panvel-une-carinho-e-rotina-com-opcoes-exclusivas-de-presenteaveis-para-o-natal/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "kits presenteaveis panvel",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -36,7 +48,17 @@
    "encarte": "Natal de Ofertas + ofertas exclusivas site/app",
    "obs": "site/app",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "gloss franciny ehlke chocochilli",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -49,7 +71,17 @@
    "encarte": "Natal de Ofertas + ofertas exclusivas site/app",
    "obs": "site/app",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "panettone nestle sensacao 450g",
+   "marca": "não informado",
+   "tamanho": "450g",
+   "unidade": "kg",
+   "preco_por_unidade": 62.2,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -62,7 +94,17 @@
    "encarte": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
    "obs": "à vista ou 6x R$ 4,98",
    "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "jogo americano redondo 4 pecas 38cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -75,7 +117,17 @@
    "encarte": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
    "obs": "a partir de · 01 a 31/12",
    "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "chinelos havaianas",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -88,7 +140,17 @@
    "encarte": "Natal Colombo — amigo secreto",
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "grill sanduicheira agratto",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -101,7 +163,17 @@
    "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cadeira de praia mor",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -114,7 +186,17 @@
    "encarte": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
    "obs": "sutiã R$ 59,90 + calcinha R$ 19,90 · 01 a 31/12",
    "fonte": "https://www.instagram.com/p/Dg-EP11gIs9/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "conjunto lingerie",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -127,7 +209,17 @@
    "encarte": "Natal Colombo — amigo secreto",
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "faqueiro tramontina 24 pecas",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -140,7 +232,17 @@
    "encarte": "Natal de Ofertas + ofertas exclusivas site/app",
    "obs": "site/app · Natal de Ofertas",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "kit eudora h colonia 100ml balm pos barba",
+   "marca": "não informado",
+   "tamanho": "100ml",
+   "unidade": "L",
+   "preco_por_unidade": 799.9,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -153,7 +255,17 @@
    "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DhDPHDWhxjW/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ventilador de mesa ventisol 30cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -166,7 +278,17 @@
    "encarte": "Natal Colombo — amigo secreto",
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "batedeira mondial",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -179,7 +301,17 @@
    "encarte": "Natal Colombo — amigo secreto",
    "obs": "amigo secreto · 01 a 31/12",
    "fonte": "https://www.facebook.com/lojascolombo126/posts/pfbid025Ph3KUrEBZTsF9gC45oJBBUsWChgNKX8C499Mt6jY7NDxQqzCPWbabgbAgtEcyBAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "liquidificador cadence liqui",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -192,7 +324,17 @@
    "encarte": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
    "obs": "à vista ou 6x R$ 24,98",
    "fonte": "https://www.instagram.com/p/Dga5X2_Fmrl/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "conjunto 6 pratos rasos 29cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -205,7 +347,17 @@
    "encarte": "Natal de Ofertas + ofertas exclusivas site/app",
    "obs": "site/app",
    "fonte": "https://lojavtex.saojoaofarmacias.com.br/natal-de-ofertas?map=productclusternames&page=2",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "garrafa stanley quick flip polar 710ml",
+   "marca": "não informado",
+   "tamanho": "710ml",
+   "unidade": "L",
+   "preco_por_unidade": 211.1268,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -218,7 +370,17 @@
    "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "aparador de grama tekna tt1800 1800w",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -231,7 +393,17 @@
    "encarte": "Folheto de Natal + Grande Feira de Natal",
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "tinta emborrachada coral mactra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -244,7 +416,17 @@
    "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "tinta ducryl rende mais branco fosco 18l",
+   "marca": "não informado",
+   "tamanho": "18l",
+   "unidade": "l",
+   "preco_por_unidade": 19.4389,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -257,7 +439,17 @@
    "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/Dg2QUQWh6V1/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "conjunto para banheiro pop madri 60cm",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -270,7 +462,17 @@
    "encarte": "Temporada de Fim de Ano + Quinzena Renova Tudo",
    "obs": "até 25/12",
    "fonte": "https://www.instagram.com/reel/DguoxS1wWpv/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "espreguicadeira tramontina reclinavel",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -283,7 +485,17 @@
    "encarte": "Natal Colombo — amigo secreto",
    "obs": "à vista · 15 a 20/12",
    "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "micro ondas brastemp 23l",
+   "marca": "não informado",
+   "tamanho": "23l",
+   "unidade": "l",
+   "preco_por_unidade": 21.6957,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -296,7 +508,17 @@
    "encarte": "Folheto de Natal + Grande Feira de Natal",
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "rocadeira mestra 43cc",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -309,7 +531,17 @@
    "encarte": "Folheto de Natal + Grande Feira de Natal",
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "vaso sanitario acqua idea all",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -322,7 +554,17 @@
    "encarte": "Folheto de Natal + Grande Feira de Natal",
    "obs": "Black no Natal · conferir validade na loja",
    "fonte": "https://www.facebook.com/groups/1030476994954615/permalink/1839402670728706/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "martelete perfurador makita",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -335,7 +577,17 @@
    "encarte": "Natal Colombo — amigo secreto",
    "obs": "à vista · 15 a 20/12",
    "fonte": "https://www.facebook.com/lojascolombo090/posts/pfbid02W2htkdCKjePhx6gwLqVKfvCxwJyeKXkxesm1Ad4wCnbgoDVgRtVYTQwyZMQ53bJQl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "geladeira electrolux 380l frost free inverter",
+   "marca": "não informado",
+   "tamanho": "380l",
+   "unidade": "l",
+   "preco_por_unidade": 6.8395,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "loja",
@@ -348,7 +600,17 @@
    "encarte": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
    "obs": "à vista · 01 a 31/12",
    "fonte": "https://www.threads.com/@renatodokarate/post/DgnnsOfnD5E",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "freezer consul 528l 2 portas",
+   "marca": "não informado",
+   "tamanho": "528l",
+   "unidade": "l",
+   "preco_por_unidade": 6.818,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -359,7 +621,17 @@
    "validade": "08/12/2026",
    "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "biscoito bauducco speculoos 84g",
+   "marca": "não informado",
+   "tamanho": "84g",
+   "unidade": "kg",
+   "preco_por_unidade": 11.7857,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -370,7 +642,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "alface unidade",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -381,7 +663,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "sabonete ype 85g",
+   "marca": "não informado",
+   "tamanho": "85g",
+   "unidade": "kg",
+   "preco_por_unidade": 16.3529,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -392,7 +684,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "detergente zavaski 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "preco_por_unidade": 3.16,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -403,7 +705,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "lava loucas limpol 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "preco_por_unidade": 3.98,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -414,7 +726,17 @@
    "validade": "16/12/2026",
    "encarte": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "alface crespa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -429,7 +751,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "creme de leite ccgl",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -440,7 +770,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "massa coroa com ovos 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "preco_por_unidade": 5.38,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -451,7 +791,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cerveja proibida lata 473ml",
+   "marca": "não informado",
+   "tamanho": "473ml",
+   "unidade": "L",
+   "preco_por_unidade": 6.3002,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -466,7 +816,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "biscoito luanitos maria",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -481,7 +839,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vencida",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "dueto petitosa ervilha milho",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -496,7 +862,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "risoles a milanesa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -507,7 +881,17 @@
    "validade": "16/12/2026",
    "encarte": "Dia do Feirão 16/12/2026 (vencido, referência)",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "brocolis",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -518,7 +902,17 @@
    "validade": "16/12/2026",
    "encarte": "Dia do Feirão 16/12/2026 (vencido, referência)",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "alface americana",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -529,7 +923,17 @@
    "validade": "15/12/2026",
    "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "risoles grande de carne 150g",
+   "marca": "não informado",
+   "tamanho": "150g",
+   "unidade": "kg",
+   "preco_por_unidade": 19.9333,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -540,7 +944,17 @@
    "validade": "15/12/2026",
    "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "lombo canadense pamplona 180g",
+   "marca": "não informado",
+   "tamanho": "180g",
+   "unidade": "kg",
+   "preco_por_unidade": 16.6111,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -551,7 +965,17 @@
    "validade": "08/12/2026",
    "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "lombo canadense pamplona 180g",
+   "marca": "não informado",
+   "tamanho": "180g",
+   "unidade": "kg",
+   "preco_por_unidade": 16.6111,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -562,7 +986,17 @@
    "validade": "02/12/2026",
    "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 1,49)",
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cenoura",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -573,7 +1007,17 @@
    "validade": "02/12/2026",
    "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 2,49)",
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "laranja suco",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -584,7 +1028,17 @@
    "validade": "02/12/2026",
    "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 2,49)",
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "chuchu",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -595,7 +1049,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cerveja schin lata 473ml",
+   "marca": "não informado",
+   "tamanho": "473ml",
+   "unidade": "L",
+   "preco_por_unidade": 6.7442,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -606,7 +1070,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "farinha de trigo orquidea 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "preco_por_unidade": 3.59,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -617,7 +1091,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "leite integral dalia 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "preco_por_unidade": 3.88,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -628,7 +1112,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "leite santa clara 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "preco_por_unidade": 3.88,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -643,7 +1137,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "lentilha cbs tp2",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -654,7 +1156,17 @@
    "validade": "16/12/2026",
    "encarte": "Dia do Feirão 16/12/2026 (vencido, referência)",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "banana prata",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -665,7 +1177,17 @@
    "validade": "15/12/2026",
    "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "lentilha cbs 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "preco_por_unidade": 9.975,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -676,7 +1198,17 @@
    "validade": "10/12/2026",
    "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "manteiga friolack com sal 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "preco_por_unidade": 19.95,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -687,7 +1219,17 @@
    "validade": "08/12/2026",
    "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "lentilha cbs 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "preco_por_unidade": 9.975,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -698,7 +1240,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "leite condensado italac 395g",
+   "marca": "não informado",
+   "tamanho": "395g",
+   "unidade": "kg",
+   "preco_por_unidade": 12.3544,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -709,7 +1261,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "morango bandeja",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -724,7 +1286,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "margarina doriana light",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -739,7 +1309,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "linguica alibem fina calabresa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -750,7 +1328,17 @@
    "validade": "16/12/2026",
    "encarte": "Dia do Feirão 16/12/2026 (vencido, referência)",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "batata rosa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -761,7 +1349,17 @@
    "validade": "16/12/2026",
    "encarte": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "morango bandeja 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "preco_por_unidade": 24.95,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -772,7 +1370,17 @@
    "validade": "10/12/2026",
    "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "pao de sanduiche panitts 450g",
+   "marca": "não informado",
+   "tamanho": "450g",
+   "unidade": "kg",
+   "preco_por_unidade": 11.0889,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -783,7 +1391,17 @@
    "validade": "02/12/2026",
    "encarte": "Ofertas do Hortifruti 02/12/2026 (vencido, referência; no clube R$ 3,99)",
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid0zYo6MDoB9Dg51TSNUGZykgK3VGp8hG7TTjPyzUyW6uNh4fxrr1hSPSYPt5YG2fLAl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "maca fuji",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -794,7 +1412,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cerveja heineken lata 473ml",
+   "marca": "não informado",
+   "tamanho": "473ml",
+   "unidade": "L",
+   "preco_por_unidade": 11.5856,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -809,7 +1437,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "cerveja heineken",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -820,7 +1456,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "desinfetante sanol 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "preco_por_unidade": 2.945,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -835,7 +1481,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "nata biolat",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -850,7 +1504,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "pepino conserva ivoti tradicional",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -861,7 +1523,17 @@
    "validade": "14/12/2026",
    "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "galinha caipira congelada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -872,7 +1544,17 @@
    "validade": "conferir na loja",
    "encarte": "Ofertas Nestlé (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/ofertas-nestle",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "leite ninho uht integral 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "preco_por_unidade": 6.29,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -887,7 +1569,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "linguica seara calabresa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -902,7 +1592,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "refrigerante pepsi",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -913,7 +1611,17 @@
    "validade": "16/12/2026",
    "encarte": "Dia do Feirão 16/12/2026 (vencido, referência)",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "coxa com sobrecoxa de frango",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -924,7 +1632,17 @@
    "validade": "10/12/2026",
    "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "pepino em conserva ivoti 250g",
+   "marca": "não informado",
+   "tamanho": "250g",
+   "unidade": "kg",
+   "preco_por_unidade": 27.96,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -935,7 +1653,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "energetico red horse 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "preco_por_unidade": 3.895,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -950,7 +1678,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "chopp adoma puro malte",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -961,7 +1697,17 @@
    "validade": "10/12/2026",
    "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "coxa e sobrecoxa de frango congelada tradicional",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -972,7 +1718,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "papel higienico florax 12 rolos x 20m",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "preco_por_unidade": 0.74,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -983,7 +1739,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "feijao preto namorado 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "preco_por_unidade": 8.99,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -994,7 +1760,17 @@
    "validade": "15/12/2026",
    "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ovos brancos bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "preco_por_unidade": 0.4495,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1005,7 +1781,17 @@
    "validade": "08/12/2026",
    "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ovos brancos bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "preco_por_unidade": 0.4495,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1016,7 +1802,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "amaciante downy 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "preco_por_unidade": 9.49,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1027,7 +1823,17 @@
    "validade": "16/12/2026",
    "encarte": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ovos brancos grandes bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "preco_por_unidade": 0.495,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1042,7 +1848,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vencida",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "doce leite parmalat uru",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1057,7 +1871,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "pizza lebon frango com requeijao",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1072,7 +1894,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "pizza lebon calabresa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1087,7 +1917,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "pizza lebon lombo com requeijao",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1098,7 +1936,17 @@
    "validade": "15/12/2026",
    "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "papel higienico florax folha dupla 12 rolos",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "preco_por_unidade": 0.8325,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1109,7 +1957,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "doritos 183g",
+   "marca": "não informado",
+   "tamanho": "183g",
+   "unidade": "kg",
+   "preco_por_unidade": 54.5902,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1120,7 +1978,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "paleta suina com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1135,7 +2003,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "bombom nestle caixa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1150,7 +2026,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "bombom nestle especialidades 10 desc",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1161,7 +2045,17 @@
    "validade": "16/12/2026",
    "encarte": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ameixa nacional",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1172,7 +2066,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ovos brancos 30 unidades",
+   "marca": "não informado",
+   "tamanho": "30un",
+   "unidade": "un",
+   "preco_por_unidade": 0.396,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1183,7 +2087,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "linguica borussia 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "preco_por_unidade": 23.76,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1194,7 +2108,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "lava roupas em po omo lavagem perfeita 800g",
+   "marca": "não informado",
+   "tamanho": "800g",
+   "unidade": "kg",
+   "preco_por_unidade": 14.8625,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1205,7 +2129,17 @@
    "validade": "16/12/2026",
    "encarte": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ovos vermelhos grandes bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "preco_por_unidade": 0.595,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1216,7 +2150,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "pernil suino com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1227,7 +2171,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "carre suino com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1238,7 +2192,17 @@
    "validade": "16/12/2026",
    "encarte": "Dia do Feirão 16/12/2026 (vencido, referência)",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "ave natalina temperada congelada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1253,7 +2217,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "sui pernil sem pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1264,7 +2236,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "papel higienico stylus folha dupla 20m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "preco_por_unidade": 0.695,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1279,7 +2261,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "bacon pamplona fatiado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1290,7 +2280,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "papel higienico plush folha dupla 20m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "preco_por_unidade": 0.6995,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1305,7 +2305,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "nata petry",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1316,7 +2324,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "papel higienico mimmo folha dupla 30m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "30m",
+   "unidade": "m",
+   "preco_por_unidade": 0.53,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1327,7 +2345,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/limpeza/cuidados-com-o-banheiro/papel-higienico",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "papel higienico duetto folha dupla 20m 12 rolos",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "preco_por_unidade": 0.795,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1338,7 +2366,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "farinha de trigo panfacil 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "preco_por_unidade": 3.198,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1349,7 +2387,17 @@
    "validade": "14/12/2026",
    "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "file de peito de frango congelado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1364,7 +2412,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "queijo coalho friolack com oregano",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1375,7 +2431,17 @@
    "validade": "16/12/2026",
    "encarte": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "uva rosa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1386,7 +2452,17 @@
    "validade": "27/11/2026",
    "encarte": "Black Friday 26–27/11/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/reel/DgMtDrSub1a/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "arroz branco maninho 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "preco_por_unidade": 3.538,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1397,7 +2473,17 @@
    "validade": "20/12/2026",
    "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cafe soluvel iguacu lata leve 200g pague 190g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "preco_por_unidade": 94.95,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1408,7 +2494,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "arroz parboilizado super ouro tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "preco_por_unidade": 3.958,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1419,7 +2515,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "arroz branco namorado tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "preco_por_unidade": 3.98,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1430,7 +2536,17 @@
    "validade": "16/12/2026",
    "encarte": "Terça e Quarta do Horti 15 e 16/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02rr2JDt9j2N2PG67iwvcPHvwniNE6hpG7GQ75zP7U6P6524CFrHdTC9GjiYdCvB4Bl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "melancia inteira",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1441,7 +2557,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "costelinha suina com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1456,7 +2582,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "sui salsichao borrussia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1471,7 +2605,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "bacon aurora",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1486,7 +2628,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "nata",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1497,7 +2647,17 @@
    "validade": "15/12/2026",
    "encarte": "Oferta terça-feira 15/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/Dg80gDWN7H4/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "bacon fricasa pedacos",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1508,7 +2668,17 @@
    "validade": "08/12/2026",
    "encarte": "Oferta terça-feira 08/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgqtNSmN1dP/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "bacon fricasa pedacos",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1519,7 +2689,17 @@
    "validade": "20/12/2026",
    "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cafe soluvel iguacu lata leve 200g pague 190g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "preco_por_unidade": 99.95,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1530,7 +2710,17 @@
    "validade": "14/04/2024",
    "encarte": "Encarte página oficial 11 a 14/04/2024 (vencido, referência)",
    "fonte": "https://www.redeavila.com.br/ofertas",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "arroz nosso prato tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "preco_por_unidade": 4.198,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1541,7 +2731,17 @@
    "validade": "conferir na loja",
    "encarte": "Loja online (preço publicado, conferir)",
    "fonte": "https://www.rissul.com.br/mercearia/cereais/arroz",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "arroz branco rozcato tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "preco_por_unidade": 4.338,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1552,7 +2752,17 @@
    "validade": "20/12/2026",
    "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "preco_por_unidade": 43.98,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1563,7 +2773,17 @@
    "validade": "20/12/2026",
    "encarte": "Arrastão de Ofertas 18 a 20/12/2026 (capa, limite 6 un. por CPF)",
    "fonte": "https://www.instagram.com/p/DhEUJaQASV8/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "preco_por_unidade": 47.98,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1574,7 +2794,17 @@
    "validade": "14/12/2026",
    "encarte": "Super Oferta 14/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/100063652221667/posts/pfbid064TiFR3HLrNCjrk8qtn6sERFzUmYuGn9erEfPHqnL3ESpnQetvKhzjU4DYbiC5cSl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "carne moida de 2a",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1585,7 +2815,17 @@
    "validade": "14/12/2026",
    "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "carne moida",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1596,7 +2836,17 @@
    "validade": "29/11/2026",
    "encarte": "Fecha Mês até 29/11/2026 Facebook oficial (vencido, referência)",
    "fonte": "https://www.facebook.com/reel/1991012211871677/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "costela bovina",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1607,7 +2857,17 @@
    "validade": "16/12/2026",
    "encarte": "Dia do Feirão 16/12/2026 (vencido, referência)",
    "fonte": "https://www.threads.com/@bruno_silva00006/post/DhCLFi9lqq8",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "carne bovina para panela",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1618,7 +2878,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "costela minga bovina resfriada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1629,7 +2899,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "carne moida bovina",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "clube",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1640,7 +2920,17 @@
    "validade": "14/12/2026",
    "encarte": "Segunda do Frango 14/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/diehlatacadista/posts/pfbid0qm7sCNKhiJrMsYgtvGeLK2BJtqQ3S9yWHDX8JCC6KYVD73u5q9B4mTBA4pwX3Gf9l",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "coracao de frango congelado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1651,7 +2941,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "costela especial bovina resfriada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1666,7 +2966,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "bovina alcatra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1681,7 +2989,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "bovina maminha",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   },
   {
    "tipo": "mercado",
@@ -1692,7 +3008,17 @@
    "validade": "10/12/2026",
    "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "alcatra e maminha pedacos",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1703,7 +3029,17 @@
    "validade": "11/12/2026",
    "encarte": "Sexta da Carne 11/12/2026 (vencido, referência)",
    "fonte": "https://www.facebook.com/redeavila/posts/pfbid02pW47TPJp1DBDTY1BLhvKNfX9TSKUbnEc4UfSS1y6AvCzkSyCzGEu9StnY9jcxbYXl",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "picanha fatiada bordon resfriada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1714,7 +3050,17 @@
    "validade": "10/12/2026",
    "encarte": "Oferta quinta-feira 10/12/2026 Instagram (vencido, referência)",
    "fonte": "https://www.instagram.com/p/DgyXOpZNUTM/",
-   "origem": "conferido em fonte"
+   "origem": "conferido em fonte",
+   "produto_normalizado": "bolinha picanha alcatra maminha",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado",
+   "ultima_conferencia": "não informado",
+   "preservado": false
   },
   {
    "tipo": "mercado",
@@ -1729,7 +3075,15 @@
    "fonte_bloqueada": true,
    "ultima_conferencia": "19/12/2026",
    "estado_validade": "vigente",
-   "origem": "preservado: fonte bloqueada, último dado bom"
+   "origem": "preservado: fonte bloqueada, último dado bom",
+   "produto_normalizado": "bovina bolinha",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "preco_por_unidade": null,
+   "tipo_preco": "normal",
+   "cidade": "não informado",
+   "data_coleta": "não informado"
   }
  ]
 }
