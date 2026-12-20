@@ -116,6 +116,7 @@ const linkMercado=(nome,encarte,pagina)=>'encartes-mercado.html?'+new URLSearchP
   Object.assign(tipo==='loja'?{tipo:'loja'}:{},{mercado:nome},
     encarte?{encarte}:{},pagina&&pagina>1?{pagina:String(pagina)}:{},{v:'20261219maxireal2'})).toString();
 
+const paginasDe=e=>[...(e.arquivos||[]),...(e.arquivos_historicos||[])];
 function cartaoEncarte(e){
   const [classe,rotulo]=estadoDe(e);
   const capa=e.arquivos.find(a=>a.tipo!=='pdf');
@@ -123,15 +124,15 @@ function cartaoEncarte(e){
     <div class="capa">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
     <span class="estado ${classe}">${rotulo}</span></div>
     <div class="corpo"><h3>${esc(e.titulo)}</h3>
-    <div class="meta">🗓️ ${esc(e.validade||'validade não publicada')}<br>💾 ${e.arquivos.length} página(s) salvas neste site</div>
+    <div class="meta">🗓️ ${esc(e.validade||'validade não publicada')}<br>💾 ${paginasDe(e).length} página(s) salvas neste site${(e.arquivos_historicos||[]).length?' (inclui cópia histórica preservada)':''}</div>
     <span class="folhear">📖 Folhear aqui →</span></div></a>`;
 }
 
 function folheador(e){
   encarteAberto=e;
-  const total=e.arquivos.length;
+  const paginas=paginasDe(e);const total=paginas.length;
   paginaAtual=Math.min(Math.max(1,paginaAtual),Math.max(1,total));
-  const atual=e.arquivos[paginaAtual-1];
+  const atual=paginas[paginaAtual-1];
   const [classe,rotulo]=estadoDe(e);
   const grande=!atual?'<div class="vazio" style="margin:14px">⚠️ Ainda não deu para baixar este encarte — a fonte bloqueou o robô. O script tenta de novo todo dia.</div>'
     :atual.tipo==='pdf'
@@ -150,7 +151,7 @@ function folheador(e){
       ${atual&&atual.tipo!=='pdf'?'<button class="btn-claro" id="pag-zoom" type="button">🔍 Ampliar</button>':''}
       ${atual?`<a class="btn-claro" href="${esc(atual.arquivo)}" download>⬇️ Baixar</a>`:''}
     </div>
-    ${total>1?`<div class="miniaturas">${e.arquivos.map((a,i)=>a.tipo==='pdf'
+    ${total>1?`<div class="miniaturas">${paginas.map((a,i)=>a.tipo==='pdf'
       ?`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="PDF"><span style="display:grid;place-items:center;width:64px;height:82px;background:var(--cartao2);border-radius:9px;font-size:26px">📄</span><small>PDF</small></button>`
       :`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="Página ${i+1}"><img src="${esc(a.miniatura||a.arquivo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><small>${i+1}</small></button>`).join('')}</div>`:''}`:''}
   </article>`;
@@ -159,7 +160,7 @@ function folheador(e){
 function ligarFolheador(){
   const ir=p=>{
     if(!encarteAberto)return;
-    paginaAtual=Math.min(Math.max(1,p),encarteAberto.arquivos.length);
+    paginaAtual=Math.min(Math.max(1,p),paginasDe(encarteAberto).length);
     const url=linkMercado(encarteAberto.nome,encarteAberto.id||encarteAberto.titulo,paginaAtual);
     history.replaceState(null,'',url);
     $('#folheador').outerHTML=folheador(encarteAberto);
