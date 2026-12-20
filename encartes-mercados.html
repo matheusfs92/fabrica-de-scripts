@@ -627,7 +627,8 @@ const chaveGrupo=p=>semAcento(p.produto).replace(/\d+.*$/,'').trim();
 const dataValidade=p=>{const m=String(p.validade||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
 /* referência = encarte vencido OU validade já passada (ex.: Ávila
    abril/2024): nunca entra em menor preço, destaque nem carrinho */
-const ehReferencia=p=>{if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
+const ehReferencia=p=>{if(p.estado_validade==='vencida')return true;
+  if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
   const d=dataValidade(p),hoje=new Date();hoje.setHours(0,0,0,0);return !!(d&&d<hoje)};
 let produtos=[],categoria='todos',ordenacao='menor';
 
@@ -676,6 +677,7 @@ function renderPrecos(){
      <div class="info"><h3>${esc(p.produto)}</h3>
       <span class="etiqueta ${ref?'ref':''}">${ref?'referência · vencido':ehMenor?'🏆 menor preço':p.categoria==='higiene'?'🧴 higiene':'🧺 cesta'}</span>
       <div class="meta"><b>${esc(p.mercado)}</b> · ${esc(p.encarte||'')} ${p.validade?'· '+esc(p.validade):''}
+      ${p.preservado?'· ⚠️ fonte bloqueada hoje — última conferência '+esc(p.ultima_conferencia||'anterior'):''}
       ${p.fonte?'· fonte registrada nos dados':''}</div></div>
      <div class="lado"><div class="preco ${ehMenor&&!ref?'menor':''}">${dinheiro(p.preco)}</div>
       <button class="mais" type="button" aria-label="Adicionar ${esc(p.produto)} à lista" data-add="${esc(p.produto)}|${p.preco}|${esc(p.mercado)}">+</button></div>
@@ -1259,6 +1261,7 @@ try{
     return null;
   }
   function referenciaMercado(p){
+    if(p.estado_validade==='vencida')return true;
     if(/vencido|refer/i.test((p.encarte||'')+' '+(p.validade||'')))return true;
     var d=parseData(p.validade);return !!(d&&d<hoje());
   }
@@ -1285,7 +1288,7 @@ try{
       }
       ((dados&&dados.produtos)||[]).concat((conferidos&&conferidos.produtos)||[]).forEach(function(p){
         add({produto:p.produto,lugar:p.mercado,preco:p.preco,tipo:'mercado',referencia:referenciaMercado(p),
-             detalhe:p.encarte||'preço publicado',validade:p.validade||'',data:isoDe(p.validade),fonte:p.fonte});
+             detalhe:(p.encarte||'preço publicado')+(p.preservado?' · ⚠️ fonte bloqueada, última conferência '+(p.ultima_conferencia||'anterior'):''),validade:p.validade||'',data:isoDe(p.validade),fonte:p.fonte});
       });
       ((lojas&&lojas.lojas)||[]).forEach(function(l){
         (l.produtos||[]).forEach(function(p){
