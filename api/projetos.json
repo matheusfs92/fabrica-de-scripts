@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-19T21:22:37.307896+00:00",
+ "atualizado_em": "2026-12-20T13:14:27.335089+00:00",
  "projetos_principais": [
   {
    "id": "emprego-no-brasil",
@@ -187,6 +187,11 @@
    "arquivo": "loja-de-scripts.html",
    "titulo": "Loja de Scripts — Matheus Farias",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/loja-de-scripts.html"
+  },
+  {
+   "arquivo": "loja-mare-movimento.html",
+   "titulo": "Maré &amp; Movimento — Biquínis, Maiôs e Academia Feminina",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/loja-mare-movimento.html"
   },
   {
    "arquivo": "mapa-projetos.html",

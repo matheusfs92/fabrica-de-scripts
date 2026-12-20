@@ -1,7 +1,7 @@
 {
  "nome": "Encartes São Leopoldo — API pública",
  "descricao": "Encartes, preços e histórico de mercados e lojas de São Leopoldo/RS, coletados por script com fonte e data. JSON estático, sem chave, feito para IAs e programas lerem.",
- "atualizado_em": "2026-12-19T23:51:25.767429+00:00",
+ "atualizado_em": "2026-12-20T13:14:27.324440+00:00",
  "cidade": "São Leopoldo/RS",
  "moeda": "BRL",
  "endpoints": {
@@ -27,7 +27,7 @@
   "encartes": 43,
   "copias_salvas": 43,
   "arquivos_salvos": 186,
-  "precos": 141,
+  "precos": 112,
   "historico_precos_mercados": 115,
   "historico_precos_lojas": 26,
   "lojas": 9
