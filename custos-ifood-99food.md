@@ -4,6 +4,20 @@ Site para comparar todos os custos de ter loja no iFood e na 99Food no Brasil, c
 
 Abrir: https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food.html
 
+## Mapa de páginas (20/12/2026)
+
+A página gigante virou hub + páginas temáticas, como os outros sites. Os números digitados ficam salvos no aparelho e valem para todas.
+
+- Resumo/hub: `custos-ifood-99food.html`
+- Calculadora + venda direta: `custos-calculadora.html`
+- Cardápio e preço ideal: `custos-cardapio.html`
+- Impostos e regime: `custos-impostos.html`
+- Motoboy e promoções: `custos-motoboy-promocao.html`
+- Abertura e começar do zero (casa, sem equipamento, enxuto, tudo novo): `custos-comecar-zero.html`
+- Qual escolher, cenários, PDF e CSV: `custos-decisao.html`
+- Custos escondidos e fontes: `custos-fontes.html`
+- Visual e contas compartilhados: `custos-ifood-99food.css` e `custos-ifood-99food.js`
+
 ## Como usar
 
 1. **Comparativo**: vê comissão, pagamento online, mensalidade e entrega de cada plano.
