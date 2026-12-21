@@ -11,6 +11,28 @@
       "por_pedido_brl": 0.55,
       "regra": "advogado R$ 150/mês + consultas R$ 600/ano + processo exposto R$ 15.400 × chance 10%/ano ÷ 12",
       "aviso": "Simulação editável; não é previsão nem promessa de resultado jurídico."
+    },
+    "custos_escondidos_padrao": {
+      "itens": [
+        "salário do dono/pró-labore",
+        "perdas e desperdício",
+        "reserva troca de equipamento",
+        "alvará e licenças",
+        "uniforme, exame e treinamento"
+      ],
+      "prolabore_mes_brl": 1000,
+      "perdas_pct_custo_produto": 3,
+      "equipamento_valor_brl": 9000,
+      "equipamento_meses": 60,
+      "equipamento_mes_brl": 150,
+      "alvara_licencas_ano_brl": 900,
+      "alvara_mes_brl": 75,
+      "uniforme_exame_treinamento_pessoa_ano_brl": 480,
+      "pessoas": 1,
+      "uniforme_mes_brl": 40,
+      "mensal_fixo_mes_brl": 1265,
+      "regra": "perdas por pedido; outros quatro diluídos nos pedidos/mês; entra uma vez só em lucro, preço, pizza, promoção, meta, slides, PDF/CSV",
+      "aviso": "Padrões editáveis de simulação, não preço de mercado garantido. Se já estiver nos fixos/equipe, zerar um dos dois."
     }
   },
   "exemplos": [
@@ -18,64 +40,67 @@
       "nome": "Açaí",
       "ticket_brl": 53,
       "lucro_pedido_brl": {
-        "ifood_entrega": 2.5,
-        "food99_entrega": 4.22,
-        "venda_direta": 7.26
+        "ifood_entrega": -0.05,
+        "food99_entrega": 1.67,
+        "venda_direta": 4.71
       },
       "lucro_mes_brl": {
-        "ifood_entrega": 1500.07,
-        "food99_entrega": 2533.87,
-        "venda_direta": 4355.67
+        "ifood_entrega": -32.05,
+        "food99_entrega": 1001.75,
+        "venda_direta": 2823.55
       },
       "fonte_ticket": "levantamento aiqfome citado pela Teknisa, conferido em 2026-12-20",
       "juridico_pedido_brl": 0.55,
       "preco_recomendado_brl": {
-        "ifood_entrega": 63.3,
-        "food99_entrega": 58.56,
+        "ifood_entrega": 68.12,
+        "food99_entrega": 62.37,
         "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
-      }
+      },
+      "ocultos_pedido_brl": 2.55
     },
     {
       "nome": "Cachorro-quente",
       "ticket_brl": 28,
       "lucro_pedido_brl": {
-        "ifood_entrega": 1.83,
-        "food99_entrega": 0.02,
-        "venda_direta": 0.41
+        "ifood_entrega": -0.49,
+        "food99_entrega": -2.29,
+        "venda_direta": -1.9
       },
       "lucro_mes_brl": {
-        "ifood_entrega": 1095.87,
-        "food99_entrega": 14.67,
-        "venda_direta": 246.47
+        "ifood_entrega": -293.12,
+        "food99_entrega": -1374.32,
+        "venda_direta": -1142.52
       },
       "fonte_ticket": "cardápio público de lanchonete do Centro de São Leopoldo/RS, sem data visível no cardápio indexado",
       "juridico_pedido_brl": 0.55,
       "preco_recomendado_brl": {
-        "ifood_entrega": 32.36,
-        "food99_entrega": 34.09,
+        "ifood_entrega": 36.61,
+        "food99_entrega": 37.47,
         "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
-      }
+      },
+      "ocultos_pedido_brl": 2.32
     },
     {
       "nome": "Xis gaúcho",
       "ticket_brl": 28.9,
       "lucro_pedido_brl": {
-        "ifood_entrega": 0.49,
-        "food99_entrega": -1.18,
-        "venda_direta": -0.7
+        "ifood_entrega": -1.82,
+        "food99_entrega": -3.5,
+        "venda_direta": -3.02
       },
       "lucro_mes_brl": {
-        "ifood_entrega": 296.17,
-        "food99_entrega": -708.89,
-        "venda_direta": -419.85
+        "ifood_entrega": -1093.68,
+        "food99_entrega": -2098.74,
+        "venda_direta": -1809.7
       },
       "fonte_ticket": "cardápio público de delivery de São Leopoldo/RS publicado em 2026-11-05",
       "juridico_pedido_brl": 0.55,
       "preco_recomendado_brl": {
-        "ifood_entrega": 35.97,
-        "food99_entrega": 36.96,
+        "ifood_entrega": 40.23,
+        "food99_entrega": 40.34,
         "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
-      }
+      },
+      "ocultos_pedido_brl": 2.32
     }
   ]
 }
