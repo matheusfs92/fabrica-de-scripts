@@ -34,7 +34,7 @@ function restaurarEstadoCustos(){
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=id=>{const el=$(id);return el?parseFloat(String(el.value).replace(/\s/g,'').replace(',','.'))||0:0};
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261221aplicar1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261221recomendado1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -198,7 +198,17 @@ function cartao(r){
  <div class="linha">Custo total por pedido<b>${fmt(r.custoPedido)}</b></div>
  </div>
  <p>Ponto de equilíbrio: <b>${r.equilibrio?r.equilibrio+' pedidos/mês':'não fecha nem com 20 mil pedidos nestas condições'}</b> (hoje ${r.pedidos}).</p>
+ <p><b>⭐ Preço recomendado: ${r.precoRecomendado?fmt(r.precoRecomendado):'não fecha nestas condições'} por item.</b> Ele usa os custos da operação e uma margem saudável padrão de ${margemRecomendadaTexto()} depois de tudo; não usa tua meta editável.</p>
  <p>Preço ideal para lucrar <b>${num('lucroDesejado')}% ou ${fmt(num('lucroDesejadoReais'))} por pedido</b> — o que exigir mais — já com imposto e custo fixo: <b>${r.precoNecessario?fmt(r.precoNecessario):'não fecha nestas condições'}</b> por item (hoje ${fmt(num('preco'))}), mantendo o resto igual.</p></article>`;
+}
+const MARGEM_SAUDAVEL_RECOMENDADA=.15;
+function margemRecomendadaTexto(){return (MARGEM_SAUDAVEL_RECOMENDADA*100).toFixed(0)+'%'}
+function diferencaRecomendadoTexto(recomendado,atual,idealMeta){
+ if(!recomendado)return 'não fecha nestas condições';
+ const atualTxt=Math.abs(recomendado-atual)<.005?'igual ao preço atual':(recomendado>atual?'faltam '+fmt(recomendado-atual)+' para o preço atual chegar nele':'está '+fmt(atual-recomendado)+' abaixo do preço atual');
+ if(!idealMeta)return atualTxt+' · tua meta não fecha';
+ const metaTxt=Math.abs(recomendado-idealMeta)<.005?'igual ao preço da tua meta':(recomendado>idealMeta?fmt(recomendado-idealMeta)+' acima do preço da tua meta':fmt(idealMeta-recomendado)+' abaixo do preço da tua meta');
+ return atualTxt+' · '+metaTxt;
 }
 function metaLucroTexto(){return num('lucroDesejado')+'% ou '+fmt(num('lucroDesejadoReais'))+' por pedido'}
 function diferencaPrecoTexto(ideal,atual){
@@ -211,15 +221,24 @@ function renderPrecoIdealMeta(a,b){
  const alvo=document.getElementById('precoIdealMeta');
  if(!alvo||alvo.closest('[aria-hidden="true"]'))return null;
  const atual=num('preco'), itens=Math.max(.1,num('itens'));
- const diretaTicket=precoIdealCanal('direta',{custo:atual*itens*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos);
+ const itemDireta={custo:atual*itens*num('custoProduto')/100,embalagem:num('embalagem')};
+ const diretaTicket=precoIdealCanal('direta',itemDireta,a.pedidos);
+ const diretaRecomendadoTicket=precoRecomendadoCanal('direta',itemDireta,a.pedidos);
  const canais=[
-  {nome:a.nome,ideal:a.precoNecessario},
-  {nome:b.nome,ideal:b.precoNecessario},
-  {nome:'Venda direta',ideal:diretaTicket?diretaTicket/itens:0}
+  {nome:a.nome,ideal:a.precoNecessario,recomendado:a.precoRecomendado},
+  {nome:b.nome,ideal:b.precoNecessario,recomendado:b.precoRecomendado},
+  {nome:'Venda direta',ideal:diretaTicket?diretaTicket/itens:0,recomendado:diretaRecomendadoTicket?diretaRecomendadoTicket/itens:0}
  ];
- alvo.innerHTML=`<h4>🎯 Preço ideal para tua meta</h4>
+ alvo.innerHTML=`<section class="preco-recomendado" aria-label="Preço recomendado independente da meta">
+ <h4>⭐ Preço recomendado</h4>
+ <p><b>Este preço não usa tua meta.</b> Ele nasce dos custos informados — produto, embalagem, canal, entrega, imposto, promoção e contas do mês rateadas — e deixa uma <b>margem saudável padrão de ${margemRecomendadaTexto()}</b> depois de tudo. Em linguagem simples: de cada R$ 100 vendidos nesse preço, sobram R$ 15 antes de qualquer meta maior que tu inventar. Se mudar só “lucro desejado”, ele não muda; se mudar custo, entrega, imposto ou fixos, ele muda.</p>
+ <div class="meta-ideal-grid">${canais.map(c=>`<div class="meta-ideal-canal recomendado-canal"><span>${c.nome}</span><b>${c.recomendado?fmt(c.recomendado):'não fecha'}</b><small>${diferencaRecomendadoTexto(c.recomendado,atual,c.ideal)}</small></div>`).join('')}</div>
+ </section>
+ <section class="preco-meta-editavel" aria-label="Preço ideal para a meta editável">
+ <h4>🎯 Preço ideal para tua meta</h4>
  <p>Meta atual: <b>${metaLucroTexto()}</b> — vale a maior exigência. Preço atual: <b>${fmt(atual)} por item</b>${itens!==1?' · ticket de '+fmt(atual*itens):''}. O lucro no preço atual continua o mesmo; o que muda aqui é o preço necessário. Custo do produto congelado em <b>${fmt(atual*itens*num('custoProduto')/100)} por pedido</b> (${num('custoProduto')}% do preço atual): subir o preço não encarece o ingrediente.</p>
- <div class="meta-ideal-grid">${canais.map(c=>`<div class="meta-ideal-canal"><span>${c.nome}</span><b>${c.ideal?fmt(c.ideal):'não fecha'}</b><small>${c.ideal?diferencaPrecoTexto(c.ideal,atual):'a meta passa do que a conta aguenta nestas condições'}</small></div>`).join('')}</div>`;
+ <div class="meta-ideal-grid">${canais.map(c=>`<div class="meta-ideal-canal"><span>${c.nome}</span><b>${c.ideal?fmt(c.ideal):'não fecha'}</b><small>${c.ideal?diferencaPrecoTexto(c.ideal,atual):'a meta passa do que a conta aguenta nestas condições'}</small></div>`).join('')}</div>
+ </section>`;
  return canais;
 }
 const escapar=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -275,7 +294,7 @@ function contaCanal(lado,preco,custoProduto,embalagem,pedidosForcados,opcoes){
 }
 function contaDireta(pedidos){return contaCanal('direta',num('preco')*num('itens'),num('preco')*num('itens')*num('custoProduto')/100,num('embalagem'),pedidos)}
 function equilibrioDireta(){for(let p=1;p<=20000;p++){if(contaDireta(p).lucroMes>=0)return p}return 0}
-function precoIdealCanal(lado,item,pedidosForcados){
+function precoIdealCanal(lado,item,pedidosForcados,metaFixa){
  const pedidos=Math.max(1,pedidosForcados||num('pedidos'));
  const pl=lado==='direta'?null:plano(lado);
  const percentual=(lado==='direta'?num('diretaPagamentoPct')/100+num('diretaDescontoPct')/100:pl.comissao+.032+(lado==='99'?num('saque99')/100:0))+taxaImpostoAtual();
@@ -289,11 +308,11 @@ function precoIdealCanal(lado,item,pedidosForcados){
   const mensalidade=lado==='direta'?0:pl.mensalidade;
   fixo=item.custo+item.embalagem+(lado==='direta'?num('diretaEntrega')+(num('diretaMarketing')+num('diretaFerramenta'))/pedidos:pl.entrega+num('promo')*num('promoPct')/100+num('outrosPedido'))+somaFixos()/pedidos+mensalidade/pedidos;
  }
- const margem=num('lucroDesejado')/100;
+ const margem=metaFixa?metaFixa.margem:num('lucroDesejado')/100;
  // A meta em reais e por pedido, nao por unidade: no cardapio ela e rateada
  // pela participacao do item no pedido medio, para item barato nao precisar
  // lucrar o mesmo valor absoluto de um lanche inteiro.
- let reais=num('lucroDesejadoReais');
+ let reais=metaFixa?0:num('lucroDesejadoReais');
  if(item&&item.qtd!==undefined&&(item.app!==undefined||item.balcao!==undefined)){
   const precoAtual=lado==='direta'?item.balcao:item.app;
   const atual=contaCanal(lado,precoAtual,item.custo,item.embalagem,pedidos,{cardapio:true});
@@ -303,13 +322,15 @@ function precoIdealCanal(lado,item,pedidosForcados){
  const porReais=(1-percentual)>0?(fixo+reais)/(1-percentual):0;
  return porMargem&&porReais?Math.max(porMargem,porReais):0;
 }
-function precoIdealPrincipal(lado){
- const produtoFixo=num('preco')*num('itens')*num('custoProduto')/100; const f=ticket=>{const r=conta(lado,{ticket,produtoFixo});return r.lucro-Math.max(num('lucroDesejado')/100*ticket,num('lucroDesejadoReais'))};
+function precoIdealPrincipal(lado,metaFixa){
+ const produtoFixo=num('preco')*num('itens')*num('custoProduto')/100; const f=ticket=>{const r=conta(lado,{ticket,produtoFixo});return r.lucro-(metaFixa?metaFixa.margem*ticket:Math.max(num('lucroDesejado')/100*ticket,num('lucroDesejadoReais')))};
  let lo=0,hi=Math.max(1,num('preco')*num('itens'));
  if(f(hi)<0){let achou=false;for(let i=0;i<40;i++){lo=hi;hi*=2;if(f(hi)>=0){achou=true;break}}if(!achou)return 0}
  for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)>=0)hi=mid;else lo=mid}
  return num('itens')?hi/num('itens'):0;
 }
+function precoRecomendadoPrincipal(lado){return precoIdealPrincipal(lado,{margem:MARGEM_SAUDAVEL_RECOMENDADA})}
+function precoRecomendadoCanal(lado,item,pedidosForcados){return precoIdealCanal(lado,item,pedidosForcados,{margem:MARGEM_SAUDAVEL_RECOMENDADA})}
 function renderCardapio(){
  if(!editandoCardapio)$('listaCardapio').innerHTML=cardapio.map((item,i)=>{
   const balcao=contaCanal('balcao',item.balcao,item.custo,item.embalagem,num('pedidos'),{cardapio:true});
@@ -358,7 +379,7 @@ function renderAlertas(a,b,direta){
  $('alertasDireta').innerHTML=dl.map(x=>`<div class="alerta ${x[0]}"><b>${x[1]}</b>${x[2]}</div>`).join('');
 }
 function renderDireta(a,b){
- const d=contaDireta(a.pedidos); d.nome='Venda direta (mesmo volume)'; d.equilibrio=equilibrioDireta(); d.precoIdealMeta=precoIdealCanal('direta',{custo:num('preco')*num('itens')*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos);
+ const d=contaDireta(a.pedidos); d.nome='Venda direta (mesmo volume)'; d.equilibrio=equilibrioDireta(); d.precoIdealMeta=precoIdealCanal('direta',{custo:num('preco')*num('itens')*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos); d.precoRecomendado=precoRecomendadoCanal('direta',{custo:num('preco')*num('itens')*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos);
  const sozinha=contaDireta(); sozinha.nome='Venda direta — canal único'; sozinha.equilibrio=d.equilibrio; d.sozinha=sozinha;
  const melhorApp=a.lucro>=b.lucro?a:b;
  const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
@@ -492,10 +513,10 @@ function exemplosJuntosDados(){
    Object.entries(base).forEach(([id,v])=>{const el=$(id);if(el.type==='checkbox')el.checked=!!v;else el.value=v});
    Object.entries(ex).forEach(([id,v])=>{if(id!=='nota')$(id).value=v});
    const a=conta('if'),b=conta('99');
-   a.precoIdealMeta=precoIdealPrincipal('if'); b.precoIdealMeta=precoIdealPrincipal('99');
+   a.precoIdealMeta=precoIdealPrincipal('if'); b.precoIdealMeta=precoIdealPrincipal('99'); a.precoRecomendado=precoRecomendadoPrincipal('if'); b.precoRecomendado=precoRecomendadoPrincipal('99');
    const direta=contaDireta(a.pedidos); direta.nome='Venda direta (mesmo volume)';
-   direta.precoIdealMeta=precoIdealCanal('direta',{custo:a.ticket*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos);
-   const sozinha=contaDireta(); sozinha.nome='Venda direta — canal único'; sozinha.precoIdealMeta=direta.precoIdealMeta;
+   direta.precoIdealMeta=precoIdealCanal('direta',{custo:a.ticket*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos); direta.precoRecomendado=precoRecomendadoCanal('direta',{custo:a.ticket*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos);
+   const sozinha=contaDireta(); sozinha.nome='Venda direta — canal único'; sozinha.precoIdealMeta=direta.precoIdealMeta; sozinha.precoRecomendado=direta.precoRecomendado;
    const canais=[a,b,direta];
    const melhor=[...canais].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
    const comecar=['casa','enxuto','padrao'].map(cenario=>{
@@ -565,13 +586,13 @@ function renderExemplosJuntos(){
  if(!alvo||alvo.closest('[aria-hidden="true"]'))return null;
  const dados=exemplosJuntosDados(), rec=recomendacaoExemplosJuntos(dados);
  const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
- const canalLinha=(r,ticketAtual)=>`<tr><td><b>${r.nome}</b></td><td>${r.pedidos}</td><td class="${r.lucroAntesFixo>=0?'pos':'neg'}">${sinal(r.lucroAntesFixo)}</td><td>− ${fmt(r.fixoPedido)}</td><td class="${r.lucro>=0?'pos':'neg'}"><b>${sinal(r.lucro)}</b></td><td class="${r.lucroMes>=0?'pos':'neg'}"><b>${sinal(r.lucroMes)}</b></td><td>${pctFmt(r.margem)}</td><td><b>${r.precoIdealMeta?fmt(r.precoIdealMeta):'não fecha'}</b><br><small>${r.precoIdealMeta?diferencaPrecoTexto(r.precoIdealMeta,ticketAtual):'meta não fecha'}</small></td></tr>`;
+ const canalLinha=(r,ticketAtual)=>`<tr><td><b>${r.nome}</b></td><td>${r.pedidos}</td><td class="${r.lucroAntesFixo>=0?'pos':'neg'}">${sinal(r.lucroAntesFixo)}</td><td>− ${fmt(r.fixoPedido)}</td><td class="${r.lucro>=0?'pos':'neg'}"><b>${sinal(r.lucro)}</b></td><td class="${r.lucroMes>=0?'pos':'neg'}"><b>${sinal(r.lucroMes)}</b></td><td>${pctFmt(r.margem)}</td><td><b>${r.precoRecomendado?fmt(r.precoRecomendado):'não fecha'}</b><br><small>${diferencaRecomendadoTexto(r.precoRecomendado,ticketAtual,r.precoIdealMeta)}</small></td><td><b>${r.precoIdealMeta?fmt(r.precoIdealMeta):'não fecha'}</b><br><small>${r.precoIdealMeta?diferencaPrecoTexto(r.precoIdealMeta,ticketAtual):'meta não fecha'}</small></td></tr>`;
  alvo.innerHTML=`<div class="aviso" style="margin:12px 0">${rec.texto}</div>
- <p class="mini">Base igual nos três: <b>600 pedidos/mês</b>, entrega escolhida acima — <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''} — e venda direta com motoboy próprio, mesmos 600 pedidos e mesmo rateio de fixos. Canal único de 300 pedidos aparece separado. Imposto e fixos são os de cada exemplo. <b>Preço ideal da meta</b> usa tua meta atual de <b>${metaLucroTexto()}</b> e muda junto quando tu edita os campos.</p>
+ <p class="mini">Base igual nos três: <b>600 pedidos/mês</b>, entrega escolhida acima — <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''} — e venda direta com motoboy próprio, mesmos 600 pedidos e mesmo rateio de fixos. Canal único de 300 pedidos aparece separado. Imposto e fixos são os de cada exemplo. <b>Preço recomendado</b> usa só custos e margem saudável padrão de <b>${margemRecomendadaTexto()}</b>, sem tua meta. <b>Preço ideal da meta</b> usa tua meta atual de <b>${metaLucroTexto()}</b> e muda junto quando tu edita os campos.</p>
  <div class="grid">${dados.map(d=>`<article class="card" style="grid-column:1/-1">
   <div class="marca">${d.nome.toUpperCase()} · EXEMPLO REAL</div><h3>${d.nome} — ticket ${fmt(d.a.ticket)}</h3>
   <p>Melhor canal: <b>${d.melhor.nome}</b>, <b class="${d.melhor.lucroMes>=0?'pos':'neg'}">${sinal(d.melhor.lucroMes)}/mês</b>. Imposto: <b>${fmt(d.impostoMes)}/mês</b> (${d.imposto.rotulo}, ${d.imposto.efetiva.toFixed(2).replace('.',',')}%). Custos fixos: <b>${fmt(d.fixos)}/mês</b> (${fmt(d.a.fixoPedido)}/pedido).</p>
-  <div class="rolagem"><table><tr><th>Canal</th><th>Pedidos</th><th>Antes dos fixos/pedido</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Margem</th><th>Preço ideal da meta</th></tr>
+  <div class="rolagem"><table><tr><th>Canal</th><th>Pedidos</th><th>Antes dos fixos/pedido</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Margem</th><th>⭐ Preço recomendado</th><th>Preço ideal da meta</th></tr>
   ${canalLinha(d.a,d.a.ticket)}${canalLinha(d.b,d.a.ticket)}${canalLinha(d.direta,d.a.ticket)}${canalLinha(d.sozinha,d.a.ticket)}</table></div>
   ${pizzaCustosHTML(d.melhor,'tela')}
   <div class="resultado">
@@ -597,11 +618,12 @@ function gerarRelatorio3Exemplos(){
    <b class="${classe(r.lucro)}">${sinal(r.lucro)}</b>
    <strong class="${classe(r.lucroMes)}">${sinal(r.lucroMes)}/mês</strong>
    <em>Margem ${pctFmt(r.margem)} · antes dos fixos ${sinal(r.lucroAntesFixo)}/pedido</em>
+   <em><b>⭐ Preço recomendado: ${r.precoRecomendado?fmt(r.precoRecomendado):'não fecha'}</b> · ${diferencaRecomendadoTexto(r.precoRecomendado,r.ticket,r.precoIdealMeta)}</em>
    <em><b>Preço ideal da meta: ${r.precoIdealMeta?fmt(r.precoIdealMeta):'não fecha'}</b>${r.precoIdealMeta?' · '+diferencaPrecoTexto(r.precoIdealMeta,r.ticket):''}</em>
   </div>`;
  $('relatorioImpressao').innerHTML=`<div class="print-doc print-3">
   <div class="print-top"><div><small>CUSTOS DO DELIVERY · IFOOD x 99FOOD x VENDA DIRETA</small><h1>Lucro dos 3 exemplos</h1></div><div class="data">Gerado em ${data}<br>Açaí · cachorro-quente · xis<br>600 pedidos/mês em cada canal</div></div>
-  <div class="print-rec"><b>Resumo:</b> maior lucro mensal é <b>${rec.maiorLucro.nome}</b> no canal <b>${rec.maiorLucro.melhor.nome}</b>: <b>${sinal(rec.maiorLucro.melhor.lucro)}/pedido · ${sinal(rec.maiorLucro.melhor.lucroMes)}/mês</b>. Menor custo para começar em casa: <b>${rec.menorCasa.nome}</b> (${fmt(rec.menorCasa.comecar[0].totalMeio)}). Entrega escolhida: <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''}; venda direta com motoboy próprio. Transição para direta/off: <b>${Math.round(num('mixDireta'))}% dos pedidos</b>. Meta de lucro usada no preço ideal: <b>${metaLucroTexto()}</b> (maior exigência).</div>
+  <div class="print-rec"><b>Resumo:</b> maior lucro mensal é <b>${rec.maiorLucro.nome}</b> no canal <b>${rec.maiorLucro.melhor.nome}</b>: <b>${sinal(rec.maiorLucro.melhor.lucro)}/pedido · ${sinal(rec.maiorLucro.melhor.lucroMes)}/mês</b>. Menor custo para começar em casa: <b>${rec.menorCasa.nome}</b> (${fmt(rec.menorCasa.comecar[0].totalMeio)}). Entrega escolhida: <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''}; venda direta com motoboy próprio. Transição para direta/off: <b>${Math.round(num('mixDireta'))}% dos pedidos</b>. Preço recomendado usa só custos e margem saudável padrão de <b>${margemRecomendadaTexto()}</b>, sem a meta editável. Meta de lucro usada no preço ideal: <b>${metaLucroTexto()}</b> (maior exigência).</div>
   ${dados.map(d=>`<section class="print-exemplo-lucro">
    <div class="print-exemplo-top"><h2>${d.nome}</h2><div>Ticket <b>${fmt(d.a.ticket)}</b> · Melhor: <b>${d.melhor.nome}</b> · <b class="${classe(d.melhor.lucroMes)}">${sinal(d.melhor.lucroMes)}/mês</b></div></div>
    <div class="print-lucros">
@@ -646,6 +668,7 @@ function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
  <div class="linha">${b.nome} — antes dos fixos / depois<b>${sinal(b.lucroAntesFixo)} → ${sinal(b.lucro)}/pedido · ${sinal(b.lucroMes)}/mês</b></div>
  <div class="linha">Venda direta — mesmo volume, antes → depois dos fixos<b>${sinal(direta.lucroAntesFixo)} → ${sinal(direta.lucro)}/pedido · ${sinal(direta.lucroMes)}/mês</b></div>
  <div class="linha">Venda direta — canal único separado<b>${sozinha.pedidos} pedidos · fixos ${fmt(sozinha.fixoPedido)}/pedido · ${sinal(sozinha.lucro)}/pedido · ${sinal(sozinha.lucroMes)}/mês</b></div>
+ <div class="linha">⭐ Preço recomendado — sem tua meta<b>iFood ${a.precoRecomendado?fmt(a.precoRecomendado):'não fecha'} · 99Food ${b.precoRecomendado?fmt(b.precoRecomendado):'não fecha'} · direta ${direta.precoRecomendado?fmt(direta.precoRecomendado/Math.max(.1,num('itens'))):'não fecha'} por item · margem saudável padrão de ${margemRecomendadaTexto()} após todos os custos</b></div>
  <div class="linha">Meta de lucro e preço ideal<b>${metaLucroTexto()} · iFood ${a.precoNecessario?fmt(a.precoNecessario):'não fecha'} · 99Food ${b.precoNecessario?fmt(b.precoNecessario):'não fecha'} · direta ${direta.precoIdealMeta?fmt(direta.precoIdealMeta/Math.max(.1,num('itens'))):'não fecha'} por item (hoje ${fmt(num('preco'))})</b></div>
  <div class="linha">Imposto — ${a.impostoInfo.rotulo}<b>${fmt(a.impostoMes)}/mês · ${a.impostoInfo.efetiva.toFixed(2).replace('.',',')}%</b></div>
  <div class="linha">Custos fixos<b>${fmt(somaFixos())}/mês · ${fmt(a.fixoPedido)}/pedido na comparação</b></div>
@@ -677,7 +700,7 @@ function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
    <div class="print-box"><b class="titulo">Impostos, fixos e equilíbrio</b>
    Regime: <b>${a.impostoInfo.rotulo}</b> · imposto ${fmt(a.imposto)}/pedido e ${fmt(a.impostoMes)}/mês.<br>
    Fixos: ${fmt(somaFixos())}/mês. Equilíbrio: ${a.nome} ${a.equilibrio?a.equilibrio+' pedidos':'não fecha'} · ${b.nome} ${b.equilibrio?b.equilibrio+' pedidos':'não fecha'} · direta sozinha ${sozinha.equilibrio?sozinha.equilibrio+' pedidos':'não fecha'}.<br>
-   Meta de lucro: ${metaLucroTexto()} (maior exigência). Preço ideal por item: iFood ${a.precoNecessario?fmt(a.precoNecessario):'não fecha'} (${a.precoNecessario?diferencaPrecoTexto(a.precoNecessario,num('preco')):'meta não fecha'}) · 99Food ${b.precoNecessario?fmt(b.precoNecessario):'não fecha'} (${b.precoNecessario?diferencaPrecoTexto(b.precoNecessario,num('preco')):'meta não fecha'}) · venda direta ${direta.precoIdealMeta?fmt(direta.precoIdealMeta/Math.max(.1,num('itens'))):'não fecha'}. Preço atual: ${fmt(num('preco'))} por item.</div>
+   Preço recomendado por item, só por custos e margem saudável padrão de ${margemRecomendadaTexto()}: iFood ${a.precoRecomendado?fmt(a.precoRecomendado):'não fecha'} · 99Food ${b.precoRecomendado?fmt(b.precoRecomendado):'não fecha'} · venda direta ${direta.precoRecomendado?fmt(direta.precoRecomendado/Math.max(.1,num('itens'))):'não fecha'}. Meta de lucro: ${metaLucroTexto()} (maior exigência). Preço ideal por item: iFood ${a.precoNecessario?fmt(a.precoNecessario):'não fecha'} (${a.precoNecessario?diferencaPrecoTexto(a.precoNecessario,num('preco')):'meta não fecha'}) · 99Food ${b.precoNecessario?fmt(b.precoNecessario):'não fecha'} (${b.precoNecessario?diferencaPrecoTexto(b.precoNecessario,num('preco')):'meta não fecha'}) · venda direta ${direta.precoIdealMeta?fmt(direta.precoIdealMeta/Math.max(.1,num('itens'))):'não fecha'}. Preço atual: ${fmt(num('preco'))} por item.</div>
    <div class="print-box"><b class="titulo">Abertura e payback</b>
    Investimento: <b>${fmt(abertura.total)}</b> (${fmt(abertura.semGiro)} sem capital de giro).<br>
    Canal do payback: ${abertura.canal.nome}, lucro mensal usado ${sinal(abertura.canal.lucroMes)}.<br>
@@ -1025,14 +1048,25 @@ function montarSlidesOperacionais(dados,atual){
  }
 
  const fonteMeta=canaisAtual?{nome:nomeAtual,ticket:atual.a.ticket,canais:[
-   {nome:atual.a.nome,ideal:atual.a.precoNecessario},
-   {nome:atual.b.nome,ideal:atual.b.precoNecessario},
-   {nome:'Venda direta',ideal:atual.direta.precoIdealMeta}
+   {nome:atual.a.nome,ideal:atual.a.precoNecessario,recomendado:atual.a.precoRecomendado},
+   {nome:atual.b.nome,ideal:atual.b.precoNecessario,recomendado:atual.b.precoRecomendado},
+   {nome:'Venda direta',ideal:atual.direta.precoIdealMeta,recomendado:atual.direta.precoRecomendado}
  ]}:{nome:rec.maiorLucro.nome,ticket:rec.maiorLucro.a.ticket,canais:[
-   {nome:rec.maiorLucro.a.nome,ideal:rec.maiorLucro.a.precoIdealMeta},
-   {nome:rec.maiorLucro.b.nome,ideal:rec.maiorLucro.b.precoIdealMeta},
-   {nome:'Venda direta',ideal:rec.maiorLucro.direta.precoIdealMeta}
+   {nome:rec.maiorLucro.a.nome,ideal:rec.maiorLucro.a.precoIdealMeta,recomendado:rec.maiorLucro.a.precoRecomendado},
+   {nome:rec.maiorLucro.b.nome,ideal:rec.maiorLucro.b.precoIdealMeta,recomendado:rec.maiorLucro.b.precoRecomendado},
+   {nome:'Venda direta',ideal:rec.maiorLucro.direta.precoIdealMeta,recomendado:rec.maiorLucro.direta.precoRecomendado}
  ]};
+ const recomendados=fonteMeta.canais.filter(c=>c.recomendado>0);
+ const menorRecomendado=recomendados.length?[...recomendados].sort((x,y)=>x.recomendado-y.recomendado)[0]:null;
+ slides.push({
+  tipo:'recomendado',kicker:'PREÇO RECOMENDADO · NÃO USA TUA META',titulo:'⭐ Preço recomendado pelos custos',
+  subtitulo:'Em '+fonteMeta.nome+', o preço atual é '+fmt(fonteMeta.ticket)+'. A recomendação paga produto, embalagem, canal, entrega, imposto, promoção e contas do mês, e ainda deixa margem saudável padrão de '+margemRecomendadaTexto()+'.',
+  grande:menorRecomendado?'a partir de '+fmt(menorRecomendado.recomendado):'Não fecha nestes custos',
+  grandeNota:menorRecomendado?'menor preço recomendado, em '+menorRecomendado.nome+' · '+diferencaRecomendadoTexto(menorRecomendado.recomendado,fonteMeta.ticket,menorRecomendado.ideal):'os custos passam do que a conta aguenta nestas condições',
+  metricas:fonteMeta.canais.map(c=>({rotulo:c.nome,valor:c.recomendado?fmt(c.recomendado):'não fecha',nota:diferencaRecomendadoTexto(c.recomendado,fonteMeta.ticket,c.ideal),classe:c.recomendado&&c.recomendado<=fonteMeta.ticket?'pos':''})),
+  pontos:['Mudar só a meta de lucro não muda este preço. Mudar custo, entrega, imposto ou contas do mês muda.'],
+  acento:'#d97706'
+ });
  const ideaisMeta=fonteMeta.canais.filter(c=>c.ideal>0);
  const menorIdeal=ideaisMeta.length?[...ideaisMeta].sort((x,y)=>x.ideal-y.ideal)[0]:null;
  slides.push({
@@ -1052,7 +1086,7 @@ function montarSlidesOperacionais(dados,atual){
    grande:sinal(d.melhor.lucroMes)+'/mês',grandeNota:fraseDeCada100(d.melhor)+' Margem de '+pctFmt(d.melhor.margem)+'.',
    visual:fluxoMes(d.melhor),
    metricas:[canalSimples(d.a.nome,d.a),canalSimples(d.b.nome,d.b),canalSimples('Venda direta',d.direta)],
-   pontos:['Começar em casa: '+fmt(d.comecar[0].totalMeio)+' · recuperar em '+meses(d.comecar[0].paybackMelhorCanal)+' se essa sobra se repetir.','Preço ideal para tua meta ('+metaLucroTexto()+') no melhor canal: '+(d.melhor.precoIdealMeta?fmt(d.melhor.precoIdealMeta)+' · '+diferencaPrecoTexto(d.melhor.precoIdealMeta,d.a.ticket):'não fecha')+'.'],
+   pontos:['Começar em casa: '+fmt(d.comecar[0].totalMeio)+' · recuperar em '+meses(d.comecar[0].paybackMelhorCanal)+' se essa sobra se repetir.','Preço recomendado no melhor canal: '+(d.melhor.precoRecomendado?fmt(d.melhor.precoRecomendado)+' · '+diferencaRecomendadoTexto(d.melhor.precoRecomendado,d.a.ticket,d.melhor.precoIdealMeta):'não fecha')+'.','Preço ideal para tua meta ('+metaLucroTexto()+') no melhor canal: '+(d.melhor.precoIdealMeta?fmt(d.melhor.precoIdealMeta)+' · '+diferencaPrecoTexto(d.melhor.precoIdealMeta,d.a.ticket):'não fecha')+'.'],
    acento:coresExemplos[d.chave]
   });
  });
@@ -1244,7 +1278,7 @@ function renderSlidesOperacionais(dados,atual){
    <div><p class="slides-kicker">SLIDES PARA LEIGOS · UMA IDEIA POR TELA</p><h2>Vendeu muito. Sobrou quanto?</h2>
    <p>Faturamento, custo, margem e ponto de equilíbrio com desenho e dinheiro de verdade. Arraste no celular ou use as setas.</p></div>
    <div class="slides-acoes nao-imprimir">
-    <a class="btn branco" href="custos-slides.html?v=20261221aplicar1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <a class="btn branco" href="custos-slides.html?v=20261221recomendado1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
     <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
     <button class="btn amarelo" type="button" data-slides-pdf>⬇ Baixar PDF direto</button>
     <button class="btn teal" type="button" data-slides-png-atual>🖼 PNG deste slide</button>
@@ -1749,7 +1783,7 @@ function renderExtras(a,b){
 }
 function calcular(){
  renderEscolhaEntrega();
- const a=conta('if'),b=conta('99'); a.precoNecessario=precoIdealPrincipal('if'); b.precoNecessario=precoIdealPrincipal('99'); a.equilibrio=equilibrio('if'); b.equilibrio=equilibrio('99');
+ const a=conta('if'),b=conta('99'); a.precoNecessario=precoIdealPrincipal('if'); b.precoNecessario=precoIdealPrincipal('99'); a.precoRecomendado=precoRecomendadoPrincipal('if'); b.precoRecomendado=precoRecomendadoPrincipal('99'); a.equilibrio=equilibrio('if'); b.equilibrio=equilibrio('99');
  const imp=a.impostoInfo;
  $('resumoImposto').innerHTML=`<b>${imp.rotulo}:</b> ${fmt(imp.total/a.pedidos)} por pedido · ${fmt(imp.total)} no mês · alíquota efetiva de <b>${imp.efetiva.toFixed(2).replace('.',',')}%</b> sobre receita de ${fmt(a.receita)}. `+Object.entries(imp.detalhe).map(([k,v])=>k+': '+fmt(v)).join(' · ')+(imp.aviso?' <b>'+imp.aviso+'</b>':'');
  $('comparativoRegimes').innerHTML=Object.keys(NOMES_REGIME).map(reg=>{const x=impostoMes(a.receita,reg);const ativo=$('regime').value===reg&&!$('usarManual').checked;return `<button class="regime ${ativo?'ativo':''}" type="button" data-regime="${reg}"><b>${NOMES_REGIME[reg]}</b><span class="valor">${fmt(x.total/a.pedidos)}<small> / pedido</small></span><span>${fmt(x.total)} no mês · ${x.efetiva.toFixed(2).replace('.',',')}% da receita</span><span>${ativo?'✓ Em uso na calculadora':'Tocar para usar este regime'}</span>${x.aviso?'<span><b>'+x.aviso+'</b></span>':''}</button>`}).join('');
@@ -1822,7 +1856,7 @@ function aplicarMudancas(mostrarConfirmacao){
  const status=document.getElementById('aplicarStatus');
  if(mostrarConfirmacao&&status&&resultado){
   const hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  status.innerHTML=`<b>✅ Aplicado às ${hora}.</b> Preço ${fmt(num('preco'))} · ${num('pedidos')} pedidos/mês · meta ${metaLucroTexto()}. Lucro atual: iFood <b>${fmt(resultado.a.lucro)}/pedido</b> · 99Food <b>${fmt(resultado.b.lucro)}/pedido</b>. Preço ideal: iFood <b>${resultado.a.precoNecessario?fmt(resultado.a.precoNecessario):'não fecha'}</b> · 99Food <b>${resultado.b.precoNecessario?fmt(resultado.b.precoNecessario):'não fecha'}</b>. Exemplos, slides e PDF já usam estes valores.`;
+  status.innerHTML=`<b>✅ Aplicado às ${hora}.</b> Preço ${fmt(num('preco'))} · ${num('pedidos')} pedidos/mês · meta ${metaLucroTexto()}. Lucro atual: iFood <b>${fmt(resultado.a.lucro)}/pedido</b> · 99Food <b>${fmt(resultado.b.lucro)}/pedido</b>. Preço recomendado, sem tua meta: iFood <b>${resultado.a.precoRecomendado?fmt(resultado.a.precoRecomendado):'não fecha'}</b> · 99Food <b>${resultado.b.precoRecomendado?fmt(resultado.b.precoRecomendado):'não fecha'}</b>. Preço ideal da meta: iFood <b>${resultado.a.precoNecessario?fmt(resultado.a.precoNecessario):'não fecha'}</b> · 99Food <b>${resultado.b.precoNecessario?fmt(resultado.b.precoNecessario):'não fecha'}</b>. Exemplos, slides e PDF já usam estes valores.`;
   status.classList.remove('aplicado-ok');void status.offsetWidth;status.classList.add('aplicado-ok');
  }
  return resultado;
@@ -1903,4 +1937,4 @@ document.addEventListener('input',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('change',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('click',()=>setTimeout(salvarEstadoCustos,50));
 if(restaurarEstadoCustos()){calcular();}else{aplicarExemplo('xis');}
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,partesDeCada100,fraseDeCada100,visualSlideHTML,desenharSlideOperacional,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,criarPdfSlidesDeJpegs,nomeArquivoSlide,tamanhoArquivoSlides,dadosPizzaCustos,renderPrecoIdealMeta,aplicarMudancas,normalizarNumero,metaLucroTexto,diferencaPrecoTexto,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,partesDeCada100,fraseDeCada100,visualSlideHTML,desenharSlideOperacional,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,criarPdfSlidesDeJpegs,nomeArquivoSlide,tamanhoArquivoSlides,dadosPizzaCustos,renderPrecoIdealMeta,precoRecomendadoPrincipal,precoRecomendadoCanal,MARGEM_SAUDAVEL_RECOMENDADA,aplicarMudancas,normalizarNumero,metaLucroTexto,diferencaPrecoTexto,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
