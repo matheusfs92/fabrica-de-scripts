@@ -887,119 +887,206 @@ if(typeof document!=='undefined'){
   }
  });
 }
+function partesDeCada100(r){
+ const ticket=Number(r.ticket??r.preco)||0;
+ const escala=ticket?100/ticket:0;
+ const partes=[
+  {rotulo:'Comida e caixa',icone:'🍔',valor:((r.produto||0)+(r.embalagem||0))*escala,cor:'#0f766e'},
+  {rotulo:'App e pagamento',icone:'📱',valor:((r.comissao||0)+(r.pagamento||0)+(r.saque||0)+(r.mensalidadePedido||0))*escala,cor:'#dc2626'},
+  {rotulo:'Entrega',icone:'🛵',valor:(r.entrega||0)*escala,cor:'#f59e0b'},
+  {rotulo:'Imposto',icone:'🧾',valor:(r.imposto||0)*escala,cor:'#2563eb'},
+  {rotulo:'Contas do mês',icone:'🏠',valor:(r.fixoPedido||0)*escala,cor:'#7c3aed'},
+  {rotulo:'Promoção e outros',icone:'🎟️',valor:((r.promo||0)+(r.outros||0)+(r.marketing||0)+(r.desconto||0))*escala,cor:'#db2777'}
+ ].filter(p=>p.valor>0.004);
+ const custos=partes.reduce((t,p)=>t+p.valor,0);
+ const lucro=(Number(r.lucro)||0)*escala;
+ if(lucro>0.004)partes.push({rotulo:'Sobrou',icone:'💰',valor:lucro,cor:'#16a34a'});
+ return{partes,custos,lucro,totalBarra:Math.max(100,custos)};
+}
+function fraseDeCada100(r){
+ const p=partesDeCada100(r);
+ if(p.lucro>=0)return 'De cada R$ 100 vendidos, sobram '+fmt(p.lucro)+'.';
+ return 'De cada R$ 100 vendidos, faltam '+fmt(Math.abs(p.lucro))+' para empatar.';
+}
 function montarSlidesOperacionais(dados,atual){
  const rec=recomendacaoExemplosJuntos(dados);
  const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
  const meses=v=>v?v.toFixed(1).replace('.',',')+' meses':'não fecha';
- const canalMetrica=(rotulo,r)=>({rotulo,valor:sinal(r.lucro)+'/pedido',nota:sinal(r.lucroMes)+'/mês · margem '+pctFmt(r.margem),classe:r.lucro>=0?'pos':'neg'});
  const coresExemplos={acai:'#7c3aed',cachorro:'#d97706',xis:'#dc2626'};
  const iconesExemplos={acai:'🟣',cachorro:'🌭',xis:'🍔'};
+ const canalSimples=(rotulo,r)=>({rotulo,valor:sinal(r.lucro)+'/pedido',nota:sinal(r.lucroMes)+'/mês · '+fraseDeCada100(r),classe:r.lucro>=0?'pos':'neg'});
+ const fluxoMes=r=>{
+  const faturamento=(Number(r.ticket??r.preco)||0)*(r.pedidos||0);
+  const custos=(Number(r.custoPedido)||0)*(r.pedidos||0);
+  return{tipo:'fluxo',itens:[
+   {icone:'🧺',rotulo:'Entrou das vendas',valor:fmt(faturamento),nota:'faturamento do mês',classe:''},
+   {icone:'🧾',rotulo:'Saiu para operar',valor:'− '+fmt(custos),nota:'todos os custos da conta',classe:'neg'},
+   {icone:r.lucroMes>=0?'💰':'⚠️',rotulo:r.lucroMes>=0?'Sobrou':'Faltou',valor:sinal(r.lucroMes),nota:'resultado do mês',classe:r.lucroMes>=0?'pos':'neg'}
+  ]};
+ };
+ const canaisAtual=atual&&atual.a&&atual.b&&atual.direta?[atual.a,atual.b,atual.direta]:null;
+ const melhorAtual=canaisAtual?[...canaisAtual].sort((x,y)=>y.lucroMes-x.lucroMes)[0]:rec.maiorLucro.melhor;
+ const nomeAtual=canaisAtual?'tua simulação editada':rec.maiorLucro.nome;
+ const partesAtual=partesDeCada100(melhorAtual);
  const slides=[];
+
  slides.push({
-  tipo:'capa',kicker:'CUSTOS OPERACIONAIS · IFOOD x 99FOOD x VENDA DIRETA',titulo:'Quanto sobra de verdade?',
-  subtitulo:'Sua simulação editada entra no próximo slide. Depois, açaí, cachorro-quente e xis na mesma base: 600 pedidos/mês, imposto, entrega e custos fixos já dentro da conta.',
-  grande:sinal(rec.maiorLucro.melhor.lucroMes)+'/mês',grandeNota:'maior lucro dos 3 exemplos · '+rec.maiorLucro.nome+' no canal '+rec.maiorLucro.melhor.nome,
-  metricas:dados.map(d=>({rotulo:iconesExemplos[d.chave]+' '+d.nome+' · melhor canal',valor:sinal(d.melhor.lucroMes)+'/mês',nota:d.melhor.nome+' · '+sinal(d.melhor.lucro)+'/pedido',classe:d.melhor.lucroMes>=0?'pos':'neg'})),
-  pontos:['Lucro depois de produto, embalagem, comissão, pagamento, entrega, imposto, mensalidade e fixos.','Arraste, use as setas ou toque nos pontos. Os números acompanham a entrega escolhida acima.'],
+  tipo:'capa',kicker:'PARA ENTENDER SEM SER CONTADOR',titulo:'Vendeu muito. Sobrou quanto?',
+  subtitulo:'Faturamento é o dinheiro que entra. Lucro é o que fica depois de pagar comida, app, entrega, imposto e contas do mês.',
+  grande:sinal(rec.maiorLucro.melhor.lucroMes)+'/mês',grandeNota:'maior sobra dos 3 exemplos · '+rec.maiorLucro.nome+' em '+rec.maiorLucro.melhor.nome,
+  metricas:dados.map(d=>({rotulo:iconesExemplos[d.chave]+' '+d.nome,valor:sinal(d.melhor.lucroMes)+'/mês',nota:d.melhor.nome+' · '+fraseDeCada100(d.melhor),classe:d.melhor.lucroMes>=0?'pos':'neg'})),
+  pontos:['A pergunta certa não é “quanto vendeu?”. É “quanto sobrou depois de tudo?”.'],
   acento:'#f5b301'
  });
- if(atual&&atual.a&&atual.b&&atual.direta){
-  const canaisAtual=[atual.a,atual.b,atual.direta];
-  const melhorAtual=[...canaisAtual].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+
+ slides.push({
+  tipo:'faturamento',kicker:'PRIMEIRA IDEIA',titulo:'💵 Faturamento não é lucro',
+  subtitulo:'Imagina que entraram R$ 100 em vendas. Esse dinheiro ainda precisa pagar a operação inteira.',
+  grande:'R$ 100 entram',grandeNota:fraseDeCada100(melhorAtual)+' Exemplo: '+nomeAtual+', em '+melhorAtual.nome+'.',
+  visual:{tipo:'fluxo',itens:[
+   {icone:'🧺',rotulo:'Entrou',valor:'R$ 100',nota:'vendas',classe:''},
+   {icone:'🧾',rotulo:'Saiu',valor:'− '+fmt(partesAtual.custos),nota:'custos da operação',classe:'neg'},
+   {icone:partesAtual.lucro>=0?'💰':'⚠️',rotulo:partesAtual.lucro>=0?'Sobrou':'Faltou',valor:sinal(partesAtual.lucro),nota:'lucro de verdade',classe:partesAtual.lucro>=0?'pos':'neg'}
+  ]},
+  metricas:[],pontos:['Vender R$ 10 mil não quer dizer ganhar R$ 10 mil.'],acento:'#0ea5e9'
+ });
+
+ slides.push({
+  tipo:'cem',kicker:'A CONTA MAIS FÁCIL',titulo:'De cada R$ 100 vendidos...',
+  subtitulo:'A barra mostra para onde o dinheiro vai em '+nomeAtual+', no canal '+melhorAtual.nome+'.',
+  grande:partesAtual.lucro>=0?'Sobram '+fmt(partesAtual.lucro):'Faltam '+fmt(Math.abs(partesAtual.lucro)),
+  grandeNota:partesAtual.lucro>=0?'Esse é o lucro de cada R$ 100 de venda.':'Os custos passam dos R$ 100 vendidos.',
+  visual:{tipo:'barra',segmentos:partesAtual.partes,total:partesAtual.totalBarra,legenda:'Cada pedaço é dinheiro saindo. O pedaço verde é o que fica.'},
+  metricas:[],pontos:['Se um pedaço cresce, outro precisa diminuir — ou o preço precisa subir.'],acento:'#0f766e'
+ });
+
+ slides.push({
+  tipo:'operacao',kicker:'CUSTO OPERACIONAL, SEM MISTÉRIO',titulo:'⚙️ Custo operacional é tudo para funcionar',
+  subtitulo:'Não é só o ingrediente. São três grupos de gasto.',
+  grande:fmt(melhorAtual.custoPedido)+'/pedido',grandeNota:'custo completo de um pedido em '+nomeAtual+' · '+melhorAtual.nome,
+  visual:{tipo:'passos',itens:[
+   {icone:'🍔',rotulo:'A cada pedido',valor:'comida + caixa',nota:'ingrediente e embalagem'},
+   {icone:'📱',rotulo:'Para vender e entregar',valor:'app + entrega',nota:'comissão, pagamento e motoboy'},
+   {icone:'🏠',rotulo:'Todo mês',valor:'contas da loja',nota:'aluguel, equipe, energia e imposto'}
+  ]},
+  metricas:[],pontos:['Esquecer um grupo faz o lucro parecer maior do que ele é.'],acento:'#7c3aed'
+ });
+
+ const margemAtual=Number(melhorAtual.margem)||0;
+ slides.push({
+  tipo:'margem',kicker:'MARGEM DE LUCRO, DESENHADA',titulo:'📏 Margem é a fatia que fica',
+  subtitulo:'Margem de '+pctFmt(margemAtual)+' quer dizer: '+fraseDeCada100(melhorAtual).toLowerCase(),
+  grande:pctFmt(margemAtual),grandeNota:'margem de '+nomeAtual+' em '+melhorAtual.nome,
+  visual:{tipo:'margem',custos:partesAtual.custos,lucro:partesAtual.lucro,total:partesAtual.totalBarra},
+  metricas:dados.map(d=>({rotulo:d.nome,valor:pctFmt(d.melhor.margem),nota:fraseDeCada100(d.melhor),classe:d.melhor.margem>=0?'pos':'neg'})),
+  pontos:['Margem pequena não é sempre ruim: vender muito pode compensar. Mas qualquer desconto pode apagar a sobra.'],acento:'#16a34a'
+ });
+
+ if(canaisAtual){
   slides.push({
-   tipo:'editada',kicker:'SUA SIMULAÇÃO EDITADA · ATUALIZA SOZINHA',titulo:'✏️ Teus números, sem digitar de novo',
-   subtitulo:'Ticket '+fmt(atual.a.ticket)+' · '+atual.a.pedidos+' pedidos/mês · '+rotuloEntrega('if',$('planoIf').value)+' no iFood · '+rotuloEntrega('99',$('plano99').value)+' na 99Food.',
-   grande:sinal(melhorAtual.lucroMes)+'/mês',grandeNota:'melhor canal da tua edição · '+melhorAtual.nome+' · '+sinal(melhorAtual.lucro)+'/pedido',
-   metricas:[canalMetrica(atual.a.nome,atual.a),canalMetrica(atual.b.nome,atual.b),canalMetrica('Venda direta · motoboy próprio',atual.direta)],
+   tipo:'editada',kicker:'TUA SIMULAÇÃO EDITADA · ATUALIZA SOZINHA',titulo:'✏️ Teus números em linguagem simples',
+   subtitulo:atual.a.pedidos+' pedidos por mês · pedido médio de '+fmt(atual.a.ticket)+' · melhor canal: '+melhorAtual.nome+'.',
+   grande:sinal(melhorAtual.lucroMes)+'/mês',grandeNota:melhorAtual.lucroMes>=0?'Isso é o que sobra depois de todos os custos da conta.':'Isso é o que falta depois de todos os custos da conta.',
+   visual:fluxoMes(melhorAtual),
+   metricas:[canalSimples(atual.a.nome,atual.a),canalSimples(atual.b.nome,atual.b),canalSimples('Venda direta',atual.direta)],
    pontos:[
-    'Imposto editado: '+fmt(atual.a.impostoMes)+'/mês ('+atual.a.impostoInfo.rotulo+'). Custos fixos editados: '+fmt(somaFixos())+'/mês ('+fmt(atual.a.fixoPedido)+'/pedido).',
-    atual.abertura?'Abertura/payback da edição: investimento '+fmt(atual.abertura.total)+' · payback '+meses(atual.abertura.meses)+'.':'Edita preço, custo, fixos, imposto ou entrega na calculadora e volta: este slide muda junto.',
-    atual.comecarZero?'Começar do zero selecionado: '+atual.comecarZero.nome+' · '+atual.comecarZero.cenarioNome+' · '+fmt(atual.comecarZero.totalMeio)+' no ponto médio.':''
-   ].filter(Boolean),
-   acento:'#0ea5e9'
+    'Imposto: '+fmt(atual.a.impostoMes)+'/mês. Contas do mês: '+fmt(somaFixos())+'/mês.',
+    atual.comecarZero?'Para começar: '+atual.comecarZero.nome+' · '+fmt(atual.comecarZero.totalMeio)+' no cenário escolhido.':'Edita preço, custo, entrega ou contas na calculadora. Este slide muda junto.'
+   ],
+   acento:'#0284c7'
   });
  }
+
  dados.forEach(d=>{
   slides.push({
-   tipo:'exemplo',kicker:'EXEMPLO REAL · TICKET '+fmt(d.a.ticket),titulo:iconesExemplos[d.chave]+' '+d.nome,
-   subtitulo:'Melhor canal: '+d.melhor.nome+'. Custo total da operação nesse canal: '+fmt(d.melhor.custoPedido)+' por pedido.',
-   grande:sinal(d.melhor.lucroMes)+'/mês',grandeNota:sinal(d.melhor.lucro)+'/pedido · margem '+pctFmt(d.melhor.margem)+' · antes dos fixos '+sinal(d.melhor.lucroAntesFixo)+'/pedido',
-   metricas:[canalMetrica(d.a.nome,d.a),canalMetrica(d.b.nome,d.b),canalMetrica('Venda direta · motoboy próprio',d.direta)],
-   pontos:[
-    'Imposto: '+fmt(d.impostoMes)+'/mês ('+d.imposto.rotulo+', '+d.imposto.efetiva.toFixed(2).replace('.',',')+'%). Custos fixos: '+fmt(d.fixos)+'/mês ('+fmt(d.a.fixoPedido)+'/pedido).',
-    'Começar em casa: '+fmt(d.comecar[0].totalMeio)+' no ponto médio · payback '+meses(d.comecar[0].paybackMelhorCanal)+' pelo melhor canal.'
-   ],
+   tipo:'exemplo',kicker:'EXEMPLO REAL · PEDIDO MÉDIO DE '+fmt(d.a.ticket),titulo:iconesExemplos[d.chave]+' '+d.nome+': quanto sobra?',
+   subtitulo:'600 pedidos por mês. Melhor canal nesta conta: '+d.melhor.nome+'.',
+   grande:sinal(d.melhor.lucroMes)+'/mês',grandeNota:fraseDeCada100(d.melhor)+' Margem de '+pctFmt(d.melhor.margem)+'.',
+   visual:fluxoMes(d.melhor),
+   metricas:[canalSimples(d.a.nome,d.a),canalSimples(d.b.nome,d.b),canalSimples('Venda direta',d.direta)],
+   pontos:['Começar em casa: '+fmt(d.comecar[0].totalMeio)+' · recuperar em '+meses(d.comecar[0].paybackMelhorCanal)+' se essa sobra se repetir.'],
    acento:coresExemplos[d.chave]
   });
  });
+
  const pizza=dadosPizzaCustos(rec.maiorLucro.melhor);
  slides.push({
-  tipo:'pizza',kicker:'PIZZA DO CUSTO TOTAL · TOQUE NAS FATIAS',titulo:'Para onde vai cada real?',
-  subtitulo:rec.maiorLucro.nome+' no canal '+rec.maiorLucro.melhor.nome+': ticket de '+fmt(pizza.ticket)+' e custo operacional de '+fmt(pizza.totalCustos)+' por pedido.',
-  grande:fmt(pizza.totalCustos)+'/pedido',grandeNota:'custo total da operação · lucro '+sinal(pizza.lucro)+'/pedido',
-  metricas:pizza.fatias.slice(0,6).map(f=>({rotulo:f.nome,valor:pctFmt(f.pct),nota:fmt(f.valor)+'/pedido · '+fmt(f.mes)+'/mês',classe:f.nome==='Lucro'?'pos':''})),
-  pontos:['Toque numa fatia ou na legenda para destacar. '+(pizza.lucro>=0?'As fatias somam 100% do ticket.':'As fatias somam 100% do custo total; o ticket não cobre a operação.')],
+  tipo:'pizza',kicker:'PIZZA DO CUSTO TOTAL · TOQUE NAS FATIAS',titulo:'🍕 Para onde vai o dinheiro?',
+  subtitulo:rec.maiorLucro.nome+' em '+rec.maiorLucro.melhor.nome+'. Pedido médio de '+fmt(pizza.ticket)+'.',
+  grande:fmt(pizza.totalCustos)+'/pedido',grandeNota:'sai para operar · '+(pizza.lucro>=0?'sobram ':'faltam ')+fmt(Math.abs(pizza.lucro))+' por pedido',
+  visual:{tipo:'barra',segmentos:partesDeCada100(rec.maiorLucro.melhor).partes,total:partesDeCada100(rec.maiorLucro.melhor).totalBarra,legenda:'A mesma conta da pizza, em barra: fácil de comparar os pedaços.'},
+  metricas:pizza.fatias.slice(0,3).map(f=>({rotulo:f.nome,valor:pctFmt(f.pct),nota:fmt(f.valor)+'/pedido',classe:f.nome==='Lucro'?'pos':''})),
+  pontos:['Toca numa fatia da pizza para destacar. O maior pedaço é onde vale olhar primeiro.'],
   extraHTML:pizzaCustosHTML(rec.maiorLucro.melhor,'tela'),acento:'#0f766e'
  });
+
  slides.push({
-  tipo:'imposto',kicker:'IMPOSTO DENTRO DA CONTA',titulo:'🧾 Imposto não é detalhe',
-  subtitulo:'Mesma lógica da calculadora de impostos: o regime muda o lucro antes de qualquer promoção.',
-  grande:fmt(Math.max(...dados.map(d=>d.impostoMes)))+'/mês',grandeNota:'maior imposto mensal entre os exemplos nesta simulação',
-  metricas:dados.map(d=>({rotulo:d.nome+' · '+d.imposto.rotulo,valor:fmt(d.impostoMes)+'/mês',nota:fmt(d.a.imposto)+'/pedido · '+d.imposto.efetiva.toFixed(2).replace('.',',')+'% da receita'})),
-  pontos:['MEI, Simples, Presumido e Real podem inverter a decisão. Confirma CNAE, anexo, teto e créditos com contador.','CBS/IBS de 2027 ficam em nota separada, sem alíquota tratada como fechada.'],
-  acento:'#2563eb'
+  tipo:'tres-custos',kicker:'TRÊS CUSTOS QUE CONFUNDEM',titulo:'🧾 Imposto, entrega e contas do mês',
+  subtitulo:'Em '+nomeAtual+', no canal '+melhorAtual.nome+', eles entram assim:',
+  grande:fmt((melhorAtual.imposto||0)+(melhorAtual.entrega||0)+(melhorAtual.fixoPedido||0))+'/pedido',
+  grandeNota:'somando imposto, entrega e a parte das contas do mês em cada pedido',
+  visual:{tipo:'passos',itens:[
+   {icone:'🧾',rotulo:'Imposto',valor:fmt(melhorAtual.imposto||0)+'/pedido',nota:'parte que vai para o governo'},
+   {icone:'🛵',rotulo:'Entrega',valor:fmt(melhorAtual.entrega||0)+'/pedido',nota:'motoboy ou custo da plataforma'},
+   {icone:'🏠',rotulo:'Contas do mês',valor:fmt(melhorAtual.fixoPedido||0)+'/pedido',nota:'aluguel, equipe, energia e outras'}
+  ]},
+  metricas:[],pontos:['Conta do mês dividida por poucos pedidos pesa muito. Com mais pedidos, ela pesa menos em cada um.'],acento:'#2563eb'
  });
- const entregaMetrica=(d,r)=>({rotulo:d.nome+' · '+r.nome,valor:fmt(r.entrega)+'/pedido',nota:'comissão '+fmt(r.comissao)+' · lucro '+sinal(r.lucro)+'/pedido',classe:r.lucro>=0?'pos':'neg'});
+
+ const pedidosHoje=melhorAtual.pedidos||0;
+ let equilibrioAtual=Number(melhorAtual.equilibrio)||0;
+ if(!equilibrioAtual&&canaisAtual&&melhorAtual===atual.direta&&typeof equilibrioDireta==='function'){
+  try{equilibrioAtual=equilibrioDireta();}catch(e){equilibrioAtual=0;}
+ }
+ if(!equilibrioAtual&&melhorAtual.lucroAntesFixo>0){
+  equilibrioAtual=Math.ceil(((melhorAtual.fixoPedido||0)*pedidosHoje+(melhorAtual.mensalidade||0))/melhorAtual.lucroAntesFixo);
+ }
+ const faltaPedidos=equilibrioAtual?Math.max(0,equilibrioAtual-pedidosHoje):0;
  slides.push({
-  tipo:'entrega',kicker:'ENTREGA COMPARADA',titulo:'🛵 Quem entrega muda o lucro',
-  subtitulo:'Escolha atual: '+rotuloEntrega('if',$('planoIf').value)+' no iFood · '+rotuloEntrega('99',$('plano99').value)+' na 99Food · venda direta com motoboy próprio.',
-  grande:fmt(num('entregaPropria'))+' x '+fmt(num('logistico99')),grandeNota:'entrega própria informada x custo logístico 99 informado, por pedido',
-  metricas:dados.flatMap(d=>[entregaMetrica(d,d.a),entregaMetrica(d,d.b)]),
-  pontos:[
-   'Flex atual: '+num('flexLoja')+'% dos pedidos entregues pela loja quando o Flex está ativo. Transição para venda direta/off: '+num('mixDireta')+'% dos pedidos.',
-   'Ticket alto pune comissão percentual; distância, chuva e pico punem motoboy próprio. O custo logístico da 99 precisa confirmar no contrato/app.'
-  ],
-  acento:'#ea580c'
+  tipo:'equilibrio',kicker:'PONTO DE EQUILÍBRIO, SEM JARGÃO',titulo:'⚖️ Quantos pedidos para empatar?',
+  subtitulo:'Empatar é vender o bastante para pagar tudo, sem sobrar e sem faltar.',
+  grande:equilibrioAtual?equilibrioAtual+' pedidos/mês':'Não empata nesta conta',
+  grandeNota:equilibrioAtual?(faltaPedidos?'Hoje são '+pedidosHoje+'. Faltam '+faltaPedidos+' pedidos por mês.':'Hoje são '+pedidosHoje+'. A conta já passa do empate.'):'Cada pedido perde antes mesmo das contas do mês. Precisa mudar preço ou custo.',
+  visual:{tipo:'equilibrio',itens:[
+   {rotulo:'Pedidos de hoje',atual:pedidosHoje,meta:equilibrioAtual||pedidosHoje,valor:pedidosHoje+' pedidos'},
+   {rotulo:'Para empatar',atual:equilibrioAtual||0,meta:equilibrioAtual||pedidosHoje,valor:equilibrioAtual?equilibrioAtual+' pedidos':'não fecha'}
+  ]},
+  metricas:canaisAtual?[atual.a,atual.b].map(r=>({rotulo:r.nome+' empata com',valor:r.equilibrio?r.equilibrio+' pedidos':'não fecha',nota:'hoje: '+r.pedidos+' pedidos/mês',classe:r.equilibrio&&r.pedidos>=r.equilibrio?'pos':'neg'})):[{rotulo:'Pedidos do exemplo',valor:pedidosHoje+'/mês',nota:'mesma base nos 3 exemplos'}],
+  pontos:['Depois do empate, cada pedido a mais começa a virar sobra — se o custo por pedido não subir junto.'],acento:'#d97706'
  });
- slides.push({
-  tipo:'fixos',kicker:'CUSTOS FIXOS RATEADOS',titulo:'🏠 O mês cobra mesmo em dia fraco',
-  subtitulo:'Aluguel, energia, internet, equipe, contador, sistema, gás, manutenção e marketing divididos por 600 pedidos.',
-  grande:fmt(Math.max(...dados.map(d=>d.fixos)))+'/mês',grandeNota:'maior custo fixo mensal entre os exemplos',
-  metricas:dados.map(d=>({rotulo:d.nome,valor:fmt(d.fixos)+'/mês',nota:fmt(d.a.fixoPedido)+'/pedido · antes dos fixos '+sinal(d.melhor.lucroAntesFixo)+' → depois '+sinal(d.melhor.lucro)})),
-  pontos:['Contribuição antes dos fixos mostra se o pedido ajuda. Lucro depois dos fixos mostra se a loja fecha o mês.','Se o volume cai, o mesmo custo fixo pesa mais em cada pedido.'],
-  acento:'#475569'
- });
+
  const ranking=[...dados].sort((x,y)=>y.melhor.lucroMes-x.melhor.lucroMes);
  slides.push({
-  tipo:'lucro',kicker:'LUCRO POR EXEMPLO E CANAL',titulo:'💰 Ranking do lucro',
-  subtitulo:'Melhor canal de cada exemplo, já com custo operacional completo e o mesmo volume de 600 pedidos/mês.',
-  grande:sinal(ranking[0].melhor.lucroMes)+'/mês',grandeNota:ranking[0].nome+' · '+ranking[0].melhor.nome,
-  metricas:ranking.map((d,i)=>({rotulo:(i+1)+'º · '+d.nome+' · '+d.melhor.nome,valor:sinal(d.melhor.lucroMes)+'/mês',nota:sinal(d.melhor.lucro)+'/pedido · margem '+pctFmt(d.melhor.margem)+' · transição '+Math.round(d.transicao.pctDireta*100)+'% direta: '+sinal(d.transicao.lucroMes)+'/mês',classe:d.melhor.lucroMes>=0?'pos':'neg'})),
-  pontos:['Ranking compara cenários com ticket, fixos e investimento diferentes. Não é promessa de que um nicho sempre vence.'],
-  acento:'#16a34a'
+  tipo:'lucro',kicker:'COMPARANDO OS EXEMPLOS',titulo:'💰 Qual sobra mais por mês?',
+  subtitulo:'Mesmos 600 pedidos. O que muda é preço, custo, imposto e contas de cada negócio.',
+  grande:sinal(ranking[0].melhor.lucroMes)+'/mês',grandeNota:ranking[0].nome+' em '+ranking[0].melhor.nome,
+  visual:{tipo:'ranking',itens:ranking.map(d=>({rotulo:iconesExemplos[d.chave]+' '+d.nome,valorNumerico:d.melhor.lucroMes,valor:sinal(d.melhor.lucroMes)+'/mês',nota:d.melhor.nome,classe:d.melhor.lucroMes>=0?'pos':'neg'}))},
+  metricas:[],pontos:['Quem vende mais caro não é sempre quem sobra mais. O custo decide junto.'],acento:'#16a34a'
  });
+
  slides.push({
-  tipo:'zero',kicker:'COMEÇAR DO ZERO',titulo:'🌱 Começar pequeno, sem ilusão',
-  subtitulo:'Casa bem enxuta é o teste mais barato; enxuto e tudo novo exigem volume para pagar a estrutura.',
-  grande:fmt(rec.menorCasa.comecar[0].totalMeio),grandeNota:'menor custo para começar em casa · '+rec.menorCasa.nome+' no ponto médio',
-  metricas:dados.map(d=>({rotulo:d.nome+' · em casa',valor:fmt(d.comecar[0].totalMeio),nota:'faixa '+fmt(d.comecar[0].totalMin)+' a '+fmt(d.comecar[0].totalMax)+' · payback '+meses(d.comecar[0].paybackMelhorCanal)})),
-  pontos:dados.map(d=>d.nome+': enxuto '+fmt(d.comecar[1].totalMeio)+' · tudo novo '+fmt(d.comecar[2].totalMeio)+'.'),
-  acento:'#0891b2'
+  tipo:'zero',kicker:'COMEÇAR PEQUENO',titulo:'🌱 Quanto custa testar em casa?',
+  subtitulo:'Começar em casa pede menos dinheiro, mas tem limite de produção e precisa cuidar de licença e higiene.',
+  grande:fmt(rec.menorCasa.comecar[0].totalMeio),grandeNota:'menor entrada em casa · '+rec.menorCasa.nome,
+  metricas:dados.map(d=>({rotulo:d.nome+' em casa',valor:fmt(d.comecar[0].totalMeio),nota:'recuperar em '+meses(d.comecar[0].paybackMelhorCanal)+' se a sobra se repetir'})),
+  pontos:['Recuperar o investimento é o tempo para a sobra pagar o dinheiro que entrou no começo.'],acento:'#0891b2'
  });
+
  slides.push({
-  tipo:'decisao',kicker:'DECISÃO FINAL',titulo:'✅ A decisão em uma tela',
-  subtitulo:'Maior lucro, menor entrada e melhor margem nem sempre são o mesmo exemplo. A escolha depende de capital, tempo e volume real.',
-  grande:rec.maiorLucro.nome,grandeNota:'maior lucro mensal · '+sinal(rec.maiorLucro.melhor.lucroMes)+'/mês no canal '+rec.maiorLucro.melhor.nome,
+  tipo:'decisao',kicker:'DECISÃO FINAL',titulo:'✅ Antes de abrir, confere 3 coisas',
+  subtitulo:'A conta ajuda a decidir, mas preço e custo reais mandam no resultado.',
+  grande:rec.maiorLucro.nome,grandeNota:'maior sobra mensal nesta simulação · '+sinal(rec.maiorLucro.melhor.lucroMes)+'/mês em '+rec.maiorLucro.melhor.nome,
+  visual:{tipo:'passos',itens:[
+   {icone:'1️⃣',rotulo:'Olha a sobra',valor:'não só a venda',nota:'faturamento menos todos os custos'},
+   {icone:'2️⃣',rotulo:'Confirma os custos',valor:'app, imposto e entrega',nota:'contrato, contador e motoboy'},
+   {icone:'3️⃣',rotulo:'Testa pequeno',valor:'mede pedidos reais',nota:'só cresce se sobrar depois das contas'}
+  ]},
   metricas:[
-   {rotulo:'Maior lucro',valor:sinal(rec.maiorLucro.melhor.lucroMes)+'/mês',nota:rec.maiorLucro.nome+' · '+rec.maiorLucro.melhor.nome,classe:'pos'},
-   {rotulo:'Menor entrada em casa',valor:fmt(rec.menorCasa.comecar[0].totalMeio),nota:rec.menorCasa.nome+' · ponto médio com reserva'},
-   {rotulo:'Melhor margem',valor:pctFmt(rec.melhorMargem.melhor.margem),nota:rec.melhorMargem.nome+' · '+rec.melhorMargem.melhor.nome}
+   {rotulo:'Maior sobra',valor:sinal(rec.maiorLucro.melhor.lucroMes)+'/mês',nota:rec.maiorLucro.nome+' · '+rec.maiorLucro.melhor.nome,classe:'pos'},
+   {rotulo:'Menor entrada',valor:fmt(rec.menorCasa.comecar[0].totalMeio),nota:rec.menorCasa.nome+' em casa'},
+   {rotulo:'Melhor fatia',valor:pctFmt(rec.melhorMargem.melhor.margem),nota:rec.melhorMargem.nome+' · '+fraseDeCada100(rec.melhorMargem.melhor)}
   ],
-  pontos:[
-   'Antes de abrir: confirma contrato/app, custo logístico da 99, imposto com contador e licença sanitária/alvará em São Leopoldo.',
-   'Teste enxuto, meça pedidos reais e só aumente estrutura quando o lucro depois dos fixos sustentar o próximo passo.'
-  ],
-  acento:'#b45309'
+  pontos:['Se a sobra some com um desconto pequeno, o preço ainda não está seguro.'],acento:'#b45309'
  });
  return slides;
 }
@@ -1036,6 +1123,50 @@ function atualizarSlideOperacional(indice){
  if(anterior)anterior.disabled=slideOperacionalAtual===0;
  if(proximo)proximo.disabled=slideOperacionalAtual===slidesOperacionaisAtuais.length-1;
 }
+function visualSlideHTML(slide){
+ const v=slide&&slide.visual;
+ if(!v)return'';
+ if(v.tipo==='fluxo'){
+  return '<div class="slide-visual slide-fluxo" aria-label="Dinheiro que entra, sai e sobra">'+v.itens.map((item,i)=>
+   (i?'<span class="slide-seta" aria-hidden="true">→</span>':'')+
+   '<div class="slide-fluxo-card"><span class="slide-visual-icone" aria-hidden="true">'+escapar(item.icone)+'</span><small>'+escapar(item.rotulo)+'</small><b class="'+(item.classe||'')+'">'+escapar(item.valor)+'</b><em>'+escapar(item.nota)+'</em></div>'
+  ).join('')+'</div>';
+ }
+ if(v.tipo==='barra'){
+  const total=Math.max(1,v.total||100);
+  return '<div class="slide-visual slide-barra-visual"><div class="slide-barra" role="img" aria-label="Barra de cada cem reais vendidos">'+
+   v.segmentos.map(s=>'<i style="width:'+Math.max(0,s.valor/total*100)+'%;background:'+s.cor+'" title="'+escapar(s.rotulo)+': '+escapar(fmt(s.valor))+'"></i>').join('')+
+   '</div><div class="slide-barra-legenda">'+v.segmentos.map(s=>'<span><i style="background:'+s.cor+'"></i><b>'+escapar(s.rotulo)+'</b> '+escapar(fmt(s.valor))+'</span>').join('')+
+   '</div><p>'+escapar(v.legenda||'')+'</p></div>';
+ }
+ if(v.tipo==='margem'){
+  const total=Math.max(1,v.total||100);
+  const larguraCustos=Math.min(100,Math.max(0,v.custos/total*100));
+  const larguraLucro=v.lucro>0?Math.min(100-larguraCustos,v.lucro/total*100):0;
+  return '<div class="slide-visual slide-margem-visual"><div class="slide-margem-barra" role="img" aria-label="Barra mostrando custos e margem de lucro">'+
+   '<i class="custos" style="width:'+larguraCustos+'%"></i>'+(larguraLucro?'<i class="sobra" style="width:'+larguraLucro+'%"></i>':'')+
+   '</div><div class="slide-margem-rotulos"><span>🧾 Sai para operar<br><b>'+escapar(fmt(v.custos))+'</b></span><span class="'+(v.lucro>=0?'pos':'neg')+'">'+(v.lucro>=0?'💰 Sobrou':'⚠️ Faltou')+'<br><b>'+escapar(fmt(Math.abs(v.lucro)))+'</b></span></div>'+
+   '<p>De cada R$ 100 vendidos, a parte verde é a margem.</p></div>';
+ }
+ if(v.tipo==='passos'){
+  return '<div class="slide-visual slide-passos">'+v.itens.map(item=>
+   '<div class="slide-passo"><span class="slide-visual-icone" aria-hidden="true">'+escapar(item.icone)+'</span><small>'+escapar(item.rotulo)+'</small><b>'+escapar(item.valor)+'</b><em>'+escapar(item.nota)+'</em></div>'
+  ).join('')+'</div>';
+ }
+ if(v.tipo==='equilibrio'){
+  return '<div class="slide-visual slide-equilibrio">'+v.itens.map(item=>{
+   const pct=item.meta?Math.min(100,item.atual/item.meta*100):0;
+   return '<div class="slide-equilibrio-linha"><span>'+escapar(item.rotulo)+'</span><div class="slide-equilibrio-trilho"><i style="width:'+pct+'%"></i></div><b>'+escapar(item.valor)+'</b></div>';
+  }).join('')+'</div>';
+ }
+ if(v.tipo==='ranking'){
+  const max=Math.max(1,...v.itens.map(item=>Math.abs(item.valorNumerico)));
+  return '<div class="slide-visual slide-ranking">'+v.itens.map(item=>
+   '<div class="slide-ranking-linha"><span>'+escapar(item.rotulo)+'<small>'+escapar(item.nota)+'</small></span><div class="slide-ranking-trilho"><i class="'+(item.classe||'')+'" style="width:'+Math.max(3,Math.abs(item.valorNumerico)/max*100)+'%"></i></div><b class="'+(item.classe||'')+'">'+escapar(item.valor)+'</b></div>'
+  ).join('')+'</div>';
+ }
+ return'';
+}
 function renderSlidesOperacionais(dados,atual){
  const secao=document.getElementById('slides-custos-operacionais');
  if(!secao||secao.closest('[aria-hidden="true"]')||!dados)return null;
@@ -1048,23 +1179,25 @@ function renderSlidesOperacionais(dados,atual){
  if(resumoEditado&&atual&&atual.a){
   const melhorAtual=[atual.a,atual.b,atual.direta].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
   const sinalResumo=v=>(v<0?'− ':'')+fmt(Math.abs(v));
-  resumoEditado.innerHTML='<div class="kpi"><span>Ticket editado</span><b>'+fmt(atual.a.ticket)+'</b><small>'+atual.a.pedidos+' pedidos/mês</small></div>'+
-  '<div class="kpi"><span>Melhor canal da edição</span><b class="'+(melhorAtual.lucroMes>=0?'pos':'neg')+'">'+sinalResumo(melhorAtual.lucroMes)+'/mês</b><small>'+escapar(melhorAtual.nome)+'</small></div>'+
-  '<div class="kpi"><span>Entrega escolhida</span><b>'+escapar(rotuloEntrega('if',$('planoIf').value))+'</b><small>'+escapar(rotuloEntrega('99',$('plano99').value))+' · Flex '+num('flexLoja')+'% loja · direta '+num('mixDireta')+'%</small></div>'+
-  '<div class="kpi"><span>Imposto + fixos</span><b>'+fmt(atual.a.impostoMes+somaFixos())+'/mês</b><small>imposto '+fmt(atual.a.impostoMes)+' · fixos '+fmt(somaFixos())+'</small></div>';
+  const faturamentoEditado=melhorAtual.ticket*melhorAtual.pedidos;
+  const custosEditados=melhorAtual.custoPedido*melhorAtual.pedidos;
+  resumoEditado.innerHTML='<div class="kpi"><span>Entrou das vendas</span><b>'+fmt(faturamentoEditado)+'/mês</b><small>faturamento · '+atual.a.pedidos+' pedidos</small></div>'+
+  '<div class="kpi"><span>Saiu para operar</span><b>− '+fmt(custosEditados)+'/mês</b><small>comida, app, entrega, imposto e contas</small></div>'+
+  '<div class="kpi"><span>'+(melhorAtual.lucroMes>=0?'Sobrou':'Faltou')+'</span><b class="'+(melhorAtual.lucroMes>=0?'pos':'neg')+'">'+sinalResumo(melhorAtual.lucroMes)+'/mês</b><small>melhor canal: '+escapar(melhorAtual.nome)+'</small></div>'+
+  '<div class="kpi"><span>De cada R$ 100 vendidos</span><b class="'+(melhorAtual.lucro>=0?'pos':'neg')+'">'+(melhorAtual.lucro>=0?'sobram ':'faltam ')+fmt(Math.abs(partesDeCada100(melhorAtual).lucro))+'</b><small>margem de '+pctFmt(melhorAtual.margem)+'</small></div>';
  }
  slideOperacionalAtual=Math.max(0,Math.min(slidesOperacionaisAtuais.length-1,slideOperacionalAtual));
  const metrica=m=>`<div class="slide-metrica"><span>${escapar(m.rotulo)}</span><b class="${m.classe||''}">${escapar(m.valor)}</b><small>${escapar(m.nota||'')}</small></div>`;
  secao.innerHTML=`<div class="slides-fechamento">
   <div class="slides-cabeca">
-   <div><p class="slides-kicker">FECHAMENTO VISUAL · CUSTOS OPERACIONAIS</p><h2>Slides: quanto sobra de verdade?</h2>
-   <p>Arraste no celular, use as setas ou toque nos pontos. Os slides acompanham os exemplos e a entrega escolhida.</p></div>
+   <div><p class="slides-kicker">SLIDES PARA LEIGOS · UMA IDEIA POR TELA</p><h2>Vendeu muito. Sobrou quanto?</h2>
+   <p>Faturamento, custo, margem e ponto de equilíbrio com desenho e dinheiro de verdade. Arraste no celular ou use as setas.</p></div>
    <div class="slides-acoes nao-imprimir">
-    <a class="btn branco" href="custos-slides.html?v=20261220slides3#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <a class="btn branco" href="custos-slides.html?v=20261220leigos1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
     <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
     <button class="btn amarelo" type="button" data-slides-pdf>⬇ Baixar PDF direto</button>
     <button class="btn teal" type="button" data-slides-png-atual>🖼 PNG deste slide</button>
-    <button class="btn branco" type="button" data-slides-pngs>🖼 Ver 12 imagens PNG</button>
+    <button class="btn branco" type="button" data-slides-pngs>🖼 Ver ${slidesOperacionaisAtuais.length} imagens PNG</button>
     <button class="btn cinza" type="button" data-slides-imagens>ZIP (opcional)</button>
    </div>
   </div>
@@ -1076,7 +1209,8 @@ function renderSlidesOperacionais(dados,atual){
      <h3>${escapar(slide.titulo)}</h3>
      <p class="slide-subtitulo">${escapar(slide.subtitulo)}</p>
      <div class="slide-grande">${escapar(slide.grande)}<small>${escapar(slide.grandeNota)}</small></div>
-     <div class="slide-metricas">${slide.metricas.map(metrica).join('')}</div>
+     ${visualSlideHTML(slide)}
+     ${slide.metricas&&slide.metricas.length?`<div class="slide-metricas">${slide.metricas.map(metrica).join('')}</div>`:''}
      ${slide.extraHTML||''}
      <ul class="slide-pontos">${slide.pontos.map(p=>`<li>${escapar(p)}</li>`).join('')}</ul>
     </div>
@@ -1266,7 +1400,7 @@ async function baixarPdfSlidesOperacionais(status){
   baixarBlobSlides(pdf,'slides-custos-operacionais.pdf','PDF pronto, sem ZIP');
   if(status)status.textContent='PDF direto gerado ('+tamanhoArquivoSlides(pdf.size)+'). Se não baixou sozinho, toca em Baixar abaixo.';
  }catch(e){
-  if(status)status.textContent='Não consegui gerar o PDF neste navegador. Usa “Ver 12 imagens PNG” e baixa uma por uma.';
+  if(status)status.textContent='Não consegui gerar o PDF neste navegador. Usa “Ver imagens PNG” e baixa uma por uma.';
  }
 }
 async function baixarPngSlideAtual(status){
@@ -1330,6 +1464,97 @@ function retanguloArredondadoSlide(ctx,x,y,largura,altura,raio){
  ctx.arcTo(x,y,x+largura,y,raio);
  ctx.closePath();
 }
+function desenharVisualSlide(ctx,slide,x,y,largura){
+ const v=slide&&slide.visual;
+ if(!v)return 0;
+ const cartao=(cx,cy,cw,ch)=>{
+  ctx.fillStyle='rgba(255,255,255,.09)';
+  retanguloArredondadoSlide(ctx,cx,cy,cw,ch,24);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();
+ };
+ if(v.tipo==='fluxo'||v.tipo==='passos'){
+  const itens=v.itens.slice(0,3), seta=v.tipo==='fluxo'?54:22;
+  const cw=(largura-seta*(itens.length-1))/itens.length, ch=158;
+  itens.forEach((item,i)=>{
+   const cx=x+i*(cw+seta);
+   cartao(cx,y,cw,ch);
+   ctx.textAlign='center';
+   ctx.font='42px system-ui, sans-serif';ctx.fillText(item.icone,cx+cw/2,y+48);
+   ctx.fillStyle='#cbd5e1';ctx.font='800 20px system-ui, sans-serif';
+   desenharTextoSlide(ctx,item.rotulo,cx+18,y+78,cw-36,23,1);
+   ctx.fillStyle=item.classe==='neg'?'#fca5a5':(item.classe==='pos'?'#86efac':'#ffffff');
+   ctx.font='900 '+(String(item.valor).length>18?'27px':'34px')+' system-ui, sans-serif';
+   desenharTextoSlide(ctx,item.valor,cx+18,y+116,cw-36,36,1);
+   ctx.fillStyle='#cbd5e1';ctx.font='400 19px system-ui, sans-serif';
+   desenharTextoSlide(ctx,item.nota,cx+18,y+143,cw-36,22,1);
+   ctx.textAlign='left';
+   if(v.tipo==='fluxo'&&i<itens.length-1){
+    ctx.fillStyle=slide.acento;ctx.font='900 42px system-ui, sans-serif';
+    ctx.fillText('→',cx+cw+7,y+94);
+   }
+  });
+  return ch;
+ }
+ if(v.tipo==='barra'){
+  const total=Math.max(1,v.total||100);let cx=x;
+  ctx.save();
+  retanguloArredondadoSlide(ctx,x,y,largura,54,27);ctx.clip();
+  v.segmentos.forEach(s=>{
+   const w=largura*Math.max(0,s.valor/total);
+   ctx.fillStyle=s.cor;ctx.fillRect(cx,y,Math.max(0,w),54);cx+=w;
+  });
+  ctx.restore();
+  ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2;
+  retanguloArredondadoSlide(ctx,x,y,largura,54,27);ctx.stroke();
+  const colunas=3,cw=largura/colunas;
+  v.segmentos.slice(0,6).forEach((s,i)=>{
+   const lx=x+(i%colunas)*cw,ly=y+88+Math.floor(i/colunas)*38;
+   ctx.fillStyle=s.cor;ctx.beginPath();ctx.arc(lx+10,ly-7,9,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#e2e8f0';ctx.font='700 20px system-ui, sans-serif';
+   desenharTextoSlide(ctx,s.rotulo+' '+fmt(s.valor),lx+28,ly,cw-38,23,1);
+  });
+  return 158;
+ }
+ if(v.tipo==='margem'){
+  const total=Math.max(1,v.total||100);
+  const larguraCustos=largura*Math.min(1,Math.max(0,v.custos/total));
+  const larguraLucro=v.lucro>0?largura*Math.min(1-larguraCustos/largura,v.lucro/total):0;
+  ctx.fillStyle='rgba(255,255,255,.14)';
+  retanguloArredondadoSlide(ctx,x,y,largura,62,31);ctx.fill();
+  ctx.save();retanguloArredondadoSlide(ctx,x,y,largura,62,31);ctx.clip();
+  ctx.fillStyle='#64748b';ctx.fillRect(x,y,larguraCustos,62);
+  if(larguraLucro){ctx.fillStyle='#16a34a';ctx.fillRect(x+larguraCustos,y,larguraLucro,62);}
+  ctx.restore();
+  ctx.fillStyle='#e2e8f0';ctx.font='800 23px system-ui, sans-serif';
+  ctx.fillText('🧾 Sai para operar: '+fmt(v.custos),x,y+104);
+  ctx.fillStyle=v.lucro>=0?'#86efac':'#fca5a5';ctx.font='900 25px system-ui, sans-serif';
+  const texto=(v.lucro>=0?'💰 Sobrou: ':'⚠️ Faltou: ')+fmt(Math.abs(v.lucro));
+  ctx.fillText(texto,x+largura-ctx.measureText(texto).width,y+104);
+  ctx.fillStyle='#cbd5e1';ctx.font='400 20px system-ui, sans-serif';
+  ctx.fillText('De cada R$ 100 vendidos, a parte verde é a margem.',x,y+140);
+  return 150;
+ }
+ if(v.tipo==='equilibrio'||v.tipo==='ranking'){
+  const itens=v.itens.slice(0,3);
+  const max=v.tipo==='ranking'?Math.max(1,...itens.map(item=>Math.abs(item.valorNumerico))):0;
+  itens.forEach((item,i)=>{
+   const ly=y+i*54;
+   ctx.fillStyle='#e2e8f0';ctx.font='800 21px system-ui, sans-serif';
+   desenharTextoSlide(ctx,item.rotulo,x,ly+25,330,24,1);
+   const trilhoX=x+350,trilhoW=largura-650;
+   ctx.fillStyle='rgba(255,255,255,.14)';
+   retanguloArredondadoSlide(ctx,trilhoX,ly,trilhoW,30,15);ctx.fill();
+   const pct=v.tipo==='ranking'?Math.abs(item.valorNumerico)/max:(item.meta?Math.min(1,item.atual/item.meta):0);
+   ctx.fillStyle=item.classe==='neg'?'#f87171':(item.classe==='pos'?'#22c55e':slide.acento);
+   if(pct>0){retanguloArredondadoSlide(ctx,trilhoX,ly,Math.max(24,trilhoW*pct),30,15);ctx.fill();}
+   ctx.fillStyle=item.classe==='neg'?'#fca5a5':(item.classe==='pos'?'#86efac':'#ffffff');
+   ctx.font='900 23px system-ui, sans-serif';
+   desenharTextoSlide(ctx,item.valor,trilhoX+trilhoW+24,ly+25,270,27,1);
+  });
+  return itens.length*54;
+ }
+ return 0;
+}
 function desenharSlideOperacional(slide,indice,total){
  const canvas=document.createElement('canvas');
  canvas.width=1600;canvas.height=900;
@@ -1337,52 +1562,55 @@ function desenharSlideOperacional(slide,indice,total){
  const fundo=ctx.createLinearGradient(0,0,1600,900);
  fundo.addColorStop(0,'#111827');fundo.addColorStop(.58,'#17202e');fundo.addColorStop(1,'#0f172a');
  ctx.fillStyle=fundo;ctx.fillRect(0,0,1600,900);
- ctx.globalAlpha=.22;ctx.fillStyle=slide.acento;
+ ctx.globalAlpha=.20;ctx.fillStyle=slide.acento;
  ctx.beginPath();ctx.arc(1450,70,330,0,Math.PI*2);ctx.fill();
  ctx.beginPath();ctx.arc(90,900,260,0,Math.PI*2);ctx.fill();
  ctx.globalAlpha=1;
  ctx.fillStyle=slide.acento;ctx.fillRect(0,0,1600,16);
- ctx.textBaseline='alphabetic';
- ctx.fillStyle=slide.acento;ctx.font='800 25px system-ui, sans-serif';
- ctx.fillText(slide.kicker,84,76);
- ctx.fillStyle='#ffffff';ctx.font='900 66px system-ui, sans-serif';
- let y=desenharTextoSlide(ctx,slide.titulo,84,148,1280,72,2);
- ctx.fillStyle='#cbd5e1';ctx.font='400 29px system-ui, sans-serif';
- y=desenharTextoSlide(ctx,slide.subtitulo,84,y+8,1320,38,2);
- ctx.fillStyle='#ffffff';ctx.font='900 68px system-ui, sans-serif';
- ctx.fillText(slide.grande,84,y+72);
- ctx.fillStyle='#e2e8f0';ctx.font='700 25px system-ui, sans-serif';
- y=desenharTextoSlide(ctx,slide.grandeNota,84,y+112,1320,32,1);
- const metricas=slide.metricas.slice(0,6);
- const colunas=metricas.length<=3?Math.max(1,metricas.length):3;
- const linhasMetricas=Math.ceil(metricas.length/colunas);
- const larguraCard=(1432-(colunas-1)*22)/colunas;
- const alturaCard=linhasMetricas>1?118:138;
- const inicioMetricas=Math.min(y+28,470);
- metricas.forEach((m,i)=>{
-  const coluna=i%colunas,linha=Math.floor(i/colunas);
-  const x=84+coluna*(larguraCard+22),yy=inicioMetricas+linha*(alturaCard+18);
-  ctx.fillStyle='rgba(255,255,255,.09)';
-  retanguloArredondadoSlide(ctx,x,yy,larguraCard,alturaCard,24);ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle='#cbd5e1';ctx.font='800 20px system-ui, sans-serif';
-  desenharTextoSlide(ctx,m.rotulo,x+24,yy+34,larguraCard-48,24,1);
-  ctx.fillStyle=m.classe==='neg'?'#fca5a5':(m.classe==='pos'?'#86efac':'#ffffff');
-  ctx.font='900 '+(larguraCard<430?'34px':'40px')+' system-ui, sans-serif';
-  desenharTextoSlide(ctx,m.valor,x+24,yy+78,larguraCard-48,42,1);
-  ctx.fillStyle='#cbd5e1';ctx.font='400 20px system-ui, sans-serif';
-  desenharTextoSlide(ctx,m.nota,x+24,yy+alturaCard-18,larguraCard-48,24,1);
- });
- let yPontos=inicioMetricas+linhasMetricas*(alturaCard+18)+34;
- ctx.fillStyle='#e2e8f0';ctx.font='400 24px system-ui, sans-serif';
- slide.pontos.slice(0,3).forEach(ponto=>{
-  if(yPontos>812)return;
-  ctx.fillStyle=slide.acento;ctx.beginPath();ctx.arc(96,yPontos-8,7,0,Math.PI*2);ctx.fill();
+ ctx.textBaseline='alphabetic';ctx.textAlign='left';
+ ctx.fillStyle=slide.acento;ctx.font='800 24px system-ui, sans-serif';
+ ctx.fillText(slide.kicker,84,68);
+ ctx.fillStyle='#ffffff';ctx.font='900 60px system-ui, sans-serif';
+ let y=desenharTextoSlide(ctx,slide.titulo,84,132,1330,66,2);
+ ctx.fillStyle='#cbd5e1';ctx.font='400 28px system-ui, sans-serif';
+ y=desenharTextoSlide(ctx,slide.subtitulo,84,y+4,1330,36,2);
+ ctx.fillStyle='#ffffff';ctx.font='900 64px system-ui, sans-serif';
+ ctx.fillText(slide.grande,84,y+64);
+ ctx.fillStyle='#e2e8f0';ctx.font='700 24px system-ui, sans-serif';
+ y=desenharTextoSlide(ctx,slide.grandeNota,84,y+102,1330,30,1);
+ y+=24;
+ const alturaVisual=desenharVisualSlide(ctx,slide,84,y,1432);
+ if(alturaVisual)y+=alturaVisual+24;
+ const metricas=(slide.metricas||[]).slice(0,3);
+ if(metricas.length){
+  const colunas=metricas.length;
+  const larguraCard=(1432-(colunas-1)*22)/colunas;
+  const alturaCard=118;
+  const inicioMetricas=Math.min(y,650);
+  metricas.forEach((m,i)=>{
+   const cx=84+i*(larguraCard+22);
+   ctx.fillStyle='rgba(255,255,255,.09)';
+   retanguloArredondadoSlide(ctx,cx,inicioMetricas,larguraCard,alturaCard,24);ctx.fill();
+   ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();
+   ctx.fillStyle='#cbd5e1';ctx.font='800 19px system-ui, sans-serif';
+   desenharTextoSlide(ctx,m.rotulo,cx+22,inicioMetricas+31,larguraCard-44,22,1);
+   ctx.fillStyle=m.classe==='neg'?'#fca5a5':(m.classe==='pos'?'#86efac':'#ffffff');
+   ctx.font='900 '+(larguraCard<430?'31px':'37px')+' system-ui, sans-serif';
+   desenharTextoSlide(ctx,m.valor,cx+22,inicioMetricas+72,larguraCard-44,39,1);
+   ctx.fillStyle='#cbd5e1';ctx.font='400 18px system-ui, sans-serif';
+   desenharTextoSlide(ctx,m.nota,cx+22,inicioMetricas+101,larguraCard-44,21,1);
+  });
+  y=inicioMetricas+alturaCard+28;
+ }
+ ctx.font='400 23px system-ui, sans-serif';
+ (slide.pontos||[]).slice(0,1).forEach(ponto=>{
+  if(y>812)return;
+  ctx.fillStyle=slide.acento;ctx.beginPath();ctx.arc(96,y-8,7,0,Math.PI*2);ctx.fill();
   ctx.fillStyle='#e2e8f0';
-  yPontos=desenharTextoSlide(ctx,ponto,120,yPontos,1320,31,2)+8;
+  y=desenharTextoSlide(ctx,ponto,120,y,1320,30,2)+8;
  });
- ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='700 21px system-ui, sans-serif';
- ctx.fillText('Custos do Delivery · iFood x 99Food',84,862);
+ ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='700 20px system-ui, sans-serif';
+ ctx.fillText('Custos do Delivery · explicado para leigos',84,862);
  const numero=(indice+1)+'/'+total;
  ctx.fillText(numero,1516-ctx.measureText(numero).width,862);
  return canvas;
@@ -1577,4 +1805,4 @@ document.addEventListener('input',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('change',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('click',()=>setTimeout(salvarEstadoCustos,50));
 if(restaurarEstadoCustos()){calcular();}else{aplicarExemplo('xis');}
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,criarPdfSlidesDeJpegs,nomeArquivoSlide,tamanhoArquivoSlides,dadosPizzaCustos,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,partesDeCada100,fraseDeCada100,visualSlideHTML,desenharSlideOperacional,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,criarPdfSlidesDeJpegs,nomeArquivoSlide,tamanhoArquivoSlides,dadosPizzaCustos,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
