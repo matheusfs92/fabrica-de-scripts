@@ -17,7 +17,7 @@ h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0;letter-spacing:-.02e
 .sub{font-size:16px;color:rgba(255,255,255,.88);max-width:640px;margin:8px 0 0}
 .seloss{display:none}
 /* navegação */
-.pagenav{display:flex;gap:7px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:10px 2px;overflow-x:auto;scrollbar-width:none;margin:0 -2px}
+.pagenav{display:flex;gap:7px;position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 2px;overflow-x:auto;scrollbar-width:none;margin:0 -2px}
 .pagenav::-webkit-scrollbar{display:none}
 .pagenav a{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:750;text-decoration:none;white-space:nowrap;transition:transform .1s,background .15s}
 .pagenav a:active{transform:scale(.95)}
@@ -257,7 +257,7 @@ input[type=color]{width:100%;height:52px;margin-top:6px;border:1.5px solid var(-
 @media(max-width:760px){.lucro-final-grid{grid-template-columns:1fr}}
 @media print{#slidesImprimir{display:block}.slide-print{break-after:page;min-height:auto}#slideAtual,.slides-top{display:none}}
 
-.pagenav-enxuta{overflow:visible;flex-wrap:wrap}.menu-grupo{position:relative}.menu-grupo summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:850}.menu-grupo summary::-webkit-details-marker{display:none}.menu-grupo summary.ativo{background:var(--ink);color:var(--bg)}.menu-grupo>div{display:flex;gap:7px;flex-wrap:wrap;padding:8px 0 2px}.painel-melhorias{border:2px solid #ffd166}.grade-custos,.comparacao-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.comparacao-grid article{border:1px solid var(--line);border-radius:16px;padding:14px}.comparacao-grid span{display:block;font-size:30px;font-weight:950;color:#0b7a6e}.comparacao-grid .destaque{outline:3px solid #ffd166}.alerta-ok{background:color-mix(in srgb,#0b7a6e 14%,transparent);border-radius:14px;padding:12px}.aplicar-barra{position:sticky;bottom:10px;z-index:30;max-width:980px;margin:12px auto;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.aplicar-barra .btn{font-size:17px;padding:14px 20px}
+.pagenav-enxuta{overflow:visible;flex-wrap:wrap}.menu-grupo{position:relative}.menu-grupo summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:850}.menu-grupo summary::-webkit-details-marker{display:none}.menu-grupo summary.ativo{background:var(--ink);color:var(--bg)}.menu-grupo>div{display:flex;gap:7px;flex-wrap:wrap;padding:8px 0 2px}.painel-melhorias{border:2px solid #ffd166}.grade-custos,.comparacao-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.comparacao-grid article{border:1px solid var(--line);border-radius:16px;padding:14px}.comparacao-grid span{display:block;font-size:30px;font-weight:950;color:#0b7a6e}.comparacao-grid .destaque{outline:3px solid #ffd166}.alerta-ok{background:color-mix(in srgb,#0b7a6e 14%,transparent);border-radius:14px;padding:12px}.aplicar-barra{position:sticky;bottom:10px;z-index:30;max-width:980px;margin:12px auto;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.aplicar-barra .btn{font-size:17px;padding:14px 20px}
 @media(max-width:640px){.menu-grupo{flex:1}.menu-grupo summary{text-align:center}.aplicar-barra{margin:10px}.aplicar-barra .btn{width:100%}}
 
 /* Modo combinado ML + Shopee + direta */
@@ -285,3 +285,9 @@ input[type=range].mix-slider::-webkit-slider-thumb{width:38px;height:38px;margin
 .rec-hint.rec-alerta{background:color-mix(in srgb,#f59e0b 16%,transparent);border:1px solid color-mix(in srgb,#f59e0b 55%,transparent);border-radius:10px;padding:7px 9px;color:var(--ink)}
 .rec-btn{border:1px solid #0b7a6e;background:transparent;color:#0b7a6e;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;font-weight:850;cursor:pointer;margin-left:4px}
 .rec-btn:active{transform:scale(.96)}
+
+/* Performance no celular: toque sem atraso e blocos fora da tela
+   só são desenhados quando chegam perto da rolagem. */
+button,input,select,summary{touch-action:manipulation}
+.exemplo-card,.slide-card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+@media print{.exemplo-card,.slide-card{content-visibility:visible}}

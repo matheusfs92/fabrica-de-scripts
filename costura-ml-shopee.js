@@ -17,8 +17,43 @@ function normalizarMixEstado(){
 }
 try{const salvo=JSON.parse(localStorage.getItem('costuraMLShopeeV1')||'{}');Object.assign(S,salvo);normalizarMixEstado();if(!salvo.baseManha77){S.pecas=77;S.rbt12=Math.round((+S.preco||89.9)*77*12);S.baseManha77=1}localStorage.setItem('costuraMLShopeeV1',JSON.stringify(S))}catch(e){normalizarMixEstado()}
 const num=id=>{const e=$(id);const v=e?parseFloat(String(e.value).replace(',','.')):S[id];return isFinite(v)?v:0};
-function salvar(){Object.keys(PADRAO).forEach(k=>{if(MIX_CHAVES.includes(k))return;const e=$(k);if(e)S[k]=e.type==='checkbox'?e.checked:(e.tagName==='SELECT'||isNaN(parseFloat(e.value))?e.value:parseFloat(e.value))});normalizarMixEstado();try{localStorage.setItem('costuraMLShopeeV1',JSON.stringify(S))}catch(e){}}
-function preencher(){Object.keys(PADRAO).forEach(k=>{const e=$(k);if(!e)return;if(e.type==='checkbox')e.checked=!!S[k];else e.value=S[k]})}
+let CAMPOS_CACHE=null,GRAVAR_TIMER=null;
+function camposDaPagina(){
+ if(typeof document==='undefined')return[];
+ if(!CAMPOS_CACHE||CAMPOS_CACHE.some(([,e])=>!e.isConnected)){
+  CAMPOS_CACHE=Object.keys(PADRAO).filter(k=>!MIX_CHAVES.includes(k)).map(k=>[k,$(k)]).filter(([,e])=>e);
+ }
+ return CAMPOS_CACHE;
+}
+function gravarEstadoAgora(){
+ if(GRAVAR_TIMER){clearTimeout(GRAVAR_TIMER);GRAVAR_TIMER=null}
+ try{localStorage.setItem('costuraMLShopeeV1',JSON.stringify(S))}catch(e){}
+}
+function agendarGravacao(){
+ // Arrastar um slider dispara dezenas de eventos: grava 1 vez ao parar,
+ // em vez de escrever no aparelho a cada micro-movimento.
+ if(GRAVAR_TIMER)clearTimeout(GRAVAR_TIMER);
+ GRAVAR_TIMER=setTimeout(gravarEstadoAgora,250);
+}
+if(typeof window!=='undefined'){
+ window.addEventListener('pagehide',gravarEstadoAgora);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')gravarEstadoAgora()});
+}
+function salvar(){
+ camposDaPagina().forEach(([k,e])=>{S[k]=e.type==='checkbox'?e.checked:(e.tagName==='SELECT'||isNaN(parseFloat(e.value))?e.value:parseFloat(e.value))});
+ normalizarMixEstado();agendarGravacao();
+}
+function preencher(){camposDaPagina().forEach(([k,e])=>{if(e.type==='checkbox')e.checked=!!S[k];else e.value=S[k]})}
+// Agrupa vários eventos de digitar/arrastar num render só por quadro da tela.
+let RENDER_AGENDADO=false,RENDER_LEVE=true;
+function agendarRender(leve){
+ // Arrastando slider: render leve (lucro, cards, pizza, lucro final).
+ // Ao soltar (change) ou digitar num campo: render completo.
+ if(!RENDER_AGENDADO)RENDER_LEVE=!!leve;else if(!leve)RENDER_LEVE=false;
+ if(RENDER_AGENDADO)return;RENDER_AGENDADO=true;
+ const executar=()=>{RENDER_AGENDADO=false;render(RENDER_LEVE)};
+ if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(executar);else setTimeout(executar,16);
+}
 const SIMPLES={I:[[180000,4,0],[360000,7.3,5940],[720000,9.5,13860],[1800000,10.7,22500],[3600000,14.3,87300],[4800000,19,378000]],II:[[180000,4.5,0],[360000,7.8,5940],[720000,10,13860],[1800000,11.2,22500],[3600000,14.7,85500],[4800000,30,720000]],III:[[180000,6,0],[360000,11.2,9360],[720000,13.5,17640],[1800000,16,35640],[3600000,21,125640],[4800000,33,648000]]};
 function aliquotaSimples(anexo,rbt){const t=SIMPLES[anexo]||SIMPLES.I;let f=t[t.length-1];for(const x of t)if(rbt<=x[0]){f=x;break}return rbt<=0?t[0][1]:Math.max(0,(rbt*f[1]/100-f[2])/rbt*100)}
 function faixaSimples(anexo,rbt){const t=SIMPLES[anexo]||SIMPLES.I;for(let i=0;i<t.length;i++)if(rbt<=t[i][0])return i+1;return t.length}
@@ -204,7 +239,7 @@ function envioCanal(canal,preco){
 }
 function conta(canal,op){
  if(canal==='combinado')return contaCombinada(op);
- salvar();const o=op||{},preco=o.preco!==undefined?o.preco:S.preco,pecas=o.pecas!==undefined?o.pecas:Math.max(1,S.pecas);
+ const o=op||{},preco=o.preco!==undefined?o.preco:S.preco,pecas=o.pecas!==undefined?o.pecas:Math.max(1,S.pecas);
  const tecido=o.tecido!==undefined?o.tecido:S.tecido,avi=o.aviamento!==undefined?o.aviamento:S.aviamento,emb=o.embalagem!==undefined?o.embalagem:S.embalagem,tempo=o.tempo!==undefined?o.tempo:S.tempo;
  const material=tecido+avi,perda=material*S.perda/100,mao=tempo/60*S.valorHora;
  const maquina=S.maquinaPreco/Math.max(1,S.maquinaMeses)/pecas+S.manutMes/pecas+S.energiaPeca;
@@ -224,22 +259,35 @@ function conta(canal,op){
 }
 const canais=op=>['ml','shopee','direta'].map(c=>conta(c,op));
 const melhor=op=>canais(op).sort((a,b)=>b.lucro-a.lucro)[0];
-function precoIdeal(canal,op){
- // Preço da meta: precisa fechar margem E lucro em reais (vale a maior exigência).
- const alvo=p=>{const c=conta(canal,{...(op||{}),preco:p});return Math.min(c.margem-S.metaMargem,(c.lucro-S.metaLucro)*2)};
+const CACHE_PRECO=new Map();
+function chavePreco(tipo,canal,op){
+ // Só entra na chave o que muda a conta: campo substituído pelo exemplo
+ // (preço/peças/material) não invalida, e a meta não entra no recomendado.
+ const base={...S,...(op||{})};
+ delete base.preco;
+ if(tipo==='recomendado'){delete base.metaMargem;delete base.metaLucro}
+ return tipo+'|'+canal+'|'+JSON.stringify(base);
+}
+function buscarPreco(tipo,canal,op,alvo){
+ const chave=chavePreco(tipo,canal,op);
+ if(CACHE_PRECO.has(chave))return CACHE_PRECO.get(chave);
+ // Varre primeiro: a taxa fixa da Shopee sobe de faixa e a margem cai de repente;
+ // vale o MENOR preço que fecha a exigência, não um cruzamento depois da faixa.
  let lo=1,hi=600;
  for(let p=2;p<=600;p++){if(alvo(p)>=0){lo=p-1;hi=p;break}}
- for(let i=0;i<50;i++){const m=(lo+hi)/2;if(alvo(m)<0)lo=m;else hi=m}return hi;
+ for(let i=0;i<42;i++){const m=(lo+hi)/2;if(alvo(m)<0)lo=m;else hi=m}
+ if(CACHE_PRECO.size>240)CACHE_PRECO.clear();
+ CACHE_PRECO.set(chave,hi);
+ return hi;
+}
+function precoIdeal(canal,op){
+ // Preço da meta: precisa fechar margem E lucro em reais (vale a maior exigência).
+ return buscarPreco('ideal',canal,op,p=>{const c=conta(canal,{...(op||{}),preco:p});return Math.min(c.margem-S.metaMargem,(c.lucro-S.metaLucro)*2)});
 }
 function precoRecomendado(canal,op){
  // Preço recomendado: só custos da operação + margem saudável padrão de 15%.
  // Não lê metaMargem/metaLucro: mudar a tua meta não muda o recomendado.
- const alvo=p=>conta(canal,{...(op||{}),preco:p}).margem-15;
- // Varre primeiro: a taxa fixa da Shopee sobe de faixa e a margem cai de repente;
- // o recomendado é o MENOR preço que fecha 15%, não um cruzamento depois da faixa.
- let lo=1,hi=600;
- for(let p=2;p<=600;p++){if(alvo(p)>=0){lo=p-1;hi=p;break}}
- for(let i=0;i<50;i++){const m=(lo+hi)/2;if(alvo(m)<0)lo=m;else hi=m}return hi;
+ return buscarPreco('recomendado',canal,op,p=>conta(canal,{...(op||{}),preco:p}).margem-15);
 }
 // ---- Modo combinado: vender no ML + Shopee + direta ao mesmo tempo ----
 // Percentuais editáveis somando 100%. Lucro ponderado pelas peças de cada canal.
@@ -316,8 +364,8 @@ function anuncioTexto(){
   mensagem:`Oi! Vi o ${ex.nome} da ${marca} por ${fmt(S.preco)}. Tem no meu tamanho e cor? Pode me passar medidas, prazo e como funciona a troca?`
  };
 }
-function planoProducao(){
- const m=melhor(), meta=+S.metaLucroMes||0;
+function planoProducao(mPronto){
+ const m=mPronto||melhor(), meta=+S.metaLucroMes||0;
  let pecasMeta=Infinity;
  if(m.antesFixos>0){let lo=1,hi=50000;if(conta(m.canal,{pecas:hi}).lucroMes>=meta){while(lo<hi){const mid=Math.floor((lo+hi)/2);if(conta(m.canal,{pecas:mid}).lucroMes>=meta)hi=mid;else lo=mid+1}pecasMeta=lo}}
  const pecasSemana=isFinite(pecasMeta)?Math.ceil(pecasMeta/4.33):Infinity;
@@ -370,6 +418,7 @@ function relatorioHTML(){
 }
 function baixarPDF(){salvar();const r=$('relatorio');if(r)r.innerHTML=relatorioHTML();window.print()}
 function baixarCSV(){
+ salvar();
  const linhas=[['exemplo','canal','preco','pecas_mes','lucro_peca','lucro_mes','margem_pct','custo_total_peca','juridico_peca','juridico_mes','ocultos_peca','ocultos_mes','folha_13_ferias_peca','folha_13_ferias_mes','preco_recomendado','preco_meta','mix_ml_pct','mix_shopee_pct','mix_direta_pct','ocultos_detalhe']];
  Object.values(EXEMPLOS).forEach(ex=>canaisComCombinado(ex).forEach(c=>linhas.push([ex.nome,c.nome,c.preco,c.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.custo.toFixed(2),c.juridicoPeca.toFixed(2),c.juridicoMes.toFixed(2),c.ocultosPeca.toFixed(2),c.ocultosMes.toFixed(2),c.folhaPeca.toFixed(2),c.folhaMes.toFixed(2),precoRecomendado(c.canal,ex).toFixed(2),precoIdeal(c.canal,ex).toFixed(2),c.mix?Math.round(c.mix.ml*100):'',c.mix?Math.round(c.mix.shopee*100):'',c.mix?Math.round(c.mix.direta*100):'','prolabore_mes='+c.ocultos.prolaboreMes.toFixed(2)+';decimo_dono_mes='+c.ocultos.decimoDonoMes.toFixed(2)+';perdas_mes='+c.ocultos.perdasMes.toFixed(2)+';equipamento_mes='+c.ocultos.equipamentoMes.toFixed(2)+';alvara_mes='+c.ocultos.alvaraMes.toFixed(2)+';uniforme_exame_treinamento_mes='+c.ocultos.uniformeMes.toFixed(2)])));
  const csv=linhas.map(l=>l.join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='costura-ml-shopee.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -445,10 +494,12 @@ function rotuloRecomendado(rec){
  if(rec.formato==='text')return{simples:'Simples Nacional',I:'Anexo I',sem:'Sem funcionário'}[rec.valor]||rec.valor;
  return String(rec.valor).replace('.',',');
 }
+let DICAS_REC=null;
 function montarRecomendados(){
  if(typeof document==='undefined')return;
+ const existentes=new Set([...document.querySelectorAll('[data-rec-hint]')].map(h=>h.dataset.recHint));
  document.querySelectorAll('input[id],select[id]').forEach(e=>{
-  const id=e.id;if(!valorRecomendado(id)||document.querySelector('[data-rec-hint="'+id+'"]'))return;
+  const id=e.id;if(!valorRecomendado(id)||existentes.has(id))return;
   if(id==='mixML'||id==='mixShopee'||id==='mixDireta')return;
   const hint=document.createElement('span');hint.className='rec-hint';hint.dataset.recHint=id;
   e.insertAdjacentElement('afterend',hint);
@@ -457,25 +508,33 @@ function montarRecomendados(){
 }
 function atualizarRecomendados(){
  if(typeof document==='undefined')return;
- document.querySelectorAll('[data-rec-hint]').forEach(hint=>{
+ if(!DICAS_REC||DICAS_REC.some(h=>!h.isConnected))DICAS_REC=[...document.querySelectorAll('[data-rec-hint]')];
+ DICAS_REC.forEach(hint=>{
   const id=hint.dataset.recHint,e=$(id),rec=valorRecomendado(id);if(!e||!rec)return;
   const atual=e.tagName==='SELECT'?e.value:parseFloat(String(e.value).replace(',','.'));
   const igual=rec.formato==='text'?String(atual)===String(rec.valor):isFinite(atual)&&Math.abs(atual-rec.valor)<0.005;
   const zerado=rec.formato!=='text'&&(!isFinite(atual)||atual===0)&&rec.valor>0;
-  hint.className='rec-hint'+(igual?' rec-ok':zerado?' rec-alerta':'');
-  hint.innerHTML=igual
+  const classe='rec-hint'+(igual?' rec-ok':zerado?' rec-alerta':'');
+  const html=igual
    ?'⭐ recomendado: <b>'+rotuloRecomendado(rec)+'</b> ✓ <small>'+rec.nota+'</small>'
    :(zerado?'⚠️ <b>zerado</b> · ':'')+'⭐ recomendado: <b>'+rotuloRecomendado(rec)+'</b> <small>'+rec.nota+'</small> <button type="button" class="rec-btn" data-aplicar-rec="'+id+'">usar recomendado</button>';
+  if(hint.className!==classe)hint.className=classe;
+  if(hint._html!==html){hint._html=html;hint.innerHTML=html;
+   const b=hint.querySelector('[data-aplicar-rec]');
+   if(b)b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();aplicarRecomendado(b.dataset.aplicarRec)};
+  }
  });
- document.querySelectorAll('[data-aplicar-rec]').forEach(b=>b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();aplicarRecomendado(b.dataset.aplicarRec)});
 }
-function aplicarRecomendado(id){
+function aplicarRecomendado(id,emLote){
  const rec=valorRecomendado(id),e=$(id);if(!rec||!e)return false;
- S[id]=rec.valor;e.value=rec.valor;salvar();render();
+ S[id]=rec.valor;e.value=rec.valor;
+ if(!emLote){salvar();render()}
  return true;
 }
 function aplicarTodosRecomendados(){
- let n=0;document.querySelectorAll('[data-rec-hint]').forEach(h=>{if(aplicarRecomendado(h.dataset.recHint))n++});
+ // Em lote: troca todos os campos e recalcula 1 vez no fim.
+ let n=0;(DICAS_REC||[...document.querySelectorAll('[data-rec-hint]')]).forEach(h=>{if(aplicarRecomendado(h.dataset.recHint,true))n++});
+ salvar();render();
  return n;
 }
 
@@ -518,15 +577,17 @@ function montarDeck(){
  deck.querySelectorAll('[data-deck-exemplo]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.deckExemplo));
  deck.querySelectorAll('[data-deck-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.deckCanal;FATIA_SEL=null;render()});
  const dp=$('deckPreco'),dq=$('deckPecas');
- dp.addEventListener('input',()=>{S.preco=+dp.value;const e=$('preco');if(e)e.value=S.preco;render()});
- dq.addEventListener('input',()=>{S.pecas=+dq.value;const e=$('pecas');if(e)e.value=S.pecas;render()});
- const aplicarMix=(canal,valor)=>{ajustarMix(canal,valor);CANAL_SEL='combinado';FATIA_SEL=null;sincronizarControlesMix();render()};
+ dp.addEventListener('input',()=>{S.preco=+dp.value;const e=$('preco');if(e)e.value=S.preco;$('deckPrecoOut').textContent=fmt(S.preco);agendarRender(true)});
+ dp.addEventListener('change',()=>render());
+ dq.addEventListener('input',()=>{S.pecas=+dq.value;const e=$('pecas');if(e)e.value=S.pecas;$('deckPecasOut').textContent=S.pecas+' peças';agendarRender(true)});
+ dq.addEventListener('change',()=>render());
+ const aplicarMix=(canal,valor,final)=>{ajustarMix(canal,valor);CANAL_SEL='combinado';FATIA_SEL=null;sincronizarControlesMix();if(final)render();else agendarRender(true)};
  [['mixML','ml'],['mixShopee','shopee'],['mixDireta','direta']].forEach(([id,canal])=>{
   const e=$(id),n=$(id+'Num');
-  if(e){e.addEventListener('input',()=>aplicarMix(canal,+e.value));e.addEventListener('change',()=>aplicarMix(canal,+e.value))}
-  if(n){n.addEventListener('input',()=>{if(n.value!==''&&isFinite(+n.value))aplicarMix(canal,+n.value)});n.addEventListener('change',()=>aplicarMix(canal,+n.value||0));n.addEventListener('blur',()=>sincronizarControlesMix())}
+  if(e){e.addEventListener('input',()=>aplicarMix(canal,+e.value));e.addEventListener('change',()=>aplicarMix(canal,+e.value,true))}
+  if(n){n.addEventListener('input',()=>{if(n.value!==''&&isFinite(+n.value))aplicarMix(canal,+n.value)});n.addEventListener('change',()=>aplicarMix(canal,+n.value||0,true));n.addEventListener('blur',()=>sincronizarControlesMix())}
  });
- deck.querySelectorAll('[data-mix-passo]').forEach(b=>b.addEventListener('click',()=>{const[canal,passo]=b.dataset.mixPasso.split(':');const chave={ml:'mixML',shopee:'mixShopee',direta:'mixDireta'}[canal];aplicarMix(canal,(+S[chave]||0)+(+passo))}));
+ deck.querySelectorAll('[data-mix-passo]').forEach(b=>b.addEventListener('click',()=>{const[canal,passo]=b.dataset.mixPasso.split(':');const chave={ml:'mixML',shopee:'mixShopee',direta:'mixDireta'}[canal];aplicarMix(canal,(+S[chave]||0)+(+passo),true)}));
 }
 function sincronizarDeck(cs){
  const deck=$('deck');if(!deck)return;
@@ -550,6 +611,7 @@ function sincronizarDeck(cs){
 let CRONO={inicio:null,acumulado:0,timer:null};
 function cronoTexto(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function renderFerramentas(cs,m,selC){
+ if(!['concorrenteResultado','gradeResultado','tempoResultado','kitResultado','anuncioResultado','planoResultado','trocaResultado'].some(id=>$(id)))return;
  const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
  const ex=EXEMPLOS[EXEMPLO_ATIVO], conc=CONCORRENTES[EXEMPLO_ATIVO];
  const pos=Math.min(100,Math.max(0,(S.preco-conc.min)/Math.max(1,conc.max-conc.min)*100));
@@ -563,7 +625,7 @@ function renderFerramentas(cs,m,selC){
  const an=anuncioTexto();
  set('anuncioResultado',`<label>Título<textarea id="anuncioTitulo" rows="2" readonly>${an.titulo}</textarea></label><button class="btn teal" type="button" data-copiar="anuncioTitulo">Copiar título</button><label>Descrição e medidas<textarea id="anuncioDescricao" rows="7" readonly>${an.descricao}</textarea></label><button class="btn teal" type="button" data-copiar="anuncioDescricao">Copiar descrição</button><label>Mensagem de venda<textarea id="anuncioMensagem" rows="3" readonly>${an.mensagem}</textarea></label><button class="btn teal" type="button" data-copiar="anuncioMensagem">Copiar mensagem</button>`);
  document.querySelectorAll('[data-copiar]').forEach(b=>b.onclick=()=>copiarTexto(b.dataset.copiar,b));
- const plano=planoProducao();
+ const plano=planoProducao(m);
  set('planoResultado',isFinite(plano.pecasMeta)?`<p>Meta <b>${fmt(plano.meta)}/mês</b> no melhor canal (${plano.m.nome}, ${fmt(plano.m.lucro)}/peça): produzir/vender <b>${plano.pecasMeta} peças/mês</b>, cerca de <b>${plano.pecasSemana}/semana</b>.</p><p>Comprar tecido principal: <b>${plano.tecidoComprar.toFixed(1)} m</b> já com perda de ${pct(S.perda)}. Tempo de costura: <b>${plano.horas.toFixed(1)}h/mês</b>.</p>`:'<p class="alerta">No preço atual o melhor canal não dá lucro: plano de produção não fecha. Sobe preço, baixa custo ou troca canal.</p>');
  const lim=limiteTroca(selC.canal), prov=selC.partes['Devolução/troca esperada'];
  set('trocaResultado',`<p>Em <b>${selC.nome}</b>, troca/devolução atual de ${pct(S.devolucao)} provisiona <b>${fmt(prov)}/peça</b>. O lucro zera perto de <b>${pct(lim)} de troca</b>.</p>${S.devolucao>=lim?'<p class="alerta">Alerta: neste nível a troca come todo o lucro.</p>':prov>Math.max(0,selC.lucro)?'<p class="alerta">Alerta: provisão de troca maior que o lucro por peça.</p>':'<p>Troca sob controle neste cenário, se a tabela de medidas segurar a taxa real.</p>'}`);
@@ -571,10 +633,10 @@ function renderFerramentas(cs,m,selC){
 async function copiarTexto(id,btn){const e=$(id);if(!e)return;try{await navigator.clipboard.writeText(e.value);btn.textContent='✓ Copiado'}catch(err){e.select();document.execCommand('copy');btn.textContent='✓ Copiado'}setTimeout(()=>btn.textContent=btn.textContent.replace('✓ Copiado','Copiar'),1800)}
 
 
-function sazonalidade(){
+function sazonalidade(mPronto){
  const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
  const fatores=[S.veraoPct,S.veraoPct,115,90,75,S.invernoPct,S.invernoPct,80,95,115,130,S.veraoPct];
- const m=melhor();
+ const m=mPronto||melhor();
  return meses.map((mes,i)=>{const pecas=Math.max(1,Math.round(S.pecas*fatores[i]/100));return{mes,fator:fatores[i],pecas,lucro:conta(m.canal,{pecas}).lucroMes}});
 }
 function tecidoParado(){
@@ -611,13 +673,14 @@ function whatsappRespostas(){
   atacado:`Oi! Para loja, atacado a partir de ${S.atacadoMinimo} peças com ${pct(S.atacadoDesconto)} de desconto sobre o varejo, grade P ao GG. Quer que eu monte a tabela por tamanho/cor?`
  };
 }
-function horaComparada(){
- const m=melhor(),lucroHora=S.tempo>0?m.lucro/(S.tempo/60):0;
+function horaComparada(mPronto){
+ const m=mPronto||melhor(),lucroHora=S.tempo>0?m.lucro/(S.tempo/60):0;
  return{lucroHora,horaExtra:S.horaExtraValor,ganhoExtra:S.horaExtraValor*S.horaExtraHoras,pecasEquivalentes:lucroHora>0?S.horaExtraValor*S.horaExtraHoras/lucroHora*60/S.tempo:Infinity};
 }
 function renderNegocio(cs,m,selC){
+ if(!['sazonalidadeResultado','tecidoParadoResultado','sobMedidaResultado','atacadoResultado','fotoResultado','whatsappResultado','horaResultado','metaRendaResultado','fornecedorResultado'].some(id=>$(id)))return;
  const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
- const saz=sazonalidade(),maxF=Math.max(...saz.map(x=>x.fator),1);
+ const saz=sazonalidade(m),maxF=Math.max(...saz.map(x=>x.fator),1);
  set('sazonalidadeResultado',`<div class="saz-grid">${saz.map(x=>`<div class="saz-item"><b>${x.mes}</b><span class="saz-barra"><i style="height:${Math.max(8,x.fator/maxF*100)}%"></i></span><small>${x.pecas} peças<br>${fmt(x.lucro)}</small></div>`).join('')}</div><p>Verão a ${pct(S.veraoPct)} e inverno a ${pct(S.invernoPct)} da base de ${S.pecas} peças/mês. Short de academia ajuda a segurar o inverno.</p>`);
  const tp=tecidoParado();
  set('tecidoParadoResultado',`<p>Estoque parado: <b>${S.tecidoEstoqueM} m · ${fmt(tp.valor)}</b>. Custo de capital em ${S.tecidoParadoMeses} meses: <b>${fmt(tp.custoParado)}</b>. Dá para fazer cerca de <b>${tp.pecasPossiveis} peças</b>.</p>${tp.alerta?'<p class="alerta">Alerta: tecido parado vira dinheiro preso. Promo, kit ou encomenda antes de comprar mais.</p>':'<p>Estoque sob controle neste cenário.</p>'}`);
@@ -631,9 +694,9 @@ function renderNegocio(cs,m,selC){
  const wr=whatsappRespostas();
  set('whatsappResultado',Object.entries(wr).map(([k,v])=>`<label>${k}<textarea id="wa-${k}" rows="3" readonly>${v}</textarea></label><button class="btn teal" type="button" data-copiar="wa-${k}">Copiar ${k}</button>`).join(''));
  document.querySelectorAll('[data-copiar]').forEach(b=>b.onclick=()=>copiarTexto(b.dataset.copiar,b));
- const hc=horaComparada();
+ const hc=horaComparada(m);
  set('horaResultado',`<p>Costura no melhor canal rende <b>${fmt(hc.lucroHora)}/hora</b> de lucro. Hora extra a ${fmt(hc.horaExtra)}/h × ${S.horaExtraHoras}h = <b>${fmt(hc.ganhoExtra)}</b>.</p><p>${hc.lucroHora>hc.horaExtra?'Costurar rende mais por hora neste cenário, se vender as peças.':'Hora extra rende mais por hora neste cenário: preço, tempo ou canal precisam melhorar.'}</p>`);
- const plano=planoProducao();
+ const plano=planoProducao(m);
  set('metaRendaResultado',isFinite(plano.pecasMeta)?`<p>Meta de renda/lucro <b>${fmt(plano.meta)}/mês</b>: ${plano.pecasMeta} peças/mês, ${plano.pecasSemana}/semana, ${plano.horas.toFixed(1)}h de costura e ${plano.tecidoComprar.toFixed(1)} m de tecido.</p>`:'<p class="alerta">Meta não fecha com lucro negativo no melhor canal.</p>');
  const forn=fornecedores();
  set('fornecedorResultado',`<div class="grade-grid">${forn.map((f,i)=>`<div class="grade-item ${i===0?'ok':''}"><b>${f.nome}${i===0?' ★':''}</b><span>${fmt(f.preco)}/m + frete ${fmt(f.frete)}</span><small>efetivo ${fmt(f.efetivo)}/m · ${fmt(f.custoPeca)}/peça · prazo ${f.prazo} dias · qualidade ${f.qualidade}/5</small></div>`).join('')}</div><p>Comparado pelo custo efetivo do metro já com frete diluído na compra do mês.</p>`);
@@ -652,9 +715,9 @@ function montarLucroFinal(){
  const excel=document.getElementById('baixar-excel');
  if(excel)main.insertBefore(sec,excel);else main.appendChild(sec);
 }
-function renderLucroFinal(cs){
+function renderLucroFinal(cs,cs4Pronto){
  const alvo=document.getElementById('lucroFinalCanais');if(!alvo)return;
- const cs4=[...cs,contaCombinada()];alvo.innerHTML=`<div class="lucro-final-grid">${cs4.map(c=>`<article class="lucro-final-card ${c.canal===CANAL_SEL?'sel':''}">
+ const cs4=cs4Pronto||[...cs,contaCombinada()];alvo.innerHTML=`<div class="lucro-final-grid">${cs4.map(c=>`<article class="lucro-final-card ${c.canal===CANAL_SEL?'sel':''}">
   <h3>${c.nome}${c.canal===CANAL_SEL?' · selecionado':''}</h3>
   <div class="lucro-final-valor ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small> /peça</small></div>
   <p class="lucro-final-mes ${c.lucroMes>=0?'pos':'neg'}">${fmt(c.lucroMes)}/mês</p>
@@ -695,18 +758,18 @@ function montarExemploLocal(){
 let SLIDE_ATUAL=0;
 function dadosSlides(cs,m,sel){
  const ex=EXEMPLOS[EXEMPLO_ATIVO];
- const rec=precoRecomendado(sel.canal),meta=precoIdeal(sel.canal);
+ const rec=precoRecomendado(sel.canal),meta=precoIdeal(sel.canal),comb=contaCombinada();
  const partes=Object.entries(sel.partes).filter(([,v])=>v>0.004).sort((a,b)=>b[1]-a[1]).slice(0,5);
  return [
   {titulo:'Vendeu muito. Sobrou quanto?',destaque:fmt(sel.lucro)+'/peça',linhas:[ex.nome+' a '+fmt(sel.preco)+' no '+sel.nome,sel.pecas+' peças por mês','Lucro final: '+fmt(sel.lucroMes)+'/mês, já pagando todas as despesas.']},
   {titulo:'Os 3 números',destaque:fmt(sel.lucroMes)+'/mês',linhas:['Vendeu: '+fmt(sel.preco*sel.pecas)+'/mês','Gastou: '+fmt(sel.custo*sel.pecas)+'/mês','Sobrou: '+fmt(sel.lucroMes)+'/mês ('+pct(sel.margem)+' do preço)']},
   {titulo:'Lucro final por canal',destaque:fmt(m.lucro)+'/peça',linhas:cs.map(c=>c.nome+': '+fmt(c.lucro)+'/peça · '+fmt(c.lucroMes)+'/mês'+(c.canal===m.canal?' ★ melhor':''))},
-  {titulo:'🔀 ML + Shopee ao mesmo tempo',destaque:fmt(contaCombinada().lucro)+'/peça',linhas:['Mix: '+contaCombinada().rotuloMix+' de '+sel.pecas+' peças/mês','Lucro final ponderado: '+fmt(contaCombinada().lucroMes)+'/mês','⭐ Recomendado combinado: '+fmt(precoRecomendado('combinado'))+' · imposto '+fmt(contaCombinada().impostoMes.total)+'/mês, descontado 1x']},
+  {titulo:'🔀 ML + Shopee ao mesmo tempo',destaque:fmt(comb.lucro)+'/peça',linhas:['Mix: '+comb.rotuloMix+' de '+sel.pecas+' peças/mês','Lucro final ponderado: '+fmt(comb.lucroMes)+'/mês','⭐ Recomendado combinado: '+fmt(precoRecomendado('combinado'))+' · imposto '+fmt(comb.impostoMes.total)+'/mês, descontado 1x']},
   {titulo:'Para onde vai o dinheiro',destaque:fmt(sel.custo)+'/peça',linhas:partes.map(([n,v])=>n+': '+fmt(v)+'/peça')},
   {titulo:'⭐ Preço recomendado',destaque:fmt(rec),linhas:['Só custos da operação + 15% de margem saudável.','Não sofre influência da tua meta.','Preço atual: '+fmt(sel.preco)+' · 🎯 preço da tua meta: '+fmt(meta)]},
   {titulo:'Custos que muita gente esquece',destaque:fmt(sel.juridicoPeca+sel.ocultosPeca+sel.folhaPeca)+'/peça',linhas:['⚖️ Advogado/processo: '+fmt(sel.juridicoMes)+'/mês','🕳️ Custos escondidos: '+fmt(sel.ocultosMes)+'/mês','🎄 13º/férias/encargos: '+fmt(sel.folhaMes)+'/mês']},
   {titulo:'Troca pode comer o lucro',destaque:pct(S.devolucao)+' de troca',linhas:['Provisão de troca: '+fmt(sel.partes['Devolução/troca esperada'])+'/peça','Tabela de medidas clara e grade P–GG certa reduzem troca.','Equilíbrio: '+(isFinite(sel.equilibrio)?sel.equilibrio+' peças/mês':'não fecha neste preço')]},
-  {titulo:'Decisão simples',destaque:m.nome,linhas:['Melhor canal agora: '+m.nome+' com '+fmt(m.lucro)+'/peça.','Preço recomendado nesse canal: '+fmt(precoRecomendado(m.canal))+'.','Combinado '+contaCombinada().rotuloMix+': '+fmt(contaCombinada().lucro)+'/peça.','Confere taxa, tecido e máquina na fonte antes de anunciar.']}
+  {titulo:'Decisão simples',destaque:m.nome,linhas:['Melhor canal agora: '+m.nome+' com '+fmt(m.lucro)+'/peça.','Preço recomendado nesse canal: '+fmt(precoRecomendado(m.canal))+'.','Combinado '+comb.rotuloMix+': '+fmt(comb.lucro)+'/peça.','Confere taxa, tecido e máquina na fonte antes de anunciar.']}
  ];
 }
 function montarSlides(){
@@ -719,7 +782,7 @@ function montarSlides(){
  document.getElementById('slideAnterior').onclick=()=>{SLIDE_ATUAL=Math.max(0,SLIDE_ATUAL-1);render()};
  document.getElementById('slideProximo').onclick=()=>{SLIDE_ATUAL=SLIDE_ATUAL+1;render()};
  document.getElementById('slidePng').onclick=baixarSlidePng;
- document.getElementById('slidesPdf').onclick=()=>window.print();
+ document.getElementById('slidesPdf').onclick=()=>{montarImpressao();window.print()};
 }
 function renderSlides(cs,m,sel){
  const alvo=document.getElementById('slideAtual');if(!alvo)return;
@@ -728,8 +791,8 @@ function renderSlides(cs,m,sel){
  const s=slides[SLIDE_ATUAL];
  document.getElementById('slideContador').textContent=(SLIDE_ATUAL+1)+' de '+slides.length;
  alvo.innerHTML=`<article class="slide-card"><p class="kicker">COSTURA QUE VENDE · SLIDE ${SLIDE_ATUAL+1}</p><h2>${s.titulo}</h2><div class="slide-destaque ${sel.lucro>=0?'pos':'neg'}">${s.destaque}</div>${s.linhas.map(l=>`<p class="slide-linha">${l}</p>`).join('')}</article>`;
- const imp=document.getElementById('slidesImprimir');
- if(imp)imp.innerHTML=slides.map((x,i)=>`<article class="slide-card slide-print"><p class="kicker">COSTURA QUE VENDE · SLIDE ${i+1}</p><h2>${x.titulo}</h2><div class="slide-destaque">${x.destaque}</div>${x.linhas.map(l=>`<p class="slide-linha">${l}</p>`).join('')}</article>`).join('');
+ // A versão de impressão dos 9 slides só é montada ao imprimir (beforeprint),
+ // não a cada tecla/slider.
 }
 function baixarSlidePng(){
  const cs=canais(),m=melhor(),sel=canaisComCombinado().find(c=>c.canal===CANAL_SEL)||m;
@@ -765,13 +828,13 @@ function montarPainelMelhorias(){
  <h3>⚖️ Costura x açaí/xis no enxuto</h3><div id="comparacaoEnxuta"></div>
  <p class="mini">Comparação honesta: delivery enxuto a 600 pedidos/mês em casa, sem funcionário, já pagando dono e 13º do dono. Costura no volume do exemplo atual. Lucro por unidade não é promessa de demanda.</p>`;
  const nav=document.querySelector('.pagenav');if(nav&&nav.nextSibling)main.insertBefore(sec,nav.nextSibling);else main.prepend(sec);
- ['capHorasManha','capDiasSemana'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('input',render)});
+ ['capHorasManha','capDiasSemana'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('input',agendarRender)});
  const barra=document.createElement('div');barra.className='aplicar-barra';barra.innerHTML=`<button class="btn teal" type="button" id="aplicarTudoCostura">✅ Aplicar mudanças</button><button class="btn" type="button" id="aplicarRecomendadosCostura">⭐ Aplicar recomendados</button><span id="aplicarTudoStatus" aria-live="polite">Recalcula ao digitar; aplicar confirma na tela.</span>`;
  document.body.appendChild(barra);
  const btnRec=document.getElementById('aplicarRecomendadosCostura');if(btnRec)btnRec.onclick=()=>{if(!confirm('Aplicar os valores recomendados nos campos principais desta página? Os teus valores atuais desses campos serão trocados.'))return;const n=aplicarTodosRecomendados();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>⭐ Recomendados aplicados</b> em '+n+' campos. Podes editar qualquer um depois.'};
  document.getElementById('aplicarTudoCostura').onclick=()=>{salvar();render();const cs=canais(),m=melhor(),imp=impostoMes(S.preco*S.pecas),oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML=`<b>✅ Aplicado às ${new Date().toLocaleTimeString('pt-BR')}.</b> Melhor ${m.nome}: ${fmt(m.lucro)}/peça · 🔀 combinado ${contaCombinada().rotuloMix}: ${fmt(contaCombinada().lucro)}/peça · imposto ${fmt(imp.total)}/mês · 13º da dona ${fmt(oc.decimoDonoMes)}/mês.`};
 }
-function renderPainelMelhorias(cs){
+function renderPainelMelhorias(cs,combPronto){
  const alvo=document.getElementById('painelMelhoriasResultado');if(!alvo)return;
  const imp=impostoMes(S.preco*S.pecas),oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);
  alvo.innerHTML=`<div class="grade-custos"><div class="grade-item"><b>🧾 Imposto no mês</b><span>${fmt(imp.total)}/mês</span><small>${imp.rotulo} · ${pct(imp.efetiva)} · ${fmt(imp.total/Math.max(1,S.pecas))}/peça · já descontado 1x</small></div>
@@ -780,8 +843,8 @@ function renderPainelMelhorias(cs){
  const horas=Math.max(0,parseFloat(document.getElementById('capHorasManha')?.value)||0),dias=Math.min(7,Math.max(0,parseFloat(document.getElementById('capDiasSemana')?.value)||0));
  const horasMes=horas*dias*4.33,capacidade=S.tempo>0?Math.floor(horasMes*60/S.tempo):0,precisa=S.pecas*S.tempo/60;
  const cap=document.getElementById('capacidadeResultado');
- const combCap=contaCombinada();if(cap)cap.innerHTML=`<p class="${capacidade>=S.pecas?'alerta-ok':'alerta'}"><b>⏰ Capacidade de manhã:</b> ${horas}h/dia × ${dias} dias/semana ≈ ${horasMes.toFixed(1)}h/mês. A ${S.tempo} min/peça, cabem <b>${capacidade} peças/mês</b>. A conta atual usa ${S.pecas} peças e pede ${precisa.toFixed(1)}h/mês${capacidade>=S.pecas?': cabe nas manhãs, sem contar atendimento, compra e postagem.':': <b>não cabe só de manhã</b>; reduz peças, acelera produção ou entra ajuda.'}</p><p>🔀 <b>Combinado na capacidade:</b> ${combCap.rotuloMix} de ${combCap.pecas} peças ≈ ${combCap.pecasCanal.ml.toFixed(0)} ML · ${combCap.pecasCanal.shopee.toFixed(0)} Shopee · ${combCap.pecasCanal.direta.toFixed(0)} direta. O tempo total de costura não muda com o mix: continua ${precisa.toFixed(1)}h/mês.</p>`;
- const comp=document.getElementById('comparacaoEnxuta');const m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],comb=contaCombinada();
+ const combCap=combPronto||contaCombinada();if(cap)cap.innerHTML=`<p class="${capacidade>=S.pecas?'alerta-ok':'alerta'}"><b>⏰ Capacidade de manhã:</b> ${horas}h/dia × ${dias} dias/semana ≈ ${horasMes.toFixed(1)}h/mês. A ${S.tempo} min/peça, cabem <b>${capacidade} peças/mês</b>. A conta atual usa ${S.pecas} peças e pede ${precisa.toFixed(1)}h/mês${capacidade>=S.pecas?': cabe nas manhãs, sem contar atendimento, compra e postagem.':': <b>não cabe só de manhã</b>; reduz peças, acelera produção ou entra ajuda.'}</p><p>🔀 <b>Combinado na capacidade:</b> ${combCap.rotuloMix} de ${combCap.pecas} peças ≈ ${combCap.pecasCanal.ml.toFixed(0)} ML · ${combCap.pecasCanal.shopee.toFixed(0)} Shopee · ${combCap.pecasCanal.direta.toFixed(0)} direta. O tempo total de costura não muda com o mix: continua ${precisa.toFixed(1)}h/mês.</p>`;
+ const comp=document.getElementById('comparacaoEnxuta');const m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],comb=combPronto||contaCombinada();
  if(comp)comp.innerHTML=`<div class="comparacao-grid">
  <article><b>🌭 Cachorro-quente enxuto</b><span>R$ 7,30/pedido</span><small>iFood · 600/mês · R$ 4.378/mês aprox.</small></article>
  <article><b>🍔 Xis enxuto</b><span>R$ 7,05/pedido</span><small>iFood · 600/mês · R$ 4.228/mês aprox.</small></article>
@@ -790,30 +853,60 @@ function renderPainelMelhorias(cs){
  <p class="mini">Por unidade a costura pode competir, mas delivery enxuto usa volume bem maior. O limite da costura é teu tempo de manhã; o do delivery é pico da noite e demanda.</p>`;
 }
 
-function render(){
- const td=custoTecidoDetalhado();const el=document.getElementById('tecidoDetalhado');
- if(el)el.innerHTML='<p>Tecido principal: '+S.metragem+' m × '+fmt(S.precoMetro)+'/m = <b>'+fmt(td.tecido)+'</b> · forro '+S.forroMetro+' m × '+fmt(S.precoForro)+' = <b>'+fmt(td.forro)+'</b> · bojo '+fmt(S.bojo)+' + elástico '+fmt(S.elastico)+' + linha '+fmt(S.linha)+' + etiqueta '+fmt(S.etiqueta)+' = <b>'+fmt(td.aviamento)+'</b>. Total material detalhado: <b>'+fmt(td.total)+'/peça</b> antes da perda/corte. Largura de referência '+S.largura+' m.</p>';
- salvar();const cs=canais(),cs4=canaisComCombinado(),m=melhor();if(!CANAL_SEL)CANAL_SEL=m.canal;const selC=cs4.find(c=>c.canal===CANAL_SEL)||m;
- const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
- set('resultadoCanais',cs4.map(c=>cardCanal(c,c.canal===m.canal)).join(''));
- set('pizzaAtual',`<div class="pizza-card"><div class="pizza-head"><b>Pizza do custo total</b><span>${selC.nome} · ${fmt(selC.preco)} · ${selC.pecas} peças/mês</span></div>`+pizzaHTML(selC)+'</div>');
- set('exemplosJuntos',exemplosJuntos());
- set('alertas','<ul>'+alertas(cs).map(a=>'<li>'+a+'</li>').join('')+'</ul>');
- const t=transicao();set('transicaoResultado',`<p>🔀 <b>Combinado ${t.rotuloMix}</b>: lucro final ponderado <b class="${t.lucro>=0?'pos':'neg'}">${fmt(t.lucro)}/peça · ${fmt(t.lucroMes)}/mês</b>. Ajusta os percentuais no painel “Simula aqui”, no topo da página.</p>`);
- const imp=impostoMes(S.preco*S.pecas);set('impostoResultado',`<p><b>${imp.rotulo}</b>: ${fmt(imp.total)}/mês · alíquota efetiva ${pct(imp.efetiva)} · ${fmt(imp.total/Math.max(1,S.pecas))}/peça.</p><ul>${Object.entries(imp.detalhe).map(([k,v])=>'<li>'+k+': '+fmt(v)+'</li>').join('')}</ul>${imp.aviso?'<p class="alerta">'+imp.aviso+'</p>':''}`);
- set('regimesComparados',['mei','simples','presumido','real'].map(r=>{const i=impostoMes(S.preco*S.pecas,r);return `<article class="card"><h3>${i.rotulo}</h3><div class="lucro-grande" style="font-size:30px">${fmt(i.total)}/mês</div><p>${pct(i.efetiva)} da receita</p></article>`}).join(''));
- set('zeroResultado',ZERO.map(z=>{const payback=m.lucroMes>0?z.inicial/m.lucroMes:Infinity;return `<article class="card"><h3>${z.nome}</h3><div class="lucro-grande" style="font-size:32px">${fmt(z.inicial)}</div><p>${z.detalhe}</p><p>Custo extra mensal estimado: ${fmt(z.mensalExtra)} · payback no melhor canal: <b>${isFinite(payback)?payback.toLocaleString('pt-BR',{maximumFractionDigits:1})+' meses':'não fecha'}</b></p></article>`}).join(''));
- set('decisaoResultado',`<p>Melhor canal agora: <b>${m.nome}</b>, ${fmt(m.lucro)}/peça e ${fmt(m.lucroMes)}/mês. ⭐ Preço recomendado (custos + 15%, sem tua meta): ML ${fmt(precoRecomendado('ml'))} · Shopee ${fmt(precoRecomendado('shopee'))} · Direta ${fmt(precoRecomendado('direta'))}. 🎯 Preço da tua meta: ML ${fmt(precoIdeal('ml'))} · Shopee ${fmt(precoIdeal('shopee'))} · Direta ${fmt(precoIdeal('direta'))}.<br>🔀 <b>Combinado ${contaCombinada().rotuloMix}</b>: lucro final ponderado <b>${fmt(contaCombinada().lucro)}/peça · ${fmt(contaCombinada().lucroMes)}/mês</b> · ⭐ recomendado combinado ${fmt(precoRecomendado('combinado'))} · 🎯 meta combinada ${fmt(precoIdeal('combinado'))}.</p>`);
+function montarImpressao(){
+ // Relatório e slides de impressão são pesados: só monta ao imprimir/baixar PDF.
+ salvar();
+ const r=$('relatorio');if(r)r.innerHTML=relatorioHTML();
+ const imp=document.getElementById('slidesImprimir');
+ if(imp){
+  const cs=canais(),cs4=canaisComCombinado(),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0];
+  const sel=cs4.find(c=>c.canal===CANAL_SEL)||m;
+  const slides=dadosSlides(cs,m,sel);
+  imp.innerHTML=slides.map((x,i)=>`<article class="slide-card slide-print"><p class="kicker">COSTURA QUE VENDE · SLIDE ${i+1}</p><h2>${x.titulo}</h2><div class="slide-destaque">${x.destaque}</div>${x.linhas.map(l=>`<p class="slide-linha">${l}</p>`).join('')}</article>`).join('');
+ }
+}
+let DELEGACAO_PRONTA=false;
+function instalarDelegacao(){
+ if(DELEGACAO_PRONTA||typeof document==='undefined')return;DELEGACAO_PRONTA=true;
+ document.addEventListener('click',ev=>{
+  const canal=ev.target.closest('[data-canal]');
+  if(canal){CANAL_SEL=canal.dataset.canal;FATIA_SEL=null;render();return}
+  const fatia=ev.target.closest('[data-fatia]');
+  if(fatia){FATIA_SEL=FATIA_SEL===fatia.dataset.fatia?null:fatia.dataset.fatia;render();return}
+  const esc=ev.target.closest('[data-exemplo-escolher]');
+  if(esc){aplicarExemplo(esc.dataset.exemploEscolher,null,true);return}
+  const exc=ev.target.closest('[data-exemplo-canal]');
+  if(exc)aplicarExemplo(exc.dataset.exemploCanal,exc.dataset.canalEscolher,true);
+ });
+}
+function render(leve){
+ salvar();
+ const cs4=canaisComCombinado(),cs=cs4.slice(0,3),comb=cs4[3];
+ const m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0];
+ if(!CANAL_SEL)CANAL_SEL=m.canal;
+ const selC=cs4.find(c=>c.canal===CANAL_SEL)||m;
+ // Só monta o bloco que existe nesta página: página sem exemplos/decisão
+ // não paga o cálculo deles a cada tecla ou arraste de slider.
+ const set=(id,gerar)=>{const e=$(id);if(e)e.innerHTML=gerar()};
+ set('tecidoDetalhado',()=>{const td=custoTecidoDetalhado();return '<p>Tecido principal: '+S.metragem+' m × '+fmt(S.precoMetro)+'/m = <b>'+fmt(td.tecido)+'</b> · forro '+S.forroMetro+' m × '+fmt(S.precoForro)+' = <b>'+fmt(td.forro)+'</b> · bojo '+fmt(S.bojo)+' + elástico '+fmt(S.elastico)+' + linha '+fmt(S.linha)+' + etiqueta '+fmt(S.etiqueta)+' = <b>'+fmt(td.aviamento)+'</b>. Total material detalhado: <b>'+fmt(td.total)+'/peça</b> antes da perda/corte. Largura de referência '+S.largura+' m.</p>'});
+ set('resultadoCanais',()=>cs4.map(c=>cardCanal(c,c.canal===m.canal)).join(''));
+ set('pizzaAtual',()=>`<div class="pizza-card"><div class="pizza-head"><b>Pizza do custo total</b><span>${selC.nome} · ${fmt(selC.preco)} · ${selC.pecas} peças/mês</span></div>`+pizzaHTML(selC)+'</div>');
+ if(!leve)set('exemplosJuntos',()=>exemplosJuntos());
+ if(!leve)set('alertas',()=>'<ul>'+alertas(cs).map(a=>'<li>'+a+'</li>').join('')+'</ul>');
+ set('transicaoResultado',()=>`<p>🔀 <b>Combinado ${comb.rotuloMix}</b>: lucro final ponderado <b class="${comb.lucro>=0?'pos':'neg'}">${fmt(comb.lucro)}/peça · ${fmt(comb.lucroMes)}/mês</b>. Ajusta os percentuais no painel “Simula aqui”, no topo da página.</p>`);
+ if(!leve)set('impostoResultado',()=>{const imp=impostoMes(S.preco*S.pecas);return `<p><b>${imp.rotulo}</b>: ${fmt(imp.total)}/mês · alíquota efetiva ${pct(imp.efetiva)} · ${fmt(imp.total/Math.max(1,S.pecas))}/peça.</p><ul>${Object.entries(imp.detalhe).map(([k,v])=>'<li>'+k+': '+fmt(v)+'</li>').join('')}</ul>${imp.aviso?'<p class="alerta">'+imp.aviso+'</p>':''}`});
+ if(!leve)set('regimesComparados',()=>['mei','simples','presumido','real'].map(r=>{const i=impostoMes(S.preco*S.pecas,r);return `<article class="card"><h3>${i.rotulo}</h3><div class="lucro-grande" style="font-size:30px">${fmt(i.total)}/mês</div><p>${pct(i.efetiva)} da receita</p></article>`}).join(''));
+ if(!leve)set('zeroResultado',()=>ZERO.map(z=>{const payback=m.lucroMes>0?z.inicial/m.lucroMes:Infinity;return `<article class="card"><h3>${z.nome}</h3><div class="lucro-grande" style="font-size:32px">${fmt(z.inicial)}</div><p>${z.detalhe}</p><p>Custo extra mensal estimado: ${fmt(z.mensalExtra)} · payback no melhor canal: <b>${isFinite(payback)?payback.toLocaleString('pt-BR',{maximumFractionDigits:1})+' meses':'não fecha'}</b></p></article>`}).join(''));
+ if(!leve)set('decisaoResultado',()=>`<p>Melhor canal agora: <b>${m.nome}</b>, ${fmt(m.lucro)}/peça e ${fmt(m.lucroMes)}/mês. ⭐ Preço recomendado (custos + 15%, sem tua meta): ML ${fmt(precoRecomendado('ml'))} · Shopee ${fmt(precoRecomendado('shopee'))} · Direta ${fmt(precoRecomendado('direta'))}. 🎯 Preço da tua meta: ML ${fmt(precoIdeal('ml'))} · Shopee ${fmt(precoIdeal('shopee'))} · Direta ${fmt(precoIdeal('direta'))}.<br>🔀 <b>Combinado ${comb.rotuloMix}</b>: lucro final ponderado <b>${fmt(comb.lucro)}/peça · ${fmt(comb.lucroMes)}/mês</b> · ⭐ recomendado combinado ${fmt(precoRecomendado('combinado'))} · 🎯 meta combinada ${fmt(precoIdeal('combinado'))}.</p>`);
  document.querySelectorAll('[data-envio-ml]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioMl===S.envioML));
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioShopee===S.envioShopee));
  const fo=$('flexOut');if(fo)fo.textContent=S.flex+'% loja · '+(100-S.flex)+'% plataforma';
- const dO=$('diretaOut');if(dO)dO.textContent='combinado: '+contaCombinada().rotuloMix;
- sincronizarDeck(cs4); atualizarRecomendados(); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura(); renderLucroFinal(cs); renderSlides(cs,m,selC); renderPainelMelhorias(cs);
- document.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.canal;FATIA_SEL=null;render()});
- document.querySelectorAll('[data-fatia]').forEach(el=>el.onclick=()=>{FATIA_SEL=FATIA_SEL===el.dataset.fatia?null:el.dataset.fatia;render()});
- document.querySelectorAll('[data-exemplo-escolher]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploEscolher,null,true));
- document.querySelectorAll('[data-exemplo-canal]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploCanal,b.dataset.canalEscolher,true));
- const r=$('relatorio');if(r)r.innerHTML=relatorioHTML();
+ const dO=$('diretaOut');if(dO)dO.textContent='combinado: '+comb.rotuloMix;
+ sincronizarDeck(cs4); atualizarRecomendados();
+ if(!leve){renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC);
+ renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura();
+ renderSlides(cs,m,selC);}
+ renderLucroFinal(cs,cs4); renderPainelMelhorias(cs,comb);
 }
 function cenarioSalvar(){
  salvar();const lista=JSON.parse(localStorage.getItem('costuraCenarios')||'[]');lista.push({nome:'Cenário '+(lista.length+1)+' · '+new Date().toLocaleDateString('pt-BR'),dados:{...S}});localStorage.setItem('costuraCenarios',JSON.stringify(lista));renderCenarios();
@@ -829,8 +922,9 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  preencher();
  const tema=$('tema');const aplicarTema=()=>{const escuro=localStorage.getItem('costuraTema')==='escuro';document.documentElement.classList.toggle('dark',escuro);if(tema)tema.textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro'};aplicarTema();
  if(tema)tema.onclick=()=>{localStorage.setItem('costuraTema',document.documentElement.classList.contains('dark')?'claro':'escuro');aplicarTema()};
- montarMenuEnxuto(); montarPainelMelhorias(); montarDeck(); montarLucroFinal(); montarExemploLocal(); montarSlides(); montarRecomendados();
- document.querySelectorAll('input,select').forEach(e=>{if(e.id==='deckPreco'||e.id==='deckPecas'||MIX_CHAVES.includes(e.id)||MIX_CHAVES.includes(e.id.replace(/Num$/,'')))return;e.addEventListener('input',render);e.addEventListener('change',render)});
+ montarMenuEnxuto(); montarPainelMelhorias(); montarDeck(); montarLucroFinal(); montarExemploLocal(); montarSlides(); montarRecomendados(); instalarDelegacao();
+ window.addEventListener('beforeprint',montarImpressao);
+ document.querySelectorAll('input,select').forEach(e=>{if(e.id==='deckPreco'||e.id==='deckPecas'||MIX_CHAVES.includes(e.id)||MIX_CHAVES.includes(e.id.replace(/Num$/,'')))return;e.addEventListener('input',agendarRender);e.addEventListener('change',agendarRender)});
  document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemplo));
  document.querySelectorAll('[data-envio-ml]').forEach(b=>b.onclick=()=>{S.envioML=b.dataset.envioMl;salvar();render()});
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.onclick=()=>{S.envioShopee=b.dataset.envioShopee;salvar();render()});
