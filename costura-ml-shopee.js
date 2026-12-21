@@ -410,13 +410,155 @@ function exemplosJuntos(){
  return Object.entries(EXEMPLOS).map(([k,ex])=>{const cs=canaisComCombinado(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],ativo=k===EXEMPLO_ATIVO;
  return `<article class="exemplo-card ${ativo?'selecionado':''}" data-exemplo-card="${k}"><button type="button" class="exemplo-top exemplo-escolher" data-exemplo-escolher="${k}" aria-pressed="${ativo}" aria-label="Simular ${ex.nome}">${ilustracao(k)}<span class="exemplo-nome">${ex.nome}${ativo?'<span class="exemplo-check" aria-hidden="true">✓ selecionado</span>':''}</span><span>${fmt(ex.preco)} · ${ex.pecas} peças/mês</span><span class="exemplo-dica">Toca para simular ↑</span></button><div class="exemplo-canais" role="group" aria-label="Canal de venda de ${ex.nome}">${cs.map(c=>{const sel=ativo&&CANAL_SEL===c.canal;return `<button type="button" class="exemplo-canal ${c.canal===m.canal?'melhor':''} ${sel?'selecionado':''}" data-exemplo-canal="${k}" data-canal-escolher="${c.canal}" aria-pressed="${sel}" aria-label="Simular ${ex.nome} em ${c.nome}"><small>${c.nome}${c.canal===m.canal?' ★ MELHOR':''}${sel?' · ✓':''}</small><span class="exemplo-valores"><span class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}</span><span class="exemplo-mes">${fmt(c.lucroMes)}/mês · ${pct(c.margem)}</span><span class="exemplo-rec">⭐ recomendado ${fmt(precoRecomendado(c.canal,ex))}</span></span></button>`}).join('')}</div><details class="fonte" ${ativo?'open':''}><summary>Fonte e limite do exemplo</summary><p>${ex.nota}</p></details></article>`}).join('');
 }
+
+// ---- Plano recomendado completo: preço + volume da manhã + canal ----
+// Recomendado isolado por campo não basta: aplicar recomendados precisa
+// fechar a operação com lucro na capacidade real das manhãs do Matheus.
+function capacidadeManha(tempo){
+ const horasEl=typeof document!=='undefined'?document.getElementById('capHorasManha'):null;
+ const diasEl=typeof document!=='undefined'?document.getElementById('capDiasSemana'):null;
+ const horas=Math.max(0,horasEl?parseFloat(horasEl.value)||0:+S.horasLivresDia||3);
+ const dias=Math.min(7,Math.max(0,diasEl?parseFloat(diasEl.value)||0:+S.diasSemana||5));
+ const t=Math.max(1,tempo||S.tempo||50);
+ return{horas,dias,horasMes:horas*dias*4.33,pecas:Math.max(1,Math.floor(horas*dias*4.33*60/t))};
+}
+function planoRecomendado(ex){
+ const base=ex||EXEMPLOS[EXEMPLO_ATIVO];
+ const cap=capacidadeManha(base.tempo);
+ const mix={ml:50,shopee:20,direta:30};
+ const antes={mixML:S.mixML,mixShopee:S.mixShopee,mixDireta:S.mixDireta};
+ S.mixML=mix.ml;S.mixShopee=mix.shopee;S.mixDireta=mix.direta;
+ try{
+  const op={...base,pecas:cap.pecas};
+  let preco=Math.ceil(precoRecomendado('combinado',op)-0.9)+0.9;
+  let contaPlano=contaCombinada({...op,preco});
+  for(let i=0;i<30&&(contaPlano.lucro<=0||contaPlano.margem<15);i++){preco+=1;contaPlano=contaCombinada({...op,preco})}
+  const canaisPlano=['ml','shopee','direta'].map(c=>conta(c,{...op,preco}));
+  return{exemplo:base.nome,preco,pecas:cap.pecas,tempo:base.tempo,horas:cap.horas,dias:cap.dias,horasMes:cap.horasMes,
+   mix,rotuloMix:'50% ML · 20% Shopee · 30% direta',lucro:contaPlano.lucro,lucroMes:contaPlano.lucroMes,
+   margem:contaPlano.margem,conta:contaPlano,canais:canaisPlano};
+ }finally{Object.assign(S,antes)}
+}
+function aplicarPlanoRecomendado(){
+ const plano=planoRecomendado();
+ S.preco=plano.preco;S.pecas=plano.pecas;S.mixML=plano.mix.ml;S.mixShopee=plano.mix.shopee;S.mixDireta=plano.mix.direta;
+ S.horasLivresDia=plano.horas;S.diasSemana=plano.dias;CANAL_SEL='combinado';FATIA_SEL=null;
+ preencher();sincronizarControlesMix();salvar();render();
+ return plano;
+}
+
 function relatorioHTML(){
  const data=new Date().toLocaleString('pt-BR');
  const blocos=Object.values(EXEMPLOS).map(ex=>{const cs=canaisComCombinado(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],comb=cs[3];
  return `<div class="print-exemplo"><h2>${ex.nome} — ticket ${fmt(ex.preco)} · ${ex.pecas} peças/mês · melhor: ${m.nome}</h2><div class="print-canais">${cs.map(c=>`<div class="print-canal"><b>${c.nome}</b><div class="lucro ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}/peça</div>${fmt(c.lucroMes)}/mês · margem ${pct(c.margem)}<br><small>${c.envioRotulo}</small></div>`).join('')}</div>${pizzaHTML(m,true)}<p class="mini">Imposto ${fmt(m.impostoMes.total)}/mês (${m.impostoMes.rotulo}) · fixos ${fmt(somaFixos())}/mês · ⚖️ advogado/processo ${fmt(m.juridicoMes)}/mês (${fmt(m.juridicoPeca)}/peça) · 🕳️ custos escondidos ${fmt(m.ocultosMes)}/mês (${fmt(m.ocultosPeca)}/peça) · 🎄 provisão 13º/férias/encargos ${fmt(m.folhaMes)}/mês (${fmt(m.folhaPeca)}/peça) · equilíbrio ${isFinite(m.equilibrio)?m.equilibrio+' peças':'não fecha'} · ⭐ preço recomendado ${fmt(precoRecomendado(m.canal,ex))} (custos + 15%, sem meta) · 🎯 preço da meta ${fmt(precoIdeal(m.canal,ex))}<br>🔀 <b>Combinado ${comb.rotuloMix}:</b> lucro final ponderado <b>${fmt(comb.lucro)}/peça · ${fmt(comb.lucroMes)}/mês</b> · ⭐ recomendado combinado ${fmt(precoRecomendado('combinado',ex))} · imposto ${fmt(comb.impostoMes.total)}/mês já descontado 1x.</p></div>`}).join('');
- return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo, os 5 custos escondidos, provisão 13º/férias/encargos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
+ return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo, os 5 custos escondidos, provisão 13º/férias/encargos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${(()=>{const pl=planoRecomendado();return `<div class="print-rec"><b>⭐ Plano recomendado com lucro (manhãs):</b> ${pl.exemplo} a <b>${fmt(pl.preco)}</b>, <b>${pl.pecas} peças/mês</b> (${pl.horas}h × ${pl.dias} dias/semana, ${pl.tempo} min/peça), canal <b>${pl.rotuloMix}</b> → lucro final <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, margem ${pct(pl.margem)}. Preço/volume/canal juntos; campo isolado não garante lucro.</div>`})()}${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
 }
-function baixarPDF(){salvar();const r=$('relatorio');if(r)r.innerHTML=relatorioHTML();window.print()}
+
+// ---- PDF direto (download), sem depender da impressão do Android ----
+// A impressão escondia o relatório dentro do <main> em várias páginas e
+// gerava página vazia. Aqui o PDF é montado e baixado direto, legível.
+function montarPdfDeJpegs(paginas){
+ const enc=new TextEncoder();let objetos=[];
+ const add=conteudo=>{objetos.push(typeof conteudo==='string'?enc.encode(conteudo):conteudo);return objetos.length};
+ const idCatalogo=1,idPaginas=2;objetos=[null,null];
+ const idsPagina=[];
+ paginas.forEach(pg=>{
+  const idImagem=add(pg.bytes);
+  const conteudo='q '+pg.larguraPt+' 0 0 '+pg.alturaPt+' 0 0 cm /Im'+idImagem+' Do Q';
+  const idConteudo=add(conteudo);
+  const idPagina=add('');idsPagina.push(idPagina);
+  objetos[idImagem-1]=(()=>{const cab=enc.encode('<< /Type /XObject /Subtype /Image /Width '+pg.width+' /Height '+pg.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+pg.bytes.length+' >>\nstream\n');const fim=enc.encode('\nendstream');const tudo=new Uint8Array(cab.length+pg.bytes.length+fim.length);tudo.set(cab);tudo.set(pg.bytes,cab.length);tudo.set(fim,cab.length+pg.bytes.length);return tudo})();
+  objetos[idConteudo-1]=enc.encode('<< /Length '+conteudo.length+' >>\nstream\n'+conteudo+'\nendstream');
+  objetos[idPagina-1]=enc.encode('<< /Type /Page /Parent '+idPaginas+' 0 R /MediaBox [0 0 '+pg.larguraPt+' '+pg.alturaPt+'] /Resources << /XObject << /Im'+idImagem+' '+idImagem+' 0 R >> >> /Contents '+idConteudo+' 0 R >>');
+ });
+ objetos[idCatalogo-1]=enc.encode('<< /Type /Catalog /Pages '+idPaginas+' 0 R >>');
+ objetos[idPaginas-1]=enc.encode('<< /Type /Pages /Kids ['+idsPagina.map(i=>i+' 0 R').join(' ')+'] /Count '+idsPagina.length+' >>');
+ let saida='%PDF-1.4\n';const partes=[enc.encode(saida)];let offset=saida.length;const offsets=[];
+ objetos.forEach((obj,i)=>{offsets.push(offset);const cab=enc.encode((i+1)+' 0 obj\n'),fim=enc.encode('\nendobj\n');partes.push(cab,obj,fim);offset+=cab.length+obj.length+fim.length});
+ const xref=offset;let rodape='xref\n0 '+(objetos.length+1)+'\n0000000000 65535 f \n';
+ offsets.forEach(o=>{rodape+=String(o).padStart(10,'0')+' 00000 n \n'});
+ rodape+='trailer\n<< /Size '+(objetos.length+1)+' /Root '+idCatalogo+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ partes.push(enc.encode(rodape));
+ return new Blob(partes,{type:'application/pdf'});
+}
+function canvasParaJpeg(cv){
+ return new Promise((resolve,reject)=>cv.toBlob(async b=>{
+  if(!b)return reject(new Error('imagem do PDF não gerada'));
+  resolve({bytes:new Uint8Array(await b.arrayBuffer()),width:cv.width,height:cv.height});
+ },'image/jpeg',0.92));
+}
+async function baixarPdfDeCanvas(canvases,nome,larguraPt,alturaPt){
+ const paginas=[];
+ for(const cv of canvases){const pg=await canvasParaJpeg(cv);pg.larguraPt=larguraPt;pg.alturaPt=alturaPt;paginas.push(pg)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(montarPdfDeJpegs(paginas));a.download=nome;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function pdfTexto(x,texto,px,py,largura,alturaLinha){
+ const palavras=String(texto).split(' ');let linha='',y=py;
+ palavras.forEach(palavra=>{const teste=linha?linha+' '+palavra:palavra;
+  if(x.measureText(teste).width>largura&&linha){x.fillText(linha,px,y);y+=alturaLinha;linha=palavra}else linha=teste});
+ if(linha){x.fillText(linha,px,y);y+=alturaLinha}
+ return y;
+}
+function pdfPaginaRelatorio(pagina){
+ const cv=document.createElement('canvas');cv.width=1240;cv.height=1754;const x=cv.getContext('2d');
+ x.fillStyle='#ffffff';x.fillRect(0,0,1240,1754);
+ x.fillStyle='#062e2b';x.fillRect(0,0,1240,210);x.fillStyle='#ffd166';x.fillRect(0,210,1240,12);
+ x.fillStyle='#ffd166';x.font='800 30px system-ui,sans-serif';x.fillText('COSTURA QUE VENDE · MERCADO LIVRE x SHOPEE x DIRETA',64,72);
+ x.fillStyle='#ffffff';x.font='950 62px system-ui,sans-serif';x.fillText(pagina===1?'Lucro dos 3 exemplos':'Plano recomendado com lucro',64,148);
+ x.font='600 28px system-ui,sans-serif';x.fillText(new Date().toLocaleString('pt-BR')+' · estimativa editável · confirmar taxas no app',64,190);
+ let y=290;
+ if(pagina===1){
+  const pl=planoRecomendado();
+  x.fillStyle='#fff7d6';x.strokeStyle='#b96a00';x.lineWidth=4;
+  x.beginPath();x.roundRect(64,y,1112,300,28);x.fill();x.stroke();
+  x.fillStyle='#17202e';x.font='900 38px system-ui,sans-serif';
+  y=pdfTexto(x,'⭐ Plano que fecha com lucro nas tuas manhãs',96,y+62,1048,48);
+  x.font='950 58px system-ui,sans-serif';x.fillStyle='#0b6b4f';
+  y=pdfTexto(x,fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês',96,y+18,1048,68);
+  x.fillStyle='#17202e';x.font='700 34px system-ui,sans-serif';
+  y=pdfTexto(x,pl.exemplo+' a '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês ('+pl.horas+'h × '+pl.dias+' dias/semana) · '+pl.rotuloMix+' · margem '+pct(pl.margem),96,y+8,1048,44);
+  y+=56;
+  Object.values(EXEMPLOS).forEach(ex=>{
+   const cs=canaisComCombinado(ex);
+   x.fillStyle='#17202e';x.font='950 42px system-ui,sans-serif';
+   y=pdfTexto(x,ex.nome+' — '+fmt(ex.preco)+' · '+ex.pecas+' peças/mês',64,y,1112,52);
+   cs.forEach(c=>{
+    x.font='700 34px system-ui,sans-serif';x.fillStyle='#17202e';
+    x.fillText(c.nome,88,y);
+    x.font='950 40px system-ui,sans-serif';x.fillStyle=c.lucro>=0?'#0b6b4f':'#c81e1e';
+    const txt=fmt(c.lucro)+'/peça · '+fmt(c.lucroMes)+'/mês';
+    x.fillText(txt,1176-x.measureText(txt).width,y);y+=56;
+   });
+   y+=28;
+  });
+ }else{
+  Object.values(EXEMPLOS).forEach(ex=>{
+   const pl=planoRecomendado(ex);
+   x.fillStyle='#e9f8f1';x.strokeStyle='#0b7a6e';x.lineWidth=3;
+   x.beginPath();x.roundRect(64,y-48,1112,330,28);x.fill();x.stroke();
+   x.fillStyle='#17202e';x.font='950 44px system-ui,sans-serif';
+   y=pdfTexto(x,ex.nome+': '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês',96,y+8,1048,54);
+   x.font='700 34px system-ui,sans-serif';
+   y=pdfTexto(x,'Canal: '+pl.rotuloMix+' · tempo '+pl.tempo+' min/peça · '+pl.horasMes.toFixed(1)+'h/mês de manhã',96,y+4,1048,44);
+   x.font='950 56px system-ui,sans-serif';x.fillStyle='#0b6b4f';
+   y=pdfTexto(x,'Lucro final '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês',96,y+16,1048,66);
+   x.fillStyle='#17202e';x.font='650 32px system-ui,sans-serif';
+   y=pdfTexto(x,'Por canal: '+pl.canais.map(c=>c.nome+' '+fmt(c.lucro)).join(' · ')+' · margem combinada '+pct(pl.margem),96,y+4,1048,42);
+   y+=86;
+  });
+  x.fillStyle='#17202e';x.font='650 32px system-ui,sans-serif';
+  y=pdfTexto(x,'Conta completa: tecido, aviamento, perda, tempo, máquina, embalagem, comissão, frete, troca, anúncio, imposto, fixos, advogado/processo, custos escondidos e 13º/férias. Preço maior pode vender menos: o plano mostra o preço necessário, não garante demanda.',64,y,1112,44);
+ }
+ x.fillStyle='#5b6b82';x.font='600 26px system-ui,sans-serif';
+ x.fillText('Página '+pagina+' de 2 · Fontes e limites na página Fontes do site.',64,1688);
+ return cv;
+}
+async function baixarPDF(){
+ salvar();
+ await baixarPdfDeCanvas([pdfPaginaRelatorio(1),pdfPaginaRelatorio(2)],'costura-lucro-3-exemplos.pdf',595,842);
+}
+
 function baixarCSV(){
  salvar();
  const linhas=[['exemplo','canal','preco','pecas_mes','lucro_peca','lucro_mes','margem_pct','custo_total_peca','juridico_peca','juridico_mes','ocultos_peca','ocultos_mes','folha_13_ferias_peca','folha_13_ferias_mes','preco_recomendado','preco_meta','mix_ml_pct','mix_shopee_pct','mix_direta_pct','ocultos_detalhe']];
@@ -479,10 +621,10 @@ const RECOMENDADOS={
 };
 function valorRecomendado(id){
  const ex=EXEMPLOS[EXEMPLO_ATIVO];
- const dinamico={preco:[ex.preco,'money','preço do exemplo '+ex.nome],pecas:[ex.pecas,'num','capacidade só de manhã do exemplo'],
+ const pl=planoRecomendado(ex);const dinamico={preco:[pl.preco,'money','preço do plano com lucro: '+pl.pecas+' peças/mês, '+pl.rotuloMix],pecas:[pl.pecas,'num','capacidade só de manhã: '+pl.horas+'h × '+pl.dias+' dias/semana'],
   tecido:[ex.tecido,'money','tecido do exemplo'],aviamento:[ex.aviamento,'money','aviamento do exemplo'],
   embalagem:[ex.embalagem,'money','embalagem do exemplo'],tempo:[ex.tempo,'num','min/peça do exemplo'],
-  rbt12:[Math.round(S.preco*S.pecas*12),'money','preço × peças × 12 meses'],
+  rbt12:[Math.round(pl.preco*pl.pecas*12),'money','preço do plano × peças da manhã × 12 meses'],
   regime:['simples','text','Simples Nacional'],anexo:['I','text','Anexo I comércio/indústria'],
   juridicoVinculo:['sem','text','sem funcionário']};
  const r=dinamico[id]||RECOMENDADOS[id];if(!r)return null;
@@ -532,10 +674,11 @@ function aplicarRecomendado(id,emLote){
  return true;
 }
 function aplicarTodosRecomendados(){
- // Em lote: troca todos os campos e recalcula 1 vez no fim.
+ // Em lote: campos recomendados + plano completo (preço/volume/canal)
+ // para a operação fechar com lucro na capacidade das manhãs.
  let n=0;(DICAS_REC||[...document.querySelectorAll('[data-rec-hint]')]).forEach(h=>{if(aplicarRecomendado(h.dataset.recHint,true))n++});
- salvar();render();
- return n;
+ const plano=aplicarPlanoRecomendado();
+ return{n,plano};
 }
 
 function sincronizarControlesMix(){
@@ -782,7 +925,7 @@ function montarSlides(){
  document.getElementById('slideAnterior').onclick=()=>{SLIDE_ATUAL=Math.max(0,SLIDE_ATUAL-1);render()};
  document.getElementById('slideProximo').onclick=()=>{SLIDE_ATUAL=SLIDE_ATUAL+1;render()};
  document.getElementById('slidePng').onclick=baixarSlidePng;
- document.getElementById('slidesPdf').onclick=()=>{montarImpressao();window.print()};
+ document.getElementById('slidesPdf').onclick=async()=>{const cs=canais(),cs4=canaisComCombinado(),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],sel=cs4.find(c=>c.canal===CANAL_SEL)||m;await baixarPdfDeCanvas(dadosSlides(cs,m,sel).map((s,i)=>canvasSlide(s,i,sel)),'costura-slides.pdf',540,675)};
 }
 function renderSlides(cs,m,sel){
  const alvo=document.getElementById('slideAtual');if(!alvo)return;
@@ -794,12 +937,10 @@ function renderSlides(cs,m,sel){
  // A versão de impressão dos 9 slides só é montada ao imprimir (beforeprint),
  // não a cada tecla/slider.
 }
-function baixarSlidePng(){
- const cs=canais(),m=melhor(),sel=canaisComCombinado().find(c=>c.canal===CANAL_SEL)||m;
- const s=dadosSlides(cs,m,sel)[SLIDE_ATUAL];
+function canvasSlide(s,indice,sel){
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
  x.fillStyle='#062e2b';x.fillRect(0,0,1080,1350);x.fillStyle='#ffd166';x.fillRect(0,0,1080,18);
- x.fillStyle='#ffffff';x.font='800 34px system-ui,sans-serif';x.fillText('COSTURA QUE VENDE',64,110);
+ x.fillStyle='#ffffff';x.font='800 34px system-ui,sans-serif';x.fillText('COSTURA QUE VENDE · SLIDE '+(indice+1),64,110);
  x.font='950 72px system-ui,sans-serif';
  const titulo=s.titulo.split(' ');let linha='',y=230;
  titulo.forEach(p=>{if((linha+' '+p).length>18){x.fillText(linha.trim(),64,y);y+=88;linha=p}else linha+=' '+p});
@@ -807,6 +948,11 @@ function baixarSlidePng(){
  x.fillStyle='#ffd166';x.font='950 96px system-ui,sans-serif';x.fillText(s.destaque,64,y+110);y+=230;
  x.fillStyle='#ffffff';x.font='600 42px system-ui,sans-serif';
  s.linhas.forEach(l=>{const palavras=l.split(' ');let t='';palavras.forEach(p=>{if((t+' '+p).length>34){x.fillText(t.trim(),64,y);y+=58;t=p}else t+=' '+p});if(t.trim()){x.fillText(t.trim(),64,y);y+=78}});
+ return cv;
+}
+function baixarSlidePng(){
+ const cs=canais(),m=melhor(),sel=canaisComCombinado().find(c=>c.canal===CANAL_SEL)||m;
+ const cv=canvasSlide(dadosSlides(cs,m,sel)[SLIDE_ATUAL],SLIDE_ATUAL,sel);
  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='costura-slide-'+(SLIDE_ATUAL+1)+'.png';a.click();
 }
 
@@ -824,14 +970,15 @@ function montarPainelMelhorias(){
  sec.innerHTML=`<h2>🧾 Imposto, 🎄 13º da dona e ⏰ capacidade</h2><div id="painelMelhoriasResultado" aria-live="polite"></div>
  <div class="form-grid"><label>Horas livres por manhã<input id="capHorasManha" type="number" min="0" step="0.5" inputmode="decimal" value="${S.horasLivresDia}"></label>
  <label>Dias por semana<input id="capDiasSemana" type="number" min="0" max="7" step="1" inputmode="decimal" value="${S.diasSemana}"></label></div>
- <div id="capacidadeResultado" aria-live="polite"></div>
+ <div id="capacidadeResultado" aria-live="polite"></div><div id="planoRecomendadoResultado" aria-live="polite"></div><div class="cta"><button class="btn" type="button" id="aplicarPlanoRec">⭐ Aplicar plano recomendado com lucro</button></div>
  <h3>⚖️ Costura x açaí/xis no enxuto</h3><div id="comparacaoEnxuta"></div>
  <p class="mini">Comparação honesta: delivery enxuto a 600 pedidos/mês em casa, sem funcionário, já pagando dono e 13º do dono. Costura no volume do exemplo atual. Lucro por unidade não é promessa de demanda.</p>`;
  const nav=document.querySelector('.pagenav');if(nav&&nav.nextSibling)main.insertBefore(sec,nav.nextSibling);else main.prepend(sec);
  ['capHorasManha','capDiasSemana'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('input',agendarRender)});
+ const bp=document.getElementById('aplicarPlanoRec');if(bp)bp.onclick=()=>{const pl=aplicarPlanoRecomendado();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>⭐ Plano aplicado:</b> '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês · '+pl.rotuloMix+' → lucro '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês.'};
  const barra=document.createElement('div');barra.className='aplicar-barra';barra.innerHTML=`<button class="btn teal" type="button" id="aplicarTudoCostura">✅ Aplicar mudanças</button><button class="btn" type="button" id="aplicarRecomendadosCostura">⭐ Aplicar recomendados</button><span id="aplicarTudoStatus" aria-live="polite">Recalcula ao digitar; aplicar confirma na tela.</span>`;
  document.body.appendChild(barra);
- const btnRec=document.getElementById('aplicarRecomendadosCostura');if(btnRec)btnRec.onclick=()=>{if(!confirm('Aplicar os valores recomendados nos campos principais desta página? Os teus valores atuais desses campos serão trocados.'))return;const n=aplicarTodosRecomendados();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>⭐ Recomendados aplicados</b> em '+n+' campos. Podes editar qualquer um depois.'};
+ const btnRec=document.getElementById('aplicarRecomendadosCostura');if(btnRec)btnRec.onclick=()=>{if(!confirm('Aplicar o plano recomendado completo? Preço, peças/mês pela tua capacidade de manhã e canal combinado serão ajustados para fechar com lucro. Os teus valores atuais serão trocados.'))return;const r=aplicarTodosRecomendados();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>⭐ Plano recomendado aplicado</b> ('+r.n+' campos): '+fmt(r.plano.preco)+' · '+r.plano.pecas+' peças/mês · '+r.plano.rotuloMix+' → <b>lucro '+fmt(r.plano.lucro)+'/peça · '+fmt(r.plano.lucroMes)+'/mês</b>. Podes editar qualquer valor depois.'};
  document.getElementById('aplicarTudoCostura').onclick=()=>{salvar();render();const cs=canais(),m=melhor(),imp=impostoMes(S.preco*S.pecas),oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML=`<b>✅ Aplicado às ${new Date().toLocaleTimeString('pt-BR')}.</b> Melhor ${m.nome}: ${fmt(m.lucro)}/peça · 🔀 combinado ${contaCombinada().rotuloMix}: ${fmt(contaCombinada().lucro)}/peça · imposto ${fmt(imp.total)}/mês · 13º da dona ${fmt(oc.decimoDonoMes)}/mês.`};
 }
 function renderPainelMelhorias(cs,combPronto){
@@ -844,6 +991,7 @@ function renderPainelMelhorias(cs,combPronto){
  const horasMes=horas*dias*4.33,capacidade=S.tempo>0?Math.floor(horasMes*60/S.tempo):0,precisa=S.pecas*S.tempo/60;
  const cap=document.getElementById('capacidadeResultado');
  const combCap=combPronto||contaCombinada();if(cap)cap.innerHTML=`<p class="${capacidade>=S.pecas?'alerta-ok':'alerta'}"><b>⏰ Capacidade de manhã:</b> ${horas}h/dia × ${dias} dias/semana ≈ ${horasMes.toFixed(1)}h/mês. A ${S.tempo} min/peça, cabem <b>${capacidade} peças/mês</b>. A conta atual usa ${S.pecas} peças e pede ${precisa.toFixed(1)}h/mês${capacidade>=S.pecas?': cabe nas manhãs, sem contar atendimento, compra e postagem.':': <b>não cabe só de manhã</b>; reduz peças, acelera produção ou entra ajuda.'}</p><p>🔀 <b>Combinado na capacidade:</b> ${combCap.rotuloMix} de ${combCap.pecas} peças ≈ ${combCap.pecasCanal.ml.toFixed(0)} ML · ${combCap.pecasCanal.shopee.toFixed(0)} Shopee · ${combCap.pecasCanal.direta.toFixed(0)} direta. O tempo total de costura não muda com o mix: continua ${precisa.toFixed(1)}h/mês.</p>`;
+ const plAlvo=document.getElementById('planoRecomendadoResultado');if(plAlvo){const pl=planoRecomendado();plAlvo.innerHTML=`<p class="alerta-ok"><b>⭐ Plano recomendado completo:</b> ${fmt(pl.preco)} · <b>${pl.pecas} peças/mês</b> (${pl.horas}h × ${pl.dias} dias/semana, ${pl.tempo} min/peça) · ${pl.rotuloMix} → <b>lucro final ${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, margem ${pct(pl.margem)}. É preço + volume + canal juntos.</p>`}
  const comp=document.getElementById('comparacaoEnxuta');const m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],comb=combPronto||contaCombinada();
  if(comp)comp.innerHTML=`<div class="comparacao-grid">
  <article><b>🌭 Cachorro-quente enxuto</b><span>R$ 7,30/pedido</span><small>iFood · 600/mês · R$ 4.378/mês aprox.</small></article>
@@ -943,4 +1091,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={valorRecomendado,rotuloRecomendado,RECOMENDADOS,montarRecomendados,atualizarRecomendados,aplicarRecomendado,aplicarTodosRecomendados,conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,normalizarMixEstado,sincronizarControlesMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={planoRecomendado,aplicarPlanoRecomendado,capacidadeManha,montarPdfDeJpegs,valorRecomendado,rotuloRecomendado,RECOMENDADOS,montarRecomendados,atualizarRecomendados,aplicarRecomendado,aplicarTodosRecomendados,conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,normalizarMixEstado,sincronizarControlesMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
