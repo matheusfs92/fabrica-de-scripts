@@ -1193,7 +1193,7 @@ function renderSlidesOperacionais(dados,atual){
    <div><p class="slides-kicker">SLIDES PARA LEIGOS · UMA IDEIA POR TELA</p><h2>Vendeu muito. Sobrou quanto?</h2>
    <p>Faturamento, custo, margem e ponto de equilíbrio com desenho e dinheiro de verdade. Arraste no celular ou use as setas.</p></div>
    <div class="slides-acoes nao-imprimir">
-    <a class="btn branco" href="custos-slides.html?v=20261220leigos1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <a class="btn branco" href="custos-slides.html?v=20261220slidesformat1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
     <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
     <button class="btn amarelo" type="button" data-slides-pdf>⬇ Baixar PDF direto</button>
     <button class="btn teal" type="button" data-slides-png-atual>🖼 PNG deste slide</button>
@@ -1464,7 +1464,20 @@ function retanguloArredondadoSlide(ctx,x,y,largura,altura,raio){
  ctx.arcTo(x,y,x+largura,y,raio);
  ctx.closePath();
 }
-function desenharVisualSlide(ctx,slide,x,y,largura){
+function desenharTextoCentradoSlide(ctx,texto,centroX,y,larguraMaxima,tamanhoInicial,peso,maxLinhas){
+ let tamanho=tamanhoInicial;
+ const definir=()=>{ctx.font=peso+' '+tamanho+'px system-ui, sans-serif';};
+ definir();
+ let linhas=quebrarTextoSlide(ctx,texto,larguraMaxima);
+ while((linhas.length>(maxLinhas||2)||linhas.some(l=>ctx.measureText(l).width>larguraMaxima))&&tamanho>15){
+  tamanho-=2;definir();linhas=quebrarTextoSlide(ctx,texto,larguraMaxima);
+ }
+ ctx.textAlign='center';
+ linhas.slice(0,maxLinhas||2).forEach((linha,i)=>ctx.fillText(linha,centroX,y+i*(tamanho+5)));
+ ctx.textAlign='left';
+ return y+Math.min(linhas.length,maxLinhas||2)*(tamanho+5);
+}
+function desenharVisualSlide(ctx,slide,x,y,largura,alturaAlvo){
  const v=slide&&slide.visual;
  if(!v)return 0;
  const cartao=(cx,cy,cw,ch)=>{
@@ -1474,23 +1487,22 @@ function desenharVisualSlide(ctx,slide,x,y,largura){
  };
  if(v.tipo==='fluxo'||v.tipo==='passos'){
   const itens=v.itens.slice(0,3), seta=v.tipo==='fluxo'?54:22;
-  const cw=(largura-seta*(itens.length-1))/itens.length, ch=158;
+  const cw=(largura-seta*(itens.length-1))/itens.length, ch=alturaAlvo||224, compacto=ch<200;
   itens.forEach((item,i)=>{
-   const cx=x+i*(cw+seta);
+   const cx=x+i*(cw+seta), centro=cx+cw/2;
    cartao(cx,y,cw,ch);
    ctx.textAlign='center';
-   ctx.font='42px system-ui, sans-serif';ctx.fillText(item.icone,cx+cw/2,y+48);
-   ctx.fillStyle='#cbd5e1';ctx.font='800 20px system-ui, sans-serif';
-   desenharTextoSlide(ctx,item.rotulo,cx+18,y+78,cw-36,23,1);
-   ctx.fillStyle=item.classe==='neg'?'#fca5a5':(item.classe==='pos'?'#86efac':'#ffffff');
-   ctx.font='900 '+(String(item.valor).length>18?'27px':'34px')+' system-ui, sans-serif';
-   desenharTextoSlide(ctx,item.valor,cx+18,y+116,cw-36,36,1);
-   ctx.fillStyle='#cbd5e1';ctx.font='400 19px system-ui, sans-serif';
-   desenharTextoSlide(ctx,item.nota,cx+18,y+143,cw-36,22,1);
+   ctx.font=(compacto?'44px':'54px')+' system-ui, sans-serif';ctx.fillText(item.icone,centro,y+(compacto?50:62));
    ctx.textAlign='left';
+   ctx.fillStyle='#cbd5e1';
+   desenharTextoCentradoSlide(ctx,item.rotulo,centro,y+(compacto?86:102),cw-44,25,'800',1);
+   ctx.fillStyle=item.classe==='neg'?'#fca5a5':(item.classe==='pos'?'#86efac':'#ffffff');
+   desenharTextoCentradoSlide(ctx,item.valor,centro,y+(compacto?128:150),cw-44,compacto?36:42,'900',2);
+   ctx.fillStyle='#cbd5e1';
+   desenharTextoCentradoSlide(ctx,item.nota,centro,y+(compacto?162:196),cw-44,22,'400',2);
    if(v.tipo==='fluxo'&&i<itens.length-1){
-    ctx.fillStyle=slide.acento;ctx.font='900 42px system-ui, sans-serif';
-    ctx.fillText('→',cx+cw+7,y+94);
+    ctx.fillStyle=slide.acento;ctx.font='900 46px system-ui, sans-serif';ctx.textAlign='center';
+    ctx.fillText('→',cx+cw+seta/2,y+ch/2+16);ctx.textAlign='left';
    }
   });
   return ch;
@@ -1498,22 +1510,22 @@ function desenharVisualSlide(ctx,slide,x,y,largura){
  if(v.tipo==='barra'){
   const total=Math.max(1,v.total||100);let cx=x;
   ctx.save();
-  retanguloArredondadoSlide(ctx,x,y,largura,54,27);ctx.clip();
+  retanguloArredondadoSlide(ctx,x,y,largura,66,33);ctx.clip();
   v.segmentos.forEach(s=>{
    const w=largura*Math.max(0,s.valor/total);
-   ctx.fillStyle=s.cor;ctx.fillRect(cx,y,Math.max(0,w),54);cx+=w;
+   ctx.fillStyle=s.cor;ctx.fillRect(cx,y,Math.max(0,w),66);cx+=w;
   });
   ctx.restore();
   ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2;
-  retanguloArredondadoSlide(ctx,x,y,largura,54,27);ctx.stroke();
+  retanguloArredondadoSlide(ctx,x,y,largura,66,33);ctx.stroke();
   const colunas=3,cw=largura/colunas;
   v.segmentos.slice(0,6).forEach((s,i)=>{
-   const lx=x+(i%colunas)*cw,ly=y+88+Math.floor(i/colunas)*38;
+   const lx=x+(i%colunas)*cw,ly=y+104+Math.floor(i/colunas)*44;
    ctx.fillStyle=s.cor;ctx.beginPath();ctx.arc(lx+10,ly-7,9,0,Math.PI*2);ctx.fill();
-   ctx.fillStyle='#e2e8f0';ctx.font='700 20px system-ui, sans-serif';
-   desenharTextoSlide(ctx,s.rotulo+' '+fmt(s.valor),lx+28,ly,cw-38,23,1);
+   ctx.fillStyle='#e2e8f0';ctx.font='700 22px system-ui, sans-serif';
+   desenharTextoSlide(ctx,s.rotulo+' '+fmt(s.valor),lx+28,ly,cw-40,25,2);
   });
-  return 158;
+  return 196;
  }
  if(v.tipo==='margem'){
   const total=Math.max(1,v.total||100);
@@ -1538,20 +1550,20 @@ function desenharVisualSlide(ctx,slide,x,y,largura){
   const itens=v.itens.slice(0,3);
   const max=v.tipo==='ranking'?Math.max(1,...itens.map(item=>Math.abs(item.valorNumerico))):0;
   itens.forEach((item,i)=>{
-   const ly=y+i*54;
+   const ly=y+i*66;
    ctx.fillStyle='#e2e8f0';ctx.font='800 21px system-ui, sans-serif';
    desenharTextoSlide(ctx,item.rotulo,x,ly+25,330,24,1);
    const trilhoX=x+350,trilhoW=largura-650;
    ctx.fillStyle='rgba(255,255,255,.14)';
-   retanguloArredondadoSlide(ctx,trilhoX,ly,trilhoW,30,15);ctx.fill();
+   retanguloArredondadoSlide(ctx,trilhoX,ly,trilhoW,38,19);ctx.fill();
    const pct=v.tipo==='ranking'?Math.abs(item.valorNumerico)/max:(item.meta?Math.min(1,item.atual/item.meta):0);
    ctx.fillStyle=item.classe==='neg'?'#f87171':(item.classe==='pos'?'#22c55e':slide.acento);
-   if(pct>0){retanguloArredondadoSlide(ctx,trilhoX,ly,Math.max(24,trilhoW*pct),30,15);ctx.fill();}
+   if(pct>0){retanguloArredondadoSlide(ctx,trilhoX,ly,Math.max(24,trilhoW*pct),38,19);ctx.fill();}
    ctx.fillStyle=item.classe==='neg'?'#fca5a5':(item.classe==='pos'?'#86efac':'#ffffff');
    ctx.font='900 23px system-ui, sans-serif';
    desenharTextoSlide(ctx,item.valor,trilhoX+trilhoW+24,ly+25,270,27,1);
   });
-  return itens.length*54;
+  return itens.length*66;
  }
  return 0;
 }
@@ -1570,45 +1582,49 @@ function desenharSlideOperacional(slide,indice,total){
  ctx.textBaseline='alphabetic';ctx.textAlign='left';
  ctx.fillStyle=slide.acento;ctx.font='800 24px system-ui, sans-serif';
  ctx.fillText(slide.kicker,84,68);
- ctx.fillStyle='#ffffff';ctx.font='900 60px system-ui, sans-serif';
- let y=desenharTextoSlide(ctx,slide.titulo,84,132,1330,66,2);
- ctx.fillStyle='#cbd5e1';ctx.font='400 28px system-ui, sans-serif';
- y=desenharTextoSlide(ctx,slide.subtitulo,84,y+4,1330,36,2);
- ctx.fillStyle='#ffffff';ctx.font='900 64px system-ui, sans-serif';
- ctx.fillText(slide.grande,84,y+64);
- ctx.fillStyle='#e2e8f0';ctx.font='700 24px system-ui, sans-serif';
- y=desenharTextoSlide(ctx,slide.grandeNota,84,y+102,1330,30,1);
- y+=24;
- const alturaVisual=desenharVisualSlide(ctx,slide,84,y,1432);
- if(alturaVisual)y+=alturaVisual+24;
  const metricas=(slide.metricas||[]).slice(0,3);
+ const denso=!!(slide.visual&&metricas.length);
+ ctx.fillStyle='#ffffff';ctx.font='900 '+(denso?'56px':'66px')+' system-ui, sans-serif';
+ let y=desenharTextoSlide(ctx,slide.titulo,84,denso?128:140,1400,denso?60:72,2);
+ ctx.fillStyle='#cbd5e1';ctx.font='400 '+(denso?'26px':'30px')+' system-ui, sans-serif';
+ y=desenharTextoSlide(ctx,slide.subtitulo,84,y+6,1400,denso?32:38,2);
+ ctx.fillStyle='#ffffff';ctx.font='900 '+(denso?'60px':'76px')+' system-ui, sans-serif';
+ ctx.fillText(slide.grande,84,y+(denso?58:76));
+ ctx.fillStyle='#e2e8f0';ctx.font='700 '+(denso?'23px':'26px')+' system-ui, sans-serif';
+ y=desenharTextoSlide(ctx,slide.grandeNota,84,y+(denso?92:118),1400,denso?28:32,2);
+ y+=denso?10:18;
+ const alturaVisual=desenharVisualSlide(ctx,slide,84,y,1432,denso?176:224);
+ if(alturaVisual)y+=alturaVisual+(denso?14:24);
  if(metricas.length){
   const colunas=metricas.length;
   const larguraCard=(1432-(colunas-1)*22)/colunas;
-  const alturaCard=118;
-  const inicioMetricas=Math.min(y,650);
+  const alturaCard=denso?132:158;
+  const inicioMetricas=y;
   metricas.forEach((m,i)=>{
    const cx=84+i*(larguraCard+22);
    ctx.fillStyle='rgba(255,255,255,.09)';
    retanguloArredondadoSlide(ctx,cx,inicioMetricas,larguraCard,alturaCard,24);ctx.fill();
    ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();
-   ctx.fillStyle='#cbd5e1';ctx.font='800 19px system-ui, sans-serif';
-   desenharTextoSlide(ctx,m.rotulo,cx+22,inicioMetricas+31,larguraCard-44,22,1);
+   ctx.fillStyle='#cbd5e1';ctx.font='800 22px system-ui, sans-serif';
+   desenharTextoSlide(ctx,m.rotulo,cx+24,inicioMetricas+(denso?32:38),larguraCard-48,25,1);
    ctx.fillStyle=m.classe==='neg'?'#fca5a5':(m.classe==='pos'?'#86efac':'#ffffff');
-   ctx.font='900 '+(larguraCard<430?'31px':'37px')+' system-ui, sans-serif';
-   desenharTextoSlide(ctx,m.valor,cx+22,inicioMetricas+72,larguraCard-44,39,1);
-   ctx.fillStyle='#cbd5e1';ctx.font='400 18px system-ui, sans-serif';
-   desenharTextoSlide(ctx,m.nota,cx+22,inicioMetricas+101,larguraCard-44,21,1);
+   ctx.font='900 '+(larguraCard<430?'36px':'44px')+' system-ui, sans-serif';
+   desenharTextoSlide(ctx,m.valor,cx+24,inicioMetricas+(denso?76:90),larguraCard-48,46,1);
+   ctx.fillStyle='#cbd5e1';ctx.font='400 21px system-ui, sans-serif';
+   desenharTextoSlide(ctx,m.nota,cx+24,inicioMetricas+(denso?106:124),larguraCard-48,24,2);
   });
-  y=inicioMetricas+alturaCard+28;
+  y=inicioMetricas+alturaCard+20;
  }
- ctx.font='400 23px system-ui, sans-serif';
- (slide.pontos||[]).slice(0,1).forEach(ponto=>{
-  if(y>812)return;
-  ctx.fillStyle=slide.acento;ctx.beginPath();ctx.arc(96,y-8,7,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#e2e8f0';
-  y=desenharTextoSlide(ctx,ponto,120,y,1320,30,2)+8;
- });
+ const pontoFinal=(slide.pontos||[])[0];
+ if(pontoFinal){
+  const caixaY=Math.min(Math.max(y+6,716),724);
+  ctx.fillStyle='rgba(255,255,255,.08)';
+  retanguloArredondadoSlide(ctx,84,caixaY,1432,104,24);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=slide.acento;ctx.beginPath();ctx.arc(124,caixaY+52,9,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#e2e8f0';ctx.font='600 26px system-ui, sans-serif';
+  desenharTextoSlide(ctx,pontoFinal,156,caixaY+46,1310,33,2);
+ }
  ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='700 20px system-ui, sans-serif';
  ctx.fillText('Custos do Delivery · explicado para leigos',84,862);
  const numero=(indice+1)+'/'+total;
