@@ -9,6 +9,12 @@
       "regra": "lucro não é salário; lucro é depois de pagar o dono"
     },
     {
+      "id": "decimo_dono",
+      "nome": "Provisão 13º do dono",
+      "padrao": "1 mês de pró-labore/ano ÷ 12 = R$ 83,33/mês",
+      "regra": "editável (meses/ano; 0 = sem); entra uma vez só nos escondidos, separado do 13º/férias de funcionário"
+    },
+    {
       "id": "perdas",
       "nome": "Perdas e desperdício",
       "padrao": "3% do custo do produto por pedido",
@@ -33,7 +39,7 @@
       "regra": "por pessoa da equipe"
     }
   ],
-  "mensal_fixo_padrao_brl": 1265,
+  "mensal_fixo_padrao_brl": 1348.33,
   "entra_em": [
     "lucro",
     "preço recomendado",
