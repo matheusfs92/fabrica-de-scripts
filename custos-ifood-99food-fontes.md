@@ -57,7 +57,7 @@ Onde não há valor oficial fechado, o site escreve “confirmar no contrato/app
 
 ### Açaí local — prints de 21/12/2026 (cenário separado)
 
-- **Enquadramento no Excel:** seletor MEI/Simples Anexo I/Simples Anexo II/Manual, imposto por pedido e conta completa por formato. Padrão Simples Anexo I faixa 2, faturamento 12m R$ 186.480, alíquota efetiva 4,11%, imposto R$ 639,42/mês. MEI DAS referência R$ 82/mês e teto R$ 81 mil/ano; não cabe no padrão. CNAE/anexo confirmar com contador.
+- **Enquadramento no Excel:** seletor MEI/Simples Anexo I/Simples Anexo II/Manual, imposto por pedido e conta completa por formato. Padrão Simples Anexo I faixa 2, faturamento 12m R$ 186.480, alíquota efetiva 4,11%, imposto R$ 639,42/mês. MEI DAS 2026 referência R$ 82,05/mês (comércio/indústria) e teto R$ 81 mil/ano; não cabe no padrão. CNAE/anexo confirmar com contador.
 - Caixa Açaí Origem Natural 5 kg nos prints enviados por Matheus: Atacadão R$ 88,68 (entrega exibida R$ 7,49 Novo Hamburgo e R$ 18,49 São Leopoldo) e Macromix R$ 113,39 (uma oferta com entrega grátis). Custo base sem entrega da compra: R$ 17,74/kg no Atacadão e R$ 22,68/kg na Macromix.
 - Cardápio Fenix Açaí nos prints: copo 500 ml R$ 17,90 em promoção de R$ 25,90; copo 700 ml R$ 25,00 de R$ 33,00; copo 400 ml R$ 21,90; combo casal R$ 35,90 de R$ 45,90; entrega grátis com mínimo de R$ 75 exibido.
 - Limite: o print não informa gramas de açaí por copo, tamanho do combo, receita/custo dos complementos nem quem paga desconto e entrega grátis. A aba **Açaí local** do Excel e `custos/api/acai-local.json` usam receita estimada editável (400 ml=250 g, 500 ml=320 g, 700 ml=450 g, combo=600 g) e não substituem o exemplo nacional de ticket R$ 53.
@@ -86,7 +86,7 @@ Onde não há valor oficial fechado, o site escreve “confirmar no contrato/app
 
 ### Comparação enxuta 3 juntos — 21/12/2026
 
-- Mesma base casa/sem funcionário/sem aluguel para açaí copo 500 ml preço cheio (R$ 25,90), xis (R$ 28,90) e cachorro-quente (R$ 28,00): 600 pedidos/mês, contas enxutas R$ 1.716,67/mês, pró-labore R$ 1.000 dentro, perdas 3%, imposto Simples Anexo I pelo faturamento anual de cada produto.
+- Mesma base casa/sem funcionário/sem aluguel para açaí copo 500 ml preço cheio (R$ 25,90), xis (R$ 28,90) e cachorro-quente (R$ 28,00): 600 pedidos/mês, contas enxutas R$ 1.800,00/mês, pró-labore R$ 1.000 + provisão 13º do dono R$ 83,33 dentro, perdas 3%, imposto Simples Anexo I pelo faturamento anual de cada produto.
 - Resultado iFood/99Food/direta por pedido: açaí R$ 5,12/R$ 3,02/R$ 3,18; xis R$ 7,19/R$ 5,51/R$ 5,99; cachorro-quente R$ 7,44/R$ 5,64/R$ 6,02. Empatar no iFood: 227/182/177 pedidos/mês. Sobrar R$ 3.000 no iFood: 592/473/462 pedidos/mês.
 - Investimento inicial em casa ponto médio/faixa: açaí R$ 5.830 (R$ 2.090–R$ 9.570); xis R$ 5.775 (R$ 2.090–R$ 9.460); cachorro-quente R$ 4.812,50 (R$ 1.760–R$ 7.865), com reserva de 10%.
 - Excel: aba **Enxuto 3 juntos** editável. API: `custos/api/comparacao-enxuta.json`. Limites: receita do açaí estimada, preços de cardápio/print podem mudar, logística 99Food simulada, casa não é autorização sanitária e volume não é demanda garantida.
