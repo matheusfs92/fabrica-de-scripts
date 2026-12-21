@@ -51,7 +51,7 @@
       "equipamento": "R$ 9.000 em 60 meses = R$ 150/mês",
       "alvara": "R$ 900/ano = R$ 75/mês",
       "uniforme_exame_treinamento": "R$ 480/pessoa/ano × 1 = R$ 40/mês",
-      "mensal_fixo_brl": 1265
+      "mensal_fixo_brl": 1348.33
     },
     "limite": "Editável. Lucro é depois de pagar o dono. Manutenção do mês fica nos fixos; reserva é para trocar equipamento. Não duplicar com equipe/fixos."
   },
