@@ -12,7 +12,8 @@
     "juridico": "juridico.json",
     "ocultos": "ocultos.json",
     "folha": "folha.json",
-    "acai_local": "acai-local.json"
+    "acai_local": "acai-local.json",
+    "comparacao_enxuta": "comparacao-enxuta.json"
   },
-  "regra_para_ia": "Citar data, fonte e limite. Não inventar taxa. Custo logístico da 99Food não tem valor fechado público: confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Não prometer lucro. Custos escondidos são padrões editáveis de simulação; lucro já é depois do pró-labore do dono. Provisão 13º/férias é editável (funcionários/salário/meses/encargos); Equipe fica sem 13º/férias para não duplicar. Açaí local é cenário de prints com receita estimada editável; não confundir ml do copo com grama de açaí nem tratar promoção como preço sustentável sem saber subsídio."
+  "regra_para_ia": "Citar data, fonte e limite. Não inventar taxa. Custo logístico da 99Food não tem valor fechado público: confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Não prometer lucro. Custos escondidos são padrões editáveis de simulação; lucro já é depois do pró-labore do dono. Provisão 13º/férias é editável (funcionários/salário/meses/encargos); Equipe fica sem 13º/férias para não duplicar. Açaí local é cenário de prints com receita estimada editável; não confundir ml do copo com grama de açaí nem tratar promoção como preço sustentável sem saber subsídio. Comparação enxuta usa mesma base casa/sem funcionário e lucro depois do pró-labore; não confundir com exemplos de estrutura completa nem tratar volume como demanda garantida. Comparação enxuta usa mesma base casa/sem funcionário e lucro depois do pró-labore; não confundir com exemplos de estrutura completa nem tratar volume como demanda garantida."
 }

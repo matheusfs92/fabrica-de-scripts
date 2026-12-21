@@ -83,3 +83,10 @@ Onde não há valor oficial fechado, o site escreve “confirmar no contrato/app
 - Alvará São Leopoldo: https://www.saoleopoldo.rs.gov.br/conteudo/4939/504?titulo=INFORMA%C3%87%C3%95ES+-+ALVAR%C3%81
 - Limite: faixas de mercado/estimativa editável, não orçamento fechado. Sem comprar equipamento separa compra R$ 0 de custo mensal de cozinha compartilhada/terceirização e risco sanitário/produção.
 - Começando em casa: faixa enxuta derivada dos mesmos itens, zerando ponto/depósito/fachada/salão e compra grande de equipamento quando a casa já tem cozinha/utensílios; mantém MEI/licenças quando aplicável, estoque pequeno, embalagem, celular/maquininha, marketing, motoboy terceirizado/app, giro curto, reserva e custo extra mensal de energia/gás/internet. Não é autorização sanitária: licença no endereço, condomínio e vizinho precisam de confirmação local.
+
+### Comparação enxuta 3 juntos — 21/12/2026
+
+- Mesma base casa/sem funcionário/sem aluguel para açaí copo 500 ml preço cheio (R$ 25,90), xis (R$ 28,90) e cachorro-quente (R$ 28,00): 600 pedidos/mês, contas enxutas R$ 1.716,67/mês, pró-labore R$ 1.000 dentro, perdas 3%, imposto Simples Anexo I pelo faturamento anual de cada produto.
+- Resultado iFood/99Food/direta por pedido: açaí R$ 5,12/R$ 3,02/R$ 3,18; xis R$ 7,19/R$ 5,51/R$ 5,99; cachorro-quente R$ 7,44/R$ 5,64/R$ 6,02. Empatar no iFood: 227/182/177 pedidos/mês. Sobrar R$ 3.000 no iFood: 592/473/462 pedidos/mês.
+- Investimento inicial em casa ponto médio/faixa: açaí R$ 5.830 (R$ 2.090–R$ 9.570); xis R$ 5.775 (R$ 2.090–R$ 9.460); cachorro-quente R$ 4.812,50 (R$ 1.760–R$ 7.865), com reserva de 10%.
+- Excel: aba **Enxuto 3 juntos** editável. API: `custos/api/comparacao-enxuta.json`. Limites: receita do açaí estimada, preços de cardápio/print podem mudar, logística 99Food simulada, casa não é autorização sanitária e volume não é demanda garantida.
