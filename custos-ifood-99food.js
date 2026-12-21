@@ -850,6 +850,469 @@ function renderComecarZero(a,b){
  $('notaZero').innerHTML=`<b>Leitura em São Leopoldo:</b> no cenário <b>${atual.cenarioNome}</b>, ponto médio estimado — açaí ${fmt(todos[0].totalMeio)}, cachorro-quente ${fmt(todos[1].totalMeio)}, xis ${fmt(todos[2].totalMeio)}. ${atual.cenario==='casa'?'Em casa é o teste mais barato: sem ponto e com estoque pequeno, mas produção, licença no endereço, condomínio/vizinho e refrigeração colocam o teto.':atual.cenario==='sem'?'Sem comprar equipamento com ponto cobra em mensalidade de cozinha/terceirização, limite de produção e risco de licença; não é atalho sanitário.':atual.cenario==='enxuto'?'Enxuto/usado reduz a entrada, mas exige garimpar equipamento, testar refrigeração/chapa e guardar reserva para manutenção.':'Comprar tudo novo dá estrutura e garantia, mas o payback fica pesado se o volume não vier.'} Payback usa o lucro mensal do melhor app na simulação atual${atual.mensalExtra?', já descontando a cozinha compartilhada informada':''}; troca o exemplo da calculadora para o nicho escolhido antes de decidir.`;
  return atual;
 }
+
+// ===== Slides finais: custos operacionais e lucro por exemplo/canal =====
+let slideOperacionalAtual=0;
+let slidesOperacionaisAtuais=[];
+let slidesOperacionaisPendentes=null;
+let atualizandoSlidesPorEstado=false;
+function atualizarSlidesDoEstadoSalvo(){
+ if(atualizandoSlidesPorEstado||typeof calcular!=='function')return;
+ if(!document.getElementById('slides-custos-operacionais'))return;
+ atualizandoSlidesPorEstado=true;
+ try{
+  restaurarEstadoCustos();
+  calcular();
+  const status=document.querySelector('[data-slides-status]');
+  if(status)status.textContent='Slides atualizados automaticamente com os dados editados e salvos neste aparelho.';
+ }finally{atualizandoSlidesPorEstado=false;}
+}
+if(typeof window!=='undefined'&&window.addEventListener){
+ window.addEventListener('storage',e=>{
+  if(!e.key||e.key==='custosDeliveryEstadoV1')atualizarSlidesDoEstadoSalvo();
+ });
+ window.addEventListener('focus',atualizarSlidesDoEstadoSalvo);
+}
+if(typeof document!=='undefined'&&document.addEventListener){
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)atualizarSlidesDoEstadoSalvo();
+ });
+}
+if(typeof document!=='undefined'){
+ document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement&&slidesOperacionaisPendentes){
+   const pendente=slidesOperacionaisPendentes;
+   slidesOperacionaisPendentes=null;
+   renderSlidesOperacionais(pendente.dados,pendente.atual);
+  }
+ });
+}
+function montarSlidesOperacionais(dados,atual){
+ const rec=recomendacaoExemplosJuntos(dados);
+ const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
+ const meses=v=>v?v.toFixed(1).replace('.',',')+' meses':'não fecha';
+ const canalMetrica=(rotulo,r)=>({rotulo,valor:sinal(r.lucro)+'/pedido',nota:sinal(r.lucroMes)+'/mês · margem '+pctFmt(r.margem),classe:r.lucro>=0?'pos':'neg'});
+ const coresExemplos={acai:'#7c3aed',cachorro:'#d97706',xis:'#dc2626'};
+ const iconesExemplos={acai:'🟣',cachorro:'🌭',xis:'🍔'};
+ const slides=[];
+ slides.push({
+  tipo:'capa',kicker:'CUSTOS OPERACIONAIS · IFOOD x 99FOOD x VENDA DIRETA',titulo:'Quanto sobra de verdade?',
+  subtitulo:'Sua simulação editada entra no próximo slide. Depois, açaí, cachorro-quente e xis na mesma base: 600 pedidos/mês, imposto, entrega e custos fixos já dentro da conta.',
+  grande:sinal(rec.maiorLucro.melhor.lucroMes)+'/mês',grandeNota:'maior lucro dos 3 exemplos · '+rec.maiorLucro.nome+' no canal '+rec.maiorLucro.melhor.nome,
+  metricas:dados.map(d=>({rotulo:iconesExemplos[d.chave]+' '+d.nome+' · melhor canal',valor:sinal(d.melhor.lucroMes)+'/mês',nota:d.melhor.nome+' · '+sinal(d.melhor.lucro)+'/pedido',classe:d.melhor.lucroMes>=0?'pos':'neg'})),
+  pontos:['Lucro depois de produto, embalagem, comissão, pagamento, entrega, imposto, mensalidade e fixos.','Arraste, use as setas ou toque nos pontos. Os números acompanham a entrega escolhida acima.'],
+  acento:'#f5b301'
+ });
+ if(atual&&atual.a&&atual.b&&atual.direta){
+  const canaisAtual=[atual.a,atual.b,atual.direta];
+  const melhorAtual=[...canaisAtual].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+  slides.push({
+   tipo:'editada',kicker:'SUA SIMULAÇÃO EDITADA · ATUALIZA SOZINHA',titulo:'✏️ Teus números, sem digitar de novo',
+   subtitulo:'Ticket '+fmt(atual.a.ticket)+' · '+atual.a.pedidos+' pedidos/mês · '+rotuloEntrega('if',$('planoIf').value)+' no iFood · '+rotuloEntrega('99',$('plano99').value)+' na 99Food.',
+   grande:sinal(melhorAtual.lucroMes)+'/mês',grandeNota:'melhor canal da tua edição · '+melhorAtual.nome+' · '+sinal(melhorAtual.lucro)+'/pedido',
+   metricas:[canalMetrica(atual.a.nome,atual.a),canalMetrica(atual.b.nome,atual.b),canalMetrica('Venda direta · motoboy próprio',atual.direta)],
+   pontos:[
+    'Imposto editado: '+fmt(atual.a.impostoMes)+'/mês ('+atual.a.impostoInfo.rotulo+'). Custos fixos editados: '+fmt(somaFixos())+'/mês ('+fmt(atual.a.fixoPedido)+'/pedido).',
+    atual.abertura?'Abertura/payback da edição: investimento '+fmt(atual.abertura.total)+' · payback '+meses(atual.abertura.meses)+'.':'Edita preço, custo, fixos, imposto ou entrega na calculadora e volta: este slide muda junto.',
+    atual.comecarZero?'Começar do zero selecionado: '+atual.comecarZero.nome+' · '+atual.comecarZero.cenarioNome+' · '+fmt(atual.comecarZero.totalMeio)+' no ponto médio.':''
+   ].filter(Boolean),
+   acento:'#0ea5e9'
+  });
+ }
+ dados.forEach(d=>{
+  slides.push({
+   tipo:'exemplo',kicker:'EXEMPLO REAL · TICKET '+fmt(d.a.ticket),titulo:iconesExemplos[d.chave]+' '+d.nome,
+   subtitulo:'Melhor canal: '+d.melhor.nome+'. Custo total da operação nesse canal: '+fmt(d.melhor.custoPedido)+' por pedido.',
+   grande:sinal(d.melhor.lucroMes)+'/mês',grandeNota:sinal(d.melhor.lucro)+'/pedido · margem '+pctFmt(d.melhor.margem)+' · antes dos fixos '+sinal(d.melhor.lucroAntesFixo)+'/pedido',
+   metricas:[canalMetrica(d.a.nome,d.a),canalMetrica(d.b.nome,d.b),canalMetrica('Venda direta · motoboy próprio',d.direta)],
+   pontos:[
+    'Imposto: '+fmt(d.impostoMes)+'/mês ('+d.imposto.rotulo+', '+d.imposto.efetiva.toFixed(2).replace('.',',')+'%). Custos fixos: '+fmt(d.fixos)+'/mês ('+fmt(d.a.fixoPedido)+'/pedido).',
+    'Começar em casa: '+fmt(d.comecar[0].totalMeio)+' no ponto médio · payback '+meses(d.comecar[0].paybackMelhorCanal)+' pelo melhor canal.'
+   ],
+   acento:coresExemplos[d.chave]
+  });
+ });
+ const pizza=dadosPizzaCustos(rec.maiorLucro.melhor);
+ slides.push({
+  tipo:'pizza',kicker:'PIZZA DO CUSTO TOTAL · TOQUE NAS FATIAS',titulo:'Para onde vai cada real?',
+  subtitulo:rec.maiorLucro.nome+' no canal '+rec.maiorLucro.melhor.nome+': ticket de '+fmt(pizza.ticket)+' e custo operacional de '+fmt(pizza.totalCustos)+' por pedido.',
+  grande:fmt(pizza.totalCustos)+'/pedido',grandeNota:'custo total da operação · lucro '+sinal(pizza.lucro)+'/pedido',
+  metricas:pizza.fatias.slice(0,6).map(f=>({rotulo:f.nome,valor:pctFmt(f.pct),nota:fmt(f.valor)+'/pedido · '+fmt(f.mes)+'/mês',classe:f.nome==='Lucro'?'pos':''})),
+  pontos:['Toque numa fatia ou na legenda para destacar. '+(pizza.lucro>=0?'As fatias somam 100% do ticket.':'As fatias somam 100% do custo total; o ticket não cobre a operação.')],
+  extraHTML:pizzaCustosHTML(rec.maiorLucro.melhor,'tela'),acento:'#0f766e'
+ });
+ slides.push({
+  tipo:'imposto',kicker:'IMPOSTO DENTRO DA CONTA',titulo:'🧾 Imposto não é detalhe',
+  subtitulo:'Mesma lógica da calculadora de impostos: o regime muda o lucro antes de qualquer promoção.',
+  grande:fmt(Math.max(...dados.map(d=>d.impostoMes)))+'/mês',grandeNota:'maior imposto mensal entre os exemplos nesta simulação',
+  metricas:dados.map(d=>({rotulo:d.nome+' · '+d.imposto.rotulo,valor:fmt(d.impostoMes)+'/mês',nota:fmt(d.a.imposto)+'/pedido · '+d.imposto.efetiva.toFixed(2).replace('.',',')+'% da receita'})),
+  pontos:['MEI, Simples, Presumido e Real podem inverter a decisão. Confirma CNAE, anexo, teto e créditos com contador.','CBS/IBS de 2027 ficam em nota separada, sem alíquota tratada como fechada.'],
+  acento:'#2563eb'
+ });
+ const entregaMetrica=(d,r)=>({rotulo:d.nome+' · '+r.nome,valor:fmt(r.entrega)+'/pedido',nota:'comissão '+fmt(r.comissao)+' · lucro '+sinal(r.lucro)+'/pedido',classe:r.lucro>=0?'pos':'neg'});
+ slides.push({
+  tipo:'entrega',kicker:'ENTREGA COMPARADA',titulo:'🛵 Quem entrega muda o lucro',
+  subtitulo:'Escolha atual: '+rotuloEntrega('if',$('planoIf').value)+' no iFood · '+rotuloEntrega('99',$('plano99').value)+' na 99Food · venda direta com motoboy próprio.',
+  grande:fmt(num('entregaPropria'))+' x '+fmt(num('logistico99')),grandeNota:'entrega própria informada x custo logístico 99 informado, por pedido',
+  metricas:dados.flatMap(d=>[entregaMetrica(d,d.a),entregaMetrica(d,d.b)]),
+  pontos:[
+   'Flex atual: '+num('flexLoja')+'% dos pedidos entregues pela loja quando o Flex está ativo. Transição para venda direta/off: '+num('mixDireta')+'% dos pedidos.',
+   'Ticket alto pune comissão percentual; distância, chuva e pico punem motoboy próprio. O custo logístico da 99 precisa confirmar no contrato/app.'
+  ],
+  acento:'#ea580c'
+ });
+ slides.push({
+  tipo:'fixos',kicker:'CUSTOS FIXOS RATEADOS',titulo:'🏠 O mês cobra mesmo em dia fraco',
+  subtitulo:'Aluguel, energia, internet, equipe, contador, sistema, gás, manutenção e marketing divididos por 600 pedidos.',
+  grande:fmt(Math.max(...dados.map(d=>d.fixos)))+'/mês',grandeNota:'maior custo fixo mensal entre os exemplos',
+  metricas:dados.map(d=>({rotulo:d.nome,valor:fmt(d.fixos)+'/mês',nota:fmt(d.a.fixoPedido)+'/pedido · antes dos fixos '+sinal(d.melhor.lucroAntesFixo)+' → depois '+sinal(d.melhor.lucro)})),
+  pontos:['Contribuição antes dos fixos mostra se o pedido ajuda. Lucro depois dos fixos mostra se a loja fecha o mês.','Se o volume cai, o mesmo custo fixo pesa mais em cada pedido.'],
+  acento:'#475569'
+ });
+ const ranking=[...dados].sort((x,y)=>y.melhor.lucroMes-x.melhor.lucroMes);
+ slides.push({
+  tipo:'lucro',kicker:'LUCRO POR EXEMPLO E CANAL',titulo:'💰 Ranking do lucro',
+  subtitulo:'Melhor canal de cada exemplo, já com custo operacional completo e o mesmo volume de 600 pedidos/mês.',
+  grande:sinal(ranking[0].melhor.lucroMes)+'/mês',grandeNota:ranking[0].nome+' · '+ranking[0].melhor.nome,
+  metricas:ranking.map((d,i)=>({rotulo:(i+1)+'º · '+d.nome+' · '+d.melhor.nome,valor:sinal(d.melhor.lucroMes)+'/mês',nota:sinal(d.melhor.lucro)+'/pedido · margem '+pctFmt(d.melhor.margem)+' · transição '+Math.round(d.transicao.pctDireta*100)+'% direta: '+sinal(d.transicao.lucroMes)+'/mês',classe:d.melhor.lucroMes>=0?'pos':'neg'})),
+  pontos:['Ranking compara cenários com ticket, fixos e investimento diferentes. Não é promessa de que um nicho sempre vence.'],
+  acento:'#16a34a'
+ });
+ slides.push({
+  tipo:'zero',kicker:'COMEÇAR DO ZERO',titulo:'🌱 Começar pequeno, sem ilusão',
+  subtitulo:'Casa bem enxuta é o teste mais barato; enxuto e tudo novo exigem volume para pagar a estrutura.',
+  grande:fmt(rec.menorCasa.comecar[0].totalMeio),grandeNota:'menor custo para começar em casa · '+rec.menorCasa.nome+' no ponto médio',
+  metricas:dados.map(d=>({rotulo:d.nome+' · em casa',valor:fmt(d.comecar[0].totalMeio),nota:'faixa '+fmt(d.comecar[0].totalMin)+' a '+fmt(d.comecar[0].totalMax)+' · payback '+meses(d.comecar[0].paybackMelhorCanal)})),
+  pontos:dados.map(d=>d.nome+': enxuto '+fmt(d.comecar[1].totalMeio)+' · tudo novo '+fmt(d.comecar[2].totalMeio)+'.'),
+  acento:'#0891b2'
+ });
+ slides.push({
+  tipo:'decisao',kicker:'DECISÃO FINAL',titulo:'✅ A decisão em uma tela',
+  subtitulo:'Maior lucro, menor entrada e melhor margem nem sempre são o mesmo exemplo. A escolha depende de capital, tempo e volume real.',
+  grande:rec.maiorLucro.nome,grandeNota:'maior lucro mensal · '+sinal(rec.maiorLucro.melhor.lucroMes)+'/mês no canal '+rec.maiorLucro.melhor.nome,
+  metricas:[
+   {rotulo:'Maior lucro',valor:sinal(rec.maiorLucro.melhor.lucroMes)+'/mês',nota:rec.maiorLucro.nome+' · '+rec.maiorLucro.melhor.nome,classe:'pos'},
+   {rotulo:'Menor entrada em casa',valor:fmt(rec.menorCasa.comecar[0].totalMeio),nota:rec.menorCasa.nome+' · ponto médio com reserva'},
+   {rotulo:'Melhor margem',valor:pctFmt(rec.melhorMargem.melhor.margem),nota:rec.melhorMargem.nome+' · '+rec.melhorMargem.melhor.nome}
+  ],
+  pontos:[
+   'Antes de abrir: confirma contrato/app, custo logístico da 99, imposto com contador e licença sanitária/alvará em São Leopoldo.',
+   'Teste enxuto, meça pedidos reais e só aumente estrutura quando o lucro depois dos fixos sustentar o próximo passo.'
+  ],
+  acento:'#b45309'
+ });
+ return slides;
+}
+function atualizarSlideOperacional(indice){
+ const secao=document.getElementById('slides-custos-operacionais');
+ if(!secao||!slidesOperacionaisAtuais.length)return;
+ slideOperacionalAtual=Math.max(0,Math.min(slidesOperacionaisAtuais.length-1,indice));
+ const trilha=secao.querySelector('[data-slides-trilha]');
+ if(trilha){trilha.style.transition='';trilha.style.transform='translateX(-'+(slideOperacionalAtual*100)+'%)';}
+ secao.querySelectorAll('[data-slide-operacional]').forEach((slide,i)=>{
+  const ativo=i===slideOperacionalAtual;
+  slide.classList.toggle('ativo',ativo);
+  slide.setAttribute('aria-hidden',ativo?'false':'true');
+  if('inert' in slide)slide.inert=!ativo;
+  if(ativo){
+   const pizza=slide.querySelector('.pizza-custos');
+   if(pizza){
+    pizza.classList.remove('animada');
+    pizza.querySelectorAll('.pizza-svg circle[stroke]').forEach((circulo,j)=>{circulo.style.transitionDelay=(j*70)+'ms';});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>pizza.classList.add('animada')));
+   }
+  }
+ });
+ secao.querySelectorAll('[data-slide-ponto]').forEach((ponto,i)=>{
+  ponto.classList.toggle('ativo',i===slideOperacionalAtual);
+  ponto.setAttribute('aria-current',i===slideOperacionalAtual?'true':'false');
+ });
+ const contador=secao.querySelector('[data-slides-contador]');
+ if(contador)contador.textContent=(slideOperacionalAtual+1)+' de '+slidesOperacionaisAtuais.length+' · '+slidesOperacionaisAtuais[slideOperacionalAtual].titulo;
+ const progresso=secao.querySelector('[data-slides-progresso]');
+ if(progresso)progresso.style.width=((slideOperacionalAtual+1)/slidesOperacionaisAtuais.length*100)+'%';
+ const anterior=secao.querySelector('[data-slides-anterior]');
+ const proximo=secao.querySelector('[data-slides-proximo]');
+ if(anterior)anterior.disabled=slideOperacionalAtual===0;
+ if(proximo)proximo.disabled=slideOperacionalAtual===slidesOperacionaisAtuais.length-1;
+}
+function renderSlidesOperacionais(dados,atual){
+ const secao=document.getElementById('slides-custos-operacionais');
+ if(!secao||secao.closest('[aria-hidden="true"]')||!dados)return null;
+ if(document.fullscreenElement&&secao.contains(document.fullscreenElement)){
+  slidesOperacionaisPendentes={dados,atual};
+  return slidesOperacionaisAtuais;
+ }
+ slidesOperacionaisAtuais=montarSlidesOperacionais(dados,atual);
+ const resumoEditado=document.querySelector('[data-resumo-slides-editados]');
+ if(resumoEditado&&atual&&atual.a){
+  const melhorAtual=[atual.a,atual.b,atual.direta].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+  const sinalResumo=v=>(v<0?'− ':'')+fmt(Math.abs(v));
+  resumoEditado.innerHTML='<div class="kpi"><span>Ticket editado</span><b>'+fmt(atual.a.ticket)+'</b><small>'+atual.a.pedidos+' pedidos/mês</small></div>'+
+  '<div class="kpi"><span>Melhor canal da edição</span><b class="'+(melhorAtual.lucroMes>=0?'pos':'neg')+'">'+sinalResumo(melhorAtual.lucroMes)+'/mês</b><small>'+escapar(melhorAtual.nome)+'</small></div>'+
+  '<div class="kpi"><span>Entrega escolhida</span><b>'+escapar(rotuloEntrega('if',$('planoIf').value))+'</b><small>'+escapar(rotuloEntrega('99',$('plano99').value))+' · Flex '+num('flexLoja')+'% loja · direta '+num('mixDireta')+'%</small></div>'+
+  '<div class="kpi"><span>Imposto + fixos</span><b>'+fmt(atual.a.impostoMes+somaFixos())+'/mês</b><small>imposto '+fmt(atual.a.impostoMes)+' · fixos '+fmt(somaFixos())+'</small></div>';
+ }
+ slideOperacionalAtual=Math.max(0,Math.min(slidesOperacionaisAtuais.length-1,slideOperacionalAtual));
+ const metrica=m=>`<div class="slide-metrica"><span>${escapar(m.rotulo)}</span><b class="${m.classe||''}">${escapar(m.valor)}</b><small>${escapar(m.nota||'')}</small></div>`;
+ secao.innerHTML=`<div class="slides-fechamento">
+  <div class="slides-cabeca">
+   <div><p class="slides-kicker">FECHAMENTO VISUAL · CUSTOS OPERACIONAIS</p><h2>Slides: quanto sobra de verdade?</h2>
+   <p>Arraste no celular, use as setas ou toque nos pontos. Os slides acompanham os exemplos e a entrega escolhida.</p></div>
+   <div class="slides-acoes nao-imprimir">
+    <a class="btn branco" href="custos-slides.html?v=20261220slides2#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
+    <button class="btn amarelo" type="button" data-slides-pdf>⬇ PDF dos slides</button>
+    <button class="btn teal" type="button" data-slides-imagens>⬇ Imagens PNG</button>
+   </div>
+  </div>
+  <div class="slides-deck" data-slides-deck tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Slides de custos operacionais e lucro">
+   <div class="slides-janela" data-slides-janela><div class="slides-trilha" data-slides-trilha>
+   ${slidesOperacionaisAtuais.map((slide,i)=>`<article class="slide-operacional slide-${slide.tipo}" data-slide-operacional style="--acento:${slide.acento}" aria-label="Slide ${i+1} de ${slidesOperacionaisAtuais.length}: ${escapar(slide.titulo)}">
+    <div class="slide-conteudo">
+     <p class="slide-kicker">${escapar(slide.kicker)}</p>
+     <h3>${escapar(slide.titulo)}</h3>
+     <p class="slide-subtitulo">${escapar(slide.subtitulo)}</p>
+     <div class="slide-grande">${escapar(slide.grande)}<small>${escapar(slide.grandeNota)}</small></div>
+     <div class="slide-metricas">${slide.metricas.map(metrica).join('')}</div>
+     ${slide.extraHTML||''}
+     <ul class="slide-pontos">${slide.pontos.map(p=>`<li>${escapar(p)}</li>`).join('')}</ul>
+    </div>
+    <span class="slide-numero">${i+1}/${slidesOperacionaisAtuais.length}</span>
+   </article>`).join('')}
+   </div></div>
+   <div class="slides-controles nao-imprimir">
+    <button type="button" data-slides-anterior aria-label="Slide anterior">← Anterior</button>
+    <div class="slides-meio"><div class="slides-progresso-fundo"><i data-slides-progresso></i></div><span data-slides-contador aria-live="polite"></span>
+    <div class="slides-pontos">${slidesOperacionaisAtuais.map((slide,i)=>`<button type="button" data-slide-ponto="${i}" aria-label="Ir para o slide ${i+1}: ${escapar(slide.titulo)}"></button>`).join('')}</div></div>
+    <button type="button" data-slides-proximo aria-label="Próximo slide">Próximo →</button>
+   </div>
+   <p class="slides-status nao-imprimir" data-slides-status aria-live="polite"></p>
+  </div>
+ </div>`;
+ const status=secao.querySelector('[data-slides-status]');
+ const deck=secao.querySelector('[data-slides-deck]');
+ secao.querySelector('[data-slides-anterior]').onclick=()=>atualizarSlideOperacional(slideOperacionalAtual-1);
+ secao.querySelector('[data-slides-proximo]').onclick=()=>atualizarSlideOperacional(slideOperacionalAtual+1);
+ secao.querySelectorAll('[data-slide-ponto]').forEach(ponto=>{ponto.onclick=()=>atualizarSlideOperacional(+ponto.dataset.slidePonto);});
+ deck.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){e.preventDefault();atualizarSlideOperacional(slideOperacionalAtual-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();atualizarSlideOperacional(slideOperacionalAtual+1);}
+  if(e.key==='Home'){e.preventDefault();atualizarSlideOperacional(0);}
+  if(e.key==='End'){e.preventDefault();atualizarSlideOperacional(slidesOperacionaisAtuais.length-1);}
+ });
+ const janela=secao.querySelector('[data-slides-janela]');
+ const trilha=secao.querySelector('[data-slides-trilha]');
+ let arrasto=null;
+ janela.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  arrasto={id:e.pointerId,x:e.clientX,y:e.clientY,tempo:Date.now(),dx:0};
+  janela.setPointerCapture(e.pointerId);
+  trilha.style.transition='none';
+ });
+ janela.addEventListener('pointermove',e=>{
+  if(!arrasto||e.pointerId!==arrasto.id)return;
+  arrasto.dx=e.clientX-arrasto.x;
+  const dy=e.clientY-arrasto.y;
+  if(Math.abs(arrasto.dx)>Math.abs(dy))e.preventDefault();
+  trilha.style.transform='translateX(calc(-'+(slideOperacionalAtual*100)+'% + '+arrasto.dx+'px))';
+ });
+ const terminarArrasto=e=>{
+  if(!arrasto||e.pointerId!==arrasto.id)return;
+  const dx=arrasto.dx, tempo=Math.max(1,Date.now()-arrasto.tempo);
+  arrasto=null;
+  if(dx<-55||(dx<-25&&tempo<260))atualizarSlideOperacional(slideOperacionalAtual+1);
+  else if(dx>55||(dx>25&&tempo<260))atualizarSlideOperacional(slideOperacionalAtual-1);
+  else atualizarSlideOperacional(slideOperacionalAtual);
+ };
+ janela.addEventListener('pointerup',terminarArrasto);
+ janela.addEventListener('pointercancel',terminarArrasto);
+ secao.querySelectorAll('.pizza-custos').forEach(pizza=>{
+  const circulos=[...pizza.querySelectorAll('.pizza-svg circle[stroke]')];
+  const legendas=[...pizza.querySelectorAll('.pizza-legenda li')];
+  const destacar=indice=>{
+   const jaDestacado=pizza.dataset.fatiaDestacada===String(indice);
+   pizza.dataset.fatiaDestacada=jaDestacado?'':String(indice);
+   circulos.forEach((circulo,i)=>{
+    circulo.classList.toggle('fatia-destacada',!jaDestacado&&i===indice);
+    circulo.classList.toggle('fatia-apagada',!jaDestacado&&i!==indice);
+   });
+   legendas.forEach((legenda,i)=>{
+    legenda.classList.toggle('fatia-destacada',!jaDestacado&&i===indice);
+    legenda.classList.toggle('fatia-apagada',!jaDestacado&&i!==indice);
+   });
+  };
+  circulos.forEach((circulo,i)=>{circulo.style.cursor='pointer';circulo.addEventListener('click',()=>destacar(i));});
+  legendas.forEach((legenda,i)=>{legenda.style.cursor='pointer';legenda.title='Tocar para destacar esta fatia';legenda.addEventListener('click',()=>destacar(i));});
+ });
+ secao.querySelector('[data-slides-tela-cheia]').onclick=async()=>{
+  try{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else if(deck.requestFullscreen)await deck.requestFullscreen();
+   else status.textContent='Tela cheia não está disponível neste navegador. Os slides continuam navegáveis aqui.';
+  }catch(e){status.textContent='Não consegui abrir tela cheia neste aparelho. Os slides continuam navegáveis aqui.';}
+ };
+ secao.querySelector('[data-slides-pdf]').onclick=()=>baixarPdfSlidesOperacionais();
+ secao.querySelector('[data-slides-imagens]').onclick=()=>baixarImagensSlidesOperacionais(status);
+ atualizarSlideOperacional(slideOperacionalAtual);
+ return slidesOperacionaisAtuais;
+}
+function baixarPdfSlidesOperacionais(){
+ document.body.classList.add('print-slides');
+ const limpar=()=>{
+  document.body.classList.remove('print-slides');
+  window.removeEventListener('afterprint',limpar);
+ };
+ window.addEventListener('afterprint',limpar);
+ setTimeout(()=>window.print(),60);
+ setTimeout(limpar,120000);
+}
+function baixarBlobSlides(blob,nome){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download=nome;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function quebrarTextoSlide(ctx,texto,larguraMaxima){
+ const palavras=String(texto||'').split(/\s+/).filter(Boolean);
+ const linhas=[];
+ let linha='';
+ palavras.forEach(palavra=>{
+  const teste=linha?linha+' '+palavra:palavra;
+  if(ctx.measureText(teste).width>larguraMaxima&&linha){linhas.push(linha);linha=palavra;}
+  else linha=teste;
+ });
+ if(linha)linhas.push(linha);
+ return linhas;
+}
+function desenharTextoSlide(ctx,texto,x,y,larguraMaxima,alturaLinha,maxLinhas){
+ const linhas=quebrarTextoSlide(ctx,texto,larguraMaxima).slice(0,maxLinhas||99);
+ linhas.forEach((linha,i)=>ctx.fillText(linha,x,y+i*alturaLinha));
+ return y+linhas.length*alturaLinha;
+}
+function retanguloArredondadoSlide(ctx,x,y,largura,altura,raio){
+ ctx.beginPath();
+ ctx.moveTo(x+raio,y);
+ ctx.arcTo(x+largura,y,x+largura,y+altura,raio);
+ ctx.arcTo(x+largura,y+altura,x,y+altura,raio);
+ ctx.arcTo(x,y+altura,x,y,raio);
+ ctx.arcTo(x,y,x+largura,y,raio);
+ ctx.closePath();
+}
+function desenharSlideOperacional(slide,indice,total){
+ const canvas=document.createElement('canvas');
+ canvas.width=1600;canvas.height=900;
+ const ctx=canvas.getContext('2d');
+ const fundo=ctx.createLinearGradient(0,0,1600,900);
+ fundo.addColorStop(0,'#111827');fundo.addColorStop(.58,'#17202e');fundo.addColorStop(1,'#0f172a');
+ ctx.fillStyle=fundo;ctx.fillRect(0,0,1600,900);
+ ctx.globalAlpha=.22;ctx.fillStyle=slide.acento;
+ ctx.beginPath();ctx.arc(1450,70,330,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(90,900,260,0,Math.PI*2);ctx.fill();
+ ctx.globalAlpha=1;
+ ctx.fillStyle=slide.acento;ctx.fillRect(0,0,1600,16);
+ ctx.textBaseline='alphabetic';
+ ctx.fillStyle=slide.acento;ctx.font='800 25px system-ui, sans-serif';
+ ctx.fillText(slide.kicker,84,76);
+ ctx.fillStyle='#ffffff';ctx.font='900 66px system-ui, sans-serif';
+ let y=desenharTextoSlide(ctx,slide.titulo,84,148,1280,72,2);
+ ctx.fillStyle='#cbd5e1';ctx.font='400 29px system-ui, sans-serif';
+ y=desenharTextoSlide(ctx,slide.subtitulo,84,y+8,1320,38,2);
+ ctx.fillStyle='#ffffff';ctx.font='900 68px system-ui, sans-serif';
+ ctx.fillText(slide.grande,84,y+72);
+ ctx.fillStyle='#e2e8f0';ctx.font='700 25px system-ui, sans-serif';
+ y=desenharTextoSlide(ctx,slide.grandeNota,84,y+112,1320,32,1);
+ const metricas=slide.metricas.slice(0,6);
+ const colunas=metricas.length<=3?Math.max(1,metricas.length):3;
+ const linhasMetricas=Math.ceil(metricas.length/colunas);
+ const larguraCard=(1432-(colunas-1)*22)/colunas;
+ const alturaCard=linhasMetricas>1?118:138;
+ const inicioMetricas=Math.min(y+28,470);
+ metricas.forEach((m,i)=>{
+  const coluna=i%colunas,linha=Math.floor(i/colunas);
+  const x=84+coluna*(larguraCard+22),yy=inicioMetricas+linha*(alturaCard+18);
+  ctx.fillStyle='rgba(255,255,255,.09)';
+  retanguloArredondadoSlide(ctx,x,yy,larguraCard,alturaCard,24);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#cbd5e1';ctx.font='800 20px system-ui, sans-serif';
+  desenharTextoSlide(ctx,m.rotulo,x+24,yy+34,larguraCard-48,24,1);
+  ctx.fillStyle=m.classe==='neg'?'#fca5a5':(m.classe==='pos'?'#86efac':'#ffffff');
+  ctx.font='900 '+(larguraCard<430?'34px':'40px')+' system-ui, sans-serif';
+  desenharTextoSlide(ctx,m.valor,x+24,yy+78,larguraCard-48,42,1);
+  ctx.fillStyle='#cbd5e1';ctx.font='400 20px system-ui, sans-serif';
+  desenharTextoSlide(ctx,m.nota,x+24,yy+alturaCard-18,larguraCard-48,24,1);
+ });
+ let yPontos=inicioMetricas+linhasMetricas*(alturaCard+18)+34;
+ ctx.fillStyle='#e2e8f0';ctx.font='400 24px system-ui, sans-serif';
+ slide.pontos.slice(0,3).forEach(ponto=>{
+  if(yPontos>812)return;
+  ctx.fillStyle=slide.acento;ctx.beginPath();ctx.arc(96,yPontos-8,7,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#e2e8f0';
+  yPontos=desenharTextoSlide(ctx,ponto,120,yPontos,1320,31,2)+8;
+ });
+ ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='700 21px system-ui, sans-serif';
+ ctx.fillText('Custos do Delivery · iFood x 99Food',84,862);
+ const numero=(indice+1)+'/'+total;
+ ctx.fillText(numero,1516-ctx.measureText(numero).width,862);
+ return canvas;
+}
+const TABELA_CRC32_SLIDES=(()=>{const tabela=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;tabela[n]=c>>>0;}return tabela;})();
+function crc32Bytes(bytes){
+ let crc=0xffffffff;
+ for(let i=0;i<bytes.length;i++)crc=TABELA_CRC32_SLIDES[(crc^bytes[i])&0xff]^(crc>>>8);
+ return (crc^0xffffffff)>>>0;
+}
+function criarZipStore(arquivos){
+ const codificador=new TextEncoder();
+ const partes=[],central=[];
+ let deslocamento=0;
+ arquivos.forEach(arquivo=>{
+  const nome=codificador.encode(arquivo.nome);
+  const dados=arquivo.bytes;
+  const crc=crc32Bytes(dados);
+  const cabecalho=new DataView(new ArrayBuffer(30));
+  cabecalho.setUint32(0,0x04034b50,true);cabecalho.setUint16(4,20,true);cabecalho.setUint16(6,0x0800,true);
+  cabecalho.setUint16(8,0,true);cabecalho.setUint16(10,0,true);cabecalho.setUint16(12,0x21,true);
+  cabecalho.setUint32(14,crc,true);cabecalho.setUint32(18,dados.length,true);cabecalho.setUint32(22,dados.length,true);
+  cabecalho.setUint16(26,nome.length,true);cabecalho.setUint16(28,0,true);
+  partes.push(new Uint8Array(cabecalho.buffer),nome,dados);
+  const diretorio=new DataView(new ArrayBuffer(46));
+  diretorio.setUint32(0,0x02014b50,true);diretorio.setUint16(4,20,true);diretorio.setUint16(6,20,true);
+  diretorio.setUint16(8,0x0800,true);diretorio.setUint16(10,0,true);diretorio.setUint16(12,0,true);diretorio.setUint16(14,0x21,true);
+  diretorio.setUint32(16,crc,true);diretorio.setUint32(20,dados.length,true);diretorio.setUint32(24,dados.length,true);
+  diretorio.setUint16(28,nome.length,true);diretorio.setUint32(42,deslocamento,true);
+  central.push(new Uint8Array(diretorio.buffer),nome);
+  deslocamento+=30+nome.length+dados.length;
+ });
+ const tamanhoCentral=central.reduce((t,parte)=>t+parte.length,0);
+ const fim=new DataView(new ArrayBuffer(22));
+ fim.setUint32(0,0x06054b50,true);fim.setUint16(8,arquivos.length,true);fim.setUint16(10,arquivos.length,true);
+ fim.setUint32(12,tamanhoCentral,true);fim.setUint32(16,deslocamento,true);
+ return new Blob([...partes,...central,new Uint8Array(fim.buffer)],{type:'application/zip'});
+}
+async function baixarImagensSlidesOperacionais(status){
+ if(!slidesOperacionaisAtuais.length)return;
+ try{
+  if(status)status.textContent='Gerando imagens PNG dos '+slidesOperacionaisAtuais.length+' slides...';
+  const arquivos=[];
+  for(let i=0;i<slidesOperacionaisAtuais.length;i++){
+   const slide=slidesOperacionaisAtuais[i];
+   const canvas=desenharSlideOperacional(slide,i,slidesOperacionaisAtuais.length);
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+   if(!blob)throw new Error('PNG não gerado');
+   const slug=slide.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'slide';
+   arquivos.push({nome:String(i+1).padStart(2,'0')+'-'+slug+'.png',bytes:new Uint8Array(await blob.arrayBuffer())});
+  }
+  baixarBlobSlides(criarZipStore(arquivos),'slides-custos-operacionais-png.zip');
+  if(status)status.textContent='ZIP com '+arquivos.length+' imagens PNG gerado.';
+ }catch(e){
+  if(status)status.textContent='Não consegui gerar as imagens neste navegador. Usa o PDF dos slides.';
+ }
+}
+
 function renderExtras(a,b){
  renderCardapio();
  const motoboy=renderMotoboy(a,b);
@@ -858,7 +1321,8 @@ function renderExtras(a,b){
  const direta=renderDireta(a,b);
  renderTransicao(a,b,direta);
  const abertura=renderAbertura(a,b,direta);
- renderExemplosJuntos();
+ const dadosExemplosJuntos=renderExemplosJuntos()||exemplosJuntosDados();
+ renderSlidesOperacionais(dadosExemplosJuntos,{a,b,direta,abertura,comecarZero});
  ultimoResumo=resumoAtual(a,b,direta,abertura);
  renderAlertas(a,b,direta);
  renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero);
@@ -990,4 +1454,4 @@ document.addEventListener('input',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('change',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('click',()=>setTimeout(salvarEstadoCustos,50));
 if(restaurarEstadoCustos()){calcular();}else{aplicarExemplo('xis');}
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,dadosPizzaCustos,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
