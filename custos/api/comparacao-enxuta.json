@@ -4,7 +4,7 @@
   "base": {
     "pedidos_mes": 600,
     "cenario": "casa, sem funcionário, sem aluguel de ponto",
-    "contas_mes_brl": 1716.67,
+    "contas_mes_brl": 1800.0,
     "prolabore_dono_brl": 1000,
     "perdas_pct_produto": 3,
     "sobra_alvo_brl": 3000,
@@ -19,10 +19,12 @@
       "reserva_equipamento": 50,
       "alvara_licencas": 50,
       "advogado_processo": 66.67,
-      "decimo_ferias": 0
+      "decimo_ferias": 83.33,
+      "decimo_dono_provisao": 83.33
     },
     "canais": "iFood Entrega 23%+pagamento 3,2%+mensalidade R$150; 99Food Entrega 8,9%+pagamento 3,2%+logística simulada R$6+mensalidade anunciada R$0; direta pagamento 1,5%+entrega R$8+marketing/catálogo R$349/mês",
-    "imposto": "Simples Anexo I estimado pelo faturamento anual de cada produto a 600 pedidos/mês; confirmar CNAE/anexo com contador"
+    "imposto": "Simples Anexo I estimado pelo faturamento anual de cada produto a 600 pedidos/mês; confirmar CNAE/anexo com contador",
+    "regra_13_dono": "pró-labore R$ 1.000 x 1 mês/ano / 12 = R$ 83,33/mês; editável; entra uma vez só; funcionário CLT soma separado"
   },
   "produtos": [
     {
@@ -42,26 +44,29 @@
       "canais": {
         "ifood_entrega": {
           "contribuicao_antes_contas_mes_brl": 8.23,
-          "lucro_final_pedido_brl": 5.12,
-          "lucro_final_mes_600_brl": 3069.96,
-          "pedidos_mes_para_empatar": 227,
-          "pedidos_mes_para_sobrar_3000": 592
+          "lucro_final_pedido_brl": 4.98,
+          "lucro_final_mes_600_brl": 2986.63,
+          "pedidos_mes_para_empatar": 238,
+          "pedidos_mes_para_sobrar_3000": 602
         },
         "food99_entrega": {
           "contribuicao_antes_contas_mes_brl": 5.88,
-          "lucro_final_pedido_brl": 3.02,
-          "lucro_final_mes_600_brl": 1811.1,
-          "pedidos_mes_para_empatar": 292,
-          "pedidos_mes_para_sobrar_3000": 803
+          "lucro_final_pedido_brl": 2.88,
+          "lucro_final_mes_600_brl": 1727.77,
+          "pedidos_mes_para_empatar": 307,
+          "pedidos_mes_para_sobrar_3000": 817
         },
         "venda_direta": {
           "contribuicao_antes_contas_mes_brl": 6.63,
-          "lucro_final_pedido_brl": 3.18,
-          "lucro_final_mes_600_brl": 1909.34,
-          "pedidos_mes_para_empatar": 312,
-          "pedidos_mes_para_sobrar_3000": 765
+          "lucro_final_pedido_brl": 3.04,
+          "lucro_final_mes_600_brl": 1826.01,
+          "pedidos_mes_para_empatar": 325,
+          "pedidos_mes_para_sobrar_3000": 778
         }
-      }
+      },
+      "imposto_pedido_brl": 1.07,
+      "imposto_mes_brl": 639.42,
+      "imposto_regime": "Simples Anexo I faixa 2; MEI não cabe (teto R$ 81 mil/ano; DAS 2026 comércio/indústria R$ 82,05/mês); imposto já descontado uma vez só do lucro"
     },
     {
       "id": "xis_gaucho",
@@ -80,26 +85,29 @@
       "canais": {
         "ifood_entrega": {
           "contribuicao_antes_contas_mes_brl": 10.3,
-          "lucro_final_pedido_brl": 7.19,
-          "lucro_final_mes_600_brl": 4312.98,
-          "pedidos_mes_para_empatar": 182,
-          "pedidos_mes_para_sobrar_3000": 473
+          "lucro_final_pedido_brl": 7.05,
+          "lucro_final_mes_600_brl": 4229.65,
+          "pedidos_mes_para_empatar": 190,
+          "pedidos_mes_para_sobrar_3000": 481
         },
         "food99_entrega": {
           "contribuicao_antes_contas_mes_brl": 8.37,
-          "lucro_final_pedido_brl": 5.51,
-          "lucro_final_mes_600_brl": 3307.92,
-          "pedidos_mes_para_empatar": 205,
-          "pedidos_mes_para_sobrar_3000": 564
+          "lucro_final_pedido_brl": 5.37,
+          "lucro_final_mes_600_brl": 3224.59,
+          "pedidos_mes_para_empatar": 215,
+          "pedidos_mes_para_sobrar_3000": 574
         },
         "venda_direta": {
           "contribuicao_antes_contas_mes_brl": 9.44,
-          "lucro_final_pedido_brl": 5.99,
-          "lucro_final_mes_600_brl": 3596.96,
-          "pedidos_mes_para_empatar": 219,
-          "pedidos_mes_para_sobrar_3000": 537
+          "lucro_final_pedido_brl": 5.86,
+          "lucro_final_mes_600_brl": 3513.63,
+          "pedidos_mes_para_empatar": 228,
+          "pedidos_mes_para_sobrar_3000": 546
         }
-      }
+      },
+      "imposto_pedido_brl": 1.28,
+      "imposto_mes_brl": 770.82,
+      "imposto_regime": "Simples Anexo I faixa 2; MEI não cabe (teto R$ 81 mil/ano; DAS 2026 comércio/indústria R$ 82,05/mês); imposto já descontado uma vez só do lucro"
     },
     {
       "id": "cachorro_quente",
@@ -118,29 +126,32 @@
       "canais": {
         "ifood_entrega": {
           "contribuicao_antes_contas_mes_brl": 10.55,
-          "lucro_final_pedido_brl": 7.44,
-          "lucro_final_mes_600_brl": 4463.55,
-          "pedidos_mes_para_empatar": 177,
-          "pedidos_mes_para_sobrar_3000": 462
+          "lucro_final_pedido_brl": 7.3,
+          "lucro_final_mes_600_brl": 4380.21,
+          "pedidos_mes_para_empatar": 185,
+          "pedidos_mes_para_sobrar_3000": 470
         },
         "food99_entrega": {
           "contribuicao_antes_contas_mes_brl": 8.5,
-          "lucro_final_pedido_brl": 5.64,
-          "lucro_final_mes_600_brl": 3382.35,
-          "pedidos_mes_para_empatar": 203,
-          "pedidos_mes_para_sobrar_3000": 556
+          "lucro_final_pedido_brl": 5.5,
+          "lucro_final_mes_600_brl": 3299.01,
+          "pedidos_mes_para_empatar": 212,
+          "pedidos_mes_para_sobrar_3000": 565
         },
         "venda_direta": {
           "contribuicao_antes_contas_mes_brl": 9.47,
-          "lucro_final_pedido_brl": 6.02,
-          "lucro_final_mes_600_brl": 3614.15,
-          "pedidos_mes_para_empatar": 219,
-          "pedidos_mes_para_sobrar_3000": 536
+          "lucro_final_pedido_brl": 5.88,
+          "lucro_final_mes_600_brl": 3530.81,
+          "pedidos_mes_para_empatar": 228,
+          "pedidos_mes_para_sobrar_3000": 544
         }
-      }
+      },
+      "imposto_pedido_brl": 1.22,
+      "imposto_mes_brl": 731.4,
+      "imposto_regime": "Simples Anexo I faixa 2; MEI não cabe (teto R$ 81 mil/ano; DAS 2026 comércio/indústria R$ 82,05/mês); imposto já descontado uma vez só do lucro"
     }
   ],
-  "leitura": "Na mesma base enxuta a 600 pedidos/mês, cachorro-quente e xis sobram mais que o copo de açaí 500 ml a preço cheio; iFood é o melhor canal dos três nesta simulação. Lucro já é depois de pagar R$ 1.000 do dono. Volume maior pode exigir funcionário/equipamento e mudar a conta.",
+  "leitura": "Na mesma base enxuta a 600 pedidos/mês, cachorro-quente e xis sobram mais que o copo de açaí 500 ml a preço cheio; iFood é o melhor canal dos três nesta simulação. Lucro já é depois de pagar R$ 1.000 do dono + provisão 13º dele e imposto Simples Anexo I. Volume maior pode exigir funcionário/equipamento e mudar a conta.",
   "limites": [
     "Preço de cardápio/print pode ter mudado; conferir atual.",
     "Receita do açaí e complementos são estimativa editável.",
