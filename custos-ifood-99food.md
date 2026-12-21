@@ -28,3 +28,16 @@ Abrir: https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food.html
 - Exemplos usam preço/ticket e faixas de custo públicos com fonte/data; pedidos por mês, custo logístico da 99 e parte dos fixos são simulação editável, marcados na tela.
 - Recomendação de plano/regime é leitura da simulação, não promessa. Antes de trocar de regime, confirma CNAE, anexo, teto do MEI, sublimite do Simples, ICMS da UF e créditos com contador.
 - CBS/IBS de 2027 ficam em nota separada, sem misturar com a regra atual e sem alíquota tratada como fechada.
+
+## Relatório e rateio
+
+- O botão **Baixar PDF / imprimir** gera uma folha própria de relatório, pensada para 1 página A4: recomendação, canais antes/depois dos custos fixos, impostos, equilíbrio, abertura/payback, cardápio e fontes/limites. Ele não imprime a página inteira do site.
+- No cardápio, custo fixo, entrega, mensalidade, promoção e marketing são rateados pela participação de cada item na receita simulada. Assim, um refrigerante não carrega sozinho o aluguel e a entrega de um pedido inteiro. A tela mostra a contribuição **antes dos fixos** e o lucro **depois do rateio**.
+- Na venda direta, a tela separa a contribuição antes dos fixos do resultado se ela tiver de carregar sozinha todos os custos fixos da loja. Canal extra e canal único são leituras diferentes.
+
+## Motoboy, promoção e começar do zero
+
+- **Motoboy**: entrega própria por distância, chuva e pico, com tempo, hora, combustível, manutenção, custo mensal rateado e taxa do cliente; compara com o custo incremental da plataforma.
+- **Cardápio que se paga**: selo lucro/empata/prejuízo por item em cada app, depois do rateio proporcional dos fixos, com contribuição antes dos fixos ao lado.
+- **Teste de promoção**: cupom de R$ 5/R$ 10, entrega grátis e desconto percentual; mostra quantos pedidos a mais precisa para empatar a contribuição.
+- **Começar do zero**: açaí, cachorro-quente e xis em São Leopoldo nos cenários sem comprar equipamento, enxuto/usado e comprar tudo novo/padrão completo, com lista de itens, faixa/total, custo mensal de cozinha compartilhada quando não compra equipamento, limite sanitário/produção, payback e pedidos/mês para recuperar.
