@@ -68,3 +68,10 @@ Onde não há valor oficial fechado, o site escreve “confirmar no contrato/app
 ### Entrega própria e simulações
 - Entrega própria R$ 8,00/pedido = ponto médio da faixa de motoboy autônomo R$ 4–R$ 12, referência de mercado 2026 da Kardapo — https://kardapo.com.br/blog/motoboy-proprio-ou-terceirizado-delivery-conta-completa (12/12/2026; varia por cidade, distância e horário).
 - Simulação editável nos três exemplos: pedidos por mês (600), custo logístico da 99Food (R$ 6,00; valor não publicado), internet, contador, software, gás, manutenção e marketing. Faturamento de 12 meses do exemplo = receita mensal simulada × 12.
+
+## Começar do zero — fontes conferidas em 20/12/2026
+
+- Açaí: https://blog-parceiros.ifood.com.br/acaiteria e https://www.algomaisacai.com.br/blog/quanto-custa-abrir-acaiteria-2026
+- Lanchonete/cachorro-quente/xis: https://facilytafoodcontabilidade.com.br/guia-definitivo-para-abrir-uma-lanchonete-e-lucrar-no-setor-que-mais-cresce-no-brasil/ ; https://www.neocaixa.com.br/blog/como-abrir-uma-lanchonete/ ; https://foodsistemas.com.br/blog/como-montar-uma-lanchonete-equipamentos-cardapio-e-operacao/ ; https://blog-parceiros.ifood.com.br/como-abrir-uma-lanchonete/
+- Alvará São Leopoldo: https://www.saoleopoldo.rs.gov.br/conteudo/4939/504?titulo=INFORMA%C3%87%C3%95ES+-+ALVAR%C3%81
+- Limite: faixas de mercado/estimativa editável, não orçamento fechado. Sem comprar equipamento separa compra R$ 0 de custo mensal de cozinha compartilhada/terceirização e risco sanitário/produção.
