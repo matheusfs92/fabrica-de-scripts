@@ -373,3 +373,47 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
  .deck-planos,.lucro-final-grid,.exemplo-canais{grid-template-columns:1fr}
  .chip{font-size:14px}
 }
+
+/* ===== Contraste e leitura (21/12/2026) =====
+   Slide: lucro positivo era verde sobre fundo verde (ilegível).
+   Agora fundo mais escuro, destaque claro e texto maior em todas as páginas. */
+:root{--mut:#526078;--red:#b42318;--green:#066e4a}
+header{background:linear-gradient(115deg,#04201d,#075e54 58%,#8a5200)}
+.kicker{font-size:12.5px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.mini{font-size:14.5px;line-height:1.55}
+.card .kicker{font-size:12.5px;color:#075e54;text-shadow:none}
+.chip small{font-size:13px}
+.exemplo-rec{font-size:14px;color:#075e54}
+.exemplo-canal small{font-size:12.5px}
+.exemplo-mes{font-size:14px}
+.legenda .nome{font-size:15px}
+.legenda .val b{font-size:15px}
+.legenda .val small{font-size:13px}
+.pizza-nota{font-size:14px}
+label small{font-size:13.5px}
+.rec-hint{font-size:14px;line-height:1.45}
+.rec-hint.rec-ok{color:#066e4a}
+.rec-btn{color:#075e54;border-color:#075e54;min-height:36px;padding:6px 12px}
+.mix-titulo{font-size:16px}
+footer{font-size:15px}
+.slide-card{background:linear-gradient(150deg,#04201d,#075e54);color:#fff;border:2px solid #0b7a6e}
+.slide-card h2{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.slide-card .kicker{color:#ffd166;font-size:13px}
+.slide-destaque{color:#ffd166;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.slide-card .slide-destaque.pos{color:#8affc1}
+.slide-card .slide-destaque.neg{color:#ffc4bc}
+.slide-linha{color:#fff;font-size:clamp(20px,4.8vw,27px);font-weight:700;line-height:1.42;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+html.dark a,html.dark .card .kicker,html.dark .exemplo-rec,html.dark .rec-hint.rec-ok,
+html.dark .comparacao-grid span,html.dark .ctl-topo output,html.dark .slider-topo output{color:#5eead4}
+html.dark .juridico-card h2{color:#fbbf24}
+html.dark .rec-btn{color:#5eead4;border-color:#5eead4}
+html.dark .pos{color:#4ade80}
+html.dark .neg{color:#ff8a80}
+html.dark .slide-card .slide-destaque.pos{color:#8affc1}
+html.dark .slide-card .slide-destaque.neg{color:#ffc4bc}
+@media print{
+ .slide-card{background:linear-gradient(150deg,#04201d,#075e54)!important;color:#fff!important}
+ .slide-card .slide-destaque.pos{color:#8affc1!important}
+ .slide-card .slide-destaque.neg{color:#ffc4bc!important}
+ .slide-linha{color:#fff!important}
+}

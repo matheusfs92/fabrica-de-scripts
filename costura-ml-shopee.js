@@ -1042,14 +1042,14 @@ function renderSlides(cs,m,sel){
 }
 function canvasSlide(s,indice,sel){
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
- x.fillStyle='#062e2b';x.fillRect(0,0,1080,1350);x.fillStyle='#ffd166';x.fillRect(0,0,1080,18);
+ x.fillStyle='#04201d';x.fillRect(0,0,1080,1350);x.fillStyle='#ffd166';x.fillRect(0,0,1080,18);
  x.fillStyle='#ffffff';x.font='800 34px system-ui,sans-serif';x.fillText('COSTURA QUE VENDE · SLIDE '+(indice+1),64,110);
  x.font='950 72px system-ui,sans-serif';
  const titulo=s.titulo.split(' ');let linha='',y=230;
  titulo.forEach(p=>{if((linha+' '+p).length>18){x.fillText(linha.trim(),64,y);y+=88;linha=p}else linha+=' '+p});
  if(linha.trim()){x.fillText(linha.trim(),64,y);y+=60}
- x.fillStyle='#ffd166';x.font='950 96px system-ui,sans-serif';x.fillText(s.destaque,64,y+110);y+=230;
- x.fillStyle='#ffffff';x.font='600 42px system-ui,sans-serif';
+ x.fillStyle=sel&&sel.lucro<0?'#ffc4bc':'#8affc1';x.font='950 96px system-ui,sans-serif';x.fillText(s.destaque,64,y+110);y+=230;
+ x.fillStyle='#ffffff';x.font='700 44px system-ui,sans-serif';
  s.linhas.forEach(l=>{const palavras=l.split(' ');let t='';palavras.forEach(p=>{if((t+' '+p).length>34){x.fillText(t.trim(),64,y);y+=58;t=p}else t+=' '+p});if(t.trim()){x.fillText(t.trim(),64,y);y+=78}});
  return cv;
 }
