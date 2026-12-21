@@ -10,3 +10,8 @@ Páginas: resumo, calculadora, produtos, ferramentas, impostos, operação, come
 Ferramentas: ilustração do produto sem pessoa/marca, cards clicáveis, tamanho/cor/estoque com risco de encalhe/troca, cronômetro de costura e peças no tempo livre, faixa de preço do concorrente com fonte, kit/combo, anúncio pronto para copiar, plano de produção com tecido a comprar, alerta de troca com limite onde o lucro zera e PDF com marca/contato/cor editáveis.
 
 Conecta com a loja demonstrativa Maré & Movimento, sem foto de pessoa/marca de terceiro.
+
+Negócio: https://matheusfs92.github.io/fabrica-de-scripts/costura-negocio.html?v=20261220negocio1
+API pública: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/index.json
+
+Segunda lista: coleção verão/inverno com sazonalidade mensal, tecido parado/estoque com custo de capital, encomenda sob medida com entrada, atacado para lojas com lote/prazo/giro, foto que vende em checklist, respostas de WhatsApp para copiar, custo da tua hora x hora extra, meta de renda, comparação de fornecedores de tecido pelo custo efetivo com frete e API pública de custos em JSON.
