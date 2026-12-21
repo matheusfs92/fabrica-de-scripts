@@ -1,6 +1,6 @@
 {
   "atualizado_em": "2026-12-21",
-  "lucro": "ticket - produto - embalagem - comissão - pagamento - saque - entrega/logística - imposto - promoção - outros - mensalidade rateada - custos fixos rateados - reserva advogado/processo rateada",
+  "lucro": "ticket - produto - embalagem - comissão - pagamento - saque - entrega/logística - imposto - promoção - outros - mensalidade rateada - custos fixos rateados - reserva advogado/processo rateada - custos escondidos (pró-labore, perdas, equipamento, alvará, uniforme/exame/treinamento)",
   "preco_recomendado": "menor preço que paga todos os custos e deixa margem saudável padrão de 15% depois de tudo; não usa meta editável",
   "preco_ideal_meta": "menor preço para atingir a maior exigência entre lucro desejado % do preço e lucro desejado R$/pedido; mudar a meta muda o preço necessário, não o lucro do preço atual",
   "promocao_sem_prejuizo": {
@@ -16,7 +16,8 @@
     "Confirmar contrato/app",
     "Confirmar imposto/CNAE com contador",
     "Custo logístico da 99Food é editável por não ter valor fechado público",
-    "Reserva jurídica não substitui folha/encargos nem garante acordo, condenação ou absolvição"
+    "Reserva jurídica não substitui folha/encargos nem garante acordo, condenação ou absolvição",
+    "Custos escondidos são padrões editáveis; trocar pelos valores reais da loja"
   ],
   "reserva_juridica": {
     "formula_mes": "advogado mensal + consultas no ano/12 + (acordo + honorários + multa + salário × meses de FGTS/verbas × pessoas) × fator do cenário × chance de 1 processo no ano/12",
@@ -40,5 +41,17 @@
       "total_mes_brl": 328.33
     },
     "limite": "Simulação editável para não esquecer o custo. Não é previsão, parecer ou promessa de resultado jurídico; caso real pede advogado."
+  },
+  "custos_escondidos": {
+    "formula": "pró-labore/mês + perdas%×custo do produto por pedido + valor troca equipamento/meses + alvará ano/12 + uniforme-exame-treinamento pessoa ano×pessoas/12",
+    "padrao": {
+      "prolabore_mes_brl": 1000,
+      "perdas_pct": 3,
+      "equipamento": "R$ 9.000 em 60 meses = R$ 150/mês",
+      "alvara": "R$ 900/ano = R$ 75/mês",
+      "uniforme_exame_treinamento": "R$ 480/pessoa/ano × 1 = R$ 40/mês",
+      "mensal_fixo_brl": 1265
+    },
+    "limite": "Editável. Lucro é depois de pagar o dono. Manutenção do mês fica nos fixos; reserva é para trocar equipamento. Não duplicar com equipe/fixos."
   }
 }
