@@ -1,0 +1,61 @@
+{
+  "atualizado_em": "2026-12-20",
+  "moeda": "BRL",
+  "aviso": "Estimativa editável. Confirmar taxa no app/contrato, categoria, peso e reputação.",
+  "exemplos": [
+    {
+      "id": "biquini",
+      "nome": "Biquíni conjunto",
+      "preco": 89.9,
+      "pecas_mes": 120,
+      "lucro_peca": {
+        "mercado_livre": 14.32,
+        "shopee": 6.48,
+        "venda_direta": 17.62
+      },
+      "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026."
+    },
+    {
+      "id": "maio",
+      "nome": "Maiô",
+      "preco": 119.9,
+      "pecas_mes": 80,
+      "lucro_peca": {
+        "mercado_livre": 16.16,
+        "shopee": 4.2,
+        "venda_direta": 23.33
+      },
+      "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas."
+    },
+    {
+      "id": "short",
+      "nome": "Short de academia",
+      "preco": 69.9,
+      "pecas_mes": 150,
+      "lucro_peca": {
+        "mercado_livre": 7.42,
+        "shopee": 7.1,
+        "venda_direta": 8.13
+      },
+      "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável."
+    }
+  ],
+  "comecar_do_zero": [
+    {
+      "cenario": "Em casa, sem comprar máquina",
+      "inicial": 950
+    },
+    {
+      "cenario": "Em casa bem enxuto",
+      "inicial": 2400
+    },
+    {
+      "cenario": "Enxuto com máquina nova",
+      "inicial": 4300
+    },
+    {
+      "cenario": "Comprar tudo novo",
+      "inicial": 9800
+    }
+  ]
+}
