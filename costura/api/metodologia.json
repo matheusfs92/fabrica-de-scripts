@@ -27,5 +27,6 @@
       "total_mes_brl": 121.33
     },
     "limite": "Simulação editável para não esquecer o custo. Não é previsão, parecer ou promessa de resultado jurídico; caso real pede advogado."
-  }
+  },
+  "internacional": "lucro = receita convertida - produção - comissão/taxas - frete líquido - imposto destino - imposto Brasil - devolução - anúncio - câmbio/pagamento - fixos/peça - reserva advogado/processo diluída nas peças/mês; dividir a reserva se a mesma operação vende no Brasil e lá fora"
 }
