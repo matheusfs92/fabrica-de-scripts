@@ -88,3 +88,4 @@ Na Calculadora, logo abaixo dos campos **Lucro desejado (% do preço)** e **Lucr
 - Cenários sem funcionário, prestador MEI, autônomo e CLT, com advogado mensal, consultas/ano, acordo, honorários, multa, FGTS/verbas e chance de processo no ano.
 - Padrão CLT: R$ 328,33/mês, R$ 0,55/pedido em 600 pedidos. Entra em lucro, preço recomendado/ideal, pizza, slides, PDF e API `custos/api/juridico.json`.
 - Simulação editável, sem promessa de resultado jurídico.
+- Auditoria 21/12/2026 (`20261221auditoria2`): promoção, meta de pedidos, começar do zero, slides, CSV e tabelas "antes dos fixos e jurídico" conferidos — a reserva entra uma vez em cada conta derivada. Cupom de R$ 5 no xis/iFood: mês base R$ 296,17 (igual à calculadora), faltam 545 pedidos extras, maior promoção segura R$ 2,16. API de exemplos agora traz preço recomendado e jurídico/pedido.
