@@ -1,0 +1,50 @@
+{
+  "atualizado_em": "2026-12-21",
+  "nome": "Custos escondidos — Delivery",
+  "itens": [
+    {
+      "id": "prolabore",
+      "nome": "Salário do dono / pró-labore",
+      "padrao": "R$ 1.000/mês",
+      "regra": "lucro não é salário; lucro é depois de pagar o dono"
+    },
+    {
+      "id": "perdas",
+      "nome": "Perdas e desperdício",
+      "padrao": "3% do custo do produto por pedido",
+      "regra": "comida que estraga, erra ou sobra"
+    },
+    {
+      "id": "equipamento",
+      "nome": "Reserva troca de equipamento",
+      "padrao": "R$ 9.000 em 60 meses = R$ 150/mês",
+      "regra": "guardar para quando quebrar; manutenção do mês continua nos fixos"
+    },
+    {
+      "id": "alvara",
+      "nome": "Alvará e licenças",
+      "padrao": "R$ 900/ano = R$ 75/mês",
+      "regra": "custo do ano dividido por 12"
+    },
+    {
+      "id": "uniforme",
+      "nome": "Uniforme, exame e treinamento",
+      "padrao": "R$ 480/pessoa/ano × 1 pessoa = R$ 40/mês",
+      "regra": "por pessoa da equipe"
+    }
+  ],
+  "mensal_fixo_padrao_brl": 1265,
+  "entra_em": [
+    "lucro",
+    "preço recomendado",
+    "preço meta",
+    "pizza",
+    "exemplos",
+    "promoção",
+    "meta de pedidos",
+    "slides",
+    "PDF",
+    "CSV"
+  ],
+  "aviso": "Padrões editáveis de simulação, não preço de mercado garantido. Se já estiver nos fixos/equipe, zerar um dos dois para não contar duas vezes."
+}
