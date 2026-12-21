@@ -373,3 +373,11 @@ a.hubcard em{font-style:normal;font-weight:800;color:var(--teal);display:block;m
 .meta-ideal-canal b{display:block;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:5px 0}
 .meta-ideal-canal small{font-size:15px;line-height:1.35}
 @media(max-width:640px){.meta-preco-ideal{padding:15px}.meta-ideal-grid{grid-template-columns:1fr}.meta-ideal-canal b{font-size:38px}}
+
+.aplicar-bar{position:sticky;bottom:12px;z-index:20;margin:16px 0;padding:14px;border:2px solid var(--teal,#0f766e);border-radius:18px;background:var(--card,#fff);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.btn.aplicar-mudancas{width:100%;min-height:64px;background:var(--teal,#0f766e);color:#fff;font-size:22px;letter-spacing:.01em;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+.btn.aplicar-mudancas:active{transform:scale(.985)}
+.aplicar-status{margin:10px 2px 0;line-height:1.5;color:var(--mut)}
+.aplicar-status.aplicado-ok{animation:aplicadoPulse .7s ease-out;color:var(--ink)}
+@keyframes aplicadoPulse{0%{background:rgba(18,128,92,.28)}100%{background:transparent}}
+@media(max-width:640px){.aplicar-bar{bottom:8px;padding:12px}.btn.aplicar-mudancas{font-size:21px;min-height:68px}}
