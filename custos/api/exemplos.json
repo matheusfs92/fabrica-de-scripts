@@ -27,7 +27,13 @@
         "food99_entrega": 2533.87,
         "venda_direta": 4355.67
       },
-      "fonte_ticket": "levantamento aiqfome citado pela Teknisa, conferido em 2026-12-20"
+      "fonte_ticket": "levantamento aiqfome citado pela Teknisa, conferido em 2026-12-20",
+      "juridico_pedido_brl": 0.55,
+      "preco_recomendado_brl": {
+        "ifood_entrega": 63.3,
+        "food99_entrega": 58.56,
+        "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
+      }
     },
     {
       "nome": "Cachorro-quente",
@@ -42,7 +48,13 @@
         "food99_entrega": 14.67,
         "venda_direta": 246.47
       },
-      "fonte_ticket": "cardápio público de lanchonete do Centro de São Leopoldo/RS, sem data visível no cardápio indexado"
+      "fonte_ticket": "cardápio público de lanchonete do Centro de São Leopoldo/RS, sem data visível no cardápio indexado",
+      "juridico_pedido_brl": 0.55,
+      "preco_recomendado_brl": {
+        "ifood_entrega": 32.36,
+        "food99_entrega": 34.09,
+        "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
+      }
     },
     {
       "nome": "Xis gaúcho",
@@ -57,7 +69,13 @@
         "food99_entrega": -708.89,
         "venda_direta": -419.85
       },
-      "fonte_ticket": "cardápio público de delivery de São Leopoldo/RS publicado em 2026-11-05"
+      "fonte_ticket": "cardápio público de delivery de São Leopoldo/RS publicado em 2026-11-05",
+      "juridico_pedido_brl": 0.55,
+      "preco_recomendado_brl": {
+        "ifood_entrega": 35.97,
+        "food99_entrega": 36.96,
+        "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
+      }
     }
   ]
 }
