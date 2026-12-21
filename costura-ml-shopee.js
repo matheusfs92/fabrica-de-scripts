@@ -2,7 +2,7 @@
 const $=id=>typeof document==='undefined'?null:document.getElementById(id);
 const fmt=v=>(v<0?'-R$ ':'R$ ')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09};
+const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09,veraoPct:140,invernoPct:65,tecidoEstoqueM:30,tecidoParadoMeses:3,custoCapitalMes:1.5,sobMedidaPct:25,sobMedidaTempo:25,provaCusto:12,entradaPct:50,atacadoDesconto:30,atacadoMinimo:20,atacadoLojas:3,atacadoPrazo:30,atacadoFretePeca:3,horaExtraValor:28,horaExtraHoras:10,forn1Preco:39.99,forn1Frete:35,forn1Prazo:3,forn2Preco:34.9,forn2Frete:55,forn2Prazo:7,forn3Preco:44.9,forn3Frete:0,forn3Prazo:1,fotoLuz:false,fotoFundo:false,fotoDetalhe:false,fotoMedidas:false,fotoVideo:false,fotoCores:false};
 let S={...PADRAO};
 let CANAL_SEL=null, FATIA_SEL=null, EXEMPLO_ATIVO='biquini';
 try{Object.assign(S,JSON.parse(localStorage.getItem('costuraMLShopeeV1')||'{}'))}catch(e){}
@@ -52,7 +52,7 @@ function conta(canal,op){
  if(canal==='ml'){nome='Mercado Livre';comissao=preco*S.mlComissao/100}
  else if(canal==='shopee'){nome='Shopee';const t=taxaShopee(preco);comissao=preco*t.pct/100;taxaFixa=t.fixo}
  else{nome='Venda direta';pagamento=preco*S.pagDireta/100}
- const envio=envioCanal(canal,preco),anuncio=preco*S.anuncios/100;
+ const envio=o.frete!==undefined?{valor:o.frete,rotulo:'Frete de lote'}:envioCanal(canal,preco),anuncio=preco*S.anuncios/100;
  const perdaPeca=(1-S.pctRevendavel/100)*(material+emb);
  const comissaoPerdida=(comissao+taxaFixa)*(1-S.comissaoDevolvida/100);
  const atendimento=S.tempoAtendimento/60*S.valorHora;
@@ -236,6 +236,75 @@ function renderFerramentas(cs,m,selC){
 }
 async function copiarTexto(id,btn){const e=$(id);if(!e)return;try{await navigator.clipboard.writeText(e.value);btn.textContent='✓ Copiado'}catch(err){e.select();document.execCommand('copy');btn.textContent='✓ Copiado'}setTimeout(()=>btn.textContent=btn.textContent.replace('✓ Copiado','Copiar'),1800)}
 
+
+function sazonalidade(){
+ const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+ const fatores=[S.veraoPct,S.veraoPct,115,90,75,S.invernoPct,S.invernoPct,80,95,115,130,S.veraoPct];
+ const m=melhor();
+ return meses.map((mes,i)=>({mes,fator:fatores[i],pecas:Math.round(S.pecas*fatores[i]/100),lucro:m.lucro*S.pecas*fatores[i]/100}));
+}
+function tecidoParado(){
+ const valor=S.tecidoEstoqueM*S.precoMetro;
+ const custoParado=valor*Math.pow(1+S.custoCapitalMes/100,S.tecidoParadoMeses)-valor;
+ const pecasPossiveis=S.metragem>0?Math.floor(S.tecidoEstoqueM/(S.metragem*(1+S.perda/100))):0;
+ return{valor,custoParado,pecasPossiveis,alerta:S.tecidoParadoMeses>=3||valor>1500};
+}
+function sobMedida(canal){
+ const preco=S.preco*(1+S.sobMedidaPct/100);
+ const c=conta(canal,{preco,tempo:S.tempo+S.sobMedidaTempo,tecido:S.tecido,aviamento:S.aviamento+S.provaCusto});
+ return{preco,entrada:preco*S.entradaPct/100,conta:c};
+}
+function atacado(){
+ const preco=S.preco*(1-S.atacadoDesconto/100);
+ const pecas=S.atacadoMinimo*S.atacadoLojas;
+ const c=conta('direta',{preco,pecas:Math.max(1,pecas),frete:S.atacadoFretePeca});
+ const giro=c.custo*pecas*S.atacadoPrazo/30;
+ return{preco,pecas,conta:c,giro};
+}
+function fornecedores(){
+ return [1,2,3].map(i=>{const preco=S['forn'+i+'Preco'],frete=S['forn'+i+'Frete'],prazo=S['forn'+i+'Prazo'];
+  const metrosCompra=Math.max(1,S.metragem*S.pecas);
+  const efetivo=preco+frete/metrosCompra;
+  return{nome:'Fornecedor '+i,preco,frete,prazo,efetivo,custoPeca:S.metragem*efetivo}}).sort((a,b)=>a.efetivo-b.efetivo);
+}
+function whatsappRespostas(){
+ const ex=EXEMPLOS[EXEMPLO_ATIVO],marca=S.marcaNome||'Minha loja';
+ return {
+  preco:`Oi! O ${ex.nome} da ${marca} está ${fmt(S.preco)}. Me diz teu tamanho e cor que confirmo disponibilidade e prazo.`,
+  prazo:`Oi! Trabalhamos com produção/postagem combinada. Fechando hoje, confirmo o prazo exato antes do pagamento para não prometer errado.`,
+  troca:`Oi! Troca por tamanho/cor segue a política da loja e as regras do canal. Me passa tuas medidas que te ajudo a escolher o tamanho certo e evitar troca.`,
+  encomenda:`Oi! Faço sob medida com entrada de ${pct(S.entradaPct)} e o restante na entrega/postagem. Me manda medidas, cor e referência que calculo o valor fechado.`,
+  atacado:`Oi! Para loja, atacado a partir de ${S.atacadoMinimo} peças com ${pct(S.atacadoDesconto)} de desconto sobre o varejo, grade P ao GG. Quer que eu monte a tabela por tamanho/cor?`
+ };
+}
+function horaComparada(){
+ const m=melhor(),lucroHora=S.tempo>0?m.lucro/(S.tempo/60):0;
+ return{lucroHora,horaExtra:S.horaExtraValor,ganhoExtra:S.horaExtraValor*S.horaExtraHoras,pecasEquivalentes:lucroHora>0?S.horaExtraValor*S.horaExtraHoras/lucroHora*60/S.tempo:Infinity};
+}
+function renderNegocio(cs,m,selC){
+ const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
+ const saz=sazonalidade(),maxF=Math.max(...saz.map(x=>x.fator),1);
+ set('sazonalidadeResultado',`<div class="saz-grid">${saz.map(x=>`<div class="saz-item"><b>${x.mes}</b><span class="saz-barra"><i style="height:${Math.max(8,x.fator/maxF*100)}%"></i></span><small>${x.pecas} peças<br>${fmt(x.lucro)}</small></div>`).join('')}</div><p>Verão a ${pct(S.veraoPct)} e inverno a ${pct(S.invernoPct)} da base de ${S.pecas} peças/mês. Short de academia ajuda a segurar o inverno.</p>`);
+ const tp=tecidoParado();
+ set('tecidoParadoResultado',`<p>Estoque parado: <b>${S.tecidoEstoqueM} m · ${fmt(tp.valor)}</b>. Custo de capital em ${S.tecidoParadoMeses} meses: <b>${fmt(tp.custoParado)}</b>. Dá para fazer cerca de <b>${tp.pecasPossiveis} peças</b>.</p>${tp.alerta?'<p class="alerta">Alerta: tecido parado vira dinheiro preso. Promo, kit ou encomenda antes de comprar mais.</p>':'<p>Estoque sob controle neste cenário.</p>'}`);
+ const sm=sobMedida(selC.canal);
+ set('sobMedidaResultado',`<p>Preço sob medida: <b>${fmt(sm.preco)}</b> · entrada ${pct(S.entradaPct)} = <b>${fmt(sm.entrada)}</b>.</p><div class="lucro-grande ${sm.conta.lucro>=0?'pos':'neg'}">${fmt(sm.conta.lucro)}<small> /peça em ${selC.nome}</small></div><p>Margem ${pct(sm.conta.margem)} com +${S.sobMedidaTempo} min e prova/ajuste de ${fmt(S.provaCusto)}.</p>`);
+ const at=atacado();
+ set('atacadoResultado',`<p>Preço atacado: <b>${fmt(at.preco)}/peça</b> · ${at.pecas} peças (${S.atacadoLojas} lojas × mínimo ${S.atacadoMinimo}).</p><div class="lucro-grande ${at.conta.lucro>=0?'pos':'neg'}">${fmt(at.conta.lucro)}<small> /peça</small></div><p>Lucro do lote ${fmt(at.conta.lucro*at.pecas)} · margem ${pct(at.conta.margem)} · capital de giro pelo prazo de ${S.atacadoPrazo} dias: cerca de ${fmt(at.giro)}.</p>`);
+ const fotos=[['fotoLuz','Luz natural, sem sombra dura'],['fotoFundo','Fundo limpo e cor fiel'],['fotoDetalhe','Detalhe de tecido, bojo e acabamento'],['fotoMedidas','Tabela de medidas na foto/descrição'],['fotoVideo','Vídeo curto mostrando elasticidade'],['fotoCores','Todas as cores juntas']];
+ const feitas=fotos.filter(([id])=>S[id]).length;
+ set('fotoResultado',`<p><b>${feitas}/${fotos.length}</b> itens prontos. ${feitas===fotos.length?'Foto pronta para vender.':'Falta: '+fotos.filter(([id])=>!S[id]).map(x=>x[1]).join('; ')+'.'}</p><div class="faixa-preco"><span style="left:${feitas/fotos.length*100}%"></span></div>`);
+ const wr=whatsappRespostas();
+ set('whatsappResultado',Object.entries(wr).map(([k,v])=>`<label>${k}<textarea id="wa-${k}" rows="3" readonly>${v}</textarea></label><button class="btn teal" type="button" data-copiar="wa-${k}">Copiar ${k}</button>`).join(''));
+ document.querySelectorAll('[data-copiar]').forEach(b=>b.onclick=()=>copiarTexto(b.dataset.copiar,b));
+ const hc=horaComparada();
+ set('horaResultado',`<p>Costura no melhor canal rende <b>${fmt(hc.lucroHora)}/hora</b> de lucro. Hora extra a ${fmt(hc.horaExtra)}/h × ${S.horaExtraHoras}h = <b>${fmt(hc.ganhoExtra)}</b>.</p><p>${hc.lucroHora>hc.horaExtra?'Costurar rende mais por hora neste cenário, se vender as peças.':'Hora extra rende mais por hora neste cenário: preço, tempo ou canal precisam melhorar.'}</p>`);
+ const plano=planoProducao();
+ set('metaRendaResultado',isFinite(plano.pecasMeta)?`<p>Meta de renda/lucro <b>${fmt(plano.meta)}/mês</b>: ${plano.pecasMeta} peças/mês, ${plano.pecasSemana}/semana, ${plano.horas.toFixed(1)}h de costura e ${plano.tecidoComprar.toFixed(1)} m de tecido.</p>`:'<p class="alerta">Meta não fecha com lucro negativo no melhor canal.</p>');
+ const forn=fornecedores();
+ set('fornecedorResultado',`<div class="grade-grid">${forn.map((f,i)=>`<div class="grade-item ${i===0?'ok':''}"><b>${f.nome}${i===0?' ★':''}</b><span>${fmt(f.preco)}/m + frete ${fmt(f.frete)}</span><small>efetivo ${fmt(f.efetivo)}/m · ${fmt(f.custoPeca)}/peça · prazo ${f.prazo} dias</small></div>`).join('')}</div><p>Comparado pelo custo efetivo do metro já com frete diluído na compra do mês.</p>`);
+}
+
 function render(){
  const td=custoTecidoDetalhado();const el=document.getElementById('tecidoDetalhado');
  if(el)el.innerHTML='<p>Tecido principal: '+S.metragem+' m × '+fmt(S.precoMetro)+'/m = <b>'+fmt(td.tecido)+'</b> · forro '+S.forroMetro+' m × '+fmt(S.precoForro)+' = <b>'+fmt(td.forro)+'</b> · bojo '+fmt(S.bojo)+' + elástico '+fmt(S.elastico)+' + linha '+fmt(S.linha)+' + etiqueta '+fmt(S.etiqueta)+' = <b>'+fmt(td.aviamento)+'</b>. Total material detalhado: <b>'+fmt(td.total)+'/peça</b> antes da perda/corte. Largura de referência '+S.largura+' m.</p>';
@@ -254,7 +323,7 @@ function render(){
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioShopee===S.envioShopee));
  const fo=$('flexOut');if(fo)fo.textContent=S.flex+'% loja · '+(100-S.flex)+'% plataforma';
  const dO=$('diretaOut');if(dO)dO.textContent=S.diretaMix+'% direta/off · '+(100-S.diretaMix)+'% apps';
- sincronizarDeck(cs); renderFerramentas(cs,m,selC);
+ sincronizarDeck(cs); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC);
  document.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.canal;FATIA_SEL=null;render()});
  document.querySelectorAll('[data-fatia]').forEach(el=>el.onclick=()=>{FATIA_SEL=FATIA_SEL===el.dataset.fatia?null:el.dataset.fatia;render()});
  document.querySelectorAll('[data-exemplo-escolher]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploEscolher,null,true));
@@ -292,4 +361,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,CONCORRENTES,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
