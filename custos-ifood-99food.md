@@ -99,3 +99,5 @@ Na Calculadora, logo abaixo dos campos **Lucro desejado (% do preço)** e **Lucr
 - Editável na calculadora (funcionários, salário médio, meses trabalhados no ano, encargos %), com botão Aplicar. Padrão Delivery: 1 funcionário, salário R$ 1.800, 12 meses, encargos 8% (FGTS) = 13º R$ 150/mês + férias+1/3 R$ 200/mês + encargos R$ 28/mês = **R$ 378/mês**, R$ 0,63/pedido em 600 pedidos.
 - Sem duplicar: campo Equipe dos fixos fica só com salários + encargos do mês, sem 13º/férias; se já incluir tudo, zerar funcionários na provisão.
 - Entra uma vez só em lucro, preço recomendado/meta, pizza, 3 exemplos, promoção, meta de pedidos, começar do zero, slides (22, com slide 🎄), PDF/CSV, Excel e API `custos/api/folha.json`.
+
+- Separação 21/12/2026: Excel só do Delivery `custos-delivery-ifood-99food.xlsx?v=20261221separado1` (abas Comece aqui, Delivery, Exemplos, Açaí local, Enxuto 3 juntos, Promoção e metas, Fontes). Sem aba/texto de costura.

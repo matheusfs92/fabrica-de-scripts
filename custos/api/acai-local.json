@@ -283,7 +283,7 @@
     }
   ],
   "leitura": "Com estrutura completa e 600 pedidos/mês nenhum formato fecha; contas do mês pesam R$ 19,04/pedido antes de imposto e mensalidade/marketing do canal. Imposto padrão Simples Anexo I faixa 2: 4,11% efetivo. Promoção 500 ml tem contribuição negativa na 99Food/direta e R$ 2,65 no iFood antes das contas do mês. Melhor formato relativo é combo casal a preço cheio na venda direta, ainda -R$ 3,21/pedido a 600 e empatando perto de 718 pedidos/mês. No enxuto/casa, preço cheio e combo fecham; promoção de 500 ml continua chamariz.",
-  "excel": "aba Açaí local em custos-delivery-costura.xlsx; amarelo editável, verde fórmula viva; seletor MEI/Simples, imposto/pedido e conta completa por formato",
+  "excel": "aba Açaí local em custos-delivery-ifood-99food.xlsx (só delivery); amarelo editável, verde fórmula viva; seletor MEI/Simples, imposto/pedido e conta completa por formato",
   "cenario_enxuto_casa": {
     "premissas": "Sem funcionário e sem aluguel de ponto: casa extra energia/gás/internet R$250 + internet/software R$50 + contador R$100 + manutenção R$50 + marketing R$100 = fixos R$550/mês. Mantém pró-labore do dono R$1.000, reserva equipamento R$50, alvará R$50, jurídico sem funcionário R$66,67, provisão 13º do dono R$83,33. Contas do mês R$1.800,00; peso R$3,00/pedido em 600 antes de mensalidade/marketing do canal. Perdas de 3% continuam na contribuição.",
     "limite": "Casa não é autorização sanitária; licença no endereço, condomínio/vizinho, refrigeração e capacidade de produção precisam confirmar. Sem funcionário não é sem custo do dono.",

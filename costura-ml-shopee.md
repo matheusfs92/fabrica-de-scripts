@@ -51,3 +51,5 @@ Costura melhorias 21/12/2026: FAQ atualizado (biquíni ML R$ 7,56, Shopee -R$ 0,
 - Campo zerado com recomendado maior que zero ganha alerta **⚠️ zerado** (ex.: advogado mensal zerado → recomendado R$ 80,00/mês).
 - **Nunca sobrescreve sozinho**: só troca ao tocar em **usar recomendado** no campo, ou no botão **⭐ Aplicar recomendados** da barra, que pede confirmação antes. Depois de aplicar, o campo continua editável.
 - Versão `20261221recomendados1`.
+
+- Separação 21/12/2026: Excel só da Costura `costura-shopee-mercado-livre.xlsx?v=20261221separado1` (abas Comece aqui, Costura, Exemplos, Fontes), sem delivery. Plano enxuto (preço menor, lucro >= R$ 3/peça em ML/Shopee/direta/combinado no tempo da manhã) x recomendado no site, Excel, PDF e API `costura/api/comparacao-enxuta.json`: biquíni enxuto R$ 93,90 (combinado R$ 10,90/peça) x recomendado R$ 110,90 (R$ 16,66/peça), 77 peças/mês. Menu superior recolhido numa linha no celular, sem cobrir conteúdo.

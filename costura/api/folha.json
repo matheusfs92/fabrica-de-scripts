@@ -21,5 +21,5 @@
   },
   "sem_duplicar": "O campo Equipe dos custos fixos fica só com salários + encargos do mês, sem 13º/férias. Se Equipe já incluir tudo, zerar funcionários aqui.",
   "encargos_aviso": "Padrão 8% = FGTS sobre a provisão. No Simples Nacional a contribuição patronal costuma ir no DAS; fora do Simples, confirmar o % com contador.",
-  "entra_em": "lucro, preço recomendado, preço da meta/ideal, pizza, exemplos, promoção e meta de pedidos (Delivery), slides/PDF/CSV (Delivery), PDF/CSV (Costura), Excel e API — uma vez só"
+  "entra_em": "lucro, preço recomendado, preço da meta/ideal, pizza, exemplos, plano enxuto x recomendado, slides/PDF/Excel da Costura e API — uma vez só"
 }

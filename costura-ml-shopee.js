@@ -447,11 +447,46 @@ function aplicarPlanoRecomendado(){
  return plano;
 }
 
+// ---- Plano enxuto da Costura: preço menor, ainda lucrando em cada canal ----
+// Casa, sem funcionário/aluguel, gastos do mês cortados. Imposto, advogado,
+// escondidos, pró-labore + 13º da dona e o tempo de costura continuam na conta.
+// Preço enxuto = menor preço ,90 com lucro >= R$ 3,00/peça em ML, Shopee,
+// direta E combinado, no volume que cabe nas manhãs.
+const ENXUTO_COSTURA={fixoAluguel:0,fixoEnergia:60,fixoInternet:60,fixoEquipe:0,fixoContador:60,fixoSoftware:0,fixoMarketing:30,fixoOutros:20,anuncios:2,manutMes:15,mixML:50,mixShopee:20,mixDireta:30};
+function planoEnxuto(ex){
+ const base=ex||EXEMPLOS[EXEMPLO_ATIVO];
+ const cap=capacidadeManha(base.tempo);
+ const antes={};Object.keys(ENXUTO_COSTURA).forEach(k=>antes[k]=S[k]);
+ Object.assign(S,ENXUTO_COSTURA);
+ try{
+  const op={...base,pecas:cap.pecas};
+  let preco=39.9,cs,comb;
+  for(let i=0;i<400;i++){
+   cs=['ml','shopee','direta'].map(c=>conta(c,{...op,preco}));
+   comb=contaCombinada({...op,preco});
+   if(cs.every(c=>c.lucro>=3)&&comb.lucro>=3)break;
+   preco=Math.round((preco+1)*100)/100;
+  }
+  return{exemplo:base.nome,preco,pecas:cap.pecas,tempo:base.tempo,horas:cap.horas,dias:cap.dias,horasMes:cap.horasMes,
+   mix:{ml:50,shopee:20,direta:30},rotuloMix:'50% ML · 20% Shopee · 30% direta',
+   lucro:comb.lucro,lucroMes:comb.lucroMes,margem:comb.margem,conta:comb,canais:cs,
+   custos:{...ENXUTO_COSTURA},fixosMes:230};
+ }finally{Object.assign(S,antes)}
+}
+function aplicarPlanoEnxuto(){
+ const plano=planoEnxuto();
+ Object.assign(S,ENXUTO_COSTURA);
+ S.preco=plano.preco;S.pecas=plano.pecas;S.horasLivresDia=plano.horas;S.diasSemana=plano.dias;
+ CANAL_SEL='combinado';FATIA_SEL=null;
+ preencher();sincronizarControlesMix();salvar();render();
+ return plano;
+}
+
 function relatorioHTML(){
  const data=new Date().toLocaleString('pt-BR');
  const blocos=Object.values(EXEMPLOS).map(ex=>{const cs=canaisComCombinado(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],comb=cs[3];
  return `<div class="print-exemplo"><h2>${ex.nome} — ticket ${fmt(ex.preco)} · ${ex.pecas} peças/mês · melhor: ${m.nome}</h2><div class="print-canais">${cs.map(c=>`<div class="print-canal"><b>${c.nome}</b><div class="lucro ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}/peça</div>${fmt(c.lucroMes)}/mês · margem ${pct(c.margem)}<br><small>${c.envioRotulo}</small></div>`).join('')}</div>${pizzaHTML(m,true)}<p class="mini">Imposto ${fmt(m.impostoMes.total)}/mês (${m.impostoMes.rotulo}) · fixos ${fmt(somaFixos())}/mês · ⚖️ advogado/processo ${fmt(m.juridicoMes)}/mês (${fmt(m.juridicoPeca)}/peça) · 🕳️ custos escondidos ${fmt(m.ocultosMes)}/mês (${fmt(m.ocultosPeca)}/peça) · 🎄 provisão 13º/férias/encargos ${fmt(m.folhaMes)}/mês (${fmt(m.folhaPeca)}/peça) · equilíbrio ${isFinite(m.equilibrio)?m.equilibrio+' peças':'não fecha'} · ⭐ preço recomendado ${fmt(precoRecomendado(m.canal,ex))} (custos + 15%, sem meta) · 🎯 preço da meta ${fmt(precoIdeal(m.canal,ex))}<br>🔀 <b>Combinado ${comb.rotuloMix}:</b> lucro final ponderado <b>${fmt(comb.lucro)}/peça · ${fmt(comb.lucroMes)}/mês</b> · ⭐ recomendado combinado ${fmt(precoRecomendado('combinado',ex))} · imposto ${fmt(comb.impostoMes.total)}/mês já descontado 1x.</p></div>`}).join('');
- return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo, os 5 custos escondidos, provisão 13º/férias/encargos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${(()=>{const pl=planoRecomendado();return `<div class="print-rec"><b>⭐ Plano recomendado com lucro (manhãs):</b> ${pl.exemplo} a <b>${fmt(pl.preco)}</b>, <b>${pl.pecas} peças/mês</b> (${pl.horas}h × ${pl.dias} dias/semana, ${pl.tempo} min/peça), canal <b>${pl.rotuloMix}</b> → lucro final <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, margem ${pct(pl.margem)}. Preço/volume/canal juntos; campo isolado não garante lucro.</div>`})()}${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
+ return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo, os 5 custos escondidos, provisão 13º/férias/encargos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${(()=>{const pl=planoRecomendado();return `<div class="print-rec"><b>⭐ Plano recomendado com lucro (manhãs):</b> ${pl.exemplo} a <b>${fmt(pl.preco)}</b>, <b>${pl.pecas} peças/mês</b> (${pl.horas}h × ${pl.dias} dias/semana, ${pl.tempo} min/peça), canal <b>${pl.rotuloMix}</b> → lucro final <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, margem ${pct(pl.margem)}. Preço/volume/canal juntos; campo isolado não garante lucro.</div>`})()}${(()=>{const en=planoEnxuto(),rc=planoRecomendado();return `<div class="print-rec"><b>🌱 Plano enxuto x ⭐ recomendado (só costura, manhãs):</b> enxuto <b>${fmt(en.preco)}</b> → ML ${fmt(en.canais[0].lucro)} · Shopee ${fmt(en.canais[1].lucro)} · direta ${fmt(en.canais[2].lucro)} · combinado <b>${fmt(en.lucro)}/peça · ${fmt(en.lucroMes)}/mês</b>. Recomendado <b>${fmt(rc.preco)}</b> → combinado <b>${fmt(rc.lucro)}/peça · ${fmt(rc.lucroMes)}/mês</b>. Mesmo volume: ${en.pecas} peças/mês.</div>`})()}${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
 }
 
 // ---- PDF direto (download), sem depender da impressão do Android ----
@@ -961,7 +996,9 @@ function montarMenuEnxuto(){
  const nav=document.querySelector('.pagenav');if(!nav||nav.dataset.enxuto)return;nav.dataset.enxuto='1';
  const links=[...nav.querySelectorAll('a')];const porHref=h=>links.find(a=>a.getAttribute('href')?.startsWith(h));
  const grupos=[['🧮 Calcular',['costura-ml-shopee.html','costura-calculadora.html','costura-produtos.html','costura-impostos.html']],['💼 Vender',['costura-ferramentas.html','costura-negocio.html','costura-internacional.html','costura-slides.html']],['🌱 Começar',['costura-operacao.html','costura-comecar-zero.html','costura-decisao.html']],['🔎 Fontes',['costura-fontes.html']]];
- nav.classList.add('pagenav-enxuta');nav.innerHTML=grupos.map(([nome,hrefs])=>{const itens=hrefs.map(porHref).filter(Boolean);const ativo=itens.some(a=>a.classList.contains('ativo'));return `<details class="menu-grupo" ${ativo?'open':''}><summary class="${ativo?'ativo':''}">${nome}</summary><div>${itens.map(a=>a.outerHTML).join('')}</div></details>`}).join('');
+ const ativo=links.find(a=>a.classList.contains('ativo'));
+ nav.classList.add('pagenav-enxuta');
+ nav.innerHTML=`<details class="menu-recolhido"><summary>☰ Menu${ativo?' · '+ativo.textContent.trim():''}</summary><div class="menu-recolhido-corpo">${grupos.map(([nome,hrefs])=>`<div class="menu-grupo-linha"><b>${nome}</b><div>${hrefs.map(porHref).filter(Boolean).map(a=>a.outerHTML).join('')}</div></div>`).join('')}</div></details>`;
 }
 function montarPainelMelhorias(){
  if(typeof document==='undefined'||document.getElementById('painelMelhorias'))return;
@@ -971,10 +1008,11 @@ function montarPainelMelhorias(){
  <div class="form-grid"><label>Horas livres por manhã<input id="capHorasManha" type="number" min="0" step="0.5" inputmode="decimal" value="${S.horasLivresDia}"></label>
  <label>Dias por semana<input id="capDiasSemana" type="number" min="0" max="7" step="1" inputmode="decimal" value="${S.diasSemana}"></label></div>
  <div id="capacidadeResultado" aria-live="polite"></div><div id="planoRecomendadoResultado" aria-live="polite"></div><div class="cta"><button class="btn" type="button" id="aplicarPlanoRec">⭐ Aplicar plano recomendado com lucro</button></div>
- <h3>⚖️ Costura x açaí/xis no enxuto</h3><div id="comparacaoEnxuta"></div>
- <p class="mini">Comparação honesta: delivery enxuto a 600 pedidos/mês em casa, sem funcionário, já pagando dono e 13º do dono. Costura no volume do exemplo atual. Lucro por unidade não é promessa de demanda.</p>`;
+ <h3>🌱 Plano enxuto x ⭐ plano recomendado — só costura</h3><div id="comparacaoEnxuta"></div>
+ <p class="mini">Enxuto: casa, sem funcionário/aluguel, marketing R$ 30, software R$ 0, outros R$ 20, contador R$ 60, energia/internet R$ 60 cada, anúncios 2% e manutenção R$ 15/mês. Imposto, advogado, escondidos, pró-labore + 13º da dona e teu tempo continuam na conta. Preço menor, ainda lucrando em cada canal no tempo da manhã.</p><div class="cta"><button class="btn teal" type="button" id="aplicarPlanoEnxuto">🌱 Aplicar plano enxuto</button></div>`;
  const nav=document.querySelector('.pagenav');if(nav&&nav.nextSibling)main.insertBefore(sec,nav.nextSibling);else main.prepend(sec);
  ['capHorasManha','capDiasSemana'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('input',agendarRender)});
+ const be=document.getElementById('aplicarPlanoEnxuto');if(be)be.onclick=()=>{const pl=aplicarPlanoEnxuto();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>🌱 Plano enxuto aplicado:</b> '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês · '+pl.rotuloMix+' → lucro '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês.'};
  const bp=document.getElementById('aplicarPlanoRec');if(bp)bp.onclick=()=>{const pl=aplicarPlanoRecomendado();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>⭐ Plano aplicado:</b> '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês · '+pl.rotuloMix+' → lucro '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês.'};
  const barra=document.createElement('div');barra.className='aplicar-barra';barra.innerHTML=`<button class="btn teal" type="button" id="aplicarTudoCostura">✅ Aplicar mudanças</button><button class="btn" type="button" id="aplicarRecomendadosCostura">⭐ Aplicar recomendados</button><span id="aplicarTudoStatus" aria-live="polite">Recalcula ao digitar; aplicar confirma na tela.</span>`;
  document.body.appendChild(barra);
@@ -992,13 +1030,11 @@ function renderPainelMelhorias(cs,combPronto){
  const cap=document.getElementById('capacidadeResultado');
  const combCap=combPronto||contaCombinada();if(cap)cap.innerHTML=`<p class="${capacidade>=S.pecas?'alerta-ok':'alerta'}"><b>⏰ Capacidade de manhã:</b> ${horas}h/dia × ${dias} dias/semana ≈ ${horasMes.toFixed(1)}h/mês. A ${S.tempo} min/peça, cabem <b>${capacidade} peças/mês</b>. A conta atual usa ${S.pecas} peças e pede ${precisa.toFixed(1)}h/mês${capacidade>=S.pecas?': cabe nas manhãs, sem contar atendimento, compra e postagem.':': <b>não cabe só de manhã</b>; reduz peças, acelera produção ou entra ajuda.'}</p><p>🔀 <b>Combinado na capacidade:</b> ${combCap.rotuloMix} de ${combCap.pecas} peças ≈ ${combCap.pecasCanal.ml.toFixed(0)} ML · ${combCap.pecasCanal.shopee.toFixed(0)} Shopee · ${combCap.pecasCanal.direta.toFixed(0)} direta. O tempo total de costura não muda com o mix: continua ${precisa.toFixed(1)}h/mês.</p>`;
  const plAlvo=document.getElementById('planoRecomendadoResultado');if(plAlvo){const pl=planoRecomendado();plAlvo.innerHTML=`<p class="alerta-ok"><b>⭐ Plano recomendado completo:</b> ${fmt(pl.preco)} · <b>${pl.pecas} peças/mês</b> (${pl.horas}h × ${pl.dias} dias/semana, ${pl.tempo} min/peça) · ${pl.rotuloMix} → <b>lucro final ${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, margem ${pct(pl.margem)}. É preço + volume + canal juntos.</p>`}
- const comp=document.getElementById('comparacaoEnxuta');const m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],comb=combPronto||contaCombinada();
- if(comp)comp.innerHTML=`<div class="comparacao-grid">
- <article><b>🌭 Cachorro-quente enxuto</b><span>R$ 7,30/pedido</span><small>iFood · 600/mês · R$ 4.378/mês aprox.</small></article>
- <article><b>🍔 Xis enxuto</b><span>R$ 7,05/pedido</span><small>iFood · 600/mês · R$ 4.228/mês aprox.</small></article>
- <article><b>🟣 Açaí 500 ml enxuto</b><span>R$ 4,98/pedido</span><small>iFood preço cheio · 600/mês · R$ 2.986/mês aprox.</small></article>
- <article class="destaque"><b>🧵 Costura atual</b><span>${fmt(m.lucro)}/peça</span><small>${m.nome} · ${S.pecas}/mês · ${fmt(m.lucroMes)}/mês</small></article><article><b>🔀 Costura combinada</b><span>${fmt(comb.lucro)}/peça</span><small>${comb.rotuloMix} · ${comb.pecas}/mês · ${fmt(comb.lucroMes)}/mês</small></article></div>
- <p class="mini">Por unidade a costura pode competir, mas delivery enxuto usa volume bem maior. O limite da costura é teu tempo de manhã; o do delivery é pico da noite e demanda.</p>`;
+ const comp=document.getElementById('comparacaoEnxuta');
+ if(comp){const en=planoEnxuto(),rc=planoRecomendado();
+  const linha=(rotulo,pl,nota)=>`<article><b>${rotulo}</b><span>${fmt(pl.preco)}</span><small>${pl.pecas} peças/mês · ${pl.rotuloMix}<br>ML ${fmt(pl.canais[0].lucro)} · Shopee ${fmt(pl.canais[1].lucro)} · direta ${fmt(pl.canais[2].lucro)} /peça<br>🔀 combinado <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b> · margem ${pct(pl.margem)}<br>${nota}</small></article>`;
+  comp.innerHTML=`<div class="comparacao-grid">${linha('🌱 Enxuto — preço menor',en,'Lucra em cada canal, sobra menos e tem menos folga.')}${linha('⭐ Recomendado — margem 15%',rc,'Cobra mais, sobra mais e aguenta melhor imprevisto.')}</div>
+  <p class="mini">Diferença: enxuto cobra <b>${fmt(rc.preco-en.preco)} a menos</b> por peça e sobra <b>${fmt(rc.lucroMes-en.lucroMes)} a menos</b> no mês, no mesmo volume da manhã (${en.pecas} peças). Os dois lucram em ML, Shopee, direta e combinado.</p>`;}
 }
 
 function montarImpressao(){
@@ -1091,4 +1127,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={planoRecomendado,aplicarPlanoRecomendado,capacidadeManha,montarPdfDeJpegs,valorRecomendado,rotuloRecomendado,RECOMENDADOS,montarRecomendados,atualizarRecomendados,aplicarRecomendado,aplicarTodosRecomendados,conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,normalizarMixEstado,sincronizarControlesMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={planoRecomendado,planoEnxuto,aplicarPlanoEnxuto,ENXUTO_COSTURA,aplicarPlanoRecomendado,capacidadeManha,montarPdfDeJpegs,valorRecomendado,rotuloRecomendado,RECOMENDADOS,montarRecomendados,atualizarRecomendados,aplicarRecomendado,aplicarTodosRecomendados,conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,normalizarMixEstado,sincronizarControlesMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};

@@ -1,60 +1,77 @@
 {
   "atualizado_em": "2026-12-21",
-  "aviso": "Comparação de simulação editável; volumes diferentes. Delivery enxuto em casa, sem funcionário, 600 pedidos/mês, já pagando dono e 13º do dono. Costura no exemplo biquíni só de manhã, 77 peças/mês (3h por manhã, 5 dias/semana, 50 min/peça).",
-  "delivery_enxuto_ifood_lucro_pedido_brl": {
-    "cachorro_quente": 7.3,
-    "xis": 7.05,
-    "acai_500ml_preco_cheio": 4.98
-  },
-  "costura_biquini_lucro_peca_brl": {
-    "mercado_livre": 1.17,
-    "shopee": -6.67,
-    "venda_direta": 4.46,
-    "combinado_ml_shopee_direta": -1.31
-  },
-  "imposto_costura_biquini": {
-    "regime": "Simples Nacional Anexo I",
-    "aliquota_efetiva_pct": 4,
-    "imposto_mes_brl": 276.89,
-    "imposto_peca_brl": 3.6
-  },
-  "decimo_terceiro_dona_costura": {
-    "prolabore_mes_brl": 500,
-    "meses_por_ano": 1,
-    "provisao_mes_brl": 41.67
-  },
-  "capacidade_manha_exemplo": {
-    "horas_dia": 3,
-    "dias_semana": 5,
-    "tempo_min_peca": 50,
-    "pecas_mes_cabem": 77,
-    "pecas_mes_conta": 77,
-    "horas_necessarias_mes": 64.2,
-    "limite": "sem contar atendimento, compra e postagem"
-  },
-  "costura_biquini_lucro_mes_brl": {
-    "mercado_livre": 90.05,
-    "shopee": -513.71,
-    "venda_direta": 343.69,
-    "combinado_ml_shopee_direta": -100.73
-  },
-  "preco_recomendado_costura_biquini_brl": {
-    "mercado_livre": 109.9,
-    "shopee": 129.32,
-    "venda_direta": 102.01,
-    "combinado_ml_shopee_direta": 115.52
-  },
-  "modo_combinado": {
-    "mix_pct": {
-      "mercado_livre": 40,
-      "shopee": 40,
-      "venda_direta": 20
+  "aviso": "Só costura (Mercado Livre, Shopee, venda direta e combinado), separado do delivery. Base só de manhã: 3h por manhã, 5 dias/semana. Enxuto = casa, sem funcionário/aluguel, marketing R$ 30, software R$ 0, outros R$ 20, contador R$ 60, energia/internet R$ 60 cada, anúncios 2%, manutenção R$ 15/mês; imposto, advogado, escondidos, pró-labore + 13º da dona e tempo de costura continuam na conta. Preço enxuto = menor preço ,90 com lucro >= R$ 3,00/peça em cada canal e no combinado (50% ML, 20% Shopee, 30% direta). Recomendado = margem de 15% no combinado.",
+  "excel": "costura-shopee-mercado-livre.xlsx",
+  "exemplos": {
+    "biquini_conjunto": {
+      "pecas_mes_manha": 77,
+      "enxuto": {
+        "preco_brl": 93.9,
+        "lucro_peca_brl": {
+          "mercado_livre": 11.32,
+          "shopee": 3.48,
+          "venda_direta": 15.13,
+          "combinado": 10.9
+        },
+        "lucro_combinado_mes_brl": 839.1
+      },
+      "recomendado": {
+        "preco_brl": 110.9,
+        "lucro_peca_brl": {
+          "mercado_livre": 17.25,
+          "shopee": 5.29,
+          "venda_direta": 23.26,
+          "combinado": 16.66
+        },
+        "lucro_combinado_mes_brl": 1282.91
+      }
     },
-    "pecas_mes_canal": {
-      "mercado_livre": 30.8,
-      "shopee": 30.8,
-      "venda_direta": 15.4
+    "maio": {
+      "pecas_mes_manha": 55,
+      "enxuto": {
+        "preco_brl": 129.9,
+        "lucro_peca_brl": {
+          "mercado_livre": 15.74,
+          "shopee": 3.78,
+          "venda_direta": 24.2,
+          "combinado": 15.88
+        },
+        "lucro_combinado_mes_brl": 873.56
+      },
+      "recomendado": {
+        "preco_brl": 150.9,
+        "lucro_peca_brl": {
+          "mercado_livre": 21.94,
+          "shopee": 9.98,
+          "venda_direta": 33.11,
+          "combinado": 22.9
+        },
+        "lucro_combinado_mes_brl": 1259.49
+      }
     },
-    "regra": "lucro final ponderado pelas peças; fixos/imposto/jurídico/escondidos/13º uma vez só"
-  }
+    "short_academia": {
+      "pecas_mes_manha": 97,
+      "enxuto": {
+        "preco_brl": 71.9,
+        "lucro_peca_brl": {
+          "mercado_livre": 4.08,
+          "shopee": 3.65,
+          "venda_direta": 5.05,
+          "combinado": 4.29
+        },
+        "lucro_combinado_mes_brl": 415.86
+      },
+      "recomendado": {
+        "preco_brl": 92.9,
+        "lucro_peca_brl": {
+          "mercado_livre": 14.62,
+          "shopee": 6.78,
+          "venda_direta": 18.3,
+          "combinado": 14.15
+        },
+        "lucro_combinado_mes_brl": 1372.93
+      }
+    }
+  },
+  "leitura": "Enxuto cobra menos e ainda lucra em cada canal, mas sobra menos no mês e tem menos folga para troca, anúncio ou mês fraco. Recomendado cobra mais e aguenta melhor imprevisto."
 }
