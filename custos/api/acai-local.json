@@ -275,6 +275,160 @@
       "limite": "de R$ 45,90; assume 2x300 g"
     }
   ],
-  "leitura": "Com estrutura atual e 600 pedidos/mês nenhum formato fecha; contas do mês pesam R$ 18,90/pedido antes de mensalidade/marketing do canal. Promoção 500 ml tem contribuição negativa na 99Food/direta nas premissas e só R$ 2,67 no iFood antes das contas do mês. Melhor formato relativo é combo casal a preço cheio na venda direta, ainda negativo a 600 e empatando perto de 742 pedidos/mês. Vale como complemento de cardápio/estrutura compartilhada ou volume alto, não como loja sozinha nessa estrutura/preço promocional.",
-  "excel": "aba Açaí local em custos-delivery-costura.xlsx; amarelo editável, verde fórmula viva"
+  "leitura": "Com estrutura atual e 600 pedidos/mês nenhum formato fecha; contas do mês pesam R$ 18,90/pedido antes de mensalidade/marketing do canal. Promoção 500 ml tem contribuição negativa na 99Food/direta nas premissas e só R$ 2,67 no iFood antes das contas do mês. Melhor formato relativo é combo casal a preço cheio na venda direta, ainda negativo a 600 e empatando perto de 742 pedidos/mês. Vale como complemento de cardápio/estrutura compartilhada ou volume alto, não como loja sozinha nessa estrutura/preço promocional. No cenário enxuto/casa separado, a conta muda e vários formatos fecham, mas a promoção de 500 ml continua sendo chamariz.",
+  "excel": "aba Açaí local em custos-delivery-costura.xlsx; amarelo editável, verde fórmula viva",
+  "cenario_enxuto_casa": {
+    "premissas": "Sem funcionário e sem aluguel de ponto: casa extra energia/gás/internet R$250 + internet/software R$50 + contador R$100 + manutenção R$50 + marketing R$100 = fixos R$550/mês. Mantém pró-labore do dono R$1.000, reserva equipamento R$50, alvará R$50, jurídico sem funcionário R$66,67, 13º/férias R$0. Contas do mês R$1.716,67; peso R$2,86/pedido em 600 antes de mensalidade/marketing do canal. Perdas de 3% continuam na contribuição.",
+    "limite": "Casa não é autorização sanitária; licença no endereço, condomínio/vizinho, refrigeração e capacidade de produção precisam confirmar. Sem funcionário não é sem custo do dono.",
+    "formatos": [
+      {
+        "formato": "Copo 400 ml",
+        "lucro_pedido_600_brl": {
+          "ifood_entrega": 4.35,
+          "food99_entrega": 1.69,
+          "venda_direta": 1.43
+        },
+        "pedidos_mes_para_empatar": {
+          "ifood_entrega": 251,
+          "food99_entrega": 378,
+          "venda_direta": 425
+        },
+        "preco_empatar_600_brl": {
+          "ifood_entrega": 15.67,
+          "venda_direta": 20.39
+        },
+        "preco_margem_15_600_brl": {
+          "ifood_entrega": 19.96,
+          "venda_direta": 24.24
+        }
+      },
+      {
+        "formato": "Copo 500 ml — promoção",
+        "lucro_pedido_600_brl": {
+          "ifood_entrega": -0.44,
+          "food99_entrega": -3.66,
+          "venda_direta": -4.35
+        },
+        "pedidos_mes_para_empatar": {
+          "ifood_entrega": 699,
+          "food99_entrega": "não fecha",
+          "venda_direta": "não fecha"
+        },
+        "preco_empatar_600_brl": {
+          "ifood_entrega": 18.53,
+          "venda_direta": 22.5
+        },
+        "preco_margem_15_600_brl": {
+          "ifood_entrega": 23.6,
+          "venda_direta": 26.75
+        }
+      },
+      {
+        "formato": "Copo 500 ml — preço cheio",
+        "lucro_pedido_600_brl": {
+          "ifood_entrega": 5.12,
+          "food99_entrega": 3.02,
+          "venda_direta": 3.18
+        },
+        "pedidos_mes_para_empatar": {
+          "ifood_entrega": 227,
+          "food99_entrega": 292,
+          "venda_direta": 312
+        },
+        "preco_empatar_600_brl": {
+          "ifood_entrega": 18.56,
+          "venda_direta": 22.53
+        },
+        "preco_margem_15_600_brl": {
+          "ifood_entrega": 23.65,
+          "venda_direta": 26.79
+        }
+      },
+      {
+        "formato": "Copo 700 ml — promoção",
+        "lucro_pedido_600_brl": {
+          "ifood_entrega": 0.81,
+          "food99_entrega": -1.41,
+          "venda_direta": -1.34
+        },
+        "pedidos_mes_para_empatar": {
+          "ifood_entrega": 476,
+          "food99_entrega": 1185,
+          "venda_direta": 984
+        },
+        "preco_empatar_600_brl": {
+          "ifood_entrega": 23.83,
+          "venda_direta": 26.42
+        },
+        "preco_margem_15_600_brl": {
+          "ifood_entrega": 30.36,
+          "venda_direta": 31.41
+        }
+      },
+      {
+        "formato": "Copo 700 ml — preço cheio",
+        "lucro_pedido_600_brl": {
+          "ifood_entrega": 6.13,
+          "food99_entrega": 5.04,
+          "venda_direta": 5.95
+        },
+        "pedidos_mes_para_empatar": {
+          "ifood_entrega": 202,
+          "food99_entrega": 218,
+          "venda_direta": 220
+        },
+        "preco_empatar_600_brl": {
+          "ifood_entrega": 24.11,
+          "venda_direta": 26.65
+        },
+        "preco_margem_15_600_brl": {
+          "ifood_entrega": 30.81,
+          "venda_direta": 31.73
+        }
+      },
+      {
+        "formato": "Combo casal — promoção",
+        "lucro_pedido_600_brl": {
+          "ifood_entrega": 2.68,
+          "food99_entrega": 1.99,
+          "venda_direta": 3.21
+        },
+        "pedidos_mes_para_empatar": {
+          "ifood_entrega": 323,
+          "food99_entrega": 354,
+          "venda_direta": 311
+        },
+        "preco_empatar_600_brl": {
+          "ifood_entrega": 32.01,
+          "venda_direta": 32.46
+        },
+        "preco_margem_15_600_brl": {
+          "ifood_entrega": 40.93,
+          "venda_direta": 38.67
+        }
+      },
+      {
+        "formato": "Combo casal — preço cheio",
+        "lucro_pedido_600_brl": {
+          "ifood_entrega": 9.33,
+          "food99_entrega": 10.05,
+          "venda_direta": 12.33
+        },
+        "pedidos_mes_para_empatar": {
+          "ifood_entrega": 151,
+          "food99_entrega": 133,
+          "venda_direta": 131
+        },
+        "preco_empatar_600_brl": {
+          "ifood_entrega": 32.24,
+          "venda_direta": 32.64
+        },
+        "preco_margem_15_600_brl": {
+          "ifood_entrega": 41.32,
+          "venda_direta": 38.92
+        }
+      }
+    ],
+    "leitura": "No enxuto/casa a 600 pedidos/mês, copo 400 ml, 500/700 ml a preço cheio e combo fecham; promoção 700 ml só fecha no iFood nas premissas; promoção 500 ml continua negativa nos 3 canais e não fecha na 99Food/direta porque a contribuição já nasce negativa. Melhor formato é combo casal, principalmente venda direta a preço cheio."
+  }
 }
