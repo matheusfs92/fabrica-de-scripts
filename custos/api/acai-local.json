@@ -14,13 +14,13 @@
     "pedidos_mes": 600,
     "fixos_mes_brl": 9370,
     "advogado_mes_brl": 328.33,
-    "custos_escondidos_fixos_mes_brl": 1265,
+    "custos_escondidos_fixos_mes_brl": 1348.33,
     "perdas_pct_produto": 3,
     "provisao_13_ferias_mes_brl": 378,
-    "contas_mes_rateadas_brl": 11341.33,
-    "peso_contas_por_pedido_600_brl": 18.9,
+    "contas_mes_rateadas_brl": 11424.67,
+    "peso_contas_por_pedido_600_brl": 19.04,
     "canais": "iFood Entrega 23%+pagamento 3,2%+mensalidade R$150; 99Food Entrega 8,9%+pagamento 3,2%+logística simulada R$6; direta pagamento 1,5%+entrega R$8+marketing/catálogo R$349/mês",
-    "imposto": "Excel aba Açaí local: seletor MEI/Simples Anexo I/Simples Anexo II/Manual. Padrão Simples Anexo I, faturamento 12m R$ 186.480 (600×R$25,90×12), faixa 2, alíquota efetiva 4,11%, imposto R$ 639,42/mês e R$ 1,07/pedido no copo 500 cheio. MEI referência DAS R$ 82/mês e teto R$ 81.000/ano: não cabe nesse faturamento; despesa não reduz faturamento nem DAS. CNAE/anexo confirmar com contador."
+    "imposto": "Excel aba Açaí local: seletor MEI/Simples Anexo I/Simples Anexo II/Manual. Padrão Simples Anexo I, faturamento 12m R$ 186.480 (600×R$25,90×12), faixa 2, alíquota efetiva 4,11%, imposto R$ 639,42/mês e R$ 1,07/pedido no copo 500 cheio. MEI referência DAS 2026 R$ 82,05/mês (comércio/indústria) e teto R$ 81.000/ano: não cabe nesse faturamento; despesa não reduz faturamento nem DAS. CNAE/anexo confirmar com contador."
   },
   "custo_so_acai_se_volume_todo_acai": {
     "aviso": "Limite máximo teórico se ml virasse grama só de açaí, sem complementos; copo real mistura açaí e complementos.",
@@ -51,14 +51,14 @@
         "venda_direta": 4.84
       },
       "lucro_pedido_600_brl": {
-        "ifood_entrega": -11.72,
-        "food99_entrega": -14.38,
-        "venda_direta": -14.64
+        "ifood_entrega": -11.86,
+        "food99_entrega": -14.52,
+        "venda_direta": -14.78
       },
       "pedidos_mes_para_empatar": {
-        "ifood_entrega": 1546,
-        "food99_entrega": 2509,
-        "venda_direta": 2414
+        "ifood_entrega": 1557,
+        "food99_entrega": 2527,
+        "venda_direta": 2431
       },
       "preco_empatar_600_brl": {
         "ifood_entrega": 38.72,
@@ -86,12 +86,12 @@
         "venda_direta": -0.93
       },
       "lucro_pedido_600_brl": {
-        "ifood_entrega": -16.5,
-        "food99_entrega": -19.73,
-        "venda_direta": -20.41
+        "ifood_entrega": -16.64,
+        "food99_entrega": -19.86,
+        "venda_direta": -20.55
       },
       "pedidos_mes_para_empatar": {
-        "ifood_entrega": 4332,
+        "ifood_entrega": 4364,
         "food99_entrega": "não fecha",
         "venda_direta": "não fecha"
       },
@@ -121,14 +121,14 @@
         "venda_direta": 6.63
       },
       "lucro_pedido_600_brl": {
-        "ifood_entrega": -10.92,
-        "food99_entrega": -13.02,
-        "venda_direta": -12.86
+        "ifood_entrega": -11.06,
+        "food99_entrega": -13.16,
+        "venda_direta": -13.0
       },
       "pedidos_mes_para_empatar": {
-        "ifood_entrega": 1397,
-        "food99_entrega": 1929,
-        "venda_direta": 1765
+        "ifood_entrega": 1407,
+        "food99_entrega": 1944,
+        "venda_direta": 1778
       },
       "preco_empatar_600_brl": {
         "ifood_entrega": 41.58,
@@ -156,14 +156,14 @@
         "venda_direta": 2.07
       },
       "lucro_pedido_600_brl": {
-        "ifood_entrega": -15.26,
-        "food99_entrega": -17.48,
-        "venda_direta": -17.41
+        "ifood_entrega": -15.4,
+        "food99_entrega": -17.62,
+        "venda_direta": -17.55
       },
       "pedidos_mes_para_empatar": {
-        "ifood_entrega": 2950,
-        "food99_entrega": 7983,
-        "venda_direta": 5646
+        "ifood_entrega": 2972,
+        "food99_entrega": 8042,
+        "venda_direta": 5686
       },
       "preco_empatar_600_brl": {
         "ifood_entrega": 46.89,
@@ -191,14 +191,14 @@
         "venda_direta": 9.62
       },
       "lucro_pedido_600_brl": {
-        "ifood_entrega": -9.68,
-        "food99_entrega": -10.78,
-        "venda_direta": -9.86
+        "ifood_entrega": -9.82,
+        "food99_entrega": -10.92,
+        "venda_direta": -10.0
       },
       "pedidos_mes_para_empatar": {
-        "ifood_entrega": 1214,
-        "food99_entrega": 1397,
-        "venda_direta": 1216
+        "ifood_entrega": 1223,
+        "food99_entrega": 1407,
+        "venda_direta": 1224
       },
       "preco_empatar_600_brl": {
         "ifood_entrega": 46.89,
@@ -226,14 +226,14 @@
         "venda_direta": 6.97
       },
       "lucro_pedido_600_brl": {
-        "ifood_entrega": -13.05,
-        "food99_entrega": -13.73,
-        "venda_direta": -12.51
+        "ifood_entrega": -13.18,
+        "food99_entrega": -13.87,
+        "venda_direta": -12.65
       },
       "pedidos_mes_para_empatar": {
-        "ifood_entrega": 1882,
-        "food99_entrega": 2195,
-        "venda_direta": 1677
+        "ifood_entrega": 1896,
+        "food99_entrega": 2211,
+        "venda_direta": 1689
       },
       "preco_empatar_600_brl": {
         "ifood_entrega": 54.62,
@@ -261,14 +261,14 @@
         "venda_direta": 16.41
       },
       "lucro_pedido_600_brl": {
-        "ifood_entrega": -6.08,
-        "food99_entrega": -5.36,
-        "venda_direta": -3.07
+        "ifood_entrega": -6.22,
+        "food99_entrega": -5.49,
+        "venda_direta": -3.21
       },
       "pedidos_mes_para_empatar": {
-        "ifood_entrega": 879,
-        "food99_entrega": 838,
-        "venda_direta": 713
+        "ifood_entrega": 886,
+        "food99_entrega": 844,
+        "venda_direta": 718
       },
       "preco_empatar_600_brl": {
         "ifood_entrega": 54.62,
@@ -282,23 +282,23 @@
       "imposto_pedido_brl": 1.89
     }
   ],
-  "leitura": "Com estrutura completa e 600 pedidos/mês nenhum formato fecha; contas do mês pesam R$ 18,90/pedido antes de imposto e mensalidade/marketing do canal. Imposto padrão Simples Anexo I faixa 2: 4,11% efetivo. Promoção 500 ml tem contribuição negativa na 99Food/direta e R$ 2,65 no iFood antes das contas do mês. Melhor formato relativo é combo casal a preço cheio na venda direta, ainda -R$ 3,07/pedido a 600 e empatando perto de 713 pedidos/mês. No enxuto/casa, preço cheio e combo fecham; promoção de 500 ml continua chamariz.",
+  "leitura": "Com estrutura completa e 600 pedidos/mês nenhum formato fecha; contas do mês pesam R$ 19,04/pedido antes de imposto e mensalidade/marketing do canal. Imposto padrão Simples Anexo I faixa 2: 4,11% efetivo. Promoção 500 ml tem contribuição negativa na 99Food/direta e R$ 2,65 no iFood antes das contas do mês. Melhor formato relativo é combo casal a preço cheio na venda direta, ainda -R$ 3,21/pedido a 600 e empatando perto de 718 pedidos/mês. No enxuto/casa, preço cheio e combo fecham; promoção de 500 ml continua chamariz.",
   "excel": "aba Açaí local em custos-delivery-costura.xlsx; amarelo editável, verde fórmula viva; seletor MEI/Simples, imposto/pedido e conta completa por formato",
   "cenario_enxuto_casa": {
-    "premissas": "Sem funcionário e sem aluguel de ponto: casa extra energia/gás/internet R$250 + internet/software R$50 + contador R$100 + manutenção R$50 + marketing R$100 = fixos R$550/mês. Mantém pró-labore do dono R$1.000, reserva equipamento R$50, alvará R$50, jurídico sem funcionário R$66,67, 13º/férias R$0. Contas do mês R$1.716,67; peso R$2,86/pedido em 600 antes de mensalidade/marketing do canal. Perdas de 3% continuam na contribuição.",
+    "premissas": "Sem funcionário e sem aluguel de ponto: casa extra energia/gás/internet R$250 + internet/software R$50 + contador R$100 + manutenção R$50 + marketing R$100 = fixos R$550/mês. Mantém pró-labore do dono R$1.000, reserva equipamento R$50, alvará R$50, jurídico sem funcionário R$66,67, provisão 13º do dono R$83,33. Contas do mês R$1.800,00; peso R$3,00/pedido em 600 antes de mensalidade/marketing do canal. Perdas de 3% continuam na contribuição.",
     "limite": "Casa não é autorização sanitária; licença no endereço, condomínio/vizinho, refrigeração e capacidade de produção precisam confirmar. Sem funcionário não é sem custo do dono.",
     "formatos": [
       {
         "formato": "Copo 400 ml",
         "lucro_pedido_600_brl": {
-          "ifood_entrega": 4.32,
-          "food99_entrega": 1.66,
-          "venda_direta": 1.4
+          "ifood_entrega": 4.18,
+          "food99_entrega": 1.52,
+          "venda_direta": 1.26
         },
         "pedidos_mes_para_empatar": {
-          "ifood_entrega": 252,
-          "food99_entrega": 380,
-          "venda_direta": 427
+          "ifood_entrega": 263,
+          "food99_entrega": 399,
+          "venda_direta": 444
         },
         "preco_empatar_600_brl": {
           "ifood_entrega": 15.7,
@@ -313,12 +313,12 @@
       {
         "formato": "Copo 500 ml — promoção",
         "lucro_pedido_600_brl": {
-          "ifood_entrega": -0.46,
-          "food99_entrega": -3.68,
-          "venda_direta": -4.37
+          "ifood_entrega": -0.6,
+          "food99_entrega": -3.82,
+          "venda_direta": -4.51
         },
         "pedidos_mes_para_empatar": {
-          "ifood_entrega": 704,
+          "ifood_entrega": 736,
           "food99_entrega": "não fecha",
           "venda_direta": "não fecha"
         },
@@ -335,14 +335,14 @@
       {
         "formato": "Copo 500 ml — preço cheio",
         "lucro_pedido_600_brl": {
-          "ifood_entrega": 5.12,
-          "food99_entrega": 3.02,
-          "venda_direta": 3.18
+          "ifood_entrega": 4.98,
+          "food99_entrega": 2.88,
+          "venda_direta": 3.04
         },
         "pedidos_mes_para_empatar": {
-          "ifood_entrega": 227,
-          "food99_entrega": 292,
-          "venda_direta": 312
+          "ifood_entrega": 238,
+          "food99_entrega": 307,
+          "venda_direta": 325
         },
         "preco_empatar_600_brl": {
           "ifood_entrega": 18.56,
@@ -357,14 +357,14 @@
       {
         "formato": "Copo 700 ml — promoção",
         "lucro_pedido_600_brl": {
-          "ifood_entrega": 0.78,
-          "food99_entrega": -1.44,
-          "venda_direta": -1.37
+          "ifood_entrega": 0.65,
+          "food99_entrega": -1.58,
+          "venda_direta": -1.51
         },
         "pedidos_mes_para_empatar": {
-          "ifood_entrega": 480,
-          "food99_entrega": 1209,
-          "venda_direta": 998
+          "ifood_entrega": 501,
+          "food99_entrega": 1267,
+          "venda_direta": 1038
         },
         "preco_empatar_600_brl": {
           "ifood_entrega": 23.87,
@@ -379,14 +379,14 @@
       {
         "formato": "Copo 700 ml — preço cheio",
         "lucro_pedido_600_brl": {
-          "ifood_entrega": 6.36,
-          "food99_entrega": 5.26,
-          "venda_direta": 6.18
+          "ifood_entrega": 6.22,
+          "food99_entrega": 5.12,
+          "venda_direta": 6.04
         },
         "pedidos_mes_para_empatar": {
-          "ifood_entrega": 198,
-          "food99_entrega": 212,
-          "venda_direta": 215
+          "ifood_entrega": 206,
+          "food99_entrega": 222,
+          "venda_direta": 224
         },
         "preco_empatar_600_brl": {
           "ifood_entrega": 23.87,
@@ -401,14 +401,14 @@
       {
         "formato": "Combo casal — promoção",
         "lucro_pedido_600_brl": {
-          "ifood_entrega": 3.0,
-          "food99_entrega": 2.31,
-          "venda_direta": 3.53
+          "ifood_entrega": 2.86,
+          "food99_entrega": 2.17,
+          "venda_direta": 3.39
         },
         "pedidos_mes_para_empatar": {
-          "ifood_entrega": 306,
-          "food99_entrega": 333,
-          "venda_direta": 297
+          "ifood_entrega": 320,
+          "food99_entrega": 349,
+          "venda_direta": 309
         },
         "preco_empatar_600_brl": {
           "ifood_entrega": 31.6,
@@ -423,14 +423,14 @@
       {
         "formato": "Combo casal — preço cheio",
         "lucro_pedido_600_brl": {
-          "ifood_entrega": 9.96,
-          "food99_entrega": 10.69,
-          "venda_direta": 12.97
+          "ifood_entrega": 9.82,
+          "food99_entrega": 10.55,
+          "venda_direta": 12.83
         },
         "pedidos_mes_para_empatar": {
-          "ifood_entrega": 143,
-          "food99_entrega": 127,
-          "venda_direta": 126
+          "ifood_entrega": 150,
+          "food99_entrega": 133,
+          "venda_direta": 131
         },
         "preco_empatar_600_brl": {
           "ifood_entrega": 31.6,
@@ -455,7 +455,7 @@
     "imposto_mes_simulado_brl": 639.42,
     "imposto_pedido_referencia_brl": 1.07,
     "mei": {
-      "das_mensal_referencia_brl": 82,
+      "das_mensal_referencia_brl": 82.05,
       "teto_anual_brl": 81000,
       "cabe_no_padrao": false,
       "limite": "Despesa não reduz faturamento nem DAS; CNAE e demais regras precisam confirmar."
