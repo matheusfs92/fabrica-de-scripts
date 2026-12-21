@@ -14,6 +14,7 @@ A página gigante virou hub + páginas temáticas, como os outros sites. Os núm
 - Impostos e regime: `custos-impostos.html`
 - Motoboy e promoções: `custos-motoboy-promocao.html`
 - Abertura e começar do zero (casa, sem equipamento, enxuto, tudo novo): `custos-comecar-zero.html`
+- Slides automáticos dos dados editados: `custos-slides.html`
 - Qual escolher, cenários, PDF e CSV: `custos-decisao.html`
 - Custos escondidos e fontes: `custos-fontes.html`
 - Visual e contas compartilhados: `custos-ifood-99food.css` e `custos-ifood-99food.js`
@@ -64,3 +65,9 @@ Na página **Começar do zero**, logo depois do seletor de canal do payback e do
 ## Escolha de entrega
 
 Na Calculadora e em Começar do zero, botões grandes escolhem por canal: **motoboy próprio**, **delivery iFood**, **delivery 99Food** ou **combinar Flex**, com percentual de pedidos da loja no Flex. A escolha recalcula comissão, logística/entrega própria, lucro, equilíbrio, preço ideal, recomendação, os 3 exemplos juntos e o PDF dos 3.
+
+## Slides finais de custos operacionais
+
+No final da Calculadora e de Começar do zero, a apresentação **Quanto sobra de verdade?** fecha a página com 12 slides: capa, slide da simulação editada, um slide por exemplo com lucro gigante por canal, pizza animada e clicável do custo total, imposto, entrega comparada, custos fixos, ranking de lucro, começar do zero e decisão final. Tem anterior/próximo, arrasto no celular, pontos, progresso, teclado, tela cheia quando o navegador permite, PDF dos slides e ZIP com imagens PNG. Os números acompanham os 3 exemplos e a entrega/Flex/transição escolhidos.
+
+A página **Slides** lê o estado salvo neste aparelho, atualiza ao abrir, ao focar a aba e quando outra aba salva uma edição. O botão **Abrir slides em nova aba** fica no bloco dos exemplos e no topo da apresentação.
