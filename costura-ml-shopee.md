@@ -20,3 +20,4 @@ Segunda lista: coleção verão/inverno com sazonalidade mensal, tecido parado/e
 - Cenários sem funcionário, prestador MEI, autônomo e CLT, com advogado mensal, consultas/ano, acordo, honorários, multa, FGTS/verbas e chance de processo no ano.
 - Padrão sem funcionário: R$ 121,33/mês. Entra em lucro, preço ideal, pizza, PDF/CSV e API `costura/api/juridico.json`.
 - Simulação editável, sem promessa de resultado jurídico.
+- Auditoria 21/12/2026 (`20261221auditoria2`): página internacional agora inclui a reserva (padrão R$ 121,33/mês, editável) no lucro, pizza, exemplos, preço ideal, PDF e CSV — dividir a reserva se vende no Brasil e lá fora. Etsy/EUA câmbio R$ 5,40: biquíni R$ 51,99/peça, maiô R$ 73,55, short R$ 39,49. Plano de produção e sazonalidade recalculam por volume, com fixos e jurídico diluindo certo.
