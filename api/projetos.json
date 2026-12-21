@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21T14:12:55.981728+00:00",
+ "atualizado_em": "2026-12-21T20:33:43.795426+00:00",
  "projetos_principais": [
   {
    "id": "emprego-no-brasil",
@@ -154,6 +154,11 @@
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-produtos.html"
   },
   {
+   "arquivo": "costura-slides.html",
+   "titulo": "Slides da Costura — vendeu, gastou, sobrou",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-slides.html"
+  },
+  {
    "arquivo": "criador-de-aplicativos.html",
    "titulo": "Criador de Aplicativos Profissional — Fábrica de JavaScript",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/criador-de-aplicativos.html"
@@ -204,8 +209,13 @@
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-impostos.html"
   },
   {
+   "arquivo": "custos-metas-api.html",
+   "titulo": "Meta de pedidos e API pública — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-metas-api.html"
+  },
+  {
    "arquivo": "custos-motoboy-promocao.html",
-   "titulo": "Motoboy e promoções — Custos iFood x 99Food",
+   "titulo": "Motoboy e promoção sem prejuízo — Custos iFood x 99Food",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-motoboy-promocao.html"
   },
   {

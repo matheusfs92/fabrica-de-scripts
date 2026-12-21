@@ -37,18 +37,4 @@
 - Dê crédito: 'Dados: projetos do Matheus Farias (@matheusfs1992)' com link para a página do projeto.
 - Esta API é somente leitura (GET, JSON estático, sem chave). Nada aqui compra, vende, posta ou altera qualquer projeto.
 
-Atualizado em: 2026-12-21T14:12:55.981728+00:00
-
-## Custos iFood x 99Food
-- Site: https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food.html
-- Meta de pedidos e API: https://matheusfs92.github.io/fabrica-de-scripts/custos-metas-api.html
-- API pública: https://matheusfs92.github.io/fabrica-de-scripts/custos/api/index.json
-- Custos escondidos Delivery (dono, perdas, equipamento, alvará, uniforme): https://matheusfs92.github.io/fabrica-de-scripts/custos/api/ocultos.json
-- Reserva advogado/processo: https://matheusfs92.github.io/fabrica-de-scripts/custos/api/juridico.json
-- Provisão 13º/férias/encargos Delivery: https://matheusfs92.github.io/fabrica-de-scripts/custos/api/folha.json
-- Açaí local São Leopoldo (prints, receita estimada editável): https://matheusfs92.github.io/fabrica-de-scripts/custos/api/acai-local.json
-- Comparação enxuta açaí x xis x cachorro-quente (mesma base casa/sem funcionário): https://matheusfs92.github.io/fabrica-de-scripts/custos/api/comparacao-enxuta.json
-- Costura custos escondidos: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/ocultos.json
-- Costura reserva advogado/processo: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/juridico.json
-- Costura provisão 13º/férias/encargos: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/folha.json
-- Regra: não inventar taxa; custo logístico da 99Food confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico.
+Atualizado em: 2026-12-21T20:33:43.795426+00:00
