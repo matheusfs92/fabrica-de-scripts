@@ -156,7 +156,8 @@ function anuncioTexto(){
 }
 function planoProducao(){
  const m=melhor(), meta=+S.metaLucroMes||0;
- const pecasMeta=m.lucro>0?Math.ceil(meta/m.lucro):Infinity;
+ let pecasMeta=Infinity;
+ if(m.antesFixos>0){let lo=1,hi=50000;if(conta(m.canal,{pecas:hi}).lucroMes>=meta){while(lo<hi){const mid=Math.floor((lo+hi)/2);if(conta(m.canal,{pecas:mid}).lucroMes>=meta)hi=mid;else lo=mid+1}pecasMeta=lo}}
  const pecasSemana=isFinite(pecasMeta)?Math.ceil(pecasMeta/4.33):Infinity;
  const tecidoComprar=isFinite(pecasMeta)?S.metragem*pecasMeta*(1+S.perda/100):Infinity;
  const horas=isFinite(pecasMeta)?pecasMeta*S.tempo/60:Infinity;
@@ -194,7 +195,7 @@ function pizzaHTML(c,compacta){
   return `<button type="button" data-fatia="${n}" class="${sel?'sel':''} ${dim?'dim':''}" aria-pressed="${sel}"><i style="background:${CORES[i%CORES.length]}"></i><span class="nome">${n}</span><span class="val"><b>${pct(v/total*100)} · ${fmt(v)}</b><small>${fmt(v*c.pecas)}/mês</small></span></button>`}).join('');
  return `<div class="${compacta?'print-pizza':'pizza-wrap'}"><svg class="pizza-svg" viewBox="0 0 120 120" role="img" aria-label="Pizza do custo total">${paths}${centro}</svg><div class="legenda">${legenda}</div></div><p class="pizza-nota">${c.lucro>=0?'Fatias somam 100% do preço de '+fmt(c.preco)+'.':'Custo passa do preço: fatias somam 100% do custo total e falta '+fmt(Math.abs(c.lucro))+' por peça.'}</p>`;
 }
-function cardCanal(c,ehMelhor){const sel=CANAL_SEL===c.canal;return `<button type="button" class="card ${sel?'sel':''}" data-canal="${c.canal}" aria-pressed="${sel}"><p class="kicker">${c.envioRotulo}</p><h3>${c.nome}${ehMelhor?'<span class="selo-melhor">★ MELHOR</span>':''}</h3><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small style="font-size:15px;color:var(--mut)"> /peça</small></div><p><b>${fmt(c.lucroMes)}/mês</b> · margem ${pct(c.margem)}<br>Antes dos fixos ${fmt(c.antesFixos)} · equilíbrio ${isFinite(c.equilibrio)?c.equilibrio+' peças/mês':'não fecha'}<br>Preço ideal: <b>${fmt(precoIdeal(c.canal))}</b></p></button>`}
+function cardCanal(c,ehMelhor){const sel=CANAL_SEL===c.canal;return `<button type="button" class="card ${sel?'sel':''}" data-canal="${c.canal}" aria-pressed="${sel}"><p class="kicker">${c.envioRotulo}</p><h3>${c.nome}${ehMelhor?'<span class="selo-melhor">★ MELHOR</span>':''}</h3><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small style="font-size:15px;color:var(--mut)"> /peça</small></div><p><b>${fmt(c.lucroMes)}/mês</b> · margem ${pct(c.margem)}<br>Antes dos fixos e jurídico ${fmt(c.antesFixos)} · equilíbrio ${isFinite(c.equilibrio)?c.equilibrio+' peças/mês':'não fecha'}<br>Preço ideal: <b>${fmt(precoIdeal(c.canal))}</b></p></button>`}
 function exemplosJuntos(){
  return Object.entries(EXEMPLOS).map(([k,ex])=>{const cs=canais(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],ativo=k===EXEMPLO_ATIVO;
  return `<article class="exemplo-card ${ativo?'selecionado':''}" data-exemplo-card="${k}"><button type="button" class="exemplo-top exemplo-escolher" data-exemplo-escolher="${k}" aria-pressed="${ativo}" aria-label="Simular ${ex.nome}">${ilustracao(k)}<span class="exemplo-nome">${ex.nome}${ativo?'<span class="exemplo-check" aria-hidden="true">✓ selecionado</span>':''}</span><span>${fmt(ex.preco)} · ${ex.pecas} peças/mês</span><span class="exemplo-dica">Toca para simular ↑</span></button><div class="exemplo-canais" role="group" aria-label="Canal de venda de ${ex.nome}">${cs.map(c=>{const sel=ativo&&CANAL_SEL===c.canal;return `<button type="button" class="exemplo-canal ${c.canal===m.canal?'melhor':''} ${sel?'selecionado':''}" data-exemplo-canal="${k}" data-canal-escolher="${c.canal}" aria-pressed="${sel}" aria-label="Simular ${ex.nome} em ${c.nome}"><small>${c.nome}${c.canal===m.canal?' ★ MELHOR':''}${sel?' · ✓':''}</small><span class="exemplo-valores"><span class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}</span><span class="exemplo-mes">${fmt(c.lucroMes)}/mês · ${pct(c.margem)}</span></span></button>`}).join('')}</div><details class="fonte" ${ativo?'open':''}><summary>Fonte e limite do exemplo</summary><p>${ex.nota}</p></details></article>`}).join('');
@@ -293,7 +294,7 @@ function sazonalidade(){
  const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
  const fatores=[S.veraoPct,S.veraoPct,115,90,75,S.invernoPct,S.invernoPct,80,95,115,130,S.veraoPct];
  const m=melhor();
- return meses.map((mes,i)=>({mes,fator:fatores[i],pecas:Math.round(S.pecas*fatores[i]/100),lucro:m.lucro*S.pecas*fatores[i]/100}));
+ return meses.map((mes,i)=>{const pecas=Math.max(1,Math.round(S.pecas*fatores[i]/100));return{mes,fator:fatores[i],pecas,lucro:conta(m.canal,{pecas}).lucroMes}});
 }
 function tecidoParado(){
  const valor=S.tecidoEstoqueM*S.precoMetro;
