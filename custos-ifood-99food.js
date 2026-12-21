@@ -138,7 +138,7 @@ function conta(lado,opcoes){
  const fixoPedido=somaFixos()/pedidos, mensalidadePedido=mensalidade/pedidos;
  const custoPedido=comissao+pagamento+saque+pl.entrega+produto+num('embalagem')+imposto+promo+outros+fixoPedido+mensalidadePedido;
  const lucro=ticket-custoPedido, margem=ticket?lucro/ticket*100:0;
- return{lado,planoNome:pl.nome,...pl,ticket,pedidos,receita,mensalidade,mensalidadePedido,comissao,pagamento,saque,produto,imposto,impostoMes:imp.total,impostoInfo:imp,promo,outros,fixoPedido,custoPedido,lucro,lucroMes:lucro*pedidos,margem,lucroAntesFixo:lucro+fixoPedido,margemAntesFixo:ticket?(lucro+fixoPedido)/ticket*100:0,contribuicaoMesAntesFixo:(lucro+fixoPedido)*pedidos,
+ return{lado,nome:pl.nome,planoNome:pl.nome,...pl,embalagem:num('embalagem'),ticket,pedidos,receita,mensalidade,mensalidadePedido,comissao,pagamento,saque,produto,imposto,impostoMes:imp.total,impostoInfo:imp,promo,outros,fixoPedido,custoPedido,lucro,lucroMes:lucro*pedidos,margem,lucroAntesFixo:lucro+fixoPedido,margemAntesFixo:ticket?(lucro+fixoPedido)/ticket*100:0,contribuicaoMesAntesFixo:(lucro+fixoPedido)*pedidos,
  plataforma:comissao+pagamento+saque+pl.entrega+mensalidadePedido};
 }
 function equilibrio(lado,planoForcado){
@@ -494,6 +494,48 @@ function recomendacaoExemplosJuntos(dados){
  return{maiorLucro,menorCasa,melhorMargem,
   texto:`<b>Leitura dos 3 juntos:</b> maior lucro mensal nesta simulação é <b>${maiorLucro.nome}</b> no canal <b>${maiorLucro.melhor.nome}</b> (${fmt(maiorLucro.melhor.lucroMes)}/mês). Menor custo para começar em casa é <b>${menorCasa.nome}</b> (${fmt(menorCasa.comecar[0].totalMeio)} no ponto médio). Melhor margem do canal vencedor é <b>${melhorMargem.nome}</b> (${pctFmt(melhorMargem.melhor.margem)}). Ticket, fixos e investimento são diferentes em cada exemplo, então isto compara cenários, não promete que um nicho sempre vence.`};
 }
+
+const CORES_PIZZA_CUSTOS=['#0f766e','#f59e0b','#dc2626','#2563eb','#7c3aed','#0891b2','#475569','#db2777','#65a30d','#16a34a'];
+function dadosPizzaCustos(r){
+ const ticket=Number(r.ticket??r.preco)||0;
+ const fatias=[
+  ['Produto / reposição',r.produto||0],
+  ['Embalagem',r.embalagem||0],
+  ['Comissão da plataforma',r.comissao||0],
+  ['Pagamento / saque',(r.pagamento||0)+(r.saque||0)],
+  ['Entrega / logística',r.entrega||0],
+  ['Imposto',r.imposto||0],
+  ['Custos fixos rateados',r.fixoPedido||0],
+  ['Mensalidade rateada',r.mensalidadePedido||0],
+  ['Promoção / marketing / desconto',(r.promo||0)+(r.outros||0)+(r.marketing||0)+(r.desconto||0)]
+ ].filter(([,v])=>v>0.004).map(([nome,valor],i)=>({nome,valor,cor:CORES_PIZZA_CUSTOS[i%CORES_PIZZA_CUSTOS.length]}));
+ const totalCustos=fatias.reduce((t,f)=>t+f.valor,0);
+ const lucro=Number(r.lucro)||0;
+ if(lucro>0.004)fatias.push({nome:'Lucro',valor:lucro,cor:'#16a34a'});
+ const base=lucro>0.004?ticket:totalCustos;
+ fatias.forEach(f=>{f.pct=base?f.valor/base*100:0;f.mes=f.valor*(r.pedidos||0)});
+ return{fatias,totalCustos,base,lucro,ticket,pedidos:r.pedidos||0,somaPct:fatias.reduce((t,f)=>t+f.pct,0)};
+}
+function pizzaCustosHTML(r,modo){
+ const d=dadosPizzaCustos(r), C=2*Math.PI*42; let acumulado=0;
+ const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
+ const circulos=d.fatias.map(f=>{
+  const comprimento=C*f.pct/100, inicio=acumulado; acumulado+=comprimento;
+  return `<circle cx="60" cy="60" r="42" fill="none" stroke="${f.cor}" stroke-width="22" stroke-dasharray="${Math.max(0,comprimento-1.2).toFixed(2)} ${(C-comprimento+1.2).toFixed(2)}" stroke-dashoffset="${(-inicio).toFixed(2)}" transform="rotate(-90 60 60)"><title>${f.nome}: ${pctFmt(f.pct)} · ${fmt(f.valor)}/pedido</title></circle>`;
+ }).join('');
+ const legenda=d.fatias.map(f=>`<li><i style="background:${f.cor}"></i><span><b>${f.nome}</b><small>${pctFmt(f.pct)} · ${fmt(f.valor)}/pedido · ${fmt(f.mes)}/mês</small></span></li>`).join('');
+ const leitura=d.lucro>=0
+  ?`Fatias somam <b>100% do ticket</b>: custos ${fmt(d.totalCustos)}/pedido + lucro ${fmt(d.lucro)}/pedido.`
+  :`Fatias somam <b>100% do custo total</b> de ${fmt(d.totalCustos)}/pedido. O ticket é ${fmt(d.ticket)}, então faltam <b>${sinal(d.lucro)}/pedido</b>.`;
+ return `<div class="pizza-custos ${modo==='print'?'pizza-print':''}">
+  <div class="pizza-cabeca"><b>🍕 Custo total da operação — ${r.nome}</b><span>${leitura}</span></div>
+  <div class="pizza-corpo">
+   <svg class="pizza-svg" viewBox="0 0 120 120" role="img" aria-label="Gráfico de pizza dos custos de ${r.nome}">${circulos}<circle cx="60" cy="60" r="29" fill="var(--card,#fff)"/><text x="60" y="56" text-anchor="middle" class="pizza-centro-rotulo">CUSTO</text><text x="60" y="70" text-anchor="middle" class="pizza-centro-valor">${fmt(d.totalCustos)}</text><text x="60" y="81" text-anchor="middle" class="pizza-centro-rotulo">/ pedido</text></svg>
+   <ul class="pizza-legenda">${legenda}</ul>
+  </div>
+ </div>`;
+}
+
 function renderExemplosJuntos(){
  const alvo=$('exemplosJuntos');
  if(!alvo||alvo.closest('[aria-hidden="true"]'))return null;
@@ -507,6 +549,7 @@ function renderExemplosJuntos(){
   <p>Melhor canal: <b>${d.melhor.nome}</b>, <b class="${d.melhor.lucroMes>=0?'pos':'neg'}">${sinal(d.melhor.lucroMes)}/mês</b>. Imposto: <b>${fmt(d.impostoMes)}/mês</b> (${d.imposto.rotulo}, ${d.imposto.efetiva.toFixed(2).replace('.',',')}%). Custos fixos: <b>${fmt(d.fixos)}/mês</b> (${fmt(d.a.fixoPedido)}/pedido).</p>
   <div class="rolagem"><table><tr><th>Canal</th><th>Pedidos</th><th>Antes dos fixos/pedido</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Margem</th></tr>
   ${canalLinha(d.a)}${canalLinha(d.b)}${canalLinha(d.direta)}${canalLinha(d.sozinha)}</table></div>
+  ${pizzaCustosHTML(d.melhor,'tela')}
   <div class="resultado">
    <div class="linha">Transição plataformas → direta/off (${Math.round(d.transicao.pctDireta*100)}% direta)<b class="${d.transicao.lucro>=0?'pos':'neg'}">${sinal(d.transicao.lucro)}/pedido · ${sinal(d.transicao.lucroMes)}/mês</b></div>
    <div class="linha">Começar em casa — ponto médio<b>${fmt(d.comecar[0].totalMeio)} · faixa ${fmt(d.comecar[0].totalMin)} a ${fmt(d.comecar[0].totalMax)}</b></div>
@@ -541,6 +584,7 @@ function gerarRelatorio3Exemplos(){
     ${canalBox(d.b.nome,d.b,d.melhor===d.b)}
     ${canalBox('Venda direta · motoboy próprio',d.direta,d.melhor===d.direta)}
    </div>
+   ${pizzaCustosHTML(d.melhor,'print')}
    <div class="print-exemplo-rodape">
     <span><b>Imposto:</b> ${fmt(d.impostoMes)}/mês (${d.imposto.rotulo})</span>
     <span><b>Fixos:</b> ${fmt(d.fixos)}/mês</span>
