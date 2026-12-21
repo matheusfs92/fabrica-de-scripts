@@ -45,3 +45,9 @@ Costura melhorias 21/12/2026: FAQ atualizado (biquíni ML R$ 7,56, Shopee -R$ 0,
 - Lucro final ponderado pelas peças de cada canal. Fixos, imposto, jurídico, escondidos e 13º/férias entram **uma vez só**. Entra em cards, exemplos juntos, lucro final grande, pizza, decisão, slides (9 slides), PDF/CSV, Excel (coluna I + linhas 107–120 da aba Costura; coluna N dos Exemplos) e API (`exemplos.json`, `comparacao-enxuta.json`, `metodologia.json`).
 - Biquíni a 77 peças/mês no mix padrão: combinado **−R$ 1,31/peça (−R$ 100,73/mês)**, equilíbrio 84 peças/mês, imposto R$ 276,89/mês, ⭐ recomendado combinado **R$ 115,52**, 🎯 meta combinada **R$ 125,29**. Maiô combinado −R$ 5,15/peça (rec. R$ 155,96); short −R$ 2,98/peça (rec. R$ 95,58).
 - Correção junto: preço da meta agora fecha margem **e** lucro em reais (vale a maior exigência), igual ao Excel. Site e Excel conferidos centavo a centavo no recomendado/meta dos 4 canais. Versão `20261221combinado1`.
+
+## Valores recomendados nos campos (21/12/2026)
+- Cada campo principal mostra **⭐ recomendado** com nota curta (produto/exemplo, canais, máquina, fixos, imposto, ⚖️ advogado/processo, 🕳️ escondidos, 🎄 13º/férias, metas, capacidade e tecido detalhado).
+- Campo zerado com recomendado maior que zero ganha alerta **⚠️ zerado** (ex.: advogado mensal zerado → recomendado R$ 80,00/mês).
+- **Nunca sobrescreve sozinho**: só troca ao tocar em **usar recomendado** no campo, ou no botão **⭐ Aplicar recomendados** da barra, que pede confirmação antes. Depois de aplicar, o campo continua editável.
+- Versão `20261221recomendados1`.

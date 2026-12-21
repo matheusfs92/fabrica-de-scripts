@@ -381,6 +381,94 @@ function custoTecidoDetalhado(){
  return{tecido,forro,aviamento:avi,total:tecido+forro+avi};
 }
 
+
+// ---- Valores recomendados nos campos principais ----
+// Mostra o recomendado ao lado do campo. NUNCA sobrescreve sozinho:
+// só troca quando o Matheus toca em "usar recomendado" (ou confirma aplicar todos).
+// Depois de aplicar, o campo continua editável normalmente.
+const RECOMENDADOS={
+ valorHora:[18,'money','hora de costura de referência'],perda:[8,'pct','perda/corte do material'],
+ devolucao:[6,'pct','troca/devolução esperada'],freteVolta:[14,'money','frete de volta da troca'],
+ anuncios:[5,'pct','anúncio sobre o preço'],tempoAtendimento:[15,'num','min por troca'],
+ pctRevendavel:[70,'pct','peça revendável após troca'],comissaoDevolvida:[50,'pct','comissão devolvida na troca'],
+ mlComissao:[14,'pct','confirmar categoria/reputação'],mlEnvio:[8.15,'money','confirmar peso/preço'],
+ mlFull:[0.45,'money','armazenagem Full/peça'],shopeeCopart:[5,'money','coparticipação se aplicável'],
+ freteProprio:[16,'money','motoboy/correio próprio'],pagDireta:[1.5,'pct','pagamento venda direta'],flex:[50,'pct','metade loja, metade plataforma'],
+ maquinaPreco:[1326,'money','doméstica nova; local Singer M1605 R$ 899'],maquinaMeses:[36,'num','meses para diluir a máquina'],
+ manutMes:[25,'money','manutenção da máquina/mês'],energiaPeca:[0.18,'money','energia por peça'],
+ fixoAluguel:[0,'money','casa = 0; ponto muda aqui'],fixoEnergia:[90,'money','energia do mês'],fixoInternet:[80,'money','internet do mês'],
+ fixoEquipe:[0,'money','sem funcionário; sem 13º/férias aqui'],fixoContador:[120,'money','contador/mês'],fixoSoftware:[49,'money','sistema/catálogo'],
+ fixoMarketing:[150,'money','divulgação local'],fixoOutros:[60,'money','outros fixos'],
+ dasMei:[82.05,'money','DAS MEI comércio/indústria 2026'],icms:[12,'pct','confirmar UF/benefício'],
+ comprasNotaPct:[70,'pct','compras com nota'],mono:[0,'pct','monofásico, confirmar'],margemReal:[15,'pct','margem Lucro Real simplificado'],aliquotaManual:[6,'pct','só se usar manual'],
+ juridicoAdvogadoMes:[80,'money','advogado/plano mensal'],juridicoConsultaAno:[400,'money','consultas no ano'],
+ juridicoFuncionarios:[1,'num','pessoas no cenário'],juridicoSalario:[1800,'money','salário de referência'],
+ juridicoMesesVerbas:[2,'num','meses de FGTS/verbas'],juridicoAcordo:[3000,'money','acordo provável'],
+ juridicoHonorarios:[2000,'money','honorários/custas'],juridicoMulta:[1000,'money','multa/indenização'],
+ juridicoChanceAno:[5,'pct','chance de 1 processo/ano'],
+ ocultoProlaboreMes:[500,'money','gestão/vendas do dono'],ocultoDecimoDonoMeses:[1,'num','13º do dono: meses/ano'],
+ ocultoPerdasPct:[2,'pct','perdas/defeito além do corte'],ocultoEquipamentoValor:[1800,'money','outros equipamentos'],
+ ocultoEquipamentoMeses:[36,'num','guardar em meses'],ocultoAlvaraAno:[600,'money','alvará/licenças ano'],
+ ocultoUniformePessoaAno:[480,'money','uniforme/exame/treino pessoa/ano'],ocultoPessoas:[0,'num','sem funcionário'],
+ folhaFuncionarios:[0,'num','sem funcionário no padrão'],folhaSalario:[1800,'money','salário médio CLT'],
+ folhaMeses:[12,'num','meses trabalhados no ano'],folhaEncargosPct:[8,'pct','FGTS sobre 13º/férias'],
+ metaMargem:[20,'pct','meta de margem'],metaLucro:[15,'money','meta de lucro/peça'],metaLucroMes:[2000,'money','meta de lucro/mês'],
+ horasLivresDia:[3,'num','manhãs livres'],diasSemana:[5,'num','dias por semana'],
+ metragem:[0.35,'num','m de tecido/peça'],largura:[1.4,'num','largura do tecido (m)'],precoMetro:[39.99,'money','lycra poliamida referência'],
+ forroMetro:[0.2,'num','m de forro/peça'],precoForro:[24,'money','forro R$/m'],bojo:[3.5,'money','bojo/peça'],
+ elastico:[1.2,'money','elástico/peça'],linha:[0.5,'money','linha/peça'],etiqueta:[0.4,'money','etiqueta/peça']
+};
+function valorRecomendado(id){
+ const ex=EXEMPLOS[EXEMPLO_ATIVO];
+ const dinamico={preco:[ex.preco,'money','preço do exemplo '+ex.nome],pecas:[ex.pecas,'num','capacidade só de manhã do exemplo'],
+  tecido:[ex.tecido,'money','tecido do exemplo'],aviamento:[ex.aviamento,'money','aviamento do exemplo'],
+  embalagem:[ex.embalagem,'money','embalagem do exemplo'],tempo:[ex.tempo,'num','min/peça do exemplo'],
+  rbt12:[Math.round(S.preco*S.pecas*12),'money','preço × peças × 12 meses'],
+  regime:['simples','text','Simples Nacional'],anexo:['I','text','Anexo I comércio/indústria'],
+  juridicoVinculo:['sem','text','sem funcionário']};
+ const r=dinamico[id]||RECOMENDADOS[id];if(!r)return null;
+ return{valor:r[0],formato:r[1],nota:r[2]};
+}
+function rotuloRecomendado(rec){
+ if(rec.formato==='money')return fmt(rec.valor);
+ if(rec.formato==='pct')return pct(rec.valor);
+ if(rec.formato==='text')return{simples:'Simples Nacional',I:'Anexo I',sem:'Sem funcionário'}[rec.valor]||rec.valor;
+ return String(rec.valor).replace('.',',');
+}
+function montarRecomendados(){
+ if(typeof document==='undefined')return;
+ document.querySelectorAll('input[id],select[id]').forEach(e=>{
+  const id=e.id;if(!valorRecomendado(id)||document.querySelector('[data-rec-hint="'+id+'"]'))return;
+  if(id==='mixML'||id==='mixShopee'||id==='mixDireta')return;
+  const hint=document.createElement('span');hint.className='rec-hint';hint.dataset.recHint=id;
+  e.insertAdjacentElement('afterend',hint);
+ });
+ atualizarRecomendados();
+}
+function atualizarRecomendados(){
+ if(typeof document==='undefined')return;
+ document.querySelectorAll('[data-rec-hint]').forEach(hint=>{
+  const id=hint.dataset.recHint,e=$(id),rec=valorRecomendado(id);if(!e||!rec)return;
+  const atual=e.tagName==='SELECT'?e.value:parseFloat(String(e.value).replace(',','.'));
+  const igual=rec.formato==='text'?String(atual)===String(rec.valor):isFinite(atual)&&Math.abs(atual-rec.valor)<0.005;
+  const zerado=rec.formato!=='text'&&(!isFinite(atual)||atual===0)&&rec.valor>0;
+  hint.className='rec-hint'+(igual?' rec-ok':zerado?' rec-alerta':'');
+  hint.innerHTML=igual
+   ?'⭐ recomendado: <b>'+rotuloRecomendado(rec)+'</b> ✓ <small>'+rec.nota+'</small>'
+   :(zerado?'⚠️ <b>zerado</b> · ':'')+'⭐ recomendado: <b>'+rotuloRecomendado(rec)+'</b> <small>'+rec.nota+'</small> <button type="button" class="rec-btn" data-aplicar-rec="'+id+'">usar recomendado</button>';
+ });
+ document.querySelectorAll('[data-aplicar-rec]').forEach(b=>b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();aplicarRecomendado(b.dataset.aplicarRec)});
+}
+function aplicarRecomendado(id){
+ const rec=valorRecomendado(id),e=$(id);if(!rec||!e)return false;
+ S[id]=rec.valor;e.value=rec.valor;salvar();render();
+ return true;
+}
+function aplicarTodosRecomendados(){
+ let n=0;document.querySelectorAll('[data-rec-hint]').forEach(h=>{if(aplicarRecomendado(h.dataset.recHint))n++});
+ return n;
+}
+
 function montarDeck(){
  const main=document.querySelector('main');if(!main||$('deck'))return;
  const deck=document.createElement('div');deck.className='deck';deck.id='deck';
@@ -653,8 +741,9 @@ function montarPainelMelhorias(){
  <p class="mini">Comparação honesta: delivery enxuto a 600 pedidos/mês em casa, sem funcionário, já pagando dono e 13º do dono. Costura no volume do exemplo atual. Lucro por unidade não é promessa de demanda.</p>`;
  const nav=document.querySelector('.pagenav');if(nav&&nav.nextSibling)main.insertBefore(sec,nav.nextSibling);else main.prepend(sec);
  ['capHorasManha','capDiasSemana'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('input',render)});
- const barra=document.createElement('div');barra.className='aplicar-barra';barra.innerHTML=`<button class="btn teal" type="button" id="aplicarTudoCostura">✅ Aplicar mudanças</button><span id="aplicarTudoStatus" aria-live="polite">Recalcula ao digitar; aplicar confirma na tela.</span>`;
+ const barra=document.createElement('div');barra.className='aplicar-barra';barra.innerHTML=`<button class="btn teal" type="button" id="aplicarTudoCostura">✅ Aplicar mudanças</button><button class="btn" type="button" id="aplicarRecomendadosCostura">⭐ Aplicar recomendados</button><span id="aplicarTudoStatus" aria-live="polite">Recalcula ao digitar; aplicar confirma na tela.</span>`;
  document.body.appendChild(barra);
+ const btnRec=document.getElementById('aplicarRecomendadosCostura');if(btnRec)btnRec.onclick=()=>{if(!confirm('Aplicar os valores recomendados nos campos principais desta página? Os teus valores atuais desses campos serão trocados.'))return;const n=aplicarTodosRecomendados();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>⭐ Recomendados aplicados</b> em '+n+' campos. Podes editar qualquer um depois.'};
  document.getElementById('aplicarTudoCostura').onclick=()=>{salvar();render();const cs=canais(),m=melhor(),imp=impostoMes(S.preco*S.pecas),oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML=`<b>✅ Aplicado às ${new Date().toLocaleTimeString('pt-BR')}.</b> Melhor ${m.nome}: ${fmt(m.lucro)}/peça · 🔀 combinado ${contaCombinada().rotuloMix}: ${fmt(contaCombinada().lucro)}/peça · imposto ${fmt(imp.total)}/mês · 13º da dona ${fmt(oc.decimoDonoMes)}/mês.`};
 }
 function renderPainelMelhorias(cs){
@@ -694,7 +783,7 @@ function render(){
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioShopee===S.envioShopee));
  const fo=$('flexOut');if(fo)fo.textContent=S.flex+'% loja · '+(100-S.flex)+'% plataforma';
  const dO=$('diretaOut');if(dO)dO.textContent='combinado: '+contaCombinada().rotuloMix;
- sincronizarDeck(cs4); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura(); renderLucroFinal(cs); renderSlides(cs,m,selC); renderPainelMelhorias(cs);
+ sincronizarDeck(cs4); atualizarRecomendados(); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura(); renderLucroFinal(cs); renderSlides(cs,m,selC); renderPainelMelhorias(cs);
  document.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.canal;FATIA_SEL=null;render()});
  document.querySelectorAll('[data-fatia]').forEach(el=>el.onclick=()=>{FATIA_SEL=FATIA_SEL===el.dataset.fatia?null:el.dataset.fatia;render()});
  document.querySelectorAll('[data-exemplo-escolher]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploEscolher,null,true));
@@ -715,7 +804,7 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  preencher();
  const tema=$('tema');const aplicarTema=()=>{const escuro=localStorage.getItem('costuraTema')==='escuro';document.documentElement.classList.toggle('dark',escuro);if(tema)tema.textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro'};aplicarTema();
  if(tema)tema.onclick=()=>{localStorage.setItem('costuraTema',document.documentElement.classList.contains('dark')?'claro':'escuro');aplicarTema()};
- montarMenuEnxuto(); montarPainelMelhorias(); montarDeck(); montarLucroFinal(); montarExemploLocal(); montarSlides();
+ montarMenuEnxuto(); montarPainelMelhorias(); montarDeck(); montarLucroFinal(); montarExemploLocal(); montarSlides(); montarRecomendados();
  document.querySelectorAll('input,select').forEach(e=>{if(e.id==='deckPreco'||e.id==='deckPecas'||e.id==='mixML'||e.id==='mixShopee'||e.id==='mixDireta')return;e.addEventListener('input',render);e.addEventListener('change',render)});
  document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemplo));
  document.querySelectorAll('[data-envio-ml]').forEach(b=>b.onclick=()=>{S.envioML=b.dataset.envioMl;salvar();render()});
@@ -735,4 +824,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={valorRecomendado,rotuloRecomendado,RECOMENDADOS,montarRecomendados,atualizarRecomendados,aplicarRecomendado,aplicarTodosRecomendados,conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};

@@ -68,5 +68,9 @@
   "modo_combinado": {
     "formula": "lucro_combinado/peça = peso_ML×lucro_ML + peso_Shopee×lucro_Shopee + peso_direta×lucro_direta, pesos somando 1 (padrão 40/40/20, editável no site e no Excel). Cada canal rateia fixos/jurídico/escondidos/13º pelo total de peças, então a média ponderada conta essas contas uma vez só. Imposto é o mesmo da receita total. Recomendado combinado = menor preço com margem ponderada de 15%; meta combinada fecha margem e lucro em reais.",
     "capacidade": "o mix não muda o tempo total de costura; peças por canal = total × peso de cada canal"
+  },
+  "valores_recomendados_campos": {
+    "regra": "cada campo principal mostra valor recomendado com nota; campo zerado com recomendado > 0 ganha alerta; nunca sobrescreve sem clique em usar recomendado ou confirmação em aplicar recomendados",
+    "exemplo": "advogado mensal recomendado R$ 80/mês; consultas R$ 400/ano; acordo R$ 3.000; honorários R$ 2.000; multa R$ 1.000; chance 5%/ano"
   }
 }
