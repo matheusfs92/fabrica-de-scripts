@@ -1,37 +1,37 @@
 {
   "atualizado_em": "2026-12-21",
   "moeda": "BRL",
-  "aviso": "Estimativa editável na base só de manhã (3h por manhã, 5 dias/semana; volume de cada exemplo pela capacidade do tempo da peça). Confirmar taxa no app/contrato, categoria, peso e reputação.",
+  "aviso": "Estimativa editável. Abre no plano enxuto lucrativo só de manhã (3h por manhã, 5 dias/semana; casa, sem funcionário/aluguel, marketing R$ 30, software R$ 0, outros R$ 20, contador R$ 60, energia/internet R$ 60 cada, anúncios 2%, manutenção R$ 15/mês; imposto, advogado, escondidos, pró-labore + 13º da dona e tempo continuam na conta). Preço de cada exemplo é o menor ,90 com lucro de pelo menos R$ 3,00/peça em ML, Shopee, direta e combinado. Confirmar taxa no app/contrato, categoria, peso e reputação.",
   "exemplos": [
     {
       "id": "biquini",
       "nome": "Biquíni conjunto",
-      "preco": 89.9,
+      "preco": 93.9,
       "pecas_mes": 77,
       "lucro_peca": {
-        "mercado_livre": 1.17,
-        "shopee": -6.67,
-        "venda_direta": 4.46,
-        "combinado_ml_shopee_direta": -1.31
+        "mercado_livre": 11.32,
+        "shopee": 3.48,
+        "venda_direta": 15.13,
+        "combinado_ml_shopee_direta": 10.9
       },
       "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026.",
       "juridico_peca_brl": 1.58,
       "ocultos_peca_brl": 8.73,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 109.9,
-        "shopee": 129.32,
-        "venda_direta": 102.01,
-        "combinado_ml_shopee_direta": 115.52
+        "mercado_livre": 98.18,
+        "shopee": 116.7,
+        "venda_direta": 92.55,
+        "combinado_ml_shopee_direta": 98.56
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": 90.05,
-        "shopee": -513.71,
-        "venda_direta": 343.69,
-        "combinado_ml_shopee_direta": -100.73
+        "mercado_livre": 871.82,
+        "shopee": 268.06,
+        "venda_direta": 1165.26,
+        "combinado_ml_shopee_direta": 839.1
       },
-      "imposto_mes_brl": 276.89,
-      "imposto_peca_brl": 3.6,
+      "imposto_mes_brl": 289.21,
+      "imposto_peca_brl": 3.76,
       "capacidade_manha": {
         "horas_dia": 3,
         "dias_semana": 5,
@@ -41,60 +41,60 @@
         "limite": "sem contar atendimento, compra e postagem"
       },
       "preco_meta_brl": {
-        "mercado_livre": 119.61,
-        "shopee": 140.75,
-        "venda_direta": 109.35,
-        "combinado_ml_shopee_direta": 125.29
+        "mercado_livre": 106.42,
+        "shopee": 126.49,
+        "venda_direta": 98.93,
+        "combinado_ml_shopee_direta": 107.62
       },
       "combinado": {
         "mix_pct": {
-          "mercado_livre": 40,
-          "shopee": 40,
-          "venda_direta": 20
+          "mercado_livre": 50,
+          "shopee": 20,
+          "venda_direta": 30
         },
         "pecas_mes_canal": {
-          "mercado_livre": 30.8,
-          "shopee": 30.8,
-          "venda_direta": 15.4
+          "mercado_livre": 38.5,
+          "shopee": 15.4,
+          "venda_direta": 23.1
         },
-        "lucro_final_ponderado_peca_brl": -1.31,
-        "lucro_final_mes_brl": -100.73,
-        "margem_pct": -1.46,
-        "equilibrio_pecas_mes": 84,
-        "imposto_mes_brl": 276.89,
-        "preco_recomendado_brl": 115.52,
-        "preco_meta_brl": 125.29
+        "lucro_final_ponderado_peca_brl": 10.9,
+        "lucro_final_mes_brl": 839.1,
+        "margem_pct": 11.61,
+        "equilibrio_pecas_mes": 42,
+        "imposto_mes_brl": 289.21,
+        "preco_recomendado_brl": 98.56,
+        "preco_meta_brl": 107.62
       }
     },
     {
       "id": "maio",
       "nome": "Maiô",
-      "preco": 119.9,
+      "preco": 129.9,
       "pecas_mes": 55,
       "lucro_peca": {
-        "mercado_livre": -1.8,
-        "shopee": -13.76,
-        "venda_direta": 5.37,
-        "combinado_ml_shopee_direta": -5.15
+        "mercado_livre": 15.74,
+        "shopee": 3.78,
+        "venda_direta": 24.2,
+        "combinado_ml_shopee_direta": 15.88
       },
       "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas.",
       "juridico_peca_brl": 2.21,
       "ocultos_peca_brl": 12.29,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 152.03,
-        "shopee": 171.45,
-        "venda_direta": 136.83,
-        "combinado_ml_shopee_direta": 155.96
+        "mercado_livre": 135.7,
+        "shopee": 154.23,
+        "venda_direta": 123.82,
+        "combinado_ml_shopee_direta": 135.16
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": -99.02,
-        "shopee": -756.88,
-        "venda_direta": 295.33,
-        "combinado_ml_shopee_direta": -283.29
+        "mercado_livre": 865.5,
+        "shopee": 207.65,
+        "venda_direta": 1330.92,
+        "combinado_ml_shopee_direta": 873.56
       },
-      "imposto_mes_brl": 263.78,
-      "imposto_peca_brl": 4.8,
+      "imposto_mes_brl": 285.78,
+      "imposto_peca_brl": 5.2,
       "capacidade_manha": {
         "horas_dia": 3,
         "dias_semana": 5,
@@ -104,60 +104,60 @@
         "limite": "sem contar atendimento, compra e postagem"
       },
       "preco_meta_brl": {
-        "mercado_livre": 165.46,
-        "shopee": 186.6,
-        "venda_direta": 146.68,
-        "combinado_ml_shopee_direta": 169.14
+        "mercado_livre": 147.09,
+        "shopee": 167.17,
+        "venda_direta": 132.36,
+        "combinado_ml_shopee_direta": 145.81
       },
       "combinado": {
         "mix_pct": {
-          "mercado_livre": 40,
-          "shopee": 40,
-          "venda_direta": 20
+          "mercado_livre": 50,
+          "shopee": 20,
+          "venda_direta": 30
         },
         "pecas_mes_canal": {
-          "mercado_livre": 22,
-          "shopee": 22,
-          "venda_direta": 11
+          "mercado_livre": 27.5,
+          "shopee": 11.0,
+          "venda_direta": 16.5
         },
-        "lucro_final_ponderado_peca_brl": -5.15,
-        "lucro_final_mes_brl": -283.29,
-        "margem_pct": -4.3,
-        "equilibrio_pecas_mes": 71,
-        "imposto_mes_brl": 263.78,
-        "preco_recomendado_brl": 155.96,
-        "preco_meta_brl": 169.14
+        "lucro_final_ponderado_peca_brl": 15.88,
+        "lucro_final_mes_brl": 873.56,
+        "margem_pct": 12.23,
+        "equilibrio_pecas_mes": 30,
+        "imposto_mes_brl": 285.78,
+        "preco_recomendado_brl": 135.16,
+        "preco_meta_brl": 145.81
       }
     },
     {
       "id": "short",
       "nome": "Short de academia",
-      "preco": 69.9,
+      "preco": 71.9,
       "pecas_mes": 97,
       "lucro_peca": {
-        "mercado_livre": -3,
-        "shopee": -3.31,
-        "venda_direta": -2.29,
-        "combinado_ml_shopee_direta": -2.98
+        "mercado_livre": 4.08,
+        "shopee": 3.65,
+        "venda_direta": 5.05,
+        "combinado_ml_shopee_direta": 4.29
       },
       "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável.",
       "juridico_peca_brl": 1.25,
       "ocultos_peca_brl": 6.94,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 91.79,
-        "shopee": 111.22,
-        "venda_direta": 87.04,
-        "combinado_ml_shopee_direta": 95.58
+        "mercado_livre": 82.28,
+        "shopee": 94.42,
+        "venda_direta": 79.3,
+        "combinado_ml_shopee_direta": 83.55
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": -290.59,
-        "shopee": -321.23,
-        "venda_direta": -221.72,
-        "combinado_ml_shopee_direta": -289.07
+        "mercado_livre": 396.2,
+        "shopee": 353.58,
+        "venda_direta": 490.14,
+        "combinado_ml_shopee_direta": 415.86
       },
-      "imposto_mes_brl": 271.21,
-      "imposto_peca_brl": 2.8,
+      "imposto_mes_brl": 278.97,
+      "imposto_peca_brl": 2.88,
       "capacidade_manha": {
         "horas_dia": 3,
         "dias_semana": 5,
@@ -167,29 +167,29 @@
         "limite": "sem contar atendimento, compra e postagem"
       },
       "preco_meta_brl": {
-        "mercado_livre": 99.9,
-        "shopee": 121.04,
-        "venda_direta": 93.3,
-        "combinado_ml_shopee_direta": 106.44
+        "mercado_livre": 89.18,
+        "shopee": 109.26,
+        "venda_direta": 84.76,
+        "combinado_ml_shopee_direta": 90.14
       },
       "combinado": {
         "mix_pct": {
-          "mercado_livre": 40,
-          "shopee": 40,
-          "venda_direta": 20
+          "mercado_livre": 50,
+          "shopee": 20,
+          "venda_direta": 30
         },
         "pecas_mes_canal": {
-          "mercado_livre": 38.8,
-          "shopee": 38.8,
-          "venda_direta": 19.4
+          "mercado_livre": 48.5,
+          "shopee": 19.4,
+          "venda_direta": 29.1
         },
-        "lucro_final_ponderado_peca_brl": -2.98,
-        "lucro_final_mes_brl": -289.07,
-        "margem_pct": -4.26,
-        "equilibrio_pecas_mes": 125,
-        "imposto_mes_brl": 271.21,
-        "preco_recomendado_brl": 95.58,
-        "preco_meta_brl": 106.44
+        "lucro_final_ponderado_peca_brl": 4.29,
+        "lucro_final_mes_brl": 415.86,
+        "margem_pct": 5.96,
+        "equilibrio_pecas_mes": 69,
+        "imposto_mes_brl": 278.97,
+        "preco_recomendado_brl": 83.55,
+        "preco_meta_brl": 90.14
       }
     }
   ],
@@ -310,11 +310,18 @@
     "aviso": "Atendimento, compra de tecido e postagem comem parte dessas horas; volume real pode ser menor."
   },
   "modo_combinado": {
-    "regra": "Vender no Mercado Livre + Shopee + venda direta ao mesmo tempo: percentuais editáveis somando 100% (padrão 40% ML, 40% Shopee, 20% direta). Lucro final ponderado pelas peças de cada canal. Fixos, imposto, reserva jurídica, custos escondidos e provisão 13º/férias entram uma vez só (rateados pelo total de peças; pesos somam 1). Preço recomendado combinado fecha 15% de margem no mix; preço da meta fecha margem e lucro em reais, vale a maior exigência.",
+    "regra": "Vender no Mercado Livre + Shopee + venda direta ao mesmo tempo: percentuais editáveis somando 100% (padrão inicial do plano enxuto: 50% ML, 20% Shopee, 30% direta). Lucro final ponderado pelas peças de cada canal. Fixos, imposto, reserva jurídica, custos escondidos e provisão 13º/férias entram uma vez só (rateados pelo total de peças; pesos somam 1). Preço recomendado combinado fecha 15% de margem no mix; preço da meta fecha margem e lucro em reais, vale a maior exigência.",
     "mix_padrao_pct": {
-      "mercado_livre": 40,
-      "shopee": 40,
-      "venda_direta": 20
+      "mercado_livre": 50,
+      "shopee": 20,
+      "venda_direta": 30
     }
+  },
+  "plano_inicial": {
+    "regra": "Site e Excel abrem no plano enxuto lucrativo só de manhã. Aparelho com estado salvo que era só o exemplo antigo (ex.: short R$ 69,90 combinado negativo) migra uma vez para o plano enxuto do mesmo exemplo; edição genuína do usuário é preservada e a migração não roda de novo.",
+    "biquini": "R$ 93,90 · 77 peças/mês · combinado R$ 10,90/peça · R$ 839,10/mês",
+    "maio": "R$ 129,90 · 55 peças/mês · combinado R$ 15,88/peça · R$ 873,56/mês",
+    "short": "R$ 71,90 · 97 peças/mês · combinado R$ 4,29/peça · R$ 415,86/mês",
+    "versao": "20261221lucrativo1"
   }
 }

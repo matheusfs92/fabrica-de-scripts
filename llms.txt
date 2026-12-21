@@ -51,8 +51,8 @@ Atualizado em: 2026-12-21T14:12:55.981728+00:00
 - Costura custos escondidos: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/ocultos.json
 - Costura reserva advogado/processo: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/juridico.json
 - Costura provisão 13º/férias/encargos: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/folha.json
-- Costura exemplos e modo combinado ML+Shopee+direta (mix padrão 40/40/20, lucro final ponderado): https://matheusfs92.github.io/fabrica-de-scripts/costura/api/exemplos.json
+- Costura exemplos e modo combinado ML+Shopee+direta (abre no plano enxuto lucrativo, mix padrão 50% ML/20% Shopee/30% direta, lucro final ponderado): https://matheusfs92.github.io/fabrica-de-scripts/costura/api/exemplos.json
 - Regra: não inventar taxa; custo logístico da 99Food confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico.
 
 - Excel só do Delivery (iFood/99Food): https://matheusfs92.github.io/fabrica-de-scripts/custos-delivery-ifood-99food.xlsx?v=20261221separado1
-- Excel só da Costura (Shopee/Mercado Livre) e plano enxuto x recomendado: https://matheusfs92.github.io/fabrica-de-scripts/costura-shopee-mercado-livre.xlsx?v=20261221separado1 · API https://matheusfs92.github.io/fabrica-de-scripts/costura/api/comparacao-enxuta.json
+- Excel só da Costura (Shopee/Mercado Livre) e plano enxuto x recomendado: https://matheusfs92.github.io/fabrica-de-scripts/costura-shopee-mercado-livre.xlsx?v=20261221lucrativo1 · API https://matheusfs92.github.io/fabrica-de-scripts/costura/api/comparacao-enxuta.json

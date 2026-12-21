@@ -304,3 +304,72 @@ button,input,select,summary{touch-action:manipulation}
 .menu-grupo-linha>div{display:flex;gap:7px;flex-wrap:wrap}
 .aplicar-barra{position:static}
 @media(max-width:640px){.menu-recolhido summary{padding:9px 12px}.pagenav a{padding:8px 12px;font-size:14px}}
+
+/* ===== Padrão profissional celular (21/12/2026) =====
+   Lucro em destaque na primeira tela, toque grande, nada cortado. */
+body{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+.wrap{max-width:1080px}
+.deck{border-radius:24px;padding:20px;border-top:6px solid var(--teal)}
+.deck-top{align-items:stretch}
+.deck-titulo{flex:1 1 220px;min-width:0}
+.deck-titulo b{font-size:19px;letter-spacing:-.01em}
+.deck-titulo small{display:block;color:var(--mut);font-weight:650;font-size:13.5px;line-height:1.45;margin-top:4px;max-width:460px}
+.deck-lucro{flex:1 1 240px;text-align:left;background:linear-gradient(135deg,#062e2b,#0b7a6e);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.deck-lucro.negativo{background:linear-gradient(135deg,#5b1210,#c81e1e)}
+.deck-lucro span{color:#ffd166}
+.deck-lucro b{font-size:clamp(32px,8vw,42px);color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.deck-lucro small{color:rgba(255,255,255,.9)}
+.deck-lucro .deck-plano-status{margin-top:5px;font-weight:850}
+.deck-planos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.deck-planos .btn{min-height:54px;text-align:center}
+.chips{display:grid;grid-template-columns:repeat(3,1fr)}
+.chip{min-width:0;min-height:64px;padding:12px 6px;overflow-wrap:anywhere}
+.seg button{min-height:54px;padding:11px 8px;line-height:1.2}
+.mix-box{border-style:solid;border-color:color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:18px}
+.exemplo-canais{grid-template-columns:repeat(4,1fr)}
+.lucro-final-grid{grid-template-columns:repeat(4,1fr)}
+.lucro-final-card{padding:18px 14px;overflow-wrap:anywhere}
+.lucro-final-valor{font-size:clamp(30px,7vw,44px)}
+.btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.cta .btn{flex:1 1 220px}
+input[type=number],input[type=text],select,textarea{min-height:52px;font-size:16.5px}
+.aplicar-barra{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.aplicar-barra .btn{width:100%;min-height:56px}
+.aplicar-barra span{grid-column:1/-1;text-align:center;color:var(--mut);font-weight:700;font-size:14px}
+.card,section.painel-melhorias,.juridico-card{overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+th,td{white-space:normal;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--amber) 80%,transparent);outline-offset:2px}
+@media(max-width:900px){
+ .exemplo-canais{grid-template-columns:repeat(2,1fr)}
+ .lucro-final-grid{grid-template-columns:repeat(2,1fr)}
+ button.exemplo-canal{display:block;min-height:104px}
+ .exemplo-valores{text-align:left}
+}
+@media(max-width:640px){
+ header{padding:12px 0 16px}
+ h1{font-size:32px}
+ .sub{font-size:15px}
+ .deck{padding:15px;border-radius:20px}
+ .deck-top{display:grid;grid-template-columns:1fr}
+ .deck-lucro{order:-1}
+ .deck-planos{grid-template-columns:1fr 1fr}
+ .deck-planos .btn{padding:13px 8px;font-size:15px}
+ .chip{font-size:15px}
+ .seg4{grid-template-columns:repeat(2,1fr)}
+ .form{grid-template-columns:1fr;padding:15px}
+ .grid3{grid-template-columns:1fr}
+ .indice-grid{grid-template-columns:1fr}
+ .grade-grid{grid-template-columns:repeat(2,1fr)}
+ .lucro-final{padding:16px 13px}
+ .lucro-final-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .lucro-final-card{padding:14px 10px}
+ .lucro-final-mes{font-size:19px}
+ .recomendado-box b{font-size:24px}
+ .slide-card{min-height:0;padding:24px 18px}
+ .cta .btn{flex:1 1 100%}
+}
+@media(max-width:380px){
+ .deck-planos,.lucro-final-grid,.exemplo-canais{grid-template-columns:1fr}
+ .chip{font-size:14px}
+}

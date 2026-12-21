@@ -2,9 +2,9 @@
 const $=id=>typeof document==='undefined'?null:document.getElementById(id);
 const fmt=v=>(v<0?'-R$ ':'R$ ')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-const PADRAO={preco:89.9,pecas:77,baseManha77:1,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:83068,dasMei:82.05,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,mixML:40,mixShopee:40,mixDireta:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09,veraoPct:140,invernoPct:65,tecidoEstoqueM:30,tecidoParadoMeses:3,custoCapitalMes:1.5,sobMedidaPct:25,sobMedidaTempo:25,provaCusto:12,entradaPct:50,sobMedidaPrazo:7,sobMedidaDesistencia:5,forn1Qualidade:4,forn2Qualidade:3,forn3Qualidade:5,atacadoDesconto:30,atacadoMinimo:20,atacadoLojas:3,atacadoPrazo:30,atacadoFretePeca:3,horaExtraValor:28,horaExtraHoras:10,forn1Preco:39.99,forn1Frete:35,forn1Prazo:3,forn2Preco:34.9,forn2Frete:55,forn2Prazo:7,forn3Preco:44.9,forn3Frete:0,forn3Prazo:1,ocultoProlaboreMes:500,ocultoDecimoDonoMeses:1,ocultoPerdasPct:2,ocultoEquipamentoValor:1800,ocultoEquipamentoMeses:36,ocultoAlvaraAno:600,ocultoUniformePessoaAno:480,ocultoPessoas:0,juridicoVinculo:'sem',juridicoAdvogadoMes:80,juridicoConsultaAno:400,juridicoFuncionarios:1,juridicoSalario:1800,juridicoMesesVerbas:2,juridicoAcordo:3000,juridicoHonorarios:2000,juridicoMulta:1000,juridicoChanceAno:5,folhaFuncionarios:0,folhaSalario:1800,folhaMeses:12,folhaEncargosPct:8,fotoLuz:false,fotoFundo:false,fotoDetalhe:false,fotoMedidas:false,fotoVideo:false,fotoCores:false};
+const PADRAO={preco:93.9,pecas:77,baseManha77:1,planoInicialLucrativo:1,exemploAtivo:'biquini',canalSel:'combinado',tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:2,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:15,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:60,fixoInternet:60,fixoEquipe:0,fixoContador:60,fixoSoftware:0,fixoMarketing:30,fixoOutros:20,regime:'simples',anexo:'I',rbt12:86764,dasMei:82.05,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,mixML:50,mixShopee:20,mixDireta:30,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09,veraoPct:140,invernoPct:65,tecidoEstoqueM:30,tecidoParadoMeses:3,custoCapitalMes:1.5,sobMedidaPct:25,sobMedidaTempo:25,provaCusto:12,entradaPct:50,sobMedidaPrazo:7,sobMedidaDesistencia:5,forn1Qualidade:4,forn2Qualidade:3,forn3Qualidade:5,atacadoDesconto:30,atacadoMinimo:20,atacadoLojas:3,atacadoPrazo:30,atacadoFretePeca:3,horaExtraValor:28,horaExtraHoras:10,forn1Preco:39.99,forn1Frete:35,forn1Prazo:3,forn2Preco:34.9,forn2Frete:55,forn2Prazo:7,forn3Preco:44.9,forn3Frete:0,forn3Prazo:1,ocultoProlaboreMes:500,ocultoDecimoDonoMeses:1,ocultoPerdasPct:2,ocultoEquipamentoValor:1800,ocultoEquipamentoMeses:36,ocultoAlvaraAno:600,ocultoUniformePessoaAno:480,ocultoPessoas:0,juridicoVinculo:'sem',juridicoAdvogadoMes:80,juridicoConsultaAno:400,juridicoFuncionarios:1,juridicoSalario:1800,juridicoMesesVerbas:2,juridicoAcordo:3000,juridicoHonorarios:2000,juridicoMulta:1000,juridicoChanceAno:5,folhaFuncionarios:0,folhaSalario:1800,folhaMeses:12,folhaEncargosPct:8,fotoLuz:false,fotoFundo:false,fotoDetalhe:false,fotoMedidas:false,fotoVideo:false,fotoCores:false};
 let S={...PADRAO};
-let CANAL_SEL=null, FATIA_SEL=null, EXEMPLO_ATIVO='biquini';
+let CANAL_SEL='combinado', FATIA_SEL=null, EXEMPLO_ATIVO='biquini', SALVO_BRUTO=null;
 const MIX_CHAVES=['mixML','mixShopee','mixDireta'];
 function normalizarMixEstado(){
  const brutos=MIX_CHAVES.map(k=>Math.min(100,Math.max(0,+S[k]||0)));
@@ -15,7 +15,7 @@ function normalizarMixEstado(){
  exatos.map((v,i)=>({i,resto:v-inteiros[i]})).sort((a,b)=>b.resto-a.resto).forEach(x=>{if(falta>0){inteiros[x.i]++;falta--}});
  MIX_CHAVES.forEach((k,i)=>S[k]=inteiros[i]);
 }
-try{const salvo=JSON.parse(localStorage.getItem('costuraMLShopeeV1')||'{}');Object.assign(S,salvo);normalizarMixEstado();if(!salvo.baseManha77){S.pecas=77;S.rbt12=Math.round((+S.preco||89.9)*77*12);S.baseManha77=1}localStorage.setItem('costuraMLShopeeV1',JSON.stringify(S))}catch(e){normalizarMixEstado()}
+try{const salvo=JSON.parse(localStorage.getItem('costuraMLShopeeV1')||'{}');SALVO_BRUTO=salvo;Object.assign(S,salvo);normalizarMixEstado();if(!salvo.baseManha77&&Object.keys(salvo).length){S.pecas=77;S.rbt12=Math.round((+S.preco||93.9)*77*12);S.baseManha77=1}if(salvo.exemploAtivo)EXEMPLO_ATIVO=salvo.exemploAtivo;CANAL_SEL=salvo.canalSel||(salvo.planoInicialLucrativo?null:'combinado')}catch(e){normalizarMixEstado()}
 const num=id=>{const e=$(id);const v=e?parseFloat(String(e.value).replace(',','.')):S[id];return isFinite(v)?v:0};
 let CAMPOS_CACHE=null,GRAVAR_TIMER=null;
 function camposDaPagina(){
@@ -41,6 +41,7 @@ if(typeof window!=='undefined'){
 }
 function salvar(){
  camposDaPagina().forEach(([k,e])=>{S[k]=e.type==='checkbox'?e.checked:(e.tagName==='SELECT'||isNaN(parseFloat(e.value))?e.value:parseFloat(e.value))});
+ S.exemploAtivo=EXEMPLO_ATIVO;S.canalSel=CANAL_SEL;
  normalizarMixEstado();agendarGravacao();
 }
 function preencher(){camposDaPagina().forEach(([k,e])=>{if(e.type==='checkbox')e.checked=!!S[k];else e.value=S[k]})}
@@ -331,9 +332,9 @@ function contaCombinada(op){
 const canaisComCombinado=op=>[...canais(op),contaCombinada(op)];
 
 const EXEMPLOS={
- biquini:{nome:'Biquíni conjunto',preco:89.9,pecas:77,tecido:14,aviamento:6,embalagem:2.5,tempo:50,nota:'Preço dentro da faixa pública dez/2026: Shopee R$ 36,69–79,09 em conjuntos populares e marcas R$ 165,90+. Tecido: lycra poliamida R$ 39,99/m (out/2026); 0,35 m ≈ R$ 14. Bojo/forro/elástico e tempo são estimativa editável. Volume padrão só de manhã: 3h × 5 dias/semana, 50 min/peça = 77 peças/mês.'},
- maio:{nome:'Maiô',preco:119.9,pecas:55,tecido:24,aviamento:7,embalagem:3,tempo:70,nota:'Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60–399,90 em marcas. Tecido 0,60 m × R$ 39,99 ≈ R$ 24. Forro/bojo/elástico e tempo estimativa editável. Volume padrão só de manhã: 3h × 5 dias/semana, 70 min/peça = 55 peças/mês.'},
- short:{nome:'Short de academia',preco:69.9,pecas:97,tecido:12,aviamento:4,embalagem:2.5,tempo:40,nota:'Terceiro produto praia/academia para vender fora da sazonalidade do verão. Preço/custo são faixa de simulação editável; conferir suplex, cós/elástico e grade P–GG antes de anunciar. Volume padrão só de manhã: 3h × 5 dias/semana, 40 min/peça = 97 peças/mês.'}
+ biquini:{nome:'Biquíni conjunto',preco:93.9,pecas:77,tecido:14,aviamento:6,embalagem:2.5,tempo:50,nota:'Preço inicial do plano enxuto lucrativo (menor preço ,90 com lucro em cada canal nas manhãs). Faixa pública dez/2026: Shopee R$ 36,69–79,09 em conjuntos populares e marcas R$ 165,90+. Tecido: lycra poliamida R$ 39,99/m (out/2026); 0,35 m ≈ R$ 14. Bojo/forro/elástico e tempo são estimativa editável. Volume padrão só de manhã: 3h × 5 dias/semana, 50 min/peça = 77 peças/mês.'},
+ maio:{nome:'Maiô',preco:129.9,pecas:55,tecido:24,aviamento:7,embalagem:3,tempo:70,nota:'Preço inicial do plano enxuto lucrativo. Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60–399,90 em marcas. Tecido 0,60 m × R$ 39,99 ≈ R$ 24. Forro/bojo/elástico e tempo estimativa editável. Volume padrão só de manhã: 3h × 5 dias/semana, 70 min/peça = 55 peças/mês.'},
+ short:{nome:'Short de academia',preco:71.9,pecas:97,tecido:12,aviamento:4,embalagem:2.5,tempo:40,nota:'Preço inicial do plano enxuto lucrativo. Terceiro produto praia/academia para vender fora da sazonalidade do verão. Preço/custo são faixa de simulação editável; conferir suplex, cós/elástico e grade P–GG antes de anunciar. Volume padrão só de manhã: 3h × 5 dias/semana, 40 min/peça = 97 peças/mês.'}
 };
 
 const CONCORRENTES={
@@ -383,7 +384,19 @@ function limiteTroca(canal){
 }
 
 function rolarParaDetalhe(){const alvo=$('deck')||$('pizzaAtual')||$('resultadoCanais');if(!alvo)return;const reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;requestAnimationFrame(()=>alvo.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'}))}
-function aplicarExemplo(k,canal,rolar){if(!EXEMPLOS[k])return;EXEMPLO_ATIVO=k;if(canal)CANAL_SEL=canal;FATIA_SEL=null;Object.assign(S,EXEMPLOS[k]);preencher();salvar();render();const n=$('notaExemplo');if(n)n.textContent=EXEMPLOS[k].nota;if(rolar)rolarParaDetalhe()}
+function precoLucrativoAtual(ex){
+ // Menor preço ,90 com lucro >= R$ 3/peça em ML, Shopee, direta e combinado,
+ // usando os custos que estão na conta agora (não apaga edição do usuário).
+ const op={...ex,pecas:capacidadeManha(ex.tempo).pecas};
+ let preco=39.9;
+ for(let i=0;i<500;i++){
+  const cs=['ml','shopee','direta'].map(c=>conta(c,{...op,preco}));
+  if(cs.every(c=>c.lucro>=3)&&contaCombinada({...op,preco}).lucro>=3)break;
+  preco=Math.round((preco+1)*100)/100;
+ }
+ return preco;
+}
+function aplicarExemplo(k,canal,rolar){if(!EXEMPLOS[k])return;EXEMPLO_ATIVO=k;FATIA_SEL=null;Object.assign(S,EXEMPLOS[k]);S.pecas=capacidadeManha(EXEMPLOS[k].tempo).pecas;S.preco=precoLucrativoAtual(EXEMPLOS[k]);CANAL_SEL=canal||'combinado';preencher();salvar();render();const n=$('notaExemplo');if(n)n.textContent=EXEMPLOS[k].nota;if(rolar)rolarParaDetalhe()}
 const CORES=['#0f766e','#14b8a6','#f59e0b','#e4572e','#7c3aed','#2563eb','#db2777','#64748b','#0891b2','#65a30d','#b45309','#9333ea','#0ea5e9','#475569','#16a34a'];
 function fatiaPath(cx,cy,r,ri,a0,a1){
  const p=(ang,rr)=>[cx+rr*Math.sin(ang),cy-rr*Math.cos(ang)];
@@ -422,12 +435,13 @@ function capacidadeManha(tempo){
  const t=Math.max(1,tempo||S.tempo||50);
  return{horas,dias,horasMes:horas*dias*4.33,pecas:Math.max(1,Math.floor(horas*dias*4.33*60/t))};
 }
+const RECOMENDADO_CUSTOS={fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,anuncios:5,manutMes:25,mixML:50,mixShopee:20,mixDireta:30};
 function planoRecomendado(ex){
  const base=ex||EXEMPLOS[EXEMPLO_ATIVO];
  const cap=capacidadeManha(base.tempo);
  const mix={ml:50,shopee:20,direta:30};
- const antes={mixML:S.mixML,mixShopee:S.mixShopee,mixDireta:S.mixDireta};
- S.mixML=mix.ml;S.mixShopee=mix.shopee;S.mixDireta=mix.direta;
+ const antes={};Object.keys(RECOMENDADO_CUSTOS).forEach(k=>antes[k]=S[k]);
+ Object.assign(S,RECOMENDADO_CUSTOS);
  try{
   const op={...base,pecas:cap.pecas};
   let preco=Math.ceil(precoRecomendado('combinado',op)-0.9)+0.9;
@@ -441,6 +455,7 @@ function planoRecomendado(ex){
 }
 function aplicarPlanoRecomendado(){
  const plano=planoRecomendado();
+ Object.assign(S,RECOMENDADO_CUSTOS);
  S.preco=plano.preco;S.pecas=plano.pecas;S.mixML=plano.mix.ml;S.mixShopee=plano.mix.shopee;S.mixDireta=plano.mix.direta;
  S.horasLivresDia=plano.horas;S.diasSemana=plano.dias;CANAL_SEL='combinado';FATIA_SEL=null;
  preencher();sincronizarControlesMix();salvar();render();
@@ -481,6 +496,44 @@ function aplicarPlanoEnxuto(){
  preencher();sincronizarControlesMix();salvar();render();
  return plano;
 }
+
+// ---- Migração única: abrir lucrativo, sem apagar edição do usuário ----
+// Estado salvo que é só o exemplo antigo (ex.: short R$ 69,90 combinado
+// negativo) vira plano enxuto do mesmo exemplo. Valor que o usuário mudou
+// de verdade (fora dos padrões conhecidos) fica como está.
+const EXEMPLO_PRECO_ANTIGO={biquini:89.9,maio:119.9,short:69.9};
+const VALORES_CONHECIDOS={fixoAluguel:[0],fixoEnergia:[90,60],fixoInternet:[80,60],fixoEquipe:[0],fixoContador:[120,60],fixoSoftware:[49,0],fixoMarketing:[150,30],fixoOutros:[60,20],anuncios:[5,2],manutMes:[25,15]};
+function migrarPlanoInicial(){
+ if(SALVO_BRUTO&&SALVO_BRUTO.planoInicialLucrativo)return;
+ S.planoInicialLucrativo=1;
+ if(!SALVO_BRUTO||!Object.keys(SALVO_BRUTO).length){EXEMPLO_ATIVO='biquini';CANAL_SEL='combinado';S.exemploAtivo=EXEMPLO_ATIVO;S.canalSel=CANAL_SEL;gravarEstadoAgora();return}
+ const chave=Object.keys(EXEMPLOS).find(k=>{const ex=EXEMPLOS[k];
+  return Math.abs((+S.tecido||0)-ex.tecido)<0.01&&Math.abs((+S.aviamento||0)-ex.aviamento)<0.01&&
+   Math.abs((+S.embalagem||0)-ex.embalagem)<0.01&&(+S.tempo||0)===ex.tempo&&(+S.pecas||0)===ex.pecas&&
+   [EXEMPLO_PRECO_ANTIGO[k],ex.preco,planoRecomendado(ex).preco].some(p=>Math.abs((+S.preco||0)-p)<0.01)});
+ if(!chave){
+  // Edição genuína: preserva todos os valores; só marca a migração feita.
+  if(SALVO_BRUTO.exemploAtivo&&EXEMPLOS[SALVO_BRUTO.exemploAtivo])EXEMPLO_ATIVO=SALVO_BRUTO.exemploAtivo;
+  CANAL_SEL=SALVO_BRUTO.canalSel||null;
+  S.exemploAtivo=EXEMPLO_ATIVO;S.canalSel=CANAL_SEL;gravarEstadoAgora();return;
+ }
+ const ex=EXEMPLOS[chave];EXEMPLO_ATIVO=chave;
+ const jaRecomendado=Math.abs((+S.preco||0)-planoRecomendado(ex).preco)<0.01;
+ if(!jaRecomendado){
+  Object.keys(ENXUTO_COSTURA).forEach(k=>{
+   if(k.startsWith('mix'))return;
+   const conhecidos=VALORES_CONHECIDOS[k];
+   if(!conhecidos||conhecidos.some(v=>Math.abs((+S[k]||0)-v)<0.01))S[k]=ENXUTO_COSTURA[k];
+  });
+  if(S.mixML===40&&S.mixShopee===40&&S.mixDireta===20){S.mixML=50;S.mixShopee=20;S.mixDireta=30}
+  S.preco=precoLucrativoAtual(ex);S.pecas=capacidadeManha(ex.tempo).pecas;
+  const rbtAntigo=Math.round(EXEMPLO_PRECO_ANTIGO[chave]*ex.pecas*12);
+  if(!SALVO_BRUTO.rbt12||Math.abs((+S.rbt12||0)-rbtAntigo)<=2||(+S.rbt12||0)===83068)S.rbt12=Math.round(S.preco*S.pecas*12);
+ }
+ CANAL_SEL='combinado';S.exemploAtivo=EXEMPLO_ATIVO;S.canalSel=CANAL_SEL;
+ gravarEstadoAgora();
+}
+migrarPlanoInicial();
 
 function relatorioHTML(){
  const data=new Date().toLocaleString('pt-BR');
@@ -546,44 +599,50 @@ function pdfPaginaRelatorio(pagina){
  if(pagina===1){
   const pl=planoRecomendado();
   x.fillStyle='#fff7d6';x.strokeStyle='#b96a00';x.lineWidth=4;
-  x.beginPath();x.roundRect(64,y,1112,300,28);x.fill();x.stroke();
+  x.beginPath();x.roundRect(64,y,1112,396,28);x.fill();x.stroke();
   x.fillStyle='#17202e';x.font='900 38px system-ui,sans-serif';
   y=pdfTexto(x,'⭐ Plano que fecha com lucro nas tuas manhãs',96,y+62,1048,48);
   x.font='950 58px system-ui,sans-serif';x.fillStyle='#0b6b4f';
   y=pdfTexto(x,fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês',96,y+18,1048,68);
   x.fillStyle='#17202e';x.font='700 34px system-ui,sans-serif';
   y=pdfTexto(x,pl.exemplo+' a '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês ('+pl.horas+'h × '+pl.dias+' dias/semana) · '+pl.rotuloMix+' · margem '+pct(pl.margem),96,y+8,1048,44);
-  y+=56;
+  const enx=planoEnxuto();
+  x.font='800 34px system-ui,sans-serif';x.fillStyle='#0b6b4f';
+  y=pdfTexto(x,'🌱 Enxuto (preço menor): '+fmt(enx.preco)+' → '+fmt(enx.lucro)+'/peça · '+fmt(enx.lucroMes)+'/mês',96,y+10,1048,44);
+  y+=40;
   Object.values(EXEMPLOS).forEach(ex=>{
    const cs=canaisComCombinado(ex);
    x.fillStyle='#17202e';x.font='950 42px system-ui,sans-serif';
-   y=pdfTexto(x,ex.nome+' — '+fmt(ex.preco)+' · '+ex.pecas+' peças/mês',64,y,1112,52);
+   y=pdfTexto(x,ex.nome+' — '+fmt(ex.preco)+' · '+ex.pecas+' peças/mês',64,y,1112,46);
    cs.forEach(c=>{
     x.font='700 34px system-ui,sans-serif';x.fillStyle='#17202e';
     x.fillText(c.nome,88,y);
     x.font='950 40px system-ui,sans-serif';x.fillStyle=c.lucro>=0?'#0b6b4f':'#c81e1e';
     const txt=fmt(c.lucro)+'/peça · '+fmt(c.lucroMes)+'/mês';
-    x.fillText(txt,1176-x.measureText(txt).width,y);y+=56;
+    x.fillText(txt,1176-x.measureText(txt).width,y);y+=50;
    });
-   y+=28;
+   y+=18;
   });
  }else{
   Object.values(EXEMPLOS).forEach(ex=>{
    const pl=planoRecomendado(ex);
    x.fillStyle='#e9f8f1';x.strokeStyle='#0b7a6e';x.lineWidth=3;
-   x.beginPath();x.roundRect(64,y-48,1112,330,28);x.fill();x.stroke();
-   x.fillStyle='#17202e';x.font='950 44px system-ui,sans-serif';
-   y=pdfTexto(x,ex.nome+': '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês',96,y+8,1048,54);
-   x.font='700 34px system-ui,sans-serif';
-   y=pdfTexto(x,'Canal: '+pl.rotuloMix+' · tempo '+pl.tempo+' min/peça · '+pl.horasMes.toFixed(1)+'h/mês de manhã',96,y+4,1048,44);
-   x.font='950 56px system-ui,sans-serif';x.fillStyle='#0b6b4f';
-   y=pdfTexto(x,'Lucro final '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês',96,y+16,1048,66);
-   x.fillStyle='#17202e';x.font='650 32px system-ui,sans-serif';
-   y=pdfTexto(x,'Por canal: '+pl.canais.map(c=>c.nome+' '+fmt(c.lucro)).join(' · ')+' · margem combinada '+pct(pl.margem),96,y+4,1048,42);
-   y+=86;
+   x.beginPath();x.roundRect(64,y-48,1112,320,28);x.fill();x.stroke();
+   x.fillStyle='#17202e';x.font='950 40px system-ui,sans-serif';
+   y=pdfTexto(x,ex.nome+': '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês',96,y+8,1048,48);
+   x.font='700 30px system-ui,sans-serif';
+   y=pdfTexto(x,'Canal: '+pl.rotuloMix+' · tempo '+pl.tempo+' min/peça · '+pl.horasMes.toFixed(1)+'h/mês de manhã',96,y+4,1048,38);
+   x.font='950 50px system-ui,sans-serif';x.fillStyle='#0b6b4f';
+   y=pdfTexto(x,'Lucro final '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês',96,y+14,1048,58);
+   x.fillStyle='#17202e';x.font='650 29px system-ui,sans-serif';
+   y=pdfTexto(x,'Por canal: '+pl.canais.map(c=>c.nome+' '+fmt(c.lucro)).join(' · ')+' · margem combinada '+pct(pl.margem),96,y+4,1048,36);
+   const enx2=planoEnxuto(ex);
+   x.font='800 30px system-ui,sans-serif';x.fillStyle='#0b6b4f';
+   y=pdfTexto(x,'🌱 Enxuto: '+fmt(enx2.preco)+' → '+fmt(enx2.lucro)+'/peça · '+fmt(enx2.lucroMes)+'/mês',96,y+6,1048,38);
+   y+=34;
   });
-  x.fillStyle='#17202e';x.font='650 32px system-ui,sans-serif';
-  y=pdfTexto(x,'Conta completa: tecido, aviamento, perda, tempo, máquina, embalagem, comissão, frete, troca, anúncio, imposto, fixos, advogado/processo, custos escondidos e 13º/férias. Preço maior pode vender menos: o plano mostra o preço necessário, não garante demanda.',64,y,1112,44);
+  x.fillStyle='#17202e';x.font='650 28px system-ui,sans-serif';
+  y=pdfTexto(x,'Conta completa: tecido, aviamento, perda, tempo, máquina, embalagem, comissão, frete, troca, anúncio, imposto, fixos, advogado/processo, custos escondidos e 13º/férias. Preço maior pode vender menos: o plano mostra o preço necessário, não garante demanda.',64,y,1112,38);
  }
  x.fillStyle='#5b6b82';x.font='600 26px system-ui,sans-serif';
  x.fillText('Página '+pagina+' de 2 · Fontes e limites na página Fontes do site.',64,1688);
@@ -596,9 +655,11 @@ async function baixarPDF(){
 
 function baixarCSV(){
  salvar();
- const linhas=[['exemplo','canal','preco','pecas_mes','lucro_peca','lucro_mes','margem_pct','custo_total_peca','juridico_peca','juridico_mes','ocultos_peca','ocultos_mes','folha_13_ferias_peca','folha_13_ferias_mes','preco_recomendado','preco_meta','mix_ml_pct','mix_shopee_pct','mix_direta_pct','ocultos_detalhe']];
- Object.values(EXEMPLOS).forEach(ex=>canaisComCombinado(ex).forEach(c=>linhas.push([ex.nome,c.nome,c.preco,c.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.custo.toFixed(2),c.juridicoPeca.toFixed(2),c.juridicoMes.toFixed(2),c.ocultosPeca.toFixed(2),c.ocultosMes.toFixed(2),c.folhaPeca.toFixed(2),c.folhaMes.toFixed(2),precoRecomendado(c.canal,ex).toFixed(2),precoIdeal(c.canal,ex).toFixed(2),c.mix?Math.round(c.mix.ml*100):'',c.mix?Math.round(c.mix.shopee*100):'',c.mix?Math.round(c.mix.direta*100):'','prolabore_mes='+c.ocultos.prolaboreMes.toFixed(2)+';decimo_dono_mes='+c.ocultos.decimoDonoMes.toFixed(2)+';perdas_mes='+c.ocultos.perdasMes.toFixed(2)+';equipamento_mes='+c.ocultos.equipamentoMes.toFixed(2)+';alvara_mes='+c.ocultos.alvaraMes.toFixed(2)+';uniforme_exame_treinamento_mes='+c.ocultos.uniformeMes.toFixed(2)])));
- baixarPlanilhaXlsx(linhas,'costura-ml-shopee.xlsx','Costura');
+ const nomeCanal={ml:'Mercado Livre',shopee:'Shopee',direta:'Venda direta',combinado:'ML + Shopee + direta'};
+ const linhas=[['Exemplo','💰 Lucro por peça (R$)','💰 Lucro no mês (R$)','Canal','Preço da peça (R$)','Peças por mês','Margem (%)','Custo total por peça (R$)','Preço recomendado (R$)','Preço da tua meta (R$)','Imposto no mês (R$)','Advogado/processo por peça (R$)','Advogado/processo no mês (R$)','Custos escondidos por peça (R$)','Custos escondidos no mês (R$)','13º/férias por peça (R$)','13º/férias no mês (R$)','Mix Mercado Livre (%)','Mix Shopee (%)','Mix venda direta (%)','Pró-labore do dono no mês (R$)','13º do dono no mês (R$)','Perdas/defeito no mês (R$)','Troca de equipamento no mês (R$)','Alvará/licenças no mês (R$)','Uniforme/exame/treino no mês (R$)']];
+ const r2=v=>Math.round(v*100)/100;
+ Object.values(EXEMPLOS).forEach(ex=>canaisComCombinado(ex).forEach(c=>linhas.push([ex.nome,r2(c.lucro),r2(c.lucroMes),nomeCanal[c.canal]||c.nome,c.preco,c.pecas,Math.round(c.margem*10)/10,r2(c.custo),r2(precoRecomendado(c.canal,ex)),r2(precoIdeal(c.canal,ex)),r2(c.impostoMes.total),r2(c.juridicoPeca),r2(c.juridicoMes),r2(c.ocultosPeca),r2(c.ocultosMes),r2(c.folhaPeca),r2(c.folhaMes),c.mix?Math.round(c.mix.ml*100):'',c.mix?Math.round(c.mix.shopee*100):'',c.mix?Math.round(c.mix.direta*100):'',r2(c.ocultos.prolaboreMes),r2(c.ocultos.decimoDonoMes),r2(c.ocultos.perdasMes),r2(c.ocultos.equipamentoMes),r2(c.ocultos.alvaraMes),r2(c.ocultos.uniformeMes)])));
+ baixarPlanilhaXlsx(linhas,'costura-ml-shopee.xlsx','Lucro da costura',{larguras:[17,14,14,17,13,11,10,14,14,14,13,15,15,15,15,13,13,13,12,13,15,14,14,16,15,16],colunasLucro:[1,2],congelarColunas:1});
 }
 function alertas(cs){const a=[];cs.forEach(c=>{if(c.lucro<0)a.push(c.nome+' dá prejuízo de '+fmt(Math.abs(c.lucro))+' por peça neste preço.');else if(c.margem<10)a.push(c.nome+' margem apertada: '+pct(c.margem)+'.')});if(S.devolucao>=10)a.push('Devolução/troca alta: grade de tamanho/cor e tabela de medidas precisam estar muito claras.');
  cs.forEach(c=>{const prov=c.partes['Devolução/troca esperada'];if(prov>Math.max(0,c.lucro))a.push(c.nome+': provisão de troca '+fmt(prov)+'/peça come todo o lucro de '+fmt(c.lucro)+'. Sobe preço, melhora tabela de medidas ou reduz troca.')});if(S.anuncios>=10)a.push('Anúncio pesando: '+pct(S.anuncios)+' do preço.');const jur=provisaoJuridicaCostura();if(jur.chanceAno===0&&jur.vinculo!=='sem')a.push('Reserva jurídica com chance zerada e gente trabalhando: risco pode estar escondido.');if(jur.porPeca>Math.max(0,cs[0].lucro))a.push('Reserva advogado/processo de '+fmt(jur.porPeca)+'/peça passa do lucro do Mercado Livre neste cenário.');const oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);if(oc.porPeca>Math.max(0,cs[0].lucro))a.push('Custos escondidos de '+fmt(oc.porPeca)+'/peça passam do lucro do Mercado Livre neste cenário: preço, volume ou custo precisa mudar.');return a.length?a:['Sem alerta grave neste cenário. Confere taxa da categoria e peso do pacote antes de anunciar.']}
@@ -625,16 +686,16 @@ function custoTecidoDetalhado(){
 const RECOMENDADOS={
  valorHora:[18,'money','hora de costura de referência'],perda:[8,'pct','perda/corte do material'],
  devolucao:[6,'pct','troca/devolução esperada'],freteVolta:[14,'money','frete de volta da troca'],
- anuncios:[5,'pct','anúncio sobre o preço'],tempoAtendimento:[15,'num','min por troca'],
+ anuncios:[5,'pct','operação completa; enxuto usa 2%'],tempoAtendimento:[15,'num','min por troca'],
  pctRevendavel:[70,'pct','peça revendável após troca'],comissaoDevolvida:[50,'pct','comissão devolvida na troca'],
  mlComissao:[14,'pct','confirmar categoria/reputação'],mlEnvio:[8.15,'money','confirmar peso/preço'],
  mlFull:[0.45,'money','armazenagem Full/peça'],shopeeCopart:[5,'money','coparticipação se aplicável'],
  freteProprio:[16,'money','motoboy/correio próprio'],pagDireta:[1.5,'pct','pagamento venda direta'],flex:[50,'pct','metade loja, metade plataforma'],
  maquinaPreco:[1326,'money','doméstica nova; local Singer M1605 R$ 899'],maquinaMeses:[36,'num','meses para diluir a máquina'],
- manutMes:[25,'money','manutenção da máquina/mês'],energiaPeca:[0.18,'money','energia por peça'],
- fixoAluguel:[0,'money','casa = 0; ponto muda aqui'],fixoEnergia:[90,'money','energia do mês'],fixoInternet:[80,'money','internet do mês'],
- fixoEquipe:[0,'money','sem funcionário; sem 13º/férias aqui'],fixoContador:[120,'money','contador/mês'],fixoSoftware:[49,'money','sistema/catálogo'],
- fixoMarketing:[150,'money','divulgação local'],fixoOutros:[60,'money','outros fixos'],
+ manutMes:[25,'money','operação completa; enxuto usa R$ 15'],energiaPeca:[0.18,'money','energia por peça'],
+ fixoAluguel:[0,'money','casa = 0; ponto muda aqui'],fixoEnergia:[90,'money','operação completa; enxuto usa R$ 60'],fixoInternet:[80,'money','operação completa; enxuto usa R$ 60'],
+ fixoEquipe:[0,'money','sem funcionário; sem 13º/férias aqui'],fixoContador:[120,'money','operação completa; enxuto usa R$ 60'],fixoSoftware:[49,'money','operação completa; enxuto usa R$ 0'],
+ fixoMarketing:[150,'money','operação completa; enxuto usa R$ 30'],fixoOutros:[60,'money','operação completa; enxuto usa R$ 20'],
  dasMei:[82.05,'money','DAS MEI comércio/indústria 2026'],icms:[12,'pct','confirmar UF/benefício'],
  comprasNotaPct:[70,'pct','compras com nota'],mono:[0,'pct','monofásico, confirmar'],margemReal:[15,'pct','margem Lucro Real simplificado'],aliquotaManual:[6,'pct','só se usar manual'],
  juridicoAdvogadoMes:[80,'money','advogado/plano mensal'],juridicoConsultaAno:[400,'money','consultas no ano'],
@@ -729,7 +790,8 @@ function sincronizarControlesMix(){
 function montarDeck(){
  const main=document.querySelector('main');if(!main||$('deck'))return;
  const deck=document.createElement('div');deck.className='deck';deck.id='deck';
- deck.innerHTML=`<div class="deck-top"><b>Simula aqui, sem rolar a página</b><div class="deck-lucro"><span id="deckCanalNome">Lucro</span><b id="deckLucro">—</b><small id="deckLucroMes"></small></div></div>
+ deck.innerHTML=`<div class="deck-top"><div class="deck-titulo"><b>Simula aqui, sem rolar a página</b><small>Abre no plano enxuto lucrativo, só de manhã. Edita à vontade: teus valores ficam salvos neste aparelho.</small></div><div class="deck-lucro" id="deckLucroBox"><span id="deckCanalNome">Lucro</span><b id="deckLucro">—</b><small id="deckLucroMes"></small><small id="deckPlanoStatus" class="deck-plano-status"></small></div></div>
+ <div class="deck-planos"><button type="button" class="btn teal" id="deckPlanoEnxuto">🌱 Plano enxuto</button><button type="button" class="btn" id="deckPlanoRecomendado">⭐ Plano recomendado</button></div>
  <div class="chips" role="group" aria-label="Exemplo">${Object.entries(EXEMPLOS).map(([k,ex])=>`<button type="button" class="chip" data-deck-exemplo="${k}">${ex.nome.split(' ')[0]}<small>${fmt(ex.preco)}</small></button>`).join('')}</div>
  <div class="seg seg4" role="group" aria-label="Canal"><button type="button" data-deck-canal="ml">Mercado Livre</button><button type="button" data-deck-canal="shopee">Shopee</button><button type="button" data-deck-canal="direta">Venda direta</button><button type="button" data-deck-canal="combinado">🔀 ML + Shopee</button></div>
  <div class="mix-box" id="mixBox">
@@ -754,6 +816,9 @@ function montarDeck(){
  if(nav)nav.after(deck);else main.prepend(deck);
  deck.querySelectorAll('[data-deck-exemplo]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.deckExemplo));
  deck.querySelectorAll('[data-deck-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.deckCanal;FATIA_SEL=null;render()});
+ const bEnx=$('deckPlanoEnxuto'),bRec=$('deckPlanoRecomendado');
+ if(bEnx)bEnx.onclick=()=>{aplicarPlanoEnxuto()};
+ if(bRec)bRec.onclick=()=>{aplicarPlanoRecomendado()};
  const dp=$('deckPreco'),dq=$('deckPecas');
  dp.addEventListener('input',()=>{S.preco=+dp.value;const e=$('preco');if(e)e.value=S.preco;$('deckPrecoOut').textContent=fmt(S.preco);agendarRender(true)});
  dp.addEventListener('change',()=>render());
@@ -780,6 +845,9 @@ function sincronizarDeck(cs){
  $('deckCanalNome').textContent='Lucro · '+sel.nome;
  const dl=$('deckLucro');dl.textContent=fmt(sel.lucro)+'/peça';dl.className=sel.lucro>=0?'pos':'neg';
  $('deckLucroMes').textContent=fmt(sel.lucroMes)+'/mês · margem '+pct(sel.margem);
+ const stPlano=$('deckPlanoStatus');
+ if(stPlano)stPlano.textContent=sel.lucro>=0?'✅ Lucrando neste canal':'⚠️ Prejuízo neste preço — toca em 🌱 Plano enxuto';
+ const boxLucro=$('deckLucroBox');if(boxLucro)boxLucro.classList.toggle('negativo',sel.lucro<0);
  const comb=cs.find(c=>c.canal==='combinado')||contaCombinada();
  sincronizarControlesMix();
  const mr=$('mixResumo');if(mr)mr.innerHTML=`🔀 <b>Combinado ${comb.rotuloMix}</b> de ${comb.pecas} peças/mês ≈ <b>${comb.pecasCanal.ml.toFixed(0)} ML · ${comb.pecasCanal.shopee.toFixed(0)} Shopee · ${comb.pecasCanal.direta.toFixed(0)} direta</b>. Lucro final ponderado <b class="${comb.lucro>=0?'pos':'neg'}">${fmt(comb.lucro)}/peça · ${fmt(comb.lucroMes)}/mês</b> · ⭐ recomendado combinado <b>${fmt(precoRecomendado('combinado'))}</b> · 🧾 imposto ${fmt(comb.impostoMes.total)}/mês já descontado 1x.`;
@@ -1127,4 +1195,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={planoRecomendado,planoEnxuto,aplicarPlanoEnxuto,ENXUTO_COSTURA,aplicarPlanoRecomendado,capacidadeManha,montarPdfDeJpegs,valorRecomendado,rotuloRecomendado,RECOMENDADOS,montarRecomendados,atualizarRecomendados,aplicarRecomendado,aplicarTodosRecomendados,conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,normalizarMixEstado,sincronizarControlesMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={planoRecomendado,planoEnxuto,aplicarPlanoEnxuto,ENXUTO_COSTURA,aplicarPlanoRecomendado,capacidadeManha,montarPdfDeJpegs,valorRecomendado,rotuloRecomendado,RECOMENDADOS,montarRecomendados,atualizarRecomendados,aplicarRecomendado,aplicarTodosRecomendados,conta,canais,canaisComCombinado,contaCombinada,mixNormalizado,ajustarMix,normalizarMixEstado,sincronizarControlesMix,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,migrarPlanoInicial,precoLucrativoAtual,RECOMENDADO_CUSTOS,baixarCSV,pdfPaginaRelatorio,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};

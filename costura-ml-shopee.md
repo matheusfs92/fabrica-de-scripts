@@ -1,6 +1,6 @@
 # Costura que Vende — Mercado Livre x Shopee
 
-Abrir: https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html?v=20261221costura77
+Abrir: https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html?v=20261221lucrativo1
 Ferramentas: https://matheusfs92.github.io/fabrica-de-scripts/costura-ferramentas.html?v=20261220ideias1
 
 Simula comprar máquina de costura e vender biquíni, maiô e short de academia no Mercado Livre, Shopee e venda direta, com operação completa: tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, lucro, pizza do custo total e PDF dos 3 exemplos.
@@ -53,3 +53,11 @@ Costura melhorias 21/12/2026: FAQ atualizado (biquíni ML R$ 7,56, Shopee -R$ 0,
 - Versão `20261221recomendados1`.
 
 - Separação 21/12/2026: Excel só da Costura `costura-shopee-mercado-livre.xlsx?v=20261221separado1` (abas Comece aqui, Costura, Exemplos, Fontes), sem delivery. Plano enxuto (preço menor, lucro >= R$ 3/peça em ML/Shopee/direta/combinado no tempo da manhã) x recomendado no site, Excel, PDF e API `costura/api/comparacao-enxuta.json`: biquíni enxuto R$ 93,90 (combinado R$ 10,90/peça) x recomendado R$ 110,90 (R$ 16,66/peça), 77 peças/mês. Menu superior recolhido numa linha no celular, sem cobrir conteúdo.
+
+## Padrão inicial lucrativo + formatação profissional (21/12/2026)
+- Site/Excel abrem no **plano enxuto lucrativo** só de manhã: biquíni **R$ 93,90 · 77/mês · combinado R$ 10,90/peça (R$ 839,10/mês)**; maiô R$ 129,90 · 55 · R$ 15,88/peça; short R$ 71,90 · 97 · R$ 4,29/peça. Mix padrão 50% ML · 20% Shopee · 30% direta. Antes abria no preço de mercado com operação completa e o short combinado aparecia negativo (-R$ 3,08 no print do Matheus).
+- **Migração única** (`planoInicialLucrativo`): estado salvo que era só exemplo antigo vira plano enxuto do mesmo exemplo (mix editado pelo usuário é mantido; cada canal lucra >= R$ 3, então o combinado lucra em qualquer mix). Edição genuína é preservada integralmente e a migração não roda de novo. Tocar num exemplo também ajusta o preço para lucrar com os custos atuais, sem apagar custos editados.
+- Plano recomendado continua na operação completa (biquíni R$ 110,90 · R$ 16,66/peça), calculado sempre nessa base para não mudar conforme o estado da tela.
+- Excel exportado do site: cabeçalho em português, **lucro/peça e lucro/mês nas colunas B/C (primeira tela do celular)**, colunas estreitas com quebra de texto, lucro verde/vermelho, primeira coluna e cabeçalho congelados, ajuste à página. Excel fixo ganhou aba inicial **Resumo lucro** e padrão enxuto.
+- PDF direto mostra plano enxuto e recomendado na página 1 e por exemplo na página 2. Site celular: lucro em destaque no topo do painel, botões de plano, toque grande, cards 2 por linha.
+- Versão `20261221lucrativo1`.
