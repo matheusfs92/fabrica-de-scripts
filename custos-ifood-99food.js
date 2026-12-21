@@ -2,7 +2,7 @@
 // ===== Páginas temáticas: dados compartilhados no aparelho =====
 const PAGINAS_CUSTOS={comparativo:'custos-ifood-99food.html',calculadora:'custos-calculadora.html',direta:'custos-calculadora.html',cardapio:'custos-cardapio.html',impostos:'custos-impostos.html',motoboy:'custos-motoboy-promocao.html',promocoes:'custos-motoboy-promocao.html',abertura:'custos-comecar-zero.html','comecar-zero':'custos-comecar-zero.html',decisao:'custos-decisao.html',cenarios:'custos-decisao.html',escondidos:'custos-fontes.html',fontes:'custos-fontes.html'};
 const PADROES_CUSTOS={"preco": {"kind": "input", "value": "28.90", "checked": false}, "itens": {"kind": "input", "value": "1", "checked": false}, "pedidos": {"kind": "input", "value": "600", "checked": false}, "custoProduto": {"kind": "input", "value": "24", "checked": false}, "embalagem": {"kind": "input", "value": "2.60", "checked": false}, "lucroDesejado": {"kind": "input", "value": "15", "checked": false}, "lucroDesejadoReais": {"kind": "input", "value": "4", "checked": false}, "entregaPropria": {"kind": "input", "value": "8", "checked": false}, "logistico99": {"kind": "input", "value": "6", "checked": false}, "promo": {"kind": "input", "value": "0", "checked": false}, "promoPct": {"kind": "input", "value": "0", "checked": false}, "outrosPedido": {"kind": "input", "value": "0", "checked": false}, "flexLoja": {"kind": "input", "value": "50", "checked": false}, "mensalIf": {"kind": "input", "value": "150", "checked": false}, "mensal99": {"kind": "input", "value": "0", "checked": false}, "saque99": {"kind": "input", "value": "0", "checked": false}, "fixoAluguel": {"kind": "input", "value": "1800", "checked": false}, "fixoEnergia": {"kind": "input", "value": "700", "checked": false}, "fixoInternet": {"kind": "input", "value": "100", "checked": false}, "fixoEquipe": {"kind": "input", "value": "2000", "checked": false}, "fixoContador": {"kind": "input", "value": "200", "checked": false}, "fixoSoftware": {"kind": "input", "value": "80", "checked": false}, "fixoGas": {"kind": "input", "value": "300", "checked": false}, "fixoManutencao": {"kind": "input", "value": "150", "checked": false}, "fixoMarketing": {"kind": "input", "value": "200", "checked": false}, "rbt12": {"kind": "input", "value": "208080", "checked": false}, "dasMei": {"kind": "input", "value": "82", "checked": false}, "comprasNotaPct": {"kind": "input", "value": "33", "checked": false}, "icms": {"kind": "input", "value": "12", "checked": false}, "mono": {"kind": "input", "value": "15", "checked": false}, "margemReal": {"kind": "input", "value": "10", "checked": false}, "aliquotaManual": {"kind": "input", "value": "6", "checked": false}, "usarManual": {"kind": "checkbox", "value": "", "checked": false}, "motoDistancia": {"kind": "input", "value": "4", "checked": false}, "motoVelocidade": {"kind": "input", "value": "24", "checked": false}, "motoEspera": {"kind": "input", "value": "6", "checked": false}, "motoHora": {"kind": "input", "value": "22", "checked": false}, "motoCombustivel": {"kind": "input", "value": "6.20", "checked": false}, "motoConsumo": {"kind": "input", "value": "35", "checked": false}, "motoManutencaoKm": {"kind": "input", "value": "0.25", "checked": false}, "motoFixoMes": {"kind": "input", "value": "180", "checked": false}, "motoPedidosSaida": {"kind": "input", "value": "1.5", "checked": false}, "motoEntregasMes": {"kind": "input", "value": "600", "checked": false}, "motoTaxaCliente": {"kind": "input", "value": "6", "checked": false}, "motoChuvaTempo": {"kind": "input", "value": "35", "checked": false}, "motoChuvaAdicional": {"kind": "input", "value": "20", "checked": false}, "motoPicoTempo": {"kind": "input", "value": "25", "checked": false}, "motoPicoAdicional": {"kind": "input", "value": "15", "checked": false}, "promoValor": {"kind": "input", "value": "5", "checked": false}, "promoParteLoja": {"kind": "input", "value": "100", "checked": false}, "promoPedidosBase": {"kind": "input", "value": "600", "checked": false}, "promoCobertura": {"kind": "input", "value": "100", "checked": false}, "promoAumento": {"kind": "input", "value": "20", "checked": false}, "promoEntregaValor": {"kind": "input", "value": "8", "checked": false}, "nomeCenario": {"kind": "input", "value": "", "checked": false}, "aberturaLegal": {"kind": "input", "value": "2500", "checked": false}, "aberturaEquipamentos": {"kind": "input", "value": "18000", "checked": false}, "aberturaEstoque": {"kind": "input", "value": "4000", "checked": false}, "aberturaFachada": {"kind": "input", "value": "3500", "checked": false}, "aberturaMotoboy": {"kind": "input", "value": "1500", "checked": false}, "aberturaGiro": {"kind": "input", "value": "10000", "checked": false}, "aberturaReforma": {"kind": "input", "value": "8000", "checked": false}, "aberturaTreinamento": {"kind": "input", "value": "1500", "checked": false}, "aberturaOutros": {"kind": "input", "value": "2000", "checked": false}, "zeroAluguel": {"kind": "input", "value": "1800", "checked": false}, "zeroGiroMeses": {"kind": "input", "value": "2", "checked": false}, "zeroReservaPct": {"kind": "input", "value": "10", "checked": false}, "zeroCozinhaMes": {"kind": "input", "value": "1200", "checked": false}, "zeroCasaMes": {"kind": "input", "value": "250", "checked": false}, "zeroCasaAjuste": {"kind": "input", "value": "0", "checked": false}, "diretaPedidos": {"kind": "input", "value": "300", "checked": false}, "diretaPagamentoPct": {"kind": "input", "value": "1.5", "checked": false}, "diretaEntrega": {"kind": "input", "value": "8", "checked": false}, "diretaMarketing": {"kind": "input", "value": "300", "checked": false}, "diretaFerramenta": {"kind": "input", "value": "49", "checked": false}, "diretaDescontoPct": {"kind": "input", "value": "0", "checked": false}, "planoIf": {"kind": "select", "value": "entrega", "options": ["basico", "entrega", "flex"]}, "plano99": {"kind": "select", "value": "entrega", "options": ["entrega", "basico", "flex"]}, "regime": {"kind": "select", "value": "simples", "options": ["mei", "simples", "presumido", "real"]}, "anexo": {"kind": "select", "value": "I", "options": ["I", "II", "III"]}, "promoTipo": {"kind": "select", "value": "cupom5", "options": ["cupom5", "cupom10", "entrega", "desconto"]}, "canalPayback": {"kind": "select", "value": "melhor", "options": ["melhor", "if", "99", "direta"]}, "zeroNicho": {"kind": "select", "value": "xis", "options": ["acai", "cachorro", "xis"]}, "zeroCenario": {"kind": "select", "value": "casa", "options": ["casa", "sem", "enxuto", "padrao"]}};
-const IDS_SAIDA_CUSTOS=["adicionarItem", "alertas", "alertasDireta", "anexo", "avisoCenario", "baixarCsv", "busca", "canalPayback", "comparativoRegimes", "comparativoZero", "custos", "grafico", "imprimirRelatorio", "listaCardapio", "listaCenarios", "motoDistancia", "nomeCenario", "notaAbertura", "notaExemplo", "notaSensibilidade", "notaZero", "promoTipo", "promoValor", "recomendacao", "regime", "relatorioAtual", "relatorioImpressao", "restaurarCardapio", "resultadoDireta", "resultadoPromocao", "resultados", "resumoAbertura", "resumoCardapio", "resumoFixos", "resumoImposto", "resumoMotoboy", "resumoZero", "salvarCenario", "sensibilidade", "tabelaCenarios", "tabelaDecisao", "tabelaMotoboy", "tabelaPrecoIdeal", "tabelaZero", "tema", "usarManual", "veredito", "vereditoMotoboy", "vereditoPromocao", "zeroCenario", "zeroNicho"];
+const IDS_SAIDA_CUSTOS=["adicionarItem", "alertas", "alertasDireta", "anexo", "avisoCenario", "baixarCsv", "busca", "canalPayback", "comparativoRegimes", "comparativoZero", "exemplosJuntos", "custos", "grafico", "imprimirRelatorio", "listaCardapio", "listaCenarios", "motoDistancia", "nomeCenario", "notaAbertura", "notaExemplo", "notaSensibilidade", "notaZero", "promoTipo", "promoValor", "recomendacao", "regime", "relatorioAtual", "relatorioImpressao", "restaurarCardapio", "resultadoDireta", "resultadoPromocao", "resultados", "resumoAbertura", "resumoCardapio", "resumoFixos", "resumoImposto", "resumoMotoboy", "resumoZero", "salvarCenario", "sensibilidade", "tabelaCenarios", "tabelaDecisao", "tabelaMotoboy", "tabelaPrecoIdeal", "tabelaZero", "tema", "usarManual", "veredito", "vereditoMotoboy", "vereditoPromocao", "zeroCenario", "zeroNicho"];
 (function(){
  const caixa=document.createElement('div');caixa.style.display='none';caixa.setAttribute('aria-hidden','true');
  for(const [id,d] of Object.entries(PADROES_CUSTOS)){
@@ -34,7 +34,7 @@ function restaurarEstadoCustos(){
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=id=>parseFloat($(id).value)||0;
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220pdf1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220exemplos3#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -398,6 +398,91 @@ function renderCenarios(){
  $('tabelaCenarios').innerHTML='<tr><th>Cenário</th><th>Ticket</th><th>Pedidos</th><th>iFood/mês</th><th>99Food/mês</th><th>Direta/mês — mesmo volume</th><th>Melhor canal</th><th>Imposto/mês</th><th>Payback</th></tr>'+
  (lista.length?lista.map(c=>`<tr><td><b>${escapar(c.nome)}</b></td><td>${fmt(c.resumo.ticket)}</td><td>${c.resumo.pedidos}</td><td class="${c.resumo.lucroIf>=0?'pos':'neg'}">${fmt(c.resumo.lucroIf)}</td><td class="${c.resumo.lucro99>=0?'pos':'neg'}">${fmt(c.resumo.lucro99)}</td><td class="${c.resumo.lucroDireta>=0?'pos':'neg'}">${fmt(c.resumo.lucroDireta)}</td><td>${escapar(c.resumo.melhor)}</td><td>${fmt(c.resumo.impostoMes)}</td><td>${c.resumo.payback?c.resumo.payback.toFixed(1).replace('.',',')+' meses':'não fecha'}</td></tr>`).join(''):'<tr><td colspan="9">Salva um cenário para comparar aqui.</td></tr>');
 }
+
+const NOMES_EXEMPLOS={acai:'Açaí',cachorro:'Cachorro-quente',xis:'Xis gaúcho'};
+function exemplosJuntosDados(){
+ const ids=Object.keys(PADROES_CUSTOS);
+ const antes={}; ids.forEach(id=>{const el=$(id);antes[id]=el.type==='checkbox'?el.checked:el.value});
+ const base={promo:0,promoPct:0,outrosPedido:0,flexLoja:50,mensalIf:150,mensal99:0,saque99:0,usarManual:false,diretaPedidos:300,diretaPagamentoPct:1.5,diretaEntrega:8,diretaMarketing:300,diretaFerramenta:49,diretaDescontoPct:0,planoIf:'entrega',plano99:'entrega'};
+ try{
+  return ['acai','cachorro','xis'].map(chave=>{
+   const ex=exemplos[chave];
+   Object.entries(base).forEach(([id,v])=>{const el=$(id);if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+   Object.entries(ex).forEach(([id,v])=>{if(id!=='nota')$(id).value=v});
+   const a=conta('if'),b=conta('99');
+   const direta=contaDireta(a.pedidos); direta.nome='Venda direta (mesmo volume)';
+   const sozinha=contaDireta(); sozinha.nome='Venda direta — canal único';
+   const canais=[a,b,direta];
+   const melhor=[...canais].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+   const comecar=['casa','enxuto','padrao'].map(cenario=>{
+    const z=contaComecarZero(chave,cenario,a,b);
+    const lucroMes=melhor.lucroMes-(z.mensalExtra||0);
+    z.paybackMelhorCanal=lucroMes>0?z.totalMeio/lucroMes:0;
+    z.lucroMesMelhorCanal=lucroMes;
+    return z;
+   });
+   return{chave,nome:NOMES_EXEMPLOS[chave],ex,a,b,direta,sozinha,canais,melhor,fixos:somaFixos(),imposto:a.impostoInfo,impostoMes:a.impostoMes,comecar};
+  });
+ }finally{
+  ids.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=!!antes[id];else el.value=antes[id]});
+ }
+}
+function recomendacaoExemplosJuntos(dados){
+ const maiorLucro=[...dados].sort((x,y)=>y.melhor.lucroMes-x.melhor.lucroMes)[0];
+ const menorCasa=[...dados].sort((x,y)=>x.comecar[0].totalMeio-y.comecar[0].totalMeio)[0];
+ const melhorMargem=[...dados].sort((x,y)=>y.melhor.margem-x.melhor.margem)[0];
+ return{maiorLucro,menorCasa,melhorMargem,
+  texto:`<b>Leitura dos 3 juntos:</b> maior lucro mensal nesta simulação é <b>${maiorLucro.nome}</b> no canal <b>${maiorLucro.melhor.nome}</b> (${fmt(maiorLucro.melhor.lucroMes)}/mês). Menor custo para começar em casa é <b>${menorCasa.nome}</b> (${fmt(menorCasa.comecar[0].totalMeio)} no ponto médio). Melhor margem do canal vencedor é <b>${melhorMargem.nome}</b> (${pctFmt(melhorMargem.melhor.margem)}). Ticket, fixos e investimento são diferentes em cada exemplo, então isto compara cenários, não promete que um nicho sempre vence.`};
+}
+function renderExemplosJuntos(){
+ const alvo=$('exemplosJuntos');
+ if(!alvo||alvo.closest('[aria-hidden="true"]'))return null;
+ const dados=exemplosJuntosDados(), rec=recomendacaoExemplosJuntos(dados);
+ const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
+ const canalLinha=r=>`<tr><td><b>${r.nome}</b></td><td>${r.pedidos}</td><td class="${r.lucroAntesFixo>=0?'pos':'neg'}">${sinal(r.lucroAntesFixo)}</td><td>− ${fmt(r.fixoPedido)}</td><td class="${r.lucro>=0?'pos':'neg'}"><b>${sinal(r.lucro)}</b></td><td class="${r.lucroMes>=0?'pos':'neg'}"><b>${sinal(r.lucroMes)}</b></td><td>${pctFmt(r.margem)}</td></tr>`;
+ alvo.innerHTML=`<div class="aviso" style="margin:12px 0">${rec.texto}</div>
+ <p class="mini">Base igual nos três: <b>600 pedidos/mês</b>, iFood Entrega, 99Food Entrega com logística simulada de R$ 6,00/pedido e venda direta com os mesmos 600 pedidos e o mesmo rateio de fixos. Canal único de 300 pedidos aparece separado. Imposto e fixos são os de cada exemplo.</p>
+ <div class="grid">${dados.map(d=>`<article class="card" style="grid-column:1/-1">
+  <div class="marca">${d.nome.toUpperCase()} · EXEMPLO REAL</div><h3>${d.nome} — ticket ${fmt(d.a.ticket)}</h3>
+  <p>Melhor canal: <b>${d.melhor.nome}</b>, <b class="${d.melhor.lucroMes>=0?'pos':'neg'}">${sinal(d.melhor.lucroMes)}/mês</b>. Imposto: <b>${fmt(d.impostoMes)}/mês</b> (${d.imposto.rotulo}, ${d.imposto.efetiva.toFixed(2).replace('.',',')}%). Custos fixos: <b>${fmt(d.fixos)}/mês</b> (${fmt(d.a.fixoPedido)}/pedido).</p>
+  <div class="rolagem"><table><tr><th>Canal</th><th>Pedidos</th><th>Antes dos fixos/pedido</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Margem</th></tr>
+  ${canalLinha(d.a)}${canalLinha(d.b)}${canalLinha(d.direta)}${canalLinha(d.sozinha)}</table></div>
+  <div class="resultado">
+   <div class="linha">Começar em casa — ponto médio<b>${fmt(d.comecar[0].totalMeio)} · faixa ${fmt(d.comecar[0].totalMin)} a ${fmt(d.comecar[0].totalMax)}</b></div>
+   <div class="linha">Começar enxuto — ponto médio<b>${fmt(d.comecar[1].totalMeio)} · faixa ${fmt(d.comecar[1].totalMin)} a ${fmt(d.comecar[1].totalMax)}</b></div>
+   <div class="linha">Comprar tudo novo — ponto médio<b>${fmt(d.comecar[2].totalMeio)} · faixa ${fmt(d.comecar[2].totalMin)} a ${fmt(d.comecar[2].totalMax)}</b></div>
+   <div class="linha">Payback em casa pelo melhor canal<b>${d.comecar[0].paybackMelhorCanal?d.comecar[0].paybackMelhorCanal.toFixed(1).replace('.',',')+' meses':'não fecha nesta simulação'}</b></div>
+  </div>
+  <p class="mini">${d.ex.nota}</p>
+ </article>`).join('')}</div>`;
+ return dados;
+}
+function gerarRelatorio3Exemplos(){
+ const dados=exemplosJuntosDados(), rec=recomendacaoExemplosJuntos(dados);
+ const data=new Date().toLocaleString('pt-BR');
+ const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
+ const classe=v=>v>=0?'pos':'neg';
+ const canalLinha=r=>`<tr><td><b>${r.nome}</b></td><td>${r.pedidos}</td><td class="${classe(r.lucroAntesFixo)}">${sinal(r.lucroAntesFixo)}</td><td>− ${fmt(r.fixoPedido)}</td><td class="${classe(r.lucro)}"><b>${sinal(r.lucro)}</b></td><td class="${classe(r.lucroMes)}"><b>${sinal(r.lucroMes)}</b></td><td>${pctFmt(r.margem)}</td></tr>`;
+ $('relatorioImpressao').innerHTML=`<div class="print-doc">
+  <div class="print-top"><div><small>CUSTOS DO DELIVERY · IFOOD x 99FOOD x VENDA DIRETA</small><h1>Os 3 exemplos juntos</h1></div><div class="data">Gerado em ${data}<br>Açaí · cachorro-quente · xis<br>Estimativa editável</div></div>
+  <div class="print-rec">${rec.texto}</div>
+  <p class="mini"><b>Base igual:</b> 600 pedidos/mês, iFood Entrega, 99Food Entrega com custo logístico simulado de R$ 6,00/pedido e venda direta com o mesmo volume e o mesmo rateio de fixos. A linha de canal único usa 300 pedidos diretos carregando todos os fixos e fica separada. Imposto e custos fixos mudam por exemplo.</p>
+  <h2>Resumo lado a lado</h2>
+  <table><tr><th>Exemplo</th><th>Ticket</th><th>Imposto/mês</th><th>Fixos/mês</th><th>iFood/mês</th><th>99Food/mês</th><th>Direta/mês</th><th>Melhor canal</th></tr>
+  ${dados.map(d=>`<tr><td><b>${d.nome}</b></td><td>${fmt(d.a.ticket)}</td><td>${fmt(d.impostoMes)}</td><td>${fmt(d.fixos)}</td><td class="${classe(d.a.lucroMes)}"><b>${sinal(d.a.lucroMes)}</b></td><td class="${classe(d.b.lucroMes)}"><b>${sinal(d.b.lucroMes)}</b></td><td class="${classe(d.direta.lucroMes)}"><b>${sinal(d.direta.lucroMes)}</b></td><td><b>${d.melhor.nome}</b></td></tr>`).join('')}</table>
+  ${dados.map(d=>`<section class="print-exemplo"><h2>${d.nome} — ticket ${fmt(d.a.ticket)}</h2>
+   <table><tr><th>Canal</th><th>Pedidos</th><th>Antes dos fixos/pedido</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Margem</th></tr>
+   ${canalLinha(d.a)}${canalLinha(d.b)}${canalLinha(d.direta)}${canalLinha(d.sozinha)}</table>
+   <div class="print-grid">
+    <div class="print-box"><b class="titulo">Imposto e custos fixos</b>Regime: <b>${d.imposto.rotulo}</b>, ${fmt(d.a.imposto)}/pedido e ${fmt(d.impostoMes)}/mês (${d.imposto.efetiva.toFixed(2).replace('.',',')}%).<br>Fixos: <b>${fmt(d.fixos)}/mês</b>, ${fmt(d.a.fixoPedido)}/pedido na comparação de 600 pedidos.</div>
+    <div class="print-box"><b class="titulo">Começar do zero</b>Em casa: <b>${fmt(d.comecar[0].totalMeio)}</b> (faixa ${fmt(d.comecar[0].totalMin)} a ${fmt(d.comecar[0].totalMax)}).<br>Enxuto: <b>${fmt(d.comecar[1].totalMeio)}</b> (faixa ${fmt(d.comecar[1].totalMin)} a ${fmt(d.comecar[1].totalMax)}).<br>Tudo novo: <b>${fmt(d.comecar[2].totalMeio)}</b> (faixa ${fmt(d.comecar[2].totalMin)} a ${fmt(d.comecar[2].totalMax)}).<br>Payback em casa pelo melhor canal: <b>${d.comecar[0].paybackMelhorCanal?d.comecar[0].paybackMelhorCanal.toFixed(1).replace('.',',')+' meses':'não fecha nesta simulação'}</b>.</div>
+   </div>
+   <p class="mini">${d.ex.nota}</p></section>`).join('')}
+  <p class="print-fontes"><b>Fontes/limites:</b> preços/tickets e faixas de custo são os exemplos reais citados em cada bloco. Pedidos/mês, custo logístico da 99Food, parte dos fixos e investimento para começar são simulação/faixa editável, não orçamento fechado. Confirmar taxas no contrato/app, imposto com contador e licença sanitária/alvará em São Leopoldo antes de vender.</p>
+ </div>`;
+ return dados;
+}
+
 function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
  const melhorApp=a.lucro>=b.lucro?a:b;
  const piorApp=melhorApp===a?b:a;
@@ -656,6 +741,7 @@ function renderExtras(a,b){
  const comecarZero=renderComecarZero(a,b);
  const direta=renderDireta(a,b);
  const abertura=renderAbertura(a,b,direta);
+ renderExemplosJuntos();
  ultimoResumo=resumoAtual(a,b,direta,abertura);
  renderAlertas(a,b,direta);
  renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero);
@@ -746,6 +832,7 @@ $('listaCenarios').addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-baixar-csv]').forEach(b=>b.onclick=()=>{calcular();baixarCsv();});
 document.querySelectorAll('[data-baixar-pdf]').forEach(b=>b.onclick=()=>{calcular();window.print();});
+document.querySelectorAll('[data-baixar-pdf-3]').forEach(b=>b.onclick=()=>{calcular();gerarRelatorio3Exemplos();window.print();setTimeout(calcular,300);});
 if(!document.querySelector('[data-baixar-csv]'))$('baixarCsv').onclick=baixarCsv;
 if(!document.querySelector('[data-baixar-pdf]'))$('imprimirRelatorio').onclick=()=>{calcular();window.print()};
 
@@ -779,4 +866,4 @@ document.addEventListener('input',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('change',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('click',()=>setTimeout(salvarEstadoCustos,50));
 if(restaurarEstadoCustos()){calcular();}else{aplicarExemplo('xis');}
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
