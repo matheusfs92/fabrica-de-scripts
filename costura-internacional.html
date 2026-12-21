@@ -54,7 +54,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 <label>Anúncio/marketing (%)<input id="anuncio" type="number" step="1" inputmode="decimal"></label>
 <label>Câmbio/pagamento (%)<input id="cambioPct" type="number" step="0.5" inputmode="decimal"></label>
 <label>Custos fixos rateados por peça (R$)<input id="fixos" type="number" step="0.5" inputmode="decimal"></label>
-<label>⚖️ Reserva advogado/processo (R$/mês)<input id="juridicoMes" type="number" step="1" inputmode="decimal"></label>
+<label>⚖️ Reserva advogado/processo (R$/mês)<input id="juridicoMes" type="number" step="1" inputmode="decimal"></label><label>🕳️ Custos escondidos do mês — dono, equipamento, alvará e uniforme (R$/mês)<input id="ocultosMes" type="number" step="10" inputmode="decimal"></label><label>🕳️ Perdas/defeito além do corte (% da produção)<input id="ocultoPerdasPct" type="number" step="0.5" inputmode="decimal"></label>
 </div>
 <div class="slider-row"><label>Preço de venda <span id="precoLabel"></span></label><input id="preco" type="range" min="10" max="120" step="1"></div>
 <div class="slider-row"><label>Peças por mês <span id="pecasLabel"></span></label><input id="pecas" type="range" min="5" max="300" step="5"></div>
@@ -108,7 +108,7 @@ amazon:{nome:'Amazon Handmade',comissao:15,fixa:0,nota:'Amazon Handmade: 15% por
 direta:{nome:'Loja própria',comissao:4,fixa:0,nota:'Sem comissão de marketplace: aqui entram pagamento/câmbio e o marketing que tu fizer. Tu traz o cliente e cuida de frete e devolução.'}};
 const PAISES={eua:{frete:90,prazo:'12–25 dias úteis',imposto:0},argentina:{frete:55,prazo:'10–20 dias úteis',imposto:0},mexico:{frete:70,prazo:'12–25 dias úteis',imposto:0},espanha:{frete:110,prazo:'15–30 dias úteis',imposto:21},portugal:{frete:105,prazo:'15–30 dias úteis',imposto:23},chile:{frete:60,prazo:'10–20 dias úteis',imposto:19}};
 let exSel='biquini',canalSel='etsy',fatiaSel=null;
-const S={preco:29,pecas:40,cambio:5.4,producao:37.5,frete:90,freteCliente:9,comissao:13,taxaFixa:0.5,impostoDestino:0,impostoBR:4.5,devolucao:8,anuncio:5,cambioPct:2,fixos:6,juridicoMes:121.33};
+const S={preco:29,pecas:40,cambio:5.4,producao:37.5,frete:90,freteCliente:9,comissao:13,taxaFixa:0.5,impostoDestino:0,impostoBR:4.5,devolucao:8,anuncio:5,cambioPct:2,fixos:6,juridicoMes:121.33,ocultosMes:600,ocultoPerdasPct:2};
 function conta(ex,canal){
  const preco=ex?ex.preco:S.preco,pecas=ex?ex.pecas:S.pecas,prod=ex?ex.producao:S.producao;
  const com=canal?CANAIS[canal].comissao:S.comissao,fixa=canal?CANAIS[canal].fixa:S.taxaFixa;
@@ -117,10 +117,11 @@ function conta(ex,canal){
  const impDest=receita*S.impostoDestino/100,impBR=receita*S.impostoBR/100;
  const dev=S.devolucao/100*(S.frete*1.5+prod*0.5),anuncio=receita*S.anuncio/100,cambioC=receita*S.cambioPct/100;
  const juridicoPeca=(+S.juridicoMes||0)/Math.max(1,pecas);
- const custo=prod+comissao+taxa+freteLiq+impDest+impBR+dev+anuncio+cambioC+S.fixos+juridicoPeca;
+ const ocultosPeca=(+S.ocultosMes||0)/Math.max(1,pecas)+prod*Math.min(100,Math.max(0,+S.ocultoPerdasPct||0))/100;
+ const custo=prod+comissao+taxa+freteLiq+impDest+impBR+dev+anuncio+cambioC+S.fixos+juridicoPeca+ocultosPeca;
  const lucro=receita-custo;
- return{preco,pecas,receita,custo,lucro,lucroMes:lucro*pecas,margem:receita?lucro/receita*100:0,juridicoMes:+S.juridicoMes||0,juridicoPeca,
- fatias:[['Produção',prod,'#0f766e'],['Comissão/taxas',comissao+taxa,'#db2777'],['Frete líquido',freteLiq,'#0284c7'],['Imposto destino',impDest,'#f59e0b'],['Imposto Brasil',impBR,'#7c3aed'],['Devolução/troca',dev,'#c62828'],['Anúncio',anuncio,'#65a30d'],['Câmbio/pagamento',cambioC,'#0891b2'],['Fixos',S.fixos,'#64748b'],['⚖️ Advogado/processo',juridicoPeca,'#92400e'],['Lucro',Math.max(0,lucro),'#16a34a']].filter(f=>f[1]>0.01)};
+ return{preco,pecas,receita,custo,lucro,lucroMes:lucro*pecas,margem:receita?lucro/receita*100:0,juridicoMes:+S.juridicoMes||0,juridicoPeca,ocultosMes:+S.ocultosMes||0,ocultosPeca,
+ fatias:[['Produção',prod,'#0f766e'],['Comissão/taxas',comissao+taxa,'#db2777'],['Frete líquido',freteLiq,'#0284c7'],['Imposto destino',impDest,'#f59e0b'],['Imposto Brasil',impBR,'#7c3aed'],['Devolução/troca',dev,'#c62828'],['Anúncio',anuncio,'#65a30d'],['Câmbio/pagamento',cambioC,'#0891b2'],['Fixos',S.fixos,'#64748b'],['⚖️ Advogado/processo',juridicoPeca,'#92400e'],['🕳️ Custos escondidos',ocultosPeca,'#0e7490'],['Lucro',Math.max(0,lucro),'#16a34a']].filter(f=>f[1]>0.01)};
 }
 function precoIdeal(meta){
  let lo=5,hi=300;for(let i=0;i<60;i++){const mid=(lo+hi)/2;const old=S.preco;S.preco=mid;const l=conta(null,null).lucro;S.preco=old;if(l<meta)lo=mid;else hi=mid}return hi;
@@ -146,7 +147,7 @@ function render(){
  $('resultado').innerHTML=`<p class="sub">Lucro por peça em ${CANAIS[canalSel].nome} · prazo estimado ${pais.prazo}</p>
  <div class="lucro-grande ${c.lucro<0?'neg':''}">${fmt(c.lucro)}</div>
  <p><b>${fmt(c.lucroMes)}/mês</b> · margem ${c.margem.toFixed(1)}% · receita ${fmt(c.receita)}/peça · custo total ${fmt(c.custo)}/peça</p>
- <p>⚖️ Reserva advogado/processo: <b>${fmt(c.juridicoMes)}/mês</b> (${fmt(c.juridicoPeca)}/peça), já dentro do lucro e da pizza. Se a mesma operação vende no Brasil e lá fora, divide essa reserva entre os dois para não contar duas vezes.</p>
+ <p>⚖️ Reserva advogado/processo: <b>${fmt(c.juridicoMes)}/mês</b> (${fmt(c.juridicoPeca)}/peça) · 🕳️ custos escondidos: <b>${fmt(c.ocultosMes)}/mês</b> + perdas de ${S.ocultoPerdasPct}% da produção (${fmt(c.ocultosPeca)}/peça no total), já dentro do lucro e da pizza. Se a mesma operação vende no Brasil e lá fora, divide advogado e escondidos entre os dois para não contar duas vezes.</p>
  <p>Preço ideal para lucrar R$ 15/peça: <b>${moeda} ${precoIdeal(15).toFixed(2)}</b> · para R$ 25/peça: <b>${moeda} ${precoIdeal(25).toFixed(2)}</b></p>
  ${c.lucro<0?'<p class="aviso">Neste preço dá prejuízo: sobe o preço, cobra mais frete do cliente ou reduz devolução/anúncio.</p>':''}`;
  $('pizzaSub').textContent=EX[exSel].nome+' · '+CANAIS[canalSel].nome;
@@ -155,18 +156,18 @@ function render(){
  $('anuncioEn').value=`${ex.en} — Made in Brazil\nHandmade in São Leopoldo, Brazil. Please check the size chart (cm and inches) before ordering. Production + international shipping: ${pais.prazo}. Exchanges: buyer pays return shipping unless the item arrives damaged or wrong.`;
  $('anuncioEs').value=`${ex.es} — Hecho en Brasil\nHecho a mano en São Leopoldo, Brasil. Revisa la tabla de medidas (cm y pulgadas) antes de comprar. Producción + envío internacional: ${pais.prazo}. Cambios: el comprador paga el envío de vuelta, salvo defecto o error nuestro.`;
 }
-function sync(){['producao','frete','freteCliente','comissao','taxaFixa','impostoDestino','impostoBR','devolucao','anuncio','cambioPct','fixos','juridicoMes','preco','pecas','cambio'].forEach(id=>{$(id).value=S[id]})}
-['producao','frete','freteCliente','comissao','taxaFixa','impostoDestino','impostoBR','devolucao','anuncio','cambioPct','fixos','juridicoMes','preco','pecas','cambio'].forEach(id=>{
+function sync(){['producao','frete','freteCliente','comissao','taxaFixa','impostoDestino','impostoBR','devolucao','anuncio','cambioPct','fixos','juridicoMes','ocultosMes','ocultoPerdasPct','preco','pecas','cambio'].forEach(id=>{$(id).value=S[id]})}
+['producao','frete','freteCliente','comissao','taxaFixa','impostoDestino','impostoBR','devolucao','anuncio','cambioPct','fixos','juridicoMes','ocultosMes','ocultoPerdasPct','preco','pecas','cambio'].forEach(id=>{
  $(id).addEventListener('input',e=>{S[id]=parseFloat(e.target.value)||0;render()})});
 $('pais').addEventListener('change',e=>{const p=PAISES[e.target.value];S.frete=p.frete;S.impostoDestino=p.imposto;sync();render()});
 $('moeda').addEventListener('change',render);
 document.querySelectorAll('[data-copiar]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.copiar);t.select();try{await navigator.clipboard.writeText(t.value);b.textContent='Copiado ✓'}catch(e){document.execCommand('copy');b.textContent='Copiado ✓'}setTimeout(()=>b.textContent=b.dataset.copiar==='anuncioEn'?'Copiar inglês':'Copiar espanhol',1600)});
-$('btnCsv').onclick=()=>{const linhas=[['exemplo','canal','preco_moeda','pecas_mes','lucro_peca_brl','lucro_mes_brl','margem_pct','juridico_peca_brl','juridico_mes_brl']];
- Object.values(EX).forEach(ex=>Object.entries(CANAIS).forEach(([k,cn])=>{const c=conta(ex,k);linhas.push([ex.nome,cn.nome,ex.preco,ex.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.juridicoPeca.toFixed(2),c.juridicoMes.toFixed(2)])}));
+$('btnCsv').onclick=()=>{const linhas=[['exemplo','canal','preco_moeda','pecas_mes','lucro_peca_brl','lucro_mes_brl','margem_pct','juridico_peca_brl','juridico_mes_brl','ocultos_peca_brl','ocultos_mes_brl']];
+ Object.values(EX).forEach(ex=>Object.entries(CANAIS).forEach(([k,cn])=>{const c=conta(ex,k);linhas.push([ex.nome,cn.nome,ex.preco,ex.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.juridicoPeca.toFixed(2),c.juridicoMes.toFixed(2),c.ocultosPeca.toFixed(2),c.ocultosMes.toFixed(2)])}));
  const blob=new Blob(['\ufeff'+linhas.map(l=>l.join(';')).join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='venda-internacional-costura.csv';a.click();URL.revokeObjectURL(a.href)};
 $('btnPdf').onclick=()=>{const blocos=Object.values(EX).map(ex=>{const linhas=Object.entries(CANAIS).map(([k,cn])=>{const c=conta(ex,k);return `<tr><td>${cn.nome}</td><td style="font-size:20px;font-weight:900;color:${c.lucro<0?'#c62828':'#0b7a6e'}">${fmt(c.lucro)}/peça</td><td>${fmt(c.lucroMes)}/mês</td><td>${c.margem.toFixed(1)}%</td></tr>`}).join('');
  return `<h2>${ex.nome} — ${$('moeda').value} ${ex.preco} · ${ex.pecas} peças/mês</h2><table>${linhas}</table>`}).join('');
- const w=window.open('','_blank');w.document.write(`<html><head><title>Lucro internacional dos 3 exemplos</title><style>body{font-family:Arial,sans-serif;margin:28px;color:#17202a}h1{font-size:26px}h2{margin-top:22px}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}small{color:#555}</style></head><body><h1>Lucro internacional dos 3 exemplos</h1><p>Câmbio ${fmt(S.cambio)} · frete ${fmt(S.frete)}/peça · devolução ${S.devolucao}% · ⚖️ reserva advogado/processo ${fmt(S.juridicoMes)}/mês já dentro do lucro · gerado em ${new Date().toLocaleString('pt-BR')}</p>${blocos}<p><small>Estimativa editável. Confirmar comissão, elegibilidade, frete e imposto de destino no canal antes de anunciar.</small></p><script>window.print()<\/script></body></html>`);w.document.close()};
+ const w=window.open('','_blank');w.document.write(`<html><head><title>Lucro internacional dos 3 exemplos</title><style>body{font-family:Arial,sans-serif;margin:28px;color:#17202a}h1{font-size:26px}h2{margin-top:22px}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}small{color:#555}</style></head><body><h1>Lucro internacional dos 3 exemplos</h1><p>Câmbio ${fmt(S.cambio)} · frete ${fmt(S.frete)}/peça · devolução ${S.devolucao}% · ⚖️ reserva advogado/processo ${fmt(S.juridicoMes)}/mês e 🕳️ custos escondidos ${fmt(S.ocultosMes)}/mês + perdas de ${S.ocultoPerdasPct}% já dentro do lucro · gerado em ${new Date().toLocaleString('pt-BR')}</p>${blocos}<p><small>Estimativa editável. Confirmar comissão, elegibilidade, frete e imposto de destino no canal antes de anunciar.</small></p><script>window.print()<\/script></body></html>`);w.document.close()};
 const temaBtn=$('tema');function aplicarTema(){const escuro=localStorage.getItem('costura-tema')==='escuro';document.documentElement.dataset.theme=escuro?'dark':'light';temaBtn.textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro'}
 temaBtn.onclick=()=>{localStorage.setItem('costura-tema',localStorage.getItem('costura-tema')==='escuro'?'claro':'escuro');aplicarTema()};
 aplicarTema();sync();render();
