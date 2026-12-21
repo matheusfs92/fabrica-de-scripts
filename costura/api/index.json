@@ -1,0 +1,12 @@
+{
+  "nome": "API pública — Costura que Vende",
+  "base": "https://matheusfs92.github.io/fabrica-de-scripts/costura/api/",
+  "atualizado_em": "2026-12-20",
+  "endpoints": {
+    "exemplos": "exemplos.json",
+    "taxas": "taxas.json",
+    "metodologia": "metodologia.json"
+  },
+  "site": "https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html",
+  "aviso": "Não inventar taxa fora daqui; campo editável e confirmar no app/contrato."
+}
