@@ -381,3 +381,8 @@ a.hubcard em{font-style:normal;font-weight:800;color:var(--teal);display:block;m
 .aplicar-status.aplicado-ok{animation:aplicadoPulse .7s ease-out;color:var(--ink)}
 @keyframes aplicadoPulse{0%{background:rgba(18,128,92,.28)}100%{background:transparent}}
 @media(max-width:640px){.aplicar-bar{bottom:8px;padding:12px}.btn.aplicar-mudancas{font-size:21px;min-height:68px}}
+
+.preco-recomendado{padding:16px;border:2px solid #d97706;border-radius:16px;background:linear-gradient(145deg,rgba(245,179,1,.18),rgba(15,118,110,.10));margin-bottom:16px}
+.preco-recomendado h4,.preco-meta-editavel h4{margin:0 0 6px;font-size:24px;line-height:1.15}
+.preco-recomendado p,.preco-meta-editavel p{margin:0 0 14px}
+.recomendado-canal{border-color:#d97706!important;box-shadow:0 8px 22px rgba(217,119,6,.16)}
