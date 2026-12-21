@@ -73,7 +73,8 @@ const EXEMPLOS={
  maio:{nome:'Maiô',preco:119.9,pecas:80,tecido:24,aviamento:7,embalagem:3,tempo:70,nota:'Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60–399,90 em marcas. Tecido 0,60 m × R$ 39,99 ≈ R$ 24. Forro/bojo/elástico e tempo estimativa editável.'},
  short:{nome:'Short de academia',preco:69.9,pecas:150,tecido:12,aviamento:4,embalagem:2.5,tempo:40,nota:'Terceiro produto praia/academia para vender fora da sazonalidade do verão. Preço/custo são faixa de simulação editável; conferir suplex, cós/elástico e grade P–GG antes de anunciar.'}
 };
-function aplicarExemplo(k){EXEMPLO_ATIVO=k;FATIA_SEL=null;Object.assign(S,EXEMPLOS[k]);preencher();salvar();render();const n=$('notaExemplo');if(n)n.textContent=EXEMPLOS[k].nota}
+function rolarParaDetalhe(){const alvo=$('deck')||$('pizzaAtual')||$('resultadoCanais');if(!alvo)return;const reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;requestAnimationFrame(()=>alvo.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'}))}
+function aplicarExemplo(k,canal,rolar){if(!EXEMPLOS[k])return;EXEMPLO_ATIVO=k;if(canal)CANAL_SEL=canal;FATIA_SEL=null;Object.assign(S,EXEMPLOS[k]);preencher();salvar();render();const n=$('notaExemplo');if(n)n.textContent=EXEMPLOS[k].nota;if(rolar)rolarParaDetalhe()}
 const CORES=['#0f766e','#14b8a6','#f59e0b','#e4572e','#7c3aed','#2563eb','#db2777','#64748b','#0891b2','#65a30d','#b45309','#9333ea','#0ea5e9','#475569','#16a34a'];
 function fatiaPath(cx,cy,r,ri,a0,a1){
  const p=(ang,rr)=>[cx+rr*Math.sin(ang),cy-rr*Math.cos(ang)];
@@ -97,8 +98,8 @@ function pizzaHTML(c,compacta){
 }
 function cardCanal(c,ehMelhor){const sel=CANAL_SEL===c.canal;return `<button type="button" class="card ${sel?'sel':''}" data-canal="${c.canal}" aria-pressed="${sel}"><p class="kicker">${c.envioRotulo}</p><h3>${c.nome}${ehMelhor?'<span class="selo-melhor">★ MELHOR</span>':''}</h3><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small style="font-size:15px;color:var(--mut)"> /peça</small></div><p><b>${fmt(c.lucroMes)}/mês</b> · margem ${pct(c.margem)}<br>Antes dos fixos ${fmt(c.antesFixos)} · equilíbrio ${isFinite(c.equilibrio)?c.equilibrio+' peças/mês':'não fecha'}<br>Preço ideal: <b>${fmt(precoIdeal(c.canal))}</b></p></button>`}
 function exemplosJuntos(){
- return Object.entries(EXEMPLOS).map(([k,ex])=>{const cs=canais(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0];
- return `<article class="exemplo-card"><div class="exemplo-top"><h3>${ex.nome}</h3><span>${fmt(ex.preco)} · ${ex.pecas} peças/mês</span></div><div class="exemplo-canais">${cs.map(c=>`<div class="exemplo-canal ${c.canal===m.canal?'melhor':''}"><small>${c.nome}${c.canal===m.canal?' ★':''}</small><div><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}</div><p>${fmt(c.lucroMes)}/mês · ${pct(c.margem)}</p></div></div>`).join('')}</div><details class="fonte"><summary>Fonte e limite do exemplo</summary><p>${ex.nota}</p></details></article>`}).join('');
+ return Object.entries(EXEMPLOS).map(([k,ex])=>{const cs=canais(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],ativo=k===EXEMPLO_ATIVO;
+ return `<article class="exemplo-card ${ativo?'selecionado':''}" data-exemplo-card="${k}"><button type="button" class="exemplo-top exemplo-escolher" data-exemplo-escolher="${k}" aria-pressed="${ativo}" aria-label="Simular ${ex.nome}"><span class="exemplo-nome">${ex.nome}${ativo?'<span class="exemplo-check" aria-hidden="true">✓ selecionado</span>':''}</span><span>${fmt(ex.preco)} · ${ex.pecas} peças/mês</span><span class="exemplo-dica">Toca para simular ↑</span></button><div class="exemplo-canais" role="group" aria-label="Canal de venda de ${ex.nome}">${cs.map(c=>{const sel=ativo&&CANAL_SEL===c.canal;return `<button type="button" class="exemplo-canal ${c.canal===m.canal?'melhor':''} ${sel?'selecionado':''}" data-exemplo-canal="${k}" data-canal-escolher="${c.canal}" aria-pressed="${sel}" aria-label="Simular ${ex.nome} em ${c.nome}"><small>${c.nome}${c.canal===m.canal?' ★ MELHOR':''}${sel?' · ✓':''}</small><span class="exemplo-valores"><span class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}</span><span class="exemplo-mes">${fmt(c.lucroMes)}/mês · ${pct(c.margem)}</span></span></button>`}).join('')}</div><details class="fonte" ${ativo?'open':''}><summary>Fonte e limite do exemplo</summary><p>${ex.nota}</p></details></article>`}).join('');
 }
 function relatorioHTML(){
  const data=new Date().toLocaleString('pt-BR');
@@ -153,8 +154,8 @@ function montarDeck(){
 function sincronizarDeck(cs){
  const deck=$('deck');if(!deck)return;
  const sel=cs.find(c=>c.canal===CANAL_SEL)||cs[0];
- deck.querySelectorAll('[data-deck-exemplo]').forEach(b=>b.classList.toggle('ativo',b.dataset.deckExemplo===EXEMPLO_ATIVO));
- deck.querySelectorAll('[data-deck-canal]').forEach(b=>b.classList.toggle('ativo',b.dataset.deckCanal===CANAL_SEL));
+ deck.querySelectorAll('[data-deck-exemplo]').forEach(b=>{const a=b.dataset.deckExemplo===EXEMPLO_ATIVO;b.classList.toggle('ativo',a);b.setAttribute('aria-pressed',a)});
+ deck.querySelectorAll('[data-deck-canal]').forEach(b=>{const a=b.dataset.deckCanal===CANAL_SEL;b.classList.toggle('ativo',a);b.setAttribute('aria-pressed',a)});
  const dp=$('deckPreco'),dq=$('deckPecas');
  if(document.activeElement!==dp)dp.value=Math.min(220,Math.max(30,S.preco));
  if(document.activeElement!==dq)dq.value=Math.min(400,Math.max(10,S.pecas));
@@ -186,6 +187,8 @@ function render(){
  sincronizarDeck(cs);
  document.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.canal;FATIA_SEL=null;render()});
  document.querySelectorAll('[data-fatia]').forEach(el=>el.onclick=()=>{FATIA_SEL=FATIA_SEL===el.dataset.fatia?null:el.dataset.fatia;render()});
+ document.querySelectorAll('[data-exemplo-escolher]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploEscolher,null,true));
+ document.querySelectorAll('[data-exemplo-canal]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploCanal,b.dataset.canalEscolher,true));
  const r=$('relatorio');if(r)r.innerHTML=relatorioHTML();
 }
 function cenarioSalvar(){
@@ -210,4 +213,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  const sc=$('salvarCenario');if(sc)sc.onclick=cenarioSalvar;
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,ZERO,custoTecidoDetalhado,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,ZERO,custoTecidoDetalhado,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
