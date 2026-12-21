@@ -1,0 +1,8 @@
+{
+  "versao": "2026-12-20",
+  "conta": "lucro = preço - tecido - aviamento - perda - mão de obra - máquina/energia/manutenção - embalagem - comissão - taxa fixa - pagamento - frete/logística - devolução esperada - anúncios - imposto - custos fixos rateados",
+  "devolucao": "taxa de troca × (frete volta + envio + peça perdida + comissão não devolvida + atendimento)",
+  "imposto": "MEI, Simples Anexo I/II/III, Presumido e Real simplificado; estimativa, contador confirma",
+  "sazonalidade": "fator mensal sobre peças base; verão/inverno editáveis",
+  "atacado": "preço com desconto, lote mínimo × lojas, capital de giro pelo prazo"
+}
