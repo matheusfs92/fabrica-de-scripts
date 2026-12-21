@@ -305,3 +305,47 @@ a.hubcard em{font-style:normal;font-weight:800;color:var(--teal);display:block;m
  body.print-slides .slide-pontos{font-size:15px;margin-top:10px}
  body.print-slides .slide-pizza .pizza-custos{display:none}
 }
+
+/* Slides 20/12 noite: sem corte no celular, cards empilhados e respiro equilibrado. */
+.slides-janela{width:100%}
+.slides-trilha{align-items:stretch}
+.slide-operacional{display:flex;flex-direction:column;min-width:0}
+.slide-conteudo{flex:1;display:flex;flex-direction:column;min-width:0}
+.slide-operacional h3,.slide-grande{overflow-wrap:anywhere}
+.slide-pontos{margin-top:auto;padding-top:26px}
+.slide-passo,.slide-fluxo-card{display:flex;flex-direction:column;justify-content:center;min-height:190px}
+.slide-metrica{display:flex;flex-direction:column;justify-content:center;min-height:150px}
+.slide-metrica b{font-size:clamp(30px,3.4vw,44px)}
+.slide-passo b,.slide-fluxo-card b{font-size:clamp(28px,3.6vw,42px)}
+@media(max-width:760px){
+ .slides-fechamento{padding:18px 10px;border-radius:24px}
+ .slides-cabeca h2{font-size:30px}
+ .slide-operacional{min-height:640px;padding:30px 18px 54px}
+ .slide-kicker{font-size:12px;letter-spacing:.1em}
+ .slide-operacional h3{font-size:34px;line-height:1.08}
+ .slide-subtitulo{font-size:18px;line-height:1.45}
+ .slide-grande{font-size:44px;margin:22px 0 18px}
+ .slide-grande small{font-size:16px}
+ .slide-visual{margin:18px 0 4px}
+ .slide-passo,.slide-fluxo-card{min-height:0;padding:18px 16px}
+ .slide-passo b,.slide-fluxo-card b{font-size:29px}
+ .slide-fluxo-card em,.slide-passo em{font-size:16px}
+ .slide-metricas{gap:12px;margin:18px 0}
+ .slide-metrica{min-height:0;padding:18px}
+ .slide-metrica b{font-size:32px}
+ .slide-metrica span,.slide-metrica small{font-size:16px}
+ .slide-barra{height:46px}
+ .slide-barra-legenda{grid-template-columns:1fr;font-size:16px;gap:8px}
+ .slide-margem-barra{height:50px}
+ .slide-margem-rotulos{font-size:15px;gap:12px}
+ .slide-margem-rotulos b{font-size:21px}
+ .slide-equilibrio-linha,.slide-ranking-linha{font-size:17px}
+ .slide-equilibrio-linha>b,.slide-ranking-linha>b{font-size:24px}
+ .slide-pontos{font-size:17px;padding-top:22px}
+ .slide-numero{right:18px;bottom:18px}
+}
+@media(max-width:430px){
+ .slide-operacional{padding:26px 16px 50px}
+ .slide-operacional h3{font-size:32px}
+ .slide-grande{font-size:40px}
+}
