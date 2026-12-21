@@ -43,6 +43,8 @@ Atualizado em: 2026-12-21T14:12:55.981728+00:00
 - Site: https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food.html
 - Meta de pedidos e API: https://matheusfs92.github.io/fabrica-de-scripts/custos-metas-api.html
 - API pública: https://matheusfs92.github.io/fabrica-de-scripts/custos/api/index.json
+- Custos escondidos Delivery (dono, perdas, equipamento, alvará, uniforme): https://matheusfs92.github.io/fabrica-de-scripts/custos/api/ocultos.json
 - Reserva advogado/processo: https://matheusfs92.github.io/fabrica-de-scripts/custos/api/juridico.json
+- Costura custos escondidos: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/ocultos.json
 - Costura reserva advogado/processo: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/juridico.json
 - Regra: não inventar taxa; custo logístico da 99Food confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico.
