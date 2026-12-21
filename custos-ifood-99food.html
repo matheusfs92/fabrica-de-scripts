@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Custos iFood x 99Food — quanto custa ter loja no delivery</title>
-<meta name="description" content="Todos os custos de ter loja no iFood e na 99Food no Brasil: comissão, pagamento online, mensalidade, entrega, promoções e calculadora de margem por pedido.">
+<meta name="description" content="Todos os custos de ter loja no iFood e na 99Food no Brasil: comissão, pagamento online, mensalidade, entrega, promoções, impostos por regime e calculadora de margem por pedido.">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#17202e;--mut:#5b6b82;--line:#e2e8f2;--red:#e4002b;--yel:#f5b301;--teal:#0f766e;--soft:#eef2f8;--shadow:0 10px 30px rgba(23,32,46,.08)}
 body.dark{--bg:#0e1626;--card:#16233a;--ink:#e8eef8;--mut:#a9b8cf;--line:#2b3d5c;--soft:#1d2c47;--shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -38,6 +38,15 @@ label{display:block;font-weight:700;margin:14px 0 6px}input,select{width:100%;pa
 .lucro{font-size:34px;font-weight:900}.pos{color:#12805c}.neg{color:#d92d20}
 .barra{height:22px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0 14px}.barra i{display:block;height:100%;border-radius:999px}
 .tag{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;margin:2px 2px 2px 0}
+.regimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.regime{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:16px;text-align:left;cursor:pointer;font:inherit;box-shadow:var(--shadow)}
+.regime.ativo{border-color:var(--teal);outline:3px solid rgba(15,118,110,.18)}
+.regime b{display:block;font-size:19px;margin-bottom:6px}.regime span{display:block;color:var(--mut);line-height:1.45}
+.regime .valor{font-size:27px;font-weight:900;color:var(--ink);margin:8px 0 2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:700}.check input{width:auto;margin-top:3px;transform:scale(1.25)}
+.mini{font-size:14px;color:var(--mut);line-height:1.55}.destaque-imposto{border:2px solid rgba(15,118,110,.45)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--soft);border-radius:16px;padding:16px}.kpi span{display:block;color:var(--mut);font-weight:700}.kpi b{display:block;font-size:28px;margin-top:5px}
 footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 @media(max-width:640px){.dois,.tres{grid-template-columns:1fr}.btn{flex:1;text-align:center}.grande{font-size:36px}}
 </style></head><body>
@@ -47,16 +56,18 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 <button class="pill" id="tema" type="button">🌙 Tema escuro</button></div></div>
 <p class="kicker">IFOOD x 99FOOD · BRASIL · DEZEMBRO DE 2026</p>
 <h1>Quanto custa ter loja no <span>iFood e na 99Food</span>?</h1>
-<p class="sub">Comissão, pagamento online, mensalidade, entrega, promoção e custo escondido — lado a lado, com calculadora de margem por pedido. Sem inventar taxa: o que a plataforma não publica aparece como “confirmar no contrato/app” e fica editável.</p>
+<p class="sub">Comissão, pagamento online, mensalidade, entrega, promoção, custo escondido e <b>imposto da tua empresa</b> — lado a lado, com calculadora de margem por pedido. Sem inventar taxa: o que a plataforma não publica aparece como “confirmar no contrato/app” e fica editável.</p>
 <div class="cta"><button class="btn amarelo" type="button" data-ir="calculadora">Calcular minha margem</button>
-<button class="btn branco" type="button" data-ir="comparativo">Ver comparativo</button></div>
-<div class="seloss"><span>✓ Fontes oficiais citadas</span><span>✓ Exemplos marcados</span><span>✓ Nada é cadastro nem promessa de lucro</span></div>
+<button class="btn branco" type="button" data-ir="comparativo">Ver comparativo</button><button class="btn branco" type="button" data-ir="impostos">Ver impostos</button></div>
+<div class="seloss"><span>✓ Fontes oficiais citadas</span><span>✓ MEI, Simples, Presumido e Real</span><span>✓ Exemplos com dados reais e fonte</span><span>✓ Custos fixos e ponto de equilíbrio</span><span>✓ Nada é cadastro nem promessa de lucro</span></div>
 </div></header>
 
 <main class="wrap">
 <nav class="abas" aria-label="Seções">
 <button class="aba ativo" type="button" data-ir="comparativo">Comparativo</button>
 <button class="aba" type="button" data-ir="calculadora">Calculadora</button>
+<button class="aba" type="button" data-ir="decisao">Qual escolher?</button>
+<button class="aba" type="button" data-ir="impostos">Impostos</button>
 <button class="aba" type="button" data-ir="escondidos">Custos escondidos</button>
 <button class="aba" type="button" data-ir="fontes">Fontes</button>
 </nav>
@@ -87,26 +98,25 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 
 <section id="calculadora">
 <h2>Calculadora: quanto sobra por pedido?</h2>
-<p class="lead">Os valores já vêm com um <b>exemplo de hamburgueria</b>. Troca pelos teus números. Taxa que não é pública fica editável e marcada.</p>
+<p class="lead">Exemplos montados com <b>preço/ticket e faixas de custo públicos</b>, com fonte e limite embaixo dos botões. O que não tem fonte pública — pedidos no mês, custo logístico da 99 e parte dos custos fixos — fica marcado como <b>simulação editável</b>. Troca tudo pelos teus números.</p>
 <div class="cta" style="margin-top:10px">
-<button class="btn cinza" type="button" data-exemplo="hamburguer">Exemplo: hamburgueria</button>
-<button class="btn cinza" type="button" data-exemplo="marmita">Exemplo: marmita</button>
-<button class="btn cinza" type="button" data-exemplo="pizza">Exemplo: pizzaria</button>
+<button class="btn cinza" type="button" data-exemplo="acai">Exemplo real: açaí</button>
+<button class="btn cinza" type="button" data-exemplo="cachorro">Exemplo real: cachorro-quente</button>
+<button class="btn cinza" type="button" data-exemplo="xis">Exemplo real: xis gaúcho (São Leopoldo)</button>
 </div>
+<div class="aviso" id="notaExemplo" style="margin-top:4px"></div>
 <div class="grid">
 <div class="card"><h3>Teu pedido</h3>
-<label>Preço do item (R$)<input id="preco" type="number" step="0.01" min="0" value="38"></label>
-<label>Itens por pedido<input id="itens" type="number" step="0.1" min="0" value="1.2"></label>
-<label>Pedidos por mês<input id="pedidos" type="number" step="1" min="1" value="300"></label>
-<label>Custo do produto (% do preço)<input id="custoProduto" type="number" step="0.1" min="0" value="32"></label>
-<label>Embalagem por pedido (R$)<input id="embalagem" type="number" step="0.01" min="0" value="2.20"></label>
-<label>Imposto sobre a venda (%) — não incluído nas taxas<input id="imposto" type="number" step="0.1" min="0" value="6"></label>
-<label>Outros custos fixos do mês (R$)<input id="fixos" type="number" step="1" min="0" value="0"></label>
+<label>Preço do item (R$)<input id="preco" type="number" step="0.01" min="0" value="28.90"></label>
+<label>Itens por pedido<input id="itens" type="number" step="0.1" min="0" value="1"></label>
+<label>Pedidos por mês — simulação editável<input id="pedidos" type="number" step="1" min="1" value="600"></label>
+<label>Custo do produto (% do preço)<input id="custoProduto" type="number" step="0.1" min="0" value="24"></label>
+<label>Embalagem por pedido (R$)<input id="embalagem" type="number" step="0.01" min="0" value="2.60"></label>
 <label>Lucro desejado (% do preço)<input id="lucroDesejado" type="number" step="0.5" min="0" value="15"></label>
 </div>
 <div class="card"><h3>Entrega e promoção</h3>
-<label>Tua entrega própria por pedido (R$) — motoboy, combustível, ociosidade<input id="entregaPropria" type="number" step="0.01" min="0" value="7"></label>
-<label>Custo logístico 99Food por pedido (R$) — confirmar no contrato/app<input id="logistico99" type="number" step="0.01" min="0" value="6"></label>
+<label>Tua entrega própria por pedido (R$) — motoboy, combustível, ociosidade<input id="entregaPropria" type="number" step="0.01" min="0" value="8"></label>
+<label>Custo logístico 99Food por pedido (R$) — simulação, confirmar no contrato/app<input id="logistico99" type="number" step="0.01" min="0" value="6"></label>
 <label>Promoção/cupom pago pela loja por pedido (R$)<input id="promo" type="number" step="0.01" min="0" value="0"></label>
 <label>Pedidos com promoção da loja (%)<input id="promoPct" type="number" step="1" min="0" max="100" value="0"></label>
 <label>Entrega grátis cliente novo / outros descontos por pedido (R$)<input id="outrosPedido" type="number" step="0.01" min="0" value="0"></label>
@@ -120,10 +130,72 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 <label>Mensalidade 99Food (R$) — confirmar no contrato/app<input id="mensal99" type="number" step="1" min="0" value="0"></label>
 <label>Taxa de saque 99Food (%) — anunciada 0, referência 1,59<input id="saque99" type="number" step="0.01" min="0" value="0"></label>
 </div>
+<div class="card" style="grid-column:1/-1"><h3>Custos operacionais fixos do mês</h3>
+<p>Aluguel, equipe, energia e o resto que existe mesmo em dia fraco. Entram rateados por pedido, no lucro do mês e no ponto de equilíbrio. Se tu vende também no balcão/WhatsApp, coloca só a parte que quer carregar no delivery — ou o total, para ver a loja inteira.</p>
+<div class="tres">
+<label>Aluguel (R$/mês)<input id="fixoAluguel" type="number" step="10" min="0" value="1800"></label>
+<label>Energia (R$/mês)<input id="fixoEnergia" type="number" step="10" min="0" value="700"></label>
+<label>Internet/telefone (R$/mês)<input id="fixoInternet" type="number" step="10" min="0" value="100"></label>
+<label>Equipe + encargos (R$/mês)<input id="fixoEquipe" type="number" step="10" min="0" value="2000"></label>
+<label>Contador (R$/mês)<input id="fixoContador" type="number" step="10" min="0" value="200"></label>
+<label>Software/sistema (R$/mês)<input id="fixoSoftware" type="number" step="10" min="0" value="80"></label>
+<label>Gás (R$/mês)<input id="fixoGas" type="number" step="10" min="0" value="300"></label>
+<label>Manutenção (R$/mês)<input id="fixoManutencao" type="number" step="10" min="0" value="150"></label>
+<label>Marketing (R$/mês)<input id="fixoMarketing" type="number" step="10" min="0" value="200"></label>
+</div>
+<p class="mini" id="resumoFixos"></p>
+</div>
+<div class="card destaque-imposto" style="grid-column:1/-1"><h3>Impostos da tua empresa</h3>
+<p>Mesma lógica da nossa <a href="calculadora-de-impostos.html">calculadora de impostos completa</a>, adaptada para alimentação. O imposto entra no lucro, na margem e no preço necessário dos dois lados. É estimativa para precificar, não substitui contador.</p>
+<div class="tres">
+<label>Regime tributário<select id="regime"><option value="mei">MEI</option><option value="simples" selected>Simples Nacional</option><option value="presumido">Lucro Presumido</option><option value="real">Lucro Real simplificado</option></select></label>
+<label>Anexo do Simples<select id="anexo"><option value="I" selected>Anexo I — restaurante/comércio</option><option value="II">Anexo II — indústria de alimentos</option><option value="III">Anexo III — serviço (confirmar CNAE)</option></select></label>
+<label>Faturamento dos últimos 12 meses (R$)<input id="rbt12" type="number" step="100" min="0" value="208080"></label>
+<label>DAS mensal do MEI (R$) — editável<input id="dasMei" type="number" step="0.01" min="0" value="82"></label>
+<label>Compras/insumos com nota (% da receita)<input id="comprasNotaPct" type="number" step="0.1" min="0" max="100" value="33"></label>
+<label>ICMS sobre a venda (%) — confirmar UF/regime<input id="icms" type="number" step="0.1" min="0" max="30" value="12"></label>
+<label>Parte monofásica p/ PIS/Cofins no Presumido (%)<input id="mono" type="number" step="0.1" min="0" max="100" value="15"></label>
+<label>Margem tributável no Lucro Real (%)<input id="margemReal" type="number" step="0.1" min="0" max="80" value="10"></label>
+<label>Alíquota efetiva manual (%)<input id="aliquotaManual" type="number" step="0.01" min="0" max="60" value="6"></label>
+</div>
+<label class="check"><input id="usarManual" type="checkbox"> Usar a alíquota manual acima no lugar do cálculo do regime</label>
+<p class="mini" id="resumoImposto"></p>
+</div>
 </div>
 <div class="grid" id="resultados"></div>
 <div class="card"><h3>Gráfico rápido</h3><div id="grafico"></div>
 <p id="veredito" style="font-size:18px;line-height:1.6"></p></div>
+</section>
+
+<section id="decisao">
+<h2>Qual escolher: plano e regime tributário</h2>
+<p class="lead">Recomendação automática e honesta com os números digitados acima — os seis planos e os quatro regimes recalculados na hora. É leitura da simulação, não promessa: custo logístico da 99, tua entrega própria e teu CNAE podem virar o jogo.</p>
+<div class="grid" id="recomendacao"></div>
+<h3 style="font-size:24px;margin:26px 0 8px">Tabela de decisão — todos os planos</h3>
+<div class="rolagem"><table id="tabelaDecisao"></table></div>
+<h3 style="font-size:24px;margin:26px 0 8px">Sensibilidade: pedidos x ticket</h3>
+<p class="lead" id="notaSensibilidade"></p>
+<div class="rolagem"><table id="sensibilidade"></table></div>
+<p class="mini">Como ler: custo fixo e DAS do MEI diluem quando o volume sobe; comissão e imposto percentual acompanham o ticket. Se a linha de baixo continuar vermelha mesmo com mais pedidos, o problema é preço/custo por pedido, não volume.</p>
+</section>
+
+<section id="impostos">
+<h2>Impostos: o custo que a comissão não mostra</h2>
+<p class="lead">A plataforma cobra a parte dela. O imposto é da tua empresa e muda conforme regime, faturamento, CNAE, estado e compras com nota. Toca num regime para usar na calculadora; os valores abaixo usam a receita atual da simulação.</p>
+<div class="regimes" id="comparativoRegimes"></div>
+<div class="grid">
+<article class="card"><h3>Como cada regime entra na conta</h3>
+<p><b>MEI:</b> DAS mensal fixo editável, rateado por pedido. Se a receita anual passar do limite estimado de R$ 81 mil, a tela avisa e o resultado vira só referência.</p>
+<p><b>Simples Nacional:</b> alíquota efetiva pela tabela do anexo e pelo faturamento dos últimos 12 meses, com a mesma fórmula da calculadora completa.</p>
+<p><b>Lucro Presumido:</b> PIS/Cofins cumulativo de 3,65% fora a parte monofásica informada, IRPJ/CSLL sobre bases presumidas de alimentação (8%/12%) e ICMS menos crédito das compras com nota.</p>
+<p><b>Lucro Real simplificado:</b> PIS/Cofins de 9,25% menos crédito das compras com nota, ICMS menos crédito e IRPJ/CSLL sobre a margem tributável informada.</p>
+<p><a class="btn teal" href="calculadora-de-impostos.html">Abrir calculadora de impostos completa</a></p></article>
+<article class="card"><h3>CBS/IBS em 2027: nota separada</h3>
+<p>A reforma começa a transição em 2027, mas <b>não misturamos CBS/IBS com a regra atual</b> nesta calculadora e não tratamos nenhuma alíquota como fechada para a tua loja.</p>
+<p>O impacto vai depender de regime, CNAE, créditos das compras, itens da cesta/regimes específicos e regulamentação. MEI e Simples também têm regras próprias de transição/opção. Quando houver regra aplicável confirmada para o teu caso, simula na calculadora completa ou com contador antes de mexer no cardápio.</p>
+<p class="mini">Resumo: em 2026, precifica com o regime atual. Para 2027, guarda margem e acompanha a regulamentação; não soma uma alíquota solta por cima do imposto de hoje.</p></article>
+</div>
+<div class="aviso"><b>Estimativa, não guia:</b> CNAE exato, substituição tributária, benefício estadual, regime especial de restaurante, sublimite do Simples, créditos reais e folha mudam o valor. Confirma com contador antes de trocar de regime ou fechar preço.</div>
 </section>
 
 <section id="escondidos">
@@ -141,6 +213,11 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 <p><b>99Food oficial:</b> <a href="https://99app.com/99food/restaurantes/guias/entendendo-as-cobrancas-da-99food/">Entendendo as cobranças da 99Food</a> — lista comissão, mensalidade, pagamento online, custos logísticos e entrega grátis para novo cliente, sem publicar os percentuais nessa página.</p>
 <p><b>99Food percentuais:</b> comissão 8,9%/10,9%, pagamento online 3,2%, mensalidade e saque zerados com referência riscada foram lidos da página de cadastro de restaurantes no fim de 2026 e relatados por guias de mercado citados no arquivo de fontes. Como a página oficial de cobranças não publica os números, trata como referência a confirmar no contrato/app.</p>
 <p><b>Não incluído nas taxas:</b> imposto da tua empresa, custo do produto, embalagem, equipe, aluguel, energia, publicidade opcional e antecipação de repasse. A calculadora deixa esses campos editáveis.</p>
+<p><b>Exemplo açaí:</b> ticket médio de R$ 53,00 em levantamento do aiqfome citado pela <a href="https://teknisa.com/blog/retail/acai-delivery">Teknisa</a> (página conferida em 20/12/2026; recorte nacional do aiqfome, não é ticket de uma loja). Embalagem de R$ 1,50–R$ 3,00 por pedido e custos fixos de quiosque (aluguel R$ 1.500–R$ 4.000, salários R$ 3.000–R$ 6.000, energia R$ 800–R$ 1.500) do <a href="https://blog-parceiros.ifood.com.br/acaiteria">blog de parceiros do iFood</a> (publicado em 30/06/2026, atualizado em 17/07/2026); exemplo usa o ponto médio dessas faixas. CMV de tigela média de 28%–35% segundo a <a href="https://www.sisfood.com.br/saiba-mais/cardapio/cardapio-para-acaiteria">SisFood</a> (faixa de mercado 2025–2026).</p>
+<p><b>Exemplo cachorro-quente:</b> preço de R$ 28,00 do cachorro-quente prensado em cardápio público de lanchonete do Centro de São Leopoldo/RS (cardápio indexado, sem data de publicação visível; conferir preço atual na loja). CMV de 30%–32% relatado publicamente por dono de operação de hot dog em vídeo de 06/11/2026 — relato de uma operação, não média do setor. Embalagem de R$ 1,80 = kit básico de exemplo da <a href="https://kardapo.com.br/blog/embalagem-para-delivery-erros-que-afastam-cliente">Kardapo</a> (15/12/2026).</p>
+<p><b>Exemplo xis gaúcho:</b> xis salada de R$ 28,90 em cardápio público de delivery de São Leopoldo/RS publicado em 05/11/2026 (preço daquela data; promoção e cardápio mudam). CMV de lanchonete/fast food de 28%–38% como faixa de referência da <a href="https://www.setorfood.com.br/ferramentas/calculadora-cmv">SetorFood</a>; exemplo usa o ponto médio, 33%, já somando a embalagem. Embalagem de R$ 2,60 = kit pensado por produto da Kardapo (15/12/2026).</p>
+<p><b>Entrega própria nos exemplos:</b> R$ 8,00 é o ponto médio da faixa de motoboy autônomo de R$ 4–R$ 12 por entrega, referência de mercado 2026 da <a href="https://kardapo.com.br/blog/motoboy-proprio-ou-terceirizado-delivery-conta-completa">Kardapo</a> (12/12/2026), que avisa que varia por cidade, distância e horário. <b>Simulação editável nos três exemplos:</b> pedidos por mês, custo logístico da 99Food (valor não publicado), internet, contador, software, gás, manutenção e marketing.</p>
+<p><b>Impostos:</b> tabelas do Simples, DAS de referência do MEI e fórmulas de Presumido/Real reaproveitadas da <a href="calculadora-de-impostos.html">calculadora de impostos da Fábrica</a> (consulta registrada em 17/12/2026). É estimativa de precificação; CNAE, UF, créditos e benefícios podem mudar o valor.</p>
 </div>
 </section>
 </main>
@@ -153,13 +230,81 @@ function ir(id){document.querySelectorAll('.aba').forEach(a=>a.classList.toggle(
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';};
 
-const exemplos={hamburguer:{preco:38,itens:1.2,pedidos:300,custoProduto:32,embalagem:2.2,imposto:6,entregaPropria:7,logistico99:6},
-marmita:{preco:24,itens:1.15,pedidos:600,custoProduto:38,embalagem:1.6,imposto:6,entregaPropria:5.5,logistico99:5},
-pizza:{preco:62,itens:1.1,pedidos:200,custoProduto:30,embalagem:3.4,imposto:6,entregaPropria:8,logistico99:7}};
-document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>{Object.entries(exemplos[b.dataset.exemplo]).forEach(([k,v])=>$(k).value=v);calcular();ir('calculadora');});
+const exemplos={
+acai:{preco:53,itens:1,pedidos:600,custoProduto:28,embalagem:2.25,entregaPropria:8,logistico99:6,regime:'simples',anexo:'I',rbt12:381600,comprasNotaPct:32.3,
+fixoAluguel:2750,fixoEnergia:1150,fixoInternet:120,fixoEquipe:4500,fixoContador:250,fixoSoftware:100,fixoGas:0,fixoManutencao:200,fixoMarketing:300,
+nota:'<b>Exemplo açaí — dado real:</b> ticket médio de R$ 53,00 (levantamento aiqfome citado pela Teknisa, conferido em 20/12/2026). <b>Faixa de mercado:</b> CMV de tigela média 28%–35% (SisFood) — aqui produto 28% + embalagem R$ 2,25, ponto médio da faixa de R$ 1,50–R$ 3,00 do blog de parceiros do iFood; aluguel, equipe e energia são o ponto médio das faixas de quiosque do mesmo blog. <b>Simulação editável:</b> 600 pedidos/mês, custo logístico da 99 e os demais fixos.'},
+cachorro:{preco:28,itens:1,pedidos:600,custoProduto:24.6,embalagem:1.80,entregaPropria:8,logistico99:6,regime:'simples',anexo:'I',rbt12:201600,comprasNotaPct:31,
+fixoAluguel:1500,fixoEnergia:600,fixoInternet:100,fixoEquipe:1800,fixoContador:200,fixoSoftware:80,fixoGas:250,fixoManutencao:150,fixoMarketing:200,
+nota:'<b>Exemplo cachorro-quente — dado real:</b> R$ 28,00, preço do cachorro-quente prensado em cardápio público de lanchonete do Centro de São Leopoldo/RS (sem data visível no cardápio indexado — conferir preço atual). <b>Relato público:</b> CMV de 30%–32% dito por dono de operação de hot dog em vídeo de 06/11/2026 — aqui 31% somando produto e embalagem de R$ 1,80 (kit básico de exemplo da Kardapo, 15/12/2026). <b>Simulação editável:</b> 600 pedidos/mês, custo logístico da 99 e custos fixos.'},
+xis:{preco:28.90,itens:1,pedidos:600,custoProduto:24,embalagem:2.60,entregaPropria:8,logistico99:6,regime:'simples',anexo:'I',rbt12:208080,comprasNotaPct:33,
+fixoAluguel:1800,fixoEnergia:700,fixoInternet:100,fixoEquipe:2000,fixoContador:200,fixoSoftware:80,fixoGas:300,fixoManutencao:150,fixoMarketing:200,
+nota:'<b>Exemplo xis gaúcho — dado real:</b> xis salada de R$ 28,90 em cardápio público de delivery de São Leopoldo/RS publicado em 05/11/2026. <b>Faixa de mercado:</b> CMV de lanchonete 28%–38% (SetorFood) — aqui ponto médio de 33% somando produto (24%) e embalagem de R$ 2,60 (kit pensado por produto da Kardapo, 15/12/2026). Entrega própria de R$ 8,00 é o ponto médio da faixa de motoboy autônomo R$ 4–R$ 12 (Kardapo, 12/12/2026). <b>Simulação editável:</b> 600 pedidos/mês, custo logístico da 99 e custos fixos.'}};
+function aplicarExemplo(nome){
+ const ex=exemplos[nome]; if(!ex)return;
+ Object.entries(ex).forEach(([k,v])=>{if(k!=='nota')$(k).value=v});
+ $('usarManual').checked=false; $('notaExemplo').innerHTML=ex.nota;
+ document.querySelectorAll('[data-exemplo]').forEach(b=>b.classList.toggle('teal',b.dataset.exemplo===nome));
+ calcular();
+}
+document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>{aplicarExemplo(b.dataset.exemplo);ir('calculadora');});
 
-function plano(lado){
- const p=$(lado==='if'?'planoIf':'plano99').value, flex=num('flexLoja')/100;
+
+// Mesma base da calculadora-de-impostos.html: tabelas do Simples e fórmulas por regime.
+const SIMPLES={I:[[180000,4,0],[360000,7.3,5940],[720000,9.5,13860],[1800000,10.7,22500],[3600000,14.3,87300],[4800000,19,378000]],
+II:[[180000,4.5,0],[360000,7.8,5940],[720000,10,13860],[1800000,11.2,22500],[3600000,14.7,85500],[4800000,30,720000]],
+III:[[180000,6,0],[360000,11.2,9360],[720000,13.5,17640],[1800000,16,35640],[3600000,21,125640],[4800000,33,648000]]};
+function aliquotaSimples(anexo,receita12){
+ const tab=SIMPLES[anexo]||SIMPLES.I; let faixa=tab[tab.length-1];
+ for(const x of tab){if(receita12<=x[0]){faixa=x;break}}
+ if(receita12<=0)return tab[0][1];
+ return Math.max(0,(receita12*faixa[1]/100-faixa[2])/receita12*100);
+}
+function faixaSimples(anexo,receita12){
+ const tab=SIMPLES[anexo]||SIMPLES.I;
+ for(let i=0;i<tab.length;i++){if(receita12<=tab[i][0])return i+1}
+ return tab.length;
+}
+const NOMES_REGIME={mei:'MEI',simples:'Simples Nacional',presumido:'Lucro Presumido',real:'Lucro Real simplificado'};
+function impostoMes(receita,regimeForcado){
+ const regime=regimeForcado||$('regime').value;
+ const comprasNota=receita*Math.min(100,Math.max(0,num('comprasNotaPct')))/100;
+ let total=0,detalhe={},aviso='',rotulo=NOMES_REGIME[regime];
+ if($('usarManual').checked&&!regimeForcado){
+   total=receita*num('aliquotaManual')/100;
+   detalhe={'Alíquota manual':total}; rotulo+=' (manual)';
+ }else if(regime==='mei'){
+   total=num('dasMei'); detalhe={'DAS mensal':total};
+   if(receita*12>81000)aviso='Receita anual estimada acima de R$ 81 mil: MEI pode não caber; valor só como referência.';
+ }else if(regime==='simples'){
+   const anexo=$('anexo').value,aliq=aliquotaSimples(anexo,num('rbt12'));
+   total=receita*aliq/100; detalhe={['DAS Anexo '+anexo+' · faixa '+faixaSimples(anexo,num('rbt12'))]:total};
+   rotulo+=' · Anexo '+anexo;
+   if(num('rbt12')>3600000)aviso='Acima do sublimite de R$ 3,6 mi: ICMS/ISS podem sair do DAS; confirma com contador.';
+   if(num('rbt12')>4800000)aviso='Acima de R$ 4,8 mi: Simples pode não caber; valor só como referência.';
+ }else if(regime==='presumido'){
+   const pisCofins=receita*(1-Math.min(100,Math.max(0,num('mono')))/100)*.0365;
+   const baseIR=receita*.08,baseCS=receita*.12;
+   const irpj=baseIR*.15+Math.max(0,baseIR-20000)*.10;
+   const csll=baseCS*.09;
+   const icms=Math.max(0,receita*num('icms')/100-comprasNota*num('icms')/100);
+   detalhe={'PIS/Cofins 3,65%':pisCofins,IRPJ:irpj,CSLL:csll,'ICMS líquido de crédito':icms};
+   total=pisCofins+irpj+csll+icms;
+ }else{
+   const pisCofins=Math.max(0,receita*.0925-comprasNota*.0925);
+   const icms=Math.max(0,receita*num('icms')/100-comprasNota*num('icms')/100);
+   const lucroTributavel=Math.max(0,receita*num('margemReal')/100);
+   const irpj=lucroTributavel*.15+Math.max(0,lucroTributavel-20000)*.10;
+   const csll=lucroTributavel*.09;
+   detalhe={'PIS/Cofins líquido de crédito':pisCofins,'ICMS líquido de crédito':icms,IRPJ:irpj,CSLL:csll};
+   total=pisCofins+icms+irpj+csll;
+ }
+ return{regime,rotulo,total,detalhe,aviso,efetiva:receita?total/receita*100:0,comprasNota};
+}
+const FIXOS=['fixoAluguel','fixoEnergia','fixoInternet','fixoEquipe','fixoContador','fixoSoftware','fixoGas','fixoManutencao','fixoMarketing'];
+function somaFixos(){return FIXOS.reduce((t,id)=>t+num(id),0)}
+function plano(lado,forcado){
+ const p=forcado||$(lado==='if'?'planoIf':'plano99').value, flex=num('flexLoja')/100;
  if(lado==='if'){
    if(p==='basico')return{nome:'iFood Básico',comissao:.12,entrega:num('entregaPropria'),mensalidade:num('mensalIf')};
    if(p==='entrega')return{nome:'iFood Entrega',comissao:.23,entrega:0,mensalidade:num('mensalIf')};
@@ -169,22 +314,58 @@ function plano(lado){
  if(p==='entrega')return{nome:'99Food Entrega',comissao:.089,entrega:num('logistico99'),mensalidade:num('mensal99')};
  return{nome:'99Food Flex',comissao:.109*flex+.089*(1-flex),entrega:num('entregaPropria')*flex+num('logistico99')*(1-flex),mensalidade:num('mensal99')};
 }
-function conta(lado){
- const ticket=num('preco')*num('itens'), pedidos=Math.max(1,num('pedidos')), pl=plano(lado);
+function conta(lado,opcoes){
+ const op=typeof opcoes==='number'?{ticket:opcoes}:(opcoes||{});
+ const ticket=op.ticket===undefined?num('preco')*num('itens'):op.ticket;
+ const pedidos=Math.max(1,op.pedidos===undefined?num('pedidos'):op.pedidos), pl=plano(lado,op.plano);
  const receita=ticket*pedidos;
  const mensalidade=(lado==='if'&&receita<=1800)?0:pl.mensalidade;
  const comissao=ticket*pl.comissao, pagamento=ticket*.032, saque=lado==='99'?ticket*num('saque99')/100:0;
- const produto=ticket*num('custoProduto')/100, imposto=ticket*num('imposto')/100;
+ const produto=ticket*num('custoProduto')/100;
+ const imp=impostoMes(receita), imposto=pedidos?imp.total/pedidos:0;
  const promo=num('promo')*num('promoPct')/100, outros=num('outrosPedido');
- const fixoPedido=(mensalidade+num('fixos'))/pedidos;
- const custoPedido=comissao+pagamento+saque+pl.entrega+produto+num('embalagem')+imposto+promo+outros+fixoPedido;
+ const fixoPedido=somaFixos()/pedidos, mensalidadePedido=mensalidade/pedidos;
+ const custoPedido=comissao+pagamento+saque+pl.entrega+produto+num('embalagem')+imposto+promo+outros+fixoPedido+mensalidadePedido;
  const lucro=ticket-custoPedido, margem=ticket?lucro/ticket*100:0;
- const taxasPct=pl.comissao+.032+(lado==='99'?num('saque99')/100:0)+num('custoProduto')/100+num('imposto')/100+num('lucroDesejado')/100;
- const fixoSemPct=pl.entrega+num('embalagem')+promo+outros+fixoPedido;
- const ticketNecessario=taxasPct<1?fixoSemPct/(1-taxasPct):0;
- const precoNecessario=num('itens')?ticketNecessario/num('itens'):0;
- return{...pl,ticket,pedidos,receita,mensalidade,comissao,pagamento,saque,produto,imposto,promo,outros,fixoPedido,custoPedido,lucro,margem,precoNecessario,
- plataforma:comissao+pagamento+saque+pl.entrega+mensalidade/pedidos};
+ return{lado,planoNome:pl.nome,...pl,ticket,pedidos,receita,mensalidade,mensalidadePedido,comissao,pagamento,saque,produto,imposto,impostoMes:imp.total,impostoInfo:imp,promo,outros,fixoPedido,custoPedido,lucro,lucroMes:lucro*pedidos,margem,
+ plataforma:comissao+pagamento+saque+pl.entrega+mensalidadePedido};
+}
+function equilibrio(lado,planoForcado){
+ // primeiro volume (pedidos/mês) em que o lucro do mês fecha >= 0, resto igual
+ for(let p=1;p<=20000;p++){if(conta(lado,{pedidos:p,plano:planoForcado}).lucroMes>=0)return p}
+ return 0;
+}
+const TODOS_PLANOS=[['if','basico'],['if','entrega'],['if','flex'],['99','basico'],['99','entrega'],['99','flex']];
+function todosPlanos(){
+ return TODOS_PLANOS.map(([lado,pl])=>{const r=conta(lado,{plano:pl});r.chavePlano=pl;r.equilibrio=equilibrio(lado,pl);return r});
+}
+function recomendacaoRegime(receita){
+ const receitaAnual=Math.max(receita*12,num('rbt12'));
+ const opcoes=Object.keys(NOMES_REGIME).map(reg=>{
+   const x=impostoMes(receita,reg); let cabe=true,motivo='';
+   if(reg==='mei'){cabe=receitaAnual<=81000;motivo=cabe?'DAS fixo dilui bem neste volume, mas teto de R$ 81 mil/ano, CNAE permitido e limite de funcionário precisam caber.':'Receita anual estimada de '+fmt(receitaAnual)+' passa do teto de R$ 81 mil do MEI.'}
+   if(reg==='simples'){cabe=num('rbt12')<=4800000;motivo=cabe?'Alíquota efetiva pela faixa do Anexo '+$('anexo').value+' sobre o faturamento de 12 meses.'+(num('rbt12')>3600000?' Acima do sublimite: ICMS/ISS podem sair do DAS.':''):'Faturamento de 12 meses acima de R$ 4,8 mi: Simples não cabe.'}
+   if(reg==='presumido')motivo='Depende forte do ICMS da UF, da parte monofásica e dos créditos das compras com nota informados.';
+   if(reg==='real')motivo='Simplificado: depende da margem tributável e dos créditos informados; na prática pede contabilidade completa.';
+   return{reg,...x,cabe,motivo};
+ });
+ const validas=opcoes.filter(o=>o.cabe).sort((a,b)=>a.total-b.total);
+ return{opcoes,melhor:validas[0],receitaAnual};
+}
+function precoNecessario(lado){
+ const desejado=num('lucroDesejado')/100;
+ const f=ticket=>{const r=conta(lado,ticket);return r.lucro-desejado*ticket};
+ let lo=0,hi=Math.max(1,num('preco')*num('itens'));
+ if(f(hi)>=0){
+   // preço atual já atinge a meta; procura o menor ticket que mantém a meta
+   for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)>=0)hi=mid;else lo=mid}
+ }else{
+   let achou=false;
+   for(let i=0;i<40;i++){lo=hi;hi*=2;if(f(hi)>=0){achou=true;break}}
+   if(!achou)return 0;
+   for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)>=0)hi=mid;else lo=mid}
+ }
+ return num('itens')?hi/num('itens'):0;
 }
 function cartao(r){
  const cls=r.lucro>=0?'pos':'neg';
@@ -196,22 +377,67 @@ function cartao(r){
  <div class="linha">Pagamento online 3,2%<b>${fmt(r.pagamento)}</b></div>
  ${r.saque?`<div class="linha">Saque<b>${fmt(r.saque)}</b></div>`:''}
  <div class="linha">Entrega/logística<b>${fmt(r.entrega)}</b></div>
- <div class="linha">Mensalidade rateada<b>${fmt(r.mensalidade/r.pedidos)}</b></div>
+ <div class="linha">Mensalidade rateada<b>${fmt(r.mensalidadePedido)}</b></div>
+ <div class="linha">Custos fixos rateados<b>${fmt(r.fixoPedido)}</b></div>
  <div class="linha">Produto + embalagem<b>${fmt(r.produto+num('embalagem'))}</b></div>
- <div class="linha">Imposto informado<b>${fmt(r.imposto)}</b></div>
+ <div class="linha">Imposto — ${r.impostoInfo.rotulo} (${r.impostoInfo.efetiva.toFixed(2).replace('.',',')}%)<b>${fmt(r.imposto)}</b></div>
+ <div class="linha">Imposto no mês<b>${fmt(r.impostoMes)}</b></div>
  <div class="linha">Promoção/outros da loja<b>${fmt(r.promo+r.outros)}</b></div>
  <div class="linha">Custo total por pedido<b>${fmt(r.custoPedido)}</b></div>
  </div>
- <p>Para lucrar <b>${num('lucroDesejado')}%</b>, o preço do item precisaria ser cerca de <b>${fmt(r.precoNecessario)}</b> (hoje ${fmt(num('preco'))}), mantendo o resto igual.</p></article>`;
+ <p>Ponto de equilíbrio: <b>${r.equilibrio?r.equilibrio+' pedidos/mês':'não fecha nem com 20 mil pedidos nestas condições'}</b> (hoje ${r.pedidos}).</p>
+ <p>Para lucrar <b>${num('lucroDesejado')}%</b> já com imposto e custo fixo, o preço do item precisaria ser cerca de <b>${r.precoNecessario?fmt(r.precoNecessario):'não fecha nestas condições'}</b> (hoje ${fmt(num('preco'))}), mantendo o resto igual.</p></article>`;
 }
 function calcular(){
- const a=conta('if'),b=conta('99');
+ const a=conta('if'),b=conta('99'); a.precoNecessario=precoNecessario('if'); b.precoNecessario=precoNecessario('99'); a.equilibrio=equilibrio('if'); b.equilibrio=equilibrio('99');
+ const imp=a.impostoInfo;
+ $('resumoImposto').innerHTML=`<b>${imp.rotulo}:</b> ${fmt(imp.total/a.pedidos)} por pedido · ${fmt(imp.total)} no mês · alíquota efetiva de <b>${imp.efetiva.toFixed(2).replace('.',',')}%</b> sobre receita de ${fmt(a.receita)}. `+Object.entries(imp.detalhe).map(([k,v])=>k+': '+fmt(v)).join(' · ')+(imp.aviso?' <b>'+imp.aviso+'</b>':'');
+ $('comparativoRegimes').innerHTML=Object.keys(NOMES_REGIME).map(reg=>{const x=impostoMes(a.receita,reg);const ativo=$('regime').value===reg&&!$('usarManual').checked;return `<button class="regime ${ativo?'ativo':''}" type="button" data-regime="${reg}"><b>${NOMES_REGIME[reg]}</b><span class="valor">${fmt(x.total/a.pedidos)}<small> / pedido</small></span><span>${fmt(x.total)} no mês · ${x.efetiva.toFixed(2).replace('.',',')}% da receita</span><span>${ativo?'✓ Em uso na calculadora':'Tocar para usar este regime'}</span>${x.aviso?'<span><b>'+x.aviso+'</b></span>':''}</button>`}).join('');
+ document.querySelectorAll('[data-regime]').forEach(btn=>btn.onclick=()=>{$('regime').value=btn.dataset.regime;$('usarManual').checked=false;calcular();ir('calculadora');});
+ $('resumoFixos').innerHTML=`<b>Total fixo: ${fmt(somaFixos())}/mês</b> · ${fmt(somaFixos()/a.pedidos)} por pedido em ${a.pedidos} pedidos. Mensalidade da plataforma e imposto entram separados, nas contas abaixo.`;
  $('resultados').innerHTML=cartao(a)+cartao(b);
+ renderDecisao(a);
  const max=Math.max(a.plataforma,b.plataforma,a.lucro,b.lucro,1);
  const barra=(rotulo,v,cor)=>`<div><b>${rotulo}: ${fmt(v)}</b></div><div class="barra"><i style="width:${Math.max(2,Math.abs(v)/max*100)}%;background:${cor}"></i></div>`;
  $('grafico').innerHTML=barra('Custo de plataforma por pedido — '+a.nome,a.plataforma,'#e4002b')+barra('Custo de plataforma por pedido — '+b.nome,b.plataforma,'#f5b301')+barra('Lucro por pedido — '+a.nome,a.lucro,'#12805c')+barra('Lucro por pedido — '+b.nome,b.lucro,'#0f766e');
  const melhor=a.lucro===b.lucro?null:(a.lucro>b.lucro?a:b), pior=melhor===a?b:a;
  $('veredito').innerHTML=melhor?`Neste cenário, <b>${melhor.nome}</b> deixa <b>${fmt(Math.abs(a.lucro-b.lucro))} a mais por pedido</b> que ${pior.nome} — ${fmt(Math.abs(a.lucro-b.lucro)*a.pedidos)} no mês. Isso muda se o custo logístico da 99, a tua entrega própria ou a promoção forem outros.`:'Neste cenário os dois empatam por pedido. Mexe no custo de entrega para ver onde vira.';
+}
+function renderDecisao(base){
+ const planos=todosPlanos();
+ const ifs=planos.filter(r=>r.lado==='if'),nns=planos.filter(r=>r.lado==='99');
+ const melhorIf=[...ifs].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+ const melhor99=[...nns].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+ const melhor=[...planos].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+ const segundo=[...planos].sort((x,y)=>y.lucroMes-x.lucroMes)[1];
+ const rec=recomendacaoRegime(base.receita),mr=rec.melhor;
+ const atual=impostoMes(base.receita);
+ const quemEntrega=r=>r.chavePlano==='basico'?'entrega da loja':(r.chavePlano==='entrega'?'entrega da plataforma':'Flex misto');
+ const cardPlano=(titulo,r,lista)=>{
+   const outros=lista.filter(x=>x!==r).sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+   return `<article class="card"><div class="marca ${r.lado==='if'?'if':'nn'}">${titulo}</div><h3>${r.nome}</h3>
+   <div class="lucro ${r.lucroMes>=0?'pos':'neg'}">${fmt(r.lucroMes)}<small style="font-size:16px;color:var(--mut)"> / mês</small></div>
+   <p>${fmt(r.lucro)} por pedido · margem ${r.margem.toFixed(1).replace('.',',')}% · ${quemEntrega(r)} · equilíbrio em <b>${r.equilibrio?r.equilibrio+' pedidos/mês':'não fecha nestas condições'}</b>.</p>
+   <p>Deixa <b>${fmt(r.lucroMes-outros.lucroMes)}/mês</b> a mais que a segunda opção do mesmo lado (${outros.nome}).</p></article>`;
+ };
+ $('recomendacao').innerHTML=
+  cardPlano('MELHOR PLANO NO IFOOD',melhorIf,ifs)+cardPlano('MELHOR PLANO NA 99FOOD',melhor99,nns)+
+  `<article class="card" style="border:2px solid var(--teal)"><div class="marca">MELHOR ENTRE OS DOIS</div><h3>${melhor.nome}</h3>
+   <div class="lucro ${melhor.lucroMes>=0?'pos':'neg'}">${fmt(melhor.lucroMes)}<small style="font-size:16px;color:var(--mut)"> / mês</small></div>
+   <p>${melhor.lucroMes<0?'<b>Nenhum plano fecha no positivo</b> com estes números: precisa ticket maior, custo menor ou mais volume — vê a sensibilidade abaixo.':'Vence o segundo melhor ('+segundo.nome+') por <b>'+fmt(melhor.lucroMes-segundo.lucroMes)+'/mês</b>.'}</p>
+   <p class="mini">Motivos e limites: a conta usa tua entrega própria de ${fmt(num('entregaPropria'))}/pedido e custo logístico da 99 de ${fmt(num('logistico99'))}/pedido (valor não publicado — confirma no contrato/app; se for maior, plano com entrega da 99 piora rápido). Mensalidade da 99 está em ${fmt(num('mensal99'))} como anunciada; se o contrato cobrar, edita e a recomendação muda sozinha.</p></article>`+
+  `<article class="card" style="border:2px solid var(--teal)"><div class="marca">REGIME TRIBUTÁRIO QUE MENOS PESA AQUI</div><h3>${NOMES_REGIME[mr.reg]}</h3>
+   <div class="lucro pos">${fmt(mr.total)}<small style="font-size:16px;color:var(--mut)"> / mês de imposto</small></div>
+   <p>${fmt(mr.total/base.pedidos)} por pedido · ${mr.efetiva.toFixed(2).replace('.',',')}% da receita de ${fmt(base.receita)}. ${mr.motivo}</p>
+   <p>${$('usarManual').checked?'Tu está usando alíquota manual na calculadora; esta comparação usa o cálculo de cada regime.':(atual.regime===mr.reg?'É o regime já selecionado na calculadora.':'Hoje a calculadora está em <b>'+atual.rotulo+'</b> ('+fmt(atual.total)+'/mês): diferença de <b>'+fmt(atual.total-mr.total)+'/mês</b> nesta simulação.')}</p>
+   <div class="resultado">${rec.opcoes.map(o=>`<div class="linha">${NOMES_REGIME[o.reg]}${o.cabe?'':' — não cabe nestes números'}<b>${fmt(o.total)}/mês</b></div>`).join('')}</div>
+   <p class="mini"><b>Contador precisa confirmar antes de trocar:</b> CNAE exato e anexo, teto e funcionário do MEI, sublimite do Simples, ICMS/benefício da UF, substituição tributária, créditos reais de compra e folha. Receita anual estimada nesta simulação: ${fmt(rec.receitaAnual)}.</p></article>`;
+ $('tabelaDecisao').innerHTML='<tr><th>Plano</th><th>Quem entrega</th><th>Comissão</th><th>Entrega/pedido</th><th>Mensalidade</th><th>Imposto/pedido</th><th>Fixo/pedido</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Equilíbrio</th></tr>'+
+  planos.map(r=>`<tr${r===melhor?' style="outline:3px solid rgba(15,118,110,.35)"':''}><td><b>${r.nome}</b>${r===melhor?' ★ melhor':''}${r===melhorIf&&r!==melhor?' · melhor iFood':''}${r===melhor99&&r!==melhor?' · melhor 99Food':''}</td><td>${quemEntrega(r)}</td><td>${(r.comissao/r.ticket*100||0).toFixed(1).replace('.',',')}%</td><td>${fmt(r.entrega)}</td><td>${fmt(r.mensalidade)}</td><td>${fmt(r.imposto)}</td><td>${fmt(r.fixoPedido)}</td><td class="${r.lucro>=0?'pos':'neg'}"><b>${fmt(r.lucro)}</b></td><td class="${r.lucroMes>=0?'pos':'neg'}"><b>${fmt(r.lucroMes)}</b></td><td>${r.equilibrio?r.equilibrio+' pedidos':'não fecha'}</td></tr>`).join('');
+ const fatoresP=[.5,.75,1,1.25,1.5],fatoresT=[.9,1,1.1];
+ $('notaSensibilidade').innerHTML=`Lucro no mês do plano vencedor (<b>${melhor.nome}</b>) se pedidos e ticket mudarem, com o resto igual. Célula destacada é o cenário atual.`;
+ $('sensibilidade').innerHTML='<tr><th>Pedidos/mês</th>'+fatoresT.map(f=>`<th>Ticket ${f===1?'atual':(f<1?'−10%':'+10%')} (${fmt(base.ticket*f)})</th>`).join('')+'</tr>'+
+  fatoresP.map(fp=>{const ped=Math.max(1,Math.round(base.pedidos*fp));return '<tr><td><b>'+ped+'</b>'+(fp===1?' (atual)':'')+'</td>'+fatoresT.map(ft=>{const r=conta(melhor.lado,{plano:melhor.chavePlano,pedidos:ped,ticket:base.ticket*ft});const atualCel=fp===1&&ft===1;return `<td class="${r.lucroMes>=0?'pos':'neg'}"${atualCel?' style="outline:3px solid rgba(15,118,110,.45);font-weight:900"':''}>${fmt(r.lucroMes)}</td>`}).join('')+'</tr>'}).join('');
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calcular));
 
@@ -227,7 +453,7 @@ const custos=[
 ['Chargeback','Contestação de cartão pode ser descontada do repasse quando a regra/contrato prevê. Guarda comprovante de entrega e conversa do pedido.','confirmar'],
 ['Antecipação de repasse','Receber antes do ciclo normal costuma ter taxa própria. Não é obrigatória: compara com o custo de esperar.','opcional, confirmar'],
 ['Taxa de serviço do cliente','No iFood, taxa de serviço é paga pelo cliente e não é custo normal da loja. Não soma na tua margem como se fosse comissão.','não é da loja'],
-['Impostos','Comissão não inclui imposto da tua empresa. MEI, Simples ou outro regime muda a conta: usa o campo de imposto da calculadora e confirma com contador.','teu custo'],
+['Impostos','Comissão não inclui imposto da tua empresa. MEI, Simples, Presumido ou Real mudam a conta: escolhe o regime na calculadora, confere a alíquota efetiva e confirma com contador.','teu custo'],
 ['Embalagem','Caixa, sacola, lacre, guardanapo e talher. Parece pouco, mas em 600 pedidos vira dinheiro de verdade.','teu custo'],
 ['Equipe e ociosidade','Cozinha e entregador parados em horário fraco continuam custando. Volume baixo pede custo variável; volume alto dilui custo fixo.','teu custo'],
 ['Saque 99Food','Anunciado zerado no cadastro recente, com 1,59% de referência riscado. Se o teu contrato cobrar, coloca o percentual na calculadora.','confirmar'],
@@ -238,5 +464,6 @@ function mostrarCustos(q=''){
  .map(c=>`<article class="card"><span class="tag">${c[2]}</span><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('')||'<p>Nenhum custo com esse nome. Limpa a busca.</p>';
 }
 $('busca').addEventListener('input',e=>mostrarCustos(e.target.value));
-mostrarCustos();calcular();
+mostrarCustos();aplicarExemplo('xis');
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo};
 </script></body></html>
