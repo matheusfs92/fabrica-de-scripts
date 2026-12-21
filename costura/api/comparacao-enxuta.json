@@ -1,1 +1,60 @@
-{"atualizado_em": "2026-12-21", "aviso": "Comparação de simulação editável; volumes diferentes. Delivery enxuto em casa, sem funcionário, 600 pedidos/mês, já pagando dono e 13º do dono. Costura no exemplo biquíni só de manhã, 77 peças/mês (3h por manhã, 5 dias/semana, 50 min/peça).", "delivery_enxuto_ifood_lucro_pedido_brl": {"cachorro_quente": 7.3, "xis": 7.05, "acai_500ml_preco_cheio": 4.98}, "costura_biquini_lucro_peca_brl": {"mercado_livre": 1.17, "shopee": -6.67, "venda_direta": 4.46}, "imposto_costura_biquini": {"regime": "Simples Nacional Anexo I", "aliquota_efetiva_pct": 4.0, "imposto_mes_brl": 276.89, "imposto_peca_brl": 3.6}, "decimo_terceiro_dona_costura": {"prolabore_mes_brl": 500, "meses_por_ano": 1, "provisao_mes_brl": 41.67}, "capacidade_manha_exemplo": {"horas_dia": 3, "dias_semana": 5, "tempo_min_peca": 50, "pecas_mes_cabem": 77, "pecas_mes_conta": 77, "horas_necessarias_mes": 64.2, "limite": "sem contar atendimento, compra e postagem"}, "costura_biquini_lucro_mes_brl": {"mercado_livre": 90.05, "shopee": -513.71, "venda_direta": 343.69}, "preco_recomendado_costura_biquini_brl": {"mercado_livre": 109.9, "shopee": 129.32, "venda_direta": 102.01}}
+{
+  "atualizado_em": "2026-12-21",
+  "aviso": "Comparação de simulação editável; volumes diferentes. Delivery enxuto em casa, sem funcionário, 600 pedidos/mês, já pagando dono e 13º do dono. Costura no exemplo biquíni só de manhã, 77 peças/mês (3h por manhã, 5 dias/semana, 50 min/peça).",
+  "delivery_enxuto_ifood_lucro_pedido_brl": {
+    "cachorro_quente": 7.3,
+    "xis": 7.05,
+    "acai_500ml_preco_cheio": 4.98
+  },
+  "costura_biquini_lucro_peca_brl": {
+    "mercado_livre": 1.17,
+    "shopee": -6.67,
+    "venda_direta": 4.46,
+    "combinado_ml_shopee_direta": -1.31
+  },
+  "imposto_costura_biquini": {
+    "regime": "Simples Nacional Anexo I",
+    "aliquota_efetiva_pct": 4,
+    "imposto_mes_brl": 276.89,
+    "imposto_peca_brl": 3.6
+  },
+  "decimo_terceiro_dona_costura": {
+    "prolabore_mes_brl": 500,
+    "meses_por_ano": 1,
+    "provisao_mes_brl": 41.67
+  },
+  "capacidade_manha_exemplo": {
+    "horas_dia": 3,
+    "dias_semana": 5,
+    "tempo_min_peca": 50,
+    "pecas_mes_cabem": 77,
+    "pecas_mes_conta": 77,
+    "horas_necessarias_mes": 64.2,
+    "limite": "sem contar atendimento, compra e postagem"
+  },
+  "costura_biquini_lucro_mes_brl": {
+    "mercado_livre": 90.05,
+    "shopee": -513.71,
+    "venda_direta": 343.69,
+    "combinado_ml_shopee_direta": -100.73
+  },
+  "preco_recomendado_costura_biquini_brl": {
+    "mercado_livre": 109.9,
+    "shopee": 129.32,
+    "venda_direta": 102.01,
+    "combinado_ml_shopee_direta": 115.52
+  },
+  "modo_combinado": {
+    "mix_pct": {
+      "mercado_livre": 40,
+      "shopee": 40,
+      "venda_direta": 20
+    },
+    "pecas_mes_canal": {
+      "mercado_livre": 30.8,
+      "shopee": 30.8,
+      "venda_direta": 15.4
+    },
+    "regra": "lucro final ponderado pelas peças; fixos/imposto/jurídico/escondidos/13º uma vez só"
+  }
+}

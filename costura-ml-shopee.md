@@ -39,3 +39,9 @@ Costura melhorias 21/12/2026: FAQ atualizado (biquíni ML R$ 7,56, Shopee -R$ 0,
 - Biquíni a 77: lucro final ML **R$ 1,17/peça (R$ 90,05/mês)**, Shopee **−R$ 6,67 (−R$ 513,71/mês)**, direta **R$ 4,46 (R$ 343,69/mês)**. Imposto Simples Anexo I 4%: **R$ 276,89/mês (R$ 3,60/peça)**. Preço recomendado: ML R$ 109,90 · Shopee R$ 129,32 · direta R$ 102,01.
 - Maiô a 55: ML −R$ 1,80 · Shopee −R$ 13,76 · direta R$ 5,37/peça; imposto R$ 263,78/mês. Short a 97: ML −R$ 3,00 · Shopee −R$ 3,31 · direta −R$ 2,29/peça; imposto R$ 271,21/mês.
 - Site, slides, PDF/CSV, Excel e API usam essa base; aparelho com volume antigo salvo migra uma vez para 77. Versão `20261221costura77`.
+
+## Modo combinado ML + Shopee + direta (21/12/2026)
+- Pedido do Matheus: vender tanto na Shopee quanto no Mercado Livre ao mesmo tempo. Painel "Simula aqui" ganhou botão **🔀 ML + Shopee** e três percentuais editáveis (padrão **40% ML · 40% Shopee · 20% direta**, somando 100%; mexer num ajusta os outros).
+- Lucro final ponderado pelas peças de cada canal. Fixos, imposto, jurídico, escondidos e 13º/férias entram **uma vez só**. Entra em cards, exemplos juntos, lucro final grande, pizza, decisão, slides (9 slides), PDF/CSV, Excel (coluna I + linhas 107–120 da aba Costura; coluna N dos Exemplos) e API (`exemplos.json`, `comparacao-enxuta.json`, `metodologia.json`).
+- Biquíni a 77 peças/mês no mix padrão: combinado **−R$ 1,31/peça (−R$ 100,73/mês)**, equilíbrio 84 peças/mês, imposto R$ 276,89/mês, ⭐ recomendado combinado **R$ 115,52**, 🎯 meta combinada **R$ 125,29**. Maiô combinado −R$ 5,15/peça (rec. R$ 155,96); short −R$ 2,98/peça (rec. R$ 95,58).
+- Correção junto: preço da meta agora fecha margem **e** lucro em reais (vale a maior exigência), igual ao Excel. Site e Excel conferidos centavo a centavo no recomendado/meta dos 4 canais. Versão `20261221combinado1`.

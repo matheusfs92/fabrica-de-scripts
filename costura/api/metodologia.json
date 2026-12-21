@@ -11,7 +11,7 @@
       "sem_funcionario": 0.2,
       "prestador_mei": 0.4,
       "autonomo": 0.65,
-      "clt": 1.0
+      "clt": 1
     },
     "padrao_costura": {
       "cenario": "sem_funcionario",
@@ -64,5 +64,9 @@
     },
     "regra": "volume padrão de cada exemplo limitado à capacidade de costura das manhãs; fixos, jurídico, escondidos e máquina diluem nesse volume menor",
     "limite": "atendimento, compra e postagem não estão nas 64,95h; editar horas/peças muda a conta"
+  },
+  "modo_combinado": {
+    "formula": "lucro_combinado/peça = peso_ML×lucro_ML + peso_Shopee×lucro_Shopee + peso_direta×lucro_direta, pesos somando 1 (padrão 40/40/20, editável no site e no Excel). Cada canal rateia fixos/jurídico/escondidos/13º pelo total de peças, então a média ponderada conta essas contas uma vez só. Imposto é o mesmo da receita total. Recomendado combinado = menor preço com margem ponderada de 15%; meta combinada fecha margem e lucro em reais.",
+    "capacidade": "o mix não muda o tempo total de costura; peças por canal = total × peso de cada canal"
   }
 }
