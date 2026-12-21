@@ -13,7 +13,8 @@
         "shopee": 5.47,
         "venda_direta": 16.6
       },
-      "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026."
+      "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026.",
+      "juridico_peca_brl": 1.01
     },
     {
       "id": "maio",
@@ -25,7 +26,8 @@
         "shopee": 2.69,
         "venda_direta": 21.82
       },
-      "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas."
+      "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas.",
+      "juridico_peca_brl": 1.52
     },
     {
       "id": "short",
@@ -37,7 +39,8 @@
         "shopee": 6.29,
         "venda_direta": 7.32
       },
-      "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável."
+      "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável.",
+      "juridico_peca_brl": 0.81
     }
   ],
   "comecar_do_zero": [
@@ -63,5 +66,32 @@
     "total_mes_brl": 121.33,
     "regra": "advogado R$ 80/mês + consultas R$ 400/ano + processo base R$ 9.600 × fator 20% × chance 5%/ano ÷ 12",
     "aviso": "Simulação editável; não é previsão nem promessa de resultado jurídico."
+  },
+  "internacional": {
+    "reserva_juridica_mes_brl": 121.33,
+    "regra": "mesma reserva padrão da costura, diluída nas peças/mês da simulação internacional; se vende no Brasil e lá fora, dividir a reserva entre os dois para não contar duas vezes",
+    "exemplos_etsy_eua_cambio_5_40": [
+      {
+        "nome": "Biquíni conjunto",
+        "preco_usd": 29,
+        "pecas_mes": 40,
+        "juridico_peca_brl": 3.03,
+        "lucro_peca_brl": 51.99
+      },
+      {
+        "nome": "Maiô",
+        "preco_usd": 39,
+        "pecas_mes": 30,
+        "juridico_peca_brl": 4.04,
+        "lucro_peca_brl": 73.55
+      },
+      {
+        "nome": "Short de academia",
+        "preco_usd": 24,
+        "pecas_mes": 50,
+        "juridico_peca_brl": 2.43,
+        "lucro_peca_brl": 39.49
+      }
+    ]
   }
 }
