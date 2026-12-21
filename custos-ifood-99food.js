@@ -34,7 +34,7 @@ function restaurarEstadoCustos(){
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=id=>parseFloat($(id).value)||0;
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220entrega1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220lucro1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -479,23 +479,33 @@ function gerarRelatorio3Exemplos(){
  const data=new Date().toLocaleString('pt-BR');
  const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
  const classe=v=>v>=0?'pos':'neg';
- const canalLinha=r=>`<tr><td><b>${r.nome}</b></td><td>${r.pedidos}</td><td class="${classe(r.lucroAntesFixo)}">${sinal(r.lucroAntesFixo)}</td><td>− ${fmt(r.fixoPedido)}</td><td class="${classe(r.lucro)}"><b>${sinal(r.lucro)}</b></td><td class="${classe(r.lucroMes)}"><b>${sinal(r.lucroMes)}</b></td><td>${pctFmt(r.margem)}</td></tr>`;
- $('relatorioImpressao').innerHTML=`<div class="print-doc">
-  <div class="print-top"><div><small>CUSTOS DO DELIVERY · IFOOD x 99FOOD x VENDA DIRETA</small><h1>Os 3 exemplos juntos</h1></div><div class="data">Gerado em ${data}<br>Açaí · cachorro-quente · xis<br>Estimativa editável</div></div>
-  <div class="print-rec">${rec.texto}</div>
-  <p class="mini"><b>Base igual:</b> 600 pedidos/mês, entrega escolhida na tela — <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''} — e venda direta com motoboy próprio, mesmo volume e mesmo rateio de fixos. A linha de canal único usa 300 pedidos diretos carregando todos os fixos e fica separada. Imposto e custos fixos mudam por exemplo.</p>
-  <h2>Resumo lado a lado</h2>
-  <table><tr><th>Exemplo</th><th>Ticket</th><th>Imposto/mês</th><th>Fixos/mês</th><th>iFood/mês</th><th>99Food/mês</th><th>Direta/mês</th><th>Melhor canal</th></tr>
-  ${dados.map(d=>`<tr><td><b>${d.nome}</b></td><td>${fmt(d.a.ticket)}</td><td>${fmt(d.impostoMes)}</td><td>${fmt(d.fixos)}</td><td class="${classe(d.a.lucroMes)}"><b>${sinal(d.a.lucroMes)}</b></td><td class="${classe(d.b.lucroMes)}"><b>${sinal(d.b.lucroMes)}</b></td><td class="${classe(d.direta.lucroMes)}"><b>${sinal(d.direta.lucroMes)}</b></td><td><b>${d.melhor.nome}</b></td></tr>`).join('')}</table>
-  ${dados.map(d=>`<section class="print-exemplo"><h2>${d.nome} — ticket ${fmt(d.a.ticket)}</h2>
-   <table><tr><th>Canal</th><th>Pedidos</th><th>Antes dos fixos/pedido</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Margem</th></tr>
-   ${canalLinha(d.a)}${canalLinha(d.b)}${canalLinha(d.direta)}${canalLinha(d.sozinha)}</table>
-   <div class="print-grid">
-    <div class="print-box"><b class="titulo">Imposto e custos fixos</b>Regime: <b>${d.imposto.rotulo}</b>, ${fmt(d.a.imposto)}/pedido e ${fmt(d.impostoMes)}/mês (${d.imposto.efetiva.toFixed(2).replace('.',',')}%).<br>Fixos: <b>${fmt(d.fixos)}/mês</b>, ${fmt(d.a.fixoPedido)}/pedido na comparação de 600 pedidos.</div>
-    <div class="print-box"><b class="titulo">Começar do zero</b>Em casa: <b>${fmt(d.comecar[0].totalMeio)}</b> (faixa ${fmt(d.comecar[0].totalMin)} a ${fmt(d.comecar[0].totalMax)}).<br>Enxuto: <b>${fmt(d.comecar[1].totalMeio)}</b> (faixa ${fmt(d.comecar[1].totalMin)} a ${fmt(d.comecar[1].totalMax)}).<br>Tudo novo: <b>${fmt(d.comecar[2].totalMeio)}</b> (faixa ${fmt(d.comecar[2].totalMin)} a ${fmt(d.comecar[2].totalMax)}).<br>Payback em casa pelo melhor canal: <b>${d.comecar[0].paybackMelhorCanal?d.comecar[0].paybackMelhorCanal.toFixed(1).replace('.',',')+' meses':'não fecha nesta simulação'}</b>.</div>
+ const palavra=v=>v>=0?'LUCRO':'PREJUÍZO';
+ const canalBox=(rotulo,r,destaque)=>`<div class="print-lucro-canal ${destaque?'melhor':''}">
+   <span>${rotulo}${destaque?' ★ MELHOR':''}</span>
+   <small>${palavra(r.lucro)} POR PEDIDO</small>
+   <b class="${classe(r.lucro)}">${sinal(r.lucro)}</b>
+   <strong class="${classe(r.lucroMes)}">${sinal(r.lucroMes)}/mês</strong>
+   <em>Margem ${pctFmt(r.margem)} · antes dos fixos ${sinal(r.lucroAntesFixo)}/pedido</em>
+  </div>`;
+ $('relatorioImpressao').innerHTML=`<div class="print-doc print-3">
+  <div class="print-top"><div><small>CUSTOS DO DELIVERY · IFOOD x 99FOOD x VENDA DIRETA</small><h1>Lucro dos 3 exemplos</h1></div><div class="data">Gerado em ${data}<br>Açaí · cachorro-quente · xis<br>600 pedidos/mês em cada canal</div></div>
+  <div class="print-rec"><b>Resumo:</b> maior lucro mensal é <b>${rec.maiorLucro.nome}</b> no canal <b>${rec.maiorLucro.melhor.nome}</b>: <b>${sinal(rec.maiorLucro.melhor.lucro)}/pedido · ${sinal(rec.maiorLucro.melhor.lucroMes)}/mês</b>. Menor custo para começar em casa: <b>${rec.menorCasa.nome}</b> (${fmt(rec.menorCasa.comecar[0].totalMeio)}). Entrega escolhida: <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''}; venda direta com motoboy próprio.</div>
+  ${dados.map(d=>`<section class="print-exemplo-lucro">
+   <div class="print-exemplo-top"><h2>${d.nome}</h2><div>Ticket <b>${fmt(d.a.ticket)}</b> · Melhor: <b>${d.melhor.nome}</b> · <b class="${classe(d.melhor.lucroMes)}">${sinal(d.melhor.lucroMes)}/mês</b></div></div>
+   <div class="print-lucros">
+    ${canalBox(d.a.nome,d.a,d.melhor===d.a)}
+    ${canalBox(d.b.nome,d.b,d.melhor===d.b)}
+    ${canalBox('Venda direta · motoboy próprio',d.direta,d.melhor===d.direta)}
    </div>
-   <p class="mini">${d.ex.nota}</p></section>`).join('')}
-  <p class="print-fontes"><b>Fontes/limites:</b> preços/tickets e faixas de custo são os exemplos reais citados em cada bloco. Pedidos/mês, custo logístico da 99Food, parte dos fixos e investimento para começar são simulação/faixa editável, não orçamento fechado. Confirmar taxas no contrato/app, imposto com contador e licença sanitária/alvará em São Leopoldo antes de vender.</p>
+   <div class="print-exemplo-rodape">
+    <span><b>Imposto:</b> ${fmt(d.impostoMes)}/mês (${d.imposto.rotulo})</span>
+    <span><b>Fixos:</b> ${fmt(d.fixos)}/mês</span>
+    <span><b>Começar:</b> casa ${fmt(d.comecar[0].totalMeio)} · enxuto ${fmt(d.comecar[1].totalMeio)} · tudo novo ${fmt(d.comecar[2].totalMeio)}</span>
+    <span><b>Payback em casa:</b> ${d.comecar[0].paybackMelhorCanal?d.comecar[0].paybackMelhorCanal.toFixed(1).replace('.',',')+' meses':'não fecha'}</span>
+    <span><b>Direta sozinha, 300 pedidos:</b> ${sinal(d.sozinha.lucro)}/pedido</span>
+   </div>
+  </section>`).join('')}
+  <p class="print-fontes"><b>Como ler:</b> lucro já desconta produto, embalagem, comissão, pagamento, entrega/logística, imposto, mensalidade e custos fixos rateados em 600 pedidos. “Antes dos fixos” é a contribuição do pedido. <b>Fontes/limites:</b> tickets e faixas dos exemplos reais estão na página; pedidos/mês, logística da 99, parte dos fixos e investimento são simulação/faixa editável. Confirmar contrato/app, contador e licença sanitária/alvará em São Leopoldo.</p>
  </div>`;
  return dados;
 }
