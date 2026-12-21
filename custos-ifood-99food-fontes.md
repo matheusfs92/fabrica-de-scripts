@@ -56,6 +56,8 @@ Onde não há valor oficial fechado, o site escreve “confirmar no contrato/app
 - CMV tigela média 28%–35%: SisFood — https://www.sisfood.com.br/saiba-mais/cardapio/cardapio-para-acaiteria (faixa de mercado 2025–2026).
 
 ### Açaí local — prints de 21/12/2026 (cenário separado)
+
+- **Enquadramento no Excel:** seletor MEI/Simples Anexo I/Simples Anexo II/Manual, imposto por pedido e conta completa por formato. Padrão Simples Anexo I faixa 2, faturamento 12m R$ 186.480, alíquota efetiva 4,11%, imposto R$ 639,42/mês. MEI DAS referência R$ 82/mês e teto R$ 81 mil/ano; não cabe no padrão. CNAE/anexo confirmar com contador.
 - Caixa Açaí Origem Natural 5 kg nos prints enviados por Matheus: Atacadão R$ 88,68 (entrega exibida R$ 7,49 Novo Hamburgo e R$ 18,49 São Leopoldo) e Macromix R$ 113,39 (uma oferta com entrega grátis). Custo base sem entrega da compra: R$ 17,74/kg no Atacadão e R$ 22,68/kg na Macromix.
 - Cardápio Fenix Açaí nos prints: copo 500 ml R$ 17,90 em promoção de R$ 25,90; copo 700 ml R$ 25,00 de R$ 33,00; copo 400 ml R$ 21,90; combo casal R$ 35,90 de R$ 45,90; entrega grátis com mínimo de R$ 75 exibido.
 - Limite: o print não informa gramas de açaí por copo, tamanho do combo, receita/custo dos complementos nem quem paga desconto e entrega grátis. A aba **Açaí local** do Excel e `custos/api/acai-local.json` usam receita estimada editável (400 ml=250 g, 500 ml=320 g, 700 ml=450 g, combo=600 g) e não substituem o exemplo nacional de ticket R$ 53.
