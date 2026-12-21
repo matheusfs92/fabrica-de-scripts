@@ -86,7 +86,7 @@ function ilustracao(k){
   :k==='maio'
   ?`<path d="M42 22 Q62 38 82 22 L88 72 Q92 102 74 112 L50 112 Q32 102 36 72 Z" fill="${c}"/><path d="M40 62 Q62 74 84 62" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="5 4"/>`
   :`<path d="M34 34 L90 34 L96 92 L70 92 L62 62 L54 92 L28 92 Z" fill="${c}"/><rect x="34" y="34" width="56" height="12" rx="4" fill="#17202e" opacity=".28"/><path d="M34 58 Q62 68 90 58" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="4 4"/>`;
- return `<svg class="produto-arte" viewBox="0 0 124 124" role="img" aria-label="Ilustração do produto, sem pessoa e sem marca"><rect x="4" y="4" width="116" height="116" rx="22" fill="color-mix(in srgb, ${c} 13%, transparent)"/>${forma}</svg>`;
+ return `<svg class="produto-arte" viewBox="0 0 124 124" role="img" aria-label="Ilustração do produto, sem pessoa e sem marca"><title>Ilustração de biquíni, maiô ou short de academia</title><rect x="4" y="4" width="116" height="116" rx="22" fill="color-mix(in srgb, ${c} 13%, transparent)"/>${forma}</svg>`;
 }
 function kitConta(canal){
  const atual=EXEMPLOS[EXEMPLO_ATIVO], outro=EXEMPLOS[EXEMPLO_ATIVO==='short'?'biquini':'short'];
