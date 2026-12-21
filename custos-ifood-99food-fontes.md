@@ -55,6 +55,11 @@ Onde não há valor oficial fechado, o site escreve “confirmar no contrato/app
 - Embalagem R$ 1,50–R$ 3,00/pedido e fixos de quiosque (aluguel R$ 1.500–R$ 4.000, salários R$ 3.000–R$ 6.000, energia R$ 800–R$ 1.500): blog de parceiros do iFood — https://blog-parceiros.ifood.com.br/acaiteria (publicado 30/06/2026, atualizado 17/07/2026). Exemplo usa ponto médio.
 - CMV tigela média 28%–35%: SisFood — https://www.sisfood.com.br/saiba-mais/cardapio/cardapio-para-acaiteria (faixa de mercado 2025–2026).
 
+### Açaí local — prints de 21/12/2026 (cenário separado)
+- Caixa Açaí Origem Natural 5 kg nos prints enviados por Matheus: Atacadão R$ 88,68 (entrega exibida R$ 7,49 Novo Hamburgo e R$ 18,49 São Leopoldo) e Macromix R$ 113,39 (uma oferta com entrega grátis). Custo base sem entrega da compra: R$ 17,74/kg no Atacadão e R$ 22,68/kg na Macromix.
+- Cardápio Fenix Açaí nos prints: copo 500 ml R$ 17,90 em promoção de R$ 25,90; copo 700 ml R$ 25,00 de R$ 33,00; copo 400 ml R$ 21,90; combo casal R$ 35,90 de R$ 45,90; entrega grátis com mínimo de R$ 75 exibido.
+- Limite: o print não informa gramas de açaí por copo, tamanho do combo, receita/custo dos complementos nem quem paga desconto e entrega grátis. A aba **Açaí local** do Excel e `custos/api/acai-local.json` usam receita estimada editável (400 ml=250 g, 500 ml=320 g, 700 ml=450 g, combo=600 g) e não substituem o exemplo nacional de ticket R$ 53.
+
 ### Cachorro-quente
 - Preço R$ 28,00 (cachorro-quente prensado): cardápio público de lanchonete do Centro de São Leopoldo/RS indexado em https://esa-cdn.cardapio.menu/storage/media/companies_menu_pdf/114374426/cia-do-lanche-centro-centro-sao-leopoldo-cardapio.pdf (sem data de publicação visível; conferir preço atual).
 - CMV 30%–32%: relato público de dono de operação de hot dog em vídeo de 06/11/2026 — https://www.facebook.com/reel/1725079099187464/ (uma operação, não média do setor). Exemplo usa 31% somando produto + embalagem.
