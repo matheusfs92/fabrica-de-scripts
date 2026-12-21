@@ -1,0 +1,53 @@
+{
+  "atualizado_em": "2026-12-21",
+  "nome": "Custos escondidos — Costura",
+  "itens": [
+    {
+      "id": "prolabore",
+      "nome": "Salário do dono / pró-labore de gestão e vendas",
+      "padrao": "R$ 500/mês",
+      "regra": "além do tempo de costura já contado; lucro não é salário"
+    },
+    {
+      "id": "perdas",
+      "nome": "Perdas de estoque/defeito",
+      "padrao": "2% do material por peça",
+      "regra": "além da perda/corte que já estava na peça"
+    },
+    {
+      "id": "equipamento",
+      "nome": "Reserva troca de outros equipamentos",
+      "padrao": "R$ 1.800 em 36 meses = R$ 50/mês",
+      "regra": "ferro, tesoura e outros; máquina principal já deprecia na conta"
+    },
+    {
+      "id": "alvara",
+      "nome": "Alvará e licenças",
+      "padrao": "R$ 600/ano = R$ 50/mês",
+      "regra": "custo do ano dividido por 12"
+    },
+    {
+      "id": "uniforme",
+      "nome": "Uniforme, exame e treinamento",
+      "padrao": "R$ 480/pessoa/ano × 0 pessoas = R$ 0/mês",
+      "regra": "cenário padrão sem funcionário; aumentar pessoas se contratar"
+    }
+  ],
+  "mensal_fixo_padrao_brl": 600,
+  "internacional": {
+    "ocultos_mes_brl": 600,
+    "perdas_pct_producao": 2,
+    "aviso": "dividir entre Brasil e internacional se for a mesma operação"
+  },
+  "entra_em": [
+    "lucro",
+    "preço ideal",
+    "pizza",
+    "exemplos",
+    "plano/meta/sazonalidade",
+    "PDF",
+    "CSV",
+    "internacional"
+  ],
+  "aviso": "Padrões editáveis de simulação, não preço de mercado garantido."
+}
