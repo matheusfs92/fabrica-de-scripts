@@ -1,0 +1,25 @@
+{
+  "atualizado_em": "2026-12-21",
+  "nome": "Reserva advogado e processo trabalhista — Delivery",
+  "formula_mes": "advogado mensal + consultas/12 + (acordo + honorários + multa + salário × meses de FGTS/verbas × pessoas) × fator do cenário × chance no ano/12",
+  "cenarios": {
+    "sem_funcionario": {
+      "fator_exposicao": 0.2
+    },
+    "prestador_mei": {
+      "fator_exposicao": 0.4
+    },
+    "autonomo": {
+      "fator_exposicao": 0.65
+    },
+    "clt": {
+      "fator_exposicao": 1.0
+    }
+  },
+  "padrao": {
+    "cenario": "clt",
+    "total_mes_brl": 328.33,
+    "por_pedido_600_brl": 0.55
+  },
+  "aviso": "Simulação editável, sem promessa de resultado jurídico."
+}

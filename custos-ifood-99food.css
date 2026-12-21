@@ -386,3 +386,5 @@ a.hubcard em{font-style:normal;font-weight:800;color:var(--teal);display:block;m
 .preco-recomendado h4,.preco-meta-editavel h4{margin:0 0 6px;font-size:24px;line-height:1.15}
 .preco-recomendado p,.preco-meta-editavel p{margin:0 0 14px}
 .recomendado-canal{border-color:#d97706!important;box-shadow:0 8px 22px rgba(217,119,6,.16)}
+
+.juridico-card{border:2px solid #92400e;background:linear-gradient(180deg,color-mix(in srgb,#92400e 7%,var(--card,#fff)),var(--card,#fff))}.juridico-card h3{color:#92400e}

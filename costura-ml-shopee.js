@@ -2,7 +2,7 @@
 const $=id=>typeof document==='undefined'?null:document.getElementById(id);
 const fmt=v=>(v<0?'-R$ ':'R$ ')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09,veraoPct:140,invernoPct:65,tecidoEstoqueM:30,tecidoParadoMeses:3,custoCapitalMes:1.5,sobMedidaPct:25,sobMedidaTempo:25,provaCusto:12,entradaPct:50,sobMedidaPrazo:7,sobMedidaDesistencia:5,forn1Qualidade:4,forn2Qualidade:3,forn3Qualidade:5,atacadoDesconto:30,atacadoMinimo:20,atacadoLojas:3,atacadoPrazo:30,atacadoFretePeca:3,horaExtraValor:28,horaExtraHoras:10,forn1Preco:39.99,forn1Frete:35,forn1Prazo:3,forn2Preco:34.9,forn2Frete:55,forn2Prazo:7,forn3Preco:44.9,forn3Frete:0,forn3Prazo:1,fotoLuz:false,fotoFundo:false,fotoDetalhe:false,fotoMedidas:false,fotoVideo:false,fotoCores:false};
+const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09,veraoPct:140,invernoPct:65,tecidoEstoqueM:30,tecidoParadoMeses:3,custoCapitalMes:1.5,sobMedidaPct:25,sobMedidaTempo:25,provaCusto:12,entradaPct:50,sobMedidaPrazo:7,sobMedidaDesistencia:5,forn1Qualidade:4,forn2Qualidade:3,forn3Qualidade:5,atacadoDesconto:30,atacadoMinimo:20,atacadoLojas:3,atacadoPrazo:30,atacadoFretePeca:3,horaExtraValor:28,horaExtraHoras:10,forn1Preco:39.99,forn1Frete:35,forn1Prazo:3,forn2Preco:34.9,forn2Frete:55,forn2Prazo:7,forn3Preco:44.9,forn3Frete:0,forn3Prazo:1,juridicoVinculo:'sem',juridicoAdvogadoMes:80,juridicoConsultaAno:400,juridicoFuncionarios:1,juridicoSalario:1800,juridicoMesesVerbas:2,juridicoAcordo:3000,juridicoHonorarios:2000,juridicoMulta:1000,juridicoChanceAno:5,fotoLuz:false,fotoFundo:false,fotoDetalhe:false,fotoMedidas:false,fotoVideo:false,fotoCores:false};
 let S={...PADRAO};
 let CANAL_SEL=null, FATIA_SEL=null, EXEMPLO_ATIVO='biquini';
 try{Object.assign(S,JSON.parse(localStorage.getItem('costuraMLShopeeV1')||'{}'))}catch(e){}
@@ -25,6 +25,58 @@ function impostoMes(receita,forcado){
 }
 const FIXOS=['fixoAluguel','fixoEnergia','fixoInternet','fixoEquipe','fixoContador','fixoSoftware','fixoMarketing','fixoOutros'];
 const somaFixos=()=>FIXOS.reduce((t,k)=>t+(+S[k]||0),0);
+const JURIDICO_CENARIOS={sem:{nome:'Sem funcionário',fator:.2,alerta:'Sem funcionário o risco trabalhista cai, mas cliente, fornecedor, aluguel e marketplace ainda podem gerar custo jurídico.'},mei:{nome:'Prestador MEI',fator:.4,alerta:'MEI prestador não é escudo automático: horário fixo, ordem direta e trabalho todo dia podem virar discussão de vínculo.'},autonomo:{nome:'Autônomo',fator:.65,alerta:'Autônomo com rotina, exclusividade e subordinação pode ser questionado. Contrato e recibo ajudam, mas não garantem resultado.'},clt:{nome:'Funcionário CLT',fator:1,alerta:'CLT pede folha, FGTS, férias, 13º e rescisão certos. A reserva aqui é para imprevisto/processo, não substitui encargos do mês.'}};
+function provisaoJuridicaCostura(){
+ const cenario=JURIDICO_CENARIOS[S.juridicoVinculo]||JURIDICO_CENARIOS.sem;
+ const funcionarios=Math.max(0,+S.juridicoFuncionarios||0);
+ const verbas=Math.max(0,+S.juridicoSalario||0)*Math.max(0,+S.juridicoMesesVerbas||0)*funcionarios;
+ const processoBase=Math.max(0,+S.juridicoAcordo||0)+Math.max(0,+S.juridicoHonorarios||0)+Math.max(0,+S.juridicoMulta||0)+verbas;
+ const processoExposto=processoBase*cenario.fator;
+ const chanceAno=Math.min(100,Math.max(0,+S.juridicoChanceAno||0));
+ const processoMes=processoExposto*chanceAno/100/12;
+ const advogadoMes=Math.max(0,+S.juridicoAdvogadoMes||0);
+ const consultaMes=Math.max(0,+S.juridicoConsultaAno||0)/12;
+ const totalMes=advogadoMes+consultaMes+processoMes;
+ return{vinculo:S.juridicoVinculo,cenarioNome:cenario.nome,fator:cenario.fator,alerta:cenario.alerta,funcionarios,verbas,processoBase,processoExposto,chanceAno,processoMes,advogadoMes,consultaMes,totalMes,porPeca:totalMes/Math.max(1,+S.pecas||1)};
+}
+function montarJuridicoCostura(){
+ if(typeof document==='undefined'||document.getElementById('juridicoCostura'))return;
+ const ancora=document.getElementById('fixoOutros')?.closest('section')||document.getElementById('resultadoCanais')?.closest('section');
+ if(!ancora)return;
+ const sec=document.createElement('section');sec.id='juridicoCostura';sec.className='juridico-card';
+ sec.innerHTML=`<h2>⚖️ Advogado e processo trabalhista — reserva</h2>
+ <p class="mini"><b>Em linguagem simples:</b> guarda um pouco todo mês para advogado/consulta e para um processo futuro não quebrar a costura. É <b>simulação editável</b>, não previsão nem promessa de resultado jurídico. Quem decide caso real é advogado, acordo ou Justiça.</p>
+ <div class="form">
+ <label>Cenário de quem trabalha contigo<select id="juridicoVinculo"><option value="sem">Sem funcionário</option><option value="mei">Prestador MEI</option><option value="autonomo">Autônomo</option><option value="clt">Funcionário CLT</option></select></label>
+ <label>Advogado mensal / plano (R$/mês)<input id="juridicoAdvogadoMes" type="number" step="10" min="0" inputmode="decimal"></label>
+ <label>Consultas no ano (R$/ano)<input id="juridicoConsultaAno" type="number" step="50" min="0" inputmode="decimal"></label>
+ <label>Pessoas no cenário<input id="juridicoFuncionarios" type="number" step="1" min="0" inputmode="decimal"></label>
+ <label>Salário/remuneração de referência (R$)<input id="juridicoSalario" type="number" step="50" min="0" inputmode="decimal"></label>
+ <label>Meses de FGTS/verbas na reserva<input id="juridicoMesesVerbas" type="number" step="0.5" min="0" inputmode="decimal"></label>
+ <label>Acordo provável se der processo (R$)<input id="juridicoAcordo" type="number" step="100" min="0" inputmode="decimal"></label>
+ <label>Honorários/custas prováveis (R$)<input id="juridicoHonorarios" type="number" step="100" min="0" inputmode="decimal"></label>
+ <label>Multa/indenização provável (R$)<input id="juridicoMulta" type="number" step="100" min="0" inputmode="decimal"></label>
+ <label>Chance de 1 processo no ano (%)<input id="juridicoChanceAno" type="number" step="1" min="0" max="100" inputmode="decimal"></label>
+ </div>
+ <div id="juridicoResultado" aria-live="polite"></div>
+ <div class="cta"><button class="btn teal" type="button" data-aplicar-juridico>✅ Aplicar mudanças</button></div>
+ <p class="mini" id="juridicoStatus" aria-live="polite">Também recalcula ao digitar. Se não mudar na tela, toca em aplicar.</p>`;
+ ancora.insertAdjacentElement('afterend',sec);
+ const btn=sec.querySelector('[data-aplicar-juridico]');
+ if(btn)btn.onclick=()=>{salvar();render();const st=document.getElementById('juridicoStatus');const j=provisaoJuridicaCostura();if(st)st.innerHTML=`<b>✅ Aplicado às ${new Date().toLocaleTimeString('pt-BR')}.</b> Reserva jurídica ${fmt(j.totalMes)}/mês · ${fmt(j.porPeca)}/peça. Pizza, exemplos e PDF já usam estes valores.`};
+}
+function renderJuridicoCostura(){
+ const alvo=document.getElementById('juridicoResultado');if(!alvo)return;
+ const j=provisaoJuridicaCostura();
+ const risco=j.chanceAno===0&&j.vinculo!=='sem'?'⚠️ Chance zerada com gente trabalhando pode esconder o risco.':(j.totalMes<100&&j.vinculo==='clt'?'⚠️ Reserva baixa para CLT: confere se advogado, acordo e verbas estão realistas.':j.alerta);
+ alvo.innerHTML=`<div class="grade-grid">
+ <div class="grade-item ok"><b>Reserva no mês</b><span>${fmt(j.totalMes)}/mês</span><small>${fmt(j.porPeca)}/peça em ${Math.max(1,S.pecas)} peças</small></div>
+ <div class="grade-item"><b>Advogado + consultas</b><span>${fmt(j.advogadoMes+j.consultaMes)}/mês</span><small>plano mensal + consultas/12</small></div>
+ <div class="grade-item"><b>Processo diluído</b><span>${fmt(j.processoMes)}/mês</span><small>chance ${j.chanceAno}% no ano ÷ 12</small></div>
+ <div class="grade-item"><b>Se acontecer</b><span>${fmt(j.processoExposto)}</span><small>exposto no cenário ${j.cenarioNome}</small></div>
+ </div><p class="mini">Conta: acordo + honorários + multa + FGTS/verbas = <b>${fmt(j.processoBase)}</b>; cenário ${j.cenarioNome} usa <b>${Math.round(j.fator*100)}%</b> dessa exposição na simulação. ${risco}</p>`;
+}
+
 function taxaShopee(preco){if(preco<9)return{pct:20,fixo:preco/2};if(preco<=79.99)return{pct:20,fixo:4.5};if(preco<=99.99)return{pct:14,fixo:16};if(preco<=199.99)return{pct:14,fixo:20};return{pct:14,fixo:26}}
 function custoFixoML(preco){if(preco>=79)return 0;if(preco<12.5)return preco/2;if(preco<29)return 6.25;if(preco<50)return 6.5;return 6.75}
 function envioCanal(canal,preco){
@@ -57,10 +109,10 @@ function conta(canal,op){
  const comissaoPerdida=(comissao+taxaFixa)*(1-S.comissaoDevolvida/100);
  const atendimento=S.tempoAtendimento/60*S.valorHora;
  const devolucao=(o.devolucao!==undefined?o.devolucao:S.devolucao)/100*(S.freteVolta+envio.valor+perdaPeca+comissaoPerdida+atendimento);
- const receita=preco*pecas,imp=impostoMes(receita),imposto=imp.total/pecas,fixos=somaFixos()/pecas;
- const partes={'Tecido/reposicao':tecido,'Aviamento bojo/elástico':avi,'Perda/corte':perda,'Mão de obra (tempo)':mao,'Máquina/energia/manutenção':maquina,'Embalagem/etiqueta':emb,'Comissão plataforma':comissao,'Taxa fixa item':taxaFixa,'Pagamento':pagamento,'Frete/logística':envio.valor,'Devolução/troca esperada':devolucao,'Anúncios':anuncio,'Imposto':imposto,'Custos fixos':fixos};
+ const receita=preco*pecas,imp=impostoMes(receita),imposto=imp.total/pecas,fixos=somaFixos()/pecas,juridico=provisaoJuridicaCostura(),juridicoPeca=juridico.totalMes/pecas;
+ const partes={'Tecido/reposicao':tecido,'Aviamento bojo/elástico':avi,'Perda/corte':perda,'Mão de obra (tempo)':mao,'Máquina/energia/manutenção':maquina,'Embalagem/etiqueta':emb,'Comissão plataforma':comissao,'Taxa fixa item':taxaFixa,'Pagamento':pagamento,'Frete/logística':envio.valor,'Devolução/troca esperada':devolucao,'Anúncios':anuncio,'Imposto':imposto,'Custos fixos':fixos,'⚖️ Advogado/processo':juridicoPeca};
  const custo=Object.values(partes).reduce((a,b)=>a+b,0),lucro=preco-custo;
- return{canal,nome,preco,pecas,partes,custo,lucro,lucroMes:lucro*pecas,margem:preco?lucro/preco*100:0,envioRotulo:envio.rotulo,impostoMes:imp,antesFixos:lucro+fixos,equilibrio:(preco-(custo-fixos))>0?Math.ceil(somaFixos()/(preco-(custo-fixos))):Infinity};
+ return{canal,nome,preco,pecas,partes,custo,lucro,lucroMes:lucro*pecas,margem:preco?lucro/preco*100:0,envioRotulo:envio.rotulo,impostoMes:imp,antesFixos:lucro+fixos+juridicoPeca,juridicoPeca,juridicoMes:juridico.totalMes,juridico,equilibrio:(preco-(custo-fixos-juridicoPeca))>0?Math.ceil((somaFixos()+juridico.totalMes)/(preco-(custo-fixos-juridicoPeca))):Infinity};
 }
 const canais=op=>['ml','shopee','direta'].map(c=>conta(c,op));
 const melhor=op=>canais(op).sort((a,b)=>b.lucro-a.lucro)[0];
@@ -150,17 +202,17 @@ function exemplosJuntos(){
 function relatorioHTML(){
  const data=new Date().toLocaleString('pt-BR');
  const blocos=Object.values(EXEMPLOS).map(ex=>{const cs=canais(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0];
- return `<div class="print-exemplo"><h2>${ex.nome} — ticket ${fmt(ex.preco)} · ${ex.pecas} peças/mês · melhor: ${m.nome}</h2><div class="print-canais">${cs.map(c=>`<div class="print-canal"><b>${c.nome}</b><div class="lucro ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}/peça</div>${fmt(c.lucroMes)}/mês · margem ${pct(c.margem)}<br><small>${c.envioRotulo}</small></div>`).join('')}</div>${pizzaHTML(m,true)}<p class="mini">Imposto ${fmt(m.impostoMes.total)}/mês (${m.impostoMes.rotulo}) · fixos ${fmt(somaFixos())}/mês · equilíbrio ${isFinite(m.equilibrio)?m.equilibrio+' peças':'não fecha'} · preço ideal ${fmt(precoIdeal(m.canal,ex))}</p></div>`}).join('');
- return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
+ return `<div class="print-exemplo"><h2>${ex.nome} — ticket ${fmt(ex.preco)} · ${ex.pecas} peças/mês · melhor: ${m.nome}</h2><div class="print-canais">${cs.map(c=>`<div class="print-canal"><b>${c.nome}</b><div class="lucro ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}/peça</div>${fmt(c.lucroMes)}/mês · margem ${pct(c.margem)}<br><small>${c.envioRotulo}</small></div>`).join('')}</div>${pizzaHTML(m,true)}<p class="mini">Imposto ${fmt(m.impostoMes.total)}/mês (${m.impostoMes.rotulo}) · fixos ${fmt(somaFixos())}/mês · ⚖️ advogado/processo ${fmt(m.juridicoMes)}/mês (${fmt(m.juridicoPeca)}/peça) · equilíbrio ${isFinite(m.equilibrio)?m.equilibrio+' peças':'não fecha'} · preço ideal ${fmt(precoIdeal(m.canal,ex))}</p></div>`}).join('');
+ return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
 }
 function baixarPDF(){salvar();const r=$('relatorio');if(r)r.innerHTML=relatorioHTML();window.print()}
 function baixarCSV(){
- const linhas=[['exemplo','canal','preco','pecas_mes','lucro_peca','lucro_mes','margem_pct','custo_total_peca']];
- Object.values(EXEMPLOS).forEach(ex=>canais(ex).forEach(c=>linhas.push([ex.nome,c.nome,c.preco,c.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.custo.toFixed(2)])));
+ const linhas=[['exemplo','canal','preco','pecas_mes','lucro_peca','lucro_mes','margem_pct','custo_total_peca','juridico_peca','juridico_mes']];
+ Object.values(EXEMPLOS).forEach(ex=>canais(ex).forEach(c=>linhas.push([ex.nome,c.nome,c.preco,c.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.custo.toFixed(2),c.juridicoPeca.toFixed(2),c.juridicoMes.toFixed(2)])));
  const csv=linhas.map(l=>l.join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='costura-ml-shopee.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function alertas(cs){const a=[];cs.forEach(c=>{if(c.lucro<0)a.push(c.nome+' dá prejuízo de '+fmt(Math.abs(c.lucro))+' por peça neste preço.');else if(c.margem<10)a.push(c.nome+' margem apertada: '+pct(c.margem)+'.')});if(S.devolucao>=10)a.push('Devolução/troca alta: grade de tamanho/cor e tabela de medidas precisam estar muito claras.');
- cs.forEach(c=>{const prov=c.partes['Devolução/troca esperada'];if(prov>Math.max(0,c.lucro))a.push(c.nome+': provisão de troca '+fmt(prov)+'/peça come todo o lucro de '+fmt(c.lucro)+'. Sobe preço, melhora tabela de medidas ou reduz troca.')});if(S.anuncios>=10)a.push('Anúncio pesando: '+pct(S.anuncios)+' do preço.');return a.length?a:['Sem alerta grave neste cenário. Confere taxa da categoria e peso do pacote antes de anunciar.']}
+ cs.forEach(c=>{const prov=c.partes['Devolução/troca esperada'];if(prov>Math.max(0,c.lucro))a.push(c.nome+': provisão de troca '+fmt(prov)+'/peça come todo o lucro de '+fmt(c.lucro)+'. Sobe preço, melhora tabela de medidas ou reduz troca.')});if(S.anuncios>=10)a.push('Anúncio pesando: '+pct(S.anuncios)+' do preço.');const jur=provisaoJuridicaCostura();if(jur.chanceAno===0&&jur.vinculo!=='sem')a.push('Reserva jurídica com chance zerada e gente trabalhando: risco pode estar escondido.');if(jur.porPeca>Math.max(0,cs[0].lucro))a.push('Reserva advogado/processo de '+fmt(jur.porPeca)+'/peça passa do lucro do Mercado Livre neste cenário.');return a.length?a:['Sem alerta grave neste cenário. Confere taxa da categoria e peso do pacote antes de anunciar.']}
 function transicao(){
  const d=S.diretaMix/100,cs=canais(),ml=cs[0],sh=cs[1],di=cs[2],apps=(ml.lucro+sh.lucro)/2,lucro=di.lucro*d+apps*(1-d);
  return{pctDireta:S.diretaMix,lucro,lucroMes:lucro*S.pecas};
@@ -323,7 +375,7 @@ function render(){
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioShopee===S.envioShopee));
  const fo=$('flexOut');if(fo)fo.textContent=S.flex+'% loja · '+(100-S.flex)+'% plataforma';
  const dO=$('diretaOut');if(dO)dO.textContent=S.diretaMix+'% direta/off · '+(100-S.diretaMix)+'% apps';
- sincronizarDeck(cs); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC);
+ sincronizarDeck(cs); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura();
  document.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.canal;FATIA_SEL=null;render()});
  document.querySelectorAll('[data-fatia]').forEach(el=>el.onclick=()=>{FATIA_SEL=FATIA_SEL===el.dataset.fatia?null:el.dataset.fatia;render()});
  document.querySelectorAll('[data-exemplo-escolher]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploEscolher,null,true));
@@ -338,6 +390,7 @@ function renderCenarios(){const e=$('cenarios');if(!e)return;const lista=JSON.pa
  e.querySelectorAll('[data-excluir-cenario]').forEach(b=>b.onclick=()=>{lista.splice(+b.dataset.excluirCenario,1);localStorage.setItem('costuraCenarios',JSON.stringify(lista));renderCenarios()});
 }
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{
+ montarJuridicoCostura();
  preencher();
  const tema=$('tema');const aplicarTema=()=>{const escuro=localStorage.getItem('costuraTema')==='escuro';document.documentElement.classList.toggle('dark',escuro);if(tema)tema.textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro'};aplicarTema();
  if(tema)tema.onclick=()=>{localStorage.setItem('costuraTema',document.documentElement.classList.contains('dark')?'claro':'escuro');aplicarTema()};
@@ -361,4 +414,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};

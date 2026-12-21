@@ -1,6 +1,6 @@
 {
   "atualizado_em": "2026-12-21",
-  "lucro": "ticket - produto - embalagem - comissão - pagamento - saque - entrega/logística - imposto - promoção - outros - mensalidade rateada - custos fixos rateados",
+  "lucro": "ticket - produto - embalagem - comissão - pagamento - saque - entrega/logística - imposto - promoção - outros - mensalidade rateada - custos fixos rateados - reserva advogado/processo rateada",
   "preco_recomendado": "menor preço que paga todos os custos e deixa margem saudável padrão de 15% depois de tudo; não usa meta editável",
   "preco_ideal_meta": "menor preço para atingir a maior exigência entre lucro desejado % do preço e lucro desejado R$/pedido; mudar a meta muda o preço necessário, não o lucro do preço atual",
   "promocao_sem_prejuizo": {
@@ -15,6 +15,30 @@
     "Não é promessa de lucro",
     "Confirmar contrato/app",
     "Confirmar imposto/CNAE com contador",
-    "Custo logístico da 99Food é editável por não ter valor fechado público"
-  ]
+    "Custo logístico da 99Food é editável por não ter valor fechado público",
+    "Reserva jurídica não substitui folha/encargos nem garante acordo, condenação ou absolvição"
+  ],
+  "reserva_juridica": {
+    "formula_mes": "advogado mensal + consultas no ano/12 + (acordo + honorários + multa + salário × meses de FGTS/verbas × pessoas) × fator do cenário × chance de 1 processo no ano/12",
+    "cenarios_fator_exposicao": {
+      "sem_funcionario": 0.2,
+      "prestador_mei": 0.4,
+      "autonomo": 0.65,
+      "clt": 1.0
+    },
+    "padrao_delivery": {
+      "cenario": "clt",
+      "advogado_mes_brl": 150,
+      "consultas_ano_brl": 600,
+      "pessoas": 1,
+      "salario_referencia_brl": 1800,
+      "meses_fgts_verbas": 3,
+      "acordo_brl": 5000,
+      "honorarios_brl": 3000,
+      "multa_brl": 2000,
+      "chance_ano_pct": 10,
+      "total_mes_brl": 328.33
+    },
+    "limite": "Simulação editável para não esquecer o custo. Não é previsão, parecer ou promessa de resultado jurídico; caso real pede advogado."
+  }
 }

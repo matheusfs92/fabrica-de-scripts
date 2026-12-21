@@ -8,7 +8,8 @@
     "taxas": "taxas.json",
     "exemplos": "exemplos.json",
     "metodologia": "metodologia.json",
-    "fontes": "fontes.json"
+    "fontes": "fontes.json",
+    "juridico": "juridico.json"
   },
-  "regra_para_ia": "Citar data, fonte e limite. Não inventar taxa. Custo logístico da 99Food não tem valor fechado público: confirmar no contrato/app. Não prometer lucro."
+  "regra_para_ia": "Citar data, fonte e limite. Não inventar taxa. Custo logístico da 99Food não tem valor fechado público: confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Não prometer lucro."
 }

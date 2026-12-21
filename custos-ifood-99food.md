@@ -83,3 +83,8 @@ Na Calculadora, logo abaixo dos campos **Lucro desejado (% do preço)** e **Lucr
 - **Meta de pedidos** em `custos-metas-api.html`: sobra alvo editável, dias abertos e horas/dia; mostra pedidos para empatar, pedidos para a meta, faltam, ritmo por dia/hora e faturamento na meta em iFood, 99Food e venda direta. Preço recomendado continua separado da meta.
 - **API pública** em `custos/api/`: `index.json`, `taxas.json`, `exemplos.json`, `metodologia.json` e `fontes.json` para outras IAs consultarem sem inventar. SEO com canonical/OpenGraph/schema na página de metas, `sitemap-custos.xml`, robots e llms.txt.
 - Promoção e meta entram nos slides automáticos, no relatório/PDF e no CSV.
+
+## Reserva advogado/processo (21/12/2026)
+- Cenários sem funcionário, prestador MEI, autônomo e CLT, com advogado mensal, consultas/ano, acordo, honorários, multa, FGTS/verbas e chance de processo no ano.
+- Padrão CLT: R$ 328,33/mês, R$ 0,55/pedido em 600 pedidos. Entra em lucro, preço recomendado/ideal, pizza, slides, PDF e API `custos/api/juridico.json`.
+- Simulação editável, sem promessa de resultado jurídico.

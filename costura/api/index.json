@@ -1,12 +1,13 @@
 {
   "nome": "API pública — Costura que Vende",
   "base": "https://matheusfs92.github.io/fabrica-de-scripts/costura/api/",
-  "atualizado_em": "2026-12-20",
+  "atualizado_em": "2026-12-21",
   "endpoints": {
     "exemplos": "exemplos.json",
     "taxas": "taxas.json",
-    "metodologia": "metodologia.json"
+    "metodologia": "metodologia.json",
+    "juridico": "juridico.json"
   },
   "site": "https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html",
-  "aviso": "Não inventar taxa fora daqui; campo editável e confirmar no app/contrato."
+  "aviso": "Não inventar taxa fora daqui; campo editável e confirmar no app/contrato. Reserva jurídica é simulação editável, sem promessa de resultado jurídico."
 }

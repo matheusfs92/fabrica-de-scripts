@@ -1,8 +1,31 @@
 {
-  "versao": "2026-12-20",
-  "conta": "lucro = preço - tecido - aviamento - perda - mão de obra - máquina/energia/manutenção - embalagem - comissão - taxa fixa - pagamento - frete/logística - devolução esperada - anúncios - imposto - custos fixos rateados",
+  "versao": "2026-12-21",
+  "conta": "lucro = preço - tecido - aviamento - perda - mão de obra - máquina/energia/manutenção - embalagem - comissão - taxa fixa - pagamento - frete/logística - devolução esperada - anúncios - imposto - custos fixos rateados - reserva advogado/processo rateada",
   "devolucao": "taxa de troca × (frete volta + envio + peça perdida + comissão não devolvida + atendimento)",
   "imposto": "MEI, Simples Anexo I/II/III, Presumido e Real simplificado; estimativa, contador confirma",
   "sazonalidade": "fator mensal sobre peças base; verão/inverno editáveis",
-  "atacado": "preço com desconto, lote mínimo × lojas, capital de giro pelo prazo"
+  "atacado": "preço com desconto, lote mínimo × lojas, capital de giro pelo prazo",
+  "reserva_juridica": {
+    "formula_mes": "advogado mensal + consultas no ano/12 + (acordo + honorários + multa + salário × meses de FGTS/verbas × pessoas) × fator do cenário × chance de 1 processo no ano/12",
+    "cenarios_fator_exposicao": {
+      "sem_funcionario": 0.2,
+      "prestador_mei": 0.4,
+      "autonomo": 0.65,
+      "clt": 1.0
+    },
+    "padrao_costura": {
+      "cenario": "sem_funcionario",
+      "advogado_mes_brl": 80,
+      "consultas_ano_brl": 400,
+      "pessoas": 1,
+      "salario_referencia_brl": 1800,
+      "meses_fgts_verbas": 2,
+      "acordo_brl": 3000,
+      "honorarios_brl": 2000,
+      "multa_brl": 1000,
+      "chance_ano_pct": 5,
+      "total_mes_brl": 121.33
+    },
+    "limite": "Simulação editável para não esquecer o custo. Não é previsão, parecer ou promessa de resultado jurídico; caso real pede advogado."
+  }
 }

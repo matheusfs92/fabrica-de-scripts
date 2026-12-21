@@ -15,3 +15,8 @@ Negócio: https://matheusfs92.github.io/fabrica-de-scripts/costura-negocio.html?
 API pública: https://matheusfs92.github.io/fabrica-de-scripts/costura/api/index.json
 
 Segunda lista: coleção verão/inverno com sazonalidade mensal, tecido parado/estoque com custo de capital, encomenda sob medida com entrada, atacado para lojas com lote/prazo/giro, foto que vende em checklist, respostas de WhatsApp para copiar, custo da tua hora x hora extra, meta de renda, comparação de fornecedores de tecido pelo custo efetivo com frete e API pública de custos em JSON.
+
+## Reserva advogado/processo (21/12/2026)
+- Cenários sem funcionário, prestador MEI, autônomo e CLT, com advogado mensal, consultas/ano, acordo, honorários, multa, FGTS/verbas e chance de processo no ano.
+- Padrão sem funcionário: R$ 121,33/mês. Entra em lucro, preço ideal, pizza, PDF/CSV e API `costura/api/juridico.json`.
+- Simulação editável, sem promessa de resultado jurídico.
