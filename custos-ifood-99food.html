@@ -1,0 +1,242 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custos iFood x 99Food — quanto custa ter loja no delivery</title>
+<meta name="description" content="Todos os custos de ter loja no iFood e na 99Food no Brasil: comissão, pagamento online, mensalidade, entrega, promoções e calculadora de margem por pedido.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#17202e;--mut:#5b6b82;--line:#e2e8f2;--red:#e4002b;--yel:#f5b301;--teal:#0f766e;--soft:#eef2f8;--shadow:0 10px 30px rgba(23,32,46,.08)}
+body.dark{--bg:#0e1626;--card:#16233a;--ink:#e8eef8;--mut:#a9b8cf;--line:#2b3d5c;--soft:#1d2c47;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:#0b63ce}body.dark a{color:#7dd3fc}.wrap{max-width:1140px;margin:auto;padding:0 18px}
+header{background:linear-gradient(120deg,#3b0a14,#7a0c22 45%,#8a5a00);color:#fff;padding:22px 0 34px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;gap:12px;align-items:center;font-weight:900;font-size:20px}.logo i{font-style:normal;background:#fff;color:#b30024;border-radius:14px;padding:10px 12px}
+.pill{border:1px solid rgba(255,255,255,.45);color:#fff;background:transparent;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer;text-decoration:none}
+.kicker{letter-spacing:.14em;font-weight:800;color:#ffd166;margin:30px 0 8px;font-size:14px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.04;margin:0 0 14px;max-width:820px}h1 span{color:#ffd166}
+.sub{font-size:19px;line-height:1.55;color:#ffe9ec;max-width:780px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 6px}
+.btn{border:0;border-radius:999px;padding:16px 24px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.amarelo{background:var(--yel);color:#241a00}.btn.branco{background:#fff;color:#7a0c22}.btn.teal{background:var(--teal);color:#fff}.btn.cinza{background:var(--soft);color:var(--ink)}
+.seloss{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:#ffe9ec;font-weight:600}
+main{padding:26px 0 50px}h2{font-size:clamp(26px,5vw,38px);margin:34px 0 8px}.lead{color:var(--mut);font-size:18px;line-height:1.55;max-width:820px}
+.abas{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+.aba{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 18px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}
+.aba.ativo{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card h3{margin:4px 0 8px;font-size:23px}.card p{color:var(--mut);line-height:1.55;margin:6px 0}
+.marca{font-weight:900;letter-spacing:.06em;font-size:13px}.marca.if{color:var(--red)}.marca.nn{color:#b97d00}
+.grande{font-size:42px;font-weight:900;line-height:1}.grande small{font-size:17px;color:var(--mut);font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line);line-height:1.45;vertical-align:top}th{background:var(--soft)}
+.rolagem{overflow-x:auto;border-radius:18px}.rolagem table{min-width:760px}
+.aviso{background:#fff7e0;border:1px solid #f0c94d;color:#5c4300;border-radius:18px;padding:16px 18px;line-height:1.6;margin:18px 0}
+body.dark .aviso{background:#3a2f08;color:#ffe9a8}
+.busca{width:100%;padding:16px;font-size:18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:14px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}input,select{width:100%;padding:14px;font-size:17px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.resultado{font-size:17px;line-height:1.65}.resultado b{float:right}.linha{border-bottom:1px dashed var(--line);padding:5px 0;overflow:hidden}
+.lucro{font-size:34px;font-weight:900}.pos{color:#12805c}.neg{color:#d92d20}
+.barra{height:22px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0 14px}.barra i{display:block;height:100%;border-radius:999px}
+.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;margin:2px 2px 2px 0}
+footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
+@media(max-width:640px){.dois,.tres{grid-template-columns:1fr}.btn{flex:1;text-align:center}.grande{font-size:36px}}
+</style></head><body>
+<header><div class="wrap">
+<div class="top"><div class="logo"><i>🛵</i> Custos do Delivery</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="meus-sites.html">← Meus sites</a>
+<button class="pill" id="tema" type="button">🌙 Tema escuro</button></div></div>
+<p class="kicker">IFOOD x 99FOOD · BRASIL · DEZEMBRO DE 2026</p>
+<h1>Quanto custa ter loja no <span>iFood e na 99Food</span>?</h1>
+<p class="sub">Comissão, pagamento online, mensalidade, entrega, promoção e custo escondido — lado a lado, com calculadora de margem por pedido. Sem inventar taxa: o que a plataforma não publica aparece como “confirmar no contrato/app” e fica editável.</p>
+<div class="cta"><button class="btn amarelo" type="button" data-ir="calculadora">Calcular minha margem</button>
+<button class="btn branco" type="button" data-ir="comparativo">Ver comparativo</button></div>
+<div class="seloss"><span>✓ Fontes oficiais citadas</span><span>✓ Exemplos marcados</span><span>✓ Nada é cadastro nem promessa de lucro</span></div>
+</div></header>
+
+<main class="wrap">
+<nav class="abas" aria-label="Seções">
+<button class="aba ativo" type="button" data-ir="comparativo">Comparativo</button>
+<button class="aba" type="button" data-ir="calculadora">Calculadora</button>
+<button class="aba" type="button" data-ir="escondidos">Custos escondidos</button>
+<button class="aba" type="button" data-ir="fontes">Fontes</button>
+</nav>
+
+<section id="comparativo">
+<h2>O resumo em 10 segundos</h2>
+<p class="lead">Pedido de <b>R$ 50 pago pelo aplicativo</b>, antes de produto, embalagem, imposto e promoção. No iFood Entrega a logística já está dentro da comissão maior. Na 99Food com entrega da plataforma ainda sai o custo logístico por distância, que ela não publica em valor fechado.</p>
+<div class="grid">
+<article class="card"><div class="marca if">IFOOD · ENTREGA DA LOJA</div><h3>Plano Básico</h3><div class="grande">15,2%<small> do pedido</small></div><p>12% de comissão + 3,2% de pagamento online. Num pedido de R$ 50 saem <b>R$ 7,60</b> e sobram R$ 42,40 antes dos teus custos e da tua entrega.</p><span class="tag">Mensalidade R$ 110</span><span class="tag">Só acima de R$ 1.800/mês</span></article>
+<article class="card"><div class="marca if">IFOOD · ENTREGA DA PLATAFORMA</div><h3>Plano Entrega</h3><div class="grande">26,2%<small> do pedido</small></div><p>23% de comissão + 3,2% de pagamento online. Num pedido de R$ 50 saem <b>R$ 13,10</b> e sobram R$ 36,90 antes dos teus custos.</p><span class="tag">Mensalidade R$ 150</span><span class="tag">Só acima de R$ 1.800/mês</span></article>
+<article class="card"><div class="marca nn">99FOOD · ENTREGA DA PLATAFORMA</div><h3>Plano de Entrega</h3><div class="grande">12,1%<small> + logística</small></div><p>8,9% de comissão + 3,2% de pagamento online = <b>R$ 6,05</b> num pedido de R$ 50, <b>mais o custo logístico por distância</b> — confirmar no contrato/app.</p><span class="tag">Mensalidade anunciada R$ 0*</span><span class="tag">Saque semanal R$ 0*</span></article>
+<article class="card"><div class="marca nn">99FOOD · ENTREGA DA LOJA</div><h3>Plano Básico</h3><div class="grande">14,1%<small> do pedido</small></div><p>10,9% de comissão + 3,2% de pagamento online. Num pedido de R$ 50 saem <b>R$ 7,05</b>, antes da tua entrega e dos teus custos.</p><span class="tag">Mensalidade anunciada R$ 0*</span><span class="tag">Sem custo logístico da 99</span></article>
+</div>
+<p class="lead">* Na página de cadastro da 99Food lida no fim de 2026, mensalidade e saque aparecem zerados com preço de referência riscado (R$ 150 e 1,59%). Promoção muda por cidade, data de assinatura e contrato. O número que vale é o do teu contrato/portal.</p>
+
+<h2>Todos os planos, lado a lado</h2>
+<div class="rolagem"><table>
+<tr><th>Custo</th><th>iFood Básico</th><th>iFood Entrega</th><th>iFood Flex</th><th>99Food Entrega</th><th>99Food Básico</th><th>99Food Flex</th></tr>
+<tr><td><b>Quem entrega</b></td><td>A loja</td><td>Rede parceira iFood</td><td>Loja perto, rede longe</td><td>Entregador 99</td><td>A loja</td><td>Depende do pedido</td></tr>
+<tr><td><b>Comissão</b></td><td>12%</td><td>23%</td><td>12% área própria, 23% área parceira</td><td>8,9%</td><td>10,9%</td><td>A do modelo que entregou</td></tr>
+<tr><td><b>Pagamento online</b></td><td>3,2%</td><td>3,2%</td><td>3,2%</td><td>3,2%</td><td>3,2%</td><td>3,2%</td></tr>
+<tr><td><b>Mensalidade</b></td><td>R$ 110, só acima de R$ 1.800/mês; 1º mês grátis p/ novo cadastro</td><td>R$ 150, mesma regra</td><td>R$ 150, mesma regra</td><td>Anunciada R$ 0; referência R$ 150 riscada*</td><td>Anunciada R$ 0; referência R$ 150 riscada*</td><td>Confirmar no contrato/app</td></tr>
+<tr><td><b>Entrega/logística</b></td><td>Custo da tua equipe</td><td>Dentro da comissão de 23%</td><td>Misto</td><td>Custo logístico por distância, valor não publicado</td><td>Custo da tua equipe</td><td>Só nos pedidos entregues pela 99</td></tr>
+<tr><td><b>Outros</b></td><td colspan="3">Promoção da loja, cancelamento/estorno e antecipação de repasse podem reduzir o repasse. Taxa de serviço é do cliente, não da loja.</td><td colspan="3">Entrega grátis para cliente novo nos primeiros pedidos, promoção da loja e cancelamento podem reduzir o repasse. Saque semanal anunciado R$ 0, referência 1,59% riscada*.</td></tr>
+</table></div>
+<div class="aviso"><b>Leitura honesta:</b> a 99Food parece mais barata no percentual, mas com entrega dela ainda entra a logística por distância e a entrega grátis de cliente novo. O iFood Entrega é caro no percentual, mas o deslocamento já está dentro. Comparar só comissão engana — usa a calculadora com o teu custo de entrega real.</div>
+</section>
+
+<section id="calculadora">
+<h2>Calculadora: quanto sobra por pedido?</h2>
+<p class="lead">Os valores já vêm com um <b>exemplo de hamburgueria</b>. Troca pelos teus números. Taxa que não é pública fica editável e marcada.</p>
+<div class="cta" style="margin-top:10px">
+<button class="btn cinza" type="button" data-exemplo="hamburguer">Exemplo: hamburgueria</button>
+<button class="btn cinza" type="button" data-exemplo="marmita">Exemplo: marmita</button>
+<button class="btn cinza" type="button" data-exemplo="pizza">Exemplo: pizzaria</button>
+</div>
+<div class="grid">
+<div class="card"><h3>Teu pedido</h3>
+<label>Preço do item (R$)<input id="preco" type="number" step="0.01" min="0" value="38"></label>
+<label>Itens por pedido<input id="itens" type="number" step="0.1" min="0" value="1.2"></label>
+<label>Pedidos por mês<input id="pedidos" type="number" step="1" min="1" value="300"></label>
+<label>Custo do produto (% do preço)<input id="custoProduto" type="number" step="0.1" min="0" value="32"></label>
+<label>Embalagem por pedido (R$)<input id="embalagem" type="number" step="0.01" min="0" value="2.20"></label>
+<label>Imposto sobre a venda (%) — não incluído nas taxas<input id="imposto" type="number" step="0.1" min="0" value="6"></label>
+<label>Outros custos fixos do mês (R$)<input id="fixos" type="number" step="1" min="0" value="0"></label>
+<label>Lucro desejado (% do preço)<input id="lucroDesejado" type="number" step="0.5" min="0" value="15"></label>
+</div>
+<div class="card"><h3>Entrega e promoção</h3>
+<label>Tua entrega própria por pedido (R$) — motoboy, combustível, ociosidade<input id="entregaPropria" type="number" step="0.01" min="0" value="7"></label>
+<label>Custo logístico 99Food por pedido (R$) — confirmar no contrato/app<input id="logistico99" type="number" step="0.01" min="0" value="6"></label>
+<label>Promoção/cupom pago pela loja por pedido (R$)<input id="promo" type="number" step="0.01" min="0" value="0"></label>
+<label>Pedidos com promoção da loja (%)<input id="promoPct" type="number" step="1" min="0" max="100" value="0"></label>
+<label>Entrega grátis cliente novo / outros descontos por pedido (R$)<input id="outrosPedido" type="number" step="0.01" min="0" value="0"></label>
+<p>Promoção paga pela plataforma não entra como custo teu. Promoção paga pela loja, sim. Se o subsídio for dividido, coloca só a tua parte.</p>
+</div>
+<div class="card"><h3>Plano de cada lado</h3>
+<label>iFood<select id="planoIf"><option value="basico">Básico — loja entrega (12%)</option><option value="entrega" selected>Entrega — iFood entrega (23%)</option><option value="flex">Flex — misto</option></select></label>
+<label>99Food<select id="plano99"><option value="entrega" selected>Entrega — 99 entrega (8,9% + logística)</option><option value="basico">Básico — loja entrega (10,9%)</option><option value="flex">Flex — misto</option></select></label>
+<label>No Flex, % dos pedidos entregues pela loja<input id="flexLoja" type="number" step="5" min="0" max="100" value="50"></label>
+<label>Mensalidade iFood (R$) — automática pela regra, editável<input id="mensalIf" type="number" step="1" min="0" value="150"></label>
+<label>Mensalidade 99Food (R$) — confirmar no contrato/app<input id="mensal99" type="number" step="1" min="0" value="0"></label>
+<label>Taxa de saque 99Food (%) — anunciada 0, referência 1,59<input id="saque99" type="number" step="0.01" min="0" value="0"></label>
+</div>
+</div>
+<div class="grid" id="resultados"></div>
+<div class="card"><h3>Gráfico rápido</h3><div id="grafico"></div>
+<p id="veredito" style="font-size:18px;line-height:1.6"></p></div>
+</section>
+
+<section id="escondidos">
+<h2>Custos escondidos e armadilhas</h2>
+<p class="lead">Busca um custo pelo nome. Nem tudo é taxa da plataforma: embalagem, imposto e equipe são teus, mas entram na margem do mesmo jeito.</p>
+<input class="busca" id="busca" type="search" placeholder="Buscar: cupom, cancelamento, imposto, motoboy, antecipação...">
+<div class="grid" id="custos"></div>
+</section>
+
+<section id="fontes">
+<h2>Fontes e limites</h2>
+<div class="card resultado">
+<p>Conferido em <b>20/12/2026</b>. Taxa de delivery muda por categoria, cidade, volume, data de assinatura e contrato. Antes de assinar ou precificar, confirma no Portal do Parceiro e no contrato da tua loja.</p>
+<p><b>iFood oficial:</b> <a href="https://blog-parceiros.ifood.com.br/planos-ifood">Planos iFood</a> · <a href="https://blog-parceiros.ifood.com.br/taxas-ifood">Taxas do iFood</a> — comissão 12%/23%/Flex, pagamento online 3,2%, mensalidade R$ 110/R$ 150 só acima de R$ 1.800/mês, primeiro mês grátis para novo cadastro.</p>
+<p><b>99Food oficial:</b> <a href="https://99app.com/99food/restaurantes/guias/entendendo-as-cobrancas-da-99food/">Entendendo as cobranças da 99Food</a> — lista comissão, mensalidade, pagamento online, custos logísticos e entrega grátis para novo cliente, sem publicar os percentuais nessa página.</p>
+<p><b>99Food percentuais:</b> comissão 8,9%/10,9%, pagamento online 3,2%, mensalidade e saque zerados com referência riscada foram lidos da página de cadastro de restaurantes no fim de 2026 e relatados por guias de mercado citados no arquivo de fontes. Como a página oficial de cobranças não publica os números, trata como referência a confirmar no contrato/app.</p>
+<p><b>Não incluído nas taxas:</b> imposto da tua empresa, custo do produto, embalagem, equipe, aluguel, energia, publicidade opcional e antecipação de repasse. A calculadora deixa esses campos editáveis.</p>
+</div>
+</section>
+</main>
+<footer class="wrap">Feito para comparar com número na mão, sem cadastro e sem promessa de lucro. Se uma taxa do teu contrato for diferente, edita na calculadora — ela foi feita para isso.</footer>
+
+<script>
+const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=id=>parseFloat($(id).value)||0;
+function ir(id){document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));$(id).scrollIntoView({behavior:'smooth',block:'start'});}
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+$('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';};
+
+const exemplos={hamburguer:{preco:38,itens:1.2,pedidos:300,custoProduto:32,embalagem:2.2,imposto:6,entregaPropria:7,logistico99:6},
+marmita:{preco:24,itens:1.15,pedidos:600,custoProduto:38,embalagem:1.6,imposto:6,entregaPropria:5.5,logistico99:5},
+pizza:{preco:62,itens:1.1,pedidos:200,custoProduto:30,embalagem:3.4,imposto:6,entregaPropria:8,logistico99:7}};
+document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>{Object.entries(exemplos[b.dataset.exemplo]).forEach(([k,v])=>$(k).value=v);calcular();ir('calculadora');});
+
+function plano(lado){
+ const p=$(lado==='if'?'planoIf':'plano99').value, flex=num('flexLoja')/100;
+ if(lado==='if'){
+   if(p==='basico')return{nome:'iFood Básico',comissao:.12,entrega:num('entregaPropria'),mensalidade:num('mensalIf')};
+   if(p==='entrega')return{nome:'iFood Entrega',comissao:.23,entrega:0,mensalidade:num('mensalIf')};
+   return{nome:'iFood Flex',comissao:.12*flex+.23*(1-flex),entrega:num('entregaPropria')*flex,mensalidade:num('mensalIf')};
+ }
+ if(p==='basico')return{nome:'99Food Básico',comissao:.109,entrega:num('entregaPropria'),mensalidade:num('mensal99')};
+ if(p==='entrega')return{nome:'99Food Entrega',comissao:.089,entrega:num('logistico99'),mensalidade:num('mensal99')};
+ return{nome:'99Food Flex',comissao:.109*flex+.089*(1-flex),entrega:num('entregaPropria')*flex+num('logistico99')*(1-flex),mensalidade:num('mensal99')};
+}
+function conta(lado){
+ const ticket=num('preco')*num('itens'), pedidos=Math.max(1,num('pedidos')), pl=plano(lado);
+ const receita=ticket*pedidos;
+ const mensalidade=(lado==='if'&&receita<=1800)?0:pl.mensalidade;
+ const comissao=ticket*pl.comissao, pagamento=ticket*.032, saque=lado==='99'?ticket*num('saque99')/100:0;
+ const produto=ticket*num('custoProduto')/100, imposto=ticket*num('imposto')/100;
+ const promo=num('promo')*num('promoPct')/100, outros=num('outrosPedido');
+ const fixoPedido=(mensalidade+num('fixos'))/pedidos;
+ const custoPedido=comissao+pagamento+saque+pl.entrega+produto+num('embalagem')+imposto+promo+outros+fixoPedido;
+ const lucro=ticket-custoPedido, margem=ticket?lucro/ticket*100:0;
+ const taxasPct=pl.comissao+.032+(lado==='99'?num('saque99')/100:0)+num('custoProduto')/100+num('imposto')/100+num('lucroDesejado')/100;
+ const fixoSemPct=pl.entrega+num('embalagem')+promo+outros+fixoPedido;
+ const ticketNecessario=taxasPct<1?fixoSemPct/(1-taxasPct):0;
+ const precoNecessario=num('itens')?ticketNecessario/num('itens'):0;
+ return{...pl,ticket,pedidos,receita,mensalidade,comissao,pagamento,saque,produto,imposto,promo,outros,fixoPedido,custoPedido,lucro,margem,precoNecessario,
+ plataforma:comissao+pagamento+saque+pl.entrega+mensalidade/pedidos};
+}
+function cartao(r){
+ const cls=r.lucro>=0?'pos':'neg';
+ return `<article class="card"><h3>${r.nome}</h3>
+ <div class="lucro ${cls}">${fmt(r.lucro)}<small style="font-size:16px;color:var(--mut)"> / pedido</small></div>
+ <p>Margem de <b>${r.margem.toFixed(1).replace('.',',')}%</b> sobre ticket de ${fmt(r.ticket)}. No mês: <b>${fmt(r.lucro*r.pedidos)}</b> em ${r.pedidos} pedidos.</p>
+ <div class="resultado">
+ <div class="linha">Comissão (${(r.comissao/r.ticket*100||0).toFixed(1).replace('.',',')}%)<b>${fmt(r.comissao)}</b></div>
+ <div class="linha">Pagamento online 3,2%<b>${fmt(r.pagamento)}</b></div>
+ ${r.saque?`<div class="linha">Saque<b>${fmt(r.saque)}</b></div>`:''}
+ <div class="linha">Entrega/logística<b>${fmt(r.entrega)}</b></div>
+ <div class="linha">Mensalidade rateada<b>${fmt(r.mensalidade/r.pedidos)}</b></div>
+ <div class="linha">Produto + embalagem<b>${fmt(r.produto+num('embalagem'))}</b></div>
+ <div class="linha">Imposto informado<b>${fmt(r.imposto)}</b></div>
+ <div class="linha">Promoção/outros da loja<b>${fmt(r.promo+r.outros)}</b></div>
+ <div class="linha">Custo total por pedido<b>${fmt(r.custoPedido)}</b></div>
+ </div>
+ <p>Para lucrar <b>${num('lucroDesejado')}%</b>, o preço do item precisaria ser cerca de <b>${fmt(r.precoNecessario)}</b> (hoje ${fmt(num('preco'))}), mantendo o resto igual.</p></article>`;
+}
+function calcular(){
+ const a=conta('if'),b=conta('99');
+ $('resultados').innerHTML=cartao(a)+cartao(b);
+ const max=Math.max(a.plataforma,b.plataforma,a.lucro,b.lucro,1);
+ const barra=(rotulo,v,cor)=>`<div><b>${rotulo}: ${fmt(v)}</b></div><div class="barra"><i style="width:${Math.max(2,Math.abs(v)/max*100)}%;background:${cor}"></i></div>`;
+ $('grafico').innerHTML=barra('Custo de plataforma por pedido — '+a.nome,a.plataforma,'#e4002b')+barra('Custo de plataforma por pedido — '+b.nome,b.plataforma,'#f5b301')+barra('Lucro por pedido — '+a.nome,a.lucro,'#12805c')+barra('Lucro por pedido — '+b.nome,b.lucro,'#0f766e');
+ const melhor=a.lucro===b.lucro?null:(a.lucro>b.lucro?a:b), pior=melhor===a?b:a;
+ $('veredito').innerHTML=melhor?`Neste cenário, <b>${melhor.nome}</b> deixa <b>${fmt(Math.abs(a.lucro-b.lucro))} a mais por pedido</b> que ${pior.nome} — ${fmt(Math.abs(a.lucro-b.lucro)*a.pedidos)} no mês. Isso muda se o custo logístico da 99, a tua entrega própria ou a promoção forem outros.`:'Neste cenário os dois empatam por pedido. Mexe no custo de entrega para ver onde vira.';
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calcular));
+
+const custos=[
+['Comissão','Percentual sobre o pedido. iFood 12% loja entrega, 23% plataforma entrega. 99Food 10,9% loja entrega, 8,9% plataforma entrega.','oficial/referência'],
+['Pagamento online','3,2% quando o cliente paga pelo aplicativo. Pagou direto à loja, essa taxa não entra na regra descrita pelas plataformas.','oficial/referência'],
+['Mensalidade','iFood R$ 110/R$ 150 só acima de R$ 1.800 no mês. 99Food anunciada zerada no cadastro recente, com R$ 150 de referência riscado — confirmar no contrato.','confirmar'],
+['Custo logístico 99Food','Quando o entregador é da 99, entra custo por distância/pedido. Valor fechado não é público: confirmar no contrato/app e editar na calculadora.','confirmar'],
+['Entrega própria','Motoboy, combustível, manutenção, mochila e ociosidade. Custo por entrega = custo mensal da entrega dividido pelas entregas do mês.','teu custo'],
+['Promoção e cupom','Quem cria a promoção normalmente banca. Campanha da plataforma pode ser dela ou dividida. Coloca na calculadora só a tua parte.','depende da campanha'],
+['Entrega grátis cliente novo','Na 99Food é cobrança prevista nos primeiros pedidos de cada cliente novo da loja. Número de pedidos elegíveis aparece no portal.','oficial, valor confirmar'],
+['Cancelamento e estorno','Pedido cancelado pode sair do repasse ou voltar como ressarcimento, conforme culpa e regra da plataforma. Confere o extrato e contesta no prazo do app.','confirmar'],
+['Chargeback','Contestação de cartão pode ser descontada do repasse quando a regra/contrato prevê. Guarda comprovante de entrega e conversa do pedido.','confirmar'],
+['Antecipação de repasse','Receber antes do ciclo normal costuma ter taxa própria. Não é obrigatória: compara com o custo de esperar.','opcional, confirmar'],
+['Taxa de serviço do cliente','No iFood, taxa de serviço é paga pelo cliente e não é custo normal da loja. Não soma na tua margem como se fosse comissão.','não é da loja'],
+['Impostos','Comissão não inclui imposto da tua empresa. MEI, Simples ou outro regime muda a conta: usa o campo de imposto da calculadora e confirma com contador.','teu custo'],
+['Embalagem','Caixa, sacola, lacre, guardanapo e talher. Parece pouco, mas em 600 pedidos vira dinheiro de verdade.','teu custo'],
+['Equipe e ociosidade','Cozinha e entregador parados em horário fraco continuam custando. Volume baixo pede custo variável; volume alto dilui custo fixo.','teu custo'],
+['Saque 99Food','Anunciado zerado no cadastro recente, com 1,59% de referência riscado. Se o teu contrato cobrar, coloca o percentual na calculadora.','confirmar'],
+['Publicidade dentro do app','Destaque e campanha paga são opcionais e separados da comissão. Só entra se tu contratar — e precisa vender mais do que custa.','opcional']];
+function mostrarCustos(q=''){
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ $('custos').innerHTML=custos.filter(c=>!q||norm(c.join(' ')).includes(norm(q)))
+ .map(c=>`<article class="card"><span class="tag">${c[2]}</span><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('')||'<p>Nenhum custo com esse nome. Limpa a busca.</p>';
+}
+$('busca').addEventListener('input',e=>mostrarCustos(e.target.value));
+mostrarCustos();calcular();
+</script></body></html>
