@@ -29,7 +29,7 @@ A página gigante virou hub + páginas temáticas, como os outros sites. Os núm
 7. **Alertas de prejuízo**: prejuízo, margem apertada, promoção comendo a margem, mensalidade pesando e volume abaixo do equilíbrio.
 8. **Cenários**: salva a simulação completa no aparelho, carrega, duplica, exclui, compara, baixa CSV/planilha e imprime/salva o relatório em PDF pelo navegador.
 9. **Abertura**: CNPJ/alvará, equipamentos, estoque, fachada, motoboy, capital de giro, reforma, treinamento e outros; investimento total, payback e pedidos para recuperar em 12 meses. Valores iniciais são simulação editável.
-10. **Venda direta**: WhatsApp/Instagram sem comissão de marketplace, com pagamento, entrega própria, marketing, ferramenta, desconto, imposto e custo fixo.
+10. **Venda direta**: WhatsApp/Instagram sem comissão de marketplace, com pagamento, entrega própria, marketing, cardápio digital/catálogo, desconto, imposto e custo fixo.
 11. **Custos escondidos**: busca cupom, cancelamento, imposto, motoboy, antecipação e outros.
 12. **Fontes**: confere de onde veio cada número e o que precisa confirmar no contrato/app.
 
