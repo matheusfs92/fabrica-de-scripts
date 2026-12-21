@@ -9,6 +9,12 @@
       "regra": "além do tempo de costura já contado; lucro não é salário"
     },
     {
+      "id": "decimo_dono",
+      "nome": "Provisão 13º do dono",
+      "padrao": "1 mês de pró-labore/ano ÷ 12 = R$ 41,67/mês",
+      "regra": "editável (meses/ano; 0 = sem); entra uma vez só nos escondidos, separado do 13º/férias de funcionário"
+    },
+    {
       "id": "perdas",
       "nome": "Perdas de estoque/defeito",
       "padrao": "2% do material por peça",
@@ -33,9 +39,9 @@
       "regra": "cenário padrão sem funcionário; aumentar pessoas se contratar"
     }
   ],
-  "mensal_fixo_padrao_brl": 600,
+  "mensal_fixo_padrao_brl": 641.67,
   "internacional": {
-    "ocultos_mes_brl": 600,
+    "ocultos_mes_brl": 641.67,
     "perdas_pct_producao": 2,
     "aviso": "dividir entre Brasil e internacional se for a mesma operação"
   },
