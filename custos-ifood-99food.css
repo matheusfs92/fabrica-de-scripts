@@ -99,3 +99,7 @@ a.hubcard em{font-style:normal;font-weight:800;color:var(--teal);display:block;m
 .pagenav a{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
 .pagenav a.ativo{background:var(--ink);color:var(--bg)}
 @media(max-width:640px){.pagenav{flex-wrap:nowrap;overflow-x:auto}}
+
+.baixar-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:2px solid rgba(15,118,110,.4);border-radius:20px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.baixar-bar b{display:block;font-size:19px}.baixar-bar span{display:block;color:var(--mut);line-height:1.45;margin-top:3px}.baixar-acoes{display:flex;gap:10px;flex-wrap:wrap}.baixar-acoes .btn{padding:14px 20px}
+@media(max-width:640px){.baixar-bar{align-items:stretch}.baixar-acoes{width:100%}.baixar-acoes .btn{flex:1}}
