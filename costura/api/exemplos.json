@@ -9,12 +9,13 @@
       "preco": 89.9,
       "pecas_mes": 120,
       "lucro_peca": {
-        "mercado_livre": 13.31,
-        "shopee": 5.47,
-        "venda_direta": 16.6
+        "mercado_livre": 7.91,
+        "shopee": 0.07,
+        "venda_direta": 11.2
       },
       "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026.",
-      "juridico_peca_brl": 1.01
+      "juridico_peca_brl": 1.01,
+      "ocultos_peca_brl": 5.4
     },
     {
       "id": "maio",
@@ -22,12 +23,13 @@
       "preco": 119.9,
       "pecas_mes": 80,
       "lucro_peca": {
-        "mercado_livre": 14.65,
-        "shopee": 2.69,
-        "venda_direta": 21.82
+        "mercado_livre": 6.53,
+        "shopee": -5.43,
+        "venda_direta": 13.7
       },
       "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas.",
-      "juridico_peca_brl": 1.52
+      "juridico_peca_brl": 1.52,
+      "ocultos_peca_brl": 8.12
     },
     {
       "id": "short",
@@ -35,12 +37,13 @@
       "preco": 69.9,
       "pecas_mes": 150,
       "lucro_peca": {
-        "mercado_livre": 6.61,
-        "shopee": 6.29,
-        "venda_direta": 7.32
+        "mercado_livre": 2.29,
+        "shopee": 1.97,
+        "venda_direta": 3.0
       },
       "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável.",
-      "juridico_peca_brl": 0.81
+      "juridico_peca_brl": 0.81,
+      "ocultos_peca_brl": 4.32
     }
   ],
   "comecar_do_zero": [
@@ -76,22 +79,50 @@
         "preco_usd": 29,
         "pecas_mes": 40,
         "juridico_peca_brl": 3.03,
-        "lucro_peca_brl": 51.99
+        "lucro_peca_brl": 36.24,
+        "ocultos_peca_brl": 15.75
       },
       {
         "nome": "Maiô",
         "preco_usd": 39,
         "pecas_mes": 30,
         "juridico_peca_brl": 4.04,
-        "lucro_peca_brl": 73.55
+        "lucro_peca_brl": 52.45,
+        "ocultos_peca_brl": 20.9
       },
       {
         "nome": "Short de academia",
         "preco_usd": 24,
         "pecas_mes": 50,
         "juridico_peca_brl": 2.43,
-        "lucro_peca_brl": 39.49
+        "lucro_peca_brl": 26.88,
+        "ocultos_peca_brl": 12.6
       }
-    ]
+    ],
+    "custos_escondidos_mes_brl": 600,
+    "perdas_pct_producao": 2,
+    "regra_ocultos": "R$ 600/mês de dono/equipamento/alvará/uniforme diluídos nas peças + 2% de perdas/defeito da produção; se vende no Brasil e lá fora, dividir entre os dois"
+  },
+  "custos_escondidos_padrao": {
+    "itens": [
+      "salário do dono/pró-labore de gestão e vendas",
+      "perdas de estoque/defeito além da perda/corte",
+      "reserva troca de outros equipamentos",
+      "alvará e licenças",
+      "uniforme, exame e treinamento"
+    ],
+    "prolabore_mes_brl": 500,
+    "perdas_pct_material": 2,
+    "equipamento_valor_brl": 1800,
+    "equipamento_meses": 36,
+    "equipamento_mes_brl": 50,
+    "alvara_licencas_ano_brl": 600,
+    "alvara_mes_brl": 50,
+    "uniforme_exame_treinamento_pessoa_ano_brl": 480,
+    "pessoas": 0,
+    "uniforme_mes_brl": 0,
+    "mensal_fixo_mes_brl": 600,
+    "regra": "tempo de costura, perda/corte e depreciação da máquina principal já estavam na conta; aqui entram gestão do dono, defeito/estoque além do corte e outros equipamentos, uma vez só",
+    "aviso": "Padrões editáveis de simulação. Pessoas=0 porque cenário padrão é sem funcionário."
   }
 }
