@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-20T16:30:01.566908+00:00",
+ "atualizado_em": "2026-12-21T13:14:35.008717+00:00",
  "projetos_principais": [
   {
    "id": "emprego-no-brasil",
@@ -84,6 +84,11 @@
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/calculadora-de-impostos.html"
   },
   {
+   "arquivo": "captacao-local.html",
+   "titulo": "Captação Local — Clientes para Sites e Vídeos",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/captacao-local.html"
+  },
+  {
    "arquivo": "corretor-erro-javascript.html",
    "titulo": "Corretor de erro JavaScript",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/corretor-erro-javascript.html"
@@ -92,6 +97,61 @@
    "arquivo": "corretor-erro.html",
    "titulo": "Corretor de erro — Fábrica de Scripts",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/corretor-erro.html"
+  },
+  {
+   "arquivo": "costura-calculadora.html",
+   "titulo": "Calculadora de lucro de costura — Mercado Livre x Shopee",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-calculadora.html"
+  },
+  {
+   "arquivo": "costura-comecar-zero.html",
+   "titulo": "Começar a costurar para vender: custo em casa e do zero",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-comecar-zero.html"
+  },
+  {
+   "arquivo": "costura-decisao.html",
+   "titulo": "Qual canal rende mais: Mercado Livre, Shopee ou venda direta",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-decisao.html"
+  },
+  {
+   "arquivo": "costura-ferramentas.html",
+   "titulo": "Ferramentas de costura: grade, tempo, kit e anúncio pronto",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-ferramentas.html"
+  },
+  {
+   "arquivo": "costura-fontes.html",
+   "titulo": "Taxas Mercado Livre e Shopee para costura — fontes",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-fontes.html"
+  },
+  {
+   "arquivo": "costura-impostos.html",
+   "titulo": "Imposto para vender costura: MEI, Simples, Presumido e Real",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-impostos.html"
+  },
+  {
+   "arquivo": "costura-internacional.html",
+   "titulo": "Venda internacional de biquíni e maiô: calculadora em dólar e euro",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-internacional.html"
+  },
+  {
+   "arquivo": "costura-ml-shopee.html",
+   "titulo": "Calculadora de costura: biquíni e maiô no Mercado Livre e Shopee",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html"
+  },
+  {
+   "arquivo": "costura-negocio.html",
+   "titulo": "Negócio de costura: atacado, sob medida e sazonalidade",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-negocio.html"
+  },
+  {
+   "arquivo": "costura-operacao.html",
+   "titulo": "Operação de costura: máquina, tecido, logística e devolução",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-operacao.html"
+  },
+  {
+   "arquivo": "costura-produtos.html",
+   "titulo": "Preço ideal de biquíni, maiô e short de academia",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/costura-produtos.html"
   },
   {
    "arquivo": "criador-de-aplicativos.html",
@@ -107,6 +167,51 @@
    "arquivo": "criador-de-sites.html",
    "titulo": "Criador de Sites — Fábrica de JavaScript",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/criador-de-sites.html"
+  },
+  {
+   "arquivo": "custos-calculadora.html",
+   "titulo": "Calculadora de margem — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-calculadora.html"
+  },
+  {
+   "arquivo": "custos-cardapio.html",
+   "titulo": "Cardápio e preço ideal — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-cardapio.html"
+  },
+  {
+   "arquivo": "custos-comecar-zero.html",
+   "titulo": "Começar do zero — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-comecar-zero.html"
+  },
+  {
+   "arquivo": "custos-decisao.html",
+   "titulo": "Qual escolher, cenários e relatório — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-decisao.html"
+  },
+  {
+   "arquivo": "custos-fontes.html",
+   "titulo": "Custos escondidos e fontes — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-fontes.html"
+  },
+  {
+   "arquivo": "custos-ifood-99food.html",
+   "titulo": "Custos iFood x 99Food — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food.html"
+  },
+  {
+   "arquivo": "custos-impostos.html",
+   "titulo": "Impostos e regime tributário — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-impostos.html"
+  },
+  {
+   "arquivo": "custos-motoboy-promocao.html",
+   "titulo": "Motoboy e promoções — Custos iFood x 99Food",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-motoboy-promocao.html"
+  },
+  {
+   "arquivo": "custos-slides.html",
+   "titulo": "Slides para leigos — faturamento, custo e lucro",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-slides.html"
   },
   {
    "arquivo": "dicionario-javascript.html",
@@ -212,6 +317,11 @@
    "arquivo": "simulador-ada-cardano.html",
    "titulo": "ADA Cardano — Painel e Simulador | sem dinheiro real",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/simulador-ada-cardano.html"
+  },
+  {
+   "arquivo": "skills-de-marketing.html",
+   "titulo": "Skills de Marketing para IA — Catálogo em português",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/skills-de-marketing.html"
   },
   {
    "arquivo": "testador-javascript.html",
