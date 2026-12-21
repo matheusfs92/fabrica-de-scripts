@@ -34,7 +34,7 @@ function restaurarEstadoCustos(){
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=id=>parseFloat($(id).value)||0;
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220direta1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220pdf1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -744,8 +744,10 @@ $('listaCenarios').addEventListener('click',e=>{
  if(duplicar){const c=lista[+duplicar.dataset.duplicarCenario];if(!c)return;lista.unshift({...JSON.parse(JSON.stringify(c)),nome:c.nome+' (cópia)',data:new Date().toLocaleString('pt-BR')});gravarCenarios(lista);renderCenarios();return;}
  if(excluir){lista.splice(+excluir.dataset.excluirCenario,1);gravarCenarios(lista);renderCenarios();}
 });
-$('baixarCsv').onclick=baixarCsv;
-$('imprimirRelatorio').onclick=()=>{calcular();window.print()};
+document.querySelectorAll('[data-baixar-csv]').forEach(b=>b.onclick=()=>{calcular();baixarCsv();});
+document.querySelectorAll('[data-baixar-pdf]').forEach(b=>b.onclick=()=>{calcular();window.print();});
+if(!document.querySelector('[data-baixar-csv]'))$('baixarCsv').onclick=baixarCsv;
+if(!document.querySelector('[data-baixar-pdf]'))$('imprimirRelatorio').onclick=()=>{calcular();window.print()};
 
 const custos=[
 ['Comissão','Percentual sobre o pedido. iFood 12% loja entrega, 23% plataforma entrega. 99Food 10,9% loja entrega, 8,9% plataforma entrega.','oficial/referência'],
