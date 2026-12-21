@@ -48,7 +48,19 @@ label{display:block;font-weight:700;margin:14px 0 6px}input,select{width:100%;pa
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
 .kpi{background:var(--soft);border-radius:16px;padding:16px}.kpi span{display:block;color:var(--mut);font-weight:700}.kpi b{display:block;font-size:28px;margin-top:5px}
 footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
-@media(max-width:640px){.dois,.tres{grid-template-columns:1fr}.btn{flex:1;text-align:center}.grande{font-size:36px}}
+.btn.vermelho{background:var(--red);color:#fff}.btn.pequeno{padding:10px 15px;font-size:15px}
+.alerta{border-radius:18px;padding:16px 18px;line-height:1.55;margin:12px 0;border:1px solid}.alerta b{display:block;font-size:18px}
+.alerta.perigo{background:#fff0f0;border-color:#f3a3a3;color:#7a1010}.alerta.atencao{background:#fff7e0;border-color:#f0c94d;color:#5c4300}.alerta.ok{background:#e9f8f1;border-color:#8ed3b2;color:#14532d}
+body.dark .alerta.perigo{background:#43151a;color:#ffd7d7}body.dark .alerta.atencao{background:#3a2f08;color:#ffe9a8}body.dark .alerta.ok{background:#0d3528;color:#c8f5dc}
+.menu-item{border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;background:var(--card)}
+.menu-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.menu-top input{font-weight:900;font-size:19px}
+.menu-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.menu-grid label{margin-top:8px}
+.cenario{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card);box-shadow:var(--shadow)}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acoes .btn{flex:0 1 auto}
+.relatorio{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+@media(max-width:900px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.dois,.tres{grid-template-columns:1fr}.btn{flex:1;text-align:center}.grande{font-size:36px}.menu-grid{grid-template-columns:1fr 1fr}.abas{flex-wrap:nowrap;overflow-x:auto}.aba{white-space:nowrap}}
+@media print{header,.abas,.cta,footer,.nao-imprimir{display:none!important}body{background:#fff;color:#111}main{padding:0}.card,.relatorio{box-shadow:none;break-inside:avoid}section{display:none}section#cenarios{display:block}.wrap{max-width:none}}
 </style></head><body>
 <header><div class="wrap">
 <div class="top"><div class="logo"><i>🛵</i> Custos do Delivery</div>
@@ -59,7 +71,7 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 <p class="sub">Comissão, pagamento online, mensalidade, entrega, promoção, custo escondido e <b>imposto da tua empresa</b> — lado a lado, com calculadora de margem por pedido. Sem inventar taxa: o que a plataforma não publica aparece como “confirmar no contrato/app” e fica editável.</p>
 <div class="cta"><button class="btn amarelo" type="button" data-ir="calculadora">Calcular minha margem</button>
 <button class="btn branco" type="button" data-ir="comparativo">Ver comparativo</button><button class="btn branco" type="button" data-ir="impostos">Ver impostos</button></div>
-<div class="seloss"><span>✓ Fontes oficiais citadas</span><span>✓ MEI, Simples, Presumido e Real</span><span>✓ Exemplos com dados reais e fonte</span><span>✓ Custos fixos e ponto de equilíbrio</span><span>✓ Nada é cadastro nem promessa de lucro</span></div>
+<div class="seloss"><span>✓ Fontes oficiais citadas</span><span>✓ Cardápio e preço ideal</span><span>✓ MEI, Simples, Presumido e Real</span><span>✓ Exemplos com dados reais e fonte</span><span>✓ Cenários, abertura e venda direta</span><span>✓ Nada é cadastro nem promessa de lucro</span></div>
 </div></header>
 
 <main class="wrap">
@@ -67,6 +79,10 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 <button class="aba ativo" type="button" data-ir="comparativo">Comparativo</button>
 <button class="aba" type="button" data-ir="calculadora">Calculadora</button>
 <button class="aba" type="button" data-ir="decisao">Qual escolher?</button>
+<button class="aba" type="button" data-ir="cardapio">Cardápio</button>
+<button class="aba" type="button" data-ir="cenarios">Cenários</button>
+<button class="aba" type="button" data-ir="abertura">Abertura</button>
+<button class="aba" type="button" data-ir="direta">Venda direta</button>
 <button class="aba" type="button" data-ir="impostos">Impostos</button>
 <button class="aba" type="button" data-ir="escondidos">Custos escondidos</button>
 <button class="aba" type="button" data-ir="fontes">Fontes</button>
@@ -113,6 +129,8 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 <label>Custo do produto (% do preço)<input id="custoProduto" type="number" step="0.1" min="0" value="24"></label>
 <label>Embalagem por pedido (R$)<input id="embalagem" type="number" step="0.01" min="0" value="2.60"></label>
 <label>Lucro desejado (% do preço)<input id="lucroDesejado" type="number" step="0.5" min="0" value="15"></label>
+<label>Lucro desejado por pedido (R$)<input id="lucroDesejadoReais" type="number" step="0.50" min="0" value="4"></label>
+<p>O preço ideal usa a maior exigência entre a margem percentual e o lucro em reais.</p>
 </div>
 <div class="card"><h3>Entrega e promoção</h3>
 <label>Tua entrega própria por pedido (R$) — motoboy, combustível, ociosidade<input id="entregaPropria" type="number" step="0.01" min="0" value="8"></label>
@@ -163,6 +181,7 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 </div>
 </div>
 <div class="grid" id="resultados"></div>
+<div id="alertas" aria-live="polite"></div>
 <div class="card"><h3>Gráfico rápido</h3><div id="grafico"></div>
 <p id="veredito" style="font-size:18px;line-height:1.6"></p></div>
 </section>
@@ -177,6 +196,67 @@ footer{color:var(--mut);line-height:1.65;padding:10px 0 44px}
 <p class="lead" id="notaSensibilidade"></p>
 <div class="rolagem"><table id="sensibilidade"></table></div>
 <p class="mini">Como ler: custo fixo e DAS do MEI diluem quando o volume sobe; comissão e imposto percentual acompanham o ticket. Se a linha de baixo continuar vermelha mesmo com mais pedidos, o problema é preço/custo por pedido, não volume.</p>
+</section>
+
+<section id="cardapio">
+<h2>Simulador de cardápio e preço ideal</h2>
+<p class="lead">Compara cada item no balcão, iFood, 99Food e venda direta usando os planos, impostos, custos fixos, promoções e mensalidades escolhidos na calculadora. Os três preços principais seguem os exemplos reais citados; custos dos itens adicionais são <b>simulação editável</b>, não preço de uma loja específica.</p>
+<div class="cta nao-imprimir"><button class="btn teal" type="button" id="adicionarItem">+ Adicionar item</button><button class="btn cinza" type="button" id="restaurarCardapio">Restaurar exemplos</button></div>
+<div id="listaCardapio"></div>
+<div class="kpis" id="resumoCardapio"></div>
+<h3 style="font-size:24px;margin:26px 0 8px">Preço ideal por item</h3>
+<p class="lead">Preço de app necessário para atingir a margem e o lucro em reais desejados, já com produto, embalagem, plataforma, imposto, promoção, mensalidade e custo fixo rateado.</p>
+<div class="rolagem"><table id="tabelaPrecoIdeal"></table></div>
+</section>
+
+<section id="cenarios">
+<h2>Cenários salvos e relatório</h2>
+<p class="lead">Salva a simulação completa neste aparelho — calculadora, cardápio, abertura e venda direta. Nada é enviado para servidor. Compara cenários, carrega de volta, baixa planilha CSV ou imprime/salva em PDF.</p>
+<div class="card nao-imprimir"><h3>Salvar cenário atual</h3>
+<label>Nome do cenário<input id="nomeCenario" type="text" placeholder="Ex.: Xis no iFood Entrega, 600 pedidos"></label>
+<div class="acoes"><button class="btn teal" type="button" id="salvarCenario">Salvar neste aparelho</button>
+<button class="btn amarelo" type="button" id="baixarCsv">Baixar CSV / planilha</button>
+<button class="btn branco" type="button" id="imprimirRelatorio" style="border:1px solid var(--line)">Baixar PDF / imprimir</button></div>
+<p class="mini" id="avisoCenario"></p></div>
+<div class="grid" id="listaCenarios"></div>
+<h3 style="font-size:24px;margin:26px 0 8px">Comparar cenários</h3>
+<div class="rolagem"><table id="tabelaCenarios"></table></div>
+<div class="relatorio" id="relatorioAtual" style="margin-top:20px"></div>
+</section>
+
+<section id="abertura">
+<h2>Custos de abertura e payback</h2>
+<p class="lead">Valores iniciais são <b>simulação editável</b> para organizar a conta, não orçamento de fornecedor. Troca pelos valores reais da tua cidade, ponto e equipamentos.</p>
+<div class="card"><div class="tres">
+<label>CNPJ, alvará e licenças (R$)<input id="aberturaLegal" type="number" step="50" min="0" value="2500"></label>
+<label>Equipamentos (R$)<input id="aberturaEquipamentos" type="number" step="100" min="0" value="18000"></label>
+<label>Estoque inicial (R$)<input id="aberturaEstoque" type="number" step="100" min="0" value="4000"></label>
+<label>Fachada e identidade visual (R$)<input id="aberturaFachada" type="number" step="100" min="0" value="3500"></label>
+<label>Motoboy: mochila, baú e início (R$)<input id="aberturaMotoboy" type="number" step="50" min="0" value="1500"></label>
+<label>Capital de giro / reserva (R$)<input id="aberturaGiro" type="number" step="100" min="0" value="10000"></label>
+<label>Reforma e instalações (R$)<input id="aberturaReforma" type="number" step="100" min="0" value="8000"></label>
+<label>Treinamento e abertura (R$)<input id="aberturaTreinamento" type="number" step="50" min="0" value="1500"></label>
+<label>Outros custos iniciais (R$)<input id="aberturaOutros" type="number" step="50" min="0" value="2000"></label>
+</div>
+<label>Canal usado no payback<select id="canalPayback"><option value="melhor" selected>Melhor canal da simulação</option><option value="if">Plano iFood escolhido</option><option value="99">Plano 99Food escolhido</option><option value="direta">Venda direta</option></select></label>
+</div>
+<div class="kpis" id="resumoAbertura"></div>
+<div class="aviso" id="notaAbertura"></div>
+</section>
+
+<section id="direta">
+<h2>Venda direta: WhatsApp e Instagram</h2>
+<p class="lead">Sem comissão de marketplace, mas não é custo zero: entra pagamento, entrega própria, marketing, ferramenta de pedidos e o mesmo imposto/custo fixo. Serve para comparar canal, não para prometer que o cliente migra sozinho.</p>
+<div class="card"><div class="tres">
+<label>Pedidos diretos por mês<input id="diretaPedidos" type="number" step="1" min="1" value="300"></label>
+<label>Pagamento Pix/cartão (%)<input id="diretaPagamentoPct" type="number" step="0.1" min="0" value="1.5"></label>
+<label>Entrega própria por pedido (R$)<input id="diretaEntrega" type="number" step="0.01" min="0" value="8"></label>
+<label>Marketing mensal (R$)<input id="diretaMarketing" type="number" step="10" min="0" value="300"></label>
+<label>Ferramenta/catálogo mensal (R$)<input id="diretaFerramenta" type="number" step="5" min="0" value="49"></label>
+<label>Desconto médio da venda direta (%)<input id="diretaDescontoPct" type="number" step="0.5" min="0" max="90" value="0"></label>
+</div></div>
+<div class="grid" id="resultadoDireta"></div>
+<div id="alertasDireta" aria-live="polite"></div>
 </section>
 
 <section id="impostos">
@@ -244,6 +324,8 @@ function aplicarExemplo(nome){
  const ex=exemplos[nome]; if(!ex)return;
  Object.entries(ex).forEach(([k,v])=>{if(k!=='nota')$(k).value=v});
  $('usarManual').checked=false; $('notaExemplo').innerHTML=ex.nota;
+ const nomesExemplo={acai:'Açaí (ticket de referência)',cachorro:'Cachorro-quente prensado',xis:'Xis salada'};
+ if(typeof cardapio!=='undefined'&&cardapio.length)cardapio[0]={...cardapio[0],nome:nomesExemplo[nome]||cardapio[0].nome,balcao:ex.preco,app:ex.preco,custo:+(ex.preco*ex.custoProduto/100).toFixed(2),embalagem:ex.embalagem};
  document.querySelectorAll('[data-exemplo]').forEach(b=>b.classList.toggle('teal',b.dataset.exemplo===nome));
  calcular();
 }
@@ -386,10 +468,190 @@ function cartao(r){
  <div class="linha">Custo total por pedido<b>${fmt(r.custoPedido)}</b></div>
  </div>
  <p>Ponto de equilíbrio: <b>${r.equilibrio?r.equilibrio+' pedidos/mês':'não fecha nem com 20 mil pedidos nestas condições'}</b> (hoje ${r.pedidos}).</p>
- <p>Para lucrar <b>${num('lucroDesejado')}%</b> já com imposto e custo fixo, o preço do item precisaria ser cerca de <b>${r.precoNecessario?fmt(r.precoNecessario):'não fecha nestas condições'}</b> (hoje ${fmt(num('preco'))}), mantendo o resto igual.</p></article>`;
+ <p>Preço ideal para lucrar <b>${num('lucroDesejado')}% ou ${fmt(num('lucroDesejadoReais'))} por pedido</b> — o que exigir mais — já com imposto e custo fixo: <b>${r.precoNecessario?fmt(r.precoNecessario):'não fecha nestas condições'}</b> por item (hoje ${fmt(num('preco'))}), mantendo o resto igual.</p></article>`;
+}
+const escapar=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pctFmt=v=>(Number(v)||0).toFixed(1).replace('.',',')+'%';
+const menuPadrao=[
+ {nome:'Xis salada',balcao:28.90,app:28.90,custo:6.94,embalagem:2.60,qtd:220},
+ {nome:'Cachorro-quente prensado',balcao:28,app:28,custo:6.89,embalagem:1.80,qtd:160},
+ {nome:'Açaí (ticket de referência)',balcao:53,app:53,custo:14.84,embalagem:2.25,qtd:120},
+ {nome:'Xis bacon — simulação editável',balcao:34.90,app:36.90,custo:10.50,embalagem:2.60,qtd:100},
+ {nome:'Refrigerante lata — simulação editável',balcao:7,app:8,custo:3.20,embalagem:.30,qtd:180}
+];
+let cardapio=JSON.parse(JSON.stringify(menuPadrao)),editandoCardapio=false;
+function taxaImpostoAtual(){const receita=num('preco')*num('itens')*Math.max(1,num('pedidos'));return receita?impostoMes(receita).total/receita:0}
+function contaCanal(lado,preco,custoProduto,embalagem,pedidosForcados){
+ const pedidos=Math.max(1,pedidosForcados||(lado==='direta'?num('diretaPedidos'):num('pedidos')));
+ const receita=preco*pedidos, imp=impostoMes(receita), imposto=imp.total/pedidos;
+ let nome,comissao=0,pagamento=0,saque=0,entrega=0,mensalidade=0,marketing=0,desconto=0;
+ if(lado==='direta'||lado==='balcao'){
+  nome=lado==='direta'?'Venda direta':'Balcão'; pagamento=preco*num('diretaPagamentoPct')/100;
+  if(lado==='direta'){entrega=num('diretaEntrega');marketing=(num('diretaMarketing')+num('diretaFerramenta'))/pedidos;desconto=preco*num('diretaDescontoPct')/100}
+ }else{
+  const pl=plano(lado); nome=pl.nome; comissao=preco*pl.comissao; pagamento=preco*.032;
+  saque=lado==='99'?preco*num('saque99')/100:0; entrega=pl.entrega;
+  mensalidade=(lado==='if'&&receita<=1800)?0:pl.mensalidade;
+ }
+ const promo=(lado==='direta'||lado==='balcao')?0:num('promo')*num('promoPct')/100;
+ const outros=(lado==='direta'||lado==='balcao')?0:num('outrosPedido');
+ const fixoPedido=somaFixos()/pedidos, mensalidadePedido=mensalidade/pedidos;
+ const custoPedido=comissao+pagamento+saque+entrega+custoProduto+embalagem+imposto+promo+outros+fixoPedido+mensalidadePedido+marketing+desconto;
+ const lucro=preco-custoPedido;
+ return{lado,nome,preco,pedidos,receita,comissao,pagamento,saque,entrega,mensalidade,mensalidadePedido,marketing,desconto,produto:custoProduto,embalagem,imposto,impostoMes:imp.total,impostoInfo:imp,promo,outros,fixoPedido,custoPedido,lucro,lucroMes:lucro*pedidos,margem:preco?lucro/preco*100:0};
+}
+function contaDireta(pedidos){return contaCanal('direta',num('preco')*num('itens'),num('preco')*num('itens')*num('custoProduto')/100,num('embalagem'),pedidos)}
+function equilibrioDireta(){for(let p=1;p<=20000;p++){if(contaDireta(p).lucroMes>=0)return p}return 0}
+function precoIdealCanal(lado,item){
+ const pedidos=Math.max(1,lado==='direta'?num('diretaPedidos'):num('pedidos'));
+ const pl=lado==='direta'?null:plano(lado);
+ const percentual=(lado==='direta'?num('diretaPagamentoPct')/100+num('diretaDescontoPct')/100:pl.comissao+.032+(lado==='99'?num('saque99')/100:0))+taxaImpostoAtual();
+ const mensalidade=lado==='direta'?0:pl.mensalidade;
+ const fixo=item.custo+item.embalagem+(lado==='direta'?num('diretaEntrega')+(num('diretaMarketing')+num('diretaFerramenta'))/pedidos:pl.entrega+num('promo')*num('promoPct')/100+num('outrosPedido'))+somaFixos()/pedidos+mensalidade/pedidos;
+ const margem=num('lucroDesejado')/100, reais=num('lucroDesejadoReais');
+ const porMargem=(1-percentual-margem)>0?fixo/(1-percentual-margem):0;
+ const porReais=(1-percentual)>0?(fixo+reais)/(1-percentual):0;
+ return porMargem&&porReais?Math.max(porMargem,porReais):0;
+}
+function precoIdealPrincipal(lado){
+ const f=ticket=>{const r=conta(lado,ticket);return r.lucro-Math.max(num('lucroDesejado')/100*ticket,num('lucroDesejadoReais'))};
+ let lo=0,hi=Math.max(1,num('preco')*num('itens'));
+ if(f(hi)<0){let achou=false;for(let i=0;i<40;i++){lo=hi;hi*=2;if(f(hi)>=0){achou=true;break}}if(!achou)return 0}
+ for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)>=0)hi=mid;else lo=mid}
+ return num('itens')?hi/num('itens'):0;
+}
+function renderCardapio(){
+ if(!editandoCardapio)$('listaCardapio').innerHTML=cardapio.map((item,i)=>{
+  const balcao=contaCanal('balcao',item.balcao,item.custo,item.embalagem,num('pedidos'));
+  const ifood=contaCanal('if',item.app,item.custo,item.embalagem);
+  const food99=contaCanal('99',item.app,item.custo,item.embalagem);
+  const direta=contaCanal('direta',item.balcao,item.custo,item.embalagem);
+  const celula=r=>`<td class="${r.lucro>=0?'pos':'neg'}"><b>${fmt(r.lucro)}</b><br><small>${pctFmt(r.margem)} de margem</small></td>`;
+  return `<article class="menu-item"><div class="menu-top"><input data-menu="${i}" data-campo="nome" type="text" value="${escapar(item.nome)}" aria-label="Nome do item"><button class="btn cinza pequeno nao-imprimir" type="button" data-remover-item="${i}">Remover</button></div>
+  <div class="menu-grid">
+  <label>Preço balcão/direto (R$)<input data-menu="${i}" data-campo="balcao" type="number" step="0.01" min="0" value="${item.balcao}"></label>
+  <label>Preço no app (R$)<input data-menu="${i}" data-campo="app" type="number" step="0.01" min="0" value="${item.app}"></label>
+  <label>Custo do produto (R$)<input data-menu="${i}" data-campo="custo" type="number" step="0.01" min="0" value="${item.custo}"></label>
+  <label>Embalagem (R$)<input data-menu="${i}" data-campo="embalagem" type="number" step="0.01" min="0" value="${item.embalagem}"></label>
+  <label>Quantidade/mês<input data-menu="${i}" data-campo="qtd" type="number" step="1" min="0" value="${item.qtd}"></label>
+  <label>Diferença app x balcão<input type="text" value="${item.balcao?pctFmt((item.app/item.balcao-1)*100):'—'}" readonly></label>
+  </div><div class="rolagem"><table><tr><th>Lucro por unidade</th><th>Balcão*</th><th>${ifood.nome}</th><th>${food99.nome}</th><th>Venda direta</th><th>Contribuição mensal no melhor app</th></tr>
+  <tr><td><b>${escapar(item.nome)}</b></td>${celula(balcao)}${celula(ifood)}${celula(food99)}${celula(direta)}<td class="${Math.max(ifood.lucro,food99.lucro)>=0?'pos':'neg'}"><b>${fmt(Math.max(ifood.lucro,food99.lucro)*item.qtd)}</b><br><small>${item.qtd} un./mês</small></td></tr></table></div></article>`;
+ }).join('')+'<p class="mini">* Balcão usa pagamento e custo fixo rateado, sem entrega nem comissão. A quantidade mensal é simulação editável e não altera o rateio principal de fixos.</p>';
+ const totalQtd=cardapio.reduce((t,x)=>t+x.qtd,0);
+ const contrib=lado=>cardapio.reduce((t,x)=>t+contaCanal(lado,x.app,x.custo,x.embalagem).lucro*x.qtd,0);
+ $('resumoCardapio').innerHTML=`<div class="kpi"><span>Itens no cardápio</span><b>${cardapio.length}</b></div><div class="kpi"><span>Unidades simuladas/mês</span><b>${totalQtd}</b></div><div class="kpi"><span>Contribuição iFood</span><b class="${contrib('if')>=0?'pos':'neg'}">${fmt(contrib('if'))}</b></div><div class="kpi"><span>Contribuição 99Food</span><b class="${contrib('99')>=0?'pos':'neg'}">${fmt(contrib('99'))}</b></div>`;
+ $('tabelaPrecoIdeal').innerHTML='<tr><th>Item</th><th>Preço app atual</th><th>Ideal iFood</th><th>Ideal 99Food</th><th>Ideal venda direta</th><th>Leitura</th></tr>'+cardapio.map(item=>{
+  const pi=precoIdealCanal('if',item),p9=precoIdealCanal('99',item),pd=precoIdealCanal('direta',item);
+  const falta=Math.max(pi,p9)-item.app;
+  return `<tr><td><b>${escapar(item.nome)}</b></td><td>${fmt(item.app)}</td><td><b>${pi?fmt(pi):'não fecha'}</b></td><td><b>${p9?fmt(p9):'não fecha'}</b></td><td><b>${pd?fmt(pd):'não fecha'}</b></td><td>${falta>0?'Faltam '+fmt(falta)+' no app para a meta nos dois canais.':'Preço atual já atinge a meta nos dois apps.'}</td></tr>`;
+ }).join('');
+}
+function alertasConta(r){
+ const lista=[],promoTotal=r.promo+r.outros;
+ if(r.lucro<0)lista.push(['perigo',r.nome+' está no prejuízo','Faltam '+fmt(Math.abs(r.lucro))+' por pedido e '+fmt(Math.abs(r.lucroMes))+' no mês. Sobe preço, corta custo/promoção ou aumenta volume só se a contribuição por pedido ficar positiva.']);
+ else if(r.margem<5)lista.push(['atencao',r.nome+' com margem apertada','Sobram '+fmt(r.lucro)+' por pedido ('+pctFmt(r.margem)+'). Um cupom, cancelamento ou aumento de custo pode virar prejuízo.']);
+ if(promoTotal>0&&r.lucro+promoTotal>0&&promoTotal/(r.lucro+promoTotal)>=.5)lista.push(['perigo','Promoção comendo a margem no '+r.nome,'Promoção/outros somam '+fmt(promoTotal)+' por pedido, pelo menos metade do lucro que existiria sem esse desconto.']);
+ if(r.mensalidadePedido>r.ticket*.05)lista.push(['atencao','Mensalidade pesando no '+r.nome,'São '+fmt(r.mensalidadePedido)+' por pedido neste volume. Confirma se a mensalidade do contrato é essa e recalcula com pedidos reais.']);
+ if(r.equilibrio&&r.pedidos<r.equilibrio)lista.push(['atencao','Abaixo do ponto de equilíbrio no '+r.nome,'Precisa cerca de '+r.equilibrio+' pedidos/mês; a simulação usa '+r.pedidos+'.']);
+ return lista;
+}
+function renderAlertas(a,b,direta){
+ const lista=[...alertasConta(a),...alertasConta(b)];
+ if(direta.lucro>Math.max(a.lucro,b.lucro))lista.push(['ok','Venda direta deixa mais neste cenário','Diferença de '+fmt(direta.lucro-Math.max(a.lucro,b.lucro))+' por pedido contra o melhor app, já com pagamento, entrega, marketing e ferramenta. O desafio é trazer o cliente para o canal direto.']);
+ if(!lista.length)lista.push(['ok','Sem alerta grave nesta simulação','Margem, promoção, mensalidade e volume não acenderam os critérios de risco. Continua conferindo extrato e contrato.']);
+ $('alertas').innerHTML='<h3 style="font-size:24px">Alertas de prejuízo</h3>'+lista.map(x=>`<div class="alerta ${x[0]}"><b>${x[1]}</b>${x[2]}</div>`).join('');
+ const dl=alertasConta({...direta,equilibrio:equilibrioDireta()});
+ $('alertasDireta').innerHTML=dl.map(x=>`<div class="alerta ${x[0]}"><b>${x[1]}</b>${x[2]}</div>`).join('');
+}
+function renderDireta(a,b){
+ const d=contaDireta(); d.equilibrio=equilibrioDireta();
+ const melhorApp=a.lucro>=b.lucro?a:b;
+ $('resultadoDireta').innerHTML=`<article class="card"><div class="marca">WHATSAPP / INSTAGRAM</div><h3>Venda direta</h3>
+ <div class="lucro ${d.lucro>=0?'pos':'neg'}">${fmt(d.lucro)}<small style="font-size:16px;color:var(--mut)"> / pedido</small></div>
+ <p>Margem de <b>${pctFmt(d.margem)}</b>. No mês: <b>${fmt(d.lucroMes)}</b> em ${d.pedidos} pedidos diretos.</p>
+ <div class="resultado">
+ <div class="linha">Pagamento Pix/cartão<b>${fmt(d.pagamento)}</b></div>
+ <div class="linha">Entrega própria<b>${fmt(d.entrega)}</b></div>
+ <div class="linha">Marketing + ferramenta rateados<b>${fmt(d.marketing)}</b></div>
+ <div class="linha">Desconto médio<b>${fmt(d.desconto)}</b></div>
+ <div class="linha">Produto + embalagem<b>${fmt(d.produto+d.embalagem)}</b></div>
+ <div class="linha">Imposto — ${d.impostoInfo.rotulo}<b>${fmt(d.imposto)}</b></div>
+ <div class="linha">Custos fixos rateados<b>${fmt(d.fixoPedido)}</b></div>
+ <div class="linha">Custo total por pedido<b>${fmt(d.custoPedido)}</b></div></div>
+ <p>Ponto de equilíbrio direto: <b>${d.equilibrio?d.equilibrio+' pedidos/mês':'não fecha nestas condições'}</b>.</p></article>
+ <article class="card"><h3>Direta x melhor app</h3><div class="grande ${d.lucro>=melhorApp.lucro?'pos':'neg'}">${fmt(d.lucro-melhorApp.lucro)}<small> / pedido</small></div>
+ <p>Comparado com <b>${melhorApp.nome}</b> (${fmt(melhorApp.lucro)}/pedido). ${d.lucro>=melhorApp.lucro?'A direta vence na margem, mas precisa gerar demanda sem a vitrine do marketplace.':'O app vence aqui porque volume, entrega ou marketing direto ainda pesam mais que a comissão economizada.'}</p>
+ <p>Preço direto ideal para a meta: <b>${fmt(precoIdealCanal('direta',{custo:num('preco')*num('itens')*num('custoProduto')/100,embalagem:num('embalagem')}))}</b> por pedido.</p></article>`;
+ return d;
+}
+const ABERTURA=['aberturaLegal','aberturaEquipamentos','aberturaEstoque','aberturaFachada','aberturaMotoboy','aberturaGiro','aberturaReforma','aberturaTreinamento','aberturaOutros'];
+function renderAbertura(a,b,direta){
+ const total=ABERTURA.reduce((t,id)=>t+num(id),0), semGiro=total-num('aberturaGiro');
+ const canais={if:a,'99':b,direta}; const escolhido=$('canalPayback').value;
+ const canal=escolhido==='melhor'?[a,b,direta].sort((x,y)=>y.lucroMes-x.lucroMes)[0]:canais[escolhido];
+ const meses=canal.lucroMes>0?total/canal.lucroMes:0;
+ const pedidos12=canal.lucro>0?Math.ceil(total/(12*canal.lucro)):0;
+ $('resumoAbertura').innerHTML=`<div class="kpi"><span>Investimento total</span><b>${fmt(total)}</b></div><div class="kpi"><span>Sem capital de giro</span><b>${fmt(semGiro)}</b></div><div class="kpi"><span>Lucro mensal usado</span><b class="${canal.lucroMes>=0?'pos':'neg'}">${fmt(canal.lucroMes)}</b></div><div class="kpi"><span>Payback estimado</span><b>${meses?meses.toFixed(1).replace('.',',')+' meses':'não fecha'}</b></div><div class="kpi"><span>Pedidos/mês p/ recuperar em 12 meses</span><b>${pedidos12||'não fecha'}</b></div>`;
+ $('notaAbertura').innerHTML=canal.lucroMes>0?`Payback calculado com <b>${canal.nome}</b> e o lucro mensal da simulação atual. Não inclui juros de empréstimo, retirada do dono, sazonalidade nem crescimento de vendas.`:`<b>Sem payback nestas condições:</b> ${canal.nome} não gera lucro mensal positivo. Ajusta preço, custo, volume ou investimento antes de abrir.`;
+ return{total,semGiro,canal,meses,pedidos12};
+}
+function estadoAtual(){
+ const campos={};
+ document.querySelectorAll('input[id],select[id]').forEach(el=>{if(!['nomeCenario','busca'].includes(el.id))campos[el.id]=el.type==='checkbox'?el.checked:el.value});
+ return{campos,cardapio:JSON.parse(JSON.stringify(cardapio))};
+}
+function resumoAtual(a,b,direta,abertura){
+ const melhor=[a,b,direta].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+ return{ticket:a.ticket,pedidos:a.pedidos,lucroIf:a.lucroMes,lucro99:b.lucroMes,lucroDireta:direta.lucroMes,melhor:melhor.nome,impostoMes:a.impostoMes,regime:a.impostoInfo.rotulo,investimento:abertura.total,payback:abertura.meses};
+}
+let ultimoResumo=null;
+function lerCenarios(){try{return JSON.parse(localStorage.getItem('custosDeliveryCenarios')||'[]')}catch(e){return[]}}
+function gravarCenarios(lista){try{localStorage.setItem('custosDeliveryCenarios',JSON.stringify(lista));return true}catch(e){return false}}
+function renderCenarios(){
+ const lista=lerCenarios();
+ $('listaCenarios').innerHTML=lista.length?lista.map((c,i)=>`<article class="cenario"><span class="tag">${escapar(c.data)}</span><h3>${escapar(c.nome)}</h3>
+ <p>Ticket ${fmt(c.resumo.ticket)} · ${c.resumo.pedidos} pedidos/mês<br>Melhor canal: <b>${escapar(c.resumo.melhor)}</b></p>
+ <div class="resultado"><div class="linha">iFood/mês<b>${fmt(c.resumo.lucroIf)}</b></div><div class="linha">99Food/mês<b>${fmt(c.resumo.lucro99)}</b></div><div class="linha">Direta/mês<b>${fmt(c.resumo.lucroDireta)}</b></div></div>
+ <div class="acoes"><button class="btn teal pequeno" type="button" data-carregar-cenario="${i}">Carregar</button><button class="btn cinza pequeno" type="button" data-duplicar-cenario="${i}">Duplicar</button><button class="btn vermelho pequeno" type="button" data-excluir-cenario="${i}">Excluir</button></div></article>`).join('')
+ :'<div class="aviso">Nenhum cenário salvo ainda. Ajusta a calculadora e salva o primeiro neste aparelho.</div>';
+ $('tabelaCenarios').innerHTML='<tr><th>Cenário</th><th>Ticket</th><th>Pedidos</th><th>iFood/mês</th><th>99Food/mês</th><th>Direta/mês</th><th>Melhor canal</th><th>Imposto/mês</th><th>Payback</th></tr>'+
+ (lista.length?lista.map(c=>`<tr><td><b>${escapar(c.nome)}</b></td><td>${fmt(c.resumo.ticket)}</td><td>${c.resumo.pedidos}</td><td class="${c.resumo.lucroIf>=0?'pos':'neg'}">${fmt(c.resumo.lucroIf)}</td><td class="${c.resumo.lucro99>=0?'pos':'neg'}">${fmt(c.resumo.lucro99)}</td><td class="${c.resumo.lucroDireta>=0?'pos':'neg'}">${fmt(c.resumo.lucroDireta)}</td><td>${escapar(c.resumo.melhor)}</td><td>${fmt(c.resumo.impostoMes)}</td><td>${c.resumo.payback?c.resumo.payback.toFixed(1).replace('.',',')+' meses':'não fecha'}</td></tr>`).join(''):'<tr><td colspan="9">Salva um cenário para comparar aqui.</td></tr>');
+}
+function renderRelatorio(a,b,direta,abertura){
+ const melhor=[a,b,direta].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
+ $('relatorioAtual').innerHTML=`<h3>Relatório da simulação atual</h3><p class="mini">Gerado em ${new Date().toLocaleString('pt-BR')} · estimativa editável, confirmar taxas no contrato/app e imposto com contador.</p>
+ <div class="resultado">
+ <div class="linha">Ticket e volume<b>${fmt(a.ticket)} · ${a.pedidos} pedidos/mês</b></div>
+ <div class="linha">${a.nome}<b>${fmt(a.lucro)}/pedido · ${fmt(a.lucroMes)}/mês</b></div>
+ <div class="linha">${b.nome}<b>${fmt(b.lucro)}/pedido · ${fmt(b.lucroMes)}/mês</b></div>
+ <div class="linha">Venda direta<b>${fmt(direta.lucro)}/pedido · ${fmt(direta.lucroMes)}/mês</b></div>
+ <div class="linha">Melhor canal<b>${melhor.nome}</b></div>
+ <div class="linha">Imposto — ${a.impostoInfo.rotulo}<b>${fmt(a.impostoMes)}/mês</b></div>
+ <div class="linha">Custos fixos<b>${fmt(somaFixos())}/mês</b></div>
+ <div class="linha">Investimento de abertura<b>${fmt(abertura.total)}</b></div>
+ <div class="linha">Payback estimado<b>${abertura.meses?abertura.meses.toFixed(1).replace('.',',')+' meses':'não fecha'}</b></div></div>
+ <h4>Cardápio</h4><div class="resultado">${cardapio.map(item=>{const x=contaCanal('if',item.app,item.custo,item.embalagem),y=contaCanal('99',item.app,item.custo,item.embalagem);return `<div class="linha">${escapar(item.nome)} — app ${fmt(item.app)}<b>iFood ${fmt(x.lucro)} · 99 ${fmt(y.lucro)}</b></div>`}).join('')}</div>`;
+}
+function baixarCsv(){
+ const linhas=[['secao','nome','ticket','pedidos_mes','lucro_pedido','lucro_mes','observacao']];
+ if(ultimoResumo){const r=ultimoResumo;linhas.push(['atual','iFood',r.ticket,r.pedidos,'',r.lucroIf,r.melhor],['atual','99Food',r.ticket,r.pedidos,'',r.lucro99,''],['atual','Venda direta',r.ticket,'','',r.lucroDireta,''])}
+ cardapio.forEach(item=>{const x=contaCanal('if',item.app,item.custo,item.embalagem),y=contaCanal('99',item.app,item.custo,item.embalagem);linhas.push(['cardapio_ifood',item.nome,item.app,item.qtd,x.lucro,x.lucro*item.qtd,'preco_ideal='+precoIdealCanal('if',item).toFixed(2)],['cardapio_99food',item.nome,item.app,item.qtd,y.lucro,y.lucro*item.qtd,'preco_ideal='+precoIdealCanal('99',item).toFixed(2)])});
+ lerCenarios().forEach(c=>linhas.push(['cenario',c.nome,c.resumo.ticket,c.resumo.pedidos,'',Math.max(c.resumo.lucroIf,c.resumo.lucro99,c.resumo.lucroDireta),'melhor='+c.resumo.melhor]));
+ const csv='\ufeff'+linhas.map(l=>l.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='custos-ifood-99food.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function renderExtras(a,b){
+ renderCardapio();
+ const direta=renderDireta(a,b);
+ const abertura=renderAbertura(a,b,direta);
+ ultimoResumo=resumoAtual(a,b,direta,abertura);
+ renderAlertas(a,b,direta);
+ renderRelatorio(a,b,direta,abertura);
+ renderCenarios();
 }
 function calcular(){
- const a=conta('if'),b=conta('99'); a.precoNecessario=precoNecessario('if'); b.precoNecessario=precoNecessario('99'); a.equilibrio=equilibrio('if'); b.equilibrio=equilibrio('99');
+ const a=conta('if'),b=conta('99'); a.precoNecessario=precoIdealPrincipal('if'); b.precoNecessario=precoIdealPrincipal('99'); a.equilibrio=equilibrio('if'); b.equilibrio=equilibrio('99');
  const imp=a.impostoInfo;
  $('resumoImposto').innerHTML=`<b>${imp.rotulo}:</b> ${fmt(imp.total/a.pedidos)} por pedido · ${fmt(imp.total)} no mês · alíquota efetiva de <b>${imp.efetiva.toFixed(2).replace('.',',')}%</b> sobre receita de ${fmt(a.receita)}. `+Object.entries(imp.detalhe).map(([k,v])=>k+': '+fmt(v)).join(' · ')+(imp.aviso?' <b>'+imp.aviso+'</b>':'');
  $('comparativoRegimes').innerHTML=Object.keys(NOMES_REGIME).map(reg=>{const x=impostoMes(a.receita,reg);const ativo=$('regime').value===reg&&!$('usarManual').checked;return `<button class="regime ${ativo?'ativo':''}" type="button" data-regime="${reg}"><b>${NOMES_REGIME[reg]}</b><span class="valor">${fmt(x.total/a.pedidos)}<small> / pedido</small></span><span>${fmt(x.total)} no mês · ${x.efetiva.toFixed(2).replace('.',',')}% da receita</span><span>${ativo?'✓ Em uso na calculadora':'Tocar para usar este regime'}</span>${x.aviso?'<span><b>'+x.aviso+'</b></span>':''}</button>`}).join('');
@@ -397,6 +659,7 @@ function calcular(){
  $('resumoFixos').innerHTML=`<b>Total fixo: ${fmt(somaFixos())}/mês</b> · ${fmt(somaFixos()/a.pedidos)} por pedido em ${a.pedidos} pedidos. Mensalidade da plataforma e imposto entram separados, nas contas abaixo.`;
  $('resultados').innerHTML=cartao(a)+cartao(b);
  renderDecisao(a);
+ renderExtras(a,b);
  const max=Math.max(a.plataforma,b.plataforma,a.lucro,b.lucro,1);
  const barra=(rotulo,v,cor)=>`<div><b>${rotulo}: ${fmt(v)}</b></div><div class="barra"><i style="width:${Math.max(2,Math.abs(v)/max*100)}%;background:${cor}"></i></div>`;
  $('grafico').innerHTML=barra('Custo de plataforma por pedido — '+a.nome,a.plataforma,'#e4002b')+barra('Custo de plataforma por pedido — '+b.nome,b.plataforma,'#f5b301')+barra('Lucro por pedido — '+a.nome,a.lucro,'#12805c')+barra('Lucro por pedido — '+b.nome,b.lucro,'#0f766e');
@@ -440,6 +703,38 @@ function renderDecisao(base){
   fatoresP.map(fp=>{const ped=Math.max(1,Math.round(base.pedidos*fp));return '<tr><td><b>'+ped+'</b>'+(fp===1?' (atual)':'')+'</td>'+fatoresT.map(ft=>{const r=conta(melhor.lado,{plano:melhor.chavePlano,pedidos:ped,ticket:base.ticket*ft});const atualCel=fp===1&&ft===1;return `<td class="${r.lucroMes>=0?'pos':'neg'}"${atualCel?' style="outline:3px solid rgba(15,118,110,.45);font-weight:900"':''}>${fmt(r.lucroMes)}</td>`}).join('')+'</tr>'}).join('');
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calcular));
+$('listaCardapio').addEventListener('input',e=>{
+ const i=+e.target.dataset.menu,campo=e.target.dataset.campo;
+ if(!cardapio[i]||!campo)return;
+ cardapio[i][campo]=campo==='nome'?e.target.value:(parseFloat(e.target.value)||0);
+ editandoCardapio=true; calcular(); editandoCardapio=false;
+});
+$('listaCardapio').addEventListener('change',()=>calcular());
+$('listaCardapio').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-remover-item]'); if(!btn)return;
+ cardapio.splice(+btn.dataset.removerItem,1); calcular();
+});
+$('adicionarItem').onclick=()=>{cardapio.push({nome:'Novo item — simulação editável',balcao:25,app:27.90,custo:8,embalagem:1.80,qtd:100});calcular();ir('cardapio')};
+$('restaurarCardapio').onclick=()=>{cardapio=JSON.parse(JSON.stringify(menuPadrao));calcular();ir('cardapio')};
+$('salvarCenario').onclick=()=>{
+ if(!ultimoResumo)calcular();
+ const lista=lerCenarios(),nome=$('nomeCenario').value.trim()||('Cenário '+(lista.length+1)+' — '+ultimoResumo.melhor);
+ lista.unshift({nome,data:new Date().toLocaleString('pt-BR'),estado:estadoAtual(),resumo:ultimoResumo});
+ $('avisoCenario').textContent=gravarCenarios(lista)?'Cenário salvo neste aparelho: '+nome:'O navegador bloqueou o armazenamento local. Baixa o CSV para guardar a simulação.';
+ $('nomeCenario').value=''; renderCenarios();
+};
+$('listaCenarios').addEventListener('click',e=>{
+ const lista=lerCenarios();
+ const carregar=e.target.closest('[data-carregar-cenario]'),duplicar=e.target.closest('[data-duplicar-cenario]'),excluir=e.target.closest('[data-excluir-cenario]');
+ if(carregar){const c=lista[+carregar.dataset.carregarCenario];if(!c)return;
+  Object.entries(c.estado.campos).forEach(([id,v])=>{const el=$(id);if(el)el.type==='checkbox'?el.checked=!!v:el.value=v});
+  cardapio=JSON.parse(JSON.stringify(c.estado.cardapio||menuPadrao));calcular();ir('calculadora');
+  $('avisoCenario').textContent='Cenário carregado: '+c.nome;return;}
+ if(duplicar){const c=lista[+duplicar.dataset.duplicarCenario];if(!c)return;lista.unshift({...JSON.parse(JSON.stringify(c)),nome:c.nome+' (cópia)',data:new Date().toLocaleString('pt-BR')});gravarCenarios(lista);renderCenarios();return;}
+ if(excluir){lista.splice(+excluir.dataset.excluirCenario,1);gravarCenarios(lista);renderCenarios();}
+});
+$('baixarCsv').onclick=baixarCsv;
+$('imprimirRelatorio').onclick=()=>{calcular();window.print()};
 
 const custos=[
 ['Comissão','Percentual sobre o pedido. iFood 12% loja entrega, 23% plataforma entrega. 99Food 10,9% loja entrega, 8,9% plataforma entrega.','oficial/referência'],
@@ -465,5 +760,5 @@ function mostrarCustos(q=''){
 }
 $('busca').addEventListener('input',e=>mostrarCustos(e.target.value));
 mostrarCustos();aplicarExemplo('xis');
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,alertasConta,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
 </script></body></html>
