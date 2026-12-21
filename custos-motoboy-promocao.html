@@ -1,0 +1,69 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motoboy e promoções — Custos iFood x 99Food</title>
+<meta name="description" content="Custos de ter loja no iFood e na 99Food no Brasil: comissão, pagamento online, mensalidade, entrega, promoções, impostos e calculadora de margem.">
+<link rel="stylesheet" href="custos-ifood-99food.css?v=20261220paginas1"></head><body>
+<header><div class="wrap">
+<div class="top"><div class="logo"><i>🛵</i> Custos do Delivery</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="custos-ifood-99food.html?v=20261220paginas1">← Resumo</a><a class="pill" href="meus-sites.html">Meus sites</a>
+<button class="pill" id="tema" type="button">🌙 Tema escuro</button></div></div>
+<p class="kicker">IFOOD x 99FOOD · BRASIL · DEZEMBRO DE 2026</p>
+<h1>Motoboy e promoções</h1>
+<p class="sub">Comissão, pagamento online, mensalidade, entrega, promoção, custo escondido e <b>imposto da tua empresa</b> — lado a lado, com calculadora de margem por pedido. Sem inventar taxa: o que a plataforma não publica aparece como “confirmar no contrato/app” e fica editável.</p>
+<div class="seloss"><span>✓ Fontes oficiais citadas</span><span>✓ Exemplos com dados reais e fonte</span><span>✓ Números salvos neste aparelho</span><span>✓ Nada é cadastro nem promessa de lucro</span></div>
+</div></header>
+<main class="wrap">
+<nav class="pagenav" aria-label="Páginas do site"><a href="custos-ifood-99food.html?v=20261220paginas1" class="">🏠 Resumo</a><a href="custos-calculadora.html?v=20261220paginas1" class="">🧮 Calculadora</a><a href="custos-cardapio.html?v=20261220paginas1" class="">🍔 Cardápio</a><a href="custos-impostos.html?v=20261220paginas1" class="">🧾 Impostos</a><a href="custos-motoboy-promocao.html?v=20261220paginas1" class="ativo">🛵 Motoboy e promoção</a><a href="custos-comecar-zero.html?v=20261220paginas1" class="">🌱 Começar do zero</a><a href="custos-decisao.html?v=20261220paginas1" class="">✅ Decisão e relatório</a><a href="custos-fontes.html?v=20261220paginas1" class="">🔎 Custos escondidos e fontes</a></nav>
+<section id="motoboy">
+<h2>Motoboy: entrega própria x plataforma</h2>
+<p class="lead">Conta o custo real de entregar com motoboy próprio por distância, chuva e horário de pico, já descontando a taxa de entrega cobrada do cliente. Compara com o custo incremental da entrega da plataforma: no iFood, a diferença de comissão do Entrega para o Básico; na 99Food, o custo logístico informado na calculadora.</p>
+<div class="cta nao-imprimir">
+<button class="btn cinza" type="button" data-distancia="2">Perto · 2 km</button>
+<button class="btn cinza" type="button" data-distancia="5">Médio · 5 km</button>
+<button class="btn cinza" type="button" data-distancia="8">Longe · 8 km</button>
+</div>
+<div class="card"><div class="tres">
+<label>Distância só de ida (km)<input id="motoDistancia" type="number" step="0.5" min="0" value="4"></label>
+<label>Velocidade média na rua (km/h)<input id="motoVelocidade" type="number" step="1" min="1" value="24"></label>
+<label>Espera/preparo por entrega (min)<input id="motoEspera" type="number" step="1" min="0" value="6"></label>
+<label>Motoboy por hora (R$) — simulação editável<input id="motoHora" type="number" step="1" min="0" value="22"></label>
+<label>Combustível (R$/litro)<input id="motoCombustivel" type="number" step="0.10" min="0" value="6.20"></label>
+<label>Consumo da moto (km/litro)<input id="motoConsumo" type="number" step="1" min="1" value="35"></label>
+<label>Manutenção/pneu/óleo (R$/km)<input id="motoManutencaoKm" type="number" step="0.05" min="0" value="0.25"></label>
+<label>Celular, seguro e mochila (R$/mês)<input id="motoFixoMes" type="number" step="10" min="0" value="180"></label>
+<label>Pedidos por saída do motoboy<input id="motoPedidosSaida" type="number" step="0.1" min="0.5" value="1.5"></label>
+<label>Entregas próprias no mês<input id="motoEntregasMes" type="number" step="10" min="1" value="600"></label>
+<label>Taxa de entrega cobrada do cliente (R$)<input id="motoTaxaCliente" type="number" step="0.50" min="0" value="6"></label>
+<label>Chuva: tempo a mais (%)<input id="motoChuvaTempo" type="number" step="5" min="0" value="35"></label>
+<label>Chuva: adicional do motoboy (%)<input id="motoChuvaAdicional" type="number" step="5" min="0" value="20"></label>
+<label>Pico: tempo a mais (%)<input id="motoPicoTempo" type="number" step="5" min="0" value="25"></label>
+<label>Pico: adicional do motoboy (%)<input id="motoPicoAdicional" type="number" step="5" min="0" value="15"></label>
+</div>
+<p class="mini">Modelo transparente: ida e volta divididos pelos pedidos da mesma saída, tempo de rua + espera, hora do motoboy, combustível, manutenção por km e custo mensal rateado. Saída com 1 pedido só custa bem mais que rota agrupada. Se teu motoboy é por entrega fixa, coloca esse valor como taxa comparada e ajusta a hora para refletir teu contrato — o importante é não comparar comissão com “entrega grátis” imaginária.</p></div>
+<div class="kpis" id="resumoMotoboy"></div>
+<div class="rolagem"><table id="tabelaMotoboy"></table></div>
+<div class="aviso" id="vereditoMotoboy"></div>
+</section><section id="promocoes">
+<h2>Teste de promoção: quantos pedidos a mais precisa?</h2>
+<p class="lead">Cupom, entrega grátis e desconto só valem se trouxerem pedido suficiente para pagar o desconto de todos os pedidos promocionais. A conta usa a contribuição antes dos custos fixos do pedido principal, porque aluguel e equipe não sobem só porque entrou cupom.</p>
+<div class="cta nao-imprimir">
+<button class="btn cinza" type="button" data-promo-tipo="cupom5">Cupom R$ 5</button>
+<button class="btn cinza" type="button" data-promo-tipo="cupom10">Cupom R$ 10</button>
+<button class="btn cinza" type="button" data-promo-tipo="entrega">Entrega grátis</button>
+<button class="btn cinza" type="button" data-promo-tipo="desconto">Desconto %</button>
+</div>
+<div class="card"><div class="tres">
+<label>Tipo de promoção<select id="promoTipo"><option value="cupom5">Cupom de R$ 5</option><option value="cupom10">Cupom de R$ 10</option><option value="entrega">Entrega grátis</option><option value="desconto">Desconto percentual</option></select></label>
+<label>Valor do cupom/desconto (R$ ou %)<input id="promoValor" type="number" step="0.5" min="0" value="5"></label>
+<label>Parte paga pela loja (%)<input id="promoParteLoja" type="number" step="5" min="0" max="100" value="100"></label>
+<label>Pedidos base no mês sem promoção<input id="promoPedidosBase" type="number" step="10" min="1" value="600"></label>
+<label>Pedidos com promoção (%)<input id="promoCobertura" type="number" step="5" min="0" max="100" value="100"></label>
+<label>Aumento esperado de pedidos (%)<input id="promoAumento" type="number" step="5" min="0" value="20"></label>
+<label>Taxa de entrega que a loja assumiria (R$)<input id="promoEntregaValor" type="number" step="0.50" min="0" value="8"></label>
+</div>
+<p class="mini">Se a plataforma paga metade do cupom, coloca 50% em “parte paga pela loja”. Entrega grátis usa o valor informado; desconto percentual usa o ticket atual da calculadora.</p></div>
+<div class="grid" id="resultadoPromocao"></div>
+<div class="aviso" id="vereditoPromocao"></div>
+</section>
+</main>
+
+<script src="custos-ifood-99food.js?v=20261220paginas1"></script></body></html>
