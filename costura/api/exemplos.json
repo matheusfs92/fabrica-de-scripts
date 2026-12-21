@@ -9,23 +9,23 @@
       "preco": 89.9,
       "pecas_mes": 120,
       "lucro_peca": {
-        "mercado_livre": 7.91,
-        "shopee": 0.07,
-        "venda_direta": 11.2
+        "mercado_livre": 7.56,
+        "shopee": -0.28,
+        "venda_direta": 10.86
       },
       "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026.",
       "juridico_peca_brl": 1.01,
-      "ocultos_peca_brl": 5.4,
+      "ocultos_peca_brl": 5.75,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 98.95,
-        "shopee": 118.38,
-        "venda_direta": 92.96
+        "mercado_livre": 99.52,
+        "shopee": 119.02,
+        "venda_direta": 93.43
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": 949.2,
-        "shopee": 8.28,
-        "venda_direta": 1344.49
+        "mercado_livre": 907.54,
+        "shopee": -33.38,
+        "venda_direta": 1302.83
       }
     },
     {
@@ -34,23 +34,23 @@
       "preco": 119.9,
       "pecas_mes": 80,
       "lucro_peca": {
-        "mercado_livre": 6.53,
-        "shopee": -5.43,
-        "venda_direta": 13.7
+        "mercado_livre": 6.01,
+        "shopee": -5.96,
+        "venda_direta": 13.18
       },
       "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas.",
       "juridico_peca_brl": 1.52,
-      "ocultos_peca_brl": 8.12,
+      "ocultos_peca_brl": 8.64,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 138.51,
-        "shopee": 157.93,
-        "venda_direta": 125.66
+        "mercado_livre": 139.35,
+        "shopee": 158.68,
+        "venda_direta": 126.42
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": 522.11,
-        "shopee": -434.77,
-        "venda_direta": 1095.71
+        "mercado_livre": 480.44,
+        "shopee": -476.44,
+        "venda_direta": 1054.05
       }
     },
     {
@@ -59,23 +59,23 @@
       "preco": 69.9,
       "pecas_mes": 150,
       "lucro_peca": {
-        "mercado_livre": 2.29,
-        "shopee": 1.97,
-        "venda_direta": 3
+        "mercado_livre": 2.01,
+        "shopee": 1.69,
+        "venda_direta": 2.72
       },
       "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável.",
       "juridico_peca_brl": 0.81,
-      "ocultos_peca_brl": 4.32,
+      "ocultos_peca_brl": 4.6,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 83.21,
-        "shopee": 95.95,
-        "venda_direta": 79.95
+        "mercado_livre": 83.66,
+        "shopee": 96.4,
+        "venda_direta": 80.4
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": 342.95,
-        "shopee": 295.57,
-        "venda_direta": 449.46
+        "mercado_livre": 301.28,
+        "shopee": 253.91,
+        "venda_direta": 407.79
       }
     }
   ],
@@ -112,29 +112,29 @@
         "preco_usd": 29,
         "pecas_mes": 40,
         "juridico_peca_brl": 3.03,
-        "lucro_peca_brl": 36.24,
-        "ocultos_peca_brl": 15.75
+        "lucro_peca_brl": 35.2,
+        "ocultos_peca_brl": 16.79
       },
       {
         "nome": "Maiô",
         "preco_usd": 39,
         "pecas_mes": 30,
         "juridico_peca_brl": 4.04,
-        "lucro_peca_brl": 52.45,
-        "ocultos_peca_brl": 20.9
+        "lucro_peca_brl": 51.06,
+        "ocultos_peca_brl": 22.29
       },
       {
         "nome": "Short de academia",
         "preco_usd": 24,
         "pecas_mes": 50,
         "juridico_peca_brl": 2.43,
-        "lucro_peca_brl": 26.88,
-        "ocultos_peca_brl": 12.6
+        "lucro_peca_brl": 26.05,
+        "ocultos_peca_brl": 13.43
       }
     ],
-    "custos_escondidos_mes_brl": 600,
+    "custos_escondidos_mes_brl": 641.67,
     "perdas_pct_producao": 2,
-    "regra_ocultos": "R$ 600/mês de dono/equipamento/alvará/uniforme diluídos nas peças + 2% de perdas/defeito da produção; se vende no Brasil e lá fora, dividir entre os dois",
+    "regra_ocultos": "R$ 641,67/mês de dono + provisão 13º dele/equipamento/alvará/uniforme diluídos nas peças + 2% de perdas/defeito da produção; se vende no Brasil e lá fora, dividir entre os dois",
     "provisao_13_ferias_mes_brl": 0,
     "regra_folha": "padrão 0 funcionário = R$ 0/mês; campos editáveis na página internacional; se vende no Brasil e lá fora, dividir a provisão entre os dois"
   },
@@ -156,9 +156,11 @@
     "uniforme_exame_treinamento_pessoa_ano_brl": 480,
     "pessoas": 0,
     "uniforme_mes_brl": 0,
-    "mensal_fixo_mes_brl": 600,
+    "mensal_fixo_mes_brl": 641.67,
     "regra": "tempo de costura, perda/corte e depreciação da máquina principal já estavam na conta; aqui entram gestão do dono, defeito/estoque além do corte e outros equipamentos, uma vez só",
-    "aviso": "Padrões editáveis de simulação. Pessoas=0 porque cenário padrão é sem funcionário."
+    "aviso": "Padrões editáveis de simulação. Pessoas=0 porque cenário padrão é sem funcionário.",
+    "decimo_dono_meses_ano": 1,
+    "decimo_dono_mes_brl": 41.67
   },
   "provisao_13_ferias_padrao": {
     "funcionarios": 0,
