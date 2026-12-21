@@ -1,0 +1,104 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de margem — Custos iFood x 99Food</title>
+<meta name="description" content="Custos de ter loja no iFood e na 99Food no Brasil: comissão, pagamento online, mensalidade, entrega, promoções, impostos e calculadora de margem.">
+<link rel="stylesheet" href="custos-ifood-99food.css?v=20261220paginas1"></head><body>
+<header><div class="wrap">
+<div class="top"><div class="logo"><i>🛵</i> Custos do Delivery</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="custos-ifood-99food.html?v=20261220paginas1">← Resumo</a><a class="pill" href="meus-sites.html">Meus sites</a>
+<button class="pill" id="tema" type="button">🌙 Tema escuro</button></div></div>
+<p class="kicker">IFOOD x 99FOOD · BRASIL · DEZEMBRO DE 2026</p>
+<h1>Calculadora de margem</h1>
+<p class="sub">Comissão, pagamento online, mensalidade, entrega, promoção, custo escondido e <b>imposto da tua empresa</b> — lado a lado, com calculadora de margem por pedido. Sem inventar taxa: o que a plataforma não publica aparece como “confirmar no contrato/app” e fica editável.</p>
+<div class="seloss"><span>✓ Fontes oficiais citadas</span><span>✓ Exemplos com dados reais e fonte</span><span>✓ Números salvos neste aparelho</span><span>✓ Nada é cadastro nem promessa de lucro</span></div>
+</div></header>
+<main class="wrap">
+<nav class="pagenav" aria-label="Páginas do site"><a href="custos-ifood-99food.html?v=20261220paginas1" class="">🏠 Resumo</a><a href="custos-calculadora.html?v=20261220paginas1" class="ativo">🧮 Calculadora</a><a href="custos-cardapio.html?v=20261220paginas1" class="">🍔 Cardápio</a><a href="custos-impostos.html?v=20261220paginas1" class="">🧾 Impostos</a><a href="custos-motoboy-promocao.html?v=20261220paginas1" class="">🛵 Motoboy e promoção</a><a href="custos-comecar-zero.html?v=20261220paginas1" class="">🌱 Começar do zero</a><a href="custos-decisao.html?v=20261220paginas1" class="">✅ Decisão e relatório</a><a href="custos-fontes.html?v=20261220paginas1" class="">🔎 Custos escondidos e fontes</a></nav>
+<section id="calculadora">
+<h2>Calculadora: quanto sobra por pedido?</h2>
+<p class="lead">Exemplos montados com <b>preço/ticket e faixas de custo públicos</b>, com fonte e limite embaixo dos botões. O que não tem fonte pública — pedidos no mês, custo logístico da 99 e parte dos custos fixos — fica marcado como <b>simulação editável</b>. Troca tudo pelos teus números.</p>
+<div class="cta" style="margin-top:10px">
+<button class="btn cinza" type="button" data-exemplo="acai">Exemplo real: açaí</button>
+<button class="btn cinza" type="button" data-exemplo="cachorro">Exemplo real: cachorro-quente</button>
+<button class="btn cinza" type="button" data-exemplo="xis">Exemplo real: xis gaúcho (São Leopoldo)</button>
+</div>
+<div class="aviso" id="notaExemplo" style="margin-top:4px"></div>
+<div class="grid">
+<div class="card"><h3>Teu pedido</h3>
+<label>Preço do item (R$)<input id="preco" type="number" step="0.01" min="0" value="28.90"></label>
+<label>Itens por pedido<input id="itens" type="number" step="0.1" min="0" value="1"></label>
+<label>Pedidos por mês — simulação editável<input id="pedidos" type="number" step="1" min="1" value="600"></label>
+<label>Custo do produto (% do preço)<input id="custoProduto" type="number" step="0.1" min="0" value="24"></label>
+<label>Embalagem por pedido (R$)<input id="embalagem" type="number" step="0.01" min="0" value="2.60"></label>
+<label>Lucro desejado (% do preço)<input id="lucroDesejado" type="number" step="0.5" min="0" value="15"></label>
+<label>Lucro desejado por pedido (R$)<input id="lucroDesejadoReais" type="number" step="0.50" min="0" value="4"></label>
+<p>O preço ideal usa a maior exigência entre a margem percentual e o lucro em reais.</p>
+</div>
+<div class="card"><h3>Entrega e promoção</h3>
+<label>Tua entrega própria por pedido (R$) — motoboy, combustível, ociosidade<input id="entregaPropria" type="number" step="0.01" min="0" value="8"></label>
+<label>Custo logístico 99Food por pedido (R$) — simulação, confirmar no contrato/app<input id="logistico99" type="number" step="0.01" min="0" value="6"></label>
+<label>Promoção/cupom pago pela loja por pedido (R$)<input id="promo" type="number" step="0.01" min="0" value="0"></label>
+<label>Pedidos com promoção da loja (%)<input id="promoPct" type="number" step="1" min="0" max="100" value="0"></label>
+<label>Entrega grátis cliente novo / outros descontos por pedido (R$)<input id="outrosPedido" type="number" step="0.01" min="0" value="0"></label>
+<p>Promoção paga pela plataforma não entra como custo teu. Promoção paga pela loja, sim. Se o subsídio for dividido, coloca só a tua parte.</p>
+</div>
+<div class="card"><h3>Plano de cada lado</h3>
+<label>iFood<select id="planoIf"><option value="basico">Básico — loja entrega (12%)</option><option value="entrega" selected>Entrega — iFood entrega (23%)</option><option value="flex">Flex — misto</option></select></label>
+<label>99Food<select id="plano99"><option value="entrega" selected>Entrega — 99 entrega (8,9% + logística)</option><option value="basico">Básico — loja entrega (10,9%)</option><option value="flex">Flex — misto</option></select></label>
+<label>No Flex, % dos pedidos entregues pela loja<input id="flexLoja" type="number" step="5" min="0" max="100" value="50"></label>
+<label>Mensalidade iFood (R$) — automática pela regra, editável<input id="mensalIf" type="number" step="1" min="0" value="150"></label>
+<label>Mensalidade 99Food (R$) — confirmar no contrato/app<input id="mensal99" type="number" step="1" min="0" value="0"></label>
+<label>Taxa de saque 99Food (%) — anunciada 0, referência 1,59<input id="saque99" type="number" step="0.01" min="0" value="0"></label>
+</div>
+<div class="card" style="grid-column:1/-1"><h3>Custos operacionais fixos do mês</h3>
+<p>Aluguel, equipe, energia e o resto que existe mesmo em dia fraco. Entram rateados por pedido, no lucro do mês e no ponto de equilíbrio. Se tu vende também no balcão/WhatsApp, coloca só a parte que quer carregar no delivery — ou o total, para ver a loja inteira.</p>
+<div class="tres">
+<label>Aluguel (R$/mês)<input id="fixoAluguel" type="number" step="10" min="0" value="1800"></label>
+<label>Energia (R$/mês)<input id="fixoEnergia" type="number" step="10" min="0" value="700"></label>
+<label>Internet/telefone (R$/mês)<input id="fixoInternet" type="number" step="10" min="0" value="100"></label>
+<label>Equipe + encargos (R$/mês)<input id="fixoEquipe" type="number" step="10" min="0" value="2000"></label>
+<label>Contador (R$/mês)<input id="fixoContador" type="number" step="10" min="0" value="200"></label>
+<label>Software/sistema (R$/mês)<input id="fixoSoftware" type="number" step="10" min="0" value="80"></label>
+<label>Gás (R$/mês)<input id="fixoGas" type="number" step="10" min="0" value="300"></label>
+<label>Manutenção (R$/mês)<input id="fixoManutencao" type="number" step="10" min="0" value="150"></label>
+<label>Marketing (R$/mês)<input id="fixoMarketing" type="number" step="10" min="0" value="200"></label>
+</div>
+<p class="mini" id="resumoFixos"></p>
+</div>
+<div class="card destaque-imposto" style="grid-column:1/-1"><h3>Impostos da tua empresa</h3>
+<p>Mesma lógica da nossa <a href="calculadora-de-impostos.html">calculadora de impostos completa</a>, adaptada para alimentação. O imposto entra no lucro, na margem e no preço necessário dos dois lados. É estimativa para precificar, não substitui contador.</p>
+<div class="tres">
+<label>Regime tributário<select id="regime"><option value="mei">MEI</option><option value="simples" selected>Simples Nacional</option><option value="presumido">Lucro Presumido</option><option value="real">Lucro Real simplificado</option></select></label>
+<label>Anexo do Simples<select id="anexo"><option value="I" selected>Anexo I — restaurante/comércio</option><option value="II">Anexo II — indústria de alimentos</option><option value="III">Anexo III — serviço (confirmar CNAE)</option></select></label>
+<label>Faturamento dos últimos 12 meses (R$)<input id="rbt12" type="number" step="100" min="0" value="208080"></label>
+<label>DAS mensal do MEI (R$) — editável<input id="dasMei" type="number" step="0.01" min="0" value="82"></label>
+<label>Compras/insumos com nota (% da receita)<input id="comprasNotaPct" type="number" step="0.1" min="0" max="100" value="33"></label>
+<label>ICMS sobre a venda (%) — confirmar UF/regime<input id="icms" type="number" step="0.1" min="0" max="30" value="12"></label>
+<label>Parte monofásica p/ PIS/Cofins no Presumido (%)<input id="mono" type="number" step="0.1" min="0" max="100" value="15"></label>
+<label>Margem tributável no Lucro Real (%)<input id="margemReal" type="number" step="0.1" min="0" max="80" value="10"></label>
+<label>Alíquota efetiva manual (%)<input id="aliquotaManual" type="number" step="0.01" min="0" max="60" value="6"></label>
+</div>
+<label class="check"><input id="usarManual" type="checkbox"> Usar a alíquota manual acima no lugar do cálculo do regime</label>
+<p class="mini" id="resumoImposto"></p>
+</div>
+</div>
+<div class="grid" id="resultados"></div>
+<div id="alertas" aria-live="polite"></div>
+<div class="card"><h3>Gráfico rápido</h3><div id="grafico"></div>
+<p id="veredito" style="font-size:18px;line-height:1.6"></p></div>
+</section><section id="direta">
+<h2>Venda direta: WhatsApp e Instagram</h2>
+<p class="lead">Sem comissão de marketplace, mas não é custo zero: entra pagamento, entrega própria, marketing, ferramenta de pedidos e o mesmo imposto/custo fixo. Serve para comparar canal, não para prometer que o cliente migra sozinho.</p>
+<div class="card"><div class="tres">
+<label>Pedidos diretos por mês<input id="diretaPedidos" type="number" step="1" min="1" value="300"></label>
+<label>Pagamento Pix/cartão (%)<input id="diretaPagamentoPct" type="number" step="0.1" min="0" value="1.5"></label>
+<label>Entrega própria por pedido (R$)<input id="diretaEntrega" type="number" step="0.01" min="0" value="8"></label>
+<label>Marketing mensal (R$)<input id="diretaMarketing" type="number" step="10" min="0" value="300"></label>
+<label>Ferramenta/catálogo mensal (R$)<input id="diretaFerramenta" type="number" step="5" min="0" value="49"></label>
+<label>Desconto médio da venda direta (%)<input id="diretaDescontoPct" type="number" step="0.5" min="0" max="90" value="0"></label>
+</div></div>
+<div class="grid" id="resultadoDireta"></div>
+<div id="alertasDireta" aria-live="polite"></div>
+</section>
+</main>
+
+<script src="custos-ifood-99food.js?v=20261220paginas1"></script></body></html>
