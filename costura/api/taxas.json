@@ -1,0 +1,47 @@
+{
+  "atualizado_em": "2026-12-20",
+  "aviso": "Taxas conferidas em guias das políticas oficiais dez/2026. Categoria, peso, reputação e programa mudam a cobrança.",
+  "mercado_livre": {
+    "classico_pct": "10-14",
+    "premium_pct": "15-19",
+    "envios": "por peso/preço/reputação",
+    "full": "envio + armazenagem",
+    "flex_proprio": "custo fixo pode aplicar abaixo de R$ 79"
+  },
+  "shopee": {
+    "desde": "2026-10-01",
+    "faixas": [
+      {
+        "ate": 79.99,
+        "comissao_pct": 20,
+        "fixo_item": 4.5
+      },
+      {
+        "de": 80,
+        "ate": 99.99,
+        "comissao_pct": 14,
+        "fixo_item": 16
+      },
+      {
+        "de": 100,
+        "ate": 199.99,
+        "comissao_pct": 14,
+        "fixo_item": 20
+      },
+      {
+        "de": 200,
+        "comissao_pct": 14,
+        "fixo_item": 26
+      }
+    ],
+    "inclui": "transação e frete grátis"
+  },
+  "tecido": {
+    "lycra_poliamida_rs_m": 39.99,
+    "lycra_praia_promocao_rs_m": 24
+  },
+  "maquina": {
+    "domestica_nova_rs": "899-1430",
+    "usada_revisada_desde_rs": 490
+  }
+}
