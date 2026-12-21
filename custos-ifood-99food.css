@@ -242,3 +242,66 @@ a.hubcard em{font-style:normal;font-weight:800;color:var(--teal);display:block;m
 }
 
 .slides-downloads{margin-top:18px}.slides-download-pronto{background:rgba(255,255,255,.1);border:1px solid rgba(255,209,102,.55);border-radius:24px;padding:20px;color:#fff}.slides-download-pronto>b{display:block;font-size:24px;margin-bottom:6px}.slides-download-pronto>span,.slides-download-pronto>small{display:block;color:#dbe4f0;line-height:1.5}.slides-download-acoes{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.slides-download-acoes .btn{padding:15px 18px;overflow-wrap:anywhere}.slides-png-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}.slides-png-item{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:10px;color:#fff;text-decoration:none}.slides-png-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:10px}.slides-png-item b,.slides-png-item small{display:block;line-height:1.35;overflow-wrap:anywhere}.slides-png-item small{color:#cbd5e1;margin-top:4px}@media(max-width:760px){.slides-download-acoes,.slides-download-acoes .btn{width:100%}.slides-png-lista{grid-template-columns:1fr 1fr}.slides-download-pronto{padding:16px}}@media(max-width:430px){.slides-png-lista{grid-template-columns:1fr}}
+
+/* Slides para leigos: uma ideia por tela, desenho antes do jargão. */
+.slide-operacional{min-height:720px;padding:46px}
+.slide-operacional h3{font-size:clamp(40px,6vw,66px);max-width:980px}
+.slide-subtitulo{font-size:clamp(19px,2.4vw,24px);max-width:980px}
+.slide-grande{font-size:clamp(50px,8vw,88px);margin:26px 0 22px}
+.slide-visual{margin:24px 0 6px}
+.slide-fluxo{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.slide-seta{align-self:center;color:var(--acento);font-size:42px;font-weight:950}
+.slide-fluxo-card,.slide-passo{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:20px;text-align:center;min-width:0}
+.slide-visual-icone{display:block;font-size:42px;line-height:1;margin-bottom:10px}
+.slide-fluxo-card small,.slide-passo small{display:block;color:#cbd5e1;font-weight:850;line-height:1.3}
+.slide-fluxo-card b,.slide-passo b{display:block;color:#fff;font-size:clamp(25px,3.6vw,42px);line-height:1.08;margin:8px 0;overflow-wrap:anywhere}
+.slide-fluxo-card b.pos{color:#86efac}.slide-fluxo-card b.neg{color:#fca5a5}
+.slide-fluxo-card em,.slide-passo em{display:block;color:#cbd5e1;font-style:normal;line-height:1.4}
+.slide-passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.slide-barra{display:flex;height:58px;border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12)}
+.slide-barra i{display:block;min-width:0}
+.slide-barra-legenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin-top:16px;color:#e2e8f0;font-size:17px}
+.slide-barra-legenda span{display:flex;align-items:center;gap:8px;min-width:0}
+.slide-barra-legenda i{flex:0 0 14px;width:14px;height:14px;border-radius:50%}
+.slide-barra-visual p,.slide-margem-visual p{color:#cbd5e1;font-size:17px;margin:14px 0 0}
+.slide-margem-barra{display:flex;height:64px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28)}
+.slide-margem-barra i{display:block}.slide-margem-barra .custos{background:#64748b}.slide-margem-barra .sobra{background:#16a34a}
+.slide-margem-rotulos{display:flex;justify-content:space-between;gap:18px;margin-top:14px;color:#e2e8f0;font-size:18px}
+.slide-margem-rotulos span:last-child{text-align:right}.slide-margem-rotulos b{font-size:28px}
+.slide-margem-rotulos .pos{color:#86efac}.slide-margem-rotulos .neg{color:#fca5a5}
+.slide-equilibrio,.slide-ranking{display:grid;gap:16px}
+.slide-equilibrio-linha,.slide-ranking-linha{display:grid;grid-template-columns:minmax(170px,.8fr) 2fr minmax(150px,.7fr);gap:16px;align-items:center}
+.slide-equilibrio-linha>span,.slide-ranking-linha>span{font-weight:850;color:#e2e8f0}
+.slide-ranking-linha small{display:block;color:#cbd5e1;font-weight:650;margin-top:3px}
+.slide-equilibrio-trilho,.slide-ranking-trilho{height:32px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.14)}
+.slide-equilibrio-trilho i,.slide-ranking-trilho i{display:block;height:100%;border-radius:999px;background:var(--acento)}
+.slide-ranking-trilho i.pos{background:#22c55e}.slide-ranking-trilho i.neg{background:#f87171}
+.slide-equilibrio-linha>b,.slide-ranking-linha>b{font-size:clamp(21px,3vw,32px);text-align:right}
+.slide-ranking-linha>b.pos{color:#86efac}.slide-ranking-linha>b.neg{color:#fca5a5}
+.slide-pontos{font-size:18px;max-width:980px}
+@media(max-width:760px){
+ .slide-operacional{min-height:760px;padding:34px 22px 50px}
+ .slide-fluxo{grid-template-columns:1fr;gap:8px}
+ .slide-seta{transform:rotate(90deg);justify-self:center;font-size:30px;line-height:.7}
+ .slide-fluxo-card{padding:15px}
+ .slide-visual-icone{font-size:34px;margin-bottom:6px}
+ .slide-passos{grid-template-columns:1fr}
+ .slide-barra-legenda{grid-template-columns:1fr 1fr;font-size:15px}
+ .slide-equilibrio-linha,.slide-ranking-linha{grid-template-columns:1fr;gap:7px}
+ .slide-equilibrio-linha>b,.slide-ranking-linha>b{text-align:left}
+ .slide-margem-rotulos{font-size:16px}.slide-margem-rotulos b{font-size:23px}
+}
+@media print{
+ body.print-slides .slide-operacional{min-height:178mm!important;height:178mm!important;padding:28px 36px!important}
+ body.print-slides .slide-operacional h3{font-size:48px}
+ body.print-slides .slide-subtitulo{font-size:19px;margin-top:10px}
+ body.print-slides .slide-grande{font-size:58px;margin:18px 0 14px}
+ body.print-slides .slide-visual{margin:14px 0 2px}
+ body.print-slides .slide-fluxo-card,body.print-slides .slide-passo{padding:13px}
+ body.print-slides .slide-visual-icone{font-size:30px;margin-bottom:5px}
+ body.print-slides .slide-fluxo-card b,body.print-slides .slide-passo b{font-size:27px}
+ body.print-slides .slide-metricas{margin:13px 0}
+ body.print-slides .slide-metrica{padding:13px}
+ body.print-slides .slide-pontos{font-size:15px;margin-top:10px}
+ body.print-slides .slide-pizza .pizza-custos{display:none}
+}
