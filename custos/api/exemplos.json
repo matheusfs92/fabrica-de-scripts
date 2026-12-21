@@ -33,6 +33,19 @@
       "mensal_fixo_mes_brl": 1265,
       "regra": "perdas por pedido; outros quatro diluídos nos pedidos/mês; entra uma vez só em lucro, preço, pizza, promoção, meta, slides, PDF/CSV",
       "aviso": "Padrões editáveis de simulação, não preço de mercado garantido. Se já estiver nos fixos/equipe, zerar um dos dois."
+    },
+    "provisao_13_ferias_padrao": {
+      "funcionarios": 1,
+      "salario_medio_brl": 1800,
+      "meses_trabalhados_ano": 12,
+      "encargos_pct": 8,
+      "decimo_mes_brl": 150,
+      "ferias_mais_um_terco_mes_brl": 200,
+      "encargos_mes_brl": 28,
+      "total_mes_brl": 378,
+      "por_pedido_brl": 0.63,
+      "regra": "base proporcional salário×funcionários×meses/12; 13º base/12; férias+1/3 base×4/3/12; encargos % sobre os dois",
+      "aviso": "Editável. Equipe nos fixos sem 13º/férias para não duplicar."
     }
   },
   "exemplos": [
@@ -40,67 +53,70 @@
       "nome": "Açaí",
       "ticket_brl": 53,
       "lucro_pedido_brl": {
-        "ifood_entrega": -0.05,
-        "food99_entrega": 1.67,
-        "venda_direta": 4.71
+        "ifood_entrega": -0.68,
+        "food99_entrega": 1.04,
+        "venda_direta": 4.08
       },
       "lucro_mes_brl": {
-        "ifood_entrega": -32.05,
-        "food99_entrega": 1001.75,
-        "venda_direta": 2823.55
+        "ifood_entrega": -410.05,
+        "food99_entrega": 623.75,
+        "venda_direta": 2445.55
       },
       "fonte_ticket": "levantamento aiqfome citado pela Teknisa, conferido em 2026-12-20",
       "juridico_pedido_brl": 0.55,
       "preco_recomendado_brl": {
-        "ifood_entrega": 68.12,
-        "food99_entrega": 62.37,
+        "ifood_entrega": 69.31,
+        "food99_entrega": 63.31,
         "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
       },
-      "ocultos_pedido_brl": 2.55
+      "ocultos_pedido_brl": 2.55,
+      "folha_13_ferias_pedido_brl": 0.63
     },
     {
       "nome": "Cachorro-quente",
       "ticket_brl": 28,
       "lucro_pedido_brl": {
-        "ifood_entrega": -0.49,
-        "food99_entrega": -2.29,
-        "venda_direta": -1.9
+        "ifood_entrega": -1.12,
+        "food99_entrega": -2.92,
+        "venda_direta": -2.53
       },
       "lucro_mes_brl": {
-        "ifood_entrega": -293.12,
-        "food99_entrega": -1374.32,
-        "venda_direta": -1142.52
+        "ifood_entrega": -671.12,
+        "food99_entrega": -1752.32,
+        "venda_direta": -1520.52
       },
       "fonte_ticket": "cardápio público de lanchonete do Centro de São Leopoldo/RS, sem data visível no cardápio indexado",
       "juridico_pedido_brl": 0.55,
       "preco_recomendado_brl": {
-        "ifood_entrega": 36.61,
-        "food99_entrega": 37.47,
+        "ifood_entrega": 37.77,
+        "food99_entrega": 38.39,
         "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
       },
-      "ocultos_pedido_brl": 2.32
+      "ocultos_pedido_brl": 2.32,
+      "folha_13_ferias_pedido_brl": 0.63
     },
     {
       "nome": "Xis gaúcho",
       "ticket_brl": 28.9,
       "lucro_pedido_brl": {
-        "ifood_entrega": -1.82,
-        "food99_entrega": -3.5,
-        "venda_direta": -3.02
+        "ifood_entrega": -2.45,
+        "food99_entrega": -4.13,
+        "venda_direta": -3.65
       },
       "lucro_mes_brl": {
-        "ifood_entrega": -1093.68,
-        "food99_entrega": -2098.74,
-        "venda_direta": -1809.7
+        "ifood_entrega": -1471.68,
+        "food99_entrega": -2476.74,
+        "venda_direta": -2187.7
       },
       "fonte_ticket": "cardápio público de delivery de São Leopoldo/RS publicado em 2026-11-05",
       "juridico_pedido_brl": 0.55,
       "preco_recomendado_brl": {
-        "ifood_entrega": 40.23,
-        "food99_entrega": 40.34,
+        "ifood_entrega": 41.39,
+        "food99_entrega": 41.26,
         "regra": "custos da operação + margem saudável padrão de 15%; não usa meta editável"
       },
-      "ocultos_pedido_brl": 2.32
+      "ocultos_pedido_brl": 2.32,
+      "folha_13_ferias_pedido_brl": 0.63
     }
   ]
 }

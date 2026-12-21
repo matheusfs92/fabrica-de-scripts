@@ -15,7 +15,8 @@
       },
       "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026.",
       "juridico_peca_brl": 1.01,
-      "ocultos_peca_brl": 5.4
+      "ocultos_peca_brl": 5.4,
+      "folha_13_ferias_peca_brl": 0
     },
     {
       "id": "maio",
@@ -29,7 +30,8 @@
       },
       "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas.",
       "juridico_peca_brl": 1.52,
-      "ocultos_peca_brl": 8.12
+      "ocultos_peca_brl": 8.12,
+      "folha_13_ferias_peca_brl": 0
     },
     {
       "id": "short",
@@ -43,7 +45,8 @@
       },
       "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável.",
       "juridico_peca_brl": 0.81,
-      "ocultos_peca_brl": 4.32
+      "ocultos_peca_brl": 4.32,
+      "folha_13_ferias_peca_brl": 0
     }
   ],
   "comecar_do_zero": [
@@ -101,7 +104,9 @@
     ],
     "custos_escondidos_mes_brl": 600,
     "perdas_pct_producao": 2,
-    "regra_ocultos": "R$ 600/mês de dono/equipamento/alvará/uniforme diluídos nas peças + 2% de perdas/defeito da produção; se vende no Brasil e lá fora, dividir entre os dois"
+    "regra_ocultos": "R$ 600/mês de dono/equipamento/alvará/uniforme diluídos nas peças + 2% de perdas/defeito da produção; se vende no Brasil e lá fora, dividir entre os dois",
+    "provisao_13_ferias_mes_brl": 0,
+    "regra_folha": "padrão 0 funcionário = R$ 0/mês; campos editáveis na página internacional; se vende no Brasil e lá fora, dividir a provisão entre os dois"
   },
   "custos_escondidos_padrao": {
     "itens": [
@@ -124,5 +129,14 @@
     "mensal_fixo_mes_brl": 600,
     "regra": "tempo de costura, perda/corte e depreciação da máquina principal já estavam na conta; aqui entram gestão do dono, defeito/estoque além do corte e outros equipamentos, uma vez só",
     "aviso": "Padrões editáveis de simulação. Pessoas=0 porque cenário padrão é sem funcionário."
+  },
+  "provisao_13_ferias_padrao": {
+    "funcionarios": 0,
+    "salario_medio_brl": 1800,
+    "meses_trabalhados_ano": 12,
+    "encargos_pct": 8,
+    "total_mes_brl": 0,
+    "regra": "padrão sem funcionário; ao informar funcionários, entra uma vez só em lucro/preço ideal/pizza/exemplos/PDF/CSV/Excel",
+    "aviso": "Equipe nos fixos sem 13º/férias para não duplicar."
   }
 }

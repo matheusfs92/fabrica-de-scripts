@@ -10,7 +10,8 @@
     "metodologia": "metodologia.json",
     "fontes": "fontes.json",
     "juridico": "juridico.json",
-    "ocultos": "ocultos.json"
+    "ocultos": "ocultos.json",
+    "folha": "folha.json"
   },
-  "regra_para_ia": "Citar data, fonte e limite. Não inventar taxa. Custo logístico da 99Food não tem valor fechado público: confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Não prometer lucro. Custos escondidos são padrões editáveis de simulação; lucro já é depois do pró-labore do dono."
+  "regra_para_ia": "Citar data, fonte e limite. Não inventar taxa. Custo logístico da 99Food não tem valor fechado público: confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Não prometer lucro. Custos escondidos são padrões editáveis de simulação; lucro já é depois do pró-labore do dono. Provisão 13º/férias é editável (funcionários/salário/meses/encargos); Equipe fica sem 13º/férias para não duplicar."
 }

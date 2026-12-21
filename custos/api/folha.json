@@ -1,0 +1,25 @@
+{
+  "nome": "Provisão 13º + férias + 1/3 + encargos",
+  "atualizado_em": "2026-12-21",
+  "formula": "base proporcional = salário médio × funcionários × meses trabalhados no ano ÷ 12; 13º/mês = base ÷ 12; férias+1/3/mês = base × 4/3 ÷ 12; encargos/mês = % editável × (13º+férias); total diluído nos pedidos/peças do mês",
+  "campos_editaveis": [
+    "funcionários CLT",
+    "salário médio de cada um (R$/mês)",
+    "meses trabalhados no ano (até 12)",
+    "encargos sobre 13º/férias (%)"
+  ],
+  "padrao": {
+    "funcionarios": 1,
+    "salario_medio_brl": 1800,
+    "meses_trabalhados_ano": 12,
+    "encargos_pct": 8,
+    "decimo_mes_brl": 150,
+    "ferias_mais_um_terco_mes_brl": 200,
+    "encargos_mes_brl": 28,
+    "total_mes_brl": 378,
+    "por_pedido_600_padrao_brl": 0.63
+  },
+  "sem_duplicar": "O campo Equipe dos custos fixos fica só com salários + encargos do mês, sem 13º/férias. Se Equipe já incluir tudo, zerar funcionários aqui.",
+  "encargos_aviso": "Padrão 8% = FGTS sobre a provisão. No Simples Nacional a contribuição patronal costuma ir no DAS; fora do Simples, confirmar o % com contador.",
+  "entra_em": "lucro, preço recomendado, preço da meta/ideal, pizza, exemplos, promoção e meta de pedidos (Delivery), slides/PDF/CSV (Delivery), PDF/CSV (Costura), Excel e API — uma vez só"
+}

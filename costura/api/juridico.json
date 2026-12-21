@@ -20,5 +20,6 @@
     "cenario": "sem_funcionario",
     "total_mes_brl": 121.33
   },
-  "aviso": "Simulação editável, sem promessa de resultado jurídico."
+  "aviso": "Simulação editável, sem promessa de resultado jurídico.",
+  "provisao_13_ferias": "ver folha.json — provisão separada, sem duplicar Equipe"
 }

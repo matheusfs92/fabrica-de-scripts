@@ -20,9 +20,14 @@ Segunda lista: coleção verão/inverno com sazonalidade mensal, tecido parado/e
 - Cenários sem funcionário, prestador MEI, autônomo e CLT, com advogado mensal, consultas/ano, acordo, honorários, multa, FGTS/verbas e chance de processo no ano.
 - Padrão sem funcionário: R$ 121,33/mês. Entra em lucro, preço ideal, pizza, PDF/CSV e API `costura/api/juridico.json`.
 - Simulação editável, sem promessa de resultado jurídico.
-- Auditoria 21/12/2026 (`20261221auditoria2`): página internacional agora inclui a reserva (padrão R$ 121,33/mês, editável) no lucro, pizza, exemplos, preço ideal, PDF e CSV — dividir a reserva se vende no Brasil e lá fora. Etsy/EUA câmbio R$ 5,40: biquíni R$ 51,99/peça, maiô R$ 73,55, short R$ 39,49. Plano de produção e sazonalidade recalculam por volume, com fixos e jurídico diluindo certo.
+- Auditoria 21/12/2026 (`20261221auditoria2`): página internacional agora inclui a reserva (padrão R$ 121,33/mês, editável) no lucro, pizza, exemplos, preço ideal, PDF e CSV — dividir a reserva se vende no Brasil e lá fora. Etsy/EUA câmbio R$ 5,40 depois de jurídico+escondidos: biquíni R$ 36,24/peça, maiô R$ 52,45, short R$ 26,88. Plano de produção e sazonalidade recalculam por volume, com fixos e jurídico diluindo certo.
 
 ## Custos escondidos — os 5 (21/12/2026)
 - Editáveis, com botão Aplicar: 1) pró-labore de gestão/vendas do dono R$ 500/mês (além do tempo de costura); 2) perdas de estoque/defeito 2% do material além da perda/corte; 3) troca de outros equipamentos R$ 1.800 em 36 meses = R$ 50/mês (máquina principal já deprecia); 4) alvará/licenças R$ 600/ano = R$ 50/mês; 5) uniforme/exame/treinamento R$ 480/pessoa/ano × 0 pessoas no padrão sem funcionário. Mensal fixo padrão R$ 600 + perdas por peça.
 - Entra uma vez só em lucro, preço ideal, pizza, exemplos, plano/meta/sazonalidade, PDF/CSV, API `costura/api/ocultos.json` e internacional (R$ 600/mês + 2% da produção, dividir se vende no Brasil e lá fora).
-- Exemplos depois dos escondidos: biquíni ML R$ 7,91/peça, Shopee R$ 0,07, direta R$ 11,20; maiô R$ 6,53/−R$ 5,43/R$ 13,70; short R$ 2,29/R$ 1,97/R$ 3,00. Internacional Etsy/EUA: biquíni R$ 36,24, maiô R$ 52,45, short R$ 26,88. Versão `20261221ocultos1`.
+- Exemplos depois dos escondidos: biquíni ML R$ 7,91/peça, Shopee R$ 0,07, direta R$ 11,20; maiô R$ 6,53/−R$ 5,43/R$ 13,70; short R$ 2,29/R$ 1,97/R$ 3,00. Internacional Etsy/EUA: biquíni R$ 36,24, maiô R$ 52,45, short R$ 26,88. Versão `20261221decimo1`.
+
+## Provisão 13º + férias + 1/3 + encargos (21/12/2026)
+- Editável na operação e na venda internacional (funcionários, salário médio, meses trabalhados, encargos %). Padrão Costura: 0 funcionário (sem funcionário), salário R$ 1.800, 12 meses, encargos 8% = **R$ 0/mês** — exemplos padrão não mudam. Com 1 funcionário: R$ 378/mês.
+- Sem duplicar: Equipe/ajudante nos fixos só salário + encargos do mês, sem 13º/férias. Internacional: dividir a provisão se vende no Brasil e lá fora.
+- Entra uma vez só em lucro, preço ideal, pizza, exemplos, plano/meta/sazonalidade, PDF/CSV, Excel e API `costura/api/folha.json`.

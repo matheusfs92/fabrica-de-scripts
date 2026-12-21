@@ -1,6 +1,6 @@
 {
   "atualizado_em": "2026-12-21",
-  "lucro": "ticket - produto - embalagem - comissão - pagamento - saque - entrega/logística - imposto - promoção - outros - mensalidade rateada - custos fixos rateados - reserva advogado/processo rateada - custos escondidos (pró-labore, perdas, equipamento, alvará, uniforme/exame/treinamento)",
+  "lucro": "ticket - produto - embalagem - comissão - pagamento - saque - entrega/logística - imposto - promoção - outros - mensalidade rateada - custos fixos rateados - reserva advogado/processo rateada - custos escondidos (pró-labore, perdas, equipamento, alvará, uniforme/exame/treinamento) - provisão 13º/férias/encargos rateada",
   "preco_recomendado": "menor preço que paga todos os custos e deixa margem saudável padrão de 15% depois de tudo; não usa meta editável",
   "preco_ideal_meta": "menor preço para atingir a maior exigência entre lucro desejado % do preço e lucro desejado R$/pedido; mudar a meta muda o preço necessário, não o lucro do preço atual",
   "promocao_sem_prejuizo": {
@@ -17,7 +17,8 @@
     "Confirmar imposto/CNAE com contador",
     "Custo logístico da 99Food é editável por não ter valor fechado público",
     "Reserva jurídica não substitui folha/encargos nem garante acordo, condenação ou absolvição",
-    "Custos escondidos são padrões editáveis; trocar pelos valores reais da loja"
+    "Custos escondidos são padrões editáveis; trocar pelos valores reais da loja",
+    "Provisão 13º/férias editável; Equipe sem 13º/férias para não duplicar; encargos fora do Simples confirmar com contador"
   ],
   "reserva_juridica": {
     "formula_mes": "advogado mensal + consultas no ano/12 + (acordo + honorários + multa + salário × meses de FGTS/verbas × pessoas) × fator do cenário × chance de 1 processo no ano/12",
@@ -53,5 +54,17 @@
       "mensal_fixo_brl": 1265
     },
     "limite": "Editável. Lucro é depois de pagar o dono. Manutenção do mês fica nos fixos; reserva é para trocar equipamento. Não duplicar com equipe/fixos."
+  },
+  "provisao_13_ferias": {
+    "formula": "base=salário×funcionários×meses/12; 13º=base/12; férias+1/3=base×4/3/12; encargos=%×(13º+férias)",
+    "padrao": {
+      "funcionarios": 1,
+      "salario_brl": 1800,
+      "meses": 12,
+      "encargos_pct": 8,
+      "total_mes_brl": 378,
+      "por_pedido_600_brl": 0.63
+    },
+    "limite": "Editável. Equipe nos fixos só salário+encargos do mês."
   }
 }

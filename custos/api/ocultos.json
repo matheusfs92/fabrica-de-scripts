@@ -46,5 +46,6 @@
     "PDF",
     "CSV"
   ],
-  "aviso": "Padrões editáveis de simulação, não preço de mercado garantido. Se já estiver nos fixos/equipe, zerar um dos dois para não contar duas vezes."
+  "aviso": "Padrões editáveis de simulação, não preço de mercado garantido. Se já estiver nos fixos/equipe, zerar um dos dois para não contar duas vezes.",
+  "provisao_13_ferias": "ver folha.json — provisão separada, sem duplicar Equipe"
 }

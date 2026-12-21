@@ -1,6 +1,6 @@
 {
   "versao": "2026-12-21",
-  "conta": "lucro = preço - tecido - aviamento - perda/corte - mão de obra - máquina/energia/manutenção - embalagem - comissão - taxa fixa - pagamento - frete/logística - devolução esperada - anúncios - imposto - custos fixos rateados - reserva advogado/processo rateada - custos escondidos (gestão do dono, perdas/defeito além do corte, outros equipamentos, alvará, uniforme/exame/treinamento)",
+  "conta": "lucro = preço - tecido - aviamento - perda/corte - mão de obra - máquina/energia/manutenção - embalagem - comissão - taxa fixa - pagamento - frete/logística - devolução esperada - anúncios - imposto - custos fixos rateados - reserva advogado/processo rateada - custos escondidos (gestão do dono, perdas/defeito além do corte, outros equipamentos, alvará, uniforme/exame/treinamento) - provisão 13º/férias/encargos rateada",
   "devolucao": "taxa de troca × (frete volta + envio + peça perdida + comissão não devolvida + atendimento)",
   "imposto": "MEI, Simples Anexo I/II/III, Presumido e Real simplificado; estimativa, contador confirma",
   "sazonalidade": "fator mensal sobre peças base; verão/inverno editáveis",
@@ -28,7 +28,7 @@
     },
     "limite": "Simulação editável para não esquecer o custo. Não é previsão, parecer ou promessa de resultado jurídico; caso real pede advogado."
   },
-  "internacional": "lucro = receita convertida - produção - comissão/taxas - frete líquido - imposto destino - imposto Brasil - devolução - anúncio - câmbio/pagamento - fixos/peça - reserva advogado/processo diluída - custos escondidos diluídos e perdas% da produção; dividir reservas se a mesma operação vende no Brasil e lá fora",
+  "internacional": "lucro = receita convertida - produção - comissão/taxas - frete líquido - imposto destino - imposto Brasil - devolução - anúncio - câmbio/pagamento - fixos/peça - reserva advogado/processo diluída - custos escondidos diluídos e perdas% da produção; dividir reservas se a mesma operação vende no Brasil e lá fora - provisão 13º/férias/encargos diluída (padrão 0 funcionário)",
   "custos_escondidos": {
     "formula": "pró-labore gestão/mês + perdas%×material por peça + valor outros equipamentos/meses + alvará ano/12 + uniforme-exame-treinamento pessoa ano×pessoas/12",
     "padrao": {
@@ -40,5 +40,16 @@
       "mensal_fixo_brl": 600
     },
     "limite": "Não duplica tempo de costura, perda/corte nem depreciação da máquina principal. Editável."
+  },
+  "provisao_13_ferias": {
+    "formula": "base=salário×funcionários×meses/12; 13º=base/12; férias+1/3=base×4/3/12; encargos=%×(13º+férias)",
+    "padrao": {
+      "funcionarios": 0,
+      "salario_brl": 1800,
+      "meses": 12,
+      "encargos_pct": 8,
+      "total_mes_brl": 0
+    },
+    "limite": "Editável. Equipe nos fixos só salário+encargos do mês; internacional dividir se vende nos dois mercados."
   }
 }

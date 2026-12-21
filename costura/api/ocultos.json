@@ -49,5 +49,6 @@
     "CSV",
     "internacional"
   ],
-  "aviso": "Padrões editáveis de simulação, não preço de mercado garantido."
+  "aviso": "Padrões editáveis de simulação, não preço de mercado garantido.",
+  "provisao_13_ferias": "ver folha.json — provisão separada, sem duplicar Equipe"
 }

@@ -88,9 +88,14 @@ Na Calculadora, logo abaixo dos campos **Lucro desejado (% do preço)** e **Lucr
 - Cenários sem funcionário, prestador MEI, autônomo e CLT, com advogado mensal, consultas/ano, acordo, honorários, multa, FGTS/verbas e chance de processo no ano.
 - Padrão CLT: R$ 328,33/mês, R$ 0,55/pedido em 600 pedidos. Entra em lucro, preço recomendado/ideal, pizza, slides, PDF e API `custos/api/juridico.json`.
 - Simulação editável, sem promessa de resultado jurídico.
-- Auditoria 21/12/2026 (`20261221auditoria2`): promoção, meta de pedidos, começar do zero, slides, CSV e tabelas "antes dos fixos e jurídico" conferidos — a reserva entra uma vez em cada conta derivada. Cupom de R$ 5 no xis/iFood: mês base R$ 296,17 (igual à calculadora), faltam 545 pedidos extras, maior promoção segura R$ 2,16. API de exemplos agora traz preço recomendado e jurídico/pedido.
+- Auditoria 21/12/2026 (`20261221auditoria2`): promoção, meta de pedidos, começar do zero, slides, CSV e tabelas "antes dos fixos e jurídico" conferidos — a reserva entra uma vez em cada conta derivada. (Registro histórico, antes de escondidos/13º: cupom de R$ 5 no xis/iFood mês base R$ 296,17.) API de exemplos agora traz preço recomendado e jurídico/pedido.
 
 ## Custos escondidos — os 5 (21/12/2026)
 - Editáveis na calculadora, com botão Aplicar: 1) salário do dono/pró-labore padrão R$ 1.000/mês (lucro não é salário); 2) perdas/desperdício 3% do custo do produto por pedido; 3) reserva troca de equipamento R$ 9.000 em 60 meses = R$ 150/mês; 4) alvará/licenças R$ 900/ano = R$ 75/mês; 5) uniforme/exame/treinamento R$ 480/pessoa/ano × 1 = R$ 40/mês. Mensal fixo padrão R$ 1.265 + perdas por pedido.
-- Entra uma vez só em lucro, preço recomendado/meta, pizza, 3 exemplos, promoção, meta de pedidos, começar do zero, slides (21 com promoção/meta), PDF/CSV e API `custos/api/ocultos.json`. Padrões são simulação editável; se já estiver em equipe/fixos, zerar um dos dois.
-- Exemplos 600 pedidos depois dos escondidos: açaí iFood −R$ 0,05/pedido, 99 R$ 1,67, direta R$ 4,71; cachorro-quente −R$ 0,49/−R$ 2,29/−R$ 1,90; xis −R$ 1,82/−R$ 3,50/−R$ 3,02. Recomendado xis R$ 40,23 iFood / R$ 40,34 99. Meta sobrar R$ 3.000: 998/1.209/1.110 pedidos. Versão `20261221ocultos1`.
+- Entra uma vez só em lucro, preço recomendado/meta, pizza, 3 exemplos, promoção, meta de pedidos, começar do zero, slides (22 com promoção/meta/13º), PDF/CSV e API `custos/api/ocultos.json`. Padrões são simulação editável; se já estiver em equipe/fixos, zerar um dos dois.
+- Exemplos 600 pedidos depois dos escondidos e da provisão 13º/férias: açaí iFood −R$ 0,68/pedido, 99 R$ 1,04, direta R$ 4,08; cachorro-quente −R$ 1,12/−R$ 2,92/−R$ 2,53; xis −R$ 2,45/−R$ 4,13/−R$ 3,65. Recomendado xis R$ 41,39 iFood / R$ 41,26 99. Meta sobrar R$ 3.000: 1.035/1.254/1.150 pedidos. Versão `20261221decimo1`.
+
+## Provisão 13º + férias + 1/3 + encargos (21/12/2026)
+- Editável na calculadora (funcionários, salário médio, meses trabalhados no ano, encargos %), com botão Aplicar. Padrão Delivery: 1 funcionário, salário R$ 1.800, 12 meses, encargos 8% (FGTS) = 13º R$ 150/mês + férias+1/3 R$ 200/mês + encargos R$ 28/mês = **R$ 378/mês**, R$ 0,63/pedido em 600 pedidos.
+- Sem duplicar: campo Equipe dos fixos fica só com salários + encargos do mês, sem 13º/férias; se já incluir tudo, zerar funcionários na provisão.
+- Entra uma vez só em lucro, preço recomendado/meta, pizza, 3 exemplos, promoção, meta de pedidos, começar do zero, slides (22, com slide 🎄), PDF/CSV, Excel e API `custos/api/folha.json`.

@@ -21,5 +21,6 @@
     "total_mes_brl": 328.33,
     "por_pedido_600_brl": 0.55
   },
-  "aviso": "Simulação editável, sem promessa de resultado jurídico."
+  "aviso": "Simulação editável, sem promessa de resultado jurídico.",
+  "provisao_13_ferias": "ver folha.json — provisão separada, sem duplicar Equipe"
 }
