@@ -41,3 +41,30 @@ Guias consultados para cruzar a leitura do cadastro:
 ## Regra do site
 
 Onde não há valor oficial fechado, o site escreve “confirmar no contrato/app” e deixa o campo editável na calculadora. Exemplo preenchido é fictício e marcado como exemplo.
+
+## Impostos (integração 20/12/2026)
+
+- Tabelas do Simples (Anexos I, II e III), fórmula da alíquota efetiva `(RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12`, DAS de referência do MEI para restaurante/comércio (R$ 82, editável) e fórmulas de Lucro Presumido (bases 8%/12%, PIS/Cofins cumulativo 3,65% fora parte monofásica, ICMS menos crédito) e Lucro Real simplificado (PIS/Cofins 9,25% menos crédito, ICMS menos crédito, IRPJ/CSLL sobre margem tributável informada) reaproveitados de `calculadora-de-impostos.html` (consulta registrada em 17/12/2026).
+- ICMS padrão de 12% sobre a venda é editável e depende de UF/regime/benefício; não é alíquota universal.
+- CBS/IBS 2027: nota separada, sem alíquota tratada como fechada para a loja; impacto depende de regime, CNAE, créditos, itens/regimes específicos e regulamentação.
+
+## Exemplos com dados reais (20/12/2026)
+
+### Açaí
+- Ticket médio R$ 53,00: levantamento aiqfome citado pela Teknisa — https://teknisa.com/blog/retail/acai-delivery (conferida em 20/12/2026; recorte nacional do aiqfome).
+- Embalagem R$ 1,50–R$ 3,00/pedido e fixos de quiosque (aluguel R$ 1.500–R$ 4.000, salários R$ 3.000–R$ 6.000, energia R$ 800–R$ 1.500): blog de parceiros do iFood — https://blog-parceiros.ifood.com.br/acaiteria (publicado 30/06/2026, atualizado 17/07/2026). Exemplo usa ponto médio.
+- CMV tigela média 28%–35%: SisFood — https://www.sisfood.com.br/saiba-mais/cardapio/cardapio-para-acaiteria (faixa de mercado 2025–2026).
+
+### Cachorro-quente
+- Preço R$ 28,00 (cachorro-quente prensado): cardápio público de lanchonete do Centro de São Leopoldo/RS indexado em https://esa-cdn.cardapio.menu/storage/media/companies_menu_pdf/114374426/cia-do-lanche-centro-centro-sao-leopoldo-cardapio.pdf (sem data de publicação visível; conferir preço atual).
+- CMV 30%–32%: relato público de dono de operação de hot dog em vídeo de 06/11/2026 — https://www.facebook.com/reel/1725079099187464/ (uma operação, não média do setor). Exemplo usa 31% somando produto + embalagem.
+- Embalagem R$ 1,80: kit básico de exemplo da Kardapo — https://kardapo.com.br/blog/embalagem-para-delivery-erros-que-afastam-cliente (15/12/2026).
+
+### Xis gaúcho (São Leopoldo)
+- Xis salada R$ 28,90: cardápio público de delivery de São Leopoldo/RS publicado em 05/11/2026 — https://www.instagram.com/p/DfV7KscOrE2/ (preço daquela data).
+- CMV lanchonete/fast food 28%–38%: SetorFood — https://www.setorfood.com.br/ferramentas/calculadora-cmv (faixa de referência; exemplo usa ponto médio de 33% somando produto + embalagem).
+- Embalagem R$ 2,60: kit pensado por produto da Kardapo (15/12/2026), link acima.
+
+### Entrega própria e simulações
+- Entrega própria R$ 8,00/pedido = ponto médio da faixa de motoboy autônomo R$ 4–R$ 12, referência de mercado 2026 da Kardapo — https://kardapo.com.br/blog/motoboy-proprio-ou-terceirizado-delivery-conta-completa (12/12/2026; varia por cidade, distância e horário).
+- Simulação editável nos três exemplos: pedidos por mês (600), custo logístico da 99Food (R$ 6,00; valor não publicado), internet, contador, software, gás, manutenção e marketing. Faturamento de 12 meses do exemplo = receita mensal simulada × 12.
