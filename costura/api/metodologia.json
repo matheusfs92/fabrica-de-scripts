@@ -51,5 +51,18 @@
       "total_mes_brl": 0
     },
     "limite": "Editável. Equipe nos fixos só salário+encargos do mês; internacional dividir se vende nos dois mercados."
+  },
+  "base_padrao_manha": {
+    "horas_dia": 3,
+    "dias_semana": 5,
+    "semanas_mes": 4.33,
+    "horas_mes": 64.95,
+    "volumes_exemplos_pecas_mes": {
+      "biquini_50min": 77,
+      "maio_70min": 55,
+      "short_40min": 97
+    },
+    "regra": "volume padrão de cada exemplo limitado à capacidade de costura das manhãs; fixos, jurídico, escondidos e máquina diluem nesse volume menor",
+    "limite": "atendimento, compra e postagem não estão nas 64,95h; editar horas/peças muda a conta"
   }
 }

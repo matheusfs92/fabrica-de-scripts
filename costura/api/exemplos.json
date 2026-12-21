@@ -1,81 +1,111 @@
 {
   "atualizado_em": "2026-12-21",
   "moeda": "BRL",
-  "aviso": "Estimativa editável. Confirmar taxa no app/contrato, categoria, peso e reputação.",
+  "aviso": "Estimativa editável na base só de manhã (3h por manhã, 5 dias/semana; volume de cada exemplo pela capacidade do tempo da peça). Confirmar taxa no app/contrato, categoria, peso e reputação.",
   "exemplos": [
     {
       "id": "biquini",
       "nome": "Biquíni conjunto",
       "preco": 89.9,
-      "pecas_mes": 120,
+      "pecas_mes": 77,
       "lucro_peca": {
-        "mercado_livre": 7.56,
-        "shopee": -0.28,
-        "venda_direta": 10.86
+        "mercado_livre": 1.17,
+        "shopee": -6.67,
+        "venda_direta": 4.46
       },
       "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026.",
-      "juridico_peca_brl": 1.01,
-      "ocultos_peca_brl": 5.75,
+      "juridico_peca_brl": 1.58,
+      "ocultos_peca_brl": 8.73,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 99.52,
-        "shopee": 119.02,
-        "venda_direta": 93.43
+        "mercado_livre": 109.9,
+        "shopee": 129.32,
+        "venda_direta": 102.01
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": 907.54,
-        "shopee": -33.38,
-        "venda_direta": 1302.83
+        "mercado_livre": 90.05,
+        "shopee": -513.71,
+        "venda_direta": 343.69
+      },
+      "imposto_mes_brl": 276.89,
+      "imposto_peca_brl": 3.6,
+      "capacidade_manha": {
+        "horas_dia": 3,
+        "dias_semana": 5,
+        "tempo_min_peca": 50,
+        "pecas_mes_cabem": 77,
+        "horas_costura_mes": 64.2,
+        "limite": "sem contar atendimento, compra e postagem"
       }
     },
     {
       "id": "maio",
       "nome": "Maiô",
       "preco": 119.9,
-      "pecas_mes": 80,
+      "pecas_mes": 55,
       "lucro_peca": {
-        "mercado_livre": 6.01,
-        "shopee": -5.96,
-        "venda_direta": 13.18
+        "mercado_livre": -1.8,
+        "shopee": -13.76,
+        "venda_direta": 5.37
       },
       "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas.",
-      "juridico_peca_brl": 1.52,
-      "ocultos_peca_brl": 8.64,
+      "juridico_peca_brl": 2.21,
+      "ocultos_peca_brl": 12.29,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 139.35,
-        "shopee": 158.68,
-        "venda_direta": 126.42
+        "mercado_livre": 152.03,
+        "shopee": 171.45,
+        "venda_direta": 136.83
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": 480.44,
-        "shopee": -476.44,
-        "venda_direta": 1054.05
+        "mercado_livre": -99.02,
+        "shopee": -756.88,
+        "venda_direta": 295.33
+      },
+      "imposto_mes_brl": 263.78,
+      "imposto_peca_brl": 4.8,
+      "capacidade_manha": {
+        "horas_dia": 3,
+        "dias_semana": 5,
+        "tempo_min_peca": 70,
+        "pecas_mes_cabem": 55,
+        "horas_costura_mes": 64.2,
+        "limite": "sem contar atendimento, compra e postagem"
       }
     },
     {
       "id": "short",
       "nome": "Short de academia",
       "preco": 69.9,
-      "pecas_mes": 150,
+      "pecas_mes": 97,
       "lucro_peca": {
-        "mercado_livre": 2.01,
-        "shopee": 1.69,
-        "venda_direta": 2.72
+        "mercado_livre": -3.0,
+        "shopee": -3.31,
+        "venda_direta": -2.29
       },
       "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável.",
-      "juridico_peca_brl": 0.81,
-      "ocultos_peca_brl": 4.6,
+      "juridico_peca_brl": 1.25,
+      "ocultos_peca_brl": 6.94,
       "folha_13_ferias_peca_brl": 0,
       "preco_recomendado_brl": {
-        "mercado_livre": 83.66,
-        "shopee": 96.4,
-        "venda_direta": 80.4
+        "mercado_livre": 91.79,
+        "shopee": 111.22,
+        "venda_direta": 87.04
       },
       "lucro_final_mes_brl": {
-        "mercado_livre": 301.28,
-        "shopee": 253.91,
-        "venda_direta": 407.79
+        "mercado_livre": -290.59,
+        "shopee": -321.23,
+        "venda_direta": -221.72
+      },
+      "imposto_mes_brl": 271.21,
+      "imposto_peca_brl": 2.8,
+      "capacidade_manha": {
+        "horas_dia": 3,
+        "dias_semana": 5,
+        "tempo_min_peca": 40,
+        "pecas_mes_cabem": 97,
+        "horas_costura_mes": 64.7,
+        "limite": "sem contar atendimento, compra e postagem"
       }
     }
   ],
@@ -186,5 +216,13 @@
       "fonte": "https://www.lebes.com.br/maquina-de-costura-domestica-6-pontos-singer-m1605-branca-p104362",
       "limite": "Preço público Lebes conferido em 21/12/2026; lojas locais Singer Casa das Máquinas (R. Dom João Becker, 432) e LT Máquinas (Av. Getúlio Vargas, 918) sem preço publicado na fonte."
     }
+  },
+  "base_padrao_manha": {
+    "horas_dia": 3,
+    "dias_semana": 5,
+    "semanas_mes": 4.33,
+    "horas_mes": 64.95,
+    "regra": "peças/mês de cada exemplo = piso(horas do mês x 60 / tempo da peça); biquíni 50 min = 77, maiô 70 min = 55, short 40 min = 97",
+    "aviso": "Atendimento, compra de tecido e postagem comem parte dessas horas; volume real pode ser menor."
   }
 }

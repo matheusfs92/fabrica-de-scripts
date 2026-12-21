@@ -1,6 +1,6 @@
 # Costura que Vende — Mercado Livre x Shopee
 
-Abrir: https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html?v=20261220ideias1
+Abrir: https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html?v=20261221costura77
 Ferramentas: https://matheusfs92.github.io/fabrica-de-scripts/costura-ferramentas.html?v=20261220ideias1
 
 Simula comprar máquina de costura e vender biquíni, maiô e short de academia no Mercado Livre, Shopee e venda direta, com operação completa: tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, lucro, pizza do custo total e PDF dos 3 exemplos.
@@ -33,3 +33,9 @@ Segunda lista: coleção verão/inverno com sazonalidade mensal, tecido parado/e
 - Entra uma vez só em lucro, preço ideal, pizza, exemplos, plano/meta/sazonalidade, PDF/CSV, Excel e API `costura/api/folha.json`.
 
 Costura melhorias 21/12/2026: FAQ atualizado (biquíni ML R$ 7,56, Shopee -R$ 0,28, direta R$ 10,86), imposto R$ 431,52/mês visível, 13º da dona R$ 41,67/mês, menu celular em 4 grupos, botão Aplicar, capacidade de manhã, comparação enxuta costura x açaí/xis e API costura/api/comparacao-enxuta.json.
+
+## Base só de manhã — 77 peças/mês (21/12/2026)
+- Padrão recalculado para a rotina real: 3h por manhã × 5 dias/semana ≈ 64,95h/mês. Biquíni 50 min/peça = **77 peças/mês**; maiô 70 min = **55**; short 40 min = **97**. Atendimento, compra e postagem comem parte dessas horas.
+- Biquíni a 77: lucro final ML **R$ 1,17/peça (R$ 90,05/mês)**, Shopee **−R$ 6,67 (−R$ 513,71/mês)**, direta **R$ 4,46 (R$ 343,69/mês)**. Imposto Simples Anexo I 4%: **R$ 276,89/mês (R$ 3,60/peça)**. Preço recomendado: ML R$ 109,90 · Shopee R$ 129,32 · direta R$ 102,01.
+- Maiô a 55: ML −R$ 1,80 · Shopee −R$ 13,76 · direta R$ 5,37/peça; imposto R$ 263,78/mês. Short a 97: ML −R$ 3,00 · Shopee −R$ 3,31 · direta −R$ 2,29/peça; imposto R$ 271,21/mês.
+- Site, slides, PDF/CSV, Excel e API usam essa base; aparelho com volume antigo salvo migra uma vez para 77. Versão `20261221costura77`.
