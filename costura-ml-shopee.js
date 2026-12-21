@@ -2,7 +2,7 @@
 const $=id=>typeof document==='undefined'?null:document.getElementById(id);
 const fmt=v=>(v<0?'-R$ ':'R$ ')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12};
+const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15};
 let S={...PADRAO};
 try{Object.assign(S,JSON.parse(localStorage.getItem('costuraMLShopeeV1')||'{}'))}catch(e){}
 const num=id=>{const e=$(id);const v=e?parseFloat(String(e.value).replace(',','.')):S[id];return isFinite(v)?v:0};
@@ -52,7 +52,10 @@ function conta(canal,op){
  else if(canal==='shopee'){nome='Shopee';const t=taxaShopee(preco);comissao=preco*t.pct/100;taxaFixa=t.fixo}
  else{nome='Venda direta';pagamento=preco*S.pagDireta/100}
  const envio=envioCanal(canal,preco),anuncio=preco*S.anuncios/100;
- const devolucao=S.devolucao/100*(S.freteVolta+emb+material*0.5);
+ const perdaPeca=(1-S.pctRevendavel/100)*(material+emb);
+ const comissaoPerdida=(comissao+taxaFixa)*(1-S.comissaoDevolvida/100);
+ const atendimento=S.tempoAtendimento/60*S.valorHora;
+ const devolucao=S.devolucao/100*(S.freteVolta+envio.valor+perdaPeca+comissaoPerdida+atendimento);
  const receita=preco*pecas,imp=impostoMes(receita),imposto=imp.total/pecas,fixos=somaFixos()/pecas;
  const partes={'Tecido/reposicao':tecido,'Aviamento bojo/elástico':avi,'Perda/corte':perda,'Mão de obra (tempo)':mao,'Máquina/energia/manutenção':maquina,'Embalagem/etiqueta':emb,'Comissão plataforma':comissao,'Taxa fixa item':taxaFixa,'Pagamento':pagamento,'Frete/logística':envio.valor,'Devolução/troca esperada':devolucao,'Anúncios':anuncio,'Imposto':imposto,'Custos fixos':fixos};
  const custo=Object.values(partes).reduce((a,b)=>a+b,0),lucro=preco-custo;
@@ -94,7 +97,8 @@ function baixarCSV(){
  Object.values(EXEMPLOS).forEach(ex=>canais(ex).forEach(c=>linhas.push([ex.nome,c.nome,c.preco,c.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.custo.toFixed(2)])));
  const csv=linhas.map(l=>l.join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='costura-ml-shopee.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
-function alertas(cs){const a=[];cs.forEach(c=>{if(c.lucro<0)a.push(c.nome+' dá prejuízo de '+fmt(Math.abs(c.lucro))+' por peça neste preço.');else if(c.margem<10)a.push(c.nome+' margem apertada: '+pct(c.margem)+'.')});if(S.devolucao>=10)a.push('Devolução/troca alta: grade de tamanho/cor e tabela de medidas precisam estar muito claras.');if(S.anuncios>=10)a.push('Anúncio pesando: '+pct(S.anuncios)+' do preço.');return a.length?a:['Sem alerta grave neste cenário. Confere taxa da categoria e peso do pacote antes de anunciar.']}
+function alertas(cs){const a=[];cs.forEach(c=>{if(c.lucro<0)a.push(c.nome+' dá prejuízo de '+fmt(Math.abs(c.lucro))+' por peça neste preço.');else if(c.margem<10)a.push(c.nome+' margem apertada: '+pct(c.margem)+'.')});if(S.devolucao>=10)a.push('Devolução/troca alta: grade de tamanho/cor e tabela de medidas precisam estar muito claras.');
+ cs.forEach(c=>{const prov=c.partes['Devolução/troca esperada'];if(prov>Math.max(0,c.lucro))a.push(c.nome+': provisão de troca '+fmt(prov)+'/peça come todo o lucro de '+fmt(c.lucro)+'. Sobe preço, melhora tabela de medidas ou reduz troca.')});if(S.anuncios>=10)a.push('Anúncio pesando: '+pct(S.anuncios)+' do preço.');return a.length?a:['Sem alerta grave neste cenário. Confere taxa da categoria e peso do pacote antes de anunciar.']}
 function transicao(){
  const d=S.diretaMix/100,cs=canais(),ml=cs[0],sh=cs[1],di=cs[2],apps=(ml.lucro+sh.lucro)/2,lucro=di.lucro*d+apps*(1-d);
  return{pctDireta:S.diretaMix,lucro,lucroMes:lucro*S.pecas};
