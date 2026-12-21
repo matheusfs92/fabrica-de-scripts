@@ -34,7 +34,7 @@ function restaurarEstadoCustos(){
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=id=>parseFloat($(id).value)||0;
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220paginas1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220direta1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -253,14 +253,14 @@ function contaCanal(lado,preco,custoProduto,embalagem,pedidosForcados,opcoes){
 }
 function contaDireta(pedidos){return contaCanal('direta',num('preco')*num('itens'),num('preco')*num('itens')*num('custoProduto')/100,num('embalagem'),pedidos)}
 function equilibrioDireta(){for(let p=1;p<=20000;p++){if(contaDireta(p).lucroMes>=0)return p}return 0}
-function precoIdealCanal(lado,item){
- const pedidos=Math.max(1,lado==='direta'?num('diretaPedidos'):num('pedidos'));
+function precoIdealCanal(lado,item,pedidosForcados){
+ const pedidos=Math.max(1,pedidosForcados||num('pedidos'));
  const pl=lado==='direta'?null:plano(lado);
  const percentual=(lado==='direta'?num('diretaPagamentoPct')/100+num('diretaDescontoPct')/100:pl.comissao+.032+(lado==='99'?num('saque99')/100:0))+taxaImpostoAtual();
  let fixo;
  if(item&&item.qtd!==undefined&&(item.app!==undefined||item.balcao!==undefined)){
   const precoAtual=lado==='direta'?item.balcao:item.app;
-  const atual=contaCanal(lado,precoAtual,item.custo,item.embalagem,undefined,{cardapio:true});
+  const atual=contaCanal(lado,precoAtual,item.custo,item.embalagem,pedidos,{cardapio:true});
   // Mantem o rateio atual do mix: item barato nao carrega entrega e fixo de um pedido inteiro.
   fixo=item.custo+item.embalagem+atual.entrega+atual.promo+atual.outros+atual.fixoPedido+atual.mensalidadePedido+atual.marketing;
  }else{
@@ -274,7 +274,7 @@ function precoIdealCanal(lado,item){
  let reais=num('lucroDesejadoReais');
  if(item&&item.qtd!==undefined&&(item.app!==undefined||item.balcao!==undefined)){
   const precoAtual=lado==='direta'?item.balcao:item.app;
-  const atual=contaCanal(lado,precoAtual,item.custo,item.embalagem,undefined,{cardapio:true});
+  const atual=contaCanal(lado,precoAtual,item.custo,item.embalagem,pedidos,{cardapio:true});
   reais*=Math.min(1,atual.participacaoReceita*pedidos);
  }
  const porMargem=(1-percentual-margem)>0?fixo/(1-percentual-margem):0;
@@ -293,7 +293,7 @@ function renderCardapio(){
   const balcao=contaCanal('balcao',item.balcao,item.custo,item.embalagem,num('pedidos'),{cardapio:true});
   const ifood=contaCanal('if',item.app,item.custo,item.embalagem,undefined,{cardapio:true});
   const food99=contaCanal('99',item.app,item.custo,item.embalagem,undefined,{cardapio:true});
-  const direta=contaCanal('direta',item.balcao,item.custo,item.embalagem,undefined,{cardapio:true});
+  const direta=contaCanal('direta',item.balcao,item.custo,item.embalagem,num('pedidos'),{cardapio:true});
   const selo=r=>{const faixa=Math.max(.5,r.preco*.02);return r.lucro>faixa?['lucro','● Lucro']:(r.lucro<-faixa?['prejuizo','● Prejuízo']:['empata','● Empata'])};
    const celula=r=>{const sl=selo(r);return `<td class="${r.lucro>=0?'pos':'neg'}"><span class="selo ${sl[0]}">${sl[1]}</span><br><b>${fmt(r.lucro)}</b><br><small>${pctFmt(r.margem)} após fixos</small><br><small>antes dos fixos: ${fmt(r.lucroAntesFixo)}</small></td>`};
   return `<article class="menu-item"><div class="menu-top"><input data-menu="${i}" data-campo="nome" type="text" value="${escapar(item.nome)}" aria-label="Nome do item"><button class="btn cinza pequeno nao-imprimir" type="button" data-remover-item="${i}">Remover</button></div>
@@ -328,32 +328,41 @@ function alertasConta(r){
 }
 function renderAlertas(a,b,direta){
  const lista=[...alertasConta(a),...alertasConta(b)];
- if(direta.lucro>Math.max(a.lucro,b.lucro))lista.push(['ok','Venda direta deixa mais neste cenário','Diferença de '+fmt(direta.lucro-Math.max(a.lucro,b.lucro))+' por pedido contra o melhor app, já com pagamento, entrega, marketing e ferramenta. O desafio é trazer o cliente para o canal direto.']);
+ if(direta.lucro>Math.max(a.lucro,b.lucro))lista.push(['ok','Venda direta deixa mais neste cenário','Diferença de '+fmt(direta.lucro-Math.max(a.lucro,b.lucro))+' por pedido contra o melhor app, já com pagamento, entrega, marketing e cardápio digital/catálogo. O desafio é trazer o cliente para o canal direto.']);
  if(!lista.length)lista.push(['ok','Sem alerta grave nesta simulação','Margem, promoção, mensalidade e volume não acenderam os critérios de risco. Continua conferindo extrato e contrato.']);
  $('alertas').innerHTML='<h3 style="font-size:24px">Alertas de prejuízo</h3>'+lista.map(x=>`<div class="alerta ${x[0]}"><b>${x[1]}</b>${x[2]}</div>`).join('');
  const dl=alertasConta({...direta,equilibrio:equilibrioDireta()});
+ if(direta.sozinha&&direta.sozinha.pedidos!==direta.pedidos)dl.push(['atencao','Canal único é outra conta','Na comparação principal a direta usa '+direta.pedidos+' pedidos, igual aos apps, e fica em '+fmt(direta.lucro)+'/pedido. Se ela carregar a loja sozinha com '+direta.sozinha.pedidos+' pedidos diretos, os fixos sobem para '+fmt(direta.sozinha.fixoPedido)+'/pedido e o resultado vira '+fmt(direta.sozinha.lucro)+'/pedido.']);
  $('alertasDireta').innerHTML=dl.map(x=>`<div class="alerta ${x[0]}"><b>${x[1]}</b>${x[2]}</div>`).join('');
 }
 function renderDireta(a,b){
- const d=contaDireta(); d.equilibrio=equilibrioDireta();
+ const d=contaDireta(a.pedidos); d.nome='Venda direta (mesmo volume)'; d.equilibrio=equilibrioDireta();
+ const sozinha=contaDireta(); sozinha.nome='Venda direta — canal único'; sozinha.equilibrio=d.equilibrio; d.sozinha=sozinha;
  const melhorApp=a.lucro>=b.lucro?a:b;
- $('resultadoDireta').innerHTML=`<article class="card"><div class="marca">WHATSAPP / INSTAGRAM</div><h3>Venda direta</h3>
+ const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
+ const linhaCanal=r=>`<tr><td><b>${r.nome}</b></td><td>${r.pedidos}</td><td class="${r.lucroAntesFixo>=0?'pos':'neg'}">${sinal(r.lucroAntesFixo)}</td><td>− ${fmt(r.fixoPedido)}</td><td class="${r.lucro>=0?'pos':'neg'}"><b>${sinal(r.lucro)}</b></td><td class="${r.lucroMes>=0?'pos':'neg'}"><b>${sinal(r.lucroMes)}</b></td></tr>`;
+ $('resultadoDireta').innerHTML=`<article class="card"><div class="marca">WHATSAPP / INSTAGRAM</div><h3>Venda direta — comparação justa</h3>
  <div class="lucro ${d.lucro>=0?'pos':'neg'}">${fmt(d.lucro)}<small style="font-size:16px;color:var(--mut)"> / pedido</small></div>
- <p>Margem de <b>${pctFmt(d.margem)}</b>. No mês: <b>${fmt(d.lucroMes)}</b> em ${d.pedidos} pedidos diretos.</p>
+ <p>Margem de <b>${pctFmt(d.margem)}</b>. No mês: <b>${fmt(d.lucroMes)}</b> em <b>${d.pedidos} pedidos</b>, o mesmo volume usado nos apps.</p>
  <div class="resultado">
  <div class="linha">Pagamento Pix/cartão<b>${fmt(d.pagamento)}</b></div>
  <div class="linha">Entrega própria<b>${fmt(d.entrega)}</b></div>
- <div class="linha">Marketing + ferramenta rateados<b>${fmt(d.marketing)}</b></div>
+ <div class="linha">Marketing + cardápio digital/catálogo rateados<b>${fmt(d.marketing)}</b></div>
  <div class="linha">Desconto médio<b>${fmt(d.desconto)}</b></div>
  <div class="linha">Produto + embalagem<b>${fmt(d.produto+d.embalagem)}</b></div>
  <div class="linha">Imposto — ${d.impostoInfo.rotulo}<b>${fmt(d.imposto)}</b></div>
  <div class="linha">Contribuição antes dos custos fixos<b>${fmt(d.lucroAntesFixo)}</b></div>
-  <div class="linha">Custos fixos se a direta carregar a loja sozinha<b>− ${fmt(d.fixoPedido)}</b></div>
+ <div class="linha">Custos fixos rateados — igual aos apps<b>− ${fmt(d.fixoPedido)}</b></div>
  <div class="linha">Custo total por pedido<b>${fmt(d.custoPedido)}</b></div></div>
- <p>Leitura: antes dos fixos sobram <b>${fmt(d.lucroAntesFixo)}/pedido</b> (${fmt(d.lucroAntesFixo*d.pedidos)}/mês). Se a venda direta for canal extra e os fixos já estiverem pagos pela loja/apps, essa é a contribuição incremental. Se ela tiver de carregar sozinha os ${fmt(somaFixos())} de fixos com ${d.pedidos} pedidos, o resultado é <b>${fmt(d.lucro)}/pedido</b>.</p><p>Ponto de equilíbrio direto sozinha: <b>${d.equilibrio?d.equilibrio+' pedidos/mês':'não fecha nestas condições'}</b>.</p></article>
+ <p>Leitura: a direta contribui <b>${fmt(d.lucroAntesFixo)}/pedido antes dos fixos</b>. Com os mesmos ${d.pedidos} pedidos dos apps, cada pedido carrega <b>${fmt(d.fixoPedido)}</b> dos ${fmt(somaFixos())} de fixos, sobrando <b>${fmt(d.lucro)}/pedido</b>.</p></article>
  <article class="card"><h3>Direta x melhor app</h3><div class="grande ${d.lucro>=melhorApp.lucro?'pos':'neg'}">${fmt(d.lucro-melhorApp.lucro)}<small> / pedido</small></div>
- <p>Comparado com <b>${melhorApp.nome}</b> (${fmt(melhorApp.lucro)}/pedido). ${d.lucro>=melhorApp.lucro?'A direta vence na margem, mas precisa gerar demanda sem a vitrine do marketplace.':'O app vence aqui porque volume, entrega ou marketing direto ainda pesam mais que a comissão economizada.'}</p>
- <p>Preço direto ideal para a meta: <b>${fmt(precoIdealCanal('direta',{custo:num('preco')*num('itens')*num('custoProduto')/100,embalagem:num('embalagem')}))}</b> por pedido.</p></article>`;
+ <p>Comparado com <b>${melhorApp.nome}</b> (${fmt(melhorApp.lucro)}/pedido), usando <b>o mesmo volume e o mesmo rateio de fixos</b>. ${d.lucro>=melhorApp.lucro?'A direta vence na margem, mas precisa gerar demanda sem a vitrine do marketplace.':'O app vence aqui porque entrega própria, marketing/catálogo ou desconto pesam mais que a comissão economizada.'}</p>
+ <p>Preço direto ideal para a meta, neste mesmo volume: <b>${fmt(precoIdealCanal('direta',{custo:num('preco')*num('itens')*num('custoProduto')/100,embalagem:num('embalagem')},a.pedidos))}</b> por pedido.</p>
+ <div class="aviso" style="margin:14px 0 0"><b>Cenário separado — canal único:</b> se a venda direta carregar a loja sozinha com ${sozinha.pedidos} pedidos diretos, os fixos viram <b>${fmt(sozinha.fixoPedido)}/pedido</b> e o resultado é <b>${fmt(sozinha.lucro)}/pedido</b> (${fmt(sozinha.lucroMes)}/mês). Esse número não é a comparação com os apps; é o teste de viver só de WhatsApp/Instagram. Equilíbrio sozinha: <b>${sozinha.equilibrio?sozinha.equilibrio+' pedidos/mês':'não fecha nestas condições'}</b>.</div></article>
+ <article class="card" style="grid-column:1/-1"><h3>Lado a lado, mesmo volume e mesmo rateio</h3>
+ <p>Todos com <b>${a.pedidos} pedidos/mês</b> e <b>${fmt(a.fixoPedido)}/pedido</b> de custos fixos. A última linha é o cenário separado de canal único.</p>
+ <div class="rolagem"><table><tr><th>Canal</th><th>Pedidos/mês</th><th>Contribuição antes dos fixos</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th></tr>
+ ${linhaCanal(a)}${linhaCanal(b)}${linhaCanal(d)}${linhaCanal(sozinha)}</table></div></article>`;
  return d;
 }
 const ABERTURA=['aberturaLegal','aberturaEquipamentos','aberturaEstoque','aberturaFachada','aberturaMotoboy','aberturaGiro','aberturaReforma','aberturaTreinamento','aberturaOutros'];
@@ -374,7 +383,7 @@ function estadoAtual(){
 }
 function resumoAtual(a,b,direta,abertura){
  const melhor=[a,b,direta].sort((x,y)=>y.lucroMes-x.lucroMes)[0];
- return{ticket:a.ticket,pedidos:a.pedidos,lucroIf:a.lucroMes,lucro99:b.lucroMes,lucroDireta:direta.lucroMes,melhor:melhor.nome,impostoMes:a.impostoMes,regime:a.impostoInfo.rotulo,investimento:abertura.total,payback:abertura.meses};
+ return{ticket:a.ticket,pedidos:a.pedidos,lucroIf:a.lucroMes,lucro99:b.lucroMes,lucroDireta:direta.lucroMes,lucroDiretaSozinha:direta.sozinha?direta.sozinha.lucroMes:direta.lucroMes,pedidosDiretaSozinha:direta.sozinha?direta.sozinha.pedidos:direta.pedidos,melhor:melhor.nome,impostoMes:a.impostoMes,regime:a.impostoInfo.rotulo,investimento:abertura.total,payback:abertura.meses};
 }
 let ultimoResumo=null;
 function lerCenarios(){try{return JSON.parse(localStorage.getItem('custosDeliveryCenarios')||'[]')}catch(e){return[]}}
@@ -383,10 +392,10 @@ function renderCenarios(){
  const lista=lerCenarios();
  $('listaCenarios').innerHTML=lista.length?lista.map((c,i)=>`<article class="cenario"><span class="tag">${escapar(c.data)}</span><h3>${escapar(c.nome)}</h3>
  <p>Ticket ${fmt(c.resumo.ticket)} · ${c.resumo.pedidos} pedidos/mês<br>Melhor canal: <b>${escapar(c.resumo.melhor)}</b></p>
- <div class="resultado"><div class="linha">iFood/mês<b>${fmt(c.resumo.lucroIf)}</b></div><div class="linha">99Food/mês<b>${fmt(c.resumo.lucro99)}</b></div><div class="linha">Direta/mês<b>${fmt(c.resumo.lucroDireta)}</b></div></div>
+ <div class="resultado"><div class="linha">iFood/mês<b>${fmt(c.resumo.lucroIf)}</b></div><div class="linha">99Food/mês<b>${fmt(c.resumo.lucro99)}</b></div><div class="linha">Direta/mês — mesmo volume<b>${fmt(c.resumo.lucroDireta)}</b></div></div>
  <div class="acoes"><button class="btn teal pequeno" type="button" data-carregar-cenario="${i}">Carregar</button><button class="btn cinza pequeno" type="button" data-duplicar-cenario="${i}">Duplicar</button><button class="btn vermelho pequeno" type="button" data-excluir-cenario="${i}">Excluir</button></div></article>`).join('')
  :'<div class="aviso">Nenhum cenário salvo ainda. Ajusta a calculadora e salva o primeiro neste aparelho.</div>';
- $('tabelaCenarios').innerHTML='<tr><th>Cenário</th><th>Ticket</th><th>Pedidos</th><th>iFood/mês</th><th>99Food/mês</th><th>Direta/mês</th><th>Melhor canal</th><th>Imposto/mês</th><th>Payback</th></tr>'+
+ $('tabelaCenarios').innerHTML='<tr><th>Cenário</th><th>Ticket</th><th>Pedidos</th><th>iFood/mês</th><th>99Food/mês</th><th>Direta/mês — mesmo volume</th><th>Melhor canal</th><th>Imposto/mês</th><th>Payback</th></tr>'+
  (lista.length?lista.map(c=>`<tr><td><b>${escapar(c.nome)}</b></td><td>${fmt(c.resumo.ticket)}</td><td>${c.resumo.pedidos}</td><td class="${c.resumo.lucroIf>=0?'pos':'neg'}">${fmt(c.resumo.lucroIf)}</td><td class="${c.resumo.lucro99>=0?'pos':'neg'}">${fmt(c.resumo.lucro99)}</td><td class="${c.resumo.lucroDireta>=0?'pos':'neg'}">${fmt(c.resumo.lucroDireta)}</td><td>${escapar(c.resumo.melhor)}</td><td>${fmt(c.resumo.impostoMes)}</td><td>${c.resumo.payback?c.resumo.payback.toFixed(1).replace('.',',')+' meses':'não fecha'}</td></tr>`).join(''):'<tr><td colspan="9">Salva um cenário para comparar aqui.</td></tr>');
 }
 function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
@@ -402,16 +411,17 @@ function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
   return{item,x,y,idealIf:precoIdealCanal('if',item),ideal99:precoIdealCanal('99',item)};
  });
  const restoMenu=cardapio.length>itens.length?`<p class="mini">+ ${cardapio.length-itens.length} item(ns) fora desta folha para manter o relatório em 1 página; todos estão na tela e no CSV.</p>`:'';
- const recomendacao=`<b>Recomendação da simulação:</b> entre os apps, <b>${melhorApp.nome}</b> deixa ${fmt(Math.abs(a.lucro-b.lucro))} a mais por pedido que ${piorApp.nome} neste cenário. Venda direta contribui <b>${sinal(direta.lucroAntesFixo)}/pedido antes dos fixos</b>; sozinha, com ${direta.pedidos} pedidos carregando todos os fixos, fica em <b>${sinal(direta.lucro)}/pedido</b>.`;
+ const sozinha=direta.sozinha||direta; const recomendacao=`<b>Recomendação da simulação:</b> entre os apps, <b>${melhorApp.nome}</b> deixa ${fmt(Math.abs(a.lucro-b.lucro))} a mais por pedido que ${piorApp.nome} neste cenário. Na comparação justa, com os mesmos ${direta.pedidos} pedidos e o mesmo rateio de fixos, a venda direta contribui <b>${sinal(direta.lucroAntesFixo)}/pedido antes dos fixos</b> e fica em <b>${sinal(direta.lucro)}/pedido</b>. No cenário separado de canal único, com ${sozinha.pedidos} pedidos carregando todos os fixos, fica em <b>${sinal(sozinha.lucro)}/pedido</b>.`;
  $('relatorioAtual').innerHTML=`<h3>Relatório da simulação atual</h3><p class="mini">Gerado em ${data} · estimativa editável. O PDF usa uma folha própria, sem a página em branco: título, recomendação, canais, impostos, fixos, abertura, cardápio e fontes.</p>
  <div class="aviso" style="margin:12px 0">${recomendacao}</div>
  <div class="resultado">
- <div class="linha">Ticket e volume dos apps<b>${fmt(a.ticket)} · ${a.pedidos} pedidos/mês</b></div>
+ <div class="linha">Ticket e volume da comparação<b>${fmt(a.ticket)} · ${a.pedidos} pedidos/mês em todos os canais</b></div>
  <div class="linha">${a.nome} — antes dos fixos / depois<b>${sinal(a.lucroAntesFixo)} → ${sinal(a.lucro)}/pedido · ${sinal(a.lucroMes)}/mês</b></div>
  <div class="linha">${b.nome} — antes dos fixos / depois<b>${sinal(b.lucroAntesFixo)} → ${sinal(b.lucro)}/pedido · ${sinal(b.lucroMes)}/mês</b></div>
- <div class="linha">Venda direta — antes dos fixos / sozinha<b>${sinal(direta.lucroAntesFixo)} → ${sinal(direta.lucro)}/pedido · ${sinal(direta.lucroMes)}/mês</b></div>
+ <div class="linha">Venda direta — mesmo volume, antes → depois dos fixos<b>${sinal(direta.lucroAntesFixo)} → ${sinal(direta.lucro)}/pedido · ${sinal(direta.lucroMes)}/mês</b></div>
+ <div class="linha">Venda direta — canal único separado<b>${sozinha.pedidos} pedidos · fixos ${fmt(sozinha.fixoPedido)}/pedido · ${sinal(sozinha.lucro)}/pedido · ${sinal(sozinha.lucroMes)}/mês</b></div>
  <div class="linha">Imposto — ${a.impostoInfo.rotulo}<b>${fmt(a.impostoMes)}/mês · ${a.impostoInfo.efetiva.toFixed(2).replace('.',',')}%</b></div>
- <div class="linha">Custos fixos<b>${fmt(somaFixos())}/mês · ${fmt(a.fixoPedido)}/pedido nos apps</b></div>
+ <div class="linha">Custos fixos<b>${fmt(somaFixos())}/mês · ${fmt(a.fixoPedido)}/pedido na comparação</b></div>
  <div class="linha">Abertura e payback<b>${fmt(abertura.total)} · ${abertura.meses?abertura.meses.toFixed(1).replace('.',',')+' meses':'não fecha'}</b></div></div>
  <div class="resultado">
  <div class="linha">Motoboy próprio normal / chuva+pico<b>${fmt(motoboy.cenarios[0].liquido)} → ${fmt(motoboy.cenarios[3].liquido)} líquido/entrega</b></div>
@@ -428,18 +438,18 @@ function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
   <div class="print-top"><div><small>CUSTOS DO DELIVERY · IFOOD x 99FOOD</small><h1>Relatório da simulação</h1></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar contrato/app e contador</div></div>
   <div class="print-rec">${recomendacao}</div>
   <div class="print-kpis">
-   <div class="print-kpi"><span>Ticket dos apps</span><b>${fmt(a.ticket)}</b>${a.pedidos} pedidos/mês</div>
+   <div class="print-kpi"><span>Ticket da comparação</span><b>${fmt(a.ticket)}</b>${a.pedidos} pedidos/mês em todos</div>
    <div class="print-kpi"><span>Melhor app</span><b>${melhorApp.nome}</b>${sinal(melhorApp.lucro)}/pedido</div>
    <div class="print-kpi"><span>Imposto no mês</span><b>${fmt(a.impostoMes)}</b>${a.impostoInfo.rotulo} · ${a.impostoInfo.efetiva.toFixed(2).replace('.',',')}%</div>
-   <div class="print-kpi"><span>Custos fixos</span><b>${fmt(somaFixos())}/mês</b>${fmt(a.fixoPedido)}/pedido nos apps</div>
+   <div class="print-kpi"><span>Custos fixos</span><b>${fmt(somaFixos())}/mês</b>${fmt(a.fixoPedido)}/pedido na comparação</div>
   </div>
-  <h2>Canais: contribuição antes e depois dos custos fixos</h2>
+  <h2>Canais no mesmo volume: contribuição antes e depois dos custos fixos</h2>
   <table><tr><th>Canal</th><th>Pedidos</th><th>Antes dos fixos/pedido</th><th>Fixos rateados</th><th>Lucro/pedido</th><th>Lucro/mês</th><th>Margem</th></tr>
-  ${linhaCanal(a)}${linhaCanal(b)}${linhaCanal(direta)}</table>
+  ${linhaCanal(a)}${linhaCanal(b)}${linhaCanal(direta)}${linhaCanal(sozinha)}</table><p class="mini">A última linha é o cenário separado de canal único: volume direto informado carregando todos os fixos. As três primeiras usam o mesmo volume e o mesmo rateio.</p>
   <div class="print-grid">
    <div class="print-box"><b class="titulo">Impostos, fixos e equilíbrio</b>
    Regime: <b>${a.impostoInfo.rotulo}</b> · imposto ${fmt(a.imposto)}/pedido e ${fmt(a.impostoMes)}/mês.<br>
-   Fixos: ${fmt(somaFixos())}/mês. Equilíbrio: ${a.nome} ${a.equilibrio?a.equilibrio+' pedidos':'não fecha'} · ${b.nome} ${b.equilibrio?b.equilibrio+' pedidos':'não fecha'} · direta sozinha ${direta.equilibrio?direta.equilibrio+' pedidos':'não fecha'}.<br>
+   Fixos: ${fmt(somaFixos())}/mês. Equilíbrio: ${a.nome} ${a.equilibrio?a.equilibrio+' pedidos':'não fecha'} · ${b.nome} ${b.equilibrio?b.equilibrio+' pedidos':'não fecha'} · direta sozinha ${sozinha.equilibrio?sozinha.equilibrio+' pedidos':'não fecha'}.<br>
    Preço ideal do pedido principal: iFood ${a.precoNecessario?fmt(a.precoNecessario):'não fecha'} · 99Food ${b.precoNecessario?fmt(b.precoNecessario):'não fecha'}.</div>
    <div class="print-box"><b class="titulo">Abertura e payback</b>
    Investimento: <b>${fmt(abertura.total)}</b> (${fmt(abertura.semGiro)} sem capital de giro).<br>
@@ -463,7 +473,7 @@ function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
 }
 function baixarCsv(){
  const linhas=[['secao','nome','ticket','pedidos_mes','lucro_pedido','lucro_mes','observacao']];
- if(ultimoResumo){const r=ultimoResumo;linhas.push(['atual','iFood',r.ticket,r.pedidos,'',r.lucroIf,r.melhor],['atual','99Food',r.ticket,r.pedidos,'',r.lucro99,''],['atual','Venda direta',r.ticket,'','',r.lucroDireta,''])}
+ if(ultimoResumo){const r=ultimoResumo;linhas.push(['atual','iFood',r.ticket,r.pedidos,'',r.lucroIf,r.melhor],['atual','99Food',r.ticket,r.pedidos,'',r.lucro99,''],['atual','Venda direta — mesmo volume',r.ticket,r.pedidos,'',r.lucroDireta,'mesmo volume e rateio dos apps'],['atual','Venda direta — canal único',r.ticket,r.pedidosDiretaSozinha,'',r.lucroDiretaSozinha,'carrega todos os fixos sozinha'])}
  cardapio.forEach(item=>{const x=contaCanal('if',item.app,item.custo,item.embalagem,undefined,{cardapio:true}),y=contaCanal('99',item.app,item.custo,item.embalagem,undefined,{cardapio:true});linhas.push(['cardapio_ifood',item.nome,item.app,item.qtd,x.lucro,x.lucro*item.qtd,'antes_dos_fixos='+x.lucroAntesFixo.toFixed(2)+';fixo_rateado='+x.fixoPedido.toFixed(2)+';preco_ideal='+precoIdealCanal('if',item).toFixed(2)],['cardapio_99food',item.nome,item.app,item.qtd,y.lucro,y.lucro*item.qtd,'antes_dos_fixos='+y.lucroAntesFixo.toFixed(2)+';fixo_rateado='+y.fixoPedido.toFixed(2)+';preco_ideal='+precoIdealCanal('99',item).toFixed(2)])});
  try{const comp=comparativoMotoboy(conta('if'));comp.cenarios.forEach(r=>linhas.push(['motoboy',r.cenario,r.distancia,'',r.liquido,'','bruto='+r.bruto.toFixed(2)+';tempo_min='+r.tempoMin.toFixed(0)]));
  const pa=testePromocao(conta('if'),conta('if')),pb=testePromocao(conta('99'),conta('if'));
