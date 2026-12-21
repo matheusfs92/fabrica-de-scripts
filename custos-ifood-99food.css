@@ -362,3 +362,14 @@ a.hubcard em{font-style:normal;font-weight:800;color:var(--teal);display:block;m
  .slide-pizza .pizza-cabeca{flex-direction:column;align-items:flex-start;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){.slides-janela{transition:none}}
+
+/* Meta de lucro: resultado grande junto aos campos, sem caçar no fim da página. */
+.meta-preco-ideal{margin-top:16px;padding:18px;border:2px solid var(--teal,#0f766e);border-radius:18px;background:linear-gradient(145deg,rgba(15,118,110,.13),rgba(245,179,1,.10))}
+.meta-preco-ideal h4{margin:0 0 6px;font-size:22px;line-height:1.2}
+.meta-preco-ideal>p{margin:0 0 14px}
+.meta-ideal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.meta-ideal-canal{padding:14px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#dbe4f0)}
+.meta-ideal-canal span,.meta-ideal-canal small{display:block;color:var(--mut,#5b6b82);font-weight:800}
+.meta-ideal-canal b{display:block;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:5px 0}
+.meta-ideal-canal small{font-size:15px;line-height:1.35}
+@media(max-width:640px){.meta-preco-ideal{padding:15px}.meta-ideal-grid{grid-template-columns:1fr}.meta-ideal-canal b{font-size:38px}}
