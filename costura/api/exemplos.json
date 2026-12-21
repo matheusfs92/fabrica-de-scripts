@@ -16,7 +16,17 @@
       "fonte_limite": "Faixa pública dez/2026: Shopee R$ 36,69-79,09 popular; marcas R$ 165,90+. Lycra poliamida R$ 39,99/m out/2026.",
       "juridico_peca_brl": 1.01,
       "ocultos_peca_brl": 5.4,
-      "folha_13_ferias_peca_brl": 0
+      "folha_13_ferias_peca_brl": 0,
+      "preco_recomendado_brl": {
+        "mercado_livre": 98.95,
+        "shopee": 118.38,
+        "venda_direta": 92.96
+      },
+      "lucro_final_mes_brl": {
+        "mercado_livre": 949.2,
+        "shopee": 8.28,
+        "venda_direta": 1344.49
+      }
     },
     {
       "id": "maio",
@@ -31,7 +41,17 @@
       "fonte_limite": "Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60-399,90 em marcas.",
       "juridico_peca_brl": 1.52,
       "ocultos_peca_brl": 8.12,
-      "folha_13_ferias_peca_brl": 0
+      "folha_13_ferias_peca_brl": 0,
+      "preco_recomendado_brl": {
+        "mercado_livre": 138.51,
+        "shopee": 157.93,
+        "venda_direta": 125.66
+      },
+      "lucro_final_mes_brl": {
+        "mercado_livre": 522.11,
+        "shopee": -434.77,
+        "venda_direta": 1095.71
+      }
     },
     {
       "id": "short",
@@ -41,12 +61,22 @@
       "lucro_peca": {
         "mercado_livre": 2.29,
         "shopee": 1.97,
-        "venda_direta": 3.0
+        "venda_direta": 3
       },
       "fonte_limite": "Produto praia/academia para sazonalidade; preço/custo de simulação editável.",
       "juridico_peca_brl": 0.81,
       "ocultos_peca_brl": 4.32,
-      "folha_13_ferias_peca_brl": 0
+      "folha_13_ferias_peca_brl": 0,
+      "preco_recomendado_brl": {
+        "mercado_livre": 83.21,
+        "shopee": 95.95,
+        "venda_direta": 79.95
+      },
+      "lucro_final_mes_brl": {
+        "mercado_livre": 342.95,
+        "shopee": 295.57,
+        "venda_direta": 449.46
+      }
     }
   ],
   "comecar_do_zero": [
@@ -138,5 +168,21 @@
     "total_mes_brl": 0,
     "regra": "padrão sem funcionário; ao informar funcionários, entra uma vez só em lucro/preço ideal/pizza/exemplos/PDF/CSV/Excel",
     "aviso": "Equipe nos fixos sem 13º/férias para não duplicar."
+  },
+  "preco_recomendado_regra": "Custos da operação + margem saudável padrão de 15%; não sofre influência da meta do usuário. Menor preço que fecha 15% (taxa fixa da Shopee sobe de faixa).",
+  "exemplo_local_sao_leopoldo": {
+    "conferido_em": "2026-12-21",
+    "tecido": {
+      "loja": "Tecidos Bertei",
+      "endereco": "R. São Caetano, 350 - Sala 1, São Leopoldo/RS",
+      "preco_lycra_loja_brl_m": null,
+      "limite": "Preço local não publicado na fonte consultada; referência editável lycra poliamida R$ 39,99/m (post público 13/10/2026)."
+    },
+    "maquina": {
+      "modelo": "Singer M1605",
+      "preco_brl": 899,
+      "fonte": "https://www.lebes.com.br/maquina-de-costura-domestica-6-pontos-singer-m1605-branca-p104362",
+      "limite": "Preço público Lebes conferido em 21/12/2026; lojas locais Singer Casa das Máquinas (R. Dom João Becker, 432) e LT Máquinas (Av. Getúlio Vargas, 918) sem preço publicado na fonte."
+    }
   }
 }

@@ -233,3 +233,26 @@ input[type=color]{width:100%;height:52px;margin-top:6px;border:1.5px solid var(-
 .indice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}.indice-grid a{display:block;padding:14px 12px;border:1px solid var(--linha,#d8e2df);border-radius:14px;text-decoration:none;font-weight:650;color:inherit;background:var(--card,#fff)}.indice-grid a:active{transform:scale(.98)}
 
 .juridico-card{border:2px solid #92400e!important;background:linear-gradient(180deg,color-mix(in srgb,#92400e 7%,var(--card,#fff)),var(--card,#fff))}.juridico-card h2{color:#92400e}
+
+/* 2 lucro final + 5 recomendado + 9 slides */
+.preco-recomendado{font-size:22px;color:var(--teal,#0b7a6e)}
+.exemplo-rec{display:block;font-size:13px;font-weight:800;color:var(--teal,#0b7a6e);margin-top:2px}
+.lucro-final{border:2px solid #0b7a6e;border-radius:22px;padding:20px;margin:28px 0;background:var(--card)}
+.lucro-final-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lucro-final-card{border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.lucro-final-card.sel{outline:3px solid #ffd166}
+.lucro-final-valor{font-size:clamp(38px,9vw,56px);font-weight:950;line-height:1.02;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lucro-final-valor small{font-size:16px;color:var(--mut)}
+.lucro-final-mes{font-size:24px;font-weight:900;margin:6px 0}
+.recomendado-box{background:color-mix(in srgb,#ffd166 28%,transparent);border-radius:14px;padding:10px;font-weight:800}
+.recomendado-box b{font-size:30px}
+.slides-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.slide-card{background:linear-gradient(150deg,#062e2b,#0b7a6e);color:#fff;border-radius:24px;padding:28px 22px;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.slide-card h2{color:#fff;font-size:clamp(30px,7vw,46px);line-height:1.08;margin:8px 0}
+.slide-card .kicker{color:#ffd166}
+.slide-destaque{font-size:clamp(42px,11vw,72px);font-weight:950;color:#ffd166;line-height:1.02;margin:14px 0;overflow-wrap:anywhere}
+.slide-destaque.neg{color:#ffb3ab}
+.slide-linha{font-size:clamp(19px,4.6vw,26px);font-weight:650;line-height:1.35;margin:8px 0}
+#slidesImprimir{display:none}
+@media(max-width:760px){.lucro-final-grid{grid-template-columns:1fr}}
+@media print{#slidesImprimir{display:block}.slide-print{break-after:page;min-height:auto}#slideAtual,.slides-top{display:none}}

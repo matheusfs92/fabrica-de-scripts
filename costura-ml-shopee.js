@@ -214,6 +214,16 @@ function precoIdeal(canal,op){
  let lo=1,hi=3000;const alvo=p=>{const c=conta(canal,{...(op||{}),preco:p});return Math.max(c.margem-S.metaMargem,(c.lucro-S.metaLucro)*2)};
  for(let i=0;i<60;i++){const m=(lo+hi)/2;if(alvo(m)<0)lo=m;else hi=m}return hi;
 }
+function precoRecomendado(canal,op){
+ // Preço recomendado: só custos da operação + margem saudável padrão de 15%.
+ // Não lê metaMargem/metaLucro: mudar a tua meta não muda o recomendado.
+ const alvo=p=>conta(canal,{...(op||{}),preco:p}).margem-15;
+ // Varre primeiro: a taxa fixa da Shopee sobe de faixa e a margem cai de repente;
+ // o recomendado é o MENOR preço que fecha 15%, não um cruzamento depois da faixa.
+ let lo=1,hi=600;
+ for(let p=2;p<=600;p++){if(alvo(p)>=0){lo=p-1;hi=p;break}}
+ for(let i=0;i<50;i++){const m=(lo+hi)/2;if(alvo(m)<0)lo=m;else hi=m}return hi;
+}
 const EXEMPLOS={
  biquini:{nome:'Biquíni conjunto',preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,nota:'Preço dentro da faixa pública dez/2026: Shopee R$ 36,69–79,09 em conjuntos populares e marcas R$ 165,90+. Tecido: lycra poliamida R$ 39,99/m (out/2026); 0,35 m ≈ R$ 14. Bojo/forro/elástico e tempo são estimativa editável.'},
  maio:{nome:'Maiô',preco:119.9,pecas:80,tecido:24,aviamento:7,embalagem:3,tempo:70,nota:'Maiô público dez/2026 de R$ 40,39 promocional a R$ 187,60–399,90 em marcas. Tecido 0,60 m × R$ 39,99 ≈ R$ 24. Forro/bojo/elástico e tempo estimativa editável.'},
@@ -289,21 +299,21 @@ function pizzaHTML(c,compacta){
   return `<button type="button" data-fatia="${n}" class="${sel?'sel':''} ${dim?'dim':''}" aria-pressed="${sel}"><i style="background:${CORES[i%CORES.length]}"></i><span class="nome">${n}</span><span class="val"><b>${pct(v/total*100)} · ${fmt(v)}</b><small>${fmt(v*c.pecas)}/mês</small></span></button>`}).join('');
  return `<div class="${compacta?'print-pizza':'pizza-wrap'}"><svg class="pizza-svg" viewBox="0 0 120 120" role="img" aria-label="Pizza do custo total">${paths}${centro}</svg><div class="legenda">${legenda}</div></div><p class="pizza-nota">${c.lucro>=0?'Fatias somam 100% do preço de '+fmt(c.preco)+'.':'Custo passa do preço: fatias somam 100% do custo total e falta '+fmt(Math.abs(c.lucro))+' por peça.'}</p>`;
 }
-function cardCanal(c,ehMelhor){const sel=CANAL_SEL===c.canal;return `<button type="button" class="card ${sel?'sel':''}" data-canal="${c.canal}" aria-pressed="${sel}"><p class="kicker">${c.envioRotulo}</p><h3>${c.nome}${ehMelhor?'<span class="selo-melhor">★ MELHOR</span>':''}</h3><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small style="font-size:15px;color:var(--mut)"> /peça</small></div><p><b>${fmt(c.lucroMes)}/mês</b> · margem ${pct(c.margem)}<br>Antes dos fixos, jurídico, escondidos e 13º/férias do mês ${fmt(c.antesFixos)} · equilíbrio ${isFinite(c.equilibrio)?c.equilibrio+' peças/mês':'não fecha'}<br>Preço ideal: <b>${fmt(precoIdeal(c.canal))}</b></p></button>`}
+function cardCanal(c,ehMelhor){const sel=CANAL_SEL===c.canal;return `<button type="button" class="card ${sel?'sel':''}" data-canal="${c.canal}" aria-pressed="${sel}"><p class="kicker">${c.envioRotulo}</p><h3>${c.nome}${ehMelhor?'<span class="selo-melhor">★ MELHOR</span>':''}</h3><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small style="font-size:15px;color:var(--mut)"> /peça</small></div><p><b>${fmt(c.lucroMes)}/mês</b> · margem ${pct(c.margem)}<br>Antes dos fixos, jurídico, escondidos e 13º/férias do mês ${fmt(c.antesFixos)} · equilíbrio ${isFinite(c.equilibrio)?c.equilibrio+' peças/mês':'não fecha'}<br>⭐ Preço recomendado: <b class="preco-recomendado">${fmt(precoRecomendado(c.canal))}</b> <small>(custos + 15% de margem, sem tua meta)</small><br>🎯 Preço da tua meta: <b>${fmt(precoIdeal(c.canal))}</b></p></button>`}
 function exemplosJuntos(){
  return Object.entries(EXEMPLOS).map(([k,ex])=>{const cs=canais(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],ativo=k===EXEMPLO_ATIVO;
- return `<article class="exemplo-card ${ativo?'selecionado':''}" data-exemplo-card="${k}"><button type="button" class="exemplo-top exemplo-escolher" data-exemplo-escolher="${k}" aria-pressed="${ativo}" aria-label="Simular ${ex.nome}">${ilustracao(k)}<span class="exemplo-nome">${ex.nome}${ativo?'<span class="exemplo-check" aria-hidden="true">✓ selecionado</span>':''}</span><span>${fmt(ex.preco)} · ${ex.pecas} peças/mês</span><span class="exemplo-dica">Toca para simular ↑</span></button><div class="exemplo-canais" role="group" aria-label="Canal de venda de ${ex.nome}">${cs.map(c=>{const sel=ativo&&CANAL_SEL===c.canal;return `<button type="button" class="exemplo-canal ${c.canal===m.canal?'melhor':''} ${sel?'selecionado':''}" data-exemplo-canal="${k}" data-canal-escolher="${c.canal}" aria-pressed="${sel}" aria-label="Simular ${ex.nome} em ${c.nome}"><small>${c.nome}${c.canal===m.canal?' ★ MELHOR':''}${sel?' · ✓':''}</small><span class="exemplo-valores"><span class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}</span><span class="exemplo-mes">${fmt(c.lucroMes)}/mês · ${pct(c.margem)}</span></span></button>`}).join('')}</div><details class="fonte" ${ativo?'open':''}><summary>Fonte e limite do exemplo</summary><p>${ex.nota}</p></details></article>`}).join('');
+ return `<article class="exemplo-card ${ativo?'selecionado':''}" data-exemplo-card="${k}"><button type="button" class="exemplo-top exemplo-escolher" data-exemplo-escolher="${k}" aria-pressed="${ativo}" aria-label="Simular ${ex.nome}">${ilustracao(k)}<span class="exemplo-nome">${ex.nome}${ativo?'<span class="exemplo-check" aria-hidden="true">✓ selecionado</span>':''}</span><span>${fmt(ex.preco)} · ${ex.pecas} peças/mês</span><span class="exemplo-dica">Toca para simular ↑</span></button><div class="exemplo-canais" role="group" aria-label="Canal de venda de ${ex.nome}">${cs.map(c=>{const sel=ativo&&CANAL_SEL===c.canal;return `<button type="button" class="exemplo-canal ${c.canal===m.canal?'melhor':''} ${sel?'selecionado':''}" data-exemplo-canal="${k}" data-canal-escolher="${c.canal}" aria-pressed="${sel}" aria-label="Simular ${ex.nome} em ${c.nome}"><small>${c.nome}${c.canal===m.canal?' ★ MELHOR':''}${sel?' · ✓':''}</small><span class="exemplo-valores"><span class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}</span><span class="exemplo-mes">${fmt(c.lucroMes)}/mês · ${pct(c.margem)}</span><span class="exemplo-rec">⭐ recomendado ${fmt(precoRecomendado(c.canal,ex))}</span></span></button>`}).join('')}</div><details class="fonte" ${ativo?'open':''}><summary>Fonte e limite do exemplo</summary><p>${ex.nota}</p></details></article>`}).join('');
 }
 function relatorioHTML(){
  const data=new Date().toLocaleString('pt-BR');
  const blocos=Object.values(EXEMPLOS).map(ex=>{const cs=canais(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0];
- return `<div class="print-exemplo"><h2>${ex.nome} — ticket ${fmt(ex.preco)} · ${ex.pecas} peças/mês · melhor: ${m.nome}</h2><div class="print-canais">${cs.map(c=>`<div class="print-canal"><b>${c.nome}</b><div class="lucro ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}/peça</div>${fmt(c.lucroMes)}/mês · margem ${pct(c.margem)}<br><small>${c.envioRotulo}</small></div>`).join('')}</div>${pizzaHTML(m,true)}<p class="mini">Imposto ${fmt(m.impostoMes.total)}/mês (${m.impostoMes.rotulo}) · fixos ${fmt(somaFixos())}/mês · ⚖️ advogado/processo ${fmt(m.juridicoMes)}/mês (${fmt(m.juridicoPeca)}/peça) · 🕳️ custos escondidos ${fmt(m.ocultosMes)}/mês (${fmt(m.ocultosPeca)}/peça) · 🎄 provisão 13º/férias/encargos ${fmt(m.folhaMes)}/mês (${fmt(m.folhaPeca)}/peça) · equilíbrio ${isFinite(m.equilibrio)?m.equilibrio+' peças':'não fecha'} · preço ideal ${fmt(precoIdeal(m.canal,ex))}</p></div>`}).join('');
+ return `<div class="print-exemplo"><h2>${ex.nome} — ticket ${fmt(ex.preco)} · ${ex.pecas} peças/mês · melhor: ${m.nome}</h2><div class="print-canais">${cs.map(c=>`<div class="print-canal"><b>${c.nome}</b><div class="lucro ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}/peça</div>${fmt(c.lucroMes)}/mês · margem ${pct(c.margem)}<br><small>${c.envioRotulo}</small></div>`).join('')}</div>${pizzaHTML(m,true)}<p class="mini">Imposto ${fmt(m.impostoMes.total)}/mês (${m.impostoMes.rotulo}) · fixos ${fmt(somaFixos())}/mês · ⚖️ advogado/processo ${fmt(m.juridicoMes)}/mês (${fmt(m.juridicoPeca)}/peça) · 🕳️ custos escondidos ${fmt(m.ocultosMes)}/mês (${fmt(m.ocultosPeca)}/peça) · 🎄 provisão 13º/férias/encargos ${fmt(m.folhaMes)}/mês (${fmt(m.folhaPeca)}/peça) · equilíbrio ${isFinite(m.equilibrio)?m.equilibrio+' peças':'não fecha'} · ⭐ preço recomendado ${fmt(precoRecomendado(m.canal,ex))} (custos + 15%, sem meta) · 🎯 preço da meta ${fmt(precoIdeal(m.canal,ex))}</p></div>`}).join('');
  return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo, os 5 custos escondidos, provisão 13º/férias/encargos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
 }
 function baixarPDF(){salvar();const r=$('relatorio');if(r)r.innerHTML=relatorioHTML();window.print()}
 function baixarCSV(){
- const linhas=[['exemplo','canal','preco','pecas_mes','lucro_peca','lucro_mes','margem_pct','custo_total_peca','juridico_peca','juridico_mes','ocultos_peca','ocultos_mes','folha_13_ferias_peca','folha_13_ferias_mes','ocultos_detalhe']];
- Object.values(EXEMPLOS).forEach(ex=>canais(ex).forEach(c=>linhas.push([ex.nome,c.nome,c.preco,c.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.custo.toFixed(2),c.juridicoPeca.toFixed(2),c.juridicoMes.toFixed(2),c.ocultosPeca.toFixed(2),c.ocultosMes.toFixed(2),c.folhaPeca.toFixed(2),c.folhaMes.toFixed(2),'prolabore_mes='+c.ocultos.prolaboreMes.toFixed(2)+';perdas_mes='+c.ocultos.perdasMes.toFixed(2)+';equipamento_mes='+c.ocultos.equipamentoMes.toFixed(2)+';alvara_mes='+c.ocultos.alvaraMes.toFixed(2)+';uniforme_exame_treinamento_mes='+c.ocultos.uniformeMes.toFixed(2)])));
+ const linhas=[['exemplo','canal','preco','pecas_mes','lucro_peca','lucro_mes','margem_pct','custo_total_peca','juridico_peca','juridico_mes','ocultos_peca','ocultos_mes','folha_13_ferias_peca','folha_13_ferias_mes','preco_recomendado','preco_meta','ocultos_detalhe']];
+ Object.values(EXEMPLOS).forEach(ex=>canais(ex).forEach(c=>linhas.push([ex.nome,c.nome,c.preco,c.pecas,c.lucro.toFixed(2),c.lucroMes.toFixed(2),c.margem.toFixed(1),c.custo.toFixed(2),c.juridicoPeca.toFixed(2),c.juridicoMes.toFixed(2),c.ocultosPeca.toFixed(2),c.ocultosMes.toFixed(2),c.folhaPeca.toFixed(2),c.folhaMes.toFixed(2),precoRecomendado(c.canal,ex).toFixed(2),precoIdeal(c.canal,ex).toFixed(2),'prolabore_mes='+c.ocultos.prolaboreMes.toFixed(2)+';perdas_mes='+c.ocultos.perdasMes.toFixed(2)+';equipamento_mes='+c.ocultos.equipamentoMes.toFixed(2)+';alvara_mes='+c.ocultos.alvaraMes.toFixed(2)+';uniforme_exame_treinamento_mes='+c.ocultos.uniformeMes.toFixed(2)])));
  const csv=linhas.map(l=>l.join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='costura-ml-shopee.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function alertas(cs){const a=[];cs.forEach(c=>{if(c.lucro<0)a.push(c.nome+' dá prejuízo de '+fmt(Math.abs(c.lucro))+' por peça neste preço.');else if(c.margem<10)a.push(c.nome+' margem apertada: '+pct(c.margem)+'.')});if(S.devolucao>=10)a.push('Devolução/troca alta: grade de tamanho/cor e tabela de medidas precisam estar muito claras.');
@@ -452,6 +462,112 @@ function renderNegocio(cs,m,selC){
  set('fornecedorResultado',`<div class="grade-grid">${forn.map((f,i)=>`<div class="grade-item ${i===0?'ok':''}"><b>${f.nome}${i===0?' ★':''}</b><span>${fmt(f.preco)}/m + frete ${fmt(f.frete)}</span><small>efetivo ${fmt(f.efetivo)}/m · ${fmt(f.custoPeca)}/peça · prazo ${f.prazo} dias · qualidade ${f.qualidade}/5</small></div>`).join('')}</div><p>Comparado pelo custo efetivo do metro já com frete diluído na compra do mês.</p>`);
 }
 
+
+// ---- 2 · LUCRO FINAL grande no fim de cada página + 5 · recomendado ao lado ----
+function montarLucroFinal(){
+ if(typeof document==='undefined'||document.getElementById('lucroFinal'))return;
+ const main=document.querySelector('main');if(!main)return;
+ const sec=document.createElement('section');sec.id='lucroFinal';sec.className='lucro-final';
+ sec.innerHTML=`<h2>🏁 LUCRO FINAL — depois de todas as despesas</h2>
+ <p class="mini">Vendeu, gastou, sobrou. Já desconta tecido, aviamento, perda, teu tempo, máquina, embalagem, comissão, frete, troca, anúncio, imposto, contas fixas, ⚖️ advogado/processo, 🕳️ custos escondidos e 🎄 13º/férias. Verde sobrou, vermelho faltou.</p>
+ <div id="lucroFinalCanais" aria-live="polite"></div>
+ <p class="mini">⭐ <b>Preço recomendado</b> = custos da operação + margem saudável padrão de 15% (de cada R$ 100 vendidos, sobram R$ 15). Ele <b>não sofre influência da tua meta</b>: mudar a meta muda só o 🎯 preço da meta.</p>`;
+ const excel=document.getElementById('baixar-excel');
+ if(excel)main.insertBefore(sec,excel);else main.appendChild(sec);
+}
+function renderLucroFinal(cs){
+ const alvo=document.getElementById('lucroFinalCanais');if(!alvo)return;
+ alvo.innerHTML=`<div class="lucro-final-grid">${cs.map(c=>`<article class="lucro-final-card ${c.canal===CANAL_SEL?'sel':''}">
+  <h3>${c.nome}${c.canal===CANAL_SEL?' · selecionado':''}</h3>
+  <div class="lucro-final-valor ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small> /peça</small></div>
+  <p class="lucro-final-mes ${c.lucroMes>=0?'pos':'neg'}">${fmt(c.lucroMes)}/mês</p>
+  <p>margem ${pct(c.margem)} · preço atual ${fmt(c.preco)} · ${c.pecas} peças/mês</p>
+  <p class="recomendado-box">⭐ Preço recomendado<br><b>${fmt(precoRecomendado(c.canal))}</b></p>
+  <p>🎯 Preço da tua meta: <b>${fmt(precoIdeal(c.canal))}</b></p>
+ </article>`).join('')}</div>`;
+}
+// ---- 7 · Exemplo local real São Leopoldo (fonte e limite, sem inventar preço) ----
+function montarExemploLocal(){
+ const alvo=document.getElementById('exemploLocal');if(!alvo||alvo.dataset.pronto)return;alvo.dataset.pronto='1';
+ alvo.innerHTML=`<h2>📍 Exemplo local — São Leopoldo/RS (conferido em 21/12/2026)</h2>
+ <p class="lead">Onde comprar perto de ti e o que deu para confirmar de preço. Print de preço local de tecido não apareceu em fonte pública nesta conferência: por isso o preço do tecido continua o de referência editável, sem inventar valor da loja.</p>
+ <div class="grid3">
+  <article class="card"><p class="kicker">TECIDO · SÃO LEOPOLDO</p><h3>Tecidos Bertei</h3>
+   <p>R. São Caetano, 350 - Sala 1, São Leopoldo/RS. Loja de tecidos ativa, seg–sex 9h–18h, sáb 9h–17h.</p>
+   <p><b>Preço da lycra na loja: não publicado</b> na fonte consultada. Referência usada na conta: lycra poliamida <b>R$ 39,99/m</b> (mínimo 2 m, post público de 13/10/2026). Confirma na loja e muda o campo preço do metro.</p>
+   <div class="cta"><button class="btn teal" type="button" id="usarTecidoLocal">Usar R$ 39,99/m na conta</button></div>
+   <p class="mini">Fonte: cadastro público da loja (endereço/horário) + post público de preço da lycra. <a href="http://instagram.com/tecidosbertei" rel="noopener">Instagram da loja</a></p></article>
+  <article class="card"><p class="kicker">MÁQUINA · PREÇO PÚBLICO</p><h3>Singer M1605 — R$ 899,00</h3>
+   <p>Máquina doméstica 6 pontos, LED, agulha dupla. Preço público da Lebes conferido em 21/12/2026; a loja atende São Leopoldo (montagem/entrega na cidade).</p>
+   <p>Na conta padrão a máquina estava em R$ 1.326. Com R$ 899 em 36 meses, a depreciação cai e o lucro sobe um pouco por peça.</p>
+   <div class="cta"><button class="btn teal" type="button" id="usarMaquinaLocal">Usar máquina de R$ 899</button></div>
+   <p class="mini">Fonte: <a href="https://www.lebes.com.br/maquina-de-costura-domestica-6-pontos-singer-m1605-branca-p104362" rel="noopener">Lebes — Singer M1605</a>. Preço pode mudar; confirma antes de comprar.</p></article>
+  <article class="card"><p class="kicker">MÁQUINA · SÃO LEOPOLDO</p><h3>Lojas locais de máquina</h3>
+   <p><b>Singer Casa das Máquinas</b> — R. Dom João Becker, 432, São Leopoldo/RS.</p>
+   <p><b>LT Máquinas de Costura</b> — Av. Getúlio Vargas, 918, São Leopoldo/RS.</p>
+   <p>Preço de máquina nova/usada nessas lojas não estava publicado na fonte consultada: pede orçamento, testa a máquina com lycra e só então muda o campo preço da máquina.</p>
+   <p class="mini">Fonte: cadastro público das lojas (endereço/horário), conferido em 21/12/2026.</p></article>
+ </div>
+ <p class="mini" id="exemploLocalStatus" aria-live="polite">Toca num botão para aplicar o valor na simulação deste aparelho. Nada é comprado nem encomendado.</p>`;
+ const bt=document.getElementById('usarTecidoLocal'),bm=document.getElementById('usarMaquinaLocal'),st=document.getElementById('exemploLocalStatus');
+ if(bt)bt.onclick=()=>{S.precoMetro=39.99;preencher();render();if(st)st.innerHTML='<b>✅ Aplicado:</b> lycra a R$ 39,99/m. Confere o preço real na Tecidos Bertei e ajusta se for outro.'};
+ if(bm)bm.onclick=()=>{S.maquinaPreco=899;preencher();render();if(st)st.innerHTML='<b>✅ Aplicado:</b> máquina de R$ 899,00 (Singer M1605, Lebes). Lucro final recalculado.'};
+}
+// ---- 9 · Slides simples gerados dos dados editados ----
+let SLIDE_ATUAL=0;
+function dadosSlides(cs,m,sel){
+ const ex=EXEMPLOS[EXEMPLO_ATIVO];
+ const rec=precoRecomendado(sel.canal),meta=precoIdeal(sel.canal);
+ const partes=Object.entries(sel.partes).filter(([,v])=>v>0.004).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return [
+  {titulo:'Vendeu muito. Sobrou quanto?',destaque:fmt(sel.lucro)+'/peça',linhas:[ex.nome+' a '+fmt(sel.preco)+' no '+sel.nome,sel.pecas+' peças por mês','Lucro final: '+fmt(sel.lucroMes)+'/mês, já pagando todas as despesas.']},
+  {titulo:'Os 3 números',destaque:fmt(sel.lucroMes)+'/mês',linhas:['Vendeu: '+fmt(sel.preco*sel.pecas)+'/mês','Gastou: '+fmt(sel.custo*sel.pecas)+'/mês','Sobrou: '+fmt(sel.lucroMes)+'/mês ('+pct(sel.margem)+' do preço)']},
+  {titulo:'Lucro final por canal',destaque:fmt(m.lucro)+'/peça',linhas:cs.map(c=>c.nome+': '+fmt(c.lucro)+'/peça · '+fmt(c.lucroMes)+'/mês'+(c.canal===m.canal?' ★ melhor':''))},
+  {titulo:'Para onde vai o dinheiro',destaque:fmt(sel.custo)+'/peça',linhas:partes.map(([n,v])=>n+': '+fmt(v)+'/peça')},
+  {titulo:'⭐ Preço recomendado',destaque:fmt(rec),linhas:['Só custos da operação + 15% de margem saudável.','Não sofre influência da tua meta.','Preço atual: '+fmt(sel.preco)+' · 🎯 preço da tua meta: '+fmt(meta)]},
+  {titulo:'Custos que muita gente esquece',destaque:fmt(sel.juridicoPeca+sel.ocultosPeca+sel.folhaPeca)+'/peça',linhas:['⚖️ Advogado/processo: '+fmt(sel.juridicoMes)+'/mês','🕳️ Custos escondidos: '+fmt(sel.ocultosMes)+'/mês','🎄 13º/férias/encargos: '+fmt(sel.folhaMes)+'/mês']},
+  {titulo:'Troca pode comer o lucro',destaque:pct(S.devolucao)+' de troca',linhas:['Provisão de troca: '+fmt(sel.partes['Devolução/troca esperada'])+'/peça','Tabela de medidas clara e grade P–GG certa reduzem troca.','Equilíbrio: '+(isFinite(sel.equilibrio)?sel.equilibrio+' peças/mês':'não fecha neste preço')]},
+  {titulo:'Decisão simples',destaque:m.nome,linhas:['Melhor canal agora: '+m.nome+' com '+fmt(m.lucro)+'/peça.','Preço recomendado nesse canal: '+fmt(precoRecomendado(m.canal))+'.','Confere taxa, tecido e máquina na fonte antes de anunciar.']}
+ ];
+}
+function montarSlides(){
+ const alvo=document.getElementById('slidesCostura');if(!alvo||alvo.dataset.pronto)return;alvo.dataset.pronto='1';
+ alvo.innerHTML=`<div class="slides-top"><button class="btn" type="button" id="slideAnterior">← Anterior</button><b id="slideContador"></b><button class="btn" type="button" id="slideProximo">Próximo →</button></div>
+ <div id="slideAtual" aria-live="polite"></div>
+ <div class="cta"><button class="btn teal" type="button" id="slidePng">⬇ PNG deste slide</button><button class="btn" type="button" id="slidesPdf">⬇ Baixar PDF dos slides</button></div>
+ <p class="mini">Slides gerados dos dados que tu editaste neste aparelho. Muda preço, peças ou custo na calculadora e volta aqui: atualiza sozinho.</p>
+ <div id="slidesImprimir"></div>`;
+ document.getElementById('slideAnterior').onclick=()=>{SLIDE_ATUAL=Math.max(0,SLIDE_ATUAL-1);render()};
+ document.getElementById('slideProximo').onclick=()=>{SLIDE_ATUAL=SLIDE_ATUAL+1;render()};
+ document.getElementById('slidePng').onclick=baixarSlidePng;
+ document.getElementById('slidesPdf').onclick=()=>window.print();
+}
+function renderSlides(cs,m,sel){
+ const alvo=document.getElementById('slideAtual');if(!alvo)return;
+ const slides=dadosSlides(cs,m,sel);
+ SLIDE_ATUAL=Math.min(Math.max(0,SLIDE_ATUAL),slides.length-1);
+ const s=slides[SLIDE_ATUAL];
+ document.getElementById('slideContador').textContent=(SLIDE_ATUAL+1)+' de '+slides.length;
+ alvo.innerHTML=`<article class="slide-card"><p class="kicker">COSTURA QUE VENDE · SLIDE ${SLIDE_ATUAL+1}</p><h2>${s.titulo}</h2><div class="slide-destaque ${sel.lucro>=0?'pos':'neg'}">${s.destaque}</div>${s.linhas.map(l=>`<p class="slide-linha">${l}</p>`).join('')}</article>`;
+ const imp=document.getElementById('slidesImprimir');
+ if(imp)imp.innerHTML=slides.map((x,i)=>`<article class="slide-card slide-print"><p class="kicker">COSTURA QUE VENDE · SLIDE ${i+1}</p><h2>${x.titulo}</h2><div class="slide-destaque">${x.destaque}</div>${x.linhas.map(l=>`<p class="slide-linha">${l}</p>`).join('')}</article>`).join('');
+}
+function baixarSlidePng(){
+ const cs=canais(),m=melhor(),sel=cs.find(c=>c.canal===CANAL_SEL)||m;
+ const s=dadosSlides(cs,m,sel)[SLIDE_ATUAL];
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+ x.fillStyle='#062e2b';x.fillRect(0,0,1080,1350);x.fillStyle='#ffd166';x.fillRect(0,0,1080,18);
+ x.fillStyle='#ffffff';x.font='800 34px system-ui,sans-serif';x.fillText('COSTURA QUE VENDE',64,110);
+ x.font='950 72px system-ui,sans-serif';
+ const titulo=s.titulo.split(' ');let linha='',y=230;
+ titulo.forEach(p=>{if((linha+' '+p).length>18){x.fillText(linha.trim(),64,y);y+=88;linha=p}else linha+=' '+p});
+ if(linha.trim()){x.fillText(linha.trim(),64,y);y+=60}
+ x.fillStyle='#ffd166';x.font='950 96px system-ui,sans-serif';x.fillText(s.destaque,64,y+110);y+=230;
+ x.fillStyle='#ffffff';x.font='600 42px system-ui,sans-serif';
+ s.linhas.forEach(l=>{const palavras=l.split(' ');let t='';palavras.forEach(p=>{if((t+' '+p).length>34){x.fillText(t.trim(),64,y);y+=58;t=p}else t+=' '+p});if(t.trim()){x.fillText(t.trim(),64,y);y+=78}});
+ const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='costura-slide-'+(SLIDE_ATUAL+1)+'.png';a.click();
+}
+
 function render(){
  const td=custoTecidoDetalhado();const el=document.getElementById('tecidoDetalhado');
  if(el)el.innerHTML='<p>Tecido principal: '+S.metragem+' m × '+fmt(S.precoMetro)+'/m = <b>'+fmt(td.tecido)+'</b> · forro '+S.forroMetro+' m × '+fmt(S.precoForro)+' = <b>'+fmt(td.forro)+'</b> · bojo '+fmt(S.bojo)+' + elástico '+fmt(S.elastico)+' + linha '+fmt(S.linha)+' + etiqueta '+fmt(S.etiqueta)+' = <b>'+fmt(td.aviamento)+'</b>. Total material detalhado: <b>'+fmt(td.total)+'/peça</b> antes da perda/corte. Largura de referência '+S.largura+' m.</p>';
@@ -465,12 +581,12 @@ function render(){
  const imp=impostoMes(S.preco*S.pecas);set('impostoResultado',`<p><b>${imp.rotulo}</b>: ${fmt(imp.total)}/mês · alíquota efetiva ${pct(imp.efetiva)} · ${fmt(imp.total/Math.max(1,S.pecas))}/peça.</p><ul>${Object.entries(imp.detalhe).map(([k,v])=>'<li>'+k+': '+fmt(v)+'</li>').join('')}</ul>${imp.aviso?'<p class="alerta">'+imp.aviso+'</p>':''}`);
  set('regimesComparados',['mei','simples','presumido','real'].map(r=>{const i=impostoMes(S.preco*S.pecas,r);return `<article class="card"><h3>${i.rotulo}</h3><div class="lucro-grande" style="font-size:30px">${fmt(i.total)}/mês</div><p>${pct(i.efetiva)} da receita</p></article>`}).join(''));
  set('zeroResultado',ZERO.map(z=>{const payback=m.lucroMes>0?z.inicial/m.lucroMes:Infinity;return `<article class="card"><h3>${z.nome}</h3><div class="lucro-grande" style="font-size:32px">${fmt(z.inicial)}</div><p>${z.detalhe}</p><p>Custo extra mensal estimado: ${fmt(z.mensalExtra)} · payback no melhor canal: <b>${isFinite(payback)?payback.toLocaleString('pt-BR',{maximumFractionDigits:1})+' meses':'não fecha'}</b></p></article>`}).join(''));
- set('decisaoResultado',`<p>Melhor canal agora: <b>${m.nome}</b>, ${fmt(m.lucro)}/peça e ${fmt(m.lucroMes)}/mês. Preço ideal para meta: ML ${fmt(precoIdeal('ml'))} · Shopee ${fmt(precoIdeal('shopee'))} · Direta ${fmt(precoIdeal('direta'))}.</p>`);
+ set('decisaoResultado',`<p>Melhor canal agora: <b>${m.nome}</b>, ${fmt(m.lucro)}/peça e ${fmt(m.lucroMes)}/mês. ⭐ Preço recomendado (custos + 15%, sem tua meta): ML ${fmt(precoRecomendado('ml'))} · Shopee ${fmt(precoRecomendado('shopee'))} · Direta ${fmt(precoRecomendado('direta'))}. 🎯 Preço da tua meta: ML ${fmt(precoIdeal('ml'))} · Shopee ${fmt(precoIdeal('shopee'))} · Direta ${fmt(precoIdeal('direta'))}.</p>`);
  document.querySelectorAll('[data-envio-ml]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioMl===S.envioML));
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioShopee===S.envioShopee));
  const fo=$('flexOut');if(fo)fo.textContent=S.flex+'% loja · '+(100-S.flex)+'% plataforma';
  const dO=$('diretaOut');if(dO)dO.textContent=S.diretaMix+'% direta/off · '+(100-S.diretaMix)+'% apps';
- sincronizarDeck(cs); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura();
+ sincronizarDeck(cs); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura(); renderLucroFinal(cs); renderSlides(cs,m,selC);
  document.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.canal;FATIA_SEL=null;render()});
  document.querySelectorAll('[data-fatia]').forEach(el=>el.onclick=()=>{FATIA_SEL=FATIA_SEL===el.dataset.fatia?null:el.dataset.fatia;render()});
  document.querySelectorAll('[data-exemplo-escolher]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploEscolher,null,true));
@@ -491,7 +607,7 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  preencher();
  const tema=$('tema');const aplicarTema=()=>{const escuro=localStorage.getItem('costuraTema')==='escuro';document.documentElement.classList.toggle('dark',escuro);if(tema)tema.textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro'};aplicarTema();
  if(tema)tema.onclick=()=>{localStorage.setItem('costuraTema',document.documentElement.classList.contains('dark')?'claro':'escuro');aplicarTema()};
- montarDeck();
+ montarDeck(); montarLucroFinal(); montarExemploLocal(); montarSlides();
  document.querySelectorAll('input,select').forEach(e=>{if(e.id==='deckPreco'||e.id==='deckPecas')return;e.addEventListener('input',render);e.addEventListener('change',render)});
  document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemplo));
  document.querySelectorAll('[data-envio-ml]').forEach(b=>b.onclick=()=>{S.envioML=b.dataset.envioMl;salvar();render()});
@@ -511,4 +627,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
