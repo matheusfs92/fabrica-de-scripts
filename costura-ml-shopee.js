@@ -2,7 +2,7 @@
 const $=id=>typeof document==='undefined'?null:document.getElementById(id);
 const fmt=v=>(v<0?'-R$ ':'R$ ')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15};
+const PADRAO={preco:89.9,pecas:120,tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:5,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:25,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:90,fixoInternet:80,fixoEquipe:0,fixoContador:120,fixoSoftware:49,fixoMarketing:150,fixoOutros:60,regime:'simples',anexo:'I',rbt12:129456,dasMei:76,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12};
 let S={...PADRAO};
 try{Object.assign(S,JSON.parse(localStorage.getItem('costuraMLShopeeV1')||'{}'))}catch(e){}
 const num=id=>{const e=$(id);const v=e?parseFloat(String(e.value).replace(',','.')):S[id];return isFinite(v)?v:0};
@@ -105,7 +105,13 @@ const ZERO=[
  {nome:'Enxuto com máquina nova',inicial:4300,mensalExtra:70,detalhe:'Máquina doméstica nova na faixa pública R$ 899–1.430, acessórios, estoque inicial maior, embalagem, fotos/anúncios e giro.'},
  {nome:'Comprar tudo novo',inicial:9800,mensalExtra:180,detalhe:'Máquina doméstica forte + overloque, mesa/corte, ferro, estoque por cor/tamanho, embalagem, identidade/fotos, sistema e giro maior.'}
 ];
+function custoTecidoDetalhado(){
+ const tecido=S.metragem*S.precoMetro,forro=S.forroMetro*S.precoForro,avi=S.bojo+S.elastico+S.linha+S.etiqueta;
+ return{tecido,forro,aviamento:avi,total:tecido+forro+avi};
+}
 function render(){
+ const td=custoTecidoDetalhado();const el=document.getElementById('tecidoDetalhado');
+ if(el)el.innerHTML='<p>Tecido principal: '+S.metragem+' m × '+fmt(S.precoMetro)+'/m = <b>'+fmt(td.tecido)+'</b> · forro '+S.forroMetro+' m × '+fmt(S.precoForro)+' = <b>'+fmt(td.forro)+'</b> · bojo '+fmt(S.bojo)+' + elástico '+fmt(S.elastico)+' + linha '+fmt(S.linha)+' + etiqueta '+fmt(S.etiqueta)+' = <b>'+fmt(td.aviamento)+'</b>. Total material detalhado: <b>'+fmt(td.total)+'/peça</b> antes da perda/corte. Largura de referência '+S.largura+' m.</p>';
  salvar();const cs=canais(),m=melhor();
  const set=(id,html)=>{const e=$(id);if(e)e.innerHTML=html};
  set('resultadoCanais',cs.map(cardCanal).join(''));
@@ -138,9 +144,10 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemplo));
  document.querySelectorAll('[data-envio-ml]').forEach(b=>b.onclick=()=>{S.envioML=b.dataset.envioMl;salvar();render()});
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.onclick=()=>{S.envioShopee=b.dataset.envioShopee;salvar();render()});
+ const at=document.getElementById('aplicarTecido');if(at)at.onclick=()=>{const td=custoTecidoDetalhado();S.tecido=+(td.tecido+td.forro).toFixed(2);S.aviamento=+td.aviamento.toFixed(2);preencher();render()};
  document.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=baixarPDF);
  document.querySelectorAll('[data-csv]').forEach(b=>b.onclick=baixarCSV);
  const sc=$('salvarCenario');if(sc)sc.onclick=cenarioSalvar;
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,ZERO,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,ZERO,custoTecidoDetalhado,setS:v=>{Object.assign(S,v)},getS:()=>S};
