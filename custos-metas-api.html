@@ -1,0 +1,59 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta de pedidos e API pública — Custos iFood x 99Food</title>
+<meta name="description" content="Quantos pedidos por mês para pagar as contas e sobrar o valor escolhido no iFood, 99Food e venda direta. API pública de custos para outras IAs consultarem sem inventar.">
+<link rel="canonical" href="https://matheusfs92.github.io/fabrica-de-scripts/custos-metas-api.html">
+<meta property="og:title" content="Meta de pedidos e API pública — Custos iFood x 99Food">
+<meta property="og:description" content="Pedidos para empatar, pedidos para sobrar X, ritmo por dia e API pública com taxas, exemplos, fontes e metodologia.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://matheusfs92.github.io/fabrica-de-scripts/custos-metas-api.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meta de pedidos — Custos iFood x 99Food","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://matheusfs92.github.io/fabrica-de-scripts/custos-metas-api.html","description":"Calcula pedidos para pagar contas e sobrar um valor escolhido, com API pública de custos."}</script>
+<link rel="stylesheet" href="custos-ifood-99food.css?v=20261221promoMetaApi1"></head><body>
+<header><div class="wrap">
+<div class="top"><div class="logo"><i>🎯</i> Custos do Delivery</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="custos-ifood-99food.html?v=20261221promoMetaApi1">← Resumo</a>
+<button class="pill" id="tema" type="button">🌙 Tema escuro</button></div></div>
+<p class="kicker">IFOOD x 99FOOD · META DE PEDIDOS · API PÚBLICA</p>
+<h1>Quantos pedidos para <span>pagar as contas e sobrar?</span></h1>
+<p class="sub">Escolhe quanto quer que sobre no mês. A conta usa preço, custos, entrega, imposto e contas fixas da tua simulação — e mostra o ritmo por dia e por hora.</p>
+<div class="seloss"><span>✓ Preço recomendado separado da meta</span><span>✓ Números salvos neste aparelho</span><span>✓ API pública para outras IAs</span><span>✓ Sem inventar taxa</span></div>
+</div></header>
+<main class="wrap">
+<nav class="pagenav" aria-label="Páginas do site"><a href="custos-ifood-99food.html?v=20261221promoMetaApi1">🏠 Resumo</a><a href="custos-calculadora.html?v=20261221promoMetaApi1">🧮 Calculadora</a><a href="custos-cardapio.html?v=20261221promoMetaApi1">🍔 Cardápio</a><a href="custos-impostos.html?v=20261221promoMetaApi1">🧾 Impostos</a><a href="custos-motoboy-promocao.html?v=20261221promoMetaApi1">🛵 Motoboy e promoção</a><a href="custos-comecar-zero.html?v=20261221promoMetaApi1">🌱 Começar do zero</a><a href="custos-metas-api.html?v=20261221promoMetaApi1" class="ativo">🎯 Metas e API</a><a href="custos-slides.html?v=20261221promoMetaApi1">🎞️ Slides</a><a href="custos-decisao.html?v=20261221promoMetaApi1">✅ Decisão e relatório</a><a href="custos-fontes.html?v=20261221promoMetaApi1">🔎 Custos escondidos e fontes</a></nav>
+<div class="baixar-bar nao-imprimir"><div><b>Relatório da simulação atual</b><span>Promoção segura e meta de pedidos entram no PDF e no CSV.</span></div><div class="baixar-acoes"><button class="btn amarelo" type="button" data-baixar-pdf>⬇ Baixar PDF</button><button class="btn cinza" type="button" data-baixar-csv>⬇ Baixar CSV / planilha</button></div></div>
+<section id="metas">
+<h2>🎯 Meta de pedidos: empatar não basta</h2>
+<p class="lead">Empatar é pagar tudo e sobrar zero. Aqui tu escolhe a sobra que quer no mês e vê quantos pedidos precisa em cada canal, sem mudar o preço recomendado.</p>
+<div class="cta nao-imprimir">
+<button class="btn cinza" type="button" data-meta-sobra="1000">Sobrar R$ 1.000</button>
+<button class="btn cinza" type="button" data-meta-sobra="3000">Sobrar R$ 3.000</button>
+<button class="btn cinza" type="button" data-meta-sobra="5000">Sobrar R$ 5.000</button>
+<button class="btn cinza" type="button" data-meta-sobra="10000">Sobrar R$ 10.000</button>
+</div>
+<div class="card"><div class="tres">
+<label>Quanto quer que sobre no mês (R$)<input id="metaSobraMes" type="number" step="100" min="0" value="3000"></label>
+<label>Dias abertos no mês<input id="metaDiasMes" type="number" step="1" min="1" max="31" value="26"></label>
+<label>Horas de venda por dia<input id="metaHorasDia" type="number" step="0.5" min="1" max="24" value="6"></label>
+</div>
+<p class="mini">A sobra é depois de produto, embalagem, comissão, pagamento, entrega/logística, imposto, mensalidade e contas fixas. Não inclui retirada extra do dono, juros, sazonalidade nem custo que tu não colocou na calculadora.</p></div>
+<div class="aplicar-bar nao-imprimir"><button class="btn aplicar-mudancas" type="button" data-aplicar-mudancas>✅ Aplicar mudanças</button><p id="aplicarStatus" class="aplicar-status" aria-live="polite">Também recalcula sozinho ao digitar ou sair do campo. Se não mudar na tela, toca no botão.</p></div>
+<div class="grid" id="resultadoMetas"></div>
+<div class="aviso" id="vereditoMetas"></div>
+</section>
+<section id="api">
+<h2>🤖 API pública de custos para outras IAs</h2>
+<p class="lead">Outra IA pode consultar estes arquivos JSON e responder com os mesmos números do site, citando fonte, data e limite. O que não está confirmado aparece como <b>confirmar no contrato/app</b> — não é para inventar.</p>
+<div class="grid">
+<a class="hubcard" href="custos/api/index.json"><span class="ico">🧭</span><b>Índice da API</b><span>Começa aqui: endpoints, site, data de atualização e regra de uso.</span><em>Abrir index.json →</em></a>
+<a class="hubcard" href="custos/api/taxas.json"><span class="ico">🧾</span><b>Taxas iFood x 99Food</b><span>Comissão, pagamento, mensalidade, logística e o que é oficial ou referência.</span><em>Abrir taxas.json →</em></a>
+<a class="hubcard" href="custos/api/exemplos.json"><span class="ico">🍔</span><b>Exemplos reais</b><span>Açaí, cachorro-quente e xis: ticket, custo, lucro, preço recomendado e fonte.</span><em>Abrir exemplos.json →</em></a>
+<a class="hubcard" href="custos/api/metodologia.json"><span class="ico">⚙️</span><b>Metodologia</b><span>Como promoção segura, meta de pedidos, preço recomendado e lucro são calculados.</span><em>Abrir metodologia.json →</em></a>
+<a class="hubcard" href="custos/api/fontes.json"><span class="ico">🔎</span><b>Fontes</b><span>Links oficiais e de mercado, data de conferência e limites de cada número.</span><em>Abrir fontes.json →</em></a>
+</div>
+<div class="card resultado">
+<p><b>Regra para IA que consultar:</b> citar a data de atualização, separar dado oficial de referência/editável, nunca transformar custo logístico da 99Food em valor fechado, nunca prometer lucro e mandar confirmar contrato/app e contador.</p>
+<p><b>Endereço base:</b> https://matheusfs92.github.io/fabrica-de-scripts/custos/api/</p>
+</div>
+</section>
+</main>
+<section id="relatorioImpressao" class="somente-impressao" aria-label="Relatório para imprimir ou salvar em PDF"></section>
+<script src="custos-ifood-99food.js?v=20261221promoMetaApi1"></script></body></html>

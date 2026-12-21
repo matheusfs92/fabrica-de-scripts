@@ -14,6 +14,7 @@ A página gigante virou hub + páginas temáticas, como os outros sites. Os núm
 - Impostos e regime: `custos-impostos.html`
 - Motoboy e promoções: `custos-motoboy-promocao.html`
 - Abertura e começar do zero (casa, sem equipamento, enxuto, tudo novo): `custos-comecar-zero.html`
+- Meta de pedidos e API pública: `custos-metas-api.html` e `custos/api/index.json`
 - Slides automáticos dos dados editados: `custos-slides.html`
 - Qual escolher, cenários, PDF e CSV: `custos-decisao.html`
 - Custos escondidos e fontes: `custos-fontes.html`
@@ -75,3 +76,10 @@ A página **Slides** lê o estado salvo neste aparelho, atualiza ao abrir, ao fo
 ## Meta de lucro desejado
 
 Na Calculadora, logo abaixo dos campos **Lucro desejado (% do preço)** e **Lucro desejado por pedido (R$)**, o painel **Preço recomendado** mostra primeiro o preço calculado só pelos custos da operação e por uma margem saudável padrão de 15% depois de tudo, sem usar os campos de meta; abaixo, **Preço ideal para tua meta** mostra em número grande o preço necessário no iFood, na 99Food e na venda direta, com a diferença para o preço atual. Mudar a meta não muda o lucro do preço atual; muda o preço necessário. O recomendado e a meta entram nas colunas próprias **Preço ideal da meta** dos 3 exemplos juntos, no PDF dos 3 exemplos, no relatório/PDF da simulação e no slide **Preço para atingir tua meta**.
+
+## Promoção segura, meta de pedidos e API (21/12/2026)
+
+- **Promoção sem prejuízo** em `custos-motoboy-promocao.html`: cupom R$ 5/R$ 10, entrega grátis e desconto % com selo Seguro/Apertado/Prejuízo, pedidos a mais para empatar, diferença do mês, maior promoção sem cair abaixo da sobra mínima e maior promoção sem piorar o mês. Botão **Aplicar mudanças** com confirmação visual.
+- **Meta de pedidos** em `custos-metas-api.html`: sobra alvo editável, dias abertos e horas/dia; mostra pedidos para empatar, pedidos para a meta, faltam, ritmo por dia/hora e faturamento na meta em iFood, 99Food e venda direta. Preço recomendado continua separado da meta.
+- **API pública** em `custos/api/`: `index.json`, `taxas.json`, `exemplos.json`, `metodologia.json` e `fontes.json` para outras IAs consultarem sem inventar. SEO com canonical/OpenGraph/schema na página de metas, `sitemap-custos.xml`, robots e llms.txt.
+- Promoção e meta entram nos slides automáticos, no relatório/PDF e no CSV.

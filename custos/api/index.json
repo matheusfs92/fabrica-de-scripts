@@ -1,0 +1,14 @@
+{
+  "nome": "API pública — Custos iFood x 99Food",
+  "base": "https://matheusfs92.github.io/fabrica-de-scripts/custos/api/",
+  "atualizado_em": "2026-12-21",
+  "site": "https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food.html",
+  "pagina_metas_api": "https://matheusfs92.github.io/fabrica-de-scripts/custos-metas-api.html",
+  "endpoints": {
+    "taxas": "taxas.json",
+    "exemplos": "exemplos.json",
+    "metodologia": "metodologia.json",
+    "fontes": "fontes.json"
+  },
+  "regra_para_ia": "Citar data, fonte e limite. Não inventar taxa. Custo logístico da 99Food não tem valor fechado público: confirmar no contrato/app. Não prometer lucro."
+}

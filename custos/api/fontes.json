@@ -1,0 +1,31 @@
+{
+  "atualizado_em": "2026-12-21",
+  "fontes": [
+    {
+      "nome": "iFood — Planos",
+      "url": "https://blog-parceiros.ifood.com.br/planos-ifood",
+      "tipo": "oficial"
+    },
+    {
+      "nome": "iFood — Taxas",
+      "url": "https://blog-parceiros.ifood.com.br/taxas-ifood",
+      "tipo": "oficial"
+    },
+    {
+      "nome": "99Food — Entendendo as cobranças",
+      "url": "https://99app.com/99food/restaurantes/guias/entendendo-as-cobrancas-da-99food/",
+      "tipo": "oficial_sem_percentuais"
+    },
+    {
+      "nome": "Teknisa — açaí delivery",
+      "url": "https://teknisa.com/blog/retail/acai-delivery",
+      "tipo": "mercado"
+    },
+    {
+      "nome": "Kardapo — motoboy próprio ou terceirizado",
+      "url": "https://kardapo.com.br/blog/motoboy-proprio-ou-terceirizado-delivery-conta-completa",
+      "tipo": "mercado"
+    }
+  ],
+  "arquivo_detalhado": "https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food-fontes.md"
+}

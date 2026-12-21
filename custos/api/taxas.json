@@ -1,0 +1,56 @@
+{
+  "atualizado_em": "2026-12-21",
+  "moeda": "BRL",
+  "ifood": {
+    "status": "oficial_conferido_2026-12-20",
+    "pagamento_online_pct": 3.2,
+    "planos": {
+      "basico": {
+        "quem_entrega": "loja",
+        "comissao_pct": 12,
+        "mensalidade_brl": 110
+      },
+      "entrega": {
+        "quem_entrega": "plataforma",
+        "comissao_pct": 23,
+        "mensalidade_brl": 150
+      },
+      "flex": {
+        "quem_entrega": "misto",
+        "comissao_pct_area_propria": 12,
+        "comissao_pct_area_parceira": 23,
+        "mensalidade_brl": 150
+      }
+    },
+    "mensalidade_regra": "só acima de R$ 1.800/mês; primeiro mês grátis para novo cadastro",
+    "limite": "Pode variar por categoria, região, volume e condições comerciais. Confirmar no Portal do Parceiro/contrato."
+  },
+  "food99": {
+    "status": "guia_oficial_sem_percentuais_e_percentuais_de_referencia_cadastro_guias",
+    "pagamento_online_pct_referencia": 3.2,
+    "planos": {
+      "entrega": {
+        "quem_entrega": "plataforma",
+        "comissao_pct_referencia": 8.9,
+        "custo_logistico": "por distância/pedido, sem valor fechado público; confirmar no contrato/app"
+      },
+      "basico": {
+        "quem_entrega": "loja",
+        "comissao_pct_referencia": 10.9
+      },
+      "flex": {
+        "quem_entrega": "misto",
+        "comissao": "a do modelo que entregou"
+      }
+    },
+    "mensalidade_anunciada_brl": 0,
+    "mensalidade_referencia_riscada_brl": 150,
+    "saque_semanal_anunciado_pct": 0,
+    "saque_referencia_riscada_pct": 1.59,
+    "limite": "Percentuais são referência lida no cadastro/guias no fim de 2026. O número que vale é o do contrato/portal da loja."
+  },
+  "preco_recomendado": {
+    "margem_saudavel_padrao_pct": 15,
+    "regra": "Calculado só pelos custos da operação e margem padrão de 15% depois de tudo. Não usa a meta editável do usuário."
+  }
+}

@@ -1,8 +1,8 @@
 
 // ===== Páginas temáticas: dados compartilhados no aparelho =====
-const PAGINAS_CUSTOS={comparativo:'custos-ifood-99food.html',calculadora:'custos-calculadora.html',direta:'custos-calculadora.html',cardapio:'custos-cardapio.html',impostos:'custos-impostos.html',motoboy:'custos-motoboy-promocao.html',promocoes:'custos-motoboy-promocao.html',abertura:'custos-comecar-zero.html','comecar-zero':'custos-comecar-zero.html',decisao:'custos-decisao.html',cenarios:'custos-decisao.html',escondidos:'custos-fontes.html',fontes:'custos-fontes.html'};
-const PADROES_CUSTOS={"preco": {"kind": "input", "value": "28.90", "checked": false}, "itens": {"kind": "input", "value": "1", "checked": false}, "pedidos": {"kind": "input", "value": "600", "checked": false}, "custoProduto": {"kind": "input", "value": "24", "checked": false}, "embalagem": {"kind": "input", "value": "2.60", "checked": false}, "lucroDesejado": {"kind": "input", "value": "15", "checked": false}, "lucroDesejadoReais": {"kind": "input", "value": "4", "checked": false}, "entregaPropria": {"kind": "input", "value": "8", "checked": false}, "logistico99": {"kind": "input", "value": "6", "checked": false}, "promo": {"kind": "input", "value": "0", "checked": false}, "promoPct": {"kind": "input", "value": "0", "checked": false}, "outrosPedido": {"kind": "input", "value": "0", "checked": false}, "flexLoja": {"kind": "input", "value": "50", "checked": false}, "mixDireta": {"kind": "input", "value": "0", "checked": false}, "mensalIf": {"kind": "input", "value": "150", "checked": false}, "mensal99": {"kind": "input", "value": "0", "checked": false}, "saque99": {"kind": "input", "value": "0", "checked": false}, "fixoAluguel": {"kind": "input", "value": "1800", "checked": false}, "fixoEnergia": {"kind": "input", "value": "700", "checked": false}, "fixoInternet": {"kind": "input", "value": "100", "checked": false}, "fixoEquipe": {"kind": "input", "value": "2000", "checked": false}, "fixoContador": {"kind": "input", "value": "200", "checked": false}, "fixoSoftware": {"kind": "input", "value": "80", "checked": false}, "fixoGas": {"kind": "input", "value": "300", "checked": false}, "fixoManutencao": {"kind": "input", "value": "150", "checked": false}, "fixoMarketing": {"kind": "input", "value": "200", "checked": false}, "rbt12": {"kind": "input", "value": "208080", "checked": false}, "dasMei": {"kind": "input", "value": "82", "checked": false}, "comprasNotaPct": {"kind": "input", "value": "33", "checked": false}, "icms": {"kind": "input", "value": "12", "checked": false}, "mono": {"kind": "input", "value": "15", "checked": false}, "margemReal": {"kind": "input", "value": "10", "checked": false}, "aliquotaManual": {"kind": "input", "value": "6", "checked": false}, "usarManual": {"kind": "checkbox", "value": "", "checked": false}, "motoDistancia": {"kind": "input", "value": "4", "checked": false}, "motoVelocidade": {"kind": "input", "value": "24", "checked": false}, "motoEspera": {"kind": "input", "value": "6", "checked": false}, "motoHora": {"kind": "input", "value": "22", "checked": false}, "motoCombustivel": {"kind": "input", "value": "6.20", "checked": false}, "motoConsumo": {"kind": "input", "value": "35", "checked": false}, "motoManutencaoKm": {"kind": "input", "value": "0.25", "checked": false}, "motoFixoMes": {"kind": "input", "value": "180", "checked": false}, "motoPedidosSaida": {"kind": "input", "value": "1.5", "checked": false}, "motoEntregasMes": {"kind": "input", "value": "600", "checked": false}, "motoTaxaCliente": {"kind": "input", "value": "6", "checked": false}, "motoChuvaTempo": {"kind": "input", "value": "35", "checked": false}, "motoChuvaAdicional": {"kind": "input", "value": "20", "checked": false}, "motoPicoTempo": {"kind": "input", "value": "25", "checked": false}, "motoPicoAdicional": {"kind": "input", "value": "15", "checked": false}, "promoValor": {"kind": "input", "value": "5", "checked": false}, "promoParteLoja": {"kind": "input", "value": "100", "checked": false}, "promoPedidosBase": {"kind": "input", "value": "600", "checked": false}, "promoCobertura": {"kind": "input", "value": "100", "checked": false}, "promoAumento": {"kind": "input", "value": "20", "checked": false}, "promoEntregaValor": {"kind": "input", "value": "8", "checked": false}, "nomeCenario": {"kind": "input", "value": "", "checked": false}, "aberturaLegal": {"kind": "input", "value": "2500", "checked": false}, "aberturaEquipamentos": {"kind": "input", "value": "18000", "checked": false}, "aberturaEstoque": {"kind": "input", "value": "4000", "checked": false}, "aberturaFachada": {"kind": "input", "value": "3500", "checked": false}, "aberturaMotoboy": {"kind": "input", "value": "1500", "checked": false}, "aberturaGiro": {"kind": "input", "value": "10000", "checked": false}, "aberturaReforma": {"kind": "input", "value": "8000", "checked": false}, "aberturaTreinamento": {"kind": "input", "value": "1500", "checked": false}, "aberturaOutros": {"kind": "input", "value": "2000", "checked": false}, "zeroAluguel": {"kind": "input", "value": "1800", "checked": false}, "zeroGiroMeses": {"kind": "input", "value": "2", "checked": false}, "zeroReservaPct": {"kind": "input", "value": "10", "checked": false}, "zeroCozinhaMes": {"kind": "input", "value": "1200", "checked": false}, "zeroCasaMes": {"kind": "input", "value": "250", "checked": false}, "zeroCasaAjuste": {"kind": "input", "value": "0", "checked": false}, "diretaPedidos": {"kind": "input", "value": "300", "checked": false}, "diretaPagamentoPct": {"kind": "input", "value": "1.5", "checked": false}, "diretaEntrega": {"kind": "input", "value": "8", "checked": false}, "diretaMarketing": {"kind": "input", "value": "300", "checked": false}, "diretaFerramenta": {"kind": "input", "value": "49", "checked": false}, "diretaDescontoPct": {"kind": "input", "value": "0", "checked": false}, "planoIf": {"kind": "select", "value": "entrega", "options": ["basico", "entrega", "flex"]}, "plano99": {"kind": "select", "value": "entrega", "options": ["entrega", "basico", "flex"]}, "regime": {"kind": "select", "value": "simples", "options": ["mei", "simples", "presumido", "real"]}, "anexo": {"kind": "select", "value": "I", "options": ["I", "II", "III"]}, "promoTipo": {"kind": "select", "value": "cupom5", "options": ["cupom5", "cupom10", "entrega", "desconto"]}, "canalPayback": {"kind": "select", "value": "melhor", "options": ["melhor", "if", "99", "direta"]}, "zeroNicho": {"kind": "select", "value": "xis", "options": ["acai", "cachorro", "xis"]}, "zeroCenario": {"kind": "select", "value": "casa", "options": ["casa", "sem", "enxuto", "padrao"]}};
-const IDS_SAIDA_CUSTOS=["adicionarItem", "alertas", "alertasDireta", "anexo", "avisoCenario", "baixarCsv", "busca", "canalPayback", "comparativoRegimes", "comparativoZero", "exemplosJuntos", "custos", "grafico", "imprimirRelatorio", "listaCardapio", "listaCenarios", "motoDistancia", "nomeCenario", "notaAbertura", "notaExemplo", "notaSensibilidade", "notaZero", "promoTipo", "promoValor", "recomendacao", "regime", "relatorioAtual", "relatorioImpressao", "restaurarCardapio", "resultadoDireta", "resultadoPromocao", "resultados", "resumoAbertura", "resumoCardapio", "resumoFixos", "resumoImposto", "resumoMotoboy", "resumoZero", "salvarCenario", "sensibilidade", "tabelaCenarios", "tabelaDecisao", "tabelaMotoboy", "tabelaPrecoIdeal", "tabelaZero", "tema", "usarManual", "veredito", "vereditoMotoboy", "vereditoPromocao", "zeroCenario", "zeroNicho"];
+const PAGINAS_CUSTOS={comparativo:'custos-ifood-99food.html',calculadora:'custos-calculadora.html',direta:'custos-calculadora.html',cardapio:'custos-cardapio.html',impostos:'custos-impostos.html',motoboy:'custos-motoboy-promocao.html',promocoes:'custos-motoboy-promocao.html',metas:'custos-metas-api.html',api:'custos-metas-api.html',abertura:'custos-comecar-zero.html','comecar-zero':'custos-comecar-zero.html',decisao:'custos-decisao.html',cenarios:'custos-decisao.html',escondidos:'custos-fontes.html',fontes:'custos-fontes.html'};
+const PADROES_CUSTOS={"preco": {"kind": "input", "value": "28.90", "checked": false}, "itens": {"kind": "input", "value": "1", "checked": false}, "pedidos": {"kind": "input", "value": "600", "checked": false}, "custoProduto": {"kind": "input", "value": "24", "checked": false}, "embalagem": {"kind": "input", "value": "2.60", "checked": false}, "lucroDesejado": {"kind": "input", "value": "15", "checked": false}, "lucroDesejadoReais": {"kind": "input", "value": "4", "checked": false}, "entregaPropria": {"kind": "input", "value": "8", "checked": false}, "logistico99": {"kind": "input", "value": "6", "checked": false}, "promo": {"kind": "input", "value": "0", "checked": false}, "promoPct": {"kind": "input", "value": "0", "checked": false}, "outrosPedido": {"kind": "input", "value": "0", "checked": false}, "flexLoja": {"kind": "input", "value": "50", "checked": false}, "mixDireta": {"kind": "input", "value": "0", "checked": false}, "mensalIf": {"kind": "input", "value": "150", "checked": false}, "mensal99": {"kind": "input", "value": "0", "checked": false}, "saque99": {"kind": "input", "value": "0", "checked": false}, "fixoAluguel": {"kind": "input", "value": "1800", "checked": false}, "fixoEnergia": {"kind": "input", "value": "700", "checked": false}, "fixoInternet": {"kind": "input", "value": "100", "checked": false}, "fixoEquipe": {"kind": "input", "value": "2000", "checked": false}, "fixoContador": {"kind": "input", "value": "200", "checked": false}, "fixoSoftware": {"kind": "input", "value": "80", "checked": false}, "fixoGas": {"kind": "input", "value": "300", "checked": false}, "fixoManutencao": {"kind": "input", "value": "150", "checked": false}, "fixoMarketing": {"kind": "input", "value": "200", "checked": false}, "rbt12": {"kind": "input", "value": "208080", "checked": false}, "dasMei": {"kind": "input", "value": "82", "checked": false}, "comprasNotaPct": {"kind": "input", "value": "33", "checked": false}, "icms": {"kind": "input", "value": "12", "checked": false}, "mono": {"kind": "input", "value": "15", "checked": false}, "margemReal": {"kind": "input", "value": "10", "checked": false}, "aliquotaManual": {"kind": "input", "value": "6", "checked": false}, "usarManual": {"kind": "checkbox", "value": "", "checked": false}, "motoDistancia": {"kind": "input", "value": "4", "checked": false}, "motoVelocidade": {"kind": "input", "value": "24", "checked": false}, "motoEspera": {"kind": "input", "value": "6", "checked": false}, "motoHora": {"kind": "input", "value": "22", "checked": false}, "motoCombustivel": {"kind": "input", "value": "6.20", "checked": false}, "motoConsumo": {"kind": "input", "value": "35", "checked": false}, "motoManutencaoKm": {"kind": "input", "value": "0.25", "checked": false}, "motoFixoMes": {"kind": "input", "value": "180", "checked": false}, "motoPedidosSaida": {"kind": "input", "value": "1.5", "checked": false}, "motoEntregasMes": {"kind": "input", "value": "600", "checked": false}, "motoTaxaCliente": {"kind": "input", "value": "6", "checked": false}, "motoChuvaTempo": {"kind": "input", "value": "35", "checked": false}, "motoChuvaAdicional": {"kind": "input", "value": "20", "checked": false}, "motoPicoTempo": {"kind": "input", "value": "25", "checked": false}, "motoPicoAdicional": {"kind": "input", "value": "15", "checked": false}, "promoValor": {"kind": "input", "value": "5", "checked": false}, "promoParteLoja": {"kind": "input", "value": "100", "checked": false}, "promoPedidosBase": {"kind": "input", "value": "600", "checked": false}, "promoCobertura": {"kind": "input", "value": "100", "checked": false}, "promoAumento": {"kind": "input", "value": "20", "checked": false}, "promoEntregaValor": {"kind": "input", "value": "8", "checked": false}, "promoSobraMinima": {"kind": "input", "value": "0", "checked": false}, "metaSobraMes": {"kind": "input", "value": "3000", "checked": false}, "metaDiasMes": {"kind": "input", "value": "26", "checked": false}, "metaHorasDia": {"kind": "input", "value": "6", "checked": false}, "nomeCenario": {"kind": "input", "value": "", "checked": false}, "aberturaLegal": {"kind": "input", "value": "2500", "checked": false}, "aberturaEquipamentos": {"kind": "input", "value": "18000", "checked": false}, "aberturaEstoque": {"kind": "input", "value": "4000", "checked": false}, "aberturaFachada": {"kind": "input", "value": "3500", "checked": false}, "aberturaMotoboy": {"kind": "input", "value": "1500", "checked": false}, "aberturaGiro": {"kind": "input", "value": "10000", "checked": false}, "aberturaReforma": {"kind": "input", "value": "8000", "checked": false}, "aberturaTreinamento": {"kind": "input", "value": "1500", "checked": false}, "aberturaOutros": {"kind": "input", "value": "2000", "checked": false}, "zeroAluguel": {"kind": "input", "value": "1800", "checked": false}, "zeroGiroMeses": {"kind": "input", "value": "2", "checked": false}, "zeroReservaPct": {"kind": "input", "value": "10", "checked": false}, "zeroCozinhaMes": {"kind": "input", "value": "1200", "checked": false}, "zeroCasaMes": {"kind": "input", "value": "250", "checked": false}, "zeroCasaAjuste": {"kind": "input", "value": "0", "checked": false}, "diretaPedidos": {"kind": "input", "value": "300", "checked": false}, "diretaPagamentoPct": {"kind": "input", "value": "1.5", "checked": false}, "diretaEntrega": {"kind": "input", "value": "8", "checked": false}, "diretaMarketing": {"kind": "input", "value": "300", "checked": false}, "diretaFerramenta": {"kind": "input", "value": "49", "checked": false}, "diretaDescontoPct": {"kind": "input", "value": "0", "checked": false}, "planoIf": {"kind": "select", "value": "entrega", "options": ["basico", "entrega", "flex"]}, "plano99": {"kind": "select", "value": "entrega", "options": ["entrega", "basico", "flex"]}, "regime": {"kind": "select", "value": "simples", "options": ["mei", "simples", "presumido", "real"]}, "anexo": {"kind": "select", "value": "I", "options": ["I", "II", "III"]}, "promoTipo": {"kind": "select", "value": "cupom5", "options": ["cupom5", "cupom10", "entrega", "desconto"]}, "canalPayback": {"kind": "select", "value": "melhor", "options": ["melhor", "if", "99", "direta"]}, "zeroNicho": {"kind": "select", "value": "xis", "options": ["acai", "cachorro", "xis"]}, "zeroCenario": {"kind": "select", "value": "casa", "options": ["casa", "sem", "enxuto", "padrao"]}};
+const IDS_SAIDA_CUSTOS=["adicionarItem", "alertas", "alertasDireta", "anexo", "avisoCenario", "baixarCsv", "busca", "canalPayback", "comparativoRegimes", "comparativoZero", "exemplosJuntos", "custos", "grafico", "imprimirRelatorio", "listaCardapio", "listaCenarios", "motoDistancia", "nomeCenario", "notaAbertura", "notaExemplo", "notaSensibilidade", "notaZero", "promoTipo", "promoValor", "recomendacao", "regime", "relatorioAtual", "relatorioImpressao", "restaurarCardapio", "resultadoDireta", "resultadoPromocao", "resultadoMetas", "vereditoMetas", "resultados", "resumoAbertura", "resumoCardapio", "resumoFixos", "resumoImposto", "resumoMotoboy", "resumoZero", "salvarCenario", "sensibilidade", "tabelaCenarios", "tabelaDecisao", "tabelaMotoboy", "tabelaPrecoIdeal", "tabelaZero", "tema", "usarManual", "veredito", "vereditoMotoboy", "vereditoPromocao", "zeroCenario", "zeroNicho"];
 (function(){
  const caixa=document.createElement('div');caixa.style.display='none';caixa.setAttribute('aria-hidden','true');
  for(const [id,d] of Object.entries(PADROES_CUSTOS)){
@@ -34,7 +34,7 @@ function restaurarEstadoCustos(){
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=id=>{const el=$(id);return el?parseFloat(String(el.value).replace(/\s/g,'').replace(',','.'))||0:0};
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261221recomendado1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261221promoMetaApi1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -646,7 +646,7 @@ function gerarRelatorio3Exemplos(){
  return dados;
 }
 
-function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
+function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero,metaPedidos){
  const melhorApp=a.lucro>=b.lucro?a:b;
  const piorApp=melhorApp===a?b:a;
  const data=new Date().toLocaleString('pt-BR');
@@ -675,7 +675,8 @@ function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
  <div class="linha">Abertura e payback<b>${fmt(abertura.total)} · ${abertura.meses?abertura.meses.toFixed(1).replace('.',',')+' meses':'não fecha'}</b></div></div>
  <div class="resultado">
  <div class="linha">Motoboy próprio normal / chuva+pico<b>${fmt(motoboy.cenarios[0].liquido)} → ${fmt(motoboy.cenarios[3].liquido)} líquido/entrega</b></div>
- <div class="linha">Promoção testada<b>${promocoes[0].promo.nome} · precisa +${promocoes[0].extras} pedidos iFood / +${promocoes[1].extras} na 99</b></div>
+ <div class="linha">Promoção testada<b>${promocoes[0].promo.nome} · ${promocoes[0].selo} no iFood / ${promocoes[1].selo} na 99 · precisa +${promocoes[0].extras} pedidos iFood / +${promocoes[1].extras} na 99</b></div>
+ <div class="linha">Meta de pedidos<b>${metaPedidos&&metaPedidos.melhor?metaPedidos.melhor.meta+' pedidos/mês em '+metaPedidos.melhor.nome+' para sobrar '+fmt(metaPedidos.sobraAlvo):'não fecha com preço/custos atuais'}</b></div>
  <div class="linha">Começar do zero — ${comecarZero.nome} · ${comecarZero.cenarioNome}<b>${fmt(comecarZero.totalMeio)} · faixa ${fmt(comecarZero.totalMin)} a ${fmt(comecarZero.totalMax)}</b></div>
  </div>
  <h4>Cardápio — lucro por unidade após rateio proporcional</h4>
@@ -709,7 +710,8 @@ function renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero){
   <div class="print-grid">
    <div class="print-box"><b class="titulo">Motoboy e promoção</b>
    Entrega própria líquida: normal ${fmt(motoboy.cenarios[0].liquido)} · chuva ${fmt(motoboy.cenarios[1].liquido)} · pico ${fmt(motoboy.cenarios[2].liquido)} · chuva+pico ${fmt(motoboy.cenarios[3].liquido)} por entrega. Plataforma incremental: iFood ${fmt(motoboy.ifoodPlataforma)} · 99 ${fmt(motoboy.food99Plataforma)}.<br>
-   Promoção ${promocoes[0].promo.nome}: precisa +${promocoes[0].extras} pedidos/mês no iFood e +${promocoes[1].extras} na 99 para empatar a contribuição.</div>
+   Promoção ${promocoes[0].promo.nome}: selo ${promocoes[0].selo} no iFood e ${promocoes[1].selo} na 99; precisa +${promocoes[0].extras} pedidos/mês no iFood e +${promocoes[1].extras} na 99 para empatar a contribuição. Maior promoção sem cair abaixo da sobra mínima: iFood ${promocoes[0].maxBrutoSeguro>0?fmt(promocoes[0].maxBrutoSeguro):'nenhuma'} · 99 ${promocoes[1].maxBrutoSeguro>0?fmt(promocoes[1].maxBrutoSeguro):'nenhuma'}.<br>
+   Meta de pedidos: ${metaPedidos&&metaPedidos.melhor?metaPedidos.melhor.meta+' pedidos/mês em '+metaPedidos.melhor.nome+' ('+metaPedidos.melhor.porDia.toFixed(1).replace('.',',')+'/dia) para pagar contas e sobrar '+fmt(metaPedidos.sobraAlvo):'não fecha com preço/custos atuais'}.</div>
    <div class="print-box"><b class="titulo">Começar do zero — ${comecarZero.nome}</b>
    ${comecarZero.cenarioNome}: <b>${fmt(comecarZero.totalMeio)}</b> (faixa ${fmt(comecarZero.totalMin)} a ${fmt(comecarZero.totalMax)}, com reserva). Equipamento: ${comecarZero.cenario==='sem'?fmt(0)+' de compra':fmt(comecarZero.itens.find(x=>x.chave==='equipamentos').min)+' a '+fmt(comecarZero.itens.find(x=>x.chave==='equipamentos').max)}.${comecarZero.mensalExtra?(comecarZero.cenario==='casa'?' Custo extra da casa: ':' Cozinha compartilhada/terceirização: ')+fmt(comecarZero.mensalExtra)+'/mês.':''}<br>
    Payback: ${comecarZero.payback?comecarZero.payback.toFixed(1).replace('.',',')+' meses':'não fecha'} · ${comecarZero.pedidos12?comecarZero.pedidos12+' pedidos/mês para recuperar em 12 meses':'sem pedidos suficientes na simulação'}.</div>
@@ -727,7 +729,8 @@ function baixarCsv(){
  cardapio.forEach(item=>{const x=contaCanal('if',item.app,item.custo,item.embalagem,undefined,{cardapio:true}),y=contaCanal('99',item.app,item.custo,item.embalagem,undefined,{cardapio:true});linhas.push(['cardapio_ifood',item.nome,item.app,item.qtd,x.lucro,x.lucro*item.qtd,'antes_dos_fixos='+x.lucroAntesFixo.toFixed(2)+';fixo_rateado='+x.fixoPedido.toFixed(2)+';preco_ideal='+precoIdealCanal('if',item).toFixed(2)],['cardapio_99food',item.nome,item.app,item.qtd,y.lucro,y.lucro*item.qtd,'antes_dos_fixos='+y.lucroAntesFixo.toFixed(2)+';fixo_rateado='+y.fixoPedido.toFixed(2)+';preco_ideal='+precoIdealCanal('99',item).toFixed(2)])});
  try{const comp=comparativoMotoboy(conta('if'));comp.cenarios.forEach(r=>linhas.push(['motoboy',r.cenario,r.distancia,'',r.liquido,'','bruto='+r.bruto.toFixed(2)+';tempo_min='+r.tempoMin.toFixed(0)]));
  const pa=testePromocao(conta('if'),conta('if')),pb=testePromocao(conta('99'),conta('if'));
- linhas.push(['promocao_ifood',pa.promo.nome,pa.base,pa.pedidosNecessarios,pa.contribuicaoPromo,pa.lucroMesPromo,'pedidos_extras='+pa.extras],['promocao_99food',pb.promo.nome,pb.base,pb.pedidosNecessarios,pb.contribuicaoPromo,pb.lucroMesPromo,'pedidos_extras='+pb.extras]);
+ linhas.push(['promocao_ifood',pa.promo.nome,pa.base,pa.pedidosNecessarios,pa.contribuicaoPromo,pa.lucroMesPromo,'selo='+pa.selo+';pedidos_extras='+pa.extras+';maior_promocao_segura='+pa.maxBrutoSeguro.toFixed(2)],['promocao_99food',pb.promo.nome,pb.base,pb.pedidosNecessarios,pb.contribuicaoPromo,pb.lucroMesPromo,'selo='+pb.selo+';pedidos_extras='+pb.extras+';maior_promocao_segura='+pb.maxBrutoSeguro.toFixed(2)]);
+ const metaCsv=contaMetaPedidos(conta('if'),conta('99'),contaDireta(num('pedidos')));metaCsv.canais.forEach(c=>linhas.push(['meta_pedidos',c.nome,c.pedidosHoje,c.meta,'',metaCsv.sobraAlvo,'empatar='+(c.equilibrio||'nao_fecha')+';faltam='+c.faltam+';por_dia='+c.porDia.toFixed(1)]));
  ['casa','sem','enxuto','padrao'].forEach(c=>{const z=contaComecarZero(null,c,conta('if'),conta('99'));linhas.push(['comecar_do_zero',z.nome+' - '+z.cenarioNome,z.totalMin,z.pedidos12,'',z.totalMeio,'faixa='+z.totalMin.toFixed(2)+' a '+z.totalMax.toFixed(2)+';payback_meses='+(z.payback?z.payback.toFixed(1):'nao_fecha')])});
  }catch(e){}
  lerCenarios().forEach(c=>linhas.push(['cenario',c.nome,c.resumo.ticket,c.resumo.pedidos,'',Math.max(c.resumo.lucroIf,c.resumo.lucro99,c.resumo.lucroDireta),'melhor='+c.resumo.melhor]));
@@ -803,13 +806,21 @@ function testePromocao(r,a){
  const totalComAumento=contribuicaoPromo*pedidosComAumento;
  const lucroMesBase=totalBase-somaFixos();
  const lucroMesPromo=totalComAumento-somaFixos();
- return{promo,base,cobertura,aumento,contribuicaoBase,custoMedio,contribuicaoPromo,totalBase,pedidosNecessarios,extras,upliftNecessario,pedidosComAumento,totalComAumento,lucroMesBase,lucroMesPromo,compensa:contribuicaoPromo>0&&totalComAumento>=totalBase};
+ const sobraMinima=Math.max(0,num('promoSobraMinima'));
+ const diferencaMes=lucroMesPromo-lucroMesBase;
+ const maxCustoMedioSeguro=pedidosComAumento?contribuicaoBase-(somaFixos()+sobraMinima)/pedidosComAumento:0;
+ const maxCustoLojaSeguro=cobertura?maxCustoMedioSeguro/cobertura:0;
+ const maxBrutoSeguro=promo.parte?maxCustoLojaSeguro/promo.parte:0;
+ const maxCustoMedioSemPiorar=pedidosComAumento?contribuicaoBase-totalBase/pedidosComAumento:0;
+ const maxBrutoSemPiorar=(cobertura&&promo.parte)?maxCustoMedioSemPiorar/cobertura/promo.parte:0;
+ const selo=lucroMesPromo<sobraMinima?'Prejuízo':(diferencaMes>=0?'Seguro':'Apertado');
+ return{promo,base,cobertura,aumento,contribuicaoBase,custoMedio,contribuicaoPromo,totalBase,pedidosNecessarios,extras,upliftNecessario,pedidosComAumento,totalComAumento,lucroMesBase,lucroMesPromo,sobraMinima,diferencaMes,maxCustoMedioSeguro,maxCustoLojaSeguro,maxBrutoSeguro,maxBrutoSemPiorar,selo,compensa:contribuicaoPromo>0&&totalComAumento>=totalBase};
 }
 function renderPromocao(a,b){
  const testes=[testePromocao(a,a),testePromocao(b,a)];
  const nomes=[a.nome,b.nome];
- $('resultadoPromocao').innerHTML=testes.map((t,i)=>`<article class="card"><h3>${nomes[i]}</h3>
- <div class="lucro ${t.compensa?'pos':'neg'}">${t.pedidosNecessarios?t.extras+' pedidos a mais':'Não compensa'}</div>
+ $('resultadoPromocao').innerHTML=testes.map((t,i)=>`<article class="card"><span class="tag">${t.selo==='Seguro'?'🟢':t.selo==='Apertado'?'🟡':'🔴'} ${t.selo}</span><h3>${nomes[i]}</h3>
+ <div class="lucro ${t.selo==='Prejuízo'?'neg':'pos'}">${t.pedidosNecessarios?t.extras+' pedidos a mais':'Não compensa'}</div>
  <p>${t.promo.nome}: custo para a loja de <b>${fmt(t.promo.custoLoja)}</b> por pedido promocional; média de <b>${fmt(t.custoMedio)}</b> por pedido com cobertura de ${(t.cobertura*100).toFixed(0)}%.</p>
  <div class="resultado">
  <div class="linha">Contribuição antes dos fixos sem promoção<b>${fmt(t.contribuicaoBase)}/pedido</b></div>
@@ -819,12 +830,57 @@ function renderPromocao(a,b){
  <div class="linha">Com aumento esperado de ${(t.aumento*100).toFixed(0)}%<b>${t.pedidosComAumento} pedidos</b></div>
  <div class="linha">Lucro do mês sem promoção<b>${fmt(t.lucroMesBase)}</b></div>
  <div class="linha">Lucro do mês com promoção<b>${fmt(t.lucroMesPromo)}</b></div>
- </div></article>`).join('');
+ <div class="linha">Diferença contra não fazer promoção<b>${t.diferencaMes>=0?'+':'−'} ${fmt(Math.abs(t.diferencaMes))}/mês</b></div>
+ <div class="linha">Maior promoção sem cair abaixo da sobra mínima<b>${t.maxBrutoSeguro>0?fmt(t.maxBrutoSeguro):'nenhuma neste cenário'}</b></div>
+ <div class="linha">Maior promoção sem piorar o mês atual<b>${t.maxBrutoSemPiorar>0?fmt(t.maxBrutoSemPiorar):'nenhuma neste cenário'}</b></div>
+ </div><p class="mini">${t.selo==='Seguro'?'No aumento esperado, sobra pelo menos o mínimo e o mês não piora.':t.selo==='Apertado'?'Não fica abaixo do mínimo, mas o mês piora: a promoção está comprando pedido caro.':'No aumento esperado, cai abaixo da sobra mínima. Reduz cupom, limita cobertura, divide com a plataforma ou exige ticket mínimo maior.'}</p></article>`).join('');
  const melhor=testes[0].upliftNecessario<=testes[1].upliftNecessario?0:1;
  $('vereditoPromocao').innerHTML=testes[melhor].pedidosNecessarios?
   `<b>Leitura:</b> a promoção pede menos aumento no <b>${nomes[melhor]}</b>: cerca de <b>${testes[melhor].extras} pedidos a mais/mês (+${testes[melhor].upliftNecessario.toFixed(1).replace('.',',')}%)</b> só para empatar a contribuição atual. Com o aumento esperado informado, ela <b>${testes[melhor].compensa?'compensa':'ainda não compensa'}</b> nesse canal. Promoção que só antecipa pedido de quem já compraria é desconto puro.`:
   `<b>Leitura:</b> nos dois canais a contribuição por pedido zera ou fica negativa com essa promoção. Aumentar volume não resolve; reduz cupom, divide com a plataforma, sobe ticket mínimo ou limita a cobertura.`;
  return testes;
+}
+
+function pedidosParaSobra(canal,sobraAlvo){
+ const lucroEm=p=>canal==='direta'?contaDireta(p).lucroMes:conta(canal,{pedidos:p}).lucroMes;
+ const maximo=50000;
+ if(lucroEm(maximo)<sobraAlvo)return 0;
+ let lo=1,hi=maximo;
+ while(lo<hi){const mid=Math.floor((lo+hi)/2);if(lucroEm(mid)>=sobraAlvo)hi=mid;else lo=mid+1;}
+ for(let p=Math.max(1,lo-120);p<=Math.min(maximo,lo+120);p++){if(lucroEm(p)>=sobraAlvo)return p;}
+ return lo;
+}
+function contaMetaPedidos(a,b,direta){
+ const sobraAlvo=Math.max(0,num('metaSobraMes'));
+ const dias=Math.max(1,num('metaDiasMes')||26), horas=Math.max(1,num('metaHorasDia')||6);
+ const canais=[
+  {chave:'if',nome:a.nome,atual:a,equilibrio:a.equilibrio||pedidosParaSobra('if',0),meta:pedidosParaSobra('if',sobraAlvo)},
+  {chave:'99',nome:b.nome,atual:b,equilibrio:b.equilibrio||pedidosParaSobra('99',0),meta:pedidosParaSobra('99',sobraAlvo)},
+  {chave:'direta',nome:'Venda direta',atual:direta,equilibrio:equilibrioDireta(),meta:pedidosParaSobra('direta',sobraAlvo)}
+ ].map(c=>{
+  const pedidosHoje=c.atual.pedidos||0;
+  const resultadoMeta=c.meta?(c.chave==='direta'?contaDireta(c.meta):conta(c.chave,{pedidos:c.meta})):null;
+  return{...c,pedidosHoje,faltam:c.meta?Math.max(0,c.meta-pedidosHoje):0,porDia:c.meta?c.meta/dias:0,porHora:c.meta?c.meta/dias/horas:0,faturamentoMeta:resultadoMeta?resultadoMeta.receita:0,lucroMeta:resultadoMeta?resultadoMeta.lucroMes:0};
+ });
+ const viaveis=canais.filter(c=>c.meta).sort((x,y)=>x.meta-y.meta);
+ return{sobraAlvo,dias,horas,canais,melhor:viaveis[0]||null,fixos:somaFixos()};
+}
+function renderMetaPedidos(a,b,direta){
+ const m=contaMetaPedidos(a,b,direta);
+ const alvo=$('resultadoMetas'),veredito=$('vereditoMetas');
+ if(alvo)alvo.innerHTML=m.canais.map(c=>`<article class="card"><span class="tag">${m.melhor&&c.chave===m.melhor.chave?'★ Menos pedidos para a meta':c.nome}</span><h3>${c.nome}</h3>
+ <div class="lucro ${c.meta?'pos':'neg'}">${c.meta?c.meta+' pedidos/mês':'Não fecha'}</div>
+ <p>Para pagar as contas e sobrar <b>${fmt(m.sobraAlvo)}/mês</b>, com preço e custos atuais.</p>
+ <div class="resultado">
+ <div class="linha">Só para empatar<b>${c.equilibrio?c.equilibrio+' pedidos/mês':'não fecha'}</b></div>
+ <div class="linha">Hoje na simulação<b>${c.pedidosHoje} pedidos/mês · ${fmt(c.atual.lucroMes)} de sobra</b></div>
+ <div class="linha">Faltam para a meta<b>${c.meta?(c.faltam?c.faltam+' pedidos/mês':'meta já atingida'):'mudar preço ou custo'}</b></div>
+ <div class="linha">Ritmo necessário<b>${c.meta?c.porDia.toFixed(1).replace('.',',')+' pedidos/dia · '+c.porHora.toFixed(1).replace('.',',')+'/hora':'—'}</b></div>
+ <div class="linha">Faturamento na meta<b>${c.meta?fmt(c.faturamentoMeta)+'/mês':'—'}</b></div>
+ <div class="linha">Sobra calculada na meta<b>${c.meta?fmt(c.lucroMeta)+'/mês':'—'}</b></div>
+ </div></article>`).join('');
+ if(veredito)veredito.innerHTML=m.melhor?`<b>Leitura:</b> o caminho com menos pedidos é <b>${m.melhor.nome}</b>: <b>${m.melhor.meta} pedidos/mês</b>, cerca de <b>${m.melhor.porDia.toFixed(1).replace('.',',')} por dia</b> em ${m.dias} dias. As contas fixas da simulação são <b>${fmt(m.fixos)}/mês</b>. Se esse ritmo não cabe na cozinha ou na entrega, a saída não é só vender mais: sobe preço, reduz custo ou muda canal.`:`<b>Leitura:</b> nenhum canal fecha a meta de ${fmt(m.sobraAlvo)} com preço e custos atuais. Cada pedido precisa deixar mais antes das contas fixas.`;
+ return m;
 }
 const ZERO_CATEGORIAS=[
  ['legal','CNPJ, alvará, licenças e taxas','obrigatório'],
@@ -1137,6 +1193,37 @@ function montarSlidesOperacionais(dados,atual){
   pontos:['Depois do empate, cada pedido a mais começa a virar sobra — se o custo por pedido não subir junto.'],acento:'#d97706'
  });
 
+
+ if(canaisAtual&&atual.promocoes){
+  const testes=atual.promocoes, melhorPromo=[...testes].sort((x,y)=>(x.upliftNecessario||9999)-(y.upliftNecessario||9999))[0];
+  const indicePromo=testes.indexOf(melhorPromo), nomePromo=indicePromo===0?atual.a.nome:atual.b.nome;
+  slides.push({
+   tipo:'promocao',kicker:'PROMOÇÃO SEM PREJUÍZO',titulo:'🎟️ Cupom só vale se trouxer pedido',
+   subtitulo:melhorPromo.promo.nome+' em '+nomePromo+': selo '+melhorPromo.selo+'.',
+   grande:melhorPromo.pedidosNecessarios?'+'+melhorPromo.extras+' pedidos/mês':'Não compensa',
+   grandeNota:melhorPromo.pedidosNecessarios?'para empatar a contribuição atual · aumento de '+melhorPromo.upliftNecessario.toFixed(1).replace('.',',')+'%':'a contribuição por pedido zera ou fica negativa',
+   visual:{tipo:'passos',itens:[
+    {icone:melhorPromo.selo==='Seguro'?'🟢':melhorPromo.selo==='Apertado'?'🟡':'🔴',rotulo:'Selo da promoção',valor:melhorPromo.selo,nota:'no aumento esperado informado'},
+    {icone:'🧾',rotulo:'Custo para a loja',valor:fmt(melhorPromo.promo.custoLoja),nota:'por pedido promocional'},
+    {icone:'🛡️',rotulo:'Maior promoção segura',valor:melhorPromo.maxBrutoSeguro>0?fmt(melhorPromo.maxBrutoSeguro):'nenhuma',nota:'sem cair abaixo da sobra mínima'}
+   ]},
+   metricas:testes.map((t,i)=>({rotulo:i===0?atual.a.nome:atual.b.nome,valor:t.selo,nota:(t.pedidosNecessarios?'+'+t.extras+' pedidos/mês':'não compensa')+' · mês '+sinal(t.lucroMesPromo),classe:t.selo==='Prejuízo'?'neg':'pos'})),
+   pontos:['Promoção que só dá desconto para quem já compraria não é crescimento. É sobra indo embora.'],acento:'#db2777'
+  });
+ }
+ if(canaisAtual&&atual.metaPedidos){
+  const m=atual.metaPedidos;
+  slides.push({
+   tipo:'meta-pedidos',kicker:'META DE PEDIDOS',titulo:'🎯 Quantos pedidos para sobrar '+fmt(m.sobraAlvo)+'?',
+   subtitulo:'Depois de pagar produto, app, entrega, imposto e contas fixas de '+fmt(m.fixos)+'/mês.',
+   grande:m.melhor?m.melhor.meta+' pedidos/mês':'Não fecha nesta conta',
+   grandeNota:m.melhor?m.melhor.nome+' · '+m.melhor.porDia.toFixed(1).replace('.',',')+' pedidos por dia em '+m.dias+' dias':'preço ou custo por pedido precisa mudar',
+   visual:{tipo:'equilibrio',itens:m.canais.map(c=>({rotulo:c.nome,atual:c.pedidosHoje,meta:c.meta||c.pedidosHoje,valor:c.meta?c.meta+' pedidos':'não fecha'}))},
+   metricas:m.canais.map(c=>({rotulo:c.nome,valor:c.meta?c.meta+' pedidos':'não fecha',nota:'empatar: '+(c.equilibrio?c.equilibrio:'não fecha')+' · hoje: '+c.pedidosHoje,classe:c.meta?'pos':'neg'})),
+   pontos:['Meta de pedidos mostra se o ritmo cabe na cozinha. Se não cabe, preço e custo precisam ajudar.'],acento:'#0284c7'
+  });
+ }
+
  const ranking=[...dados].sort((x,y)=>y.melhor.lucroMes-x.melhor.lucroMes);
  slides.push({
   tipo:'lucro',kicker:'COMPARANDO OS EXEMPLOS',titulo:'💰 Qual sobra mais por mês?',
@@ -1278,7 +1365,7 @@ function renderSlidesOperacionais(dados,atual){
    <div><p class="slides-kicker">SLIDES PARA LEIGOS · UMA IDEIA POR TELA</p><h2>Vendeu muito. Sobrou quanto?</h2>
    <p>Faturamento, custo, margem e ponto de equilíbrio com desenho e dinheiro de verdade. Arraste no celular ou use as setas.</p></div>
    <div class="slides-acoes nao-imprimir">
-    <a class="btn branco" href="custos-slides.html?v=20261221recomendado1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <a class="btn branco" href="custos-slides.html?v=20261221promoMetaApi1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
     <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
     <button class="btn amarelo" type="button" data-slides-pdf>⬇ Baixar PDF direto</button>
     <button class="btn teal" type="button" data-slides-png-atual>🖼 PNG deste slide</button>
@@ -1775,10 +1862,11 @@ function renderExtras(a,b){
  renderTransicao(a,b,direta);
  const abertura=renderAbertura(a,b,direta);
  const dadosExemplosJuntos=renderExemplosJuntos()||exemplosJuntosDados();
- renderSlidesOperacionais(dadosExemplosJuntos,{a,b,direta,abertura,comecarZero});
+ const metaPedidos=renderMetaPedidos(a,b,direta);
+ renderSlidesOperacionais(dadosExemplosJuntos,{a,b,direta,abertura,comecarZero,promocoes,metaPedidos});
  ultimoResumo=resumoAtual(a,b,direta,abertura);
  renderAlertas(a,b,direta);
- renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero);
+ renderRelatorio(a,b,direta,abertura,motoboy,promocoes,comecarZero,metaPedidos);
  renderCenarios();
 }
 function calcular(){
@@ -1930,6 +2018,7 @@ function mostrarCustos(q=''){
  .map(c=>`<article class="card"><span class="tag">${c[2]}</span><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('')||'<p>Nenhum custo com esse nome. Limpa a busca.</p>';
 }
 document.querySelectorAll('[data-distancia]').forEach(btn=>btn.onclick=()=>{$('motoDistancia').value=btn.dataset.distancia;calcular();ir('motoboy')});
+document.querySelectorAll('[data-meta-sobra]').forEach(btn=>btn.onclick=()=>{$('metaSobraMes').value=btn.dataset.metaSobra;aplicarMudancas(true);ir('metas')});
 document.querySelectorAll('[data-promo-tipo]').forEach(btn=>btn.onclick=()=>{const tipo=btn.dataset.promoTipo;$('promoTipo').value=tipo;if(tipo==='cupom5')$('promoValor').value=5;if(tipo==='cupom10')$('promoValor').value=10;if(tipo==='desconto'&&num('promoValor')>30)$('promoValor').value=10;calcular();ir('promocoes')});
 $('busca').addEventListener('input',e=>mostrarCustos(e.target.value));
 mostrarCustos();

@@ -1,0 +1,20 @@
+{
+  "atualizado_em": "2026-12-21",
+  "lucro": "ticket - produto - embalagem - comissão - pagamento - saque - entrega/logística - imposto - promoção - outros - mensalidade rateada - custos fixos rateados",
+  "preco_recomendado": "menor preço que paga todos os custos e deixa margem saudável padrão de 15% depois de tudo; não usa meta editável",
+  "preco_ideal_meta": "menor preço para atingir a maior exigência entre lucro desejado % do preço e lucro desejado R$/pedido; mudar a meta muda o preço necessário, não o lucro do preço atual",
+  "promocao_sem_prejuizo": {
+    "selo_seguro": "no aumento esperado, sobra pelo menos o mínimo e o mês não piora",
+    "selo_apertado": "não cai abaixo do mínimo, mas o mês piora",
+    "selo_prejuizo": "cai abaixo da sobra mínima",
+    "pedidos_extras": "pedidos necessários para empatar a contribuição atual depois do custo médio da promoção",
+    "maior_promocao_segura": "maior valor bruto da promoção que ainda mantém a sobra mínima no aumento esperado"
+  },
+  "meta_de_pedidos": "menor volume mensal em que lucro do mês >= sobra alvo escolhida, mantendo preço/custos/entrega/imposto/fixos da simulação; mostra empatar, faltam, pedidos/dia e pedidos/hora",
+  "limites": [
+    "Não é promessa de lucro",
+    "Confirmar contrato/app",
+    "Confirmar imposto/CNAE com contador",
+    "Custo logístico da 99Food é editável por não ter valor fechado público"
+  ]
+}
