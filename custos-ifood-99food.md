@@ -11,8 +11,13 @@ Abrir: https://matheusfs92.github.io/fabrica-de-scripts/custos-ifood-99food.html
 3. **Custos fixos do mês**: aluguel, energia, internet, equipe, contador, software, gás, manutenção e marketing, todos editáveis. Entram rateados por pedido, no lucro do mês e no ponto de equilíbrio.
 4. **Impostos da tua empresa**: MEI, Simples Nacional por anexo/faixa, Lucro Presumido e Lucro Real simplificado, com a mesma lógica da calculadora de impostos completa da Fábrica. Alíquota efetiva manual opcional. O imposto entra no lucro, na margem e no preço necessário dos dois lados.
 5. **Qual escolher?**: recomendação automática do melhor plano no iFood, do melhor na 99Food, do melhor entre os dois e do regime tributário que menos pesa nos números digitados, com motivos, limites e o que o contador precisa confirmar. Traz tabela de decisão dos seis planos e sensibilidade a pedidos x ticket.
-6. **Custos escondidos**: busca cupom, cancelamento, imposto, motoboy, antecipação e outros.
-7. **Fontes**: confere de onde veio cada número e o que precisa confirmar no contrato/app.
+6. **Cardápio e preço ideal**: vários itens com preço de balcão, preço no app, custo, embalagem e quantidade mensal; margem por item no balcão, iFood, 99Food e venda direta; preço ideal para a margem percentual ou lucro em reais desejados, já com imposto e custo fixo.
+7. **Alertas de prejuízo**: prejuízo, margem apertada, promoção comendo a margem, mensalidade pesando e volume abaixo do equilíbrio.
+8. **Cenários**: salva a simulação completa no aparelho, carrega, duplica, exclui, compara, baixa CSV/planilha e imprime/salva o relatório em PDF pelo navegador.
+9. **Abertura**: CNPJ/alvará, equipamentos, estoque, fachada, motoboy, capital de giro, reforma, treinamento e outros; investimento total, payback e pedidos para recuperar em 12 meses. Valores iniciais são simulação editável.
+10. **Venda direta**: WhatsApp/Instagram sem comissão de marketplace, com pagamento, entrega própria, marketing, ferramenta, desconto, imposto e custo fixo.
+11. **Custos escondidos**: busca cupom, cancelamento, imposto, motoboy, antecipação e outros.
+12. **Fontes**: confere de onde veio cada número e o que precisa confirmar no contrato/app.
 
 ## Cuidados
 
