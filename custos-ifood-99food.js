@@ -868,6 +868,7 @@ function atualizarSlidesDoEstadoSalvo(){
  }finally{atualizandoSlidesPorEstado=false;}
 }
 if(typeof window!=='undefined'&&window.addEventListener){
+ window.addEventListener('resize',()=>{if(slidesOperacionaisAtuais.length)atualizarSlideOperacional(slideOperacionalAtual);});
  window.addEventListener('storage',e=>{
   if(!e.key||e.key==='custosDeliveryEstadoV1')atualizarSlidesDoEstadoSalvo();
  });
@@ -1118,6 +1119,9 @@ function atualizarSlideOperacional(indice){
  if(contador)contador.textContent=(slideOperacionalAtual+1)+' de '+slidesOperacionaisAtuais.length+' · '+slidesOperacionaisAtuais[slideOperacionalAtual].titulo;
  const progresso=secao.querySelector('[data-slides-progresso]');
  if(progresso)progresso.style.width=((slideOperacionalAtual+1)/slidesOperacionaisAtuais.length*100)+'%';
+ const janelaAltura=secao.querySelector('[data-slides-janela]');
+ const slideAtivo=secao.querySelectorAll('[data-slide-operacional]')[slideOperacionalAtual];
+ if(janelaAltura&&slideAtivo&&slideAtivo.offsetHeight)janelaAltura.style.height=slideAtivo.offsetHeight+'px';
  const anterior=secao.querySelector('[data-slides-anterior]');
  const proximo=secao.querySelector('[data-slides-proximo]');
  if(anterior)anterior.disabled=slideOperacionalAtual===0;
@@ -1193,7 +1197,7 @@ function renderSlidesOperacionais(dados,atual){
    <div><p class="slides-kicker">SLIDES PARA LEIGOS · UMA IDEIA POR TELA</p><h2>Vendeu muito. Sobrou quanto?</h2>
    <p>Faturamento, custo, margem e ponto de equilíbrio com desenho e dinheiro de verdade. Arraste no celular ou use as setas.</p></div>
    <div class="slides-acoes nao-imprimir">
-    <a class="btn branco" href="custos-slides.html?v=20261220slidesformat1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <a class="btn branco" href="custos-slides.html?v=20261220slidesformat2#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
     <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
     <button class="btn amarelo" type="button" data-slides-pdf>⬇ Baixar PDF direto</button>
     <button class="btn teal" type="button" data-slides-png-atual>🖼 PNG deste slide</button>
@@ -1294,6 +1298,7 @@ function renderSlidesOperacionais(dados,atual){
  secao.querySelector('[data-slides-pngs]').onclick=()=>mostrarPngsSlidesOperacionais(status);
  secao.querySelector('[data-slides-imagens]').onclick=()=>baixarImagensSlidesOperacionais(status);
  atualizarSlideOperacional(slideOperacionalAtual);
+ if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(()=>atualizarSlideOperacional(slideOperacionalAtual));
  return slidesOperacionaisAtuais;
 }
 function tamanhoArquivoSlides(bytes){
