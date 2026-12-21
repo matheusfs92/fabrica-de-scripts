@@ -1060,10 +1060,12 @@ function renderSlidesOperacionais(dados,atual){
    <div><p class="slides-kicker">FECHAMENTO VISUAL · CUSTOS OPERACIONAIS</p><h2>Slides: quanto sobra de verdade?</h2>
    <p>Arraste no celular, use as setas ou toque nos pontos. Os slides acompanham os exemplos e a entrega escolhida.</p></div>
    <div class="slides-acoes nao-imprimir">
-    <a class="btn branco" href="custos-slides.html?v=20261220slides2#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <a class="btn branco" href="custos-slides.html?v=20261220slides3#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
     <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
-    <button class="btn amarelo" type="button" data-slides-pdf>⬇ PDF dos slides</button>
-    <button class="btn teal" type="button" data-slides-imagens>⬇ Imagens PNG</button>
+    <button class="btn amarelo" type="button" data-slides-pdf>⬇ Baixar PDF direto</button>
+    <button class="btn teal" type="button" data-slides-png-atual>🖼 PNG deste slide</button>
+    <button class="btn branco" type="button" data-slides-pngs>🖼 Ver 12 imagens PNG</button>
+    <button class="btn cinza" type="button" data-slides-imagens>ZIP (opcional)</button>
    </div>
   </div>
   <div class="slides-deck" data-slides-deck tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Slides de custos operacionais e lucro">
@@ -1088,6 +1090,7 @@ function renderSlidesOperacionais(dados,atual){
     <button type="button" data-slides-proximo aria-label="Próximo slide">Próximo →</button>
    </div>
    <p class="slides-status nao-imprimir" data-slides-status aria-live="polite"></p>
+   <div class="slides-downloads nao-imprimir" data-slides-downloads hidden></div>
   </div>
  </div>`;
  const status=secao.querySelector('[data-slides-status]');
@@ -1152,29 +1155,154 @@ function renderSlidesOperacionais(dados,atual){
    else status.textContent='Tela cheia não está disponível neste navegador. Os slides continuam navegáveis aqui.';
   }catch(e){status.textContent='Não consegui abrir tela cheia neste aparelho. Os slides continuam navegáveis aqui.';}
  };
- secao.querySelector('[data-slides-pdf]').onclick=()=>baixarPdfSlidesOperacionais();
+ secao.querySelector('[data-slides-pdf]').onclick=()=>baixarPdfSlidesOperacionais(status);
+ secao.querySelector('[data-slides-png-atual]').onclick=()=>baixarPngSlideAtual(status);
+ secao.querySelector('[data-slides-pngs]').onclick=()=>mostrarPngsSlidesOperacionais(status);
  secao.querySelector('[data-slides-imagens]').onclick=()=>baixarImagensSlidesOperacionais(status);
  atualizarSlideOperacional(slideOperacionalAtual);
  return slidesOperacionaisAtuais;
 }
-function baixarPdfSlidesOperacionais(){
- document.body.classList.add('print-slides');
- const limpar=()=>{
-  document.body.classList.remove('print-slides');
-  window.removeEventListener('afterprint',limpar);
- };
- window.addEventListener('afterprint',limpar);
- setTimeout(()=>window.print(),60);
- setTimeout(limpar,120000);
+function tamanhoArquivoSlides(bytes){
+ if(bytes<1024)return bytes+' B';
+ if(bytes<1024*1024)return Math.round(bytes/1024)+' KB';
+ return (bytes/1024/1024).toFixed(1).replace('.',',')+' MB';
 }
-function baixarBlobSlides(blob,nome){
+function nomeArquivoSlide(slide,indice,extensao){
+ const slug=String(slide&&slide.titulo||'slide').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'slide';
+ return 'slide-'+String(indice+1).padStart(2,'0')+'-'+slug+'.'+extensao;
+}
+let urlsDownloadsSlides=[];
+function limparUrlsDownloadsSlides(){
+ urlsDownloadsSlides.forEach(url=>{try{URL.revokeObjectURL(url);}catch(e){}});
+ urlsDownloadsSlides=[];
+}
+function mostrarLinkReservaSlides(blob,nome,rotulo,descricao){
+ const caixa=document.querySelector('[data-slides-downloads]');
+ if(!caixa)return null;
+ const url=URL.createObjectURL(blob);
+ urlsDownloadsSlides.push(url);
+ caixa.hidden=false;
+ caixa.innerHTML='<div class="slides-download-pronto"><b>'+escapar(rotulo)+'</b><span>'+escapar(descricao||'Se o download não começar sozinho, toca no botão abaixo.')+'</span>'+
+  '<div class="slides-download-acoes"><a class="btn amarelo" href="'+url+'" download="'+escapar(nome)+'">⬇ Baixar '+escapar(nome)+' ('+tamanhoArquivoSlides(blob.size)+')</a>'+
+  '<a class="btn branco" href="'+url+'" target="_blank" rel="noopener">↗ Abrir em nova aba</a></div>'+
+  '<small>No celular: depois de abrir, usa Baixar/Salvar do navegador. O link fica válido nesta aba.</small></div>';
+ caixa.scrollIntoView({behavior:'smooth',block:'nearest'});
+ return url;
+}
+function baixarBlobSlides(blob,nome,rotulo){
+ const url=mostrarLinkReservaSlides(blob,nome,rotulo||'Arquivo pronto');
  const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
+ a.href=url||URL.createObjectURL(blob);
  a.download=nome;
+ a.rel='noopener';
  document.body.appendChild(a);
  a.click();
- a.remove();
- setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ setTimeout(()=>a.remove(),4000);
+ return url;
+}
+function canvasParaBlobSlides(canvas,tipo,qualidade){
+ return new Promise((resolve,reject)=>{
+  if(canvas.toBlob)canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('imagem não gerada')),tipo,qualidade);
+  else{
+   try{
+    const partes=canvas.toDataURL(tipo,qualidade).split(',');
+    const binario=atob(partes[1]);const bytes=new Uint8Array(binario.length);
+    for(let i=0;i<binario.length;i++)bytes[i]=binario.charCodeAt(i);
+    resolve(new Blob([bytes],{type:tipo}));
+   }catch(e){reject(e);}
+  }
+ });
+}
+function criarPdfSlidesDeJpegs(imagens){
+ const codificador=new TextEncoder();
+ const partes=[];let tamanho=0;const deslocamentos=[];
+ const adicionar=parte=>{
+  const bytes=typeof parte==='string'?codificador.encode(parte):parte;
+  partes.push(bytes);tamanho+=bytes.length;
+ };
+ const objeto=(numero,conteudo)=>{
+  deslocamentos[numero]=tamanho;
+  adicionar(numero+' 0 obj\n');
+  if(Array.isArray(conteudo))conteudo.forEach(adicionar);else adicionar(conteudo);
+  adicionar('\nendobj\n');
+ };
+ const totalObjetos=2+imagens.length*3;
+ adicionar('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ objeto(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ const paginas=imagens.map((_,i)=>(3+i*3)+' 0 R').join(' ');
+ objeto(2,'<< /Type /Pages /Kids ['+paginas+'] /Count '+imagens.length+' >>');
+ imagens.forEach((imagem,i)=>{
+  const pagina=3+i*3,conteudo=pagina+1,objetoImagem=pagina+2;
+  objeto(pagina,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /XObject << /Im'+i+' '+objetoImagem+' 0 R >> >> /Contents '+conteudo+' 0 R >>');
+  const fluxo='q\n960 0 0 540 0 0 cm\n/Im'+i+' Do\nQ\n';
+  objeto(conteudo,'<< /Length '+codificador.encode(fluxo).length+' >>\nstream\n'+fluxo+'endstream');
+  objeto(objetoImagem,['<< /Type /XObject /Subtype /Image /Width '+imagem.largura+' /Height '+imagem.altura+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+imagem.bytes.length+' >>\nstream\n',imagem.bytes,'\nendstream']);
+ });
+ const inicioXref=tamanho;
+ adicionar('xref\n0 '+(totalObjetos+1)+'\n0000000000 65535 f \n');
+ for(let i=1;i<=totalObjetos;i++)adicionar(String(deslocamentos[i]).padStart(10,'0')+' 00000 n \n');
+ adicionar('trailer\n<< /Size '+(totalObjetos+1)+' /Root 1 0 R >>\nstartxref\n'+inicioXref+'\n%%EOF\n');
+ return new Blob(partes,{type:'application/pdf'});
+}
+async function gerarImagensSlides(tipo,qualidade,status,rotulo){
+ const arquivos=[];
+ for(let i=0;i<slidesOperacionaisAtuais.length;i++){
+  if(status)status.textContent='Gerando '+rotulo+' '+(i+1)+' de '+slidesOperacionaisAtuais.length+'...';
+  const slide=slidesOperacionaisAtuais[i];
+  const canvas=desenharSlideOperacional(slide,i,slidesOperacionaisAtuais.length);
+  const blob=await canvasParaBlobSlides(canvas,tipo,qualidade);
+  arquivos.push({slide,indice:i,blob,bytes:new Uint8Array(await blob.arrayBuffer()),largura:canvas.width,altura:canvas.height});
+  await new Promise(resolve=>setTimeout(resolve,0));
+ }
+ return arquivos;
+}
+async function baixarPdfSlidesOperacionais(status){
+ if(!slidesOperacionaisAtuais.length)return;
+ try{
+  limparUrlsDownloadsSlides();
+  if(status)status.textContent='Gerando PDF direto com '+slidesOperacionaisAtuais.length+' slides, sem ZIP...';
+  const imagens=await gerarImagensSlides('image/jpeg',.88,status,'PDF, slide');
+  const pdf=criarPdfSlidesDeJpegs(imagens);
+  baixarBlobSlides(pdf,'slides-custos-operacionais.pdf','PDF pronto, sem ZIP');
+  if(status)status.textContent='PDF direto gerado ('+tamanhoArquivoSlides(pdf.size)+'). Se não baixou sozinho, toca em Baixar abaixo.';
+ }catch(e){
+  if(status)status.textContent='Não consegui gerar o PDF neste navegador. Usa “Ver 12 imagens PNG” e baixa uma por uma.';
+ }
+}
+async function baixarPngSlideAtual(status){
+ if(!slidesOperacionaisAtuais.length)return;
+ try{
+  limparUrlsDownloadsSlides();
+  const indice=slideOperacionalAtual,slide=slidesOperacionaisAtuais[indice];
+  if(status)status.textContent='Gerando PNG do slide '+(indice+1)+'...';
+  const canvas=desenharSlideOperacional(slide,indice,slidesOperacionaisAtuais.length);
+  const blob=await canvasParaBlobSlides(canvas,'image/png');
+  baixarBlobSlides(blob,nomeArquivoSlide(slide,indice,'png'),'PNG deste slide pronto');
+  if(status)status.textContent='PNG do slide '+(indice+1)+' gerado ('+tamanhoArquivoSlides(blob.size)+'), sem ZIP.';
+ }catch(e){
+  if(status)status.textContent='Não consegui gerar este PNG neste navegador. Tenta o PDF direto.';
+ }
+}
+async function mostrarPngsSlidesOperacionais(status){
+ if(!slidesOperacionaisAtuais.length)return;
+ try{
+  limparUrlsDownloadsSlides();
+  if(status)status.textContent='Gerando as '+slidesOperacionaisAtuais.length+' imagens PNG, sem ZIP...';
+  const arquivos=await gerarImagensSlides('image/png',undefined,status,'imagem');
+  const caixa=document.querySelector('[data-slides-downloads]');
+  if(!caixa)return;
+  caixa.hidden=false;
+  caixa.innerHTML='<div class="slides-download-pronto"><b>'+arquivos.length+' imagens PNG prontas, sem ZIP</b><span>Toca em cada imagem para baixar uma por uma. No Android, baixar várias de uma vez pode ser bloqueado.</span><div class="slides-png-lista">'+
+   arquivos.map(arquivo=>{
+    const url=URL.createObjectURL(arquivo.blob);urlsDownloadsSlides.push(url);
+    const nome=nomeArquivoSlide(arquivo.slide,arquivo.indice,'png');
+    return '<a class="slides-png-item" href="'+url+'" download="'+escapar(nome)+'"><img src="'+url+'" alt="Slide '+(arquivo.indice+1)+': '+escapar(arquivo.slide.titulo)+'"><b>⬇ '+(arquivo.indice+1)+'. '+escapar(arquivo.slide.titulo)+'</b><small>'+escapar(nome)+' · '+tamanhoArquivoSlides(arquivo.blob.size)+'</small></a>';
+   }).join('')+'</div><small>Se tocar e só abrir a imagem, segura o dedo nela e escolhe Baixar/Salvar imagem.</small></div>';
+  caixa.scrollIntoView({behavior:'smooth',block:'start'});
+  if(status)status.textContent=arquivos.length+' PNGs prontos abaixo, sem ZIP. Toca em cada um para baixar.';
+ }catch(e){
+  if(status)status.textContent='Não consegui gerar as imagens neste navegador. Tenta o PDF direto.';
+ }
 }
 function quebrarTextoSlide(ctx,texto,larguraMaxima){
  const palavras=String(texto||'').split(/\s+/).filter(Boolean);
@@ -1296,20 +1424,15 @@ function criarZipStore(arquivos){
 async function baixarImagensSlidesOperacionais(status){
  if(!slidesOperacionaisAtuais.length)return;
  try{
-  if(status)status.textContent='Gerando imagens PNG dos '+slidesOperacionaisAtuais.length+' slides...';
-  const arquivos=[];
-  for(let i=0;i<slidesOperacionaisAtuais.length;i++){
-   const slide=slidesOperacionaisAtuais[i];
-   const canvas=desenharSlideOperacional(slide,i,slidesOperacionaisAtuais.length);
-   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-   if(!blob)throw new Error('PNG não gerado');
-   const slug=slide.titulo.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'slide';
-   arquivos.push({nome:String(i+1).padStart(2,'0')+'-'+slug+'.png',bytes:new Uint8Array(await blob.arrayBuffer())});
-  }
-  baixarBlobSlides(criarZipStore(arquivos),'slides-custos-operacionais-png.zip');
-  if(status)status.textContent='ZIP com '+arquivos.length+' imagens PNG gerado.';
+  limparUrlsDownloadsSlides();
+  if(status)status.textContent='Gerando ZIP opcional com '+slidesOperacionaisAtuais.length+' imagens PNG...';
+  const imagens=await gerarImagensSlides('image/png',undefined,status,'imagem');
+  const arquivos=imagens.map(arquivo=>({nome:nomeArquivoSlide(arquivo.slide,arquivo.indice,'png'),bytes:arquivo.bytes}));
+  const zip=criarZipStore(arquivos);
+  baixarBlobSlides(zip,'slides-custos-operacionais-png.zip','ZIP opcional pronto');
+  if(status)status.textContent='ZIP opcional gerado ('+tamanhoArquivoSlides(zip.size)+'). Se der problema, usa PDF direto ou PNG individual.';
  }catch(e){
-  if(status)status.textContent='Não consegui gerar as imagens neste navegador. Usa o PDF dos slides.';
+  if(status)status.textContent='Não consegui gerar o ZIP. Usa o PDF direto ou as imagens PNG individuais.';
  }
 }
 
@@ -1454,4 +1577,4 @@ document.addEventListener('input',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('change',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('click',()=>setTimeout(salvarEstadoCustos,50));
 if(restaurarEstadoCustos()){calcular();}else{aplicarExemplo('xis');}
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,dadosPizzaCustos,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,criarPdfSlidesDeJpegs,nomeArquivoSlide,tamanhoArquivoSlides,dadosPizzaCustos,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
