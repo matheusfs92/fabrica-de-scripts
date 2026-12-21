@@ -33,8 +33,8 @@ function restaurarEstadoCustos(){
 }
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const num=id=>parseFloat($(id).value)||0;
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261221meta50#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+const num=id=>{const el=$(id);return el?parseFloat(String(el.value).replace(/\s/g,'').replace(',','.'))||0:0};
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261221aplicar1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -1244,7 +1244,7 @@ function renderSlidesOperacionais(dados,atual){
    <div><p class="slides-kicker">SLIDES PARA LEIGOS · UMA IDEIA POR TELA</p><h2>Vendeu muito. Sobrou quanto?</h2>
    <p>Faturamento, custo, margem e ponto de equilíbrio com desenho e dinheiro de verdade. Arraste no celular ou use as setas.</p></div>
    <div class="slides-acoes nao-imprimir">
-    <a class="btn branco" href="custos-slides.html?v=20261221meta50#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
+    <a class="btn branco" href="custos-slides.html?v=20261221aplicar1#slides-custos-operacionais" target="_blank" rel="noopener">↗ Abrir slides em nova aba</a>
     <button class="btn cinza" type="button" data-slides-tela-cheia>⛶ Tela cheia</button>
     <button class="btn amarelo" type="button" data-slides-pdf>⬇ Baixar PDF direto</button>
     <button class="btn teal" type="button" data-slides-png-atual>🖼 PNG deste slide</button>
@@ -1763,6 +1763,7 @@ function calcular(){
  $('grafico').innerHTML=barra('Custo de plataforma por pedido — '+a.nome,a.plataforma,'#e4002b')+barra('Custo de plataforma por pedido — '+b.nome,b.plataforma,'#f5b301')+barra('Lucro por pedido — '+a.nome,a.lucro,'#12805c')+barra('Lucro por pedido — '+b.nome,b.lucro,'#0f766e');
  const melhor=a.lucro===b.lucro?null:(a.lucro>b.lucro?a:b), pior=melhor===a?b:a;
  $('veredito').innerHTML=melhor?`Neste cenário, <b>${melhor.nome}</b> deixa <b>${fmt(Math.abs(a.lucro-b.lucro))} a mais por pedido</b> que ${pior.nome} — ${fmt(Math.abs(a.lucro-b.lucro)*a.pedidos)} no mês. Isso muda se o custo logístico da 99, a tua entrega própria ou a promoção forem outros.`:'Neste cenário os dois empatam por pedido. Mexe no custo de entrega para ver onde vira.';
+ return {a,b};
 }
 function renderDecisao(base){
  const planos=todosPlanos();
@@ -1800,7 +1801,36 @@ function renderDecisao(base){
  $('sensibilidade').innerHTML='<tr><th>Pedidos/mês</th>'+fatoresT.map(f=>`<th>Ticket ${f===1?'atual':(f<1?'−10%':'+10%')} (${fmt(base.ticket*f)})</th>`).join('')+'</tr>'+
   fatoresP.map(fp=>{const ped=Math.max(1,Math.round(base.pedidos*fp));return '<tr><td><b>'+ped+'</b>'+(fp===1?' (atual)':'')+'</td>'+fatoresT.map(ft=>{const r=conta(melhor.lado,{plano:melhor.chavePlano,pedidos:ped,ticket:base.ticket*ft});const atualCel=fp===1&&ft===1;return `<td class="${r.lucroMes>=0?'pos':'neg'}"${atualCel?' style="outline:3px solid rgba(15,118,110,.45);font-weight:900"':''}>${fmt(r.lucroMes)}</td>`}).join('')+'</tr>'}).join('');
 }
-document.querySelectorAll('input:not([data-flex-loja]):not([data-mix-direta]),select').forEach(el=>el.addEventListener('input',calcular));
+
+function normalizarNumero(el){
+ if(!el||el.type==='checkbox'||el.type==='range'||el.tagName==='SELECT')return;
+ const bruto=String(el.value||'').trim();
+ if(!bruto)return;
+ const limpo=bruto.replace(/\s/g,'').replace(',','.');
+ if(/^-?\d*(\.\d*)?$/.test(limpo))el.value=limpo;
+}
+function prepararCamposAndroid(){
+ document.querySelectorAll('input[type="number"]').forEach(el=>{
+  if(el.closest('[aria-hidden="true"]'))return;
+  el.type='text';el.inputMode='decimal';el.autocomplete='off';el.setAttribute('enterkeyhint','done');
+ });
+}
+function aplicarMudancas(mostrarConfirmacao){
+ document.querySelectorAll('input,select').forEach(normalizarNumero);
+ const resultado=calcular();
+ salvarEstadoCustos();
+ const status=document.getElementById('aplicarStatus');
+ if(mostrarConfirmacao&&status&&resultado){
+  const hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  status.innerHTML=`<b>✅ Aplicado às ${hora}.</b> Preço ${fmt(num('preco'))} · ${num('pedidos')} pedidos/mês · meta ${metaLucroTexto()}. Lucro atual: iFood <b>${fmt(resultado.a.lucro)}/pedido</b> · 99Food <b>${fmt(resultado.b.lucro)}/pedido</b>. Preço ideal: iFood <b>${resultado.a.precoNecessario?fmt(resultado.a.precoNecessario):'não fecha'}</b> · 99Food <b>${resultado.b.precoNecessario?fmt(resultado.b.precoNecessario):'não fecha'}</b>. Exemplos, slides e PDF já usam estes valores.`;
+  status.classList.remove('aplicado-ok');void status.offsetWidth;status.classList.add('aplicado-ok');
+ }
+ return resultado;
+}
+prepararCamposAndroid();
+document.querySelectorAll('[data-aplicar-mudancas]').forEach(btn=>btn.addEventListener('click',()=>aplicarMudancas(true)));
+document.querySelectorAll('input:not([data-flex-loja]):not([data-mix-direta]),select').forEach(el=>el.addEventListener('input',()=>{document.querySelectorAll('input,select').forEach(normalizarNumero);calcular();salvarEstadoCustos();}));
+document.querySelectorAll('input:not([data-flex-loja]):not([data-mix-direta]),select').forEach(el=>{['change','keyup','blur','focusout'].forEach(ev=>el.addEventListener(ev,()=>{document.querySelectorAll('input,select').forEach(normalizarNumero);calcular();salvarEstadoCustos();}));});
 $('listaCardapio').addEventListener('input',e=>{
  const i=+e.target.dataset.menu,campo=e.target.dataset.campo;
  if(!cardapio[i]||!campo)return;
@@ -1873,4 +1903,4 @@ document.addEventListener('input',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('change',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('click',()=>setTimeout(salvarEstadoCustos,50));
 if(restaurarEstadoCustos()){calcular();}else{aplicarExemplo('xis');}
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,partesDeCada100,fraseDeCada100,visualSlideHTML,desenharSlideOperacional,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,criarPdfSlidesDeJpegs,nomeArquivoSlide,tamanhoArquivoSlides,dadosPizzaCustos,renderPrecoIdealMeta,metaLucroTexto,diferencaPrecoTexto,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,valorBotaoEntrega,planoEntregaValido,aplicarFlex,aplicarMixDireta,contaTransicao,renderTransicao,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,montarSlidesOperacionais,partesDeCada100,fraseDeCada100,visualSlideHTML,desenharSlideOperacional,renderSlidesOperacionais,atualizarSlideOperacional,atualizarSlidesDoEstadoSalvo,criarPdfSlidesDeJpegs,nomeArquivoSlide,tamanhoArquivoSlides,dadosPizzaCustos,renderPrecoIdealMeta,aplicarMudancas,normalizarNumero,metaLucroTexto,diferencaPrecoTexto,crc32Bytes,criarZipStore,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
