@@ -68,6 +68,10 @@ Na Calculadora e em Começar do zero, botões grandes escolhem por canal: **moto
 
 ## Slides finais de custos operacionais
 
-No final da Calculadora e de Começar do zero, a apresentação **Vendeu muito. Sobrou quanto?** fecha a página com 15 slides para leigos: faturamento não é lucro, de cada R$ 100 vendidos, custo operacional em três grupos, margem desenhada, simulação editada, açaí/cachorro-quente/xis, pizza/barra do custo total, imposto/entrega/contas do mês, ponto de equilíbrio, ranking, começar em casa e decisão. Pouco texto por slide, números grandes, desenhos de fluxo/barra/margem/equilíbrio/ranking, anterior/próximo, arrasto no celular, pontos, progresso, teclado, tela cheia quando o navegador permite, PDF direto e PNG individual/lista sem depender de ZIP. Os números acompanham os dados editados e salvos neste aparelho.
+No final da Calculadora e de Começar do zero, a apresentação **Vendeu muito. Sobrou quanto?** fecha a página com 16 slides para leigos: faturamento não é lucro, de cada R$ 100 vendidos, custo operacional em três grupos, margem desenhada, simulação editada, preço para atingir a meta de lucro desejado, açaí/cachorro-quente/xis, pizza/barra do custo total, imposto/entrega/contas do mês, ponto de equilíbrio, ranking, começar em casa e decisão. Pouco texto por slide, números grandes, desenhos de fluxo/barra/margem/equilíbrio/ranking, anterior/próximo, arrasto no celular, pontos, progresso, teclado, tela cheia quando o navegador permite, PDF direto e PNG individual/lista sem depender de ZIP. Os números acompanham os dados editados e salvos neste aparelho.
 
 A página **Slides** lê o estado salvo neste aparelho, atualiza ao abrir, ao focar a aba e quando outra aba salva uma edição. O botão **Abrir slides em nova aba** fica no bloco dos exemplos e no topo da apresentação.
+
+## Meta de lucro desejado
+
+Na Calculadora, logo abaixo dos campos **Lucro desejado (% do preço)** e **Lucro desejado por pedido (R$)**, o painel **Preço ideal para tua meta** mostra em número grande o preço necessário no iFood, na 99Food e na venda direta, com a diferença para o preço atual. Mudar a meta não muda o lucro do preço atual; muda o preço necessário. A mesma meta entra na coluna **Preço ideal da meta** dos 3 exemplos juntos, no PDF dos 3 exemplos, no relatório/PDF da simulação e no slide **Preço para atingir tua meta**.
