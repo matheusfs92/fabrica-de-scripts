@@ -34,7 +34,7 @@ function restaurarEstadoCustos(){
 
 const $=id=>document.getElementById(id), fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=id=>parseFloat($(id).value)||0;
-function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220exemplos3#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
+function ir(id){const alvo=document.getElementById(id);if(!alvo||alvo.closest('[aria-hidden="true"]')){const pg=PAGINAS_CUSTOS[id];if(pg){salvarEstadoCustos();location.href=pg+'?v=20261220entrega1#'+id;return;}}document.querySelectorAll('.aba').forEach(a=>a.classList.toggle('ativo',a.dataset.ir===id));alvo.scrollIntoView({behavior:'smooth',block:'start'});}
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 $('tema').textContent=document.body.classList.contains('dark')?'☀️ Tema claro':'🌙 Tema escuro';
 $('tema').onclick=()=>{const escuro=!document.body.classList.contains('dark');document.body.classList.toggle('dark',escuro);$('tema').textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('custosDeliveryTema',escuro?'dark':'light')}catch(e){}};
@@ -400,10 +400,27 @@ function renderCenarios(){
 }
 
 const NOMES_EXEMPLOS={acai:'Açaí',cachorro:'Cachorro-quente',xis:'Xis gaúcho'};
+
+function rotuloEntrega(lado,p){
+ if(lado==='if')return p==='basico'?'Motoboy próprio (iFood Básico)':p==='flex'?'Combinar Flex no iFood':'Delivery iFood';
+ return p==='basico'?'Motoboy próprio (99Food Básico)':p==='flex'?'Combinar Flex na 99Food':'Delivery 99Food';
+}
+function renderEscolhaEntrega(){
+ const pi=$('planoIf').value,p9=$('plano99').value,flex=Math.min(100,Math.max(0,num('flexLoja')));
+ document.querySelectorAll('[data-entrega-if]').forEach(b=>{const ativo=b.dataset.entregaIf===pi;b.classList.toggle('ativo',ativo);b.setAttribute('aria-pressed',ativo?'true':'false')});
+ document.querySelectorAll('[data-entrega-99]').forEach(b=>{const ativo=b.dataset.entrega99===p9;b.classList.toggle('ativo',ativo);b.setAttribute('aria-pressed',ativo?'true':'false')});
+ document.querySelectorAll('[data-flex-loja]').forEach(el=>{if(+el.value!==flex)el.value=flex});
+ document.querySelectorAll('[data-flex-valor]').forEach(el=>el.textContent=flex+'% loja · '+(100-flex)+'% plataforma');
+ document.querySelectorAll('[data-entrega-resumo]').forEach(el=>el.innerHTML='Escolha atual: <b>'+rotuloEntrega('if',pi)+'</b> · <b>'+rotuloEntrega('99',p9)+'</b> · venda direta com <b>motoboy próprio</b>.');
+}
+function escolhaEntrega(lado,p){
+ $(lado==='if'?'planoIf':'plano99').value=p;
+ renderEscolhaEntrega(); calcular(); salvarEstadoCustos();
+}
 function exemplosJuntosDados(){
  const ids=Object.keys(PADROES_CUSTOS);
  const antes={}; ids.forEach(id=>{const el=$(id);antes[id]=el.type==='checkbox'?el.checked:el.value});
- const base={promo:0,promoPct:0,outrosPedido:0,flexLoja:50,mensalIf:150,mensal99:0,saque99:0,usarManual:false,diretaPedidos:300,diretaPagamentoPct:1.5,diretaEntrega:8,diretaMarketing:300,diretaFerramenta:49,diretaDescontoPct:0,planoIf:'entrega',plano99:'entrega'};
+ const base={promo:0,promoPct:0,outrosPedido:0,usarManual:false,diretaPedidos:300,diretaPagamentoPct:1.5,diretaEntrega:8,diretaMarketing:300,diretaFerramenta:49,diretaDescontoPct:0};
  try{
   return ['acai','cachorro','xis'].map(chave=>{
    const ex=exemplos[chave];
@@ -441,7 +458,7 @@ function renderExemplosJuntos(){
  const sinal=v=>(v<0?'− ':'')+fmt(Math.abs(v));
  const canalLinha=r=>`<tr><td><b>${r.nome}</b></td><td>${r.pedidos}</td><td class="${r.lucroAntesFixo>=0?'pos':'neg'}">${sinal(r.lucroAntesFixo)}</td><td>− ${fmt(r.fixoPedido)}</td><td class="${r.lucro>=0?'pos':'neg'}"><b>${sinal(r.lucro)}</b></td><td class="${r.lucroMes>=0?'pos':'neg'}"><b>${sinal(r.lucroMes)}</b></td><td>${pctFmt(r.margem)}</td></tr>`;
  alvo.innerHTML=`<div class="aviso" style="margin:12px 0">${rec.texto}</div>
- <p class="mini">Base igual nos três: <b>600 pedidos/mês</b>, iFood Entrega, 99Food Entrega com logística simulada de R$ 6,00/pedido e venda direta com os mesmos 600 pedidos e o mesmo rateio de fixos. Canal único de 300 pedidos aparece separado. Imposto e fixos são os de cada exemplo.</p>
+ <p class="mini">Base igual nos três: <b>600 pedidos/mês</b>, entrega escolhida acima — <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''} — e venda direta com motoboy próprio, mesmos 600 pedidos e mesmo rateio de fixos. Canal único de 300 pedidos aparece separado. Imposto e fixos são os de cada exemplo.</p>
  <div class="grid">${dados.map(d=>`<article class="card" style="grid-column:1/-1">
   <div class="marca">${d.nome.toUpperCase()} · EXEMPLO REAL</div><h3>${d.nome} — ticket ${fmt(d.a.ticket)}</h3>
   <p>Melhor canal: <b>${d.melhor.nome}</b>, <b class="${d.melhor.lucroMes>=0?'pos':'neg'}">${sinal(d.melhor.lucroMes)}/mês</b>. Imposto: <b>${fmt(d.impostoMes)}/mês</b> (${d.imposto.rotulo}, ${d.imposto.efetiva.toFixed(2).replace('.',',')}%). Custos fixos: <b>${fmt(d.fixos)}/mês</b> (${fmt(d.a.fixoPedido)}/pedido).</p>
@@ -466,7 +483,7 @@ function gerarRelatorio3Exemplos(){
  $('relatorioImpressao').innerHTML=`<div class="print-doc">
   <div class="print-top"><div><small>CUSTOS DO DELIVERY · IFOOD x 99FOOD x VENDA DIRETA</small><h1>Os 3 exemplos juntos</h1></div><div class="data">Gerado em ${data}<br>Açaí · cachorro-quente · xis<br>Estimativa editável</div></div>
   <div class="print-rec">${rec.texto}</div>
-  <p class="mini"><b>Base igual:</b> 600 pedidos/mês, iFood Entrega, 99Food Entrega com custo logístico simulado de R$ 6,00/pedido e venda direta com o mesmo volume e o mesmo rateio de fixos. A linha de canal único usa 300 pedidos diretos carregando todos os fixos e fica separada. Imposto e custos fixos mudam por exemplo.</p>
+  <p class="mini"><b>Base igual:</b> 600 pedidos/mês, entrega escolhida na tela — <b>${rotuloEntrega('if',$('planoIf').value)}</b> no iFood e <b>${rotuloEntrega('99',$('plano99').value)}</b> na 99Food${($('planoIf').value==='flex'||$('plano99').value==='flex')?' ('+num('flexLoja')+'% loja no Flex)':''} — e venda direta com motoboy próprio, mesmo volume e mesmo rateio de fixos. A linha de canal único usa 300 pedidos diretos carregando todos os fixos e fica separada. Imposto e custos fixos mudam por exemplo.</p>
   <h2>Resumo lado a lado</h2>
   <table><tr><th>Exemplo</th><th>Ticket</th><th>Imposto/mês</th><th>Fixos/mês</th><th>iFood/mês</th><th>99Food/mês</th><th>Direta/mês</th><th>Melhor canal</th></tr>
   ${dados.map(d=>`<tr><td><b>${d.nome}</b></td><td>${fmt(d.a.ticket)}</td><td>${fmt(d.impostoMes)}</td><td>${fmt(d.fixos)}</td><td class="${classe(d.a.lucroMes)}"><b>${sinal(d.a.lucroMes)}</b></td><td class="${classe(d.b.lucroMes)}"><b>${sinal(d.b.lucroMes)}</b></td><td class="${classe(d.direta.lucroMes)}"><b>${sinal(d.direta.lucroMes)}</b></td><td><b>${d.melhor.nome}</b></td></tr>`).join('')}</table>
@@ -748,6 +765,7 @@ function renderExtras(a,b){
  renderCenarios();
 }
 function calcular(){
+ renderEscolhaEntrega();
  const a=conta('if'),b=conta('99'); a.precoNecessario=precoIdealPrincipal('if'); b.precoNecessario=precoIdealPrincipal('99'); a.equilibrio=equilibrio('if'); b.equilibrio=equilibrio('99');
  const imp=a.impostoInfo;
  $('resumoImposto').innerHTML=`<b>${imp.rotulo}:</b> ${fmt(imp.total/a.pedidos)} por pedido · ${fmt(imp.total)} no mês · alíquota efetiva de <b>${imp.efetiva.toFixed(2).replace('.',',')}%</b> sobre receita de ${fmt(a.receita)}. `+Object.entries(imp.detalhe).map(([k,v])=>k+': '+fmt(v)).join(' · ')+(imp.aviso?' <b>'+imp.aviso+'</b>':'');
@@ -830,6 +848,9 @@ $('listaCenarios').addEventListener('click',e=>{
  if(duplicar){const c=lista[+duplicar.dataset.duplicarCenario];if(!c)return;lista.unshift({...JSON.parse(JSON.stringify(c)),nome:c.nome+' (cópia)',data:new Date().toLocaleString('pt-BR')});gravarCenarios(lista);renderCenarios();return;}
  if(excluir){lista.splice(+excluir.dataset.excluirCenario,1);gravarCenarios(lista);renderCenarios();}
 });
+document.querySelectorAll('[data-entrega-if]').forEach(b=>b.onclick=()=>escolhaEntrega('if',b.dataset.entregaIf));
+document.querySelectorAll('[data-entrega-99]').forEach(b=>b.onclick=()=>escolhaEntrega('99',b.dataset.entrega99));
+document.querySelectorAll('[data-flex-loja]').forEach(el=>el.addEventListener('input',()=>{$('flexLoja').value=el.value;renderEscolhaEntrega();calcular();salvarEstadoCustos();}));
 document.querySelectorAll('[data-baixar-csv]').forEach(b=>b.onclick=()=>{calcular();baixarCsv();});
 document.querySelectorAll('[data-baixar-pdf]').forEach(b=>b.onclick=()=>{calcular();window.print();});
 document.querySelectorAll('[data-baixar-pdf-3]').forEach(b=>b.onclick=()=>{calcular();gerarRelatorio3Exemplos();window.print();setTimeout(calcular,300);});
@@ -866,4 +887,4 @@ document.addEventListener('input',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('change',()=>setTimeout(salvarEstadoCustos,0));
 document.addEventListener('click',()=>setTimeout(salvarEstadoCustos,50));
 if(restaurarEstadoCustos()){calcular();}else{aplicarExemplo('xis');}
-if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};
+if(typeof module!=='undefined')module.exports={aliquotaSimples,faixaSimples,impostoMes,conta,precoNecessario,precoIdealPrincipal,precoIdealCanal,contaCanal,contaDireta,equilibrioDireta,contaMotoboy,comparativoMotoboy,custoPromocaoPedido,testePromocao,seloItem,contaComecarZero,ZERO_DADOS,alertasConta,rotuloEntrega,escolhaEntrega,renderEscolhaEntrega,exemplosJuntosDados,recomendacaoExemplosJuntos,gerarRelatorio3Exemplos,somaFixos,equilibrio,todosPlanos,recomendacaoRegime,exemplos,aplicarExemplo,getCardapio:()=>cardapio,setCardapio:v=>{cardapio=v}};

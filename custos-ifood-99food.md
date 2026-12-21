@@ -60,3 +60,7 @@ A página gigante virou hub + páginas temáticas, como os outros sites. Os núm
 ## Os 3 exemplos juntos
 
 Na página **Começar do zero**, logo depois do seletor de canal do payback e do investimento, e também na Calculadora, a seção **Os 3 exemplos juntos** compara açaí, cachorro-quente e xis na mesma base: 600 pedidos/mês, iFood Entrega, 99Food Entrega e venda direta com o mesmo volume/rateio de fixos. O canal único de 300 pedidos fica separado. O botão **Baixar PDF com os 3 exemplos** gera relatório com canais, imposto, fixos, começar em casa/enxuto/tudo novo, recomendação e fontes/limites.
+
+## Escolha de entrega
+
+Na Calculadora e em Começar do zero, botões grandes escolhem por canal: **motoboy próprio**, **delivery iFood**, **delivery 99Food** ou **combinar Flex**, com percentual de pedidos da loja no Flex. A escolha recalcula comissão, logística/entrega própria, lucro, equilíbrio, preço ideal, recomendação, os 3 exemplos juntos e o PDF dos 3.
