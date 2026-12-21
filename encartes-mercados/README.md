@@ -480,3 +480,21 @@ anos comparar a inflação ano a ano baseada nos encartes guardados.
   arquivos no disco fora do índice foram reconciliados sem apagar
   (48 duplicados exatos registrados + 2 cópias únicas restauradas:
   Lebes e Monaco). Inventário total: 236 arquivos registrados.
+
+## Rissul e Zaffari oficiais (21/12/2026)
+
+- **Rissul** (`rissul.com.br/encartes`): o coletor lê a galeria oficial
+  do encarte (título, validade e todas as páginas em imagem) e guarda
+  as páginas dentro do site. Em 21/12/2026 entrou o Especial Natal
+  14–23/12/2026, 16 páginas.
+- **Zaffari** (`zaffari.com.br/revista-oferta`): o coletor lê as
+  revistas/volantes oficiais embutidos na página (capa, PDF, nome e
+  validade) e guarda capa + PDF dentro do site. Em 21/12/2026
+  entraram Revista de Natal 15–24/12 (24 páginas no PDF), Volante
+  Cuidados Pessoais 17/12–03/01/2027 (12 páginas), Revista Bazar
+  Dezembro e Volante Cestas de Natal. O volante semanal 21–27/12 que
+  agregadores mostravam não estava na página oficial de revistas
+  nessa data — sem fonte oficial, não entra.
+- Preço de dentro da imagem/PDF só entra conferido à mão em
+  `precos-conferidos.json`, com validade e fonte; preço de clube/cartão
+  entra marcado como tal, separado do preço normal.

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21T13:14:34.982413+00:00",
+ "atualizado_em": "2026-12-21T14:12:55.933121+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -15,7 +15,8 @@
  "metodo": "Mesmo produto normalizado + tamanho + local + tipo de preço (clube/normal); preço do ano = mediana das coletas guardadas. Índice dos encartes acompanhados, NÃO é inflação oficial (IPCA).",
  "anos_presentes": [
   2024,
-  2026
+  2026,
+  2027
  ],
  "aviso": null,
  "resumo_cesta_higiene": {
@@ -31,6 +32,52 @@
   }
  },
  "produtos": [
+  {
+   "produto": "Açúcar confeiteiro Glaçúcar União 500g",
+   "produto_normalizado": "acucar confeiteiro glacucar uniao 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Açúcar demerara União Naturale 1kg",
+   "produto_normalizado": "acucar demerara uniao naturale 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.49,
+     "preco_minimo": 5.49,
+     "preco_maximo": 5.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
   {
    "produto": "Alcatra e maminha pedaços (kg)",
    "produto_normalizado": "alcatra e maminha pedacos",
@@ -193,6 +240,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Arroz branco Prato Fino tipo 1 1kg",
+   "produto_normalizado": "arroz branco prato fino tipo 1 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.49,
+     "preco_minimo": 6.49,
+     "preco_maximo": 6.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Prato Fino tipo 1 1kg (Cliente Clube)",
+   "produto_normalizado": "arroz branco prato fino tipo 1 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.49,
+     "preco_minimo": 5.49,
+     "preco_maximo": 5.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Arroz branco Rozcato tipo 1 5kg",
    "produto_normalizado": "arroz branco rozcato tipo 1 5kg",
    "marca": "não informado",
@@ -207,6 +300,29 @@
      "preco_mediana": 21.69,
      "preco_minimo": 21.69,
      "preco_maximo": 21.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz Cozinha Fácil Tio João 250g",
+   "produto_normalizado": "arroz cozinha facil tio joao 250g",
+   "marca": "não informado",
+   "tamanho": "250g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.99,
+     "preco_minimo": 7.99,
+     "preco_maximo": 7.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -469,6 +585,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Café a vácuo Melitta 500g",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 25.9,
+     "preco_minimo": 25.9,
+     "preco_maximo": 25.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Café a vácuo Melitta 500g (Cliente Clube)",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 23.9,
+     "preco_minimo": 23.9,
+     "preco_maximo": 23.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Café solúvel Iguaçu lata leve 200g pague 190g",
    "produto_normalizado": "cafe soluvel iguacu lata leve 200g pague 190g",
    "marca": "não informado",
@@ -506,6 +668,29 @@
      "preco_mediana": 18.99,
      "preco_minimo": 18.99,
      "preco_maximo": 18.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Café solúvel Nescafé 160g",
+   "produto_normalizado": "cafe soluvel nescafe 160g",
+   "marca": "não informado",
+   "tamanho": "160g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 21.9,
+     "preco_minimo": 21.9,
+     "preco_maximo": 21.9,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -860,6 +1045,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Creme de leite original Nestlé lata 300g",
+   "produto_normalizado": "creme de leite original nestle lata 300g",
+   "marca": "não informado",
+   "tamanho": "300g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.89,
+     "preco_minimo": 7.89,
+     "preco_maximo": 7.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Doce Leite Parmalat Uru",
    "produto_normalizado": "doce leite parmalat uru",
    "marca": "não informado",
@@ -874,7 +1082,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -897,6 +1105,52 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Erva-mate Madrugada 1kg",
+   "produto_normalizado": "erva mate madrugada 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.9,
+     "preco_minimo": 12.9,
+     "preco_maximo": 12.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Erva-mate Madrugada 1kg (Cliente Clube)",
+   "produto_normalizado": "erva mate madrugada 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.9,
+     "preco_minimo": 11.9,
+     "preco_maximo": 11.9,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -943,6 +1197,98 @@
      "preco_mediana": 15.99,
      "preco_minimo": 15.99,
      "preco_maximo": 15.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo T1 premium Panfácil 1kg",
+   "produto_normalizado": "farinha de trigo t1 premium panfacil 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo Veneranda 1kg",
+   "produto_normalizado": "farinha de trigo veneranda 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.89,
+     "preco_minimo": 3.89,
+     "preco_maximo": 3.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Caldo Nobre tipo 1 1kg",
+   "produto_normalizado": "feijao preto caldo nobre tipo 1 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.39,
+     "preco_minimo": 7.39,
+     "preco_maximo": 7.39,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Caldo Nobre tipo 1 1kg (Cliente Clube)",
+   "produto_normalizado": "feijao preto caldo nobre tipo 1 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.89,
+     "preco_minimo": 6.89,
+     "preco_maximo": 6.89,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1035,6 +1381,29 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite condensado integral Moça Nestlé lata 395g",
+   "produto_normalizado": "leite condensado integral moca nestle lata 395g",
+   "marca": "não informado",
+   "tamanho": "395g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.9,
+     "preco_minimo": 9.9,
+     "preco_maximo": 9.9,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1159,6 +1528,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Lentilha CBS tipo 2 400g",
+   "produto_normalizado": "lentilha cbs tipo 2 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.58,
+     "preco_minimo": 4.58,
+     "preco_maximo": 4.58,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha T2 Fritz & Frida 400g",
+   "produto_normalizado": "lentilha t2 fritz frida 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.98,
+     "preco_minimo": 4.98,
+     "preco_maximo": 4.98,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Linguiça Borussia 500g",
    "produto_normalizado": "linguica borussia 500g",
    "marca": "não informado",
@@ -1228,6 +1643,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Manteiga extra Président tablete 200g",
+   "produto_normalizado": "manteiga extra president tablete 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.48,
+     "preco_minimo": 11.98,
+     "preco_maximo": 12.98,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Manteiga Friolack com sal 200g",
    "produto_normalizado": "manteiga friolack com sal 200g",
    "marca": "não informado",
@@ -1265,7 +1703,7 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1297,6 +1735,75 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Massa grano duro fusilli Las Acacias 500g",
+   "produto_normalizado": "massa grano duro fusilli las acacias 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.98,
+     "preco_minimo": 5.98,
+     "preco_maximo": 5.98,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa Isabela sêmola espaguete 400g",
+   "produto_normalizado": "massa isabela semola espaguete 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.29,
+     "preco_minimo": 3.29,
+     "preco_maximo": 3.29,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa Isabela sêmola espaguete 400g (Cliente Clube)",
+   "produto_normalizado": "massa isabela semola espaguete 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.69,
+     "preco_minimo": 2.69,
+     "preco_maximo": 2.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Melancia inteira (un)",
    "produto_normalizado": "melancia inteira",
    "marca": "não informado",
@@ -1311,6 +1818,52 @@
      "preco_mediana": 19.9,
      "preco_minimo": 19.9,
      "preco_maximo": 19.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Milho-verde Predilecta lata 170g",
+   "produto_normalizado": "milho verde predilecta lata 170g",
+   "marca": "não informado",
+   "tamanho": "170g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.95,
+     "preco_minimo": 2.95,
+     "preco_maximo": 2.95,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Molho de tomate Fugini sachê 300g",
+   "produto_normalizado": "molho de tomate fugini sache 300g",
+   "marca": "não informado",
+   "tamanho": "300g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.69,
+     "preco_minimo": 1.69,
+     "preco_maximo": 1.69,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1481,6 +2034,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Panettone Tommy 400g",
+   "produto_normalizado": "panettone tommy 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 16.49,
+     "preco_minimo": 16.49,
+     "preco_maximo": 16.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Pão de sanduíche Panitts 450g",
    "produto_normalizado": "pao de sanduiche panitts 450g",
    "marca": "não informado",
@@ -1541,6 +2117,29 @@
      "preco_mediana": 11.9,
      "preco_minimo": 11.9,
      "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Peru temperado congelado Sadia (kg)",
+   "produto_normalizado": "peru temperado congelado sadia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Zaffari",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 33.48,
+     "preco_minimo": 33.48,
+     "preco_maximo": 33.48,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2010,6 +2609,75 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Água sanitária Qboa 2L",
+   "produto_normalizado": "agua sanitaria qboa 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Amaciante concentrado Comfort 1,5L",
+   "produto_normalizado": "amaciante concentrado comfort 1 5l",
+   "marca": "não informado",
+   "tamanho": "1,5l",
+   "unidade": "l",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 21.9,
+     "preco_minimo": 21.9,
+     "preco_maximo": 21.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Amaciante concentrado Comfort 1,5L (Cliente Clube)",
+   "produto_normalizado": "amaciante concentrado comfort 1 5l",
+   "marca": "não informado",
+   "tamanho": "1,5l",
+   "unidade": "l",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 20.9,
+     "preco_minimo": 20.9,
+     "preco_maximo": 20.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Amaciante Downy 1L",
    "produto_normalizado": "amaciante downy 1l",
    "marca": "não informado",
@@ -2024,6 +2692,75 @@
      "preco_mediana": 9.49,
      "preco_minimo": 9.49,
      "preco_maximo": 9.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Condicionador Pantene 250ml",
+   "produto_normalizado": "condicionador pantene 250ml",
+   "marca": "não informado",
+   "tamanho": "250ml",
+   "unidade": "L",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2027,
+     "preco_mediana": 27.8,
+     "preco_minimo": 27.8,
+     "preco_maximo": 27.8,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Desinfetante AquaFast 2L",
+   "produto_normalizado": "desinfetante aquafast 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Desinfetante Lysoform 1L",
+   "produto_normalizado": "desinfetante lysoform 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 13.99,
+     "preco_minimo": 13.99,
+     "preco_maximo": 13.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2056,6 +2793,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Detergente Ypê líquido 500ml",
+   "produto_normalizado": "detergente ype liquido 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.59,
+     "preco_minimo": 2.59,
+     "preco_maximo": 2.59,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Detergente Ypê líquido 500ml (Cliente Clube)",
+   "produto_normalizado": "detergente ype liquido 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.19,
+     "preco_minimo": 2.19,
+     "preco_maximo": 2.19,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Detergente Zavaski 500ml",
    "produto_normalizado": "detergente zavaski 500ml",
    "marca": "não informado",
@@ -2070,6 +2853,29 @@
      "preco_mediana": 1.58,
      "preco_minimo": 1.58,
      "preco_maximo": 1.58,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava-louças concentrado Cif 420g",
+   "produto_normalizado": "lava loucas concentrado cif 420g",
+   "marca": "não informado",
+   "tamanho": "420g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.97,
+     "preco_minimo": 6.97,
+     "preco_maximo": 6.97,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2102,6 +2908,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Lava-roupas em pó ação total splendo 2,4kg",
+   "produto_normalizado": "lava roupas em po acao total splendo 2 4kg",
+   "marca": "não informado",
+   "tamanho": "2,4kg",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 16.45,
+     "preco_minimo": 14.99,
+     "preco_maximo": 17.9,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava-roupas em pó Omo 1,4kg",
+   "produto_normalizado": "lava roupas em po omo 1 4kg",
+   "marca": "não informado",
+   "tamanho": "1,4kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.9,
+     "preco_minimo": 17.9,
+     "preco_maximo": 17.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Lava roupas em pó OMO lavagem perfeita 800g (clube ávila+)",
    "produto_normalizado": "lava roupas em po omo lavagem perfeita 800g",
    "marca": "não informado",
@@ -2116,6 +2968,98 @@
      "preco_mediana": 11.89,
      "preco_minimo": 11.89,
      "preco_maximo": 11.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava-roupas líquido ação total splendo 3L",
+   "produto_normalizado": "lava roupas liquido acao total splendo 3l",
+   "marca": "não informado",
+   "tamanho": "3l",
+   "unidade": "l",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 23.97,
+     "preco_minimo": 23.97,
+     "preco_maximo": 23.97,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava-roupas líquido Girando Sol 3L",
+   "produto_normalizado": "lava roupas liquido girando sol 3l",
+   "marca": "não informado",
+   "tamanho": "3l",
+   "unidade": "l",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 21.9,
+     "preco_minimo": 21.9,
+     "preco_maximo": 21.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Loção hidratante Nivea 400ml",
+   "produto_normalizado": "locao hidratante nivea 400ml",
+   "marca": "não informado",
+   "tamanho": "400ml",
+   "unidade": "L",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2027,
+     "preco_mediana": 22.99,
+     "preco_minimo": 22.99,
+     "preco_maximo": 22.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Doble Skincare folha dupla neutro 30m com 12 rolos",
+   "produto_normalizado": "papel higienico doble skincare folha dupla neutro 30m com 12 rolos",
+   "marca": "não informado",
+   "tamanho": "30m",
+   "unidade": "m",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 15.9,
+     "preco_minimo": 15.9,
+     "preco_maximo": 15.9,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2194,6 +3138,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Papel higiênico folha tripla chá branco Doble 12x20m",
+   "produto_normalizado": "papel higienico folha tripla cha branco doble 12x20m",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 20.9,
+     "preco_minimo": 19.9,
+     "preco_maximo": 21.9,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Papel higiênico Mimmo folha dupla 30m 12 rolos",
    "produto_normalizado": "papel higienico mimmo folha dupla 30m 12 rolos",
    "marca": "não informado",
@@ -2263,6 +3230,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Protetor solar FPS50 Cenoura & Bronze spray 200ml",
+   "produto_normalizado": "protetor solar fps50 cenoura bronze spray 200ml",
+   "marca": "não informado",
+   "tamanho": "200ml",
+   "unidade": "L",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2027,
+     "preco_mediana": 63.9,
+     "preco_minimo": 59.9,
+     "preco_maximo": 67.9,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Sabonete vegetal Davene 90g",
+   "produto_normalizado": "sabonete vegetal davene 90g",
+   "marca": "não informado",
+   "tamanho": "90g",
+   "unidade": "kg",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2027,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Sabonete Ypê 85g (levando 4 un)",
    "produto_normalizado": "sabonete ype 85g",
    "marca": "não informado",
@@ -2277,6 +3290,29 @@
      "preco_mediana": 1.39,
      "preco_minimo": 1.39,
      "preco_maximo": 1.39,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Shampoo Pantene 300ml",
+   "produto_normalizado": "shampoo pantene 300ml",
+   "marca": "não informado",
+   "tamanho": "300ml",
+   "unidade": "L",
+   "local": "Zaffari",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2027,
+     "preco_mediana": 27.8,
+     "preco_minimo": 27.8,
+     "preco_maximo": 27.8,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2553,7 +3589,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2576,7 +3612,7 @@
      "preco_mediana": 13.99,
      "preco_minimo": 13.99,
      "preco_maximo": 13.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2691,6 +3727,29 @@
      "preco_mediana": 64.99,
      "preco_minimo": 64.99,
      "preco_maximo": 64.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bovina Costela Promocional (kg)",
+   "produto_normalizado": "bovina costela promocional",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 29.99,
+     "preco_minimo": 29.99,
+     "preco_maximo": 29.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2852,7 +3911,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2921,7 +3980,7 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2944,7 +4003,7 @@
      "preco_mediana": 6.99,
      "preco_minimo": 6.99,
      "preco_maximo": 6.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2967,7 +4026,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3013,7 +4072,7 @@
      "preco_mediana": 14.99,
      "preco_minimo": 14.99,
      "preco_maximo": 14.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3105,7 +4164,7 @@
      "preco_mediana": 16.99,
      "preco_minimo": 16.99,
      "preco_maximo": 16.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3151,7 +4210,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3174,7 +4233,7 @@
      "preco_mediana": 12.99,
      "preco_minimo": 12.99,
      "preco_maximo": 12.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null

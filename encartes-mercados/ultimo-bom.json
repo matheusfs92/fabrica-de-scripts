@@ -2,25 +2,35 @@
  "nota": "Último dado bom por fonte: quando a fonte bloqueia/falha, o coletor preserva estes produtos marcados como preservados (fonte bloqueada + última conferência), em vez de apagar do site. Atualizado a cada coleta com sucesso.",
  "fontes": {
   "Mercado Vandeco — Scharlau": {
-   "ultima_conferencia": "2026-12-19",
+   "ultima_conferencia": "2026-12-21",
    "produtos": [
     {
-     "produto": "Creme de Leite Ccgl",
-     "preco": 2.29,
+     "produto": "Bacon Aurora (kg)",
+     "preco": 19.99,
      "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "cesta",
+     "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
+     "validade": "até 31/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
     {
-     "produto": "Margarina Doriana Light",
-     "preco": 4.99,
+     "produto": "Bacon Pamplona Fatiado",
+     "preco": 13.99,
      "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "cesta",
+     "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 23/12",
+     "validade": "até 21/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Bovina Costela Promocional (kg)",
+     "preco": 29.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -35,62 +45,12 @@
      "imagem": ""
     },
     {
-     "produto": "Pizza Lebon Frango com Requeijão",
-     "preco": 9.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "cesta",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Sui Salsichão Borrussia (kg)",
-     "preco": 19.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "cesta",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Biscoito Luanitos Maria",
-     "preco": 2.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
      "produto": "Dueto Petitosa Ervilha/Milho",
      "preco": 2.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 02/05",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Risoles a Milanesa",
-     "preco": 2.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 03/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Lentilha Cbs Tp2",
-     "preco": 3.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -105,36 +65,6 @@
      "imagem": ""
     },
     {
-     "produto": "Cerveja Heineken",
-     "preco": 5.49,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Nata Biolat",
-     "preco": 5.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Pepino Conserva Ivoti Tradicional",
-     "preco": 5.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
      "produto": "Linguiça Seara Calabresa",
      "preco": 6.99,
      "mercado": "Mercado Vandeco — Scharlau",
@@ -145,82 +75,22 @@
      "imagem": ""
     },
     {
-     "produto": "Refrigerante Pepsi",
-     "preco": 6.99,
+     "produto": "Margarina Doriana Light",
+     "preco": 4.99,
      "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
+     "categoria": "cesta",
      "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
+     "validade": "até 23/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
     {
-     "produto": "Chopp Adoma Puro Malte",
-     "preco": 7.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Pizza Lebon Calabresa",
-     "preco": 9.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Pizza Lebon Lombo com Requeijão",
-     "preco": 9.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bombom Nestle Caixa",
-     "preco": 10.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bombom Nestle Especialidades 10% Desc",
-     "preco": 10.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Sui Pernil sem Pele (kg)",
-     "preco": 12.99,
+     "produto": "Nata (kg)",
+     "preco": 19.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 03/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bacon Pamplona Fatiado",
-     "preco": 13.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 21/01",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -245,18 +115,8 @@
      "imagem": ""
     },
     {
-     "produto": "Bacon Aurora (kg)",
-     "preco": 19.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 31/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Nata (kg)",
-     "preco": 19.99,
+     "produto": "Risoles a Milanesa",
+     "preco": 2.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
@@ -265,32 +125,12 @@
      "imagem": ""
     },
     {
-     "produto": "Bovina Alcatra (kg)",
-     "preco": 49.99,
+     "produto": "Sui Pernil sem Pele (kg)",
+     "preco": 12.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bovina Maminha (kg)",
-     "preco": 49.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bovina Bolinha (kg)",
-     "preco": 64.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 20/12",
+     "validade": "até 03/01",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     }

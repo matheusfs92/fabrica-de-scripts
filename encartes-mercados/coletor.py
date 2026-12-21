@@ -116,6 +116,8 @@ RISSUL_PAGINAS = [
     ("cesta", "https://www.rissul.com.br/ofertas-nestle"),
 ]
 REDE_AVILA_URL = "https://www.redeavila.com.br/ofertas"
+RISSUL_ENCARTES_URL = "https://www.rissul.com.br/encartes"
+ZAFFARI_REVISTAS_URL = "https://www.zaffari.com.br/revista-oferta"
 # Validade conferida NA IMAGEM do encarte (o script não lê texto de
 # imagem): impressão das páginas -> (início, fim). Encarte novo, sem
 # validade conferida, entra como "conferir", nunca como vigente.
@@ -458,6 +460,93 @@ def coletar_rissul(saida):
         registrar_fonte_ok(saida, "Rissul Online")
     else:
         preservar_produtos(saida, "Rissul Online", "páginas não abriram")
+
+
+def _vigente_entre(inicio, fim):
+    hoje = hoje_local().isoformat()
+    def iso(d):
+        dia, mes, ano = d.split("/")
+        return f"{ano}-{mes}-{dia}"
+    return bool(inicio and fim and iso(inicio) <= hoje <= iso(fim))
+
+
+def coletar_rissul_encartes(saida):
+    """Rissul: encarte oficial em imagem na página /encartes (VTEX).
+    Cada encarte traz título e validade no texto da página e a galeria
+    com todas as páginas; as imagens são guardadas dentro do site por
+    arquivar_arquivos(). Preço de dentro da imagem só entra conferido
+    em precos-conferidos.json, nunca inventado."""
+    try:
+        pagina = baixar(RISSUL_ENCARTES_URL)
+    except Exception as e:
+        saida["avisos"].append(f"Rissul encartes: página não abriu ({e})")
+        preservar_encartes(saida, "Rissul", str(e))
+        return
+    achou = 0
+    for bloco in re.split(r'encarteItem" data-id="', pagina)[1:]:
+        rotulo = re.search(r'aria-label="([^"]+)"', bloco)
+        titulo = html_lib.unescape(rotulo.group(1)).strip() if rotulo else "Encarte Rissul"
+        titulo = re.sub(r"\s+", " ", titulo)
+        datas = re.findall(r"(\d{2}/\d{2}/\d{4})", titulo)
+        inicio, fim = (datas[0], datas[-1]) if datas else ("", "")
+        paginas = []
+        for url in re.findall(r'<a href="([^"]+)" data-pswp-width=', bloco):
+            if url not in paginas:
+                paginas.append(url)
+        if not paginas:
+            continue
+        achou += 1
+        nome = re.sub(r"^RISSUL \| ", "", titulo)
+        nome = re.sub(r" \| Ofertas válidas.*$", "", nome).strip()
+        saida["encartes"].append({
+            "mercado": "Rissul", "titulo": f"{nome} {inicio} a {fim}".strip(),
+            "inicio": inicio, "fim": fim,
+            "vigente": _vigente_entre(inicio, fim),
+            "link": RISSUL_ENCARTES_URL, "capa": paginas[0],
+            "paginas": paginas,
+            "id": slug(f"rissul-{nome}-{inicio}"),
+            "fonte": RISSUL_ENCARTES_URL})
+    if achou:
+        registrar_fonte_ok(saida, "Rissul encartes")
+    else:
+        saida["avisos"].append("Rissul encartes: nenhum encarte achado na "
+                                "página oficial — conferir se o site mudou.")
+        preservar_encartes(saida, "Rissul", "nenhum encarte na página oficial")
+
+
+def coletar_zaffari_revistas(saida):
+    """Zaffari: revistas/volantes oficiais na página /revista-oferta.
+    A página embute capa, PDF para download, nome e validade de cada
+    revista; capa e PDF são guardados dentro do site. Preço de dentro
+    do PDF só entra conferido em precos-conferidos.json."""
+    try:
+        pagina = baixar(ZAFFARI_REVISTAS_URL).replace("\\u002F", "/")
+    except Exception as e:
+        saida["avisos"].append(f"Zaffari revistas: página não abriu ({e})")
+        preservar_encartes(saida, "Zaffari", str(e))
+        return
+    padrao = re.compile(
+        r'"image(\d*)":"([^"]+)","url\1":"[^"]*","dateDownloadShare\1":\w+,'
+        r'"downloadUrl\1":"([^"]+)","name\1":"([^"]+)","start\1":"([^"]*)",'
+        r'"expiration\1":"([^"]*)"')
+    achou = 0
+    for _n, capa, pdf, nome, inicio, fim in padrao.findall(pagina):
+        if not pdf.lower().endswith(".pdf"):
+            continue
+        achou += 1
+        saida["encartes"].append({
+            "mercado": "Zaffari", "titulo": f"{nome} {inicio} a {fim}".strip(),
+            "inicio": inicio, "fim": fim,
+            "vigente": _vigente_entre(inicio, fim),
+            "link": pdf, "capa": capa, "paginas": [capa, pdf],
+            "id": slug(f"zaffari-{nome}-{inicio}"),
+            "fonte": ZAFFARI_REVISTAS_URL})
+    if achou:
+        registrar_fonte_ok(saida, "Zaffari revistas")
+    else:
+        saida["avisos"].append("Zaffari revistas: nenhuma revista achada na "
+                                "página oficial — conferir se o site mudou.")
+        preservar_encartes(saida, "Zaffari", "nenhuma revista na página oficial")
 
 
 def paginas_rede_avila(html):
@@ -1735,7 +1824,9 @@ def arquivar_arquivos(saida):
             # páginas já achadas na coleta (ex.: Rede Ávila/Wix)
             for n, url in enumerate(e["paginas"], 1):
                 urls.append(url)
-                rotulos.append("capa" if n == 1 else f"pagina-{n:02d}")
+                rotulos.append("capa" if n == 1 else
+                               "revista" if url.lower().endswith(".pdf")
+                               else f"pagina-{n:02d}")
         else:
             if e.get("capa"):
                 urls.append(e["capa"]); rotulos.append("capa")
@@ -1816,6 +1907,8 @@ def main():
              "_fontes_ok": {}}
     coletar_macromix(saida)
     coletar_rissul(saida)
+    coletar_rissul_encartes(saida)
+    coletar_zaffari_revistas(saida)
     coletar_rede_avila(saida)
     coletar_nunes(saida)
     coletar_vandeco(saida)
