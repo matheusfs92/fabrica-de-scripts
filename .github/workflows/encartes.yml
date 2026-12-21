@@ -5,7 +5,12 @@
 name: Encartes São Leopoldo (coletor diário)
 on:
   schedule:
-    - cron: "0 12 * * *"   # 12:00 UTC = 09:00 em São Leopoldo
+    # O GitHub atrasou o agendamento ~4h12 (19/12) e ~4h28 (20/12) e em
+    # 21/12 não tinha rodado até 10:11 BRT. Cron mais cedo p/ cair de
+    # manhã mesmo com atraso; o das 12:00 UTC fica de reserva. O coletor
+    # deduplica e só commita se algo mudou, então rodar 2x não duplica.
+    - cron: "30 7 * * *"   # 07:30 UTC = 04:30 em São Leopoldo (com o atraso observado, cai de manhã)
+    - cron: "0 12 * * *"   # 12:00 UTC = 09:00 em São Leopoldo (reserva)
   workflow_dispatch: {}
 permissions:
   contents: write
