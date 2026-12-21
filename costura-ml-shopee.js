@@ -302,7 +302,7 @@ function pizzaHTML(c,compacta){
   return `<button type="button" data-fatia="${n}" class="${sel?'sel':''} ${dim?'dim':''}" aria-pressed="${sel}"><i style="background:${CORES[i%CORES.length]}"></i><span class="nome">${n}</span><span class="val"><b>${pct(v/total*100)} · ${fmt(v)}</b><small>${fmt(v*c.pecas)}/mês</small></span></button>`}).join('');
  return `<div class="${compacta?'print-pizza':'pizza-wrap'}"><svg class="pizza-svg" viewBox="0 0 120 120" role="img" aria-label="Pizza do custo total">${paths}${centro}</svg><div class="legenda">${legenda}</div></div><p class="pizza-nota">${c.lucro>=0?'Fatias somam 100% do preço de '+fmt(c.preco)+'.':'Custo passa do preço: fatias somam 100% do custo total e falta '+fmt(Math.abs(c.lucro))+' por peça.'}</p>`;
 }
-function cardCanal(c,ehMelhor){const sel=CANAL_SEL===c.canal;return `<button type="button" class="card ${sel?'sel':''}" data-canal="${c.canal}" aria-pressed="${sel}"><p class="kicker">${c.envioRotulo}</p><h3>${c.nome}${ehMelhor?'<span class="selo-melhor">★ MELHOR</span>':''}</h3><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small style="font-size:15px;color:var(--mut)"> /peça</small></div><p><b>${fmt(c.lucroMes)}/mês</b> · margem ${pct(c.margem)}<br>Antes dos fixos, jurídico, escondidos e 13º/férias do mês ${fmt(c.antesFixos)} · equilíbrio ${isFinite(c.equilibrio)?c.equilibrio+' peças/mês':'não fecha'}<br>⭐ Preço recomendado: <b class="preco-recomendado">${fmt(precoRecomendado(c.canal))}</b> <small>(custos + 15% de margem, sem tua meta)</small><br>🎯 Preço da tua meta: <b>${fmt(precoIdeal(c.canal))}</b></p></button>`}
+function cardCanal(c,ehMelhor){const sel=CANAL_SEL===c.canal;return `<button type="button" class="card ${sel?'sel':''}" data-canal="${c.canal}" aria-pressed="${sel}"><p class="kicker">${c.envioRotulo}</p><h3>${c.nome}${ehMelhor?'<span class="selo-melhor">★ MELHOR</span>':''}</h3><div class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}<small style="font-size:15px;color:var(--mut)"> /peça</small></div><p><b>${fmt(c.lucroMes)}/mês</b> · margem ${pct(c.margem)}<br>Antes dos fixos, jurídico, escondidos e 13º/férias do mês ${fmt(c.antesFixos)} · equilíbrio ${isFinite(c.equilibrio)?c.equilibrio+' peças/mês':'não fecha'}<br>🧾 Imposto: <b>${fmt(c.impostoMes.total)}/mês</b> (${fmt(c.partes['Imposto'])}/peça)<br>⭐ Preço recomendado: <b class="preco-recomendado">${fmt(precoRecomendado(c.canal))}</b> <small>(custos + 15% de margem, sem tua meta)</small><br>🎯 Preço da tua meta: <b>${fmt(precoIdeal(c.canal))}</b></p></button>`}
 function exemplosJuntos(){
  return Object.entries(EXEMPLOS).map(([k,ex])=>{const cs=canais(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],ativo=k===EXEMPLO_ATIVO;
  return `<article class="exemplo-card ${ativo?'selecionado':''}" data-exemplo-card="${k}"><button type="button" class="exemplo-top exemplo-escolher" data-exemplo-escolher="${k}" aria-pressed="${ativo}" aria-label="Simular ${ex.nome}">${ilustracao(k)}<span class="exemplo-nome">${ex.nome}${ativo?'<span class="exemplo-check" aria-hidden="true">✓ selecionado</span>':''}</span><span>${fmt(ex.preco)} · ${ex.pecas} peças/mês</span><span class="exemplo-dica">Toca para simular ↑</span></button><div class="exemplo-canais" role="group" aria-label="Canal de venda de ${ex.nome}">${cs.map(c=>{const sel=ativo&&CANAL_SEL===c.canal;return `<button type="button" class="exemplo-canal ${c.canal===m.canal?'melhor':''} ${sel?'selecionado':''}" data-exemplo-canal="${k}" data-canal-escolher="${c.canal}" aria-pressed="${sel}" aria-label="Simular ${ex.nome} em ${c.nome}"><small>${c.nome}${c.canal===m.canal?' ★ MELHOR':''}${sel?' · ✓':''}</small><span class="exemplo-valores"><span class="lucro-grande ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}</span><span class="exemplo-mes">${fmt(c.lucroMes)}/mês · ${pct(c.margem)}</span><span class="exemplo-rec">⭐ recomendado ${fmt(precoRecomendado(c.canal,ex))}</span></span></button>`}).join('')}</div><details class="fonte" ${ativo?'open':''}><summary>Fonte e limite do exemplo</summary><p>${ex.nota}</p></details></article>`}).join('');
@@ -486,7 +486,7 @@ function renderLucroFinal(cs){
   <p class="lucro-final-mes ${c.lucroMes>=0?'pos':'neg'}">${fmt(c.lucroMes)}/mês</p>
   <p>margem ${pct(c.margem)} · preço atual ${fmt(c.preco)} · ${c.pecas} peças/mês</p>
   <p class="recomendado-box">⭐ Preço recomendado<br><b>${fmt(precoRecomendado(c.canal))}</b></p>
-  <p>🎯 Preço da tua meta: <b>${fmt(precoIdeal(c.canal))}</b></p>
+  <p>🧾 Imposto <b>${fmt(c.impostoMes.total)}/mês</b> · 🎄 13º da dona <b>${fmt(c.ocultos.decimoDonoMes)}/mês</b></p><p>🎯 Preço da tua meta: <b>${fmt(precoIdeal(c.canal))}</b></p>
  </article>`).join('')}</div>`;
 }
 // ---- 7 · Exemplo local real São Leopoldo (fonte e limite, sem inventar preço) ----
@@ -498,8 +498,8 @@ function montarExemploLocal(){
   <article class="card"><p class="kicker">TECIDO · SÃO LEOPOLDO</p><h3>Tecidos Bertei</h3>
    <p>R. São Caetano, 350 - Sala 1, São Leopoldo/RS. Loja de tecidos ativa, seg–sex 9h–18h, sáb 9h–17h.</p>
    <p><b>Preço da lycra na loja: não publicado</b> na fonte consultada. Referência usada na conta: lycra poliamida <b>R$ 39,99/m</b> (mínimo 2 m, post público de 13/10/2026). Confirma na loja e muda o campo preço do metro.</p>
-   <div class="cta"><button class="btn teal" type="button" id="usarTecidoLocal">Usar R$ 39,99/m na conta</button></div>
-   <p class="mini">Fonte: cadastro público da loja (endereço/horário) + post público de preço da lycra. <a href="http://instagram.com/tecidosbertei" rel="noopener">Instagram da loja</a></p></article>
+   <div class="cta"><button class="btn teal" type="button" id="usarTecidoLocal">Usar R$ 39,99/m na conta</button><button class="btn" type="button" id="usarTecidoOnline">Testar R$ 33,90/m online</button></div>
+   <p class="mini">Outra loja local: <b>A Casa do Tecido</b>, Av. Independência, 190 - Loja 01, Centro, São Leopoldo/RS; preço da lycra também não publicado na fonte. Referência online conferida: malha poliamida premium 1 m x 1,60 m a <b>R$ 33,90</b> na Impacto Tecidos (não é loja de São Leopoldo; frete pode mudar a conta). Fonte: cadastro público das lojas + post público de preço da lycra. <a href="http://instagram.com/tecidosbertei" rel="noopener">Instagram da loja</a></p></article>
   <article class="card"><p class="kicker">MÁQUINA · PREÇO PÚBLICO</p><h3>Singer M1605 — R$ 899,00</h3>
    <p>Máquina doméstica 6 pontos, LED, agulha dupla. Preço público da Lebes conferido em 21/12/2026; a loja atende São Leopoldo (montagem/entrega na cidade).</p>
    <p>Na conta padrão a máquina estava em R$ 1.326. Com R$ 899 em 36 meses, a depreciação cai e o lucro sobe um pouco por peça.</p>
@@ -512,8 +512,9 @@ function montarExemploLocal(){
    <p class="mini">Fonte: cadastro público das lojas (endereço/horário), conferido em 21/12/2026.</p></article>
  </div>
  <p class="mini" id="exemploLocalStatus" aria-live="polite">Toca num botão para aplicar o valor na simulação deste aparelho. Nada é comprado nem encomendado.</p>`;
- const bt=document.getElementById('usarTecidoLocal'),bm=document.getElementById('usarMaquinaLocal'),st=document.getElementById('exemploLocalStatus');
+ const bt=document.getElementById('usarTecidoLocal'),bo=document.getElementById('usarTecidoOnline'),bm=document.getElementById('usarMaquinaLocal'),st=document.getElementById('exemploLocalStatus');
  if(bt)bt.onclick=()=>{S.precoMetro=39.99;preencher();render();if(st)st.innerHTML='<b>✅ Aplicado:</b> lycra a R$ 39,99/m. Confere o preço real na Tecidos Bertei e ajusta se for outro.'};
+ if(bo)bo.onclick=()=>{S.precoMetro=33.90;preencher();render();if(st)st.innerHTML='<b>✅ Aplicado:</b> poliamida online a R$ 33,90/m, sem frete. Confere largura, qualidade e entrega antes de decidir.'};
  if(bm)bm.onclick=()=>{S.maquinaPreco=899;preencher();render();if(st)st.innerHTML='<b>✅ Aplicado:</b> máquina de R$ 899,00 (Singer M1605, Lebes). Lucro final recalculado.'};
 }
 // ---- 9 · Slides simples gerados dos dados editados ----
@@ -571,6 +572,48 @@ function baixarSlidePng(){
  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='costura-slide-'+(SLIDE_ATUAL+1)+'.png';a.click();
 }
 
+// ---- Melhorias 1-10 (21/12/2026): menu enxuto, imposto visível, aplicar, capacidade e comparação ----
+function montarMenuEnxuto(){
+ const nav=document.querySelector('.pagenav');if(!nav||nav.dataset.enxuto)return;nav.dataset.enxuto='1';
+ const links=[...nav.querySelectorAll('a')];const porHref=h=>links.find(a=>a.getAttribute('href')?.startsWith(h));
+ const grupos=[['🧮 Calcular',['costura-ml-shopee.html','costura-calculadora.html','costura-produtos.html','costura-impostos.html']],['💼 Vender',['costura-ferramentas.html','costura-negocio.html','costura-internacional.html','costura-slides.html']],['🌱 Começar',['costura-operacao.html','costura-comecar-zero.html','costura-decisao.html']],['🔎 Fontes',['costura-fontes.html']]];
+ nav.classList.add('pagenav-enxuta');nav.innerHTML=grupos.map(([nome,hrefs])=>{const itens=hrefs.map(porHref).filter(Boolean);const ativo=itens.some(a=>a.classList.contains('ativo'));return `<details class="menu-grupo" ${ativo?'open':''}><summary class="${ativo?'ativo':''}">${nome}</summary><div>${itens.map(a=>a.outerHTML).join('')}</div></details>`}).join('');
+}
+function montarPainelMelhorias(){
+ if(typeof document==='undefined'||document.getElementById('painelMelhorias'))return;
+ const main=document.querySelector('main');if(!main)return;
+ const sec=document.createElement('section');sec.id='painelMelhorias';sec.className='painel-melhorias';
+ sec.innerHTML=`<h2>🧾 Imposto, 🎄 13º da dona e ⏰ capacidade</h2><div id="painelMelhoriasResultado" aria-live="polite"></div>
+ <div class="form-grid"><label>Horas livres por manhã<input id="capHorasManha" type="number" min="0" step="0.5" inputmode="decimal" value="${S.horasLivresDia}"></label>
+ <label>Dias por semana<input id="capDiasSemana" type="number" min="0" max="7" step="1" inputmode="decimal" value="${S.diasSemana}"></label></div>
+ <div id="capacidadeResultado" aria-live="polite"></div>
+ <h3>⚖️ Costura x açaí/xis no enxuto</h3><div id="comparacaoEnxuta"></div>
+ <p class="mini">Comparação honesta: delivery enxuto a 600 pedidos/mês em casa, sem funcionário, já pagando dono e 13º do dono. Costura no volume do exemplo atual. Lucro por unidade não é promessa de demanda.</p>`;
+ const nav=document.querySelector('.pagenav');if(nav&&nav.nextSibling)main.insertBefore(sec,nav.nextSibling);else main.prepend(sec);
+ ['capHorasManha','capDiasSemana'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('input',render)});
+ const barra=document.createElement('div');barra.className='aplicar-barra';barra.innerHTML=`<button class="btn teal" type="button" id="aplicarTudoCostura">✅ Aplicar mudanças</button><span id="aplicarTudoStatus" aria-live="polite">Recalcula ao digitar; aplicar confirma na tela.</span>`;
+ document.body.appendChild(barra);
+ document.getElementById('aplicarTudoCostura').onclick=()=>{salvar();render();const cs=canais(),m=melhor(),imp=impostoMes(S.preco*S.pecas),oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML=`<b>✅ Aplicado às ${new Date().toLocaleTimeString('pt-BR')}.</b> Melhor ${m.nome}: ${fmt(m.lucro)}/peça · imposto ${fmt(imp.total)}/mês · 13º da dona ${fmt(oc.decimoDonoMes)}/mês.`};
+}
+function renderPainelMelhorias(cs){
+ const alvo=document.getElementById('painelMelhoriasResultado');if(!alvo)return;
+ const imp=impostoMes(S.preco*S.pecas),oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);
+ alvo.innerHTML=`<div class="grade-custos"><div class="grade-item"><b>🧾 Imposto no mês</b><span>${fmt(imp.total)}/mês</span><small>${imp.rotulo} · ${pct(imp.efetiva)} · ${fmt(imp.total/Math.max(1,S.pecas))}/peça · já descontado 1x</small></div>
+ <div class="grade-item"><b>🎄 13º da dona</b><span>${fmt(oc.decimoDonoMes)}/mês</span><small>pró-labore ${fmt(oc.prolaboreMes)}/mês × ${oc.decimoDonoMeses} mês/ano ÷ 12 · já nos escondidos</small></div>
+ <div class="grade-item"><b>🕳️ Escondidos no mês</b><span>${fmt(oc.totalMes)}/mês</span><small>${fmt(oc.porPeca)}/peça, sem duplicar tempo de costura</small></div></div>`;
+ const horas=Math.max(0,parseFloat(document.getElementById('capHorasManha')?.value)||0),dias=Math.min(7,Math.max(0,parseFloat(document.getElementById('capDiasSemana')?.value)||0));
+ const horasMes=horas*dias*4.33,capacidade=S.tempo>0?Math.floor(horasMes*60/S.tempo):0,precisa=S.pecas*S.tempo/60;
+ const cap=document.getElementById('capacidadeResultado');
+ if(cap)cap.innerHTML=`<p class="${capacidade>=S.pecas?'alerta-ok':'alerta'}"><b>⏰ Capacidade de manhã:</b> ${horas}h/dia × ${dias} dias/semana ≈ ${horasMes.toFixed(1)}h/mês. A ${S.tempo} min/peça, cabem <b>${capacidade} peças/mês</b>. A conta atual usa ${S.pecas} peças e pede ${precisa.toFixed(1)}h/mês${capacidade>=S.pecas?': cabe nas manhãs, sem contar atendimento, compra e postagem.':': <b>não cabe só de manhã</b>; reduz peças, acelera produção ou entra ajuda.'}</p>`;
+ const comp=document.getElementById('comparacaoEnxuta');const m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0];
+ if(comp)comp.innerHTML=`<div class="comparacao-grid">
+ <article><b>🌭 Cachorro-quente enxuto</b><span>R$ 7,30/pedido</span><small>iFood · 600/mês · R$ 4.378/mês aprox.</small></article>
+ <article><b>🍔 Xis enxuto</b><span>R$ 7,05/pedido</span><small>iFood · 600/mês · R$ 4.228/mês aprox.</small></article>
+ <article><b>🟣 Açaí 500 ml enxuto</b><span>R$ 4,98/pedido</span><small>iFood preço cheio · 600/mês · R$ 2.986/mês aprox.</small></article>
+ <article class="destaque"><b>🧵 Costura atual</b><span>${fmt(m.lucro)}/peça</span><small>${m.nome} · ${S.pecas}/mês · ${fmt(m.lucroMes)}/mês</small></article></div>
+ <p class="mini">Por unidade a costura pode competir, mas delivery enxuto usa volume bem maior. O limite da costura é teu tempo de manhã; o do delivery é pico da noite e demanda.</p>`;
+}
+
 function render(){
  const td=custoTecidoDetalhado();const el=document.getElementById('tecidoDetalhado');
  if(el)el.innerHTML='<p>Tecido principal: '+S.metragem+' m × '+fmt(S.precoMetro)+'/m = <b>'+fmt(td.tecido)+'</b> · forro '+S.forroMetro+' m × '+fmt(S.precoForro)+' = <b>'+fmt(td.forro)+'</b> · bojo '+fmt(S.bojo)+' + elástico '+fmt(S.elastico)+' + linha '+fmt(S.linha)+' + etiqueta '+fmt(S.etiqueta)+' = <b>'+fmt(td.aviamento)+'</b>. Total material detalhado: <b>'+fmt(td.total)+'/peça</b> antes da perda/corte. Largura de referência '+S.largura+' m.</p>';
@@ -589,7 +632,7 @@ function render(){
  document.querySelectorAll('[data-envio-shopee]').forEach(b=>b.classList.toggle('ativo',b.dataset.envioShopee===S.envioShopee));
  const fo=$('flexOut');if(fo)fo.textContent=S.flex+'% loja · '+(100-S.flex)+'% plataforma';
  const dO=$('diretaOut');if(dO)dO.textContent=S.diretaMix+'% direta/off · '+(100-S.diretaMix)+'% apps';
- sincronizarDeck(cs); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura(); renderLucroFinal(cs); renderSlides(cs,m,selC);
+ sincronizarDeck(cs); renderFerramentas(cs,m,selC); renderNegocio(cs,m,selC); renderJuridicoCostura(); renderOcultosCostura(); renderFolhaCostura(); renderLucroFinal(cs); renderSlides(cs,m,selC); renderPainelMelhorias(cs);
  document.querySelectorAll('[data-canal]').forEach(b=>b.onclick=()=>{CANAL_SEL=b.dataset.canal;FATIA_SEL=null;render()});
  document.querySelectorAll('[data-fatia]').forEach(el=>el.onclick=()=>{FATIA_SEL=FATIA_SEL===el.dataset.fatia?null:el.dataset.fatia;render()});
  document.querySelectorAll('[data-exemplo-escolher]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemploEscolher,null,true));
@@ -610,7 +653,7 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  preencher();
  const tema=$('tema');const aplicarTema=()=>{const escuro=localStorage.getItem('costuraTema')==='escuro';document.documentElement.classList.toggle('dark',escuro);if(tema)tema.textContent=escuro?'☀️ Tema claro':'🌙 Tema escuro'};aplicarTema();
  if(tema)tema.onclick=()=>{localStorage.setItem('costuraTema',document.documentElement.classList.contains('dark')?'claro':'escuro');aplicarTema()};
- montarDeck(); montarLucroFinal(); montarExemploLocal(); montarSlides();
+ montarMenuEnxuto(); montarPainelMelhorias(); montarDeck(); montarLucroFinal(); montarExemploLocal(); montarSlides();
  document.querySelectorAll('input,select').forEach(e=>{if(e.id==='deckPreco'||e.id==='deckPecas')return;e.addEventListener('input',render);e.addEventListener('change',render)});
  document.querySelectorAll('[data-exemplo]').forEach(b=>b.onclick=()=>aplicarExemplo(b.dataset.exemplo));
  document.querySelectorAll('[data-envio-ml]').forEach(b=>b.onclick=()=>{S.envioML=b.dataset.envioMl;salvar();render()});
@@ -630,4 +673,4 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()
  atualizarCrono();
  render();renderCenarios();
 });
-if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};
+if(typeof module!=='undefined')module.exports={conta,canais,melhor,precoIdeal,precoRecomendado,dadosSlides,taxaShopee,custoFixoML,impostoMes,aliquotaSimples,EXEMPLOS,exemplosJuntos,relatorioHTML,pizzaHTML,transicao,provisaoJuridicaCostura,custosEscondidosCostura,provisaoFolhaCostura,JURIDICO_CENARIOS,ZERO,custoTecidoDetalhado,ilustracao,kitConta,anuncioTexto,planoProducao,estoqueGrade,limiteTroca,sazonalidade,tecidoParado,sobMedida,atacado,fornecedores,whatsappRespostas,horaComparada,CONCORRENTES,aplicarExemplo,montarMenuEnxuto,montarPainelMelhorias,renderPainelMelhorias,getExemploAtivo:()=>EXEMPLO_ATIVO,getCanalSel:()=>CANAL_SEL,setS:v=>{Object.assign(S,v)},getS:()=>S};

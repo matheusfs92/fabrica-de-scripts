@@ -31,3 +31,5 @@ Segunda lista: coleção verão/inverno com sazonalidade mensal, tecido parado/e
 - Editável na operação e na venda internacional (funcionários, salário médio, meses trabalhados, encargos %). Padrão Costura: 0 funcionário (sem funcionário), salário R$ 1.800, 12 meses, encargos 8% = **R$ 0/mês** — exemplos padrão não mudam. Com 1 funcionário: R$ 378/mês.
 - Sem duplicar: Equipe/ajudante nos fixos só salário + encargos do mês, sem 13º/férias. Internacional: dividir a provisão se vende no Brasil e lá fora.
 - Entra uma vez só em lucro, preço ideal, pizza, exemplos, plano/meta/sazonalidade, PDF/CSV, Excel e API `costura/api/folha.json`.
+
+Costura melhorias 21/12/2026: FAQ atualizado (biquíni ML R$ 7,56, Shopee -R$ 0,28, direta R$ 10,86), imposto R$ 431,52/mês visível, 13º da dona R$ 41,67/mês, menu celular em 4 grupos, botão Aplicar, capacidade de manhã, comparação enxuta costura x açaí/xis e API costura/api/comparacao-enxuta.json.

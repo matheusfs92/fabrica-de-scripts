@@ -8,8 +8,9 @@
     "metodologia": "metodologia.json",
     "juridico": "juridico.json",
     "ocultos": "ocultos.json",
-    "folha": "folha.json"
+    "folha": "folha.json",
+    "comparacao_enxuta": "comparacao-enxuta.json"
   },
   "site": "https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html",
-  "aviso": "Não inventar taxa fora daqui; campo editável e confirmar no app/contrato. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Custos escondidos são padrões editáveis; lucro já é depois da gestão do dono. Provisão 13º/férias editável, padrão 0 funcionário; Equipe fica sem 13º/férias para não duplicar."
+  "aviso": "Não inventar taxa fora daqui; campo editável e confirmar no app/contrato. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Custos escondidos são padrões editáveis; lucro já é depois da gestão do dono. Provisão 13º/férias editável, padrão 0 funcionário; Equipe fica sem 13º/férias para não duplicar. Imposto em R$/mês e 13º da dona visíveis no site/Excel; comparação enxuta em comparacao-enxuta.json."
 }
