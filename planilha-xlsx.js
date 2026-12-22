@@ -37,7 +37,7 @@ function planilhaXML(linhas,opcoes){
   for(var i=0;i<nCols;i++){
     if(opcoes.larguras&&opcoes.larguras[i]){larguras[i]=opcoes.larguras[i];continue}
     var maior=11;
-    linhas.forEach(function(l){var t=String(l[i]==null?'':l[i]).split('\n')[0].length;maior=Math.max(maior,Math.min(26,t+2))});
+    linhas.forEach(function(l){var cel=l[i]&&typeof l[i]==='object'?l[i].v:l[i];var t=String(cel==null?'':cel).split('\n')[0].length;maior=Math.max(maior,Math.min(26,t+2))});
     larguras[i]=maior;
   }
   var cols=larguras.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join('');
@@ -48,6 +48,7 @@ function planilhaXML(linhas,opcoes){
   function alturaDados(l){
     var maxLinhas=1;
     l.forEach(function(v,i){
+      if(v&&typeof v==='object')v=v.v;
       if(typeof v==='string'&&v.length>0){
         var porLinha=Math.max(8,(larguras[i]||12)-1),total=0;
         v.split('\n').forEach(function(parte){total+=Math.max(1,Math.ceil(parte.length/porLinha))});
@@ -61,16 +62,20 @@ function planilhaXML(linhas,opcoes){
   if(subtitulo)rows+='<row r="'+(desloc)+'" ht="30" customHeight="1"><c r="A'+desloc+'" s="8" t="inlineStr"><is><t xml:space="preserve">'+esc(subtitulo)+'</t></is></c></row>';
   rows+=linhas.map(function(l,r){
     var linha=r+desloc+1,zebra=r>0&&r%2===0;
+    var secao=r>0&&typeof l[0]==='string'&&l[0].indexOf('§ ')===0;
     var celulas=l.map(function(v,c){
       var ref=letraColuna(c)+linha;
-      if(v===''||v==null)return '<c r="'+ref+'" s="'+(zebra?'12':'4')+'"/>';
+      var formatoCelula=null;
+      if(v&&typeof v==='object'){formatoCelula=v.f;v=v.v}
+      if(secao&&c===0)v=String(v).slice(2);
+      if(v===''||v==null)return '<c r="'+ref+'" s="'+(secao?'1':(zebra?'12':'4'))+'"/>';
       if(r>0&&ehNumero(v)){
         var num=Number(v),estilo;
-        if(lucroCols.indexOf(c)>=0)estilo=num>=0?'5':'6';
-        else estilo=estiloNumero(formatos[c]||(Number.isInteger(num)?'int':'num'),zebra);
+        if(lucroCols.indexOf(c)>=0&&(!formatoCelula||formatoCelula==='moeda'))estilo=num>=0?'5':'6';
+        else estilo=estiloNumero(formatoCelula||formatos[c]||(Number.isInteger(num)?'int':'num'),zebra);
         return '<c r="'+ref+'" s="'+estilo+'"><v>'+num+'</v></c>';
       }
-      var est=r===0?'1':(c===0?(zebra?'17':'16'):(zebra?'12':'4'));
+      var est=(r===0||secao)?'1':(c===0?(zebra?'17':'16'):(zebra?'12':'4'));
       return '<c r="'+ref+'" s="'+est+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>';
     }).join('');
     var ht=r===0?42:alturaDados(l);
