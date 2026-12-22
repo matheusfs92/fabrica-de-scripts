@@ -371,8 +371,14 @@ nunca depende do link externo. Encarte que trocou só de id (código
 do post no slug) não duplica no histórico: os dois lados ganham o
 id do índice e a duplicata sai (19/12: histórico de 50 para 34
 encartes, todos com cópia local). Encarte cuja cópia ainda não
-baixou fica `registro_local: false` e a página esconde imagem
-quebrada (`onerror`) em vez de mostrar o alt.
+baixou fica `registro_local: false`. Capa nunca fica em branco
+(22/12/2026, print do Matheus: Vandeco/Monaco sem capa): a causa
+foi publicação manual que subiu a foto grande mas esqueceu os
+arquivos `mini-*.jpg` — ao publicar encarte novo, subir páginas
+E miniaturas juntas e conferir a miniatura da capa ao vivo.
+Reserva na página (`capaErro`): miniatura falhou -> usa a foto
+grande guardada; falhou tudo -> bloco verde com o nome, nunca
+card vazio.
 
 ## Lojas: visualização sempre local, sem propaganda (19/12/2026)
 
