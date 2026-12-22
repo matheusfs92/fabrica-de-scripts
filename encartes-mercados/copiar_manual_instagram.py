@@ -109,7 +109,14 @@ def main():
         id_encarte = coletor.id_encarte_post(item["mercado"],
                                              item["titulo"], item["url"])
         novos_ids.add(id_encarte)
-        imagens = paginas_do_post(conta, item["url"])
+        try:
+            imagens = paginas_do_post(conta, item["url"])
+        except Exception as e:
+            # Post antigo pode ter saído do ar: não derruba os novos
+            # nem apaga a cópia já guardada; só avisa e segue.
+            print(f"aviso: {item['titulo']} não deu para reler ({e}); "
+                  "cópia anterior preservada")
+            continue
         arquivos = []
         for n, url_img in enumerate(imagens, 1):
             rotulo = "capa" if n == 1 else f"pagina-{n:02d}"
@@ -147,6 +154,10 @@ def main():
                 or e.get("titulo") == item["titulo"]))]
         indice["encartes"].append(entrada)
         resumo.append((item["titulo"], len(arquivos), id_encarte))
+        # Grava já: falha num post seguinte não perde este encarte.
+        indice["atualizado_em"] = datetime.now(timezone.utc).isoformat()
+        (AQUI / "arquivos.json").write_text(
+            json.dumps(indice, ensure_ascii=False, indent=1), "utf-8")
         print(f"copiado: {item['titulo']} — {len(arquivos)} página(s) "
               f"-> arquivos/{id_encarte}/")
     indice["encartes"].sort(

@@ -2,7 +2,7 @@
  "nota": "Último dado bom por fonte: quando a fonte bloqueia/falha, o coletor preserva estes produtos marcados como preservados (fonte bloqueada + última conferência), em vez de apagar do site. Atualizado a cada coleta com sucesso.",
  "fontes": {
   "Mercado Vandeco — Scharlau": {
-   "ultima_conferencia": "2026-12-21",
+   "ultima_conferencia": "2026-12-22",
    "produtos": [
     {
      "produto": "Bacon Aurora (kg)",
@@ -65,16 +65,6 @@
      "imagem": ""
     },
     {
-     "produto": "Linguiça Seara Calabresa",
-     "preco": 6.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 22/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
      "produto": "Margarina Doriana Light",
      "preco": 4.99,
      "mercado": "Mercado Vandeco — Scharlau",
@@ -106,7 +96,7 @@
     },
     {
      "produto": "Queijo Coalho Friolack com Orégano",
-     "preco": 16.99,
+     "preco": 19.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
@@ -117,16 +107,6 @@
     {
      "produto": "Risoles a Milanesa",
      "preco": 2.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 03/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Sui Pernil sem Pele (kg)",
-     "preco": 12.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",

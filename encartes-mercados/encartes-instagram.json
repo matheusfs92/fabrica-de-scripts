@@ -1,118 +1,188 @@
 {
- "nota": "Encartes de Instagram para COPIAR para dentro deste site (não só link externo). O coletor lê a página pública de incorporação do post, baixa cada página do carrossel para arquivos/, confere a assinatura do arquivo e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Encarte vencido fica guardado como referência, nunca apagado.",
  "encartes": [
   {
+   "fim": "23/12/2026",
+   "inicio": "22/12/2026",
+   "mercado": "Monaco Atacado — São Borja, 606",
+   "titulo": "Terça e Quarta de Bebidas 22–23/12/2026",
+   "url": "https://www.instagram.com/p/DhOm7E_uhQH/"
+  },
+  {
+   "fim": "22/12/2026",
+   "inicio": "21/12/2026",
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Ofertas da Semana 21–22/12/2026",
+   "url": "https://www.instagram.com/p/DhOIVbQBhGN/"
+  },
+  {
+   "fim": "31/12/2026",
+   "inicio": "21/12/2026",
+   "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "titulo": "Especial de Fim de Ano 21/12/2026",
+   "url": "https://www.instagram.com/p/DhOtl1ekV8X/"
+  },
+  {
+   "fim": "24/12/2026",
+   "inicio": "20/12/2026",
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "titulo": "Encarte de Natal 20/12/2026",
+   "url": "https://www.instagram.com/p/DhL7jThHxHI/"
+  },
+  {
+   "fim": "22/12/2026",
+   "inicio": "22/12/2026",
+   "mercado": "Supermercado Vasconcelos — Campina",
+   "titulo": "Terça do Hortifruti Especial de Natal 22/12/2026",
+   "url": "https://www.instagram.com/p/DhOey80H0VJ/"
+  },
+  {
+   "fim": "23/12/2026",
+   "inicio": "22/12/2026",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Hortifruti 22–23/12/2026",
+   "url": "https://www.instagram.com/p/DhOVs9dgfxE/"
+  },
+  {
+   "fim": "24/12/2026",
+   "inicio": "21/12/2026",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "titulo": "Natal Especial 21–24/12/2026",
+   "url": "https://www.instagram.com/p/DhOVwvmgTI7/"
+  },
+  {
+   "fim": "22/12/2026",
+   "inicio": "21/12/2026",
+   "mercado": "Grupo Economix — Super Economix + Eco Atacadista",
+   "titulo": "Carnes e Ofertas de Primeira 21–22/12/2026",
+   "url": "https://www.instagram.com/p/DhNUnjgkU18/"
+  },
+  {
+   "fim": "22/12/2026",
+   "inicio": "22/12/2026",
+   "mercado": "Grupo Economix — Super Economix + Eco Atacadista",
+   "titulo": "Festival das Bebidas 22/12/2026",
+   "url": "https://www.instagram.com/p/DhOzXieEQki/"
+  },
+  {
+   "fim": "22/12/2026",
+   "inicio": "22/12/2026",
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta terça-feira 22/12/2026",
+   "url": "https://www.instagram.com/p/DhOmOCbiTzG/"
+  },
+  {
+   "fim": "20/12/2026",
+   "inicio": "17/12/2026",
    "mercado": "Grupo Economix — Super Economix + Eco Atacadista",
    "titulo": "Natal Encantado — ofertas da ceia",
-   "inicio": "17/12/2026",
-   "fim": "20/12/2026",
    "url": "https://www.instagram.com/p/DhDKnZ5Fexc/"
   },
   {
+   "fim": "15/12/2026",
+   "inicio": "15/12/2026",
    "mercado": "Mercado Vandeco — Scharlau",
    "titulo": "Oferta terça-feira 15/12/2026",
-   "inicio": "15/12/2026",
-   "fim": "15/12/2026",
    "url": "https://www.instagram.com/p/Dg80gDWN7H4/"
   },
   {
+   "fim": "10/12/2026",
+   "inicio": "10/12/2026",
    "mercado": "Mercado Vandeco — Scharlau",
    "titulo": "Oferta quinta-feira 10/12/2026",
-   "inicio": "10/12/2026",
-   "fim": "10/12/2026",
    "url": "https://www.instagram.com/p/DgyXOpZNUTM/"
   },
   {
+   "fim": "08/12/2026",
+   "inicio": "08/12/2026",
    "mercado": "Mercado Vandeco — Scharlau",
    "titulo": "Oferta terça-feira 08/12/2026",
-   "inicio": "08/12/2026",
-   "fim": "08/12/2026",
    "url": "https://www.instagram.com/p/DgqtNSmN1dP/"
   },
   {
+   "estado": "conferir",
+   "fim": "",
+   "inicio": "",
    "mercado": "São Jorge Vicentina — Rua Principal, 85",
    "titulo": "Fim de ano / Natal (vídeo 18/12/2026)",
-   "inicio": "",
-   "fim": "",
-   "estado": "conferir",
    "url": "https://www.instagram.com/reel/DhFY5XYOtbQ/"
   },
   {
+   "fim": "27/11/2026",
+   "inicio": "26/11/2026",
    "mercado": "São Jorge Vicentina — Rua Principal, 85",
    "titulo": "Black Friday 26–27/11/2026",
-   "inicio": "26/11/2026",
-   "fim": "27/11/2026",
    "url": "https://www.instagram.com/reel/DgMtDrSub1a/"
   },
   {
+   "fim": "16/12/2026",
+   "inicio": "16/12/2026",
    "mercado": "Supermercado Vasconcelos — Campina",
    "titulo": "Quarta do Açougue 16/12/2026",
-   "inicio": "16/12/2026",
-   "fim": "16/12/2026",
    "url": "https://www.instagram.com/p/Dg_Lzj3MczQ/"
   },
   {
+   "fim": "20/12/2026",
+   "inicio": "18/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Arrastão de Ofertas 18–20/12/2026",
-   "inicio": "18/12/2026",
-   "fim": "20/12/2026",
    "url": "https://www.instagram.com/p/DhEUJaQASV8/"
   },
   {
+   "fim": "17/12/2026",
+   "inicio": "15/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Ofertas da Semana 15–17/12/2026",
-   "inicio": "15/12/2026",
-   "fim": "17/12/2026",
    "url": "https://www.instagram.com/p/Dg8tlW_EbfU/"
   },
   {
+   "fim": "14/12/2026",
+   "inicio": "14/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Segunda-feira de ofertas 14/12/2026",
-   "inicio": "14/12/2026",
-   "fim": "14/12/2026",
    "url": "https://www.instagram.com/p/Dg8PPGrhvNc/"
   },
   {
+   "fim": "13/12/2026",
+   "inicio": "11/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Super Ofertas 11–13/12/2026",
-   "inicio": "11/12/2026",
-   "fim": "13/12/2026",
    "url": "https://www.instagram.com/p/DgyUxPTGnPP/"
   },
   {
+   "fim": "10/12/2026",
+   "inicio": "08/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Ofertas da Semana 08–10/12/2026",
-   "inicio": "08/12/2026",
-   "fim": "10/12/2026",
    "url": "https://www.instagram.com/p/DgqqbRbkUri/"
   },
   {
+   "fim": "07/12/2026",
+   "inicio": "07/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Segunda-feira de ofertas 07/12/2026",
-   "inicio": "07/12/2026",
-   "fim": "07/12/2026",
    "url": "https://www.instagram.com/p/DgoE4DHkdHh/"
   },
   {
+   "fim": "06/12/2026",
+   "inicio": "04/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Super Ofertas 04–06/12/2026",
-   "inicio": "04/12/2026",
-   "fim": "06/12/2026",
    "url": "https://www.instagram.com/p/DggIQJ2BP8P/"
   },
   {
+   "fim": "03/12/2026",
+   "inicio": "01/12/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Ofertas da Semana 01–03/12/2026",
-   "inicio": "01/12/2026",
-   "fim": "03/12/2026",
    "url": "https://www.instagram.com/p/DgZ36esB1ef/"
   },
   {
+   "fim": "26/11/2026",
+   "inicio": "24/11/2026",
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Ofertas da Semana 24–26/11/2026",
-   "inicio": "24/11/2026",
-   "fim": "26/11/2026",
    "url": "https://www.instagram.com/p/DgIIumKhq7h/"
   }
- ]
+ ],
+ "nota": "Encartes de Instagram para COPIAR para dentro deste site (não só link externo). O coletor lê a página pública de incorporação do post, baixa cada página do carrossel para arquivos/, confere a assinatura do arquivo e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Encarte vencido fica guardado como referência, nunca apagado."
 }
