@@ -657,27 +657,163 @@ function baixarCSV(){
  salvar();
  const nomeCanal={ml:'Mercado Livre',shopee:'Shopee',direta:'Venda direta',combinado:'ML + Shopee + direta'};
  const r2=v=>Math.round(v*100)/100;
+ const M=v=>({v:r2(v),f:'moeda'}),P=v=>({v:Math.round(v*10)/10,f:'pct'}),I=v=>({v:Math.round(v),f:'int'}),N=v=>({v:r2(v),f:'num'});
+ const exemplos=Object.values(EXEMPLOS);
  const dados=[];
- Object.values(EXEMPLOS).forEach(ex=>canaisComCombinado(ex).forEach(c=>dados.push({ex,c})));
+ exemplos.forEach(ex=>canaisComCombinado(ex).forEach(c=>dados.push({ex,c})));
+ const combDe=ex=>canaisComCombinado(ex)[3];
  /* Aba principal enxuta p/ celular: 5 colunas, lucro grande em R$.
-    A conta completa vai na aba Detalhes, sem cortar cabeçalho na 1ª tela. */
+    A informação completa vai nas abas seguintes, também verticais e
+    legíveis no celular (pedido 21/12: faltava informação vs Delivery). */
  const resumo=[['Exemplo','Canal','Lucro por peça','Lucro no mês','Margem']];
  dados.forEach(({ex,c})=>resumo.push([ex.nome+'\n'+fmt(c.preco)+' · '+c.pecas+' peças/mês',nomeCanal[c.canal]||c.nome,r2(c.lucro),r2(c.lucroMes),Math.round(c.margem*10)/10]));
+
+ /* Resumo e planos: um exemplo por coluna, item por linha. */
+ const planos=[['Item',...exemplos.map(e=>e.nome)]];
+ const linhaPlano=(rotulo,fn)=>planos.push([rotulo,...exemplos.map(fn)]);
+ planos.push(['§ Preço e lucro de agora (combinado)']);
+ linhaPlano('Preço atual',ex=>M(ex.preco));
+ linhaPlano('Peças/mês (manhãs)',ex=>I(capacitySegura(ex)));
+ function capacitySegura(ex){return capacidadeManha(ex.tempo).pecas}
+ linhaPlano('Faturamento/mês',ex=>M(ex.preco*combDe(ex).pecas));
+ linhaPlano('💰 Lucro combinado/peça',ex=>M(combDe(ex).lucro));
+ linhaPlano('💰 Lucro combinado/mês',ex=>M(combDe(ex).lucroMes));
+ linhaPlano('Margem combinada',ex=>P(combDe(ex).margem));
+ linhaPlano('Custo total/peça',ex=>M(combDe(ex).custo));
+ linhaPlano('Equilíbrio (peças/mês)',ex=>isFinite(combDe(ex).equilibrio)?I(combDe(ex).equilibrio):'não fecha');
+ linhaPlano('🧾 Imposto/mês',ex=>M(combDe(ex).impostoMes.total));
+ linhaPlano('🧾 Imposto/peça',ex=>M(combDe(ex).partes['Imposto']));
+ planos.push(['§ 🌱 Plano enxuto (preço menor, lucro em cada canal)']);
+ linhaPlano('🌱 Preço enxuto',ex=>M(planoEnxuto(ex).preco));
+ linhaPlano('🌱 Lucro combinado/peça',ex=>M(planoEnxuto(ex).lucro));
+ linhaPlano('🌱 Lucro combinado/mês',ex=>M(planoEnxuto(ex).lucroMes));
+ linhaPlano('🌱 Lucro ML/peça',ex=>M(planoEnxuto(ex).canais[0].lucro));
+ linhaPlano('🌱 Lucro Shopee/peça',ex=>M(planoEnxuto(ex).canais[1].lucro));
+ linhaPlano('🌱 Lucro direta/peça',ex=>M(planoEnxuto(ex).canais[2].lucro));
+ planos.push(['§ ⭐ Plano recomendado (margem 15%) e 🎯 meta']);
+ linhaPlano('⭐ Preço recomendado combinado',ex=>M(planoRecomendado(ex).preco));
+ linhaPlano('⭐ Lucro combinado/peça',ex=>M(planoRecomendado(ex).lucro));
+ linhaPlano('⭐ Lucro combinado/mês',ex=>M(planoRecomendado(ex).lucroMes));
+ linhaPlano('⭐ Recomendado Mercado Livre',ex=>M(precoRecomendado('ml',ex)));
+ linhaPlano('⭐ Recomendado Shopee',ex=>M(precoRecomendado('shopee',ex)));
+ linhaPlano('⭐ Recomendado venda direta',ex=>M(precoRecomendado('direta',ex)));
+ linhaPlano('🎯 Preço da tua meta (combinado)',ex=>M(precoIdeal('combinado',ex)));
+ linhaPlano('Mix dos planos',()=>'50% ML · 20% Shopee · 30% direta');
+
+ /* Custos por peça: a pizza aberta, combinado, em R$ e % do preço. */
+ const custos=[['Custo por peça (combinado)',...exemplos.map(e=>e.nome)]];
+ const nomesPartes=Object.keys(combDe(exemplos[0]).partes);
+ nomesPartes.forEach(n=>custos.push([n,...exemplos.map(ex=>M(combDe(ex).partes[n]))]));
+ custos.push(['CUSTO TOTAL/peça',...exemplos.map(ex=>M(combDe(ex).custo))]);
+ custos.push(['Preço',...exemplos.map(ex=>M(ex.preco))]);
+ custos.push(['💰 LUCRO FINAL/peça',...exemplos.map(ex=>M(combDe(ex).lucro))]);
+ custos.push(['§ Quanto cada custo pesa no preço']);
+ nomesPartes.forEach(n=>custos.push([n,...exemplos.map(ex=>P(ex.preco?combDe(ex).partes[n]/ex.preco*100:0))]));
+ custos.push(['💰 Lucro (margem)',...exemplos.map(ex=>P(combDe(ex).margem))]);
+
+ /* Canais e logística: comissão, frete e troca por canal. */
+ const logistica=[['Exemplo','Canal','Comissão + taxa','Frete/logística','Troca esperada']];
+ dados.forEach(({ex,c})=>logistica.push([ex.nome,(nomeCanal[c.canal]||c.nome)+'\n'+c.envioRotulo,
+  M(c.partes['Comissão plataforma']+c.partes['Taxa fixa item']+c.partes['Pagamento']),
+  M(c.partes['Frete/logística']),M(c.partes['Devolução/troca esperada'])]));
+ logistica.push(['§ Equilíbrio e anúncio por canal']);
+ const log2=[['Exemplo','Canal','Equilíbrio (peças/mês)','Anúncios/peça','Imposto/peça']];
+ dados.forEach(({ex,c})=>log2.push([ex.nome,nomeCanal[c.canal]||c.nome,
+  isFinite(c.equilibrio)?I(c.equilibrio):'não fecha',M(c.partes['Anúncios']),M(c.partes['Imposto'])]));
+ logistica.push(...log2.slice(1));
+
+ /* Imposto e contas do mês: vertical, item por linha. */
+ const receitaAtual=S.preco*S.pecas,impAtual=impostoMes(receitaAtual);
+ const jur=provisaoJuridicaCostura(),oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas),folha=provisaoFolhaCostura();
+ const contasMes=somaFixos()+jur.totalMes+oc.mensalFixoMes+folha.totalMes;
+ const imposto=[['Item','Valor','Leitura']];
+ const li=(a,b,c)=>imposto.push([a,b,c||'']);
+ imposto.push(['§ 🧾 Imposto (conta atual da tela)']);
+ li('Regime usado',impAtual.rotulo,'muda na página Impostos');
+ li('Preço × peças da tela',M(receitaAtual),fmt(S.preco)+' × '+S.pecas+' peças/mês');
+ li('Faturamento 12 meses (faixa)',M(S.rbt12),'define a faixa do Simples');
+ li('🧾 Imposto no mês',M(impAtual.total),'já descontado 1x no lucro');
+ li('🧾 Imposto por peça',M(impAtual.total/Math.max(1,S.pecas)));
+ li('Alíquota efetiva',P(impAtual.efetiva),'sobre o faturamento do mês');
+ Object.entries(impAtual.detalhe).forEach(([k,v])=>li('· '+k,M(v)));
+ if(impAtual.aviso)li('⚠️ Aviso',impAtual.aviso);
+ imposto.push(['§ Comparação de regimes (mesmo faturamento)']);
+ [['mei','MEI'],['simples','Simples Nacional'],['presumido','Lucro Presumido'],['real','Lucro Real simplificado']].forEach(([r,nome])=>{
+  const i=impostoMes(receitaAtual,r);li(nome+' — imposto/mês',M(i.total),pct(i.efetiva)+' da receita'+(i.aviso?' · '+i.aviso:''))});
+ li('MEI cabe?',receitaAtual*12<=81000?'cabe pelo faturamento':'⚠️ passa do teto de R$ 81 mil/ano','despesa não reduz faturamento nem DAS');
+ imposto.push(['§ Custos fixos do mês']);
+ [['Aluguel',S.fixoAluguel],['Energia',S.fixoEnergia],['Internet',S.fixoInternet],['Equipe (sem 13º/férias)',S.fixoEquipe],['Contador',S.fixoContador],['Software',S.fixoSoftware],['Marketing',S.fixoMarketing],['Outros',S.fixoOutros]].forEach(([n,v])=>li(n,M(v||0)));
+ li('TOTAL fixos/mês',M(somaFixos()));
+ imposto.push(['§ ⚖️ Advogado e processo (reserva)']);
+ li('Cenário',jur.cenarioNome,'fator '+String(jur.fator).replace('.',','));
+ li('Advogado mensal',M(jur.advogadoMes));li('Consultas/12',M(jur.consultaMes));
+ li('Processo esperado/mês',M(jur.processoMes),'chance '+pct(jur.chanceAno)+'/ano sobre '+fmt(jur.processoExposto)+' expostos');
+ li('Reserva jurídica/mês',M(jur.totalMes),fmt(jur.porPeca)+'/peça');
+ imposto.push(['§ 🕳️ Custos escondidos']);
+ li('Gestão/vendas do dono (pró-labore)',M(oc.prolaboreMes),'lucro não é salário do dono');
+ li('🎄 13º da dona/mês',M(oc.decimoDonoMes),'pró-labore × meses ÷ 12');
+ li('Perdas/defeito/mês',M(oc.perdasMes));li('Reserva equipamento/mês',M(oc.equipamentoMes));
+ li('Alvará/licenças/mês',M(oc.alvaraMes));li('Uniforme/exame/treino/mês',M(oc.uniformeMes));
+ li('Escondidos/mês (total)',M(oc.totalMes),fmt(oc.porPeca)+'/peça');
+ imposto.push(['§ 🎄 13º/férias de funcionários']);
+ li('Funcionários CLT',I(S.folhaFuncionarios));li('13º guardado/mês',M(folha.decimoMes||0));
+ li('Férias + 1/3 guardado/mês',M(folha.feriasMes||0));li('Encargos guardados/mês',M(folha.encargosMes||0));
+ li('Provisão folha/mês',M(folha.totalMes),fmt(folha.totalMes/Math.max(1,S.pecas))+'/peça');
+ imposto.push(['§ Contas do mês que o lucro já pagou']);
+ li('Fixos + advogado + escondidos fixos + folha',M(contasMes),'sem imposto e sem custo por peça');
+ li('Contas do mês por peça',M(contasMes/Math.max(1,S.pecas)));
+
+ /* Capacidade da manhã e troca. */
+ const capacidade=[['Item',...exemplos.map(e=>e.nome)]];
+ const linhaCap=(rotulo,fn)=>capacidade.push([rotulo,...exemplos.map(fn)]);
+ linhaCap('Tempo de costura (min/peça)',ex=>I(ex.tempo));
+ linhaCap('Peças/mês só de manhã',ex=>I(capacidadeManha(ex.tempo).pecas));
+ linhaCap('Horas de costura/mês',ex=>N(capacidadeManha(ex.tempo).pecas*ex.tempo/60));
+ linhaCap('Horas livres de manhã/mês',ex=>N(capacidadeManha(ex.tempo).horasMes));
+ linhaCap('Manhãs',ex=>capacidadeManha(ex.tempo).horas+'h × '+capacidadeManha(ex.tempo).dias+' dias/semana');
+ linhaCap('Equilíbrio combinado (peças/mês)',ex=>isFinite(combDe(ex).equilibrio)?I(combDe(ex).equilibrio):'não fecha');
+ capacidade.push(['§ Troca/devolução']);
+ linhaCap('Troca usada na conta',()=>P(S.devolucao));
+ linhaCap('Provisão de troca/peça (combinado)',ex=>M(combDe(ex).partes['Devolução/troca esperada']));
+ linhaCap('Limite de troca até lucro zero',ex=>{
+  let lo=0,hi=100;for(let i=0;i<36;i++){const mid=(lo+hi)/2;if(contaCombinada({...ex,devolucao:mid}).lucro>0)lo=mid;else hi=mid}return P(lo)});
+ linhaCap('Frete de volta',()=>M(S.freteVolta));
+ linhaCap('Peça revendável após troca',()=>P(S.pctRevendavel));
+ linhaCap('Comissão devolvida na troca',()=>P(S.comissaoDevolvida));
+ linhaCap('Atendimento por troca (min)',()=>I(S.tempoAtendimento));
+ capacidade.push(['Leitura','Atendimento, compra de tecido e postagem comem parte das horas da manhã: o volume real pode ser menor. Tabela de medidas clara reduz troca.']);
+
  const detalhes=[['Exemplo','Canal','Lucro/peça','Lucro/mês','Preço','Peças/mês','Margem','Custo/peça','Preço recomendado','Preço da meta','Imposto/mês','Advogado/peça','Advogado/mês','Escondidos/peça','Escondidos/mês','13º/férias/peça','13º/férias/mês','Mix ML','Mix Shopee','Mix direta','Pró-labore/mês','13º dono/mês','Perdas/mês','Equipamento/mês','Alvará/mês','Uniforme/mês']];
  dados.forEach(({ex,c})=>detalhes.push([ex.nome,nomeCanal[c.canal]||c.nome,r2(c.lucro),r2(c.lucroMes),c.preco,c.pecas,Math.round(c.margem*10)/10,r2(c.custo),r2(precoRecomendado(c.canal,ex)),r2(precoIdeal(c.canal,ex)),r2(c.impostoMes.total),r2(c.juridicoPeca),r2(c.juridicoMes),r2(c.ocultosPeca),r2(c.ocultosMes),r2(c.folhaPeca),r2(c.folhaMes),c.mix?Math.round(c.mix.ml*100):'',c.mix?Math.round(c.mix.shopee*100):'',c.mix?Math.round(c.mix.direta*100):'',r2(c.ocultos.prolaboreMes),r2(c.ocultos.decimoDonoMes),r2(c.ocultos.perdasMes),r2(c.ocultos.equipamentoMes),r2(c.ocultos.alvaraMes),r2(c.ocultos.uniformeMes)]));
+
+ const fontes=[['Tema','Fonte / regra','Limite'],
+  ['Mercado Livre','Clássico 10–14%, Premium 15–19% por categoria; envio por peso/preço/reputação (guias dez/2026)','confirmar categoria e reputação no app'],
+  ['Shopee','desde 01/10/2026: até R$ 79,99 = 20% + R$ 4,50; faixas acima 14% + fixo','confirmar programa e faixa no app'],
+  ['Tecido/máquina','lycra poliamida R$ 39,99/m; máquina nova R$ 899–1.430 (faixas públicas dez/2026)','preço local pode mudar; editável'],
+  ['Imposto','MEI DAS fixo ou Simples Anexo I/II/III por faixa; Presumido/Real simplificados','CNAE/anexo/UF/créditos: contador confirma'],
+  ['Advogado/processo','reserva editável por cenário (sem/MEI/autônomo/CLT)','não é previsão nem promessa jurídica'],
+  ['Custos escondidos','pró-labore + 13º da dona, perdas, equipamento, alvará, uniforme','se já estiver nos fixos, zera um dos dois'],
+  ['Troca/devolução','provisão por % de troca, frete de volta, peça revendável e comissão devolvida','tamanho/cor são o maior risco em biquíni/maiô'],
+  ['Capacidade','3h por manhã × 5 dias/semana no padrão','atendimento/postagem comem parte das horas']];
+
  const hoje=new Date().toLocaleDateString('pt-BR');
+ const aba=(nome,linhas,opcoes)=>({nome,linhas,opcoes});
  baixarPlanilhaXlsx(resumo,'costura-ml-shopee.xlsx','Lucro da costura',{
   titulo:'🧵 Lucro da Costura — Mercado Livre, Shopee e venda direta',
-  subtitulo:'Gerado em '+hoje+' · lucro já desconta tecido, tempo, máquina, comissão, frete, troca, imposto, advogado, custos escondidos e 13º. Conta completa na aba Detalhes.',
+  subtitulo:'Gerado em '+hoje+' · lucro já desconta tecido, tempo, máquina, comissão, frete, troca, imposto, advogado, custos escondidos e 13º. Abas: Resumo e planos · Custos por peça · Canais e logística · Imposto e contas · Capacidade e troca · Detalhes · Fontes.',
   larguras:[26,24,17,17,11],formatos:['texto','texto','moeda','moeda','pct'],
   colunasLucro:[2,3],alturaDados:36,
-  abasExtras:[{nome:'Detalhes',linhas:detalhes,opcoes:{
-   titulo:'Detalhes da conta — todos os custos',
-   subtitulo:'Mesmos valores da aba Lucro da costura, abertos por custo. Valores em R$, margem e mix em %.',
-   larguras:[24,24,15,15,13,12,11,14,18,15,14,16,15,16,16,16,15,11,13,12,16,15,14,17,14,15],
-   formatos:['texto','texto','moeda','moeda','moeda','int','pct','moeda','moeda','moeda','moeda','moeda','moeda','moeda','moeda','moeda','moeda','pct','pct','pct','moeda','moeda','moeda','moeda','moeda','moeda'],
-   colunasLucro:[2,3],congelarColunas:2,alturaDados:26}}]});
+  abasExtras:[
+   aba('Resumo e planos',planos,{titulo:'Resumo e planos — enxuto x recomendado',subtitulo:'Preço, volume da manhã, lucro, equilíbrio e imposto dos 3 exemplos. Enxuto cobra menos e lucra em cada canal; recomendado é custos + 15% de margem.',larguras:[34,17,17,17],formatos:['texto','moeda','moeda','moeda'],alturaDados:26}),
+   aba('Custos por peça',custos,{titulo:'Custos por peça — para onde vai o dinheiro',subtitulo:'Conta combinada (mix da tela) aberta custo a custo, em R$/peça e % do preço.',larguras:[34,17,17,17],formatos:['texto','moeda','moeda','moeda'],alturaDados:26}),
+   aba('Canais e logística',logistica,{titulo:'Canais e logística — comissão, frete e troca',subtitulo:'Por canal: quanto a plataforma cobra, quanto custa entregar e quanto a troca esperada come por peça.',larguras:[22,26,17,17,17],formatos:['texto','texto','moeda','moeda','moeda'],alturaDados:36}),
+   aba('Imposto e contas',imposto,{titulo:'Imposto e contas do mês',subtitulo:'Regime, regimes comparados, fixos, advogado/processo, custos escondidos e 13º — tudo que o lucro já descontou.',larguras:[38,18,44],formatos:['texto','moeda','texto'],alturaDados:26}),
+   aba('Capacidade e troca',capacidade,{titulo:'Capacidade da manhã e troca',subtitulo:'Quantas peças cabem nas tuas manhãs e até onde a troca pode ir antes de comer o lucro.',larguras:[38,17,17,17],formatos:['texto','num','num','num'],alturaDados:26}),
+   aba('Detalhes',detalhes,{titulo:'Detalhes da conta — todos os custos',subtitulo:'Mesmos valores da aba Lucro da costura, abertos por custo. Valores em R$, margem e mix em %.',larguras:[24,24,15,15,13,12,11,14,18,15,14,16,15,16,16,16,15,11,13,12,16,15,14,17,14,15],formatos:['texto','texto','moeda','moeda','moeda','int','pct','moeda','moeda','moeda','moeda','moeda','moeda','moeda','moeda','moeda','moeda','pct','pct','pct','moeda','moeda','moeda','moeda','moeda','moeda'],colunasLucro:[2,3],congelarColunas:2,alturaDados:26}),
+   aba('Fontes e limites',fontes,{titulo:'Fontes e limites',subtitulo:'Conferido em dez/2026. Taxa que vale é a do teu contrato/app; imposto confirma com contador.',larguras:[24,52,44],formatos:['texto','texto','texto'],alturaDados:40})
+  ]});
 }
+
 function alertas(cs){const a=[];cs.forEach(c=>{if(c.lucro<0)a.push(c.nome+' dá prejuízo de '+fmt(Math.abs(c.lucro))+' por peça neste preço.');else if(c.margem<10)a.push(c.nome+' margem apertada: '+pct(c.margem)+'.')});if(S.devolucao>=10)a.push('Devolução/troca alta: grade de tamanho/cor e tabela de medidas precisam estar muito claras.');
  cs.forEach(c=>{const prov=c.partes['Devolução/troca esperada'];if(prov>Math.max(0,c.lucro))a.push(c.nome+': provisão de troca '+fmt(prov)+'/peça come todo o lucro de '+fmt(c.lucro)+'. Sobe preço, melhora tabela de medidas ou reduz troca.')});if(S.anuncios>=10)a.push('Anúncio pesando: '+pct(S.anuncios)+' do preço.');const jur=provisaoJuridicaCostura();if(jur.chanceAno===0&&jur.vinculo!=='sem')a.push('Reserva jurídica com chance zerada e gente trabalhando: risco pode estar escondido.');if(jur.porPeca>Math.max(0,cs[0].lucro))a.push('Reserva advogado/processo de '+fmt(jur.porPeca)+'/peça passa do lucro do Mercado Livre neste cenário.');const oc=custosEscondidosCostura((+S.tecido||0)+(+S.aviamento||0),S.pecas);if(oc.porPeca>Math.max(0,cs[0].lucro))a.push('Custos escondidos de '+fmt(oc.porPeca)+'/peça passam do lucro do Mercado Livre neste cenário: preço, volume ou custo precisa mudar.');return a.length?a:['Sem alerta grave neste cenário. Confere taxa da categoria e peso do pacote antes de anunciar.']}
 function transicao(){
