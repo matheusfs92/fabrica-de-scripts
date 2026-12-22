@@ -55,4 +55,5 @@ Atualizado em: 2026-12-21T14:12:55.981728+00:00
 - Regra: não inventar taxa; custo logístico da 99Food confirmar no contrato/app. Reserva jurídica é simulação editável, sem promessa de resultado jurídico.
 
 - Excel só do Delivery (iFood/99Food): https://matheusfs92.github.io/fabrica-de-scripts/custos-delivery-ifood-99food.xlsx?v=20261221separado1
-- Excel só da Costura (Shopee/Mercado Livre) e plano enxuto x recomendado: https://matheusfs92.github.io/fabrica-de-scripts/costura-shopee-mercado-livre.xlsx?v=20261221excel2 · API https://matheusfs92.github.io/fabrica-de-scripts/costura/api/comparacao-enxuta.json
+- Excel só da Costura (Shopee/Mercado Livre) e plano enxuto x recomendado: https://matheusfs92.github.io/fabrica-de-scripts/costura-shopee-mercado-livre.xlsx?v=20261222mei1 · API https://matheusfs92.github.io/fabrica-de-scripts/costura/api/comparacao-enxuta.json
+- Costura plano MEI sem passar do teto de faturamento (R$ 81 mil/ano, média R$ 6.750/mês, peças máximas por preço, lucro por canal com DAS fixo e alerta): https://matheusfs92.github.io/fabrica-de-scripts/costura/api/plano-mei.json
