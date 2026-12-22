@@ -1,0 +1,64 @@
+{
+  "atualizado_em": "2026-12-22",
+  "nome": "Plano MEI — vender sem passar do teto de faturamento (Costura)",
+  "aviso": "Teto sobre faturamento (preço x peças), não sobre lucro: despesa não reduz o teto nem o DAS. Teto padrão editável de R$ 81.000/ano = média de R$ 6.750/mês; quem abre o MEI no meio do ano tem teto proporcional aos meses de atividade. Passar do teto pode desenquadrar do MEI: confirmar ocupação permitida, limite vigente e DAS no Portal do Empreendedor/com contador antes de vender. Conta com custos enxutos (casa, sem funcionário/aluguel), DAS fixo na conta, mix 50% ML, 20% Shopee, 30% direta e capacidade só de manhã (3h x 5 dias/semana). O teto não muda por canal: canal muda o lucro, não o faturamento.",
+  "excel": "costura-shopee-mercado-livre.xlsx",
+  "site": "https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html",
+  "teto": {
+    "faturamento_ano_brl": 81000,
+    "faturamento_mes_medio_brl": 6750,
+    "meses_ano_padrao": 12,
+    "das_mei_mes_brl": 82.05,
+    "regra": "pecas_maximas_mes = piso(teto_mes_medio / preco); pecas_plano = minimo(pecas_maximas_mes, capacidade_manha)"
+  },
+  "exemplos": {
+    "biquini_conjunto": {
+      "preco_enxuto_brl": 93.9,
+      "max_pecas_mes_pelo_teto": 71,
+      "capacidade_manha_pecas_mes": 77,
+      "pecas_mes_plano_mei": 71,
+      "limitado_por": "teto MEI",
+      "faturamento_mes_brl": 6666.9,
+      "faturamento_ano_brl": 80002.8,
+      "pct_teto_anual": 98.8,
+      "sobra_faturamento_mes_brl": 83.1,
+      "lucro_peca_brl": {"mercado_livre": 12.78, "shopee": 4.94, "venda_direta": 16.59, "combinado": 12.35},
+      "lucro_combinado_mes_brl": 876.93
+    },
+    "maio": {
+      "preco_enxuto_brl": 129.9,
+      "max_pecas_mes_pelo_teto": 51,
+      "capacidade_manha_pecas_mes": 55,
+      "pecas_mes_plano_mei": 51,
+      "limitado_por": "teto MEI",
+      "faturamento_mes_brl": 6624.9,
+      "faturamento_ano_brl": 79498.8,
+      "pct_teto_anual": 98.1,
+      "sobra_faturamento_mes_brl": 125.1,
+      "lucro_peca_brl": {"mercado_livre": 17.83, "shopee": 5.87, "venda_direta": 26.3, "combinado": 17.98},
+      "lucro_combinado_mes_brl": 916.98
+    },
+    "short_academia": {
+      "preco_enxuto_brl": 71.9,
+      "max_pecas_mes_pelo_teto": 93,
+      "capacidade_manha_pecas_mes": 97,
+      "pecas_mes_plano_mei": 93,
+      "limitado_por": "teto MEI",
+      "faturamento_mes_brl": 6686.7,
+      "faturamento_ano_brl": 80240.4,
+      "pct_teto_anual": 99.1,
+      "sobra_faturamento_mes_brl": 63.3,
+      "lucro_peca_brl": {"mercado_livre": 5.61, "shopee": 5.18, "venda_direta": 6.58, "combinado": 5.82},
+      "lucro_combinado_mes_brl": 541.04
+    }
+  },
+  "alerta_conta_atual": {
+    "descricao": "Biquíni enxuto na capacidade cheia da manhã (77 peças/mês a R$ 93,90) passa do teto MEI.",
+    "faturamento_mes_brl": 7230.3,
+    "faturamento_ano_brl": 86763.6,
+    "pct_teto_anual": 107.1,
+    "max_pecas_mes_neste_preco": 71,
+    "pecas_mes_a_cortar": 6
+  },
+  "leitura": "Nos três exemplos a capacidade da manhã vende mais do que o teto MEI permite neste preço: o plano MEI corta 4 a 6 peças/mês e, com DAS fixo no lugar do Simples, o lucro por peça até sobe. Quem quer vender a capacidade cheia precisa subir o preço vendendo menos peças ou migrar de regime com contador."
+}
