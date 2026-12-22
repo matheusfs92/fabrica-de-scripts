@@ -61,3 +61,7 @@ Costura melhorias 21/12/2026: FAQ atualizado (biquíni ML R$ 7,56, Shopee -R$ 0,
 - Excel exportado do site: cabeçalho em português, **lucro/peça e lucro/mês nas colunas B/C (primeira tela do celular)**, colunas estreitas com quebra de texto, lucro verde/vermelho, primeira coluna e cabeçalho congelados, ajuste à página. Excel fixo ganhou aba inicial **Resumo lucro** e padrão enxuto.
 - PDF direto mostra plano enxuto e recomendado na página 1 e por exemplo na página 2. Site celular: lucro em destaque no topo do painel, botões de plano, toque grande, cards 2 por linha.
 - Versão `20261221lucrativo1`.
+
+## Excel completo e editável (21/12/2026)
+- Matheus achou o Excel exportado pobre comparado ao Delivery. Exportado do site agora tem 8 abas verticais legíveis no celular: Lucro da costura, Resumo e planos, Custos por peça (R$ e % do preço), Canais e logística, Imposto e contas, Capacidade e troca, Detalhes, Fontes e limites.
+- Excel fixo `costura-shopee-mercado-livre.xlsx?v=20261221excel2`: 9 abas (Resumo lucro, Resumo e planos, Custos por peça, Imposto e contas, Capacidade e troca, Comece aqui, Costura, Exemplos, Fontes), **512 fórmulas vivas**, células amarelas editáveis nas abas Costura/Exemplos e lucro recalculando em todas as abas, igual ao Delivery. Valores gravados no arquivo (não abre em branco no visualizador); editar/recalcular pede Excel ou Planilhas Google.
