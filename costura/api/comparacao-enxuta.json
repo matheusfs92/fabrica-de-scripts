@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-21",
+  "atualizado_em": "2026-12-22",
   "aviso": "Só costura (Mercado Livre, Shopee, venda direta e combinado), separado do delivery. Base só de manhã: 3h por manhã, 5 dias/semana. Enxuto = casa, sem funcionário/aluguel, marketing R$ 30, software R$ 0, outros R$ 20, contador R$ 60, energia/internet R$ 60 cada, anúncios 2%, manutenção R$ 15/mês; imposto, advogado, escondidos, pró-labore + 13º da dona e tempo de costura continuam na conta. Preço enxuto = menor preço ,90 com lucro >= R$ 3,00/peça em cada canal e no combinado (50% ML, 20% Shopee, 30% direta). Recomendado = margem de 15% no combinado.",
   "excel": "costura-shopee-mercado-livre.xlsx",
   "exemplos": {
@@ -73,5 +73,11 @@
       }
     }
   },
-  "leitura": "Enxuto cobra menos e ainda lucra em cada canal, mas sobra menos no mês e tem menos folga para troca, anúncio ou mês fraco. Recomendado cobra mais e aguenta melhor imprevisto."
+  "leitura": "Enxuto cobra menos e ainda lucra em cada canal, mas sobra menos no mês e tem menos folga para troca, anúncio ou mês fraco. Recomendado cobra mais e aguenta melhor imprevisto.",
+  "plano_mei": {
+    "endpoint": "plano-mei.json",
+    "teto_ano_brl": 81000,
+    "teto_mes_medio_brl": 6750,
+    "resumo": "Biquíni máx. 71 peças/mês pelo teto (manhã 77), maiô 51 (55), short 93 (97); lucro combinado MEI R$ 12,35/R$ 17,98/R$ 5,82 por peça com DAS fixo na conta."
+  }
 }
