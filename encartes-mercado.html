@@ -66,8 +66,19 @@ html[data-tema=escuro] .folhear{color:var(--lima)}
 a.encarte,a.mercado-card,a.cartao,.salvo>a,.salvo .acoes a,.salvo .paginas a,.loja-card .links a{touch-action:manipulation;cursor:pointer}
 a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .folhear{display:block}
+.capa-fallback{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(135deg,#14532d,#1d7a43);color:#fff;font-weight:900;font-size:16px;line-height:1.35}
+.encarte .capa-fallback{height:300px}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
+<script>
+/* capa nunca fica em branco: miniatura falhou -> foto grande guardada;
+   falhou tudo -> bloco com aviso (nunca card vazio no celular) */
+function capaErro(img){var r=img.getAttribute('data-reserva');
+ if(r&&img.src.indexOf(r)===-1){img.src=r;return}
+ var d=document.createElement('div');d.className='capa-fallback';
+ d.textContent='🛒 '+(img.alt||'Encarte guardado neste site');
+ img.replaceWith(d)}
+</script>
 </head>
 <body>
 <div class="topo"><div class="topo-in">
@@ -137,7 +148,7 @@ function cartaoEncarte(e){
   const [classe,rotulo]=estadoDe(e);
   const capa=e.arquivos.find(a=>a.tipo!=='pdf');
   return `<a class="cartao" href="${esc(linkMercado(e.nome,e.id||e.titulo))}">
-    <div class="capa">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+    <div class="capa">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" data-reserva="${esc(capa.arquivo)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="capaErro(this)">`:''}
     <span class="estado ${classe}">${rotulo}</span></div>
     <div class="corpo"><h3>${esc(e.titulo)}</h3>
     <div class="meta">🗓️ ${esc(e.validade||'validade não publicada')}<br>💾 ${paginasDe(e).length} página(s) salvas neste site${(e.arquivos_historicos||[]).length?' (inclui cópia histórica preservada)':''}</div>
@@ -169,7 +180,7 @@ function folheador(e){
     </div>
     ${total>1?`<div class="miniaturas">${paginas.map((a,i)=>a.tipo==='pdf'
       ?`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="PDF"><span style="display:grid;place-items:center;width:64px;height:82px;background:var(--cartao2);border-radius:9px;font-size:26px">📄</span><small>PDF</small></button>`
-      :`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="Página ${i+1}"><img src="${esc(a.miniatura||a.arquivo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><small>${i+1}</small></button>`).join('')}</div>`:''}`:''}
+      :`<button type="button" data-pagina="${i+1}" class="${i+1===paginaAtual?'ativa':''}" aria-label="Página ${i+1}"><img src="${esc(a.miniatura||a.arquivo)}" data-reserva="${esc(a.arquivo)}" alt="" loading="lazy" decoding="async" onerror="capaErro(this)"><small>${i+1}</small></button>`).join('')}</div>`:''}`:''}
   </article>`;
 }
 
@@ -226,7 +237,7 @@ async function carregar(){
       const nVig=lista.filter(e=>estadoDe(e)[0]==='').length;
       const semVig=nVig===0;
       return `<a class="cartao${semVig?' sem-vigente':''}" href="${esc(linkMercado(n))}">
-        <div class="capa">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+        <div class="capa">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" data-reserva="${esc(capa.arquivo)}" alt="Encarte de ${esc(n)}" loading="lazy" decoding="async" onerror="capaErro(this)">`:''}
         <span class="estado ${semVig?'vencido':''}">${semVig?'⚠️ sem encarte vigente':'✅ '+nVig+' vigente(s)'}</span></div>
         <div class="corpo"><h3>${esc(n)}</h3>
         <div class="meta">${lista.length} encarte(s) guardados · ${nVig} vigente(s)

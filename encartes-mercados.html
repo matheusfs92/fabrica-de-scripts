@@ -362,8 +362,19 @@ html[data-tema=escuro] .bp-tabela tr.menor td{background:#173b25}
 a.encarte,a.mercado-card,a.cartao,.salvo>a,.salvo .acoes a,.salvo .paginas a,.loja-card .links a{touch-action:manipulation;cursor:pointer}
 a.encarte img,a.mercado-card img,a.cartao img,.salvo>a img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .folhear{display:block}
+.capa-fallback{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(135deg,#14532d,#1d7a43);color:#fff;font-weight:900;font-size:16px;line-height:1.35}
+.encarte .capa-fallback{height:300px}
 </style>
 <script>try{var t=localStorage.getItem('encartes-tema');document.documentElement.dataset.tema=(t==='claro'||t==='escuro')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro')}catch(e){}</script>
+<script>
+/* capa nunca fica em branco: miniatura falhou -> foto grande guardada;
+   falhou tudo -> bloco com aviso (nunca card vazio no celular) */
+function capaErro(img){var r=img.getAttribute('data-reserva');
+ if(r&&img.src.indexOf(r)===-1){img.src=r;return}
+ var d=document.createElement('div');d.className='capa-fallback';
+ d.textContent='🛒 '+(img.alt||'Encarte guardado neste site');
+ img.replaceWith(d)}
+</script>
 </head>
 <body>
 <div class="topo"><div class="topo-in">
@@ -757,7 +768,7 @@ async function carregar(){
       const capaLocal=salvo&&salvo.arquivos.find(a=>a.tipo!=='pdf');
       const capaSrc=capaLocal?(capaLocal.miniatura||capaLocal.arquivo):(e.capa_miniatura||e.capa_local||e.capa);
       return `<a class="encarte" href="${esc(salvo?linkFolhear(salvo.nome,salvo.id||salvo.titulo):linkFolhear(e.mercado))}">
-       <div class="capa">${capaSrc?`<img src="${esc(capaSrc)}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+       <div class="capa">${capaSrc?`<img src="${esc(capaSrc)}" data-reserva="${esc(capaLocal?capaLocal.arquivo:(e.capa_local||e.capa||''))}" alt="Capa do encarte ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="capaErro(this)">`:''}
        <span class="estado ${classe}">${rotulo}</span></div>
        <div class="corpo"><h3>${esc(e.titulo)}</h3>
        <div class="validade">${esc(e.mercado)}<br>🗓️ ${e.inicio?esc(e.inicio)+' a '+esc(e.fim):'validade não publicada — conferir na loja'}</div>
@@ -804,7 +815,7 @@ function renderMercados(){
     const capa=g.atual.arquivos.find(a=>a.tipo!=='pdf');
     const semVig=g.nVig===0;
     return `<a class="mercado-card${semVig?' sem-vigente':''}" href="${esc(linkFolhear(g.nome))}">
-     <div class="capa-mercado">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" alt="Encarte de ${esc(g.nome)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+     <div class="capa-mercado">${capa?`<img src="${esc(capa.miniatura||capa.arquivo)}" data-reserva="${esc(capa.arquivo)}" alt="Encarte de ${esc(g.nome)}" loading="lazy" decoding="async" onerror="capaErro(this)">`:''}
      <span class="selo">${semVig?'⚠️ sem encarte vigente':'✅ '+g.nVig+' vigente(s)'}</span></div>
      <div class="corpo"><h3>${esc(g.nome)}</h3>
      <div class="meta">${g.dele.length} encarte(s) · ${g.nVig} vigente(s) · ${g.nPag} página(s) salvas
@@ -819,7 +830,7 @@ function renderSalvos(tipo){
     const capa=e.arquivos.find(a=>a.tipo!=='pdf');
     const mb=(e.total_bytes/1048576).toFixed(1).replace('.',',');
     return `<article class="salvo">
-     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()"></a>`:''}
+     ${capa?`<a href="${esc(linkFolhear(e.nome,e.id||e.titulo,1,tipo))}"><img src="${esc(capa.miniatura||capa.arquivo)}" data-reserva="${esc(capa.arquivo)}" alt="Capa salva: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="capaErro(this)"></a>`:''}
      <div class="corpo"><h3>${esc(e.nome)} — ${esc(e.titulo)}</h3>
      <div class="meta">🗓️ ${esc(e.validade)} ${estadoSalvo(e)}
      <br>💾 ${e.arquivos.length} arquivo(s) neste site · ${mb} MB${e.tipo_copia==='print'?' · 🖨️ print da fonte oficial':''}
@@ -1022,7 +1033,7 @@ function renderHistorico(){
     const registro=salvo?` · 💾 guardado neste site (${salvo.arquivos.length} pág.)`:'';
     return `
     <a class="encarte-passado" href="${esc(destino)}">
-     ${capaSrc?`<img src="${esc(capaSrc)}" alt="Capa: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="this.remove()">`:''}
+     ${capaSrc?`<img src="${esc(capaSrc)}" data-reserva="${esc(capaLocal?capaLocal.arquivo:(e.capa_local||e.capa||''))}" alt="Capa: ${esc(e.titulo)}" loading="lazy" decoding="async" onerror="capaErro(this)">`:''}
      <span><b>${esc(e.titulo)}</b><small>${esc(e.mercado)} · 🗓️ ${esc(e.inicio)} a ${esc(e.fim)} · vencido, guardado para comparar${registro}</small></span>
      <span style="margin-left:auto;font-weight:900">→</span></a>`}).join('')
     :'<div class="vazio">Nenhum encarte vencido guardado ainda.</div>';
