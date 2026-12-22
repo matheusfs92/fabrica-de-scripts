@@ -2,7 +2,7 @@
 const $=id=>typeof document==='undefined'?null:document.getElementById(id);
 const fmt=v=>(v<0?'-R$ ':'R$ ')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-const PADRAO={preco:93.9,pecas:77,baseManha77:1,planoInicialLucrativo:1,exemploAtivo:'biquini',canalSel:'combinado',tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:2,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:15,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:60,fixoInternet:60,fixoEquipe:0,fixoContador:60,fixoSoftware:0,fixoMarketing:30,fixoOutros:20,regime:'simples',anexo:'I',rbt12:86764,dasMei:82.05,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,mixML:50,mixShopee:20,mixDireta:30,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09,veraoPct:140,invernoPct:65,tecidoEstoqueM:30,tecidoParadoMeses:3,custoCapitalMes:1.5,sobMedidaPct:25,sobMedidaTempo:25,provaCusto:12,entradaPct:50,sobMedidaPrazo:7,sobMedidaDesistencia:5,forn1Qualidade:4,forn2Qualidade:3,forn3Qualidade:5,atacadoDesconto:30,atacadoMinimo:20,atacadoLojas:3,atacadoPrazo:30,atacadoFretePeca:3,horaExtraValor:28,horaExtraHoras:10,forn1Preco:39.99,forn1Frete:35,forn1Prazo:3,forn2Preco:34.9,forn2Frete:55,forn2Prazo:7,forn3Preco:44.9,forn3Frete:0,forn3Prazo:1,ocultoProlaboreMes:500,ocultoDecimoDonoMeses:1,ocultoPerdasPct:2,ocultoEquipamentoValor:1800,ocultoEquipamentoMeses:36,ocultoAlvaraAno:600,ocultoUniformePessoaAno:480,ocultoPessoas:0,juridicoVinculo:'sem',juridicoAdvogadoMes:80,juridicoConsultaAno:400,juridicoFuncionarios:1,juridicoSalario:1800,juridicoMesesVerbas:2,juridicoAcordo:3000,juridicoHonorarios:2000,juridicoMulta:1000,juridicoChanceAno:5,folhaFuncionarios:0,folhaSalario:1800,folhaMeses:12,folhaEncargosPct:8,fotoLuz:false,fotoFundo:false,fotoDetalhe:false,fotoMedidas:false,fotoVideo:false,fotoCores:false};
+const PADRAO={preco:93.9,pecas:77,baseManha77:1,planoInicialLucrativo:1,exemploAtivo:'biquini',canalSel:'combinado',tecido:14,aviamento:6,embalagem:2.5,tempo:50,valorHora:18,perda:8,devolucao:6,freteVolta:14,anuncios:2,mlComissao:14,mlEnvio:8.15,mlFull:0.45,shopeeCopart:5,freteProprio:16,pagDireta:1.5,maquinaPreco:1326,maquinaMeses:36,manutMes:15,energiaPeca:0.18,fixoAluguel:0,fixoEnergia:60,fixoInternet:60,fixoEquipe:0,fixoContador:60,fixoSoftware:0,fixoMarketing:30,fixoOutros:20,regime:'simples',anexo:'I',rbt12:86764,dasMei:82.05,meiTetoAno:81000,meiMesesAno:12,icms:12,comprasNotaPct:70,mono:0,margemReal:15,aliquotaManual:6,usarManual:false,envioML:'envios',envioShopee:'xpress',flex:50,diretaMix:20,mixML:50,mixShopee:20,mixDireta:30,metaMargem:20,metaLucro:15,metragem:0.35,largura:1.4,precoMetro:39.99,forroMetro:0.2,precoForro:24,bojo:3.5,elastico:1.2,linha:0.5,etiqueta:0.4,pesoPacote:0.3,distanciaKm:300,prazoDias:5,parcelaMes:0,capacidadeDia:12,pctRevendavel:70,comissaoDevolvida:50,tempoAtendimento:15,horasLivresDia:3,diasSemana:5,estP:20,estM:40,estG:30,estGG:10,cores:3,kitDesconto:10,metaLucroMes:2000,marcaNome:'Maré & Movimento',marcaContato:'WhatsApp da loja',marcaCor:'#0b7a6e',concMin:36.69,concMax:79.09,veraoPct:140,invernoPct:65,tecidoEstoqueM:30,tecidoParadoMeses:3,custoCapitalMes:1.5,sobMedidaPct:25,sobMedidaTempo:25,provaCusto:12,entradaPct:50,sobMedidaPrazo:7,sobMedidaDesistencia:5,forn1Qualidade:4,forn2Qualidade:3,forn3Qualidade:5,atacadoDesconto:30,atacadoMinimo:20,atacadoLojas:3,atacadoPrazo:30,atacadoFretePeca:3,horaExtraValor:28,horaExtraHoras:10,forn1Preco:39.99,forn1Frete:35,forn1Prazo:3,forn2Preco:34.9,forn2Frete:55,forn2Prazo:7,forn3Preco:44.9,forn3Frete:0,forn3Prazo:1,ocultoProlaboreMes:500,ocultoDecimoDonoMeses:1,ocultoPerdasPct:2,ocultoEquipamentoValor:1800,ocultoEquipamentoMeses:36,ocultoAlvaraAno:600,ocultoUniformePessoaAno:480,ocultoPessoas:0,juridicoVinculo:'sem',juridicoAdvogadoMes:80,juridicoConsultaAno:400,juridicoFuncionarios:1,juridicoSalario:1800,juridicoMesesVerbas:2,juridicoAcordo:3000,juridicoHonorarios:2000,juridicoMulta:1000,juridicoChanceAno:5,folhaFuncionarios:0,folhaSalario:1800,folhaMeses:12,folhaEncargosPct:8,fotoLuz:false,fotoFundo:false,fotoDetalhe:false,fotoMedidas:false,fotoVideo:false,fotoCores:false};
 let S={...PADRAO};
 let CANAL_SEL='combinado', FATIA_SEL=null, EXEMPLO_ATIVO='biquini', SALVO_BRUTO=null;
 const MIX_CHAVES=['mixML','mixShopee','mixDireta'];
@@ -253,7 +253,7 @@ function conta(canal,op){
  const comissaoPerdida=(comissao+taxaFixa)*(1-S.comissaoDevolvida/100);
  const atendimento=S.tempoAtendimento/60*S.valorHora;
  const devolucao=(o.devolucao!==undefined?o.devolucao:S.devolucao)/100*(S.freteVolta+envio.valor+perdaPeca+comissaoPerdida+atendimento);
- const receita=preco*pecas,imp=impostoMes(receita),imposto=imp.total/pecas,fixos=somaFixos()/pecas,juridico=provisaoJuridicaCostura(),juridicoPeca=juridico.totalMes/pecas,ocultos=custosEscondidosCostura(material,pecas),ocultosPeca=ocultos.porPeca,folha=provisaoFolhaCostura(),folhaPeca=folha.totalMes/pecas;
+ const receita=preco*pecas,imp=impostoMes(receita,o.regime),imposto=imp.total/pecas,fixos=somaFixos()/pecas,juridico=provisaoJuridicaCostura(),juridicoPeca=juridico.totalMes/pecas,ocultos=custosEscondidosCostura(material,pecas),ocultosPeca=ocultos.porPeca,folha=provisaoFolhaCostura(),folhaPeca=folha.totalMes/pecas;
  const partes={'Tecido/reposicao':tecido,'Aviamento bojo/elástico':avi,'Perda/corte':perda,'Mão de obra (tempo)':mao,'Máquina/energia/manutenção':maquina,'Embalagem/etiqueta':emb,'Comissão plataforma':comissao,'Taxa fixa item':taxaFixa,'Pagamento':pagamento,'Frete/logística':envio.valor,'Devolução/troca esperada':devolucao,'Anúncios':anuncio,'Imposto':imposto,'Custos fixos':fixos,'⚖️ Advogado/processo':juridicoPeca,'🕳️ Custos escondidos':ocultosPeca,'🎄 13º/férias/encargos':folhaPeca};
  const custo=Object.values(partes).reduce((a,b)=>a+b,0),lucro=preco-custo;
  return{canal,nome,preco,pecas,partes,custo,lucro,lucroMes:lucro*pecas,margem:preco?lucro/preco*100:0,envioRotulo:envio.rotulo,impostoMes:imp,antesFixos:lucro+fixos+juridicoPeca+ocultos.mensalFixoPeca+folhaPeca,juridicoPeca,juridicoMes:juridico.totalMes,juridico,ocultosPeca,ocultosMes:ocultos.totalMes,ocultosMensalMes:ocultos.mensalFixoMes,ocultos,folhaPeca,folhaMes:folha.totalMes,folha,equilibrio:(preco-(custo-fixos-juridicoPeca-ocultos.mensalFixoPeca-folhaPeca))>0?Math.ceil((somaFixos()+juridico.totalMes+ocultos.mensalFixoMes+folha.totalMes)/(preco-(custo-fixos-juridicoPeca-ocultos.mensalFixoPeca-folhaPeca))):Infinity};
@@ -497,6 +497,60 @@ function aplicarPlanoEnxuto(){
  return plano;
 }
 
+// ---- Plano MEI: vender sem passar do teto de faturamento ----
+// Teto anual editável (padrão R$ 81 mil/ano = média de R$ 6.750/mês).
+// Quem abre no meio do ano tem teto proporcional aos meses de atividade.
+// O teto é sobre FATURAMENTO (preço x peças), não sobre lucro: despesa
+// não reduz o teto. Conta com custos enxutos e DAS fixo do MEI.
+function tetoMEI(){
+ const tetoAno=Math.max(0,+S.meiTetoAno||81000);
+ const meses=Math.min(12,Math.max(1,+S.meiMesesAno||12));
+ const tetoProporcional=tetoAno/12*meses;
+ return{tetoAno,meses,tetoProporcional,tetoMes:tetoAno/12,das:+S.dasMei||82.05};
+}
+function planoMEI(ex){
+ const base=ex||EXEMPLOS[EXEMPLO_ATIVO];
+ const enx=planoEnxuto(base);
+ const teto=tetoMEI();
+ const cap=capacidadeManha(base.tempo);
+ const maxPecasTeto=Math.max(0,Math.floor(teto.tetoMes/enx.preco));
+ const pecas=Math.max(1,Math.min(maxPecasTeto,cap.pecas));
+ const antes={};Object.keys(ENXUTO_COSTURA).forEach(k=>antes[k]=S[k]);
+ Object.assign(S,ENXUTO_COSTURA);
+ try{
+  const op={...base,preco:enx.preco,pecas,regime:'mei'};
+  const canaisPlano=['ml','shopee','direta'].map(c=>conta(c,op));
+  const comb=contaCombinada(op);
+  const receitaMes=enx.preco*pecas;
+  return{exemplo:base.nome,preco:enx.preco,pecas,maxPecasTeto,capacidade:cap.pecas,
+   tempo:base.tempo,horas:cap.horas,dias:cap.dias,teto,receitaMes,
+   receitaAno:receitaMes*12,pctTeto:teto.tetoAno?receitaMes*12/teto.tetoAno*100:0,
+   sobraMes:teto.tetoMes-receitaMes,limitadoPor:maxPecasTeto<cap.pecas?'teto MEI':'capacidade da manhã',
+   mix:{ml:50,shopee:20,direta:30},rotuloMix:'50% ML · 20% Shopee · 30% direta',
+   lucro:comb.lucro,lucroMes:comb.lucroMes,margem:comb.margem,conta:comb,canais:canaisPlano,das:teto.das};
+ }finally{Object.assign(S,antes)}
+}
+function alertaMEIAtual(){
+ const teto=tetoMEI();
+ const receitaMes=(+S.preco||0)*Math.max(0,+S.pecas||0);
+ const receitaAno=receitaMes*12;
+ const maxPecas=S.preco>0?Math.floor(teto.tetoMes/S.preco):0;
+ return{teto,receitaMes,receitaAno,pctTeto:teto.tetoAno?receitaAno/teto.tetoAno*100:0,
+  sobraMes:teto.tetoMes-receitaMes,sobraAno:teto.tetoProporcional-receitaMes*teto.meses,
+  maxPecas,pecasCortar:Math.max(0,Math.ceil(S.pecas)-maxPecas),passou:receitaAno>teto.tetoAno,
+  perto:receitaAno>teto.tetoAno*0.9&&receitaAno<=teto.tetoAno};
+}
+function aplicarPlanoMEI(){
+ const plano=planoMEI();
+ Object.assign(S,ENXUTO_COSTURA);
+ S.regime='mei';S.preco=plano.preco;S.pecas=plano.pecas;
+ S.horasLivresDia=plano.horas;S.diasSemana=plano.dias;
+ S.rbt12=Math.round(plano.receitaAno);
+ CANAL_SEL='combinado';FATIA_SEL=null;
+ preencher();sincronizarControlesMix();salvar();render();
+ return plano;
+}
+
 // ---- Migração única: abrir lucrativo, sem apagar edição do usuário ----
 // Estado salvo que é só o exemplo antigo (ex.: short R$ 69,90 combinado
 // negativo) vira plano enxuto do mesmo exemplo. Valor que o usuário mudou
@@ -539,7 +593,7 @@ function relatorioHTML(){
  const data=new Date().toLocaleString('pt-BR');
  const blocos=Object.values(EXEMPLOS).map(ex=>{const cs=canaisComCombinado(ex),m=[...cs].sort((a,b)=>b.lucro-a.lucro)[0],comb=cs[3];
  return `<div class="print-exemplo"><h2>${ex.nome} — ticket ${fmt(ex.preco)} · ${ex.pecas} peças/mês · melhor: ${m.nome}</h2><div class="print-canais">${cs.map(c=>`<div class="print-canal"><b>${c.nome}</b><div class="lucro ${c.lucro>=0?'pos':'neg'}">${fmt(c.lucro)}/peça</div>${fmt(c.lucroMes)}/mês · margem ${pct(c.margem)}<br><small>${c.envioRotulo}</small></div>`).join('')}</div>${pizzaHTML(m,true)}<p class="mini">Imposto ${fmt(m.impostoMes.total)}/mês (${m.impostoMes.rotulo}) · fixos ${fmt(somaFixos())}/mês · ⚖️ advogado/processo ${fmt(m.juridicoMes)}/mês (${fmt(m.juridicoPeca)}/peça) · 🕳️ custos escondidos ${fmt(m.ocultosMes)}/mês (${fmt(m.ocultosPeca)}/peça) · 🎄 provisão 13º/férias/encargos ${fmt(m.folhaMes)}/mês (${fmt(m.folhaPeca)}/peça) · equilíbrio ${isFinite(m.equilibrio)?m.equilibrio+' peças':'não fecha'} · ⭐ preço recomendado ${fmt(precoRecomendado(m.canal,ex))} (custos + 15%, sem meta) · 🎯 preço da meta ${fmt(precoIdeal(m.canal,ex))}<br>🔀 <b>Combinado ${comb.rotuloMix}:</b> lucro final ponderado <b>${fmt(comb.lucro)}/peça · ${fmt(comb.lucroMes)}/mês</b> · ⭐ recomendado combinado ${fmt(precoRecomendado('combinado',ex))} · imposto ${fmt(comb.impostoMes.total)}/mês já descontado 1x.</p></div>`}).join('');
- return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo, os 5 custos escondidos, provisão 13º/férias/encargos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${(()=>{const pl=planoRecomendado();return `<div class="print-rec"><b>⭐ Plano recomendado com lucro (manhãs):</b> ${pl.exemplo} a <b>${fmt(pl.preco)}</b>, <b>${pl.pecas} peças/mês</b> (${pl.horas}h × ${pl.dias} dias/semana, ${pl.tempo} min/peça), canal <b>${pl.rotuloMix}</b> → lucro final <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, margem ${pct(pl.margem)}. Preço/volume/canal juntos; campo isolado não garante lucro.</div>`})()}${(()=>{const en=planoEnxuto(),rc=planoRecomendado();return `<div class="print-rec"><b>🌱 Plano enxuto x ⭐ recomendado (só costura, manhãs):</b> enxuto <b>${fmt(en.preco)}</b> → ML ${fmt(en.canais[0].lucro)} · Shopee ${fmt(en.canais[1].lucro)} · direta ${fmt(en.canais[2].lucro)} · combinado <b>${fmt(en.lucro)}/peça · ${fmt(en.lucroMes)}/mês</b>. Recomendado <b>${fmt(rc.preco)}</b> → combinado <b>${fmt(rc.lucro)}/peça · ${fmt(rc.lucroMes)}/mês</b>. Mesmo volume: ${en.pecas} peças/mês.</div>`})()}${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
+ return `<div class="print-doc"><div class="print-top" style="background:linear-gradient(115deg,#062e2b,${S.marcaCor||'#0b7a6e'} 58%,#b96a00)"><div><small>${(S.marcaNome||'Costura que Vende').toUpperCase()} · MERCADO LIVRE x SHOPEE x DIRETA</small><h1>Lucro dos 3 exemplos</h1><p class="print-marca">${S.marcaContato||''}</p></div><div class="data">Gerado em ${data}<br>Estimativa editável<br>Confirmar taxas no app/contrato</div></div><div class="print-rec"><b>Operação completa:</b> tecido, aviamento, perda, tempo/mão de obra, máquina, energia, embalagem, comissão, frete, devolução, anúncio, imposto, fixos, reserva de advogado/processo, os 5 custos escondidos, provisão 13º/férias/encargos e lucro. Biquíni/maiô têm sazonalidade e troca por tamanho/cor; short de academia ajuda fora do verão.</div>${(()=>{const pl=planoRecomendado();return `<div class="print-rec"><b>⭐ Plano recomendado com lucro (manhãs):</b> ${pl.exemplo} a <b>${fmt(pl.preco)}</b>, <b>${pl.pecas} peças/mês</b> (${pl.horas}h × ${pl.dias} dias/semana, ${pl.tempo} min/peça), canal <b>${pl.rotuloMix}</b> → lucro final <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, margem ${pct(pl.margem)}. Preço/volume/canal juntos; campo isolado não garante lucro.</div>`})()}${(()=>{const en=planoEnxuto(),rc=planoRecomendado();return `<div class="print-rec"><b>🌱 Plano enxuto x ⭐ recomendado (só costura, manhãs):</b> enxuto <b>${fmt(en.preco)}</b> → ML ${fmt(en.canais[0].lucro)} · Shopee ${fmt(en.canais[1].lucro)} · direta ${fmt(en.canais[2].lucro)} · combinado <b>${fmt(en.lucro)}/peça · ${fmt(en.lucroMes)}/mês</b>. Recomendado <b>${fmt(rc.preco)}</b> → combinado <b>${fmt(rc.lucro)}/peça · ${fmt(rc.lucroMes)}/mês</b>. Mesmo volume: ${en.pecas} peças/mês.</div>`})()}${(()=>{const al=alertaMEIAtual(),pl=planoMEI();return `<div class="print-rec"><b>🧾 Plano MEI sem passar do teto:</b> teto ${fmt(al.teto.tetoAno)}/ano (média ${fmt(al.teto.tetoMes)}/mês). ${pl.exemplo} a ${fmt(pl.preco)}: máx. ${pl.maxPecasTeto} peças/mês pelo teto, plano ${pl.pecas} peças/mês → faturamento ${fmt(pl.receitaMes)}/mês, lucro ${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês, DAS ${fmt(pl.das)}/mês na conta. ${al.passou?'<b>⚠️ Conta atual passa do teto.</b>':'Conta atual dentro do teto.'}</div>`})()}${blocos}<p class="print-fontes">Fontes/limites na página Fontes. Taxas dez/2026 conferidas em guias das políticas oficiais; categoria, peso, reputação e programa mudam a cobrança.</p></div>`;
 }
 
 // ---- PDF direto (download), sem depender da impressão do Android ----
@@ -658,7 +712,7 @@ function baixarCSV(){
  // Download único da Costura: Excel editável completo, com fórmulas vivas.
  // Não gera retrato dos valores da tela.
  const a=document.createElement('a');
- a.href='costura-shopee-mercado-livre.xlsx?v=20261221excel3';
+ a.href='costura-shopee-mercado-livre.xlsx?v=20261222mei1';
  a.download='costura-shopee-mercado-livre.xlsx';
  document.body.appendChild(a);a.click();a.remove();
 }
@@ -792,7 +846,7 @@ function montarDeck(){
  const main=document.querySelector('main');if(!main||$('deck'))return;
  const deck=document.createElement('div');deck.className='deck';deck.id='deck';
  deck.innerHTML=`<div class="deck-top"><div class="deck-titulo"><b>Simula aqui, sem rolar a página</b><small>Abre no plano enxuto lucrativo, só de manhã. Edita à vontade: teus valores ficam salvos neste aparelho.</small></div><div class="deck-lucro" id="deckLucroBox"><span id="deckCanalNome">Lucro</span><b id="deckLucro">—</b><small id="deckLucroMes"></small><small id="deckPlanoStatus" class="deck-plano-status"></small></div></div>
- <div class="deck-planos"><button type="button" class="btn teal" id="deckPlanoEnxuto">🌱 Plano enxuto</button><button type="button" class="btn" id="deckPlanoRecomendado">⭐ Plano recomendado</button></div>
+ <div class="deck-planos"><button type="button" class="btn teal" id="deckPlanoEnxuto">🌱 Plano enxuto</button><button type="button" class="btn" id="deckPlanoRecomendado">⭐ Plano recomendado</button><button type="button" class="btn teal" id="deckPlanoMEI">🧾 Plano MEI sem passar do teto</button></div>
  <div class="chips" role="group" aria-label="Exemplo">${Object.entries(EXEMPLOS).map(([k,ex])=>`<button type="button" class="chip" data-deck-exemplo="${k}">${ex.nome.split(' ')[0]}<small>${fmt(ex.preco)}</small></button>`).join('')}</div>
  <div class="seg seg4" role="group" aria-label="Canal"><button type="button" data-deck-canal="ml">Mercado Livre</button><button type="button" data-deck-canal="shopee">Shopee</button><button type="button" data-deck-canal="direta">Venda direta</button><button type="button" data-deck-canal="combinado">🔀 ML + Shopee</button></div>
  <div class="mix-box" id="mixBox">
@@ -820,6 +874,7 @@ function montarDeck(){
  const bEnx=$('deckPlanoEnxuto'),bRec=$('deckPlanoRecomendado');
  if(bEnx)bEnx.onclick=()=>{aplicarPlanoEnxuto()};
  if(bRec)bRec.onclick=()=>{aplicarPlanoRecomendado()};
+ const bMei=$('deckPlanoMEI');if(bMei)bMei.onclick=()=>{aplicarPlanoMEI()};
  const dp=$('deckPreco'),dq=$('deckPecas');
  dp.addEventListener('input',()=>{S.preco=+dp.value;const e=$('preco');if(e)e.value=S.preco;$('deckPrecoOut').textContent=fmt(S.preco);agendarRender(true)});
  dp.addEventListener('change',()=>render());
@@ -1078,10 +1133,15 @@ function montarPainelMelhorias(){
  <label>Dias por semana<input id="capDiasSemana" type="number" min="0" max="7" step="1" inputmode="decimal" value="${S.diasSemana}"></label></div>
  <div id="capacidadeResultado" aria-live="polite"></div><div id="planoRecomendadoResultado" aria-live="polite"></div><div class="cta"><button class="btn" type="button" id="aplicarPlanoRec">⭐ Aplicar plano recomendado com lucro</button></div>
  <h3>🌱 Plano enxuto x ⭐ plano recomendado — só costura</h3><div id="comparacaoEnxuta"></div>
+ <h3>🧾 Plano MEI — vender sem passar do teto</h3><div id="planoMEIResultado" aria-live="polite"></div>
+ <div class="form-grid"><label>Teto MEI no ano (R$)<input id="meiTetoAno" type="number" min="0" step="1000" inputmode="decimal" value="${S.meiTetoAno}"></label>
+ <label>Meses de MEI neste ano<input id="meiMesesAno" type="number" min="1" max="12" step="1" inputmode="decimal" value="${S.meiMesesAno}"></label></div>
+ <p class="mini">Teto padrão R$ 81.000/ano = média de R$ 6.750/mês de <b>faturamento</b> (preço × peças). Despesa não reduz o teto. Quem abre no meio do ano tem teto proporcional aos meses. Passar do teto pode desenquadrar do MEI — confirma ocupação permitida, limite e DAS com contador/Portal do Empreendedor antes de vender.</p><div class="cta"><button class="btn teal" type="button" id="aplicarPlanoMEI">🧾 Aplicar plano MEI</button></div>
  <p class="mini">Enxuto: casa, sem funcionário/aluguel, marketing R$ 30, software R$ 0, outros R$ 20, contador R$ 60, energia/internet R$ 60 cada, anúncios 2% e manutenção R$ 15/mês. Imposto, advogado, escondidos, pró-labore + 13º da dona e teu tempo continuam na conta. Preço menor, ainda lucrando em cada canal no tempo da manhã.</p><div class="cta"><button class="btn teal" type="button" id="aplicarPlanoEnxuto">🌱 Aplicar plano enxuto</button></div>`;
  const nav=document.querySelector('.pagenav');if(nav&&nav.nextSibling)main.insertBefore(sec,nav.nextSibling);else main.prepend(sec);
  ['capHorasManha','capDiasSemana'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('input',agendarRender)});
  const be=document.getElementById('aplicarPlanoEnxuto');if(be)be.onclick=()=>{const pl=aplicarPlanoEnxuto();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>🌱 Plano enxuto aplicado:</b> '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês · '+pl.rotuloMix+' → lucro '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês.'};
+ const bm=document.getElementById('aplicarPlanoMEI');if(bm)bm.onclick=()=>{const pl=aplicarPlanoMEI();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>🧾 Plano MEI aplicado:</b> '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês (máx. '+pl.maxPecasTeto+' pelo teto) → faturamento '+fmt(pl.receitaMes)+'/mês · lucro '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês.'};
  const bp=document.getElementById('aplicarPlanoRec');if(bp)bp.onclick=()=>{const pl=aplicarPlanoRecomendado();const st=document.getElementById('aplicarTudoStatus');if(st)st.innerHTML='<b>⭐ Plano aplicado:</b> '+fmt(pl.preco)+' · '+pl.pecas+' peças/mês · '+pl.rotuloMix+' → lucro '+fmt(pl.lucro)+'/peça · '+fmt(pl.lucroMes)+'/mês.'};
  const barra=document.createElement('div');barra.className='aplicar-barra';barra.innerHTML=`<button class="btn teal" type="button" id="aplicarTudoCostura">✅ Aplicar mudanças</button><button class="btn" type="button" id="aplicarRecomendadosCostura">⭐ Aplicar recomendados</button><span id="aplicarTudoStatus" aria-live="polite">Recalcula ao digitar; aplicar confirma na tela.</span>`;
  document.body.appendChild(barra);
@@ -1104,6 +1164,12 @@ function renderPainelMelhorias(cs,combPronto){
   const linha=(rotulo,pl,nota)=>`<article><b>${rotulo}</b><span>${fmt(pl.preco)}</span><small>${pl.pecas} peças/mês · ${pl.rotuloMix}<br>ML ${fmt(pl.canais[0].lucro)} · Shopee ${fmt(pl.canais[1].lucro)} · direta ${fmt(pl.canais[2].lucro)} /peça<br>🔀 combinado <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b> · margem ${pct(pl.margem)}<br>${nota}</small></article>`;
   comp.innerHTML=`<div class="comparacao-grid">${linha('🌱 Enxuto — preço menor',en,'Lucra em cada canal, sobra menos e tem menos folga.')}${linha('⭐ Recomendado — margem 15%',rc,'Cobra mais, sobra mais e aguenta melhor imprevisto.')}</div>
   <p class="mini">Diferença: enxuto cobra <b>${fmt(rc.preco-en.preco)} a menos</b> por peça e sobra <b>${fmt(rc.lucroMes-en.lucroMes)} a menos</b> no mês, no mesmo volume da manhã (${en.pecas} peças). Os dois lucram em ML, Shopee, direta e combinado.</p>`;}
+ const meiAlvo=document.getElementById('planoMEIResultado');
+ if(meiAlvo){const al=alertaMEIAtual(),pl=planoMEI();
+  const linhas=Object.values(EXEMPLOS).map(ex=>{const q=planoMEI(ex);return `<article><b>${q.exemplo}</b><span>${fmt(q.preco)}</span><small>máx. pelo teto: <b>${q.maxPecasTeto} peças/mês</b> · manhã: ${q.capacidade} · plano: <b>${q.pecas} peças/mês</b> (${q.limitadoPor})<br>faturamento ${fmt(q.receitaMes)}/mês · ${fmt(q.receitaAno)}/ano (${pct(q.pctTeto)} do teto)<br>ML ${fmt(q.canais[0].lucro)} · Shopee ${fmt(q.canais[1].lucro)} · direta ${fmt(q.canais[2].lucro)} /peça<br>🔀 combinado <b>${fmt(q.lucro)}/peça · ${fmt(q.lucroMes)}/mês</b> · DAS MEI ${fmt(q.das)}/mês já na conta</small></article>`}).join('');
+  meiAlvo.innerHTML=`<p class="${al.passou?'alerta':al.perto?'alerta':'alerta-ok'}"><b>${al.passou?'⚠️ ALERTA MEI: a conta atual passa do teto.':al.perto?'⚠️ Atenção MEI: a conta atual está perto do teto.':'✅ Conta atual dentro do teto MEI.'}</b> Faturamento atual ${fmt(al.receitaMes)}/mês · ${fmt(al.receitaAno)}/ano = ${pct(al.pctTeto)} do teto de ${fmt(al.teto.tetoAno)}/ano (média ${fmt(al.teto.tetoMes)}/mês; proporcional em ${al.teto.meses} meses: ${fmt(al.teto.tetoProporcional)}). ${al.passou?'Neste preço, o máximo é <b>'+al.maxPecas+' peças/mês</b>: corta '+al.pecasCortar+' peças/mês, sobe o preço vendendo menos peças, ou migra de regime com contador.':'Sobra de faturamento: '+fmt(al.sobraMes)+'/mês neste ritmo.'}</p>
+  <p><b>🧾 Plano MEI do exemplo ativo (${pl.exemplo}):</b> ${fmt(pl.preco)} · <b>${pl.pecas} peças/mês</b> (máx. ${pl.maxPecasTeto} pelo teto, ${pl.capacidade} pela manhã) · ${pl.rotuloMix} → faturamento <b>${fmt(pl.receitaMes)}/mês</b>, lucro final <b>${fmt(pl.lucro)}/peça · ${fmt(pl.lucroMes)}/mês</b>, DAS ${fmt(pl.das)}/mês já descontado. O teto não muda por canal: canal muda o lucro, não o faturamento.</p>
+  <div class="comparacao-grid">${linhas}</div>`;}
 }
 
 function montarImpressao(){
