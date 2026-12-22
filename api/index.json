@@ -2,7 +2,7 @@
  "nome": "Projetos do Matheus — API geral para IAs",
  "descricao": "Manifesto único para outras IAs e programas consultarem tudo o que o Matheus fez: emprego no Brasil, encartes de São Leopoldo, Fábrica de Scripts/JavaScript, calculadora de impostos, simulador ADA e memorial. JSON estático, sem chave, somente leitura.",
  "autor": "Matheus Farias (@matheusfs1992), São Leopoldo/RS",
- "atualizado_em": "2026-12-22T15:14:50.699685+00:00",
+ "atualizado_em": "2026-12-22T18:29:21.483084+00:00",
  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o projeto.",
  "endpoints": {
   "index": "https://matheusfs92.github.io/fabrica-de-scripts/api/index.json",
