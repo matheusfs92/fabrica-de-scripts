@@ -1,7 +1,7 @@
 {
   "nome": "API pública — Costura que Vende",
   "base": "https://matheusfs92.github.io/fabrica-de-scripts/costura/api/",
-  "atualizado_em": "2026-12-21",
+  "atualizado_em": "2026-12-22",
   "endpoints": {
     "exemplos": "exemplos.json",
     "taxas": "taxas.json",
@@ -9,9 +9,10 @@
     "juridico": "juridico.json",
     "ocultos": "ocultos.json",
     "folha": "folha.json",
-    "comparacao_enxuta": "comparacao-enxuta.json"
+    "comparacao_enxuta": "comparacao-enxuta.json",
+    "plano_mei": "plano-mei.json"
   },
   "site": "https://matheusfs92.github.io/fabrica-de-scripts/costura-ml-shopee.html",
-  "aviso": "Não inventar taxa fora daqui; campo editável e confirmar no app/contrato. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Custos escondidos são padrões editáveis; lucro já é depois da gestão do dono. Provisão 13º/férias editável, padrão 0 funcionário; Equipe fica sem 13º/férias para não duplicar. Imposto em R$/mês e 13º da dona visíveis no site/Excel; plano enxuto x recomendado (só costura) em comparacao-enxuta.json. Base padrão só de manhã: biquíni 77 peças/mês, maiô 55, short 97 (3h por manhã, 5 dias/semana, pela capacidade do tempo de cada peça). Modo combinado ML+Shopee+direta com percentuais editáveis (padrão inicial enxuto 50% ML/20% Shopee/30% direta) e lucro final ponderado em exemplos.json e comparacao-enxuta.json.",
+  "aviso": "Não inventar taxa fora daqui; campo editável e confirmar no app/contrato. Reserva jurídica é simulação editável, sem promessa de resultado jurídico. Custos escondidos são padrões editáveis; lucro já é depois da gestão do dono. Provisão 13º/férias editável, padrão 0 funcionário; Equipe fica sem 13º/férias para não duplicar. Imposto em R$/mês e 13º da dona visíveis no site/Excel; plano enxuto x recomendado (só costura) em comparacao-enxuta.json. Base padrão só de manhã: biquíni 77 peças/mês, maiô 55, short 97 (3h por manhã, 5 dias/semana, pela capacidade do tempo de cada peça). Modo combinado ML+Shopee+direta com percentuais editáveis (padrão inicial enxuto 50% ML/20% Shopee/30% direta) e lucro final ponderado em exemplos.json e comparacao-enxuta.json. Plano MEI sem passar do teto de faturamento (R$ 81 mil/ano, média R$ 6.750/mês, DAS fixo, peças máximas por preço e alerta) em plano-mei.json.",
   "excel": "costura-shopee-mercado-livre.xlsx"
 }
