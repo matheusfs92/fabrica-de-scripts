@@ -189,6 +189,18 @@ html[data-tema=escuro] .variacao.desce{background:#173b25;color:#8fe6ae}
 .encarte-passado b{display:block;line-height:1.3}.encarte-passado small{color:var(--suave)}
 
 /* notas fiscais */
+.compra-destaque{background:linear-gradient(135deg,#0b6b3a,#128a52);color:#fff;border-radius:var(--raio);padding:20px;margin:0 0 16px;box-shadow:var(--sombra)}
+.compra-destaque .rotulo{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.compra-destaque h3{margin:5px 0 2px;font-size:24px;line-height:1.2}
+.compra-destaque .quando{opacity:.94;font-weight:700}
+.compra-destaque .total-compra{font-size:52px;line-height:1;font-weight:950;margin:16px 0 4px;letter-spacing:-.02em}
+.compra-destaque .total-rotulo{font-weight:800;opacity:.94}
+.compra-detalhes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.compra-detalhes div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px}
+.compra-detalhes small{display:block;opacity:.9;font-weight:750}
+.compra-detalhes b{font-size:18px;line-height:1.25}
+.compra-destaque .aviso-itens{background:#fff;color:#173b25;border-radius:14px;padding:13px 14px;margin:14px 0 0;font-weight:750;line-height:1.45}
+@media(max-width:480px){.compra-destaque{padding:17px}.compra-destaque .total-compra{font-size:46px}.compra-detalhes{grid-template-columns:1fr 1fr;gap:8px}.compra-detalhes b{font-size:16px}}
 .upload{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
 .upload label{background:var(--cartao);border:2px dashed var(--linha);border-radius:var(--raio);padding:20px 14px;text-align:center;cursor:pointer;font-weight:850}
 .upload label small{display:block;color:var(--suave);font-weight:600;margin-top:4px;font-size:13.5px}
@@ -413,7 +425,7 @@ function capaErro(img){var r=img.getAttribute('data-reserva');
 <a class="cartao-pagina" href="#encartes"><span class="icone">📄</span><b>Encartes</b><small>Encartes da semana e os salvos neste site, página a página.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="#precos"><span class="icone">⚖️</span><b>Comparar preços</b><small>Cesta básica e higiene lado a lado, menor preço em verde.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="#historico"><span class="icone">📈</span><b>Histórico</b><small>Evolução dos preços e encartes que já passaram.</small><span class="abrir">Abrir →</span></a>
-<a class="cartao-pagina" href="#notas"><span class="icone">🧾</span><b>Minhas notas</b><small>Notas fiscais, gasto do mês e tua inflação pessoal.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#notas"><span class="icone">🧾</span><b>Minhas notas</b><small>Tua compra de 23/12: <b>R$ 195,98</b> no Nunes, gasto do mês e inflação pessoal.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="encartes-lojas.html"><span class="icone">🏬</span><b>Lojas e comércios</b><small>Móveis, eletro, construção, farmácia e moda da cidade.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="encartes-lojas.html#consulta"><span class="icone">🔎</span><b>Consultar tudo</b><small>Busca de uma vez em mercados, lojas e histórico.</small><span class="abrir">Abrir →</span></a>
 </div>
@@ -526,7 +538,19 @@ function capaErro(img){var r=img.getAttribute('data-reserva');
 
 
 <section id="notas" data-pagina="notas">
-<div class="cab"><div><h2>🧾 Minhas notas e gastos</h2><p>Lê a nota fiscal, guarda os itens e mostra quanto tu gastou no mês e quanto os teus produtos subiram. Fica só neste aparelho — nada é enviado.</p></div></div>
+<div class="cab"><div><h2>🧾 Minhas notas e gastos</h2><p>Tua compra que tu pediu para colocar está aqui embaixo, sem precisar importar arquivo. Notas novas que tu enviar ficam neste aparelho.</p></div></div>
+<article class="compra-destaque" id="compra-2026-12-23" aria-label="Compra do Matheus em 23 de dezembro de 2026">
+<div class="rotulo">🛒 Minha compra de mercado</div>
+<h3>Supermercado Nunes — Campina</h3>
+<div class="quando">23/12/2026 · 11:04 · São Leopoldo</div>
+<div class="total-compra">R$ 195,98</div>
+<div class="total-rotulo">total pago · 31 itens</div>
+<div class="compra-detalhes">
+<div><small>Item que aparece na foto</small><b>Sorvete Tropical floco</b><br>1 unidade · R$ 23,65</div>
+<div><small>Tributos aproximados da nota</small><b>R$ 34,38</b><br>Federal R$ 16,10<br>Estadual R$ 18,28</div>
+</div>
+<p class="aviso-itens">⚠️ A foto só mostrou a parte de baixo da nota. Por isso, dos 31 itens, só o sorvete entrou com valor. Manda a foto da parte de cima que a gente completa item a item — sem inventar preço.</p>
+</article>
 <div class="upload">
 <label><span class="grande">📄</span>Enviar XML da nota<small>arquivo .xml da NF-e/NFC-e, com todos os itens</small>
 <input type="file" id="arquivo-xml" accept=".xml,text/xml" multiple></label>
@@ -1152,7 +1176,7 @@ function renderNotas(){
   $('#lista-notas').innerHTML=notas.length?notas.map((n,x)=>`
     <div class="linha-nota"><div style="font-size:25px">🧾</div>
      <div class="info"><b>${esc(n.loja)}</b>
-      <small>${dataLonga(n.data)} · ${(n.itens||[]).length} itens${n.origem==='manual'?' · anotada na mão':n.origem==='foto'?' · chave lida da foto':''}</small>
+      <small>${dataLonga(n.data)} · ${n.itens_total||(n.itens||[]).length} itens${n.itens_total&&n.itens_total>(n.itens||[]).length?' · '+(n.itens||[]).length+' com valor na foto':''}${n.origem==='manual'?' · anotada na mão':n.origem==='foto-matheus'?' · compra colocada a teu pedido':n.origem==='foto'?' · chave lida da foto':''}</small>
       ${(n.itens||[]).length?`<details><summary class="nota" style="cursor:pointer;font-weight:750">ver itens</summary>
         <small>${n.itens.map(i=>`${esc(i.produto)} — ${i.quantidade} × ${dinheiro(i.preco_unitario)}`).join('<br>')}</small></details>`:''}
      </div>
@@ -1236,6 +1260,19 @@ $('#importar-notas').addEventListener('change',async e=>{
 
 const btnFace=$('#compartilhar-facebook');
 if(btnFace)btnFace.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.origin+location.pathname);
+(function garantirCompraDoMatheus(){
+  try{
+    if(localStorage.getItem('encartes-compra-2026-12-23-registrada'))return;
+    const notas=notasGuardadas();
+    const jaTem=notas.some(n=>n.chave==='compra-2026-12-23-nunes-19598'||(n.data==='2026-12-23'&&Math.abs(Number(n.total)-195.98)<0.005&&/nunes/i.test(n.loja||'')));
+    if(!jaTem){
+      notas.push({chave:'compra-2026-12-23-nunes-19598',data:'2026-12-23',loja:'Supermercado Nunes (Campina)',total:195.98,itens_total:31,
+        itens:[{produto:'SORVETE TROPICAL FLOCO',quantidade:1,preco_unitario:23.65,total:23.65}],origem:'foto-matheus'});
+      localStorage.setItem('encartes-minhas-notas',JSON.stringify(notas));
+    }
+    localStorage.setItem('encartes-compra-2026-12-23-registrada','1');
+  }catch(e){}
+})();
 carregar();carregarHistorico();renderNotas();
 </script>
 <!--PN-INICIO--><script>
