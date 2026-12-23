@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T13:22:56.538442+00:00",
+ "atualizado_em": "2026-12-23T13:27:25.725828+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -12,8 +12,8 @@
   "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  ],
  "total_encartes": 63,
- "total_copias_salvas": 66,
- "total_arquivos_salvos": 292,
+ "total_copias_salvas": 67,
+ "total_arquivos_salvos": 294,
  "encartes": [
   {
    "tipo": "mercado",
@@ -67,7 +67,7 @@
    "fim": "23/12/2026",
    "vigente": true,
    "link_fonte": "https://www.rissul.com.br/encartes",
-   "capa_fonte": "encartes-mercados/arquivos/rissul-especial-natal-14-12-2026/capa-4629dfe0.png",
+   "capa_fonte": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/capa-8f1eb298.jpg",
    "fonte": "https://www.rissul.com.br/encartes"
   },
   {
@@ -2324,23 +2324,10 @@
      "tipo": "png",
      "bytes": 1820518,
      "sha256": "8534f115fe82467093fa9ddd57a65d57d954ddd464c90b02b69a253f2bfbc34d"
-    },
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/capa-8f1eb298.jpg",
-     "tipo": "jpg",
-     "bytes": 1031721,
-     "sha256": "8f1eb2987d9a2beacc1141ad7d10298a8a394854bca89f918811f5db4c95bfbf"
-    },
-    {
-     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/pagina-02-6079116b.jpg",
-     "tipo": "jpg",
-     "bytes": 864135,
-     "sha256": "6079116ba6369e9526a1cfb4a977b2b8b8e7d4687db6bca69a623834eef4d0a6"
     }
    ],
    "ids_historicos": [
-    "rissul-especial-natal-14-12-2026",
-    "rissul-ofertas-do-horti-23-12-2026"
+    "rissul-especial-natal-14-12-2026"
    ],
    "cidade": "não informado",
    "validade_inicio": "2026-12-14",
@@ -5037,6 +5024,40 @@
    "validade_inicio": "não informado",
    "validade_fim": "não informado",
    "coletado_em": "2026-12-22T13:49:57.527015+00:00",
+   "preservacao_permanente": true
+  },
+  {
+   "id": "rissul-ofertas-do-horti-23-12-2026",
+   "tipo": "mercado",
+   "local": "Rissul",
+   "titulo": "Ofertas do Horti 23/12/2026 a 23/12/2026",
+   "validade": "23/12/2026 a 23/12/2026",
+   "vigente": true,
+   "fonte": "https://www.rissul.com.br/encartes",
+   "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": null,
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/capa-8f1eb298.jpg",
+     "tipo": null,
+     "bytes": 1031721,
+     "sha256": "8f1eb2987d9a2beacc1141ad7d10298a8a394854bca89f918811f5db4c95bfbf"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/pagina-02-6079116b.jpg",
+     "tipo": null,
+     "bytes": 864135,
+     "sha256": "6079116ba6369e9526a1cfb4a977b2b8b8e7d4687db6bca69a623834eef4d0a6"
+    }
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": null,
+   "validade_inicio": null,
+   "validade_fim": null,
+   "coletado_em": null,
    "preservacao_permanente": true
   }
  ]

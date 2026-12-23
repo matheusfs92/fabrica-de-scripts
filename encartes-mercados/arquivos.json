@@ -2688,35 +2688,10 @@
      "miniatura": "encartes-mercados/arquivos/rissul-especial-natal-14-12-2026/mini-pagina-16-8534f115.jpg",
      "miniatura_bytes": 61415,
      "preservado_permanente": true
-    },
-    {
-     "arquivo": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/capa-8f1eb298.jpg",
-     "tipo": "jpg",
-     "bytes": 1031721,
-     "sha256": "8f1eb2987d9a2beacc1141ad7d10298a8a394854bca89f918811f5db4c95bfbf",
-     "url_original": "https://superrissul.vtexassets.com/assets/vtex.file-manager-graphql/images/76e9e717-846a-429b-93ba-a9ef20123af9___0cf85868ba7802f61dada89795002a6f.png",
-     "url_final": "https://superrissul.vtexassets.com/assets/vtex.file-manager-graphql/images/76e9e717-846a-429b-93ba-a9ef20123af9___0cf85868ba7802f61dada89795002a6f.png",
-     "baixado_em": "2026-12-23T13:21:03.669978+00:00",
-     "miniatura": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/mini-capa-8f1eb298.jpg",
-     "miniatura_bytes": 67463,
-     "preservado_permanente": true
-    },
-    {
-     "arquivo": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/pagina-02-6079116b.jpg",
-     "tipo": "jpg",
-     "bytes": 864135,
-     "sha256": "6079116ba6369e9526a1cfb4a977b2b8b8e7d4687db6bca69a623834eef4d0a6",
-     "url_original": "https://superrissul.vtexassets.com/assets/vtex.file-manager-graphql/images/85c67da0-3e51-43de-aaa8-4f8b06f01fbf___81703b12f92cf5f83a439aa9745e175c.png",
-     "url_final": "https://superrissul.vtexassets.com/assets/vtex.file-manager-graphql/images/85c67da0-3e51-43de-aaa8-4f8b06f01fbf___81703b12f92cf5f83a439aa9745e175c.png",
-     "baixado_em": "2026-12-23T13:21:04.981686+00:00",
-     "miniatura": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/mini-pagina-02-6079116b.jpg",
-     "miniatura_bytes": 65536,
-     "preservado_permanente": true
     }
    ],
    "ids_historicos": [
-    "rissul-especial-natal-14-12-2026",
-    "rissul-ofertas-do-horti-23-12-2026"
+    "rissul-especial-natal-14-12-2026"
    ],
    "arquivos": [
     {
@@ -7536,6 +7511,37 @@
    "coletado_em": "2026-12-22T13:49:57.527015+00:00",
    "fonte": "https://www.instagram.com/reel/DhFY5XYOtbQ/",
    "preservacao_permanente": true
+  },
+  {
+   "tipo": "mercado",
+   "nome": "Rissul",
+   "titulo": "Ofertas do Horti 23/12/2026 a 23/12/2026",
+   "validade": "23/12/2026 a 23/12/2026",
+   "vigente": true,
+   "fonte_url": "https://www.rissul.com.br/encartes",
+   "id": "rissul-ofertas-do-horti-23-12-2026",
+   "arquivos": [
+    {
+     "arquivo": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/capa-8f1eb298.jpg",
+     "url_original": "https://superrissul.vtexassets.com/assets/vtex.file-manager-graphql/images/76e9e717-846a-429b-93ba-a9ef20123af9___0cf85868ba7802f61dada89795002a6f.png",
+     "sha256": "8f1eb2987d9a2beacc1141ad7d10298a8a394854bca89f918811f5db4c95bfbf",
+     "bytes": 1031721,
+     "miniatura": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/mini-capa-8f1eb298.jpg"
+    },
+    {
+     "arquivo": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/pagina-02-6079116b.jpg",
+     "url_original": "https://superrissul.vtexassets.com/assets/vtex.file-manager-graphql/images/85c67da0-3e51-43de-aaa8-4f8b06f01fbf___81703b12f92cf5f83a439aa9745e175c.png",
+     "sha256": "6079116ba6369e9526a1cfb4a977b2b8b8e7d4687db6bca69a623834eef4d0a6",
+     "bytes": 864135,
+     "miniatura": "encartes-mercados/arquivos/rissul-ofertas-do-horti-23-12-2026/mini-pagina-02-6079116b.jpg"
+    }
+   ],
+   "arquivos_historicos": [],
+   "ids_historicos": [],
+   "total_bytes": 1895856,
+   "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado"
   }
  ],
  "atualizado_em": "2026-12-23T13:22:25.329751+00:00",

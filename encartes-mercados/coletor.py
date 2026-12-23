@@ -1746,7 +1746,13 @@ def arquivar_arquivos(saida):
         # fonte, com id diferente (slug cortado que colidia), entra
         # nesta e sai do índice — sem duplicar nem perder arquivo.
         for outro_id, outra in list(por_id.items()):
+            # Só migra se for o MESMO encarte (mesmo título): fonte
+            # genérica igual (ex.: rissul.com.br/encartes) com título
+            # diferente é outro encarte — juntar misturava capa e
+            # páginas do Horti com o Especial Natal em 23/12/2026.
             if outro_id != id_encarte and outra.get("nome") == dados.get("nome") \
+                    and sem_acento(outra.get("titulo", "")) \
+                    == sem_acento(dados.get("titulo", "")) \
                     and outra.get("fonte_url") \
                     and outra.get("fonte_url") == dados.get("fonte_url"):
                 if not antigo:
