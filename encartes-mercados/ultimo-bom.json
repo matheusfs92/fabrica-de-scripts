@@ -2,7 +2,7 @@
  "nota": "Último dado bom por fonte: quando a fonte bloqueia/falha, o coletor preserva estes produtos marcados como preservados (fonte bloqueada + última conferência), em vez de apagar do site. Atualizado a cada coleta com sucesso.",
  "fontes": {
   "Mercado Vandeco — Scharlau": {
-   "ultima_conferencia": "2026-12-22",
+   "ultima_conferencia": "2026-12-23",
    "produtos": [
     {
      "produto": "Bacon Aurora (kg)",
@@ -21,16 +21,6 @@
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 21/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bovina Costela Promocional (kg)",
-     "preco": 29.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 03/01",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -55,6 +45,16 @@
      "imagem": ""
     },
     {
+     "produto": "Fgo Ave Bruster (kg)",
+     "preco": 12.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
      "produto": "Linguiça Alibem Fina Calabresa",
      "preco": 4.99,
      "mercado": "Mercado Vandeco — Scharlau",
@@ -65,12 +65,12 @@
      "imagem": ""
     },
     {
-     "produto": "Margarina Doriana Light",
-     "preco": 4.99,
+     "produto": "Maionese Lisa Tradicional Sache",
+     "preco": 5.99,
      "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "cesta",
+     "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 23/12",
+     "validade": "até 08/02",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -85,12 +85,22 @@
      "imagem": ""
     },
     {
-     "produto": "Nata Petry",
-     "preco": 14.99,
+     "produto": "Nata Baky",
+     "preco": 5.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 02/01",
+     "validade": "até 25/12",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Patê Excelsior Presunto",
+     "preco": 2.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 30/01",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -111,6 +121,16 @@
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Sui Pernil com Pele (kg)",
+     "preco": 9.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 24/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     }

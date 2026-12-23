@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T09:01:49.601426+00:00",
+ "atualizado_em": "2026-12-23T13:22:56.538442+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -47,6 +47,75 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Abacaxi pérola (un) (No Clube)",
+   "produto_normalizado": "abacaxi perola",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Abobrinha Itália (kg)",
+   "produto_normalizado": "abobrinha italia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Abobrinha Itália (kg) (No Clube)",
+   "produto_normalizado": "abobrinha italia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 0.99,
+     "preco_minimo": 0.99,
+     "preco_maximo": 0.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -139,7 +208,7 @@
      "preco_mediana": 49.99,
      "preco_minimo": 49.99,
      "preco_maximo": 49.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -539,6 +608,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Banana Catarina (kg)",
+   "produto_normalizado": "banana catarina",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Banana prata (kg)",
    "produto_normalizado": "banana prata",
    "marca": "não informado",
@@ -570,6 +662,52 @@
    "local": "Supermercado Vasconcelos — Campina",
    "categoria": "cesta",
    "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Banana prata ou caturra (kg)",
+   "produto_normalizado": "banana prata ou caturra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Banana prata ou caturra (kg) (No Clube)",
+   "produto_normalizado": "banana prata ou caturra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
    "anos": [
     {
      "ano": 2026,
@@ -665,9 +803,55 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 59.99,
+     "preco_mediana": 62.49,
      "preco_minimo": 59.99,
-     "preco_maximo": 59.99,
+     "preco_maximo": 64.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bombom Amor Carioca 200g",
+   "produto_normalizado": "bombom amor carioca 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 10.99,
+     "preco_minimo": 10.99,
+     "preco_maximo": 10.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bombom Amor Carioca 200g (No Clube)",
+   "produto_normalizado": "bombom amor carioca 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -714,6 +898,52 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bruster Lebon temperado (kg)",
+   "produto_normalizado": "bruster lebon temperado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.99,
+     "preco_minimo": 12.99,
+     "preco_maximo": 12.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Cacetinho (kg)",
+   "produto_normalizado": "cacetinho",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -976,6 +1206,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Carré suíno (kg)",
+   "produto_normalizado": "carre suino",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Carré suíno (kg) (No Clube)",
+   "produto_normalizado": "carre suino",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 13.99,
+     "preco_minimo": 13.99,
+     "preco_maximo": 13.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Carré suíno com pele (kg)",
    "produto_normalizado": "carre suino com pele",
    "marca": "não informado",
@@ -1033,10 +1309,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 2.99,
-     "preco_minimo": 2.99,
+     "preco_mediana": 2.49,
+     "preco_minimo": 1.99,
      "preco_maximo": 2.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1059,7 +1335,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1128,6 +1404,29 @@
      "preco_mediana": 44.9,
      "preco_minimo": 44.9,
      "preco_maximo": 44.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Costela janela inteira congelada Agra (kg)",
+   "produto_normalizado": "costela janela inteira congelada agra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 34.99,
+     "preco_minimo": 34.99,
+     "preco_maximo": 34.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1275,6 +1574,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Croissant recheado (un)",
+   "produto_normalizado": "croissant recheado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Doce Leite Parmalat Uru",
    "produto_normalizado": "doce leite parmalat uru",
    "marca": "não informado",
@@ -1289,7 +1611,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2071,6 +2393,29 @@
      "preco_mediana": 16.99,
      "preco_minimo": 16.99,
      "preco_maximo": 16.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Melancia (un) (No Clube)",
+   "produto_normalizado": "melancia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2157,6 +2502,29 @@
    "local": "Supermercado Vasconcelos — Campina",
    "categoria": "cesta",
    "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.49,
+     "preco_minimo": 2.99,
+     "preco_maximo": 3.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Milho verde bandeja (un) (No Clube)",
+   "produto_normalizado": "milho verde bandeja",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
    "anos": [
     {
      "ano": 2026,
@@ -2379,6 +2747,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Paleta suína (kg)",
+   "produto_normalizado": "paleta suina",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.99,
+     "preco_minimo": 11.99,
+     "preco_maximo": 11.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Paleta suína (kg) (No Clube)",
+   "produto_normalizado": "paleta suina",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Paleta suína com pele (kg)",
    "produto_normalizado": "paleta suina com pele",
    "marca": "não informado",
@@ -2416,6 +2830,29 @@
      "preco_mediana": 16.49,
      "preco_minimo": 16.49,
      "preco_maximo": 16.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pão de queijo/enroladinho (un)",
+   "produto_normalizado": "pao de queijo enroladinho",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.49,
+     "preco_minimo": 1.49,
+     "preco_maximo": 1.49,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2517,6 +2954,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Pernil suíno (kg)",
+   "produto_normalizado": "pernil suino",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.99,
+     "preco_minimo": 11.99,
+     "preco_maximo": 11.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pernil suíno (kg) (No Clube)",
+   "produto_normalizado": "pernil suino",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Pernil suíno com pele (kg)",
    "produto_normalizado": "pernil suino com pele",
    "marca": "não informado",
@@ -2542,6 +3025,29 @@
   {
    "produto": "Pernil suíno congelado com osso (kg)",
    "produto_normalizado": "pernil suino congelado com osso",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pernil suíno congelado com pele (kg)",
+   "produto_normalizado": "pernil suino congelado com pele",
    "marca": "não informado",
    "tamanho": "não informado",
    "unidade": "não informado",
@@ -2655,6 +3161,98 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Queijo mussarela e lanche fatiado (kg)",
+   "produto_normalizado": "queijo mussarela e lanche fatiado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 39.99,
+     "preco_minimo": 39.99,
+     "preco_maximo": 39.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Refrigerante Iron 2L",
+   "produto_normalizado": "refrigerante iron 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Refrigerante Iron 2L (No Clube)",
+   "produto_normalizado": "refrigerante iron 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.49,
+     "preco_minimo": 3.49,
+     "preco_maximo": 3.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Refrigerante Pepsi 2L",
+   "produto_normalizado": "refrigerante pepsi 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Repolho verde (un)",
    "produto_normalizado": "repolho verde",
    "marca": "não informado",
@@ -2663,6 +3261,29 @@
    "local": "Supermercado Vasconcelos — Campina",
    "categoria": "cesta",
    "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.24,
+     "preco_minimo": 2.99,
+     "preco_maximo": 3.49,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Repolho verde (un) (No Clube)",
+   "produto_normalizado": "repolho verde",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
    "anos": [
     {
      "ano": 2026,
@@ -2692,6 +3313,52 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Salsichão Borrussia 500g",
+   "produto_normalizado": "salsichao borrussia 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 13.99,
+     "preco_minimo": 13.99,
+     "preco_maximo": 13.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Salsichão Borrussia 500g (No Clube)",
+   "produto_normalizado": "salsichao borrussia 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.99,
+     "preco_minimo": 12.99,
+     "preco_maximo": 12.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2761,6 +3428,52 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Uvas sem semente 500g",
+   "produto_normalizado": "uvas sem semente 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Uvas sem semente 500g (No Clube)",
+   "produto_normalizado": "uvas sem semente 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -4095,7 +4808,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4118,7 +4831,7 @@
      "preco_mediana": 13.99,
      "preco_minimo": 13.99,
      "preco_maximo": 13.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4417,7 +5130,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4440,6 +5153,29 @@
      "preco_mediana": 7.79,
      "preco_minimo": 7.79,
      "preco_maximo": 7.79,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Fgo Ave Bruster (kg)",
+   "produto_normalizado": "fgo ave bruster",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.99,
+     "preco_minimo": 12.99,
+     "preco_maximo": 12.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -4486,7 +5222,7 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4518,6 +5254,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Maionese Lisa Tradicional Sache",
+   "produto_normalizado": "maionese lisa tradicional sache",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.99,
+     "preco_minimo": 5.99,
+     "preco_maximo": 5.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Nata (kg)",
    "produto_normalizado": "nata",
    "marca": "não informado",
@@ -4532,7 +5291,30 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 3,
+     "coletas": 4,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Nata Baky",
+   "produto_normalizado": "nata baky",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.99,
+     "preco_minimo": 5.99,
+     "preco_maximo": 5.99,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4579,6 +5361,29 @@
      "preco_minimo": 14.99,
      "preco_maximo": 14.99,
      "coletas": 3,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Patê Excelsior Presunto",
+   "produto_normalizado": "pate excelsior presunto",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4667,10 +5472,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 16.99,
+     "preco_mediana": 18.49,
      "preco_minimo": 16.99,
      "preco_maximo": 19.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4716,7 +5521,30 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 3,
+     "coletas": 4,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Sui Pernil com Pele (kg)",
+   "produto_normalizado": "sui pernil com pele",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
