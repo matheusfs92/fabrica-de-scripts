@@ -425,7 +425,7 @@ function capaErro(img){var r=img.getAttribute('data-reserva');
 <a class="cartao-pagina" href="#encartes"><span class="icone">📄</span><b>Encartes</b><small>Encartes da semana e os salvos neste site, página a página.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="#precos"><span class="icone">⚖️</span><b>Comparar preços</b><small>Cesta básica e higiene lado a lado, menor preço em verde.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="#historico"><span class="icone">📈</span><b>Histórico</b><small>Evolução dos preços e encartes que já passaram.</small><span class="abrir">Abrir →</span></a>
-<a class="cartao-pagina" href="#notas"><span class="icone">🧾</span><b>Minhas notas</b><small>Tua compra de 23/12: <b>R$ 195,98</b> no Nunes, gasto do mês e inflação pessoal.</small><span class="abrir">Abrir →</span></a>
+<a class="cartao-pagina" href="#notas"><span class="icone">🧾</span><b>Minhas notas</b><small>Tuas 2 compras de 23/12: <b>R$ 229,83</b> no total, gasto do mês e inflação pessoal.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="encartes-lojas.html"><span class="icone">🏬</span><b>Lojas e comércios</b><small>Móveis, eletro, construção, farmácia e moda da cidade.</small><span class="abrir">Abrir →</span></a>
 <a class="cartao-pagina" href="encartes-lojas.html#consulta"><span class="icone">🔎</span><b>Consultar tudo</b><small>Busca de uma vez em mercados, lojas e histórico.</small><span class="abrir">Abrir →</span></a>
 </div>
@@ -538,7 +538,7 @@ function capaErro(img){var r=img.getAttribute('data-reserva');
 
 
 <section id="notas" data-pagina="notas">
-<div class="cab"><div><h2>🧾 Minhas notas e gastos</h2><p>Tua compra que tu pediu para colocar está aqui embaixo, sem precisar importar arquivo. Notas novas que tu enviar ficam neste aparelho.</p></div></div>
+<div class="cab"><div><h2>🧾 Minhas notas e gastos</h2><p>Tuas compras que tu pediu para colocar estão aqui embaixo, sem precisar importar arquivo. Juntas, elas somam <b>R$ 229,83</b>.</p></div></div>
 <article class="compra-destaque" id="compra-2026-12-23" aria-label="Compra do Matheus em 23 de dezembro de 2026">
 <div class="rotulo">🛒 Minha compra de mercado</div>
 <h3>Supermercado Nunes — Campina</h3>
@@ -550,6 +550,20 @@ function capaErro(img){var r=img.getAttribute('data-reserva');
 <div><small>Tributos aproximados da nota</small><b>R$ 34,38</b><br>Federal R$ 16,10<br>Estadual R$ 18,28</div>
 </div>
 <p class="aviso-itens">⚠️ A foto só mostrou a parte de baixo da nota. Por isso, dos 31 itens, só o sorvete entrou com valor. Manda a foto da parte de cima que a gente completa item a item — sem inventar preço.</p>
+</article>
+<article class="compra-destaque" id="compra-2026-12-23-segunda" aria-label="Segunda compra do Matheus em 23 de dezembro de 2026">
+<div class="rotulo">🛒 Segunda compra de mercado</div>
+<h3>Mercado no Arroio da Manteiga</h3>
+<div class="quando">23/12/2026 · 11:31 · São Leopoldo · cartão de crédito</div>
+<div class="total-compra">R$ 33,85</div>
+<div class="total-rotulo">total pago · 4 itens</div>
+<div class="compra-detalhes">
+<div><small>1 unidade</small><b>Tempero verde Horti Flach</b><br>R$ 3,79</div>
+<div><small>1 unidade · 473 ml</small><b>Cerveja Schin</b><br>R$ 3,79</div>
+<div><small>0,854 kg · R$ 22,69/kg</small><b>Filé de peito de frango resfriado</b><br>R$ 19,38</div>
+<div><small>1 unidade · 60 g</small><b>Tempero Sazón verde para aves</b><br>R$ 6,89</div>
+</div>
+<p class="aviso-itens">✅ Esta nota entrou completa: os 4 itens somam R$ 33,85. O nome do mercado ficou cortado na foto, por isso entrou pelo bairro que aparece na nota.</p>
 </article>
 <div class="upload">
 <label><span class="grande">📄</span>Enviar XML da nota<small>arquivo .xml da NF-e/NFC-e, com todos os itens</small>
@@ -1260,17 +1274,28 @@ $('#importar-notas').addEventListener('change',async e=>{
 
 const btnFace=$('#compartilhar-facebook');
 if(btnFace)btnFace.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.origin+location.pathname);
-(function garantirCompraDoMatheus(){
+(function garantirComprasDoMatheus(){
   try{
-    if(localStorage.getItem('encartes-compra-2026-12-23-registrada'))return;
+    if(localStorage.getItem('encartes-compras-2026-12-23-v2-registradas'))return;
     const notas=notasGuardadas();
-    const jaTem=notas.some(n=>n.chave==='compra-2026-12-23-nunes-19598'||(n.data==='2026-12-23'&&Math.abs(Number(n.total)-195.98)<0.005&&/nunes/i.test(n.loja||'')));
-    if(!jaTem){
-      notas.push({chave:'compra-2026-12-23-nunes-19598',data:'2026-12-23',loja:'Supermercado Nunes (Campina)',total:195.98,itens_total:31,
-        itens:[{produto:'SORVETE TROPICAL FLOCO',quantidade:1,preco_unitario:23.65,total:23.65}],origem:'foto-matheus'});
-      localStorage.setItem('encartes-minhas-notas',JSON.stringify(notas));
-    }
-    localStorage.setItem('encartes-compra-2026-12-23-registrada','1');
+    const sementes=[
+      {chave:'compra-2026-12-23-nunes-19598',data:'2026-12-23',loja:'Supermercado Nunes (Campina)',total:195.98,itens_total:31,
+        itens:[{produto:'SORVETE TROPICAL FLOCO',quantidade:1,preco_unitario:23.65,total:23.65}],origem:'foto-matheus'},
+      {chave:'compra-2026-12-23-arroio-3385',data:'2026-12-23',loja:'Mercado no Arroio da Manteiga',total:33.85,itens_total:4,
+        itens:[
+          {produto:'TEMPERO VERDE HORTI FLACH',quantidade:1,preco_unitario:3.79,total:3.79},
+          {produto:'CERVEJA SCHIN 473ML',quantidade:1,preco_unitario:3.79,total:3.79},
+          {produto:'FILE PEITO FRANGO RESFRIADO',quantidade:0.854,preco_unitario:22.69,total:19.38},
+          {produto:'TEMPERO SAZON 60G VERDE AVES',quantidade:1,preco_unitario:6.89,total:6.89}
+        ],origem:'foto-matheus'}
+    ];
+    let mudou=false;
+    sementes.forEach(semente=>{
+      const jaTem=notas.some(n=>n.chave===semente.chave||(n.data===semente.data&&Math.abs(Number(n.total)-semente.total)<0.005&&n.loja===semente.loja));
+      if(!jaTem){notas.push(semente);mudou=true}
+    });
+    if(mudou)localStorage.setItem('encartes-minhas-notas',JSON.stringify(notas));
+    localStorage.setItem('encartes-compras-2026-12-23-v2-registradas','1');
   }catch(e){}
 })();
 carregar();carregarHistorico();renderNotas();
