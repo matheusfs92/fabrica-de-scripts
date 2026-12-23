@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T13:27:25.725828+00:00",
+ "atualizado_em": "2026-12-23T15:04:57.699129+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -622,6 +622,52 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Banana caturra (kg)",
+   "produto_normalizado": "banana caturra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Banana caturra (kg) (Clube de Desconto)",
+   "produto_normalizado": "banana caturra",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.29,
+     "preco_minimo": 2.29,
+     "preco_maximo": 2.29,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1942,6 +1988,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Laranja suco (kg)",
+   "produto_normalizado": "laranja suco",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Leite condensado integral Moça Nestlé lata 395g",
    "produto_normalizado": "leite condensado integral moca nestle lata 395g",
    "marca": "não informado",
@@ -2218,6 +2287,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Manga Tommy (kg)",
+   "produto_normalizado": "manga tommy",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.99,
+     "preco_minimo": 5.99,
+     "preco_maximo": 5.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Manga Tommy (kg) (Clube de Desconto)",
+   "produto_normalizado": "manga tommy",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Manteiga extra Président tablete 200g",
    "produto_normalizado": "manteiga extra president tablete 200g",
    "marca": "não informado",
@@ -2394,6 +2509,52 @@
      "preco_minimo": 16.99,
      "preco_maximo": 16.99,
      "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Melancia (kg)",
+   "produto_normalizado": "melancia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Melancia (kg) (Clube de Desconto)",
+   "produto_normalizado": "melancia",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.29,
+     "preco_minimo": 2.29,
+     "preco_maximo": 2.29,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
