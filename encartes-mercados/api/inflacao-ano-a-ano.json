@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-24T09:14:25.615700+00:00",
+ "atualizado_em": "2026-12-24T13:23:58.354057+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -32,6 +32,29 @@
   }
  },
  "produtos": [
+  {
+   "produto": "Abacate Fortuna (kg)",
+   "produto_normalizado": "abacate fortuna",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.98,
+     "preco_minimo": 7.98,
+     "preco_maximo": 7.98,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
   {
    "produto": "Abacaxi pérola (un)",
    "produto_normalizado": "abacaxi perola",
@@ -70,6 +93,29 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Abacaxi Pérola (un.)",
+   "produto_normalizado": "abacaxi perola",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.98,
+     "preco_minimo": 7.98,
+     "preco_maximo": 7.98,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -208,7 +254,7 @@
      "preco_mediana": 49.99,
      "preco_minimo": 49.99,
      "preco_maximo": 49.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -539,6 +585,75 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Ave Bruster Lebon (kg)",
+   "produto_normalizado": "ave bruster lebon",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.99,
+     "preco_minimo": 12.99,
+     "preco_maximo": 12.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ave Festivo Pioneiro temperado congelado (kg)",
+   "produto_normalizado": "ave festivo pioneiro temperado congelado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.49,
+     "preco_minimo": 9.99,
+     "preco_maximo": 14.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ave Natalina Bruster Lebon temperado (kg)",
+   "produto_normalizado": "ave natalina bruster lebon temperado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 12.99,
+     "preco_maximo": 16.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Ave natalina Carrer (kg)",
    "produto_normalizado": "ave natalina carrer",
    "marca": "não informado",
@@ -553,6 +668,29 @@
      "preco_mediana": 11.99,
      "preco_minimo": 11.99,
      "preco_maximo": 11.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ave Natalina Frimesa temperado (kg)",
+   "produto_normalizado": "ave natalina frimesa temperado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -599,7 +737,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1473,7 +1611,7 @@
      "preco_mediana": 34.99,
      "preco_minimo": 34.99,
      "preco_maximo": 34.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1597,6 +1735,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Creme de leite CCGL 200g",
+   "produto_normalizado": "creme de leite ccgl 200g",
+   "marca": "não informado",
+   "tamanho": "200g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.29,
+     "preco_minimo": 2.29,
+     "preco_maximo": 2.29,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Creme de leite original Nestlé lata 300g",
    "produto_normalizado": "creme de leite original nestle lata 300g",
    "marca": "não informado",
@@ -1657,7 +1818,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2140,7 +2301,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2218,6 +2379,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Linguiça calabresa fininha Alibem 290g",
+   "produto_normalizado": "linguica calabresa fininha alibem 290g",
+   "marca": "não informado",
+   "tamanho": "290g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lombo Aurora temperado (kg)",
+   "produto_normalizado": "lombo aurora temperado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 29.99,
+     "preco_minimo": 29.99,
+     "preco_maximo": 29.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Lombo canadense Pamplona 180g",
    "produto_normalizado": "lombo canadense pamplona 180g",
    "marca": "não informado",
@@ -2233,6 +2440,29 @@
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
      "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lombo temperado Perdigão (kg)",
+   "produto_normalizado": "lombo temperado perdigao",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 29.99,
+     "preco_minimo": 29.99,
+     "preco_maximo": 29.99,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2324,6 +2554,29 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Manga Tommy (kg)",
+   "produto_normalizado": "manga tommy",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.98,
+     "preco_minimo": 7.98,
+     "preco_maximo": 7.98,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2793,6 +3046,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Nata Biolat 270g",
+   "produto_normalizado": "nata biolat 270g",
+   "marca": "não informado",
+   "tamanho": "270g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.99,
+     "preco_minimo": 5.99,
+     "preco_maximo": 5.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Nata solta (kg)",
    "produto_normalizado": "nata solta",
    "marca": "não informado",
@@ -2977,6 +3253,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Panetone Parati 400g chocolate ou brigadeiro",
+   "produto_normalizado": "panetone parati 400g chocolate ou brigadeiro",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.49,
+     "preco_minimo": 14.99,
+     "preco_maximo": 19.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Panetone Veneza 400g",
+   "produto_normalizado": "panetone veneza 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.99,
+     "preco_minimo": 11.99,
+     "preco_maximo": 11.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Panettone Tommy 400g",
    "produto_normalizado": "panettone tommy 400g",
    "marca": "não informado",
@@ -3057,10 +3379,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 6.99,
-     "preco_minimo": 6.99,
+     "preco_mediana": 6.49,
+     "preco_minimo": 5.99,
      "preco_maximo": 6.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3221,7 +3543,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3290,6 +3612,29 @@
      "preco_mediana": 53.9,
      "preco_minimo": 53.9,
      "preco_maximo": 53.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pizza Lebon 400g",
+   "produto_normalizado": "pizza lebon 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -3405,7 +3750,7 @@
      "preco_mediana": 6.99,
      "preco_minimo": 6.99,
      "preco_maximo": 6.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3543,6 +3888,52 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Tender Frimesa (kg)",
+   "produto_normalizado": "tender frimesa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 34.99,
+     "preco_minimo": 34.99,
+     "preco_maximo": 34.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Uva Niágara Rosa (kg)",
+   "produto_normalizado": "uva niagara rosa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.98,
+     "preco_minimo": 9.98,
+     "preco_maximo": 9.98,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -4058,6 +4449,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Amaciante concentrado Downy 1,2L",
+   "produto_normalizado": "amaciante concentrado downy 1 2l",
+   "marca": "não informado",
+   "tamanho": "1,2l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 16.99,
+     "preco_minimo": 16.99,
+     "preco_maximo": 16.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Amaciante concentrado Downy 1,2L (Clube Monaco)",
+   "produto_normalizado": "amaciante concentrado downy 1 2l",
+   "marca": "não informado",
+   "tamanho": "1,2l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 15.99,
+     "preco_minimo": 15.99,
+     "preco_maximo": 15.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Amaciante Downy 1L",
    "produto_normalizado": "amaciante downy 1l",
    "marca": "não informado",
@@ -4127,6 +4564,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Desinfetante Brilha Sul 5L",
+   "produto_normalizado": "desinfetante brilha sul 5l",
+   "marca": "não informado",
+   "tamanho": "5l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Desinfetante Lysoform 1L",
    "produto_normalizado": "desinfetante lysoform 1l",
    "marca": "não informado",
@@ -4165,6 +4625,29 @@
      "preco_minimo": 5.89,
      "preco_maximo": 5.89,
      "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Detergente lava-louça Brilha Sul 500ml",
+   "produto_normalizado": "detergente lava louca brilha sul 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.84,
+     "preco_minimo": 1.69,
+     "preco_maximo": 1.99,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4233,6 +4716,52 @@
      "preco_mediana": 1.58,
      "preco_minimo": 1.58,
      "preco_maximo": 1.58,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Esponja multiuso Bettanin",
+   "produto_normalizado": "esponja multiuso bettanin",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Esponja multiuso Bettanin (acima de 6 un.)",
+   "produto_normalizado": "esponja multiuso bettanin",
+   "marca": "não informado",
+   "tamanho": "6un",
+   "unidade": "un",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 0.99,
+     "preco_minimo": 0.99,
+     "preco_maximo": 0.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -4403,6 +4932,190 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Lava-roupas líquido Girando Sol 3L",
+   "produto_normalizado": "lava roupas liquido girando sol 3l",
+   "marca": "não informado",
+   "tamanho": "3l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 21.99,
+     "preco_minimo": 21.99,
+     "preco_maximo": 21.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava-roupas líquido Girando Sol 3L (Clube Monaco)",
+   "produto_normalizado": "lava roupas liquido girando sol 3l",
+   "marca": "não informado",
+   "tamanho": "3l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava-roupas líquido Omo 7L lavanderia profissional",
+   "produto_normalizado": "lava roupas liquido omo 7l lavanderia profissional",
+   "marca": "não informado",
+   "tamanho": "7l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 64.99,
+     "preco_minimo": 64.99,
+     "preco_maximo": 64.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava-roupas líquido Omo 7L lavanderia profissional (Clube Monaco)",
+   "produto_normalizado": "lava roupas liquido omo 7l lavanderia profissional",
+   "marca": "não informado",
+   "tamanho": "7l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 59.99,
+     "preco_minimo": 59.99,
+     "preco_maximo": 59.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Limpador de pisos Uau 750ml",
+   "produto_normalizado": "limpador de pisos uau 750ml",
+   "marca": "não informado",
+   "tamanho": "750ml",
+   "unidade": "L",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Limpador multiuso Girando Sol 500ml",
+   "produto_normalizado": "limpador multiuso girando sol 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Limpador perfumado Uau 1,8L",
+   "produto_normalizado": "limpador perfumado uau 1 8l",
+   "marca": "não informado",
+   "tamanho": "1,8l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.99,
+     "preco_minimo": 11.99,
+     "preco_maximo": 11.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Limpador perfumado Uau 1,8L (Clube Monaco)",
+   "produto_normalizado": "limpador perfumado uau 1 8l",
+   "marca": "não informado",
+   "tamanho": "1,8l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 10.99,
+     "preco_minimo": 10.99,
+     "preco_maximo": 10.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Loção hidratante Nivea 400ml",
    "produto_normalizado": "locao hidratante nivea 400ml",
    "marca": "não informado",
@@ -4497,6 +5210,29 @@
   {
    "produto": "Papel higiênico Florax folha dupla 12 rolos",
    "produto_normalizado": "papel higienico florax folha dupla 12 rolos",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Florax folha dupla 12 rolos x 20m",
+   "produto_normalizado": "papel higienico florax folha dupla 12 rolos x 20m",
    "marca": "não informado",
    "tamanho": "12 rolos",
    "unidade": "rolo",
@@ -4633,6 +5369,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Sabão em pó Brilhante 800g",
+   "produto_normalizado": "sabao em po brilhante 800g",
+   "marca": "não informado",
+   "tamanho": "800g",
+   "unidade": "kg",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Sabão em pó Girando Sol 800g",
+   "produto_normalizado": "sabao em po girando sol 800g",
+   "marca": "não informado",
+   "tamanho": "800g",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 5.74,
+     "preco_minimo": 5.49,
+     "preco_maximo": 5.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Sabonete vegetal Davene 90g",
    "produto_normalizado": "sabonete vegetal davene 90g",
    "marca": "não informado",
@@ -4693,6 +5475,52 @@
      "preco_mediana": 27.8,
      "preco_minimo": 27.8,
      "preco_maximo": 27.8,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Tira-manchas em pó Vanish 400g",
+   "produto_normalizado": "tira manchas em po vanish 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 15.99,
+     "preco_minimo": 15.99,
+     "preco_maximo": 15.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Tira-manchas em pó Vanish 400g (Clube Monaco)",
+   "produto_normalizado": "tira manchas em po vanish 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -4969,7 +5797,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4992,7 +5820,7 @@
      "preco_mediana": 13.99,
      "preco_minimo": 13.99,
      "preco_maximo": 13.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5084,7 +5912,7 @@
      "preco_mediana": 49.99,
      "preco_minimo": 49.99,
      "preco_maximo": 49.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5107,7 +5935,7 @@
      "preco_mediana": 64.99,
      "preco_minimo": 64.99,
      "preco_maximo": 64.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5153,7 +5981,7 @@
      "preco_mediana": 49.99,
      "preco_minimo": 49.99,
      "preco_maximo": 49.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5277,6 +6105,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Chopp Alcebier Pilsen",
+   "produto_normalizado": "chopp alcebier pilsen",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Dueto Petitosa Ervilha/Milho",
    "produto_normalizado": "dueto petitosa ervilha milho",
    "marca": "não informado",
@@ -5291,7 +6142,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5337,7 +6188,7 @@
      "preco_mediana": 12.99,
      "preco_minimo": 12.99,
      "preco_maximo": 12.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5383,7 +6234,30 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
-     "coletas": 4,
+     "coletas": 5,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Linguiça Pamplona Calabresa Defumada",
+   "produto_normalizado": "linguica pamplona calabresa defumada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.99,
+     "preco_minimo": 7.99,
+     "preco_maximo": 7.99,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5429,7 +6303,7 @@
      "preco_mediana": 5.99,
      "preco_minimo": 5.99,
      "preco_maximo": 5.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5452,7 +6326,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5544,6 +6418,29 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pepino Conserva da Serra Sache",
+   "produto_normalizado": "pepino conserva da serra sache",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "outros",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -5633,10 +6530,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 18.49,
+     "preco_mediana": 19.99,
      "preco_minimo": 16.99,
      "preco_maximo": 19.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5659,7 +6556,7 @@
      "preco_mediana": 6.99,
      "preco_minimo": 6.99,
      "preco_maximo": 6.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5682,7 +6579,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
