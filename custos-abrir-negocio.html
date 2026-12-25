@@ -18,7 +18,11 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:#22c55e;co
 </style></head><body>
 <header><h1>🍕 Todos os custos do negócio</h1><p>Vendeu quanto? Gastou quanto? Sobrou quanto?</p></header>
 <main class="wrap"><div class="grid">
-<section class="card"><h2>Planilha web — custos do mês</h2>
+<section class="card"><h2>Exemplos prontos</h2><p>
+<button onclick="preset('delivery')">🍔 Delivery</button><br><br>
+<button onclick="preset('costura')">👙 Costura</button><br><br>
+<button onclick="preset('loja')">🏪 Loja</button></p>
+<h2>Planilha web — custos do mês</h2>
 <table><thead><tr><th>Custo</th><th>R$/mês</th></tr></thead><tbody id="rows"></tbody></table>
 <h2>Produto</h2>
 <table>
@@ -36,7 +40,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:#22c55e;co
 <section class="card"><h2>Lucro final do mês</h2><div class="big" id="lucro">—</div>
 <p id="resumo"></p><h2>Preço recomendado</h2><div class="big green" id="recomendado">—</div>
 <p>Esse preço já tenta pagar produto, embalagem, imposto, taxas, perdas, custos do mês e deixar o lucro escolhido.</p>
-<div id="pizza"></div><div class="legend" id="legend"></div></section>
+<div class="note" id="comparacao"></div><div class="note" id="empatar" style="margin-top:10px"></div><div class="note" id="aviso" style="margin-top:10px"></div><br><button onclick="baixarExcel()">⬇ Baixar planilha Excel</button><div id="pizza"></div><div class="legend" id="legend"></div></section>
 </div>
 <section class="card" style="margin-top:18px"><h2>Como precificar sem perder dinheiro</h2>
 <div class="note"><b>1.</b> Some tudo que sai no mês, mesmo o custo escondido.<br>
@@ -82,8 +86,37 @@ function calcular(){
  lista.filter(c=>c.valor>0).forEach(c=>{const p=fixo?c.valor/fixo*100:0;partes.push(`${c.cor} ${inicio}% ${inicio+p}%`);inicio+=p});
  document.getElementById('pizza').style.background=`conic-gradient(${partes.join(',')})`;
  document.getElementById('legend').innerHTML=lista.filter(c=>c.valor>0).sort((a,b)=>b.valor-a.valor).map(c=>`<div><span><span class="dot" style="background:${c.cor}"></span>${c.nome}</span><b>${brl(c.valor)} (${(c.valor/fixo*100).toFixed(1)}%)</b></div>`).join('');
+ const contrib=preco-(produto+emb)-preco*pct;
+ const empatar=contrib>0?Math.ceil(fixo/contrib):0;
+ document.getElementById('comparacao').innerHTML='<b>Preço atual:</b> '+brl(preco)+' → lucro '+brl(lucro)+'<br><b>Preço recomendado:</b> '+brl(recomendado)+' → lucro '+brl(recomendado*vendas*margem);
+ document.getElementById('empatar').innerHTML=contrib>0?('<b>Para empatar:</b> precisa vender <b>'+empatar+'</b> por mês nesse preço.'):'<b>Para empatar:</b> esse preço não paga nem o custo de cada venda.';
+ const avisos=[]; if(lucro<0)avisos.push('⚠️ Lucro negativo: preço baixo ou custo alto.'); if(!lista.some(c=>c.nome.includes('dono')&&c.valor>0))avisos.push('⚠️ Você esqueceu seu salário de dono.'); if(!lista.some(c=>c.nome.includes('advogado')&&c.valor>0))avisos.push('⚠️ Sem reserva para advogado/processo.'); if(margem>0.4)avisos.push('⚠️ Margem acima de 40%: preço recomendado fica bem alto.');
+ document.getElementById('aviso').innerHTML=avisos.length?avisos.join('<br>'):'✅ Nenhum custo importante esquecido.';
  document.getElementById('ok').textContent='✅ Mudanças aplicadas. Lucro atual não muda com a margem: ela muda o preço recomendado abaixo.';
 }
-document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calcular));
+
+function preset(tipo){
+ const presets={
+  delivery:{preco:45,produto:16,embalagem:3,vendas:600,imposto:6,app:23,cartao:3,perdas:4,margem:15,custos:[2500,800,3000,1200,2500,208,400,100,600,150,300,150,100,100,500,300]},
+  costura:{preco:93.9,produto:25,embalagem:5,vendas:77,imposto:6,app:15,cartao:3,perdas:5,margem:15,custos:[0,150,0,0,1000,83,0,82,200,50,150,0,0,50,300,100]},
+  loja:{preco:80,produto:35,embalagem:2,vendas:400,imposto:8,app:0,cartao:3,perdas:3,margem:20,custos:[3000,700,2500,1000,3000,250,500,200,800,200,300,200,100,150,800,300]}
+ };
+ const x=presets[tipo]; if(!x)return;
+ ['preco','produto','embalagem','vendas','imposto','app','cartao','perdas','margem'].forEach(k=>document.getElementById(k).value=x[k]);
+ document.querySelectorAll('.custo').forEach((e,i)=>e.value=x.custos[i]||0);
+ calcular(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function baixarExcel(){
+ let linhas=[['Custo','R$/mês']];
+ document.querySelectorAll('.custo').forEach(e=>linhas.push([e.dataset.nome,e.value]));
+ linhas.push(['Preço atual',document.getElementById('preco').value],['Vendas/mês',document.getElementById('vendas').value],['Lucro final',document.getElementById('lucro').textContent],['Preço recomendado',document.getElementById('recomendado').textContent]);
+ const csv=linhas.map(r=>r.join(';')).join('\n');
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download='custos-negocio.csv'; a.click();
+}
+function salvar(){const dados={};document.querySelectorAll('input').forEach((e,i)=>dados[i]=e.value);localStorage.setItem('custosNegocio',JSON.stringify(dados));}
+function carregar(){try{const d=JSON.parse(localStorage.getItem('custosNegocio')||'{}');document.querySelectorAll('input').forEach((e,i)=>{if(d[i]!==undefined)e.value=d[i]});}catch(e){}}
+
+carregar();
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{calcular();salvar();}));
 calcular();
 </script></body></html>
