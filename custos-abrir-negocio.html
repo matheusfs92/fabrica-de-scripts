@@ -1,0 +1,86 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todos os custos para abrir um negócio — pizza e preço com lucro</title>
+<meta name="description" content="Planilha web simples: todos os custos para abrir um negócio, gráfico em pizza e preço recomendado para ter lucro.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#e5e7eb}
+header{padding:28px 18px;text-align:center;background:linear-gradient(135deg,#14532d,#0f172a)}
+h1{margin:0;font-size:clamp(28px,6vw,52px)}p{color:#cbd5e1}.wrap{max-width:1180px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.card{background:#111827;border:1px solid #334155;border-radius:20px;padding:18px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #263244;text-align:left}
+input{width:130px;padding:9px;border-radius:10px;border:1px solid #475569;background:#020617;color:#fff;font-size:16px}
+.big{font-size:clamp(34px,7vw,64px);font-weight:900}.green{color:#22c55e}.red{color:#ef4444}
+#pizza{width:min(420px,90vw);aspect-ratio:1;border-radius:50%;margin:18px auto;border:10px solid #f8fafc}
+.legend div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #263244}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#22c55e;color:#052e16;font-size:20px;font-weight:900}
+.note{background:#172554;border-radius:14px;padding:14px;line-height:1.5}
+</style></head><body>
+<header><h1>🍕 Todos os custos do negócio</h1><p>Vendeu quanto? Gastou quanto? Sobrou quanto?</p></header>
+<main class="wrap"><div class="grid">
+<section class="card"><h2>Planilha web — custos do mês</h2>
+<table><thead><tr><th>Custo</th><th>R$/mês</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Produto</h2>
+<table>
+<tr><td>Preço que você quer cobrar (R$)</td><td><input id="preco" type="number" value="50" step="0.01"></td></tr>
+<tr><td>Custo do produto/ingredientes por venda (R$)</td><td><input id="produto" type="number" value="15" step="0.01"></td></tr>
+<tr><td>Embalagem + frete por venda (R$)</td><td><input id="embalagem" type="number" value="3" step="0.01"></td></tr>
+<tr><td>Vendas por mês</td><td><input id="vendas" type="number" value="300"></td></tr>
+<tr><td>Imposto sobre a venda (%)</td><td><input id="imposto" type="number" value="6" step="0.1"></td></tr>
+<tr><td>Taxa do app/marketplace (%)</td><td><input id="app" type="number" value="15" step="0.1"></td></tr>
+<tr><td>Taxa do cartão (%)</td><td><input id="cartao" type="number" value="3" step="0.1"></td></tr>
+<tr><td>Perdas, troca e devolução (%)</td><td><input id="perdas" type="number" value="3" step="0.1"></td></tr>
+<tr><td>Lucro que você quer (%)</td><td><input id="margem" type="number" value="20" step="0.1"></td></tr>
+</table><br><button onclick="calcular()">Aplicar mudanças</button>
+<p id="ok"></p></section>
+<section class="card"><h2>Lucro final do mês</h2><div class="big" id="lucro">—</div>
+<p id="resumo"></p><h2>Preço recomendado</h2><div class="big green" id="recomendado">—</div>
+<p>Esse preço já tenta pagar produto, embalagem, imposto, taxas, perdas, custos do mês e deixar o lucro escolhido.</p>
+<div id="pizza"></div><div class="legend" id="legend"></div></section>
+</div>
+<section class="card" style="margin-top:18px"><h2>Como precificar sem perder dinheiro</h2>
+<div class="note"><b>1.</b> Some tudo que sai no mês, mesmo o custo escondido.<br>
+<b>2.</b> Divida os custos do mês pelas vendas do mês. Isso vira custo por venda.<br>
+<b>3.</b> Some produto + embalagem + frete + custo do mês por venda.<br>
+<b>4.</b> Imposto, app, cartão, perdas e lucro são pedaços do preço. Por isso não é só somar: tem que dividir.<br><br>
+<b>Fórmula:</b> preço = custo por venda ÷ (1 − imposto% − app% − cartão% − perdas% − lucro%)</div>
+<h2>Não esqueça</h2><p>Salário do dono, 13º do dono e dos funcionários, reserva para processo/advogado, troca de equipamento, alvará, uniforme, exame, manutenção, estoque parado e capital de giro. Custo escondido também é custo.</p>
+</section></main>
+<script>
+const custos=[
+["Aluguel + condomínio + IPTU",1500],["Luz, água, internet e telefone",500],
+["Funcionários (salário total)",0],["Encargos + férias + 13º dos funcionários",0],
+["Seu salário de dono",1500],["Seu 13º de dono (guardar por mês)",125],
+["Contador",300],["Imposto fixo / DAS",100],
+["Marketing e anúncios",300],["Sistema, site e ferramentas",100],
+["Manutenção e troca de equipamento",200],["Alvará, licenças e taxas",100],
+["Uniforme, exame e treinamento",50],["Reserva advogado/processo",100],
+["Estoque parado e capital de giro",300],["Outros custos",200]];
+const cores=["#22c55e","#38bdf8","#f59e0b","#ef4444","#a78bfa","#f472b6","#34d399","#facc15","#60a5fa","#fb7185","#4ade80","#e879f9","#2dd4bf","#f97316","#94a3b8","#c084fc"];
+const rows=document.getElementById('rows');
+custos.forEach((c,i)=>{rows.innerHTML+=`<tr><td>${c[0]}</td><td><input class="custo" data-nome="${c[0]}" type="number" value="${c[1]}" step="0.01"></td></tr>`});
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function calcular(){
+ const lista=[...document.querySelectorAll('.custo')].map((e,i)=>({nome:e.dataset.nome,valor:+e.value||0,cor:cores[i]}));
+ const fixo=lista.reduce((s,c)=>s+c.valor,0);
+ const preco=+document.getElementById('preco').value||0, vendas=Math.max(1,+document.getElementById('vendas').value||1);
+ const produto=+document.getElementById('produto').value||0, emb=+document.getElementById('embalagem').value||0;
+ const pct=(+document.getElementById('imposto').value + +document.getElementById('app').value + +document.getElementById('cartao').value + +document.getElementById('perdas').value)/100;
+ const margem=(+document.getElementById('margem').value||0)/100;
+ const faturamento=preco*vendas;
+ const variavel=(produto+emb)*vendas + faturamento*pct;
+ const lucro=faturamento-fixo-variavel;
+ const custoVenda=produto+emb+(fixo/vendas);
+ const divisor=1-pct-margem;
+ const recomendado=divisor>0?custoVenda/divisor:0;
+ const el=document.getElementById('lucro'); el.textContent=brl(lucro); el.className='big '+(lucro>=0?'green':'red');
+ document.getElementById('recomendado').textContent=divisor>0?brl(recomendado):'Taxas + lucro passaram de 100%';
+ document.getElementById('resumo').innerHTML=`Vendeu <b>${brl(faturamento)}</b> • Gastou <b>${brl(fixo+variavel)}</b> • Sobrou <b>${brl(lucro)}</b><br>Custo do mês: ${brl(fixo)} • Custo por venda antes das taxas: ${brl(custoVenda)}`;
+ let inicio=0; const partes=[];
+ lista.filter(c=>c.valor>0).forEach(c=>{const p=fixo?c.valor/fixo*100:0;partes.push(`${c.cor} ${inicio}% ${inicio+p}%`);inicio+=p});
+ document.getElementById('pizza').style.background=`conic-gradient(${partes.join(',')})`;
+ document.getElementById('legend').innerHTML=lista.filter(c=>c.valor>0).sort((a,b)=>b.valor-a.valor).map(c=>`<div><span><span class="dot" style="background:${c.cor}"></span>${c.nome}</span><b>${brl(c.valor)} (${(c.valor/fixo*100).toFixed(1)}%)</b></div>`).join('');
+ document.getElementById('ok').textContent='✅ Mudanças aplicadas.';
+}
+calcular();
+</script></body></html>
