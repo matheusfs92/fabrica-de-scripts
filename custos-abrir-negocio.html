@@ -32,7 +32,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:#22c55e;co
 <tr><td>Perdas, troca e devolução (%)</td><td><input id="perdas" type="number" value="3" step="0.1"></td></tr>
 <tr><td>Lucro que você quer no preço recomendado (%)</td><td><input id="margem" type="number" value="20" step="0.1"></td></tr>
 </table><br><button onclick="calcular()">Aplicar mudanças</button>
-<p id="ok"></p></section>
+<p id="ok"></p><div class="note"><b>Se cobrar o preço recomendado:</b><div class="big green" id="recomendado2">—</div><p id="lucroRecomendado"></p></div></section>
 <section class="card"><h2>Lucro final do mês</h2><div class="big" id="lucro">—</div>
 <p id="resumo"></p><h2>Preço recomendado</h2><div class="big green" id="recomendado">—</div>
 <p>Esse preço já tenta pagar produto, embalagem, imposto, taxas, perdas, custos do mês e deixar o lucro escolhido.</p>
@@ -75,6 +75,8 @@ function calcular(){
  const recomendado=divisor>0?custoVenda/divisor:0;
  const el=document.getElementById('lucro'); el.textContent=brl(lucro); el.className='big '+(lucro>=0?'green':'red');
  document.getElementById('recomendado').textContent=divisor>0?brl(recomendado):'Taxas + lucro passaram de 100%';
+ document.getElementById('recomendado2').textContent=divisor>0?brl(recomendado):'—';
+ document.getElementById('lucroRecomendado').textContent=divisor>0?('Lucro do mês nesse preço: '+brl(recomendado*vendas*margem)):'Baixa a margem ou as taxas.';
  document.getElementById('resumo').innerHTML=`Vendeu <b>${brl(faturamento)}</b> • Gastou <b>${brl(fixo+variavel)}</b> • Sobrou <b>${brl(lucro)}</b><br>Custo do mês: ${brl(fixo)} • Custo por venda antes das taxas: ${brl(custoVenda)}`;
  let inicio=0; const partes=[];
  lista.filter(c=>c.valor>0).forEach(c=>{const p=fixo?c.valor/fixo*100:0;partes.push(`${c.cor} ${inicio}% ${inicio+p}%`);inicio+=p});
