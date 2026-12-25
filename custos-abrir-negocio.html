@@ -21,7 +21,7 @@ button:active{transform:scale(.99)}
 p{color:#cbd5e1;line-height:1.55}
 </style></head><body>
 <header><h1>🍕 Todos os custos do negócio</h1><p>Descubra todos os custos, veja a pizza do seu dinheiro e precifique para sobrar lucro.<br><b>Vendeu quanto? Gastou quanto? Sobrou quanto?</b></p></header>
-<main class="wrap"><div class="grid">
+<main class="wrap"><nav style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button onclick="aba('custos',this)">💰 Custos e lucro</button><button onclick="aba('produtos-aba',this)">🛒 Precificar produtos</button><button onclick="aba('como',this)">📘 Como precificar</button></nav><div id="custos"><div class="grid">
 <section class="card"><h2>Exemplos prontos</h2><p>
 <button onclick="preset('delivery')">🍔 Delivery</button><br><br>
 <button onclick="preset('costura')">👙 Costura</button><br><br>
@@ -46,20 +46,20 @@ p{color:#cbd5e1;line-height:1.55}
 <p>Esse preço já tenta pagar produto, embalagem, imposto, taxas, perdas, custos do mês e deixar o lucro escolhido.</p>
 <div class="note" id="comparacao"></div><div class="note" id="empatar" style="margin-top:10px"></div><div class="note" id="aviso" style="margin-top:10px"></div><br><button onclick="baixarExcel()">⬇ Baixar planilha Excel</button><div id="pizza"></div><div class="legend" id="legend"></div></section>
 </div>
-<section class="card" style="margin-top:18px"><h2>Como precificar sem perder dinheiro</h2>
+</div></div><section id="como" class="card" style="display:none"><h2>Como precificar sem perder dinheiro</h2>
 <div class="note"><b>1.</b> Some tudo que sai no mês, mesmo o custo escondido.<br>
 <b>2.</b> Divida os custos do mês pelas vendas do mês. Isso vira custo por venda.<br>
 <b>3.</b> Some produto + embalagem + frete + custo do mês por venda.<br>
 <b>4.</b> Imposto, app, cartão, perdas e lucro são pedaços do preço. Por isso não é só somar: tem que dividir.<br><br>
 <b>Fórmula:</b> preço = custo por venda ÷ (1 − imposto% − app% − cartão% − perdas% − lucro%)</div>
 <h2>Não esqueça</h2><p>Salário do dono, 13º do dono e dos funcionários, reserva para processo/advogado, troca de equipamento, alvará, uniforme, exame, manutenção, estoque parado e capital de giro. Custo escondido também é custo.</p>
-</section><section class="card" style="margin-top:20px"><h2>🍫 Precificar cada produto</h2>
+</section><section id="produtos-aba" class="card" style="display:none"><h2>🍫 Precificar cada produto</h2>
 <p>Exemplo: barra de chocolate. Coloca quanto ela te custa, quantas vende no mês e quanto quer lucrar. O site soma uma parte dos custos do comércio em cada produto.</p>
 <div id="produtos"></div><br>
 <button onclick="adicionarProduto()">➕ Adicionar produto</button> <button onclick="exemplosEncartes()">🛒 Exemplos dos encartes de São Leopoldo</button><p>Nos exemplos, o preço do encarte entra como concorrente. O custo de compra é uma estimativa de 70% desse preço — troca pelo teu custo real.</p>
 <div class="note" id="resumoProdutos" style="margin-top:14px"></div></section>
 </main>
-<script>
+<script>function aba(id,btn){["custos","produtos-aba","como"].forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");window.scrollTo({top:0,behavior:"smooth"});}
 const custos=[
 ["Aluguel + condomínio + IPTU",1500],["Luz, água, internet e telefone",500],
 ["Funcionários (salário total)",0],["Encargos + férias + 13º dos funcionários",0],
