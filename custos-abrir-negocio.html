@@ -30,7 +30,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:#22c55e;co
 <tr><td>Taxa do app/marketplace (%)</td><td><input id="app" type="number" value="15" step="0.1"></td></tr>
 <tr><td>Taxa do cartão (%)</td><td><input id="cartao" type="number" value="3" step="0.1"></td></tr>
 <tr><td>Perdas, troca e devolução (%)</td><td><input id="perdas" type="number" value="3" step="0.1"></td></tr>
-<tr><td>Lucro que você quer (%)</td><td><input id="margem" type="number" value="20" step="0.1"></td></tr>
+<tr><td>Lucro que você quer no preço recomendado (%)</td><td><input id="margem" type="number" value="20" step="0.1"></td></tr>
 </table><br><button onclick="calcular()">Aplicar mudanças</button>
 <p id="ok"></p></section>
 <section class="card"><h2>Lucro final do mês</h2><div class="big" id="lucro">—</div>
@@ -80,7 +80,8 @@ function calcular(){
  lista.filter(c=>c.valor>0).forEach(c=>{const p=fixo?c.valor/fixo*100:0;partes.push(`${c.cor} ${inicio}% ${inicio+p}%`);inicio+=p});
  document.getElementById('pizza').style.background=`conic-gradient(${partes.join(',')})`;
  document.getElementById('legend').innerHTML=lista.filter(c=>c.valor>0).sort((a,b)=>b.valor-a.valor).map(c=>`<div><span><span class="dot" style="background:${c.cor}"></span>${c.nome}</span><b>${brl(c.valor)} (${(c.valor/fixo*100).toFixed(1)}%)</b></div>`).join('');
- document.getElementById('ok').textContent='✅ Mudanças aplicadas.';
+ document.getElementById('ok').textContent='✅ Mudanças aplicadas. Lucro atual não muda com a margem: ela muda o preço recomendado abaixo.';
 }
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calcular));
 calcular();
 </script></body></html>
