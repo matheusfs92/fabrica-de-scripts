@@ -156,6 +156,10 @@ function calcularProdutos(){
   receita+=preco*qtd; lucroTotal+=preco*qtd*margem; ranking.push({nome:d.querySelector('.p-nome').value,lucro:preco*qtd*margem});
   d.querySelector('.p-preco').textContent=preco?brl(preco):'Taxas + lucro passaram de 100%';
   d.querySelector('.p-detalhe').textContent=preco?('Custo '+brl(custo)+' + embalagem '+brl(emb)+' + parte do comércio '+brl(parteFixo)+' = '+brl(custo+emb+parteFixo)+' antes de imposto/taxas/lucro.'):'';
+  const minimo=(1-imposto-app-cartao-perdas)>0?(custo+emb+parteFixo)/(1-imposto-app-cartao-perdas):0;
+  d.querySelector('.p-minimo').innerHTML=minimo?('<b>Preço mínimo para não perder:</b> '+brl(minimo)):'';
+  const conc=+d.querySelector('.p-concorrente').value||0;
+  d.querySelector('.p-concorrente-txt').innerHTML=conc?(conc<minimo?'⚠️ Concorrente vende abaixo do seu preço mínimo: você perderia dinheiro igualando.':(conc<preco?'Concorrente está mais barato que seu preço recomendado, mas ainda acima do mínimo.':'✅ Seu preço recomendado está igual ou abaixo do concorrente.')):'';
  });
  ranking.sort((a,b)=>b.lucro-a.lucro); document.getElementById('resumoProdutos').innerHTML='<b>Todos os produtos:</b> venderia '+brl(receita)+' no mês e sobraria de lucro '+brl(lucroTotal)+'.'+(ranking[0]?'<br><b>Produto que mais lucra:</b> '+ranking[0].nome+' ('+brl(ranking[0].lucro)+'/mês)':'');
 }
