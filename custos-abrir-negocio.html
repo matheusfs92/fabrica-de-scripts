@@ -25,7 +25,10 @@ nav button{width:100%!important;padding:10px 4px!important;font-size:14px!import
 <section class="card"><h2>Exemplos prontos</h2><p>
 <button onclick="preset('delivery')">🍔 Delivery</button><br><br>
 <button onclick="preset('costura')">👙 Costura</button><br><br>
-<button onclick="preset('loja')">🏪 Loja</button></p>
+<button onclick="preset('loja')">🏪 Loja</button><br><br>
+<button onclick="preset('mercadinho')">🛒 Mercadinho</button><br><br>
+<button onclick="preset('acai')">🍧 Açaí</button><br><br>
+<button onclick="preset('marmita')">🍱 Marmita</button></p>
 <h2>Planilha web — custos do mês</h2>
 <table><thead><tr><th>Custo</th><th>R$/mês</th></tr></thead><tbody id="rows"></tbody></table>
 <h2>Produto</h2>
@@ -108,7 +111,10 @@ function preset(tipo){
  const presets={
   delivery:{preco:45,produto:16,embalagem:3,vendas:600,imposto:6,app:23,cartao:3,perdas:4,margem:15,custos:[2500,800,3000,1200,2500,208,400,100,600,150,300,150,100,100,500,300]},
   costura:{preco:93.9,produto:25,embalagem:5,vendas:77,imposto:6,app:15,cartao:3,perdas:5,margem:15,custos:[0,150,0,0,1000,83,0,82,200,50,150,0,0,50,300,100]},
-  loja:{preco:80,produto:35,embalagem:2,vendas:400,imposto:8,app:0,cartao:3,perdas:3,margem:20,custos:[3000,700,2500,1000,3000,250,500,200,800,200,300,200,100,150,800,300]}
+  loja:{preco:80,produto:35,embalagem:2,vendas:400,imposto:8,app:0,cartao:3,perdas:3,margem:20,custos:[3000,700,2500,1000,3000,250,500,200,800,200,300,200,100,150,800,300]},
+  mercadinho:{preco:12,produto:7.5,embalagem:0.3,vendas:3000,imposto:6,app:0,cartao:3,perdas:3,margem:15,custos:[2500,900,2800,1120,2500,208,400,100,500,150,400,150,100,100,1000,300]},
+  acai:{preco:25.9,produto:8,embalagem:1.5,vendas:600,imposto:6,app:23,cartao:3,perdas:4,margem:15,custos:[0,200,0,0,1000,83,0,82,300,50,200,0,0,50,300,100]},
+  marmita:{preco:22,produto:8,embalagem:1,vendas:800,imposto:6,app:15,cartao:3,perdas:4,margem:15,custos:[1200,500,0,0,2000,167,300,82,400,80,250,100,50,80,400,150]}
  };
  const x=presets[tipo]; if(!x)return;
  ['preco','produto','embalagem','vendas','imposto','app','cartao','perdas','margem'].forEach(k=>document.getElementById(k).value=x[k]);
