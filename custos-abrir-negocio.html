@@ -119,8 +119,8 @@ function baixarExcel(){
  let linhas=[['Custo','R$/mês']];
  document.querySelectorAll('.custo').forEach(e=>linhas.push([e.dataset.nome,e.value]));
  linhas.push(['Preço atual',document.getElementById('preco').value],['Vendas/mês',document.getElementById('vendas').value],['Lucro final',document.getElementById('lucro').textContent],['Preço recomendado',document.getElementById('recomendado').textContent]);
- const csv=linhas.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
- const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download='custos-negocio.csv'; a.click();
+ const tabela='<table border=1>'+linhas.map(r=>'<tr>'+r.map(c=>'<td>'+String(c).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td>').join('')+'</tr>').join('')+'</table>';
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset=utf-8></head><body>'+tabela+'</body></html>'],{type:'application/vnd.ms-excel'})); a.download='custos-negocio.xls'; a.click();
 }
 function salvar(){const dados={};document.querySelectorAll('input').forEach((e,i)=>dados[i]=e.value);localStorage.setItem('custosNegocio',JSON.stringify(dados));}
 function carregar(){try{const d=JSON.parse(localStorage.getItem('custosNegocio')||'{}');document.querySelectorAll('input').forEach((e,i)=>{if(d[i]!==undefined)e.value=d[i]});}catch(e){}}
