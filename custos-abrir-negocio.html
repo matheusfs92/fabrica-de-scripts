@@ -119,7 +119,7 @@ function baixarExcel(){
  let linhas=[['Custo','R$/mês']];
  document.querySelectorAll('.custo').forEach(e=>linhas.push([e.dataset.nome,e.value]));
  linhas.push(['Preço atual',document.getElementById('preco').value],['Vendas/mês',document.getElementById('vendas').value],['Lucro final',document.getElementById('lucro').textContent],['Preço recomendado',document.getElementById('recomendado').textContent]);
- const csv=linhas.map(r=>r.join(';')).join('\n');
+ const csv=linhas.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download='custos-negocio.csv'; a.click();
 }
 function salvar(){const dados={};document.querySelectorAll('input').forEach((e,i)=>dados[i]=e.value);localStorage.setItem('custosNegocio',JSON.stringify(dados));}
