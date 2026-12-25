@@ -147,9 +147,13 @@ function linhaProduto(nome='Barra de chocolate',custo=4,emb=0.30,qtd=300,margem=
  d.querySelectorAll('input').forEach(e=>e.addEventListener('input',calcularProdutos));
 }
 function adicionarProduto(){linhaProduto('Novo produto',10,1,100,30);calcularProdutos();}
-function exemplosEncartes(){document.getElementById('produtos').innerHTML='';
-[['Papel higiênico Florax 12x20m (Vandeco até 27/12)',9.99,300],['Pepsi 2L (Vandeco até 27/12)',6.99,600],['Lentilha CBS 400g (Vandeco até 27/12)',3.99,300],['Sabão em pó Brilhante 800g (Vandeco até 27/12)',9.99,300],['Pizza Lebon 400g (Vandeco até 27/12)',9.99,300],['Creme de leite CCGL 200g (Vandeco até 27/12)',2.29,600],['Panetone Veneza 400g (Vandeco até 27/12)',11.99,200],['Ave Festivo Pioneiro kg (Monaco até 26/12)',9.99,300]].forEach(x=>linhaProduto(x[0],+(x[1]*0.7).toFixed(2),0.30,x[2],15,x[1]));
-calcularProdutos();}
+async function exemplosEncartes(){document.getElementById('produtos').innerHTML='';
+ try{const r=await fetch('encartes-mercados/api/precos.json');const d=await r.json();const lista=(d.precos||[]).filter(x=>x.preco_brl>0&&x.produto);
+ const vistos=new Set(),escolhidos=[];
+ for(const x of lista){const k=x.produto.toLowerCase().slice(0,30);if(vistos.has(k))continue;vistos.add(k);escolhidos.push(x);if(escolhidos.length>=20)break;}
+ escolhidos.forEach(x=>linhaProduto(x.produto+' ('+x.local+' · '+x.validade+')',+(x.preco_brl*0.7).toFixed(2),0.30,300,15,x.preco_brl));
+ }catch(e){alert('Não consegui carregar os encartes agora.');}
+ calcularProdutos();}
 function calcularProdutos(){
  const fixo=[...document.querySelectorAll('.custo')].reduce((a,e)=>a+(+e.value||0),0);
  const linhas=[...document.querySelectorAll('.produto')];
