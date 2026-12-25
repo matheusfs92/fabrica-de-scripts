@@ -135,8 +135,9 @@ function linhaProduto(nome='Barra de chocolate',custo=4,emb=0.30,qtd=300,margem=
  <label>Custo de compra R$ <input class="p-custo" type="number" step="0.01" value="${custo}"></label><br><br>
  <label>Embalagem R$ <input class="p-emb" type="number" step="0.01" value="${emb}"></label><br><br>
  <label>Vende por mês <input class="p-qtd" type="number" value="${qtd}"></label><br><br>
- <label>Lucro que quer % <input class="p-margem" type="number" value="${margem}"></label>
- <div class="big green p-preco" style="font-size:42px;margin-top:12px">—</div><p class="p-detalhe"></p>`;
+ <label>Lucro que quer % <input class="p-margem" type="number" value="${margem}"></label><br><br>
+ <label>Preço do concorrente R$ <input class="p-concorrente" type="number" step="0.01" value="9.90"></label>
+ <div class="big green p-preco" style="font-size:42px;margin-top:12px">—</div><p class="p-detalhe"></p><p class="p-minimo"></p><p class="p-concorrente-txt"></p>`;
  document.getElementById('produtos').appendChild(d);
  d.querySelectorAll('input').forEach(e=>e.addEventListener('input',calcularProdutos));
 }
@@ -146,17 +147,17 @@ function calcularProdutos(){
  const linhas=[...document.querySelectorAll('.produto')];
  const totalQtd=linhas.reduce((a,d)=>a+(+d.querySelector('.p-qtd').value||0),0)||1;
  const imposto=(+document.getElementById('imposto').value||0)/100, app=(+document.getElementById('app').value||0)/100, cartao=(+document.getElementById('cartao').value||0)/100, perdas=(+document.getElementById('perdas').value||0)/100;
- let receita=0,lucroTotal=0;
+ let receita=0,lucroTotal=0,ranking=[];
  linhas.forEach(d=>{
   const custo=+d.querySelector('.p-custo').value||0, emb=+d.querySelector('.p-emb').value||0, qtd=+d.querySelector('.p-qtd').value||0, margem=(+d.querySelector('.p-margem').value||0)/100;
   const parteFixo=fixo/totalQtd;
   const divisor=1-imposto-app-cartao-perdas-margem;
   const preco=divisor>0?(custo+emb+parteFixo)/divisor:0;
-  receita+=preco*qtd; lucroTotal+=preco*qtd*margem;
+  receita+=preco*qtd; lucroTotal+=preco*qtd*margem; ranking.push({nome:d.querySelector('.p-nome').value,lucro:preco*qtd*margem});
   d.querySelector('.p-preco').textContent=preco?brl(preco):'Taxas + lucro passaram de 100%';
   d.querySelector('.p-detalhe').textContent=preco?('Custo '+brl(custo)+' + embalagem '+brl(emb)+' + parte do comércio '+brl(parteFixo)+' = '+brl(custo+emb+parteFixo)+' antes de imposto/taxas/lucro.'):'';
  });
- document.getElementById('resumoProdutos').innerHTML='<b>Todos os produtos:</b> venderia '+brl(receita)+' no mês e sobraria de lucro '+brl(lucroTotal)+'.';
+ ranking.sort((a,b)=>b.lucro-a.lucro); document.getElementById('resumoProdutos').innerHTML='<b>Todos os produtos:</b> venderia '+brl(receita)+' no mês e sobraria de lucro '+brl(lucroTotal)+'.'+(ranking[0]?'<br><b>Produto que mais lucra:</b> '+ranking[0].nome+' ('+brl(ranking[0].lucro)+'/mês)':'');
 }
 linhaProduto();
 const _calcularOriginal=calcular; calcular=function(){_calcularOriginal();calcularProdutos();}; calcular();
