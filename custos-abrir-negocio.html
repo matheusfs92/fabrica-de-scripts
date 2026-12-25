@@ -19,7 +19,7 @@ button{width:100%;padding:17px;border:0;border-radius:16px;background:linear-gra
 button:active{transform:scale(.99)}
 .note{background:linear-gradient(135deg,#172554,#111827);border:1px solid #334155;border-radius:18px;padding:17px;line-height:1.55}
 p{color:#cbd5e1;line-height:1.55}
-nav button{width:100%!important;padding:10px 4px!important;font-size:14px!important;margin:0!important}</style></head><body>
+nav button{width:100%!important;padding:10px 4px!important;font-size:14px!important;margin:0!important}</style><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script></head><body>
 <header><h1>🍕 Todos os custos do negócio</h1><p>Descubra todos os custos, veja a pizza do seu dinheiro e precifique para sobrar lucro.<br><b>Vendeu quanto? Gastou quanto? Sobrou quanto?</b></p></header>
 <main class="wrap"><nav style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0"><button style="padding:10px 4px;font-size:14px;width:100%;margin:0" onclick="aba('custos',this)">💰 Custos e lucro</button><button style="padding:10px 4px;font-size:14px;width:100%;margin:0" onclick="aba('produtos-aba',this)">🛒 Precificar produtos</button><button style="padding:10px 4px;font-size:14px;width:100%;margin:0" onclick="aba('como',this)">📘 Como precificar</button></nav><div id="custos"><div class="grid">
 <section class="card"><h2>Exemplos prontos</h2><p>
@@ -119,8 +119,7 @@ function baixarExcel(){
  let linhas=[['Custo','R$/mês']];
  document.querySelectorAll('.custo').forEach(e=>linhas.push([e.dataset.nome,e.value]));
  linhas.push(['Preço atual',document.getElementById('preco').value],['Vendas/mês',document.getElementById('vendas').value],['Lucro final',document.getElementById('lucro').textContent],['Preço recomendado',document.getElementById('recomendado').textContent]);
- const tabela='<table border=1>'+linhas.map(r=>'<tr>'+r.map(c=>'<td>'+String(c).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td>').join('')+'</tr>').join('')+'</table>';
- const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset=utf-8></head><body>'+tabela+'</body></html>'],{type:'application/vnd.ms-excel'})); a.download='custos-negocio.xls'; a.click();
+ const ws=XLSX.utils.aoa_to_sheet(linhas); ws['!cols']=[{wch:45},{wch:15}]; const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Custos'); XLSX.writeFile(wb,'custos-negocio.xlsx');
 }
 function salvar(){const dados={};document.querySelectorAll('input').forEach((e,i)=>dados[i]=e.value);localStorage.setItem('custosNegocio',JSON.stringify(dados));}
 function carregar(){try{const d=JSON.parse(localStorage.getItem('custosNegocio')||'{}');document.querySelectorAll('input').forEach((e,i)=>{if(d[i]!==undefined)e.value=d[i]});}catch(e){}}
