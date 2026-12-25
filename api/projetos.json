@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-24T18:02:52.914546+00:00",
+ "atualizado_em": "2026-12-25T09:25:55.942428+00:00",
  "projetos_principais": [
   {
    "id": "emprego-no-brasil",
@@ -172,6 +172,11 @@
    "arquivo": "criador-de-sites.html",
    "titulo": "Criador de Sites — Fábrica de JavaScript",
    "url": "https://matheusfs92.github.io/fabrica-de-scripts/criador-de-sites.html"
+  },
+  {
+   "arquivo": "custos-abrir-negocio.html",
+   "titulo": "Todos os custos para abrir um negócio — pizza e preço com lucro",
+   "url": "https://matheusfs92.github.io/fabrica-de-scripts/custos-abrir-negocio.html"
   },
   {
    "arquivo": "custos-calculadora.html",
