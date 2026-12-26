@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-26T08:58:14.831370+00:00",
+ "atualizado_em": "2026-12-26T13:28:40.524853+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -240,6 +240,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Açúcar refinado Alto Alegre 1kg",
+   "produto_normalizado": "acucar refinado alto alegre 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.69,
+     "preco_minimo": 3.69,
+     "preco_maximo": 3.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Açúcar refinado Alto Alegre 1kg (Clube de Desconto)",
+   "produto_normalizado": "acucar refinado alto alegre 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.59,
+     "preco_minimo": 3.59,
+     "preco_maximo": 3.59,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Alcatra e maminha pedaços (kg)",
    "produto_normalizado": "alcatra e maminha pedacos",
    "marca": "não informado",
@@ -392,6 +438,98 @@
      "preco_mediana": 10.99,
      "preco_minimo": 10.99,
      "preco_maximo": 10.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz Blue Ville branco ou parboilizado 5kg",
+   "produto_normalizado": "arroz blue ville branco ou parboilizado 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 18.99,
+     "preco_minimo": 18.99,
+     "preco_maximo": 18.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz Blue Ville branco ou parboilizado 5kg (Clube de Desconto)",
+   "produto_normalizado": "arroz blue ville branco ou parboilizado 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.99,
+     "preco_minimo": 17.99,
+     "preco_maximo": 17.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Gaiteiro 5kg",
+   "produto_normalizado": "arroz branco gaiteiro 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.99,
+     "preco_minimo": 17.99,
+     "preco_maximo": 17.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Gaiteiro 5kg (clube Maxireal)",
+   "produto_normalizado": "arroz branco gaiteiro 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 16.99,
+     "preco_minimo": 16.99,
+     "preco_maximo": 16.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -599,6 +737,29 @@
      "preco_mediana": 12.99,
      "preco_minimo": 12.99,
      "preco_maximo": 12.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ave Celebra Excelsior ou Bruster Lebon (kg)",
+   "produto_normalizado": "ave celebra excelsior ou bruster lebon",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1726,7 +1887,7 @@
      "preco_mediana": 2.29,
      "preco_minimo": 2.29,
      "preco_maximo": 2.29,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1818,7 +1979,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1887,6 +2048,52 @@
      "preco_mediana": 11.9,
      "preco_minimo": 11.9,
      "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo Farina 1kg",
+   "produto_normalizado": "farinha de trigo farina 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.89,
+     "preco_minimo": 2.89,
+     "preco_maximo": 2.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo Farina 1kg (Clube de Desconto)",
+   "produto_normalizado": "farinha de trigo farina 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.69,
+     "preco_minimo": 2.69,
+     "preco_maximo": 2.69,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2048,6 +2255,98 @@
      "preco_mediana": 8.99,
      "preco_minimo": 8.99,
      "preco_maximo": 8.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Sabor da Casa 1kg",
+   "produto_normalizado": "feijao preto sabor da casa 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Sabor da Casa 1kg (clube Maxireal)",
+   "produto_normalizado": "feijao preto sabor da casa 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.79,
+     "preco_minimo": 6.79,
+     "preco_maximo": 6.79,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Sabor de Casa 1kg",
+   "produto_normalizado": "feijao preto sabor de casa 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.29,
+     "preco_minimo": 7.29,
+     "preco_maximo": 7.29,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Sabor de Casa 1kg (Clube de Desconto)",
+   "produto_normalizado": "feijao preto sabor de casa 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2241,6 +2540,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Leite Italac 1L",
+   "produto_normalizado": "leite italac 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite Italac 1L (Clube de Desconto)",
+   "produto_normalizado": "leite italac 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.89,
+     "preco_minimo": 3.89,
+     "preco_maximo": 3.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Leite Ninho UHT integral 1L",
    "produto_normalizado": "leite ninho uht integral 1l",
    "marca": "não informado",
@@ -2287,6 +2632,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Leite Santa Clara 1L",
+   "produto_normalizado": "leite santa clara 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.19,
+     "preco_minimo": 4.19,
+     "preco_maximo": 4.19,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite Santa Clara 1L (clube Maxireal)",
+   "produto_normalizado": "leite santa clara 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Lentilha CBS 400g",
    "produto_normalizado": "lentilha cbs 400g",
    "marca": "não informado",
@@ -2324,6 +2715,144 @@
      "preco_mediana": 4.58,
      "preco_minimo": 4.58,
      "preco_maximo": 4.58,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha Flatut 400g",
+   "produto_normalizado": "lentilha flatut 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha Flatut 400g (no clube)",
+   "produto_normalizado": "lentilha flatut 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha Fritz&Frida 400g",
+   "produto_normalizado": "lentilha fritz frida 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.49,
+     "preco_minimo": 4.49,
+     "preco_maximo": 4.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha Fritz&Frida 400g (clube Maxireal)",
+   "produto_normalizado": "lentilha fritz frida 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha premium Fritz e Frida 400g",
+   "produto_normalizado": "lentilha premium fritz e frida 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha premium Fritz e Frida 400g (no clube)",
+   "produto_normalizado": "lentilha premium fritz e frida 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.49,
+     "preco_minimo": 4.49,
+     "preco_maximo": 4.49,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2655,6 +3184,98 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Margarina Qualy 500g",
+   "produto_normalizado": "margarina qualy 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Margarina Qualy 500g (clube Maxireal)",
+   "produto_normalizado": "margarina qualy 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa caseira Nonanella 400g",
+   "produto_normalizado": "massa caseira nonanella 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa caseira Nonanella 400g (clube Maxireal)",
+   "produto_normalizado": "massa caseira nonanella 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.49,
+     "preco_minimo": 4.49,
+     "preco_maximo": 4.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Massa Coroa com ovos 500g (clube ávila+)",
    "produto_normalizado": "massa coroa com ovos 500g",
    "marca": "não informado",
@@ -2669,6 +3290,29 @@
      "preco_mediana": 2.69,
      "preco_minimo": 2.69,
      "preco_maximo": 2.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa Filler com ovos 500g",
+   "produto_normalizado": "massa filler com ovos 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.79,
+     "preco_minimo": 2.79,
+     "preco_maximo": 2.79,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2730,6 +3374,52 @@
    "tamanho": "400g",
    "unidade": "kg",
    "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.69,
+     "preco_minimo": 2.69,
+     "preco_maximo": 2.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa sêmola Isabela 400g",
+   "produto_normalizado": "massa semola isabela 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa sêmola Isabela 400g (Clube de Desconto)",
+   "produto_normalizado": "massa semola isabela 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
    "categoria": "cesta",
    "tipo_preco": "clube",
    "anos": [
@@ -3000,6 +3690,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Molho de tomate Predilecta 300g",
+   "produto_normalizado": "molho de tomate predilecta 300g",
+   "marca": "não informado",
+   "tamanho": "300g",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.59,
+     "preco_minimo": 1.59,
+     "preco_maximo": 1.59,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Molho de tomate Predilecta 300g (Clube de Desconto)",
+   "produto_normalizado": "molho de tomate predilecta 300g",
+   "marca": "não informado",
+   "tamanho": "300g",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.39,
+     "preco_minimo": 1.39,
+     "preco_maximo": 1.39,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Morango bandeja",
    "produto_normalizado": "morango bandeja",
    "marca": "não informado",
@@ -3083,6 +3819,52 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Óleo de soja Coamo 900ml",
+   "produto_normalizado": "oleo de soja coamo 900ml",
+   "marca": "não informado",
+   "tamanho": "900ml",
+   "unidade": "L",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.49,
+     "preco_minimo": 7.49,
+     "preco_maximo": 7.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Óleo de soja Coamo 900ml (Clube de Desconto)",
+   "produto_normalizado": "oleo de soja coamo 900ml",
+   "marca": "não informado",
+   "tamanho": "900ml",
+   "unidade": "L",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.19,
+     "preco_minimo": 7.19,
+     "preco_maximo": 7.19,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -3195,10 +3977,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 11.99,
+     "preco_mediana": 12.49,
      "preco_minimo": 11.99,
-     "preco_maximo": 11.99,
-     "coletas": 1,
+     "preco_maximo": 12.99,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3448,10 +4230,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 11.99,
+     "preco_mediana": 12.49,
      "preco_minimo": 11.99,
-     "preco_maximo": 11.99,
-     "coletas": 1,
+     "preco_maximo": 12.99,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3658,7 +4440,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4495,6 +5277,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Amaciante concentrado Downy 1,5L",
+   "produto_normalizado": "amaciante concentrado downy 1 5l",
+   "marca": "não informado",
+   "tamanho": "1,5l",
+   "unidade": "l",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 22.99,
+     "preco_minimo": 22.99,
+     "preco_maximo": 22.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Amaciante concentrado Downy 1,5L (Clube de Desconto)",
+   "produto_normalizado": "amaciante concentrado downy 1 5l",
+   "marca": "não informado",
+   "tamanho": "1,5l",
+   "unidade": "l",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Amaciante Downy 1L",
    "produto_normalizado": "amaciante downy 1l",
    "marca": "não informado",
@@ -4693,6 +5521,52 @@
      "preco_mediana": 2.19,
      "preco_minimo": 2.19,
      "preco_maximo": 2.19,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Detergente Ypê neutro 500ml",
+   "produto_normalizado": "detergente ype neutro 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.79,
+     "preco_minimo": 2.79,
+     "preco_maximo": 2.79,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Detergente Ypê neutro 500ml (Clube de Desconto)",
+   "produto_normalizado": "detergente ype neutro 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.29,
+     "preco_minimo": 2.29,
+     "preco_maximo": 2.29,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -5162,6 +6036,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Papel higiênico Duetto folha dupla 12 rolos x 20m",
+   "produto_normalizado": "papel higienico duetto folha dupla 12 rolos x 20m",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 12.99,
+     "preco_minimo": 12.99,
+     "preco_maximo": 12.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Duetto folha dupla 12 rolos x 20m (Clube de Desconto)",
+   "produto_normalizado": "papel higienico duetto folha dupla 12 rolos x 20m",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 10.99,
+     "preco_minimo": 10.99,
+     "preco_maximo": 10.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Papel higiênico Duetto folha dupla 20m 12 rolos",
    "produto_normalizado": "papel higienico duetto folha dupla 20m 12 rolos",
    "marca": "não informado",
@@ -5236,6 +6156,29 @@
    "marca": "não informado",
    "tamanho": "12 rolos",
    "unidade": "rolo",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel Higiênico Florax Folha Dupla Premium",
+   "produto_normalizado": "papel higienico florax folha dupla premium",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
    "local": "Mercado Vandeco — Scharlau",
    "categoria": "higiene",
    "tipo_preco": "normal",
@@ -5797,7 +6740,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5820,7 +6763,7 @@
      "preco_mediana": 13.99,
      "preco_minimo": 13.99,
      "preco_maximo": 13.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5912,7 +6855,7 @@
      "preco_mediana": 49.99,
      "preco_minimo": 49.99,
      "preco_maximo": 49.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5935,7 +6878,7 @@
      "preco_mediana": 64.99,
      "preco_minimo": 64.99,
      "preco_maximo": 64.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5981,7 +6924,7 @@
      "preco_mediana": 49.99,
      "preco_minimo": 49.99,
      "preco_maximo": 49.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6004,7 +6947,7 @@
      "preco_mediana": 5.49,
      "preco_minimo": 5.49,
      "preco_maximo": 5.49,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6096,7 +7039,7 @@
      "preco_mediana": 7.99,
      "preco_minimo": 7.99,
      "preco_maximo": 7.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6119,7 +7062,7 @@
      "preco_mediana": 6.99,
      "preco_minimo": 6.99,
      "preco_maximo": 6.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6142,7 +7085,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6188,7 +7131,7 @@
      "preco_mediana": 12.99,
      "preco_minimo": 12.99,
      "preco_maximo": 12.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6211,7 +7154,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6234,7 +7177,7 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6257,7 +7200,7 @@
      "preco_mediana": 7.99,
      "preco_minimo": 7.99,
      "preco_maximo": 7.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6303,7 +7246,7 @@
      "preco_mediana": 5.99,
      "preco_minimo": 5.99,
      "preco_maximo": 5.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6326,7 +7269,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6372,7 +7315,7 @@
      "preco_mediana": 5.99,
      "preco_minimo": 5.99,
      "preco_maximo": 5.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6418,7 +7361,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6441,7 +7384,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6464,7 +7407,7 @@
      "preco_mediana": 5.99,
      "preco_minimo": 5.99,
      "preco_maximo": 5.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6487,7 +7430,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6510,7 +7453,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6533,7 +7476,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 16.99,
      "preco_maximo": 19.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6556,7 +7499,7 @@
      "preco_mediana": 6.99,
      "preco_minimo": 6.99,
      "preco_maximo": 6.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6579,7 +7522,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 5,
+     "coletas": 6,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
