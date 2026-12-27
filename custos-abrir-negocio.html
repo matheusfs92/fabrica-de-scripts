@@ -148,6 +148,7 @@ function linhaProduto(nome='Barra de chocolate',custo=4,emb=0.30,qtd=300,margem=
 }
 function adicionarProduto(){linhaProduto('Novo produto',10,1,100,30);calcularProdutos();}
 async function exemplosEncartes(){document.getElementById('produtos').innerHTML='';
+ linhaProduto('Café Melitta Tradicional 500g (Arroio da Manteiga · foto 26/12/2026)',+(28.99*0.7).toFixed(2),0.30,300,15,28.99);
  try{const r=await fetch('encartes-mercados/api/precos.json');const d=await r.json();const lista=(d.precos||[]).filter(x=>x.preco_brl>0&&x.produto);
  const vistos=new Set(),escolhidos=[];
  for(const x of lista){const k=x.produto.toLowerCase().slice(0,30);if(vistos.has(k))continue;vistos.add(k);escolhidos.push(x);if(escolhidos.length>=20)break;}
