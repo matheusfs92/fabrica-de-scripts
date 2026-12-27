@@ -57,12 +57,12 @@ nav button{width:100%!important;padding:10px 4px!important;font-size:14px!import
 <b>Fórmula:</b> preço = custo por venda ÷ (1 − imposto% − app% − cartão% − perdas% − lucro%)</div>
 <h2>Não esqueça</h2><p>Salário do dono, 13º do dono e dos funcionários, reserva para processo/advogado, troca de equipamento, alvará, uniforme, exame, manutenção, estoque parado e capital de giro. Custo escondido também é custo.</p>
 </section><section id="produtos-aba" class="card" style="display:none"><h2>🍫 Precificar cada produto</h2>
-<p>Exemplo: barra de chocolate. Coloca quanto ela te custa, quantas vende no mês e quanto quer lucrar. O site soma uma parte dos custos do comércio em cada produto.</p>
+<p><b>Exemplos já carregados, sem precisar tocar em botão.</b> O primeiro é o Café Melitta Tradicional 500g, R$ 28,99 na foto de 26/12/2026. Coloca quanto cada produto te custa, quantos vende no mês e quanto quer lucrar. O site soma uma parte dos custos do comércio em cada produto.</p>
 <div id="produtos"></div><br>
-<button onclick="adicionarProduto()">➕ Adicionar produto</button> <button onclick="exemplosEncartes()">🛒 Exemplos dos encartes de São Leopoldo</button><p>Nos exemplos, o preço do encarte entra como concorrente. O custo de compra é uma estimativa de 70% desse preço — troca pelo teu custo real.</p>
+<button onclick="adicionarProduto()">➕ Adicionar produto</button> <button onclick="exemplosEncartes(true)">🛒 Recarregar exemplos dos encartes de São Leopoldo</button><p>Nos exemplos, o preço do encarte entra como concorrente. O custo de compra é uma estimativa de 70% desse preço — troca pelo teu custo real.</p>
 <div class="note" id="resumoProdutos" style="margin-top:14px"></div></section>
 </main>
-<script>function aba(id,btn){["custos","produtos-aba","como"].forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");window.scrollTo({top:0,behavior:"smooth"});}
+<script>function aba(id,btn){["custos","produtos-aba","como"].forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");if(id==="produtos-aba"&&typeof exemplosEncartes==="function")exemplosEncartes();window.scrollTo({top:0,behavior:"smooth"});}
 const custos=[
 ["Aluguel + condomínio + IPTU",1500],["Luz, água, internet e telefone",500],
 ["Funcionários (salário total)",0],["Encargos + férias + 13º dos funcionários",0],
@@ -147,8 +147,10 @@ function linhaProduto(nome='Barra de chocolate',custo=4,emb=0.30,qtd=300,margem=
  d.querySelectorAll('input').forEach(e=>e.addEventListener('input',calcularProdutos));
 }
 function adicionarProduto(){linhaProduto('Novo produto',10,1,100,30);calcularProdutos();}
-async function exemplosEncartes(){document.getElementById('produtos').innerHTML='';
+let exemplosCarregados=false;
+async function exemplosEncartes(forcar=false){if(exemplosCarregados&&!forcar)return;exemplosCarregados=true;document.getElementById('produtos').innerHTML='';
  linhaProduto('Café Melitta Tradicional 500g (Arroio da Manteiga · foto 26/12/2026)',+(28.99*0.7).toFixed(2),0.30,300,15,28.99);
+ calcularProdutos();
  try{const r=await fetch('encartes-mercados/api/precos.json');const d=await r.json();const lista=(d.precos||[]).filter(x=>x.preco_brl>0&&x.produto);
  const vistos=new Set(),escolhidos=[];
  for(const x of lista){const k=x.produto.toLowerCase().slice(0,30);if(vistos.has(k))continue;vistos.add(k);escolhidos.push(x);if(escolhidos.length>=20)break;}
@@ -176,6 +178,6 @@ function calcularProdutos(){
  });
  ranking.sort((a,b)=>b.lucro-a.lucro); document.getElementById('resumoProdutos').innerHTML='<b>Todos os produtos:</b> venderia '+brl(receita)+' no mês e sobraria de lucro '+brl(lucroTotal)+'.'+(ranking[0]?'<br><b>Produto que mais lucra:</b> '+ranking[0].nome+' ('+brl(ranking[0].lucro)+'/mês)':'');
 }
-linhaProduto();
 const _calcularOriginal=calcular; calcular=function(){_calcularOriginal();calcularProdutos();}; calcular();
+exemplosEncartes();
 </script></body></html>
