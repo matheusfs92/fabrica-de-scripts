@@ -2655,6 +2655,87 @@
    "preco": 2.79,
    "produto": "Massa Filler com ovos 500g",
    "validade": "27/12/2026"
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Pastel folhado (unidade)",
+   "preco": 6.99
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Pizza Lebon 400g",
+   "preco": 10.99
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Açaí Polpa Norte 5L",
+   "preco": 89.99
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Costela janela Friboi congelada (kg)",
+   "preco": 27.88
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Pão de alho Marsala 450g",
+   "preco": 13.88
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Sobrecoxa de frango resfriada (kg)",
+   "preco": 12.88
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Salsichão Borrússia 500g",
+   "preco": 12.88
+  },
+  {
+   "categoria": "cesta",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Costela suína resfriada (kg)",
+   "preco": 22.99
+  },
+  {
+   "categoria": "bebida",
+   "encarte": "Domingo Derruba Preço 27/12/2026 Instagram",
+   "fonte": "https://www.instagram.com/p/DhbY4nJFgfr/",
+   "mercado": "São Jorge Vicentina — Rua Principal, 85",
+   "validade": "27/12/2026",
+   "produto": "Chopp Parrillero Pilsen 1L",
+   "preco": 6.99
   }
  ]
 }

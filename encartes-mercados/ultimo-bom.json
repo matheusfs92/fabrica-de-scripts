@@ -2,7 +2,7 @@
  "nota": "Último dado bom por fonte: quando a fonte bloqueia/falha, o coletor preserva estes produtos marcados como preservados (fonte bloqueada + última conferência), em vez de apagar do site. Atualizado a cada coleta com sucesso.",
  "fontes": {
   "Mercado Vandeco — Scharlau": {
-   "ultima_conferencia": "2026-12-26",
+   "ultima_conferencia": "2026-12-27",
    "produtos": [
     {
      "produto": "Bacon Aurora (kg)",
@@ -21,76 +21,6 @@
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 21/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bovina Alcatra (kg)",
-     "preco": 49.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bovina Bolinha (kg)",
-     "preco": 64.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bovina Maminha (kg)",
-     "preco": 49.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Cerveja Heineken",
-     "preco": 5.49,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Chopp Adoma Puro Malte",
-     "preco": 7.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Chopp Alcebier Pilsen",
-     "preco": 6.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Creme de Leite Ccgl",
-     "preco": 2.29,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "cesta",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -121,16 +51,6 @@
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 03/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Lentilha Cbs Tp2",
-     "preco": 3.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -175,26 +95,6 @@
      "imagem": ""
     },
     {
-     "produto": "Nata Biolat",
-     "preco": 5.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Papel Higiênico Florax Folha Dupla Premium",
-     "preco": 9.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "higiene",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
      "produto": "Patê Excelsior Presunto",
      "preco": 2.99,
      "mercado": "Mercado Vandeco — Scharlau",
@@ -215,62 +115,12 @@
      "imagem": ""
     },
     {
-     "produto": "Pepino Conserva Ivoti Tradicional",
-     "preco": 5.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Pizza Lebon Calabresa",
-     "preco": 9.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Pizza Lebon Frango com Requeijão",
-     "preco": 9.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "cesta",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Pizza Lebon Lombo com Requeijão",
-     "preco": 9.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
      "produto": "Queijo Coalho Friolack com Orégano",
      "preco": 19.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 03/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Refrigerante Pepsi",
-     "preco": 6.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 27/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
