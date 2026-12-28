@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28T18:04:52.914075+00:00",
+ "atualizado_em": "2026-12-28T21:48:17.248893+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -11,9 +11,9 @@
   "inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.",
   "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  ],
- "total_encartes": 75,
- "total_copias_salvas": 86,
- "total_arquivos_salvos": 381,
+ "total_encartes": 77,
+ "total_copias_salvas": 88,
+ "total_arquivos_salvos": 384,
  "encartes": [
   {
    "tipo": "mercado",
@@ -742,6 +742,28 @@
    "fonte": "https://www.facebook.com/reel/1991012211871677/"
   },
   {
+   "tipo": "mercado",
+   "local": "Macromix Atacado",
+   "titulo": "Dia do Feirão | Produtos Fresquinhos com Economia de Verdade 30/12",
+   "inicio": "30/12/2026",
+   "fim": "30/12/2026",
+   "vigente": false,
+   "link_fonte": "https://e.issuu.com/embed.html?d=dia_do_feir_o_macromix_30_dez_1&u=macromix",
+   "capa_fonte": "encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-com-economia-de/capa-772aeb01.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
+   "tipo": "mercado",
+   "local": "Macromix Atacado",
+   "titulo": "Dia do Feirão EXTRAS | Tem mais ofertas pra você 30/12",
+   "inicio": "30/12/2026",
+   "fim": "30/12/2026",
+   "vigente": false,
+   "link_fonte": "https://e.issuu.com/embed.html?d=quarta_do_feir_o_tv_30_dez&u=macromix",
+   "capa_fonte": "encartes-mercados/arquivos/macromix-dia-do-feirao-extras-tem-mais-ofertas-pra-voce-30-1/capa-0f8ed55e.png",
+   "fonte": "https://macromixatacado.com.br/ofertas"
+  },
+  {
    "tipo": "loja",
    "local": "Lojas Lebes",
    "titulo": "Natalzão Lebes — catálogo de dezembro (16 páginas)",
@@ -880,7 +902,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-28T18:04:37.081773+00:00",
+   "capturado_em": "2026-12-28T21:48:06.154419+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/farmacias-sao-joao-natal-de-ofertas-ofertas-exclusivas-site/arquivo-01-98dcad8a.jpg",
@@ -915,7 +937,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:28.079622+00:00",
+   "capturado_em": "2026-12-28T21:47:59.832774+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-colombo-natal-colombo-amigo-secreto/pagina-01-e5849cf8.jpg",
@@ -974,7 +996,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:19.487262+00:00",
+   "capturado_em": "2026-12-28T21:47:56.225612+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/lojas-lebes-natalzao-lebes-catalogo-de-dezembro-16-paginas/pagina-01-77811b1e.jpg",
@@ -1361,7 +1383,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-28T18:04:30.111350+00:00",
+   "capturado_em": "2026-12-28T21:48:00.950072+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/magazine-luiza-achadinhos-da-lu-natal/arquivo-01-e28a6105.jpg",
@@ -1497,7 +1519,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-28T18:04:34.541119+00:00",
+   "capturado_em": "2026-12-28T21:48:04.111788+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/tumelero-temporada-de-fim-de-ano-quinzena-renova-tudo/arquivo-01-532475f1.jpg",
@@ -1532,7 +1554,7 @@
    "status": "print da fonte oficial salvo neste site",
    "tipo_copia": "print",
    "rotulo_copia": "print da fonte oficial",
-   "capturado_em": "2026-12-28T18:04:38.058429+00:00",
+   "capturado_em": "2026-12-28T21:48:06.943484+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/agafarma-sao-miguel-promocoes-nas-redes-da-loja/arquivo-01-abdd6277.jpg",
@@ -1625,7 +1647,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:47.493258+00:00",
+   "capturado_em": "2026-12-28T21:47:39.736023+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/grupo-economix-super-economix-eco-atacadista-o-n-dhzeqvvgzdw/capa-96fde6d8.jpg",
@@ -2100,7 +2122,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:44.477051+00:00",
+   "capturado_em": "2026-12-28T21:47:38.721655+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dhedszdbhd_/capa-9a79cb1c.jpg",
@@ -2254,7 +2276,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:53.274347+00:00",
+   "capturado_em": "2026-12-28T21:47:40.754684+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-de-fim-dhd6pown0xg/capa-dded5d9a.webp",
@@ -2325,7 +2347,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:41.843910+00:00",
+   "capturado_em": "2026-12-28T21:47:37.575754+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-segunda-do-dheayxyluik/capa-ddb8acf3.jpg",
@@ -2550,7 +2572,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:56.133675+00:00",
+   "capturado_em": "2026-12-28T21:47:41.310955+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0duxai27ejyfuhp6q5ededv7tr5rm8vae5kx8qa6mur3rru8rqmvgbv9f4aydcknql/capa-3c38092c.jpg",
@@ -2585,7 +2607,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:57.532420+00:00",
+   "capturado_em": "2026-12-28T21:47:41.561309+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-segunda-do-frango-pfbid0qm7scnkhijrmsygtvgelk2bjtqq3s9ywhdx8jcc6kyvd73u5q9b4mtba4pwx3gf9l/capa-013f4b84.jpg",
@@ -2620,7 +2642,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:55.134764+00:00",
+   "capturado_em": "2026-12-28T21:47:41.195904+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/diehl-atacadista-santos-dumont-terca-e-quarta-do-pfbid0arhti1ddqzxmqtfag4kbniqhpybptyu6dbjj24wggxjcntxiqjkg3wt6tptwgn3ql/capa-d52359de.jpg",
@@ -3084,6 +3106,68 @@
    "validade_inicio": "2026-12-10",
    "validade_fim": "2026-12-19",
    "coletado_em": "2026-12-19T07:12:13.877215+00:00",
+   "preservacao_permanente": true
+  },
+  {
+   "id": "macromix-dia-do-feirao-extras-tem-mais-ofertas-pra-voce-30-1",
+   "tipo": "mercado",
+   "local": "Macromix Atacado",
+   "titulo": "Dia do Feirão EXTRAS | Tem mais ofertas pra você 30/12",
+   "validade": "30/12/2026 a 30/12/2026",
+   "vigente": false,
+   "fonte": "https://e.issuu.com/embed.html?d=quarta_do_feir_o_tv_30_dez&u=macromix",
+   "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-28T21:47:55.257455+00:00",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-dia-do-feirao-extras-tem-mais-ofertas-pra-voce-30-1/capa-0f8ed55e.png",
+     "tipo": "png",
+     "bytes": 2412235,
+     "sha256": "0f8ed55ed83f4dbb77ccc51700eaade19a27d3d45ad06785e69c27bfbc7a1070"
+    }
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-30",
+   "validade_fim": "2026-12-30",
+   "coletado_em": "2026-12-28T21:47:55.257455+00:00",
+   "preservacao_permanente": true
+  },
+  {
+   "id": "macromix-dia-do-feirao-produtos-fresquinhos-com-economia-de",
+   "tipo": "mercado",
+   "local": "Macromix Atacado",
+   "titulo": "Dia do Feirão | Produtos Fresquinhos com Economia de Verdade 30/12",
+   "validade": "30/12/2026 a 30/12/2026",
+   "vigente": false,
+   "fonte": "https://e.issuu.com/embed.html?d=dia_do_feir_o_macromix_30_dez_1&u=macromix",
+   "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": "encarte copiado",
+   "capturado_em": "2026-12-28T21:47:50.349685+00:00",
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-com-economia-de/capa-772aeb01.png",
+     "tipo": "png",
+     "bytes": 9999454,
+     "sha256": "772aeb010fa8015b266922f9993d54ce59a5ffb62c05aa2d0d429f69226d5226"
+    },
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/macromix-dia-do-feirao-produtos-fresquinhos-com-economia-de/pagina-02-ee4b9ded.jpg",
+     "tipo": "jpg",
+     "bytes": 770068,
+     "sha256": "ee4b9ded7f47aefe42537e81bb8212a048624dfe681cf80c1c62c448e699907c"
+    }
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": "não informado",
+   "validade_inicio": "2026-12-30",
+   "validade_fim": "2026-12-30",
+   "coletado_em": "2026-12-28T21:47:50.349685+00:00",
    "preservacao_permanente": true
   },
   {
@@ -3958,7 +4042,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:59.811605+00:00",
+   "capturado_em": "2026-12-28T21:47:41.919877+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dhoivbqbhgn/capa-547acc21.jpg",
@@ -4159,7 +4243,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:18.317075+00:00",
+   "capturado_em": "2026-12-28T21:47:45.095574+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dhvfyt9hldc/capa-886ce141.jpg",
@@ -4580,7 +4664,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:13.289402+00:00",
+   "capturado_em": "2026-12-28T21:47:43.896732+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/maxireal-atacados-portao-sapiranga-estancia-velh-dhy_3thgkbu/capa-2104ffc7.jpg",
@@ -4783,7 +4867,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:03.766451+00:00",
+   "capturado_em": "2026-12-28T21:47:42.663742+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quarta-feira-23-dhrhha7tvji/capa-07e7138d.jpg",
@@ -4824,7 +4908,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:04.121008+00:00",
+   "capturado_em": "2026-12-28T21:47:42.720905+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quarta-feira-23-dhrhipft5qw/capa-e5138202.jpg",
@@ -4893,7 +4977,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:17.595281+00:00",
+   "capturado_em": "2026-12-28T21:47:44.966110+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhuptf3cwlc/capa-b52905fe.jpg",
@@ -4934,7 +5018,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:17.942007+00:00",
+   "capturado_em": "2026-12-28T21:47:45.027177+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhupsfqiiue/capa-9cb4d003.jpg",
@@ -4975,7 +5059,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:56.813533+00:00",
+   "capturado_em": "2026-12-28T21:47:41.431312+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-feira-10-dgyxopznutm/capa-bc6f99dc.jpg",
@@ -5016,7 +5100,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:56.467186+00:00",
+   "capturado_em": "2026-12-28T21:47:41.367453+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-08-1-dgqtnsmn1dp/capa-79eef1b3.jpg",
@@ -5057,7 +5141,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:58.340146+00:00",
+   "capturado_em": "2026-12-28T21:47:41.671415+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-15-1-dg80gdwn7h4/capa-1af3c234.jpg",
@@ -5098,7 +5182,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:03.426079+00:00",
+   "capturado_em": "2026-12-28T21:47:42.595926+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-terca-feira-22-1-dhomocbitzg/capa-c2daa0a9.jpg",
@@ -5139,7 +5223,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:07.854729+00:00",
+   "capturado_em": "2026-12-28T21:47:43.085989+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-baixou-preco-aves-e-dhsrmp7ijvt/capa-e8a14b9c.jpg",
@@ -5369,7 +5453,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:11.540786+00:00",
+   "capturado_em": "2026-12-28T21:47:43.716770+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-mega-rebaixa-paneto-dhvmkawsrzc/capa-b92f6adf.jpg",
@@ -5410,7 +5494,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:10.854953+00:00",
+   "capturado_em": "2026-12-28T21:47:43.603112+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-mega-rebaixa-nas-av-dhvntorifeu/capa-7288d453.jpg",
@@ -5469,7 +5553,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:05.884830+00:00",
+   "capturado_em": "2026-12-28T21:47:42.783222+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/monaco-atacado-sao-borja-606-quinta-da-limpeza-2-dhtwmhkhswh/capa-2701b21e.jpg",
@@ -5729,7 +5813,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:57.197824+00:00",
+   "capturado_em": "2026-12-28T21:47:41.496997+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-sexta-da-carne-11-12-20-pfbid02pw47tpjp1dbdty1blhvknfx9tskubnec4ufss1y6avczksyczgeu9stny9jcxbyxl/capa-6ef5d23c.jpg",
@@ -5764,7 +5848,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:59.086315+00:00",
+   "capturado_em": "2026-12-28T21:47:41.789175+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/rede-avila-supermercados-terca-e-quarta-do-horti-pfbid02rr2jdt9j2n2pg67iwvcphvwnine6hpg7gq75zp7u6p6524cfrhdtc9gjiydcvb4bl/capa-6b5807ba.jpg",
@@ -6063,7 +6147,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:09.233833+00:00",
+   "capturado_em": "2026-12-28T21:47:43.323769+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-encarte-de-nata-dhl7jthhxhi/capa-c1fbc675.webp",
@@ -6176,7 +6260,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:08.902246+00:00",
+   "capturado_em": "2026-12-28T21:47:43.259512+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-natal-com-econo-dhrct9amcev/capa-b03f7cdc.webp",
@@ -6217,7 +6301,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:55.512570+00:00",
+   "capturado_em": "2026-12-28T21:47:41.252964+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-ofertas-do-hort-pfbid0zyo6mdob9dg51tsnugzykgk3vgp8hg7ttjpyzuyw6unh4fxrr1hspsypt5yg2flal/capa-e9afe781.jpg",
@@ -6252,7 +6336,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:58.673317+00:00",
+   "capturado_em": "2026-12-28T21:47:41.722979+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-quarta-do-acoug-dg_lzj3mczq/capa-aa8bd37c.webp",
@@ -6293,7 +6377,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:57.996497+00:00",
+   "capturado_em": "2026-12-28T21:47:41.610530+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-super-oferta-ca-pfbid064tifr3hlrncjrk8qtn6serfzumyugn9erefphqnl3espnqetvkhzju4dybic5csl/capa-cea381db.jpg",
@@ -6374,7 +6458,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:02.741019+00:00",
+   "capturado_em": "2026-12-28T21:47:42.472309+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/supermercado-vasconcelos-campina-terca-do-hortif-dhoey80h0vj/capa-160d736b.webp",
@@ -6479,7 +6563,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:11.817378+00:00",
+   "capturado_em": "2026-12-28T21:47:43.769643+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-black-frida-dgmtdrsub1a/capa-9c84ae7d.jpg",
@@ -6597,7 +6681,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:04:18.558771+00:00",
+   "capturado_em": "2026-12-28T21:47:45.141381+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fecha-mes-a-1991012211871677/capa-00b3e734.jpg",
@@ -6632,7 +6716,7 @@
    "status": "salvo neste site",
    "tipo_copia": "encarte",
    "rotulo_copia": "encarte copiado",
-   "capturado_em": "2026-12-28T18:03:54.762276+00:00",
+   "capturado_em": "2026-12-28T21:47:41.130750+00:00",
    "arquivos_salvos": [
     {
      "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/sao-jorge-vicentina-rua-principal-85-fim-de-ano-dhfy5xyotbq/capa-4c370151.jpg",
