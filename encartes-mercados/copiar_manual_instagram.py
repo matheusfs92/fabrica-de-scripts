@@ -89,12 +89,17 @@ def paginas_do_post(conta, url):
 
 def main():
     filtro = sys.argv[1] if len(sys.argv) > 1 else ""
+    # 2º argumento opcional: trecho do título ou da URL, para copiar
+    # só o encarte novo sem reler todos os antigos do mercado.
+    filtro2 = sys.argv[2].lower() if len(sys.argv) > 2 else ""
     if not filtro:
         print(__doc__)
         return 2
     config = json.loads((AQUI / "encartes-instagram.json").read_text("utf-8"))
     itens = [i for i in config.get("encartes", [])
-             if filtro.lower() in i["mercado"].lower()]
+             if filtro.lower() in i["mercado"].lower()
+             and (not filtro2 or filtro2 in i["titulo"].lower()
+                  or filtro2 in i["url"].lower())]
     if not itens:
         print(f"nenhum encarte com mercado contendo '{filtro}'")
         return 1

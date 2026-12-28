@@ -2,7 +2,7 @@
  "nota": "Último dado bom por fonte: quando a fonte bloqueia/falha, o coletor preserva estes produtos marcados como preservados (fonte bloqueada + última conferência), em vez de apagar do site. Atualizado a cada coleta com sucesso.",
  "fontes": {
   "Mercado Vandeco — Scharlau": {
-   "ultima_conferencia": "2026-12-27",
+   "ultima_conferencia": "2026-12-28",
    "produtos": [
     {
      "produto": "Bacon Aurora (kg)",
@@ -51,16 +51,6 @@
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 03/01",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Linguiça Alibem Fina Calabresa",
-     "preco": 4.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 28/12",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },

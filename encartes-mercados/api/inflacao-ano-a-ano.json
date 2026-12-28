@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28T10:15:27.205488+00:00",
+ "atualizado_em": "2026-12-28T13:27:06.661507+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -240,6 +240,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Açaí Polpanorte 5kg (clube Maxireal)",
+   "produto_normalizado": "acai polpanorte 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 84.9,
+     "preco_minimo": 84.9,
+     "preco_maximo": 84.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Açúcar confeiteiro Glaçúcar União 500g",
    "produto_normalizado": "acucar confeiteiro glacucar uniao 500g",
    "marca": "não informado",
@@ -254,6 +277,29 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Açúcar cristal Alto Alegre 5kg (clube Maxireal)",
+   "produto_normalizado": "acucar cristal alto alegre 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.99,
+     "preco_minimo": 17.99,
+     "preco_maximo": 17.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -539,6 +585,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Arroz branco CBS tipo 1 1kg",
+   "produto_normalizado": "arroz branco cbs tipo 1 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.58,
+     "preco_minimo": 3.58,
+     "preco_maximo": 3.58,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Fritz & Frida 5kg (clube Maxireal)",
+   "produto_normalizado": "arroz branco fritz frida 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Arroz branco Gaiteiro 5kg",
    "produto_normalizado": "arroz branco gaiteiro 5kg",
    "marca": "não informado",
@@ -677,6 +769,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Arroz branco Rozcato tipo 1 1kg (clube Rissul)",
+   "produto_normalizado": "arroz branco rozcato tipo 1 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.49,
+     "preco_minimo": 3.49,
+     "preco_maximo": 3.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Arroz branco Rozcato tipo 1 5kg",
    "produto_normalizado": "arroz branco rozcato tipo 1 5kg",
    "marca": "não informado",
@@ -803,10 +918,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 14.99,
-     "preco_minimo": 14.99,
+     "preco_mediana": 13.99,
+     "preco_minimo": 12.99,
      "preco_maximo": 14.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1436,6 +1551,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Café a vácuo Melitta 500g",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 22.9,
+     "preco_minimo": 22.9,
+     "preco_maximo": 22.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Café solúvel Iguaçu lata leve 200g pague 190g",
    "produto_normalizado": "cafe soluvel iguacu lata leve 200g pague 190g",
    "marca": "não informado",
@@ -1781,6 +1919,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Costela bovina com osso especial (kg)",
+   "produto_normalizado": "costela bovina com osso especial",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 34.99,
+     "preco_minimo": 34.99,
+     "preco_maximo": 34.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Costela especial bovina resfriada (kg)",
    "produto_normalizado": "costela especial bovina resfriada",
    "marca": "não informado",
@@ -2071,7 +2232,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 7,
+     "coletas": 8,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2186,6 +2347,29 @@
      "preco_mediana": 2.69,
      "preco_minimo": 2.69,
      "preco_maximo": 2.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo Isabela 1kg",
+   "produto_normalizado": "farinha de trigo isabela 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.49,
+     "preco_minimo": 3.49,
+     "preco_maximo": 3.49,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2494,6 +2678,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Hambúrguer Chuletão congelado 56g",
+   "produto_normalizado": "hamburguer chuletao congelado 56g",
+   "marca": "não informado",
+   "tamanho": "56g",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.0,
+     "preco_minimo": 1.0,
+     "preco_maximo": 1.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Kiwi importado grande (kg)",
    "produto_normalizado": "kiwi importado grande",
    "marca": "não informado",
@@ -2600,6 +2807,29 @@
      "preco_mediana": 4.88,
      "preco_minimo": 4.88,
      "preco_maximo": 4.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite Elegê PET 1L (clube Macromix)",
+   "produto_normalizado": "leite elege pet 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2804,9 +3034,32 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 4.58,
-     "preco_minimo": 4.58,
+     "preco_mediana": 4.24,
+     "preco_minimo": 3.89,
      "preco_maximo": 4.58,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha CBS tipo 2 400g",
+   "produto_normalizado": "lentilha cbs tipo 2 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.49,
+     "preco_minimo": 3.49,
+     "preco_maximo": 3.49,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2853,7 +3106,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -2899,7 +3152,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3138,6 +3391,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Macarrão lámen Germani 63g",
+   "produto_normalizado": "macarrao lamen germani 63g",
+   "marca": "não informado",
+   "tamanho": "63g",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.0,
+     "preco_minimo": 1.0,
+     "preco_maximo": 1.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Manga Tommy (kg)",
    "produto_normalizado": "manga tommy",
    "marca": "não informado",
@@ -3253,6 +3529,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Margarina Doriana 500g (clube Maxireal)",
+   "produto_normalizado": "margarina doriana 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Margarina Doriana Light",
    "produto_normalizado": "margarina doriana light",
    "marca": "não informado",
@@ -3359,6 +3658,29 @@
      "preco_mediana": 4.49,
      "preco_minimo": 4.49,
      "preco_maximo": 4.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Massa com ovos Santa Felicidade 500g (clube Maxireal)",
+   "produto_normalizado": "massa com ovos santa felicidade 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.19,
+     "preco_minimo": 2.19,
+     "preco_maximo": 2.19,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -3773,6 +4095,29 @@
      "preco_mediana": 1.69,
      "preco_minimo": 1.69,
      "preco_maximo": 1.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Molho de tomate Fugini sachê 300g (clube Maxireal)",
+   "produto_normalizado": "molho de tomate fugini sache 300g",
+   "marca": "não informado",
+   "tamanho": "300g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.29,
+     "preco_minimo": 1.29,
+     "preco_maximo": 1.29,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -4426,6 +4771,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Pernil suíno com pele e osso resfriado (kg)",
+   "produto_normalizado": "pernil suino com pele e osso resfriado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.9,
+     "preco_minimo": 11.9,
+     "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pernil suíno com pele e osso resfriado (kg)",
+   "produto_normalizado": "pernil suino com pele e osso resfriado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Macromix Atacado",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.9,
+     "preco_minimo": 11.9,
+     "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Pernil suíno congelado com osso (kg)",
    "produto_normalizado": "pernil suino congelado com osso",
    "marca": "não informado",
@@ -4624,6 +5015,29 @@
      "preco_mediana": 39.99,
      "preco_minimo": 39.99,
      "preco_maximo": 39.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Refresco Tang 18g",
+   "produto_normalizado": "refresco tang 18g",
+   "marca": "não informado",
+   "tamanho": "18g",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.0,
+     "preco_minimo": 1.0,
+     "preco_maximo": 1.0,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -5392,6 +5806,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Água sanitária Qboa 2L (clube Maxireal)",
+   "produto_normalizado": "agua sanitaria qboa 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Amaciante concentrado Comfort 1,5L",
    "produto_normalizado": "amaciante concentrado comfort 1 5l",
    "marca": "não informado",
@@ -5553,6 +5990,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Amaciante Girando Sol 5L (clube Maxireal)",
+   "produto_normalizado": "amaciante girando sol 5l",
+   "marca": "não informado",
+   "tamanho": "5l",
+   "unidade": "l",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.99,
+     "preco_minimo": 17.99,
+     "preco_maximo": 17.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Condicionador Pantene 250ml",
    "produto_normalizado": "condicionador pantene 250ml",
    "marca": "não informado",
@@ -5567,6 +6027,52 @@
      "preco_mediana": 27.8,
      "preco_minimo": 27.8,
      "preco_maximo": 27.8,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Creme dental Colgate Máxima Proteção 180g",
+   "produto_normalizado": "creme dental colgate maxima protecao 180g",
+   "marca": "não informado",
+   "tamanho": "180g",
+   "unidade": "kg",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Creme dental Colgate MPA 180g",
+   "produto_normalizado": "creme dental colgate mpa 180g",
+   "marca": "não informado",
+   "tamanho": "180g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 7.99,
+     "preco_minimo": 7.99,
+     "preco_maximo": 7.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -5806,6 +6312,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Esponja Brilhus multiuso (unidade)",
+   "produto_normalizado": "esponja brilhus multiuso",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.0,
+     "preco_minimo": 1.0,
+     "preco_maximo": 1.0,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Esponja multiuso Bettanin",
    "produto_normalizado": "esponja multiuso bettanin",
    "marca": "não informado",
@@ -5898,6 +6427,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Lava roupa Pampa 3L",
+   "produto_normalizado": "lava roupa pampa 3l",
+   "marca": "não informado",
+   "tamanho": "3l",
+   "unidade": "l",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Lava-roupas em pó ação total splendo 2,4kg",
    "produto_normalizado": "lava roupas em po acao total splendo 2 4kg",
    "marca": "não informado",
@@ -5981,6 +6533,29 @@
      "preco_mediana": 23.97,
      "preco_minimo": 23.97,
      "preco_maximo": 23.97,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava roupas líquido Aquafast 3L (clube Maxireal)",
+   "produto_normalizado": "lava roupas liquido aquafast 3l",
+   "marca": "não informado",
+   "tamanho": "3l",
+   "unidade": "l",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -6289,6 +6864,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Papel higiênico Duetto folha dupla 12x20m",
+   "produto_normalizado": "papel higienico duetto folha dupla 12x20m",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 11.9,
+     "preco_minimo": 11.9,
+     "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Papel higiênico Duetto folha dupla 20m 12 rolos",
    "produto_normalizado": "papel higienico duetto folha dupla 20m 12 rolos",
    "marca": "não informado",
@@ -6450,6 +7048,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Papel higiênico Paloma folha dupla 12x20m (clube Maxireal)",
+   "produto_normalizado": "papel higienico paloma folha dupla 12x20m",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Plush folha dupla 12x20m",
+   "produto_normalizado": "papel higienico plush folha dupla 12x20m",
+   "marca": "não informado",
+   "tamanho": "20m",
+   "unidade": "m",
+   "local": "Macromix Atacado",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.9,
+     "preco_minimo": 9.9,
+     "preco_maximo": 9.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Papel higiênico Plush folha dupla 20m 12 rolos",
    "produto_normalizado": "papel higienico plush folha dupla 20m 12 rolos",
    "marca": "não informado",
@@ -6557,6 +7201,29 @@
      "preco_minimo": 5.49,
      "preco_maximo": 5.99,
      "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Sabonete Livy 85g",
+   "produto_normalizado": "sabonete livy 85g",
+   "marca": "não informado",
+   "tamanho": "85g",
+   "unidade": "kg",
+   "local": "São Jorge Vicentina — Rua Principal, 85",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.0,
+     "preco_minimo": 1.0,
+     "preco_maximo": 1.0,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6947,7 +7614,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 7,
+     "coletas": 8,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6970,7 +7637,7 @@
      "preco_mediana": 13.99,
      "preco_minimo": 13.99,
      "preco_maximo": 13.99,
-     "coletas": 7,
+     "coletas": 8,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7292,7 +7959,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 7,
+     "coletas": 8,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7338,7 +8005,7 @@
      "preco_mediana": 12.99,
      "preco_minimo": 12.99,
      "preco_maximo": 12.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7407,7 +8074,7 @@
      "preco_mediana": 7.99,
      "preco_minimo": 7.99,
      "preco_maximo": 7.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7453,7 +8120,7 @@
      "preco_mediana": 5.99,
      "preco_minimo": 5.99,
      "preco_maximo": 5.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7476,7 +8143,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 7,
+     "coletas": 8,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7568,7 +8235,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7591,7 +8258,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7683,7 +8350,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 16.99,
      "preco_maximo": 19.99,
-     "coletas": 7,
+     "coletas": 8,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7729,7 +8396,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 7,
+     "coletas": 8,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
