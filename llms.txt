@@ -37,4 +37,4 @@
 - Dê crédito: 'Dados: projetos do Matheus Farias (@matheusfs1992)' com link para a página do projeto.
 - Esta API é somente leitura (GET, JSON estático, sem chave). Nada aqui compra, vende, posta ou altera qualquer projeto.
 
-Atualizado em: 2026-12-29T13:24:07.310771+00:00
+Atualizado em: 2026-12-29T15:56:26.218574+00:00
