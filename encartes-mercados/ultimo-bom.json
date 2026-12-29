@@ -2,25 +2,15 @@
  "nota": "Último dado bom por fonte: quando a fonte bloqueia/falha, o coletor preserva estes produtos marcados como preservados (fonte bloqueada + última conferência), em vez de apagar do site. Atualizado a cada coleta com sucesso.",
  "fontes": {
   "Mercado Vandeco — Scharlau": {
-   "ultima_conferencia": "2026-12-28",
+   "ultima_conferencia": "2026-12-29",
    "produtos": [
     {
      "produto": "Bacon Aurora (kg)",
-     "preco": 19.99,
+     "preco": 29.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 31/12",
-     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
-     "imagem": ""
-    },
-    {
-     "produto": "Bacon Pamplona Fatiado",
-     "preco": 13.99,
-     "mercado": "Mercado Vandeco — Scharlau",
-     "categoria": "outros",
-     "encarte": "Plataforma de ofertas (link da bio)",
-     "validade": "até 21/01",
+     "validade": "até 03/01",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
      "imagem": ""
     },
@@ -45,8 +35,8 @@
      "imagem": ""
     },
     {
-     "produto": "Fgo Ave Bruster (kg)",
-     "preco": 12.99,
+     "produto": "Fiambre Excelcior com Picles Fatiado",
+     "preco": 1.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
@@ -75,10 +65,70 @@
      "imagem": ""
     },
     {
+     "produto": "Mortadela Excelsior Defumada Fatiada",
+     "preco": 1.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
      "produto": "Nata (kg)",
      "preco": 19.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Patê Excelsior Bacon",
+     "preco": 0.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Patê Excelsior Fígado",
+     "preco": 0.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Patê Excelsior Frango",
+     "preco": 0.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "cesta",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Patê Excelsior Frango com Ervas Finas",
+     "preco": 0.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "cesta",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Patê Excelsior Frango com Pepperoni",
+     "preco": 0.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "cesta",
      "encarte": "Plataforma de ofertas (link da bio)",
      "validade": "até 03/01",
      "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
@@ -117,6 +167,16 @@
     {
      "produto": "Risoles a Milanesa",
      "preco": 2.99,
+     "mercado": "Mercado Vandeco — Scharlau",
+     "categoria": "outros",
+     "encarte": "Plataforma de ofertas (link da bio)",
+     "validade": "até 03/01",
+     "fonte": "https://consulta.cpwhats.com.br/ofertas/qqpscsx",
+     "imagem": ""
+    },
+    {
+     "produto": "Sui Pernil com Pele (kg)",
+     "preco": 9.99,
      "mercado": "Mercado Vandeco — Scharlau",
      "categoria": "outros",
      "encarte": "Plataforma de ofertas (link da bio)",
