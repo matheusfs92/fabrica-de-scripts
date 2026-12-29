@@ -1469,9 +1469,89 @@
    "sha256": "180578071e504fc0f736d872b048691f92804eca7d63136b17d19c0a3f52b2f5",
    "titulo_pagina": "Instagram",
    "capa_url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/918032885_18132506519485327_1216513595979478628_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=BiT_nHgfFm0Q7kNvwHfOn4D&amp;_nc_oc=AdroYNU26rH5s5GLvQYzE3SkuoVPaT7EwlbKuxzTYWc3RD71Zc16diovFUwQFTLQagk&amp;_nc_zt=23&amp;_nc_ht=scontent-sea5-1.cdninstagram.com&amp;_nc_gid=rhHZ3vLjscLMrMBgofPk8g&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQYIoIMwqgiOcEPwBz_VfLNXbl-RrEKpScnzJ9kyS1WhZA&amp;oe=6B37FF3A"
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Lojas Lebes",
+   "url": "https://www.portafolhetos.com.br/lebes/lebes-ofertas-atuais-de-terca-feira-01-12-2026-485775/",
+   "http": 200,
+   "bytes_baixados": 419403,
+   "sha256": "05c4626fc6857a1b8eadb5c3f500bf4886e41867a8836de521f6f168512ffde1",
+   "titulo_pagina": "Lebes - Folheto NATAL de 01/12/2026 - Promoções PDF",
+   "capa_url": "https://na.leafletscdn.com/thumbor/Glo-bit0pZixX4ZmNlYxbWfrIB0=/0x0/filters:format(webp):quality(65)/com.br/data/229/485775/0.jpg?t=1796159120"
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Lojas Quero-Quero",
+   "url": "https://www.portafolhetos.com.br/lojas-quero-quero/lojas-quero-quero-ofertas-atuais-de-terca-feira-01-12-2026-485508/",
+   "http": 200,
+   "bytes_baixados": 419778,
+   "sha256": "db0bf9f7158d0cca3af473b9b3efffef836076ba439f944d27f052e33261ab34",
+   "titulo_pagina": "Lojas Quero-Quero - Folheto NATAL de 01/12/2026",
+   "capa_url": "https://na.leafletscdn.com/thumbor/GXhtGTdpGMG1xoxXjlHMpp6K8v0=/0x0/filters:format(webp):quality(65)/com.br/data/157/485508/0.jpg?t=1796053444"
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Lojas Colombo",
+   "url": "https://www.colombo.com.br/hotsites/geral?orderBy=MAIOR_DESCONTO&pagina=4",
+   "http": 200,
+   "bytes_baixados": 893091,
+   "sha256": "fdef6f4032b5e3a427fdb1d621e461765ed349673a3ccc21330b482ee0e9616a",
+   "titulo_pagina": "Ofertas e Promoções | Lojas Colombo",
+   "capa_url": ""
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Magazine Luiza",
+   "url": "https://www.facebook.com/reel/2605712276608776/",
+   "http": 200,
+   "bytes_baixados": 497118,
+   "sha256": "7329796274184918184f601aa06317831761c369e86ace8dc3c6d4f4a8b3573b",
+   "titulo_pagina": "Facebook",
+   "capa_url": "https://scontent-ord5-1.xx.fbcdn.net/v/t15.5256-10/896799170_2605712309942106_7492340893791911869_n.jpg?_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=596eb7&amp;_nc_ohc=29gAgtZf01sQ7kNvwFfqUTY&amp;_nc_oc=Adoxhj1lpbyhqsvAnZNBL7H8SQzSz7npZaCVM42l8HBvtmm31UXHJlPQCt3qD5SuTeA&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-1.xx&amp;_nc_gid=H1tCvbDBpXHApeYa-r1nmA&amp;_nc_ss=7b30f&amp;oh=00_AQaBpWqP9m6HVuTKACoILpBakbKt1WT3bK7M0KLVh_F5Ow&amp;oe=6B3950E7"
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Lojas Renner",
+   "url": "https://www.lojasrenner.com.br/",
+   "http": 200,
+   "bytes_baixados": 188211,
+   "sha256": "ae46631358880e9268338334607f9dd2151c8d449c0708992521386e72ade9e1",
+   "titulo_pagina": "Moda Feminina, Masculina, Infantil e Perfumes | Renner",
+   "capa_url": ""
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Tumelero",
+   "url": "https://www.instagram.com/reel/Dg-FmZKMJrs/",
+   "http": 200,
+   "bytes_baixados": 608100,
+   "sha256": "64837d1a8ea10a41a9b53cd8c3c30ae4b20ea0423c5e8fd09538377207832296",
+   "titulo_pagina": "Instagram",
+   "capa_url": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958141645_18650228047025432_3817581841758714934_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=KAVv5YmITwsQ7kNvwEVE3pU&amp;_nc_oc=AdoWylmpT79-c_cYMAwoabMfX3jfUOxZ4NOK_zQ5T_UVl8hXZlzQve6J8CJ46kkmTOg&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-2.cdninstagram.com&amp;_nc_gid=k_jyQcNZ5I-wxGWFONQmkA&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQb9vM8h6-i1xFRCQIAGQifjFejpcXjlNocHNT14DgdvdQ&amp;oe=6B3957F9"
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Farmácias São João",
+   "url": "https://www.instagram.com/p/DhD8VijmKls/",
+   "http": 200,
+   "bytes_baixados": 607001,
+   "sha256": "0af8bda84a079b4bbd0217b30740a596d3749762aaff3b141010d0736cca1311",
+   "titulo_pagina": "Instagram",
+   "capa_url": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/958367828_18511753060107372_7014233574543864844_n.jpg?stp=c216.0.648.648a_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&amp;_nc_ohc=Wy7mD82XD6cQ7kNvwGj4EoF&amp;_nc_oc=AdosteAs1EB-tg4h7OcvLOn1xk3wvV4DihEYR4Sxr4q7_SRQkZNvVlfov8Bwgcdw85o&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-2.cdninstagram.com&amp;_nc_gid=lS2oENa1VSGm8QUmtXuNIg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlAhUKLDwVChUCAAAA&amp;oh=00_AQaOPIqatEqNonGK0P7wLVdGV_C4QdCl64xvdPOqZMZdCg&amp;oe=6B3942A6"
+  },
+  {
+   "data": "2026-12-29",
+   "loja": "Agafarma São Miguel",
+   "url": "https://www.instagram.com/reel/DgAMfejEsrB/",
+   "http": 200,
+   "bytes_baixados": 606486,
+   "sha256": "4bcf408c5577367a09e91afdc5b34c27c7f8d633ce7c86905410371bc781c967",
+   "titulo_pagina": "Instagram",
+   "capa_url": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/918032885_18132506519485327_1216513595979478628_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ccb=7-5&amp;_nc_sid=18de74&amp;efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&amp;_nc_ohc=_lpXFPWP0SoQ7kNvwEdud7u&amp;_nc_oc=AdqrxZ4G_aJ1E7aaoNFdaekO9bUwGrP0CqgAIaXwT5V_rjR5YMmpacm2jqQn2I_bqXs&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-2.cdninstagram.com&amp;_nc_gid=IvefDkWz55xW_ykOLc0uVg&amp;_nc_ss=7b70f&amp;_nc_ct=FQQlBhUKLDwVChUEAAAA&amp;oh=00_AQaUi40ibopnDbhE5oJcjauaj0MxR5__dR0REdyfEhlveQ&amp;oe=6B3950BA"
   }
  ],
- "atualizado_em": "2026-12-28T21:48:17.245211+00:00",
+ "atualizado_em": "2026-12-29T09:56:39.030022+00:00",
  "nota": "Arquivo histórico real: cada registro é um encarte, promoção ou preço publicado naquela data, com fonte. Página baixada fica registrada por tamanho e sha256 (a página em si não é republicada). A evolução resume cada produto das lojas (coletas, menor/maior preço e variação) só com ponto datado; o preço 'de' do encarte não vira coleta antiga. Nada é estimado e nada antigo é apagado.",
  "evolucao": [
   {
