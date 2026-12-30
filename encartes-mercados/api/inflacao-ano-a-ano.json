@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T13:19:40.303423+00:00",
+ "atualizado_em": "2026-12-30T15:27:08.654903+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -3160,12 +3160,12 @@
    "marca": "não informado",
    "tamanho": "1kg",
    "unidade": "kg",
-   "local": "Monaco Atacado — São Borja, 606",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "categoria": "cesta",
    "tipo_preco": "normal",
    "anos": [
     {
-     "ano": 2027,
+     "ano": 2026,
      "preco_mediana": 7.99,
      "preco_minimo": 7.99,
      "preco_maximo": 7.99,
@@ -3183,12 +3183,12 @@
    "marca": "não informado",
    "tamanho": "1kg",
    "unidade": "kg",
-   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "local": "Monaco Atacado — São Borja, 606",
    "categoria": "cesta",
    "tipo_preco": "normal",
    "anos": [
     {
-     "ano": 2026,
+     "ano": 2027,
      "preco_mediana": 7.99,
      "preco_minimo": 7.99,
      "preco_maximo": 7.99,
