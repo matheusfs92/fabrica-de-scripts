@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T09:47:17.610799+00:00",
+ "atualizado_em": "2026-12-30T13:19:40.303423+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -21,9 +21,9 @@
  "aviso": null,
  "resumo_cesta_higiene": {
   "cesta": {
-   "pares_comparaveis": 0,
-   "variacao_media_pct": null,
-   "aviso": "ainda não há o mesmo produto em anos diferentes nesta categoria; nada é estimado"
+   "pares_comparaveis": 2,
+   "variacao_media_pct": 1.28,
+   "aviso": null
   },
   "higiene": {
    "pares_comparaveis": 2,
@@ -32,6 +32,72 @@
   }
  },
  "produtos": [
+  {
+   "produto": "Leite UHT Tirol 1L",
+   "produto_normalizado": "leite uht tirol 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.89,
+     "preco_minimo": 3.89,
+     "preco_maximo": 3.89,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    },
+    {
+     "ano": 2027,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": 0.1,
+     "variacao_pct": 2.57,
+     "ano_anterior": 2026
+    }
+   ],
+   "anos_comparaveis": 2
+  },
+  {
+   "produto": "Óleo de soja Coamo 900ml",
+   "produto_normalizado": "oleo de soja coamo 900ml",
+   "marca": "não informado",
+   "tamanho": "900ml",
+   "unidade": "L",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    },
+    {
+     "ano": 2027,
+     "preco_mediana": 6.99,
+     "preco_minimo": 6.99,
+     "preco_maximo": 6.99,
+     "coletas": 1,
+     "variacao_rs": 0.0,
+     "variacao_pct": 0.0,
+     "ano_anterior": 2026
+    }
+   ],
+   "anos_comparaveis": 2
+  },
   {
    "produto": "Esponja multiuso Bettanin (acima de 6 un.)",
    "produto_normalizado": "esponja multiuso bettanin",
@@ -458,7 +524,7 @@
      "preco_mediana": 3.59,
      "preco_minimo": 3.59,
      "preco_maximo": 3.59,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -481,6 +547,29 @@
      "preco_mediana": 3.49,
      "preco_minimo": 3.49,
      "preco_maximo": 3.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Açúcar refinado Da Barra 5kg",
+   "produto_normalizado": "acucar refinado da barra 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 15.99,
+     "preco_minimo": 15.99,
+     "preco_maximo": 15.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -674,6 +763,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Arroz Blue Ville 5kg (clube Maxireal)",
+   "produto_normalizado": "arroz blue ville 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 18.99,
+     "preco_minimo": 18.99,
+     "preco_maximo": 18.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Arroz Blue Ville branco ou parboilizado 5kg",
    "produto_normalizado": "arroz blue ville branco ou parboilizado 5kg",
    "marca": "não informado",
@@ -699,6 +811,29 @@
   {
    "produto": "Arroz Blue Ville branco ou parboilizado 5kg (Clube de Desconto)",
    "produto_normalizado": "arroz blue ville branco ou parboilizado 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 17.99,
+     "preco_minimo": 17.99,
+     "preco_maximo": 17.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz Blue Ville branco/parboilizado 5kg (clube Economix)",
+   "produto_normalizado": "arroz blue ville branco parboilizado 5kg",
    "marca": "não informado",
    "tamanho": "5kg",
    "unidade": "kg",
@@ -964,6 +1099,29 @@
      "preco_mediana": 21.69,
      "preco_minimo": 21.69,
      "preco_maximo": 21.69,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Arroz branco Tri Bom Gold tipo 1 5kg",
+   "produto_normalizado": "arroz branco tri bom gold tipo 1 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1240,7 +1398,7 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1283,10 +1441,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 2.29,
+     "preco_mediana": 2.64,
      "preco_minimo": 2.29,
-     "preco_maximo": 2.29,
-     "coletas": 1,
+     "preco_maximo": 2.99,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1333,6 +1491,29 @@
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
      "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Banana prata (kg)",
+   "produto_normalizado": "banana prata",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1456,6 +1637,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Batata inglesa rosa (kg, clube Rissul)",
+   "produto_normalizado": "batata inglesa rosa",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Batata rosa (kg)",
    "produto_normalizado": "batata rosa",
    "marca": "não informado",
@@ -1516,6 +1720,29 @@
      "preco_mediana": 4.99,
      "preco_minimo": 4.99,
      "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Bolinha bovina inteira (kg)",
+   "produto_normalizado": "bolinha bovina inteira",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Supermercado Vasconcelos — Campina",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 49.99,
+     "preco_minimo": 49.99,
+     "preco_maximo": 49.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -1677,7 +1904,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -1801,6 +2028,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Café a vácuo Melitta 500g (clube Maxireal)",
+   "produto_normalizado": "cafe a vacuo melitta 500g",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 23.99,
+     "preco_minimo": 23.99,
+     "preco_maximo": 23.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Café Iguaçu tradicional 500g",
    "produto_normalizado": "cafe iguacu tradicional 500g",
    "marca": "não informado",
@@ -1815,6 +2065,29 @@
      "preco_mediana": 17.99,
      "preco_minimo": 17.99,
      "preco_maximo": 17.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Café Melitta 500g extra forte/tradicional",
+   "produto_normalizado": "cafe melitta 500g extra forte tradicional",
+   "marca": "não informado",
+   "tamanho": "500g",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 21.99,
+     "preco_minimo": 21.99,
+     "preco_maximo": 21.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2307,6 +2580,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Costela janela inteira congelada Agra 6UP (kg)",
+   "produto_normalizado": "costela janela inteira congelada agra 6up",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Mercado Vandeco — Scharlau",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 34.99,
+     "preco_minimo": 34.99,
+     "preco_maximo": 34.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Costela minga bovina resfriada (kg)",
    "produto_normalizado": "costela minga bovina resfriada",
    "marca": "não informado",
@@ -2640,9 +2936,32 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 2.69,
-     "preco_minimo": 2.69,
+     "preco_mediana": 2.34,
+     "preco_minimo": 1.99,
      "preco_maximo": 2.69,
+     "coletas": 2,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Farinha de trigo Farina 5kg",
+   "produto_normalizado": "farinha de trigo farina 5kg",
+   "marca": "não informado",
+   "tamanho": "5kg",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 13.99,
+     "preco_minimo": 13.99,
+     "preco_maximo": 13.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -2847,6 +3166,29 @@
    "anos": [
     {
      "ano": 2027,
+     "preco_mediana": 7.99,
+     "preco_minimo": 7.99,
+     "preco_maximo": 7.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Feijão preto Fritz & Frida 1kg",
+   "produto_normalizado": "feijao preto fritz frida 1kg",
+   "marca": "não informado",
+   "tamanho": "1kg",
+   "unidade": "kg",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
      "preco_mediana": 7.99,
      "preco_minimo": 7.99,
      "preco_maximo": 7.99,
@@ -3181,6 +3523,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Laranja suco (kg)",
+   "produto_normalizado": "laranja suco",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.59,
+     "preco_minimo": 2.59,
+     "preco_maximo": 2.59,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Laranja suco (kg, clube Economix)",
+   "produto_normalizado": "laranja suco",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Leite condensado integral Moça Nestlé lata 395g",
    "produto_normalizado": "leite condensado integral moca nestle lata 395g",
    "marca": "não informado",
@@ -3218,6 +3606,29 @@
      "preco_mediana": 4.88,
      "preco_minimo": 4.88,
      "preco_maximo": 4.88,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Leite Dália 1L (clube Economix)",
+   "produto_normalizado": "leite dalia 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.09,
+     "preco_minimo": 4.09,
+     "preco_maximo": 4.09,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -3411,29 +3822,6 @@
    "anos_comparaveis": 1
   },
   {
-   "produto": "Leite UHT Tirol 1L",
-   "produto_normalizado": "leite uht tirol 1l",
-   "marca": "não informado",
-   "tamanho": "1l",
-   "unidade": "l",
-   "local": "Monaco Atacado — São Borja, 606",
-   "categoria": "cesta",
-   "tipo_preco": "normal",
-   "anos": [
-    {
-     "ano": 2027,
-     "preco_mediana": 3.99,
-     "preco_minimo": 3.99,
-     "preco_maximo": 3.99,
-     "coletas": 1,
-     "variacao_rs": null,
-     "variacao_pct": null,
-     "ano_anterior": null
-    }
-   ],
-   "anos_comparaveis": 1
-  },
-  {
    "produto": "Lentilha Blue Ville 400g",
    "produto_normalizado": "lentilha blue ville 400g",
    "marca": "não informado",
@@ -3471,7 +3859,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 4,
+     "coletas": 5,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3537,10 +3925,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 4.24,
+     "preco_mediana": 3.89,
      "preco_minimo": 3.89,
      "preco_maximo": 4.58,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -3563,6 +3951,29 @@
      "preco_mediana": 3.49,
      "preco_minimo": 3.49,
      "preco_maximo": 3.49,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lentilha CBS tipo 2 400g (clube Economix)",
+   "produto_normalizado": "lentilha cbs tipo 2 400g",
+   "marca": "não informado",
+   "tamanho": "400g",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 3.99,
+     "preco_minimo": 3.99,
+     "preco_maximo": 3.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -3655,7 +4066,7 @@
      "preco_mediana": 3.99,
      "preco_minimo": 3.99,
      "preco_maximo": 3.99,
-     "coletas": 2,
+     "coletas": 3,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4503,10 +4914,10 @@
    "anos": [
     {
      "ano": 2026,
-     "preco_mediana": 2.29,
+     "preco_mediana": 2.44,
      "preco_minimo": 2.29,
-     "preco_maximo": 2.29,
-     "coletas": 1,
+     "preco_maximo": 2.59,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -4952,17 +5363,17 @@
    "anos_comparaveis": 1
   },
   {
-   "produto": "Óleo de soja Coamo 900ml",
-   "produto_normalizado": "oleo de soja coamo 900ml",
+   "produto": "Óleo de soja Soya 900ml (clube Economix)",
+   "produto_normalizado": "oleo de soja soya 900ml",
    "marca": "não informado",
    "tamanho": "900ml",
    "unidade": "L",
-   "local": "Monaco Atacado — São Borja, 606",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
    "categoria": "cesta",
-   "tipo_preco": "normal",
+   "tipo_preco": "clube",
    "anos": [
     {
-     "ano": 2027,
+     "ano": 2026,
      "preco_mediana": 6.99,
      "preco_minimo": 6.99,
      "preco_maximo": 6.99,
@@ -5013,6 +5424,29 @@
      "preco_minimo": 8.99,
      "preco_maximo": 8.99,
      "coletas": 3,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Ovos brancos bandeja 20 un (clube Economix)",
+   "produto_normalizado": "ovos brancos bandeja 20 un",
+   "marca": "não informado",
+   "tamanho": "20un",
+   "unidade": "un",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
+     "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5173,6 +5607,29 @@
      "preco_mediana": 10.9,
      "preco_minimo": 10.9,
      "preco_maximo": 10.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Paleta suína com pele resfriada (kg, clube Economix)",
+   "produto_normalizado": "paleta suina com pele resfriada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -5527,6 +5984,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Pepino salada (kg, clube Economix)",
+   "produto_normalizado": "pepino salada",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 2.99,
+     "preco_minimo": 2.99,
+     "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Pernil suíno (kg)",
    "produto_normalizado": "pernil suino",
    "marca": "não informado",
@@ -5633,7 +6113,7 @@
      "preco_mediana": 11.9,
      "preco_minimo": 11.9,
      "preco_maximo": 11.9,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -5656,6 +6136,29 @@
      "preco_mediana": 11.9,
      "preco_minimo": 11.9,
      "preco_maximo": 11.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Pernil suíno com pele resfriado (kg, clube Economix)",
+   "produto_normalizado": "pernil suino com pele resfriado",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "cesta",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.99,
+     "preco_minimo": 9.99,
+     "preco_maximo": 9.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -5702,7 +6205,7 @@
      "preco_mediana": 9.99,
      "preco_minimo": 9.99,
      "preco_maximo": 9.99,
-     "coletas": 3,
+     "coletas": 4,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -6001,6 +6504,29 @@
      "preco_mediana": 2.99,
      "preco_minimo": 2.99,
      "preco_maximo": 2.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Repolho verde inteiro (kg)",
+   "produto_normalizado": "repolho verde inteiro",
+   "marca": "não informado",
+   "tamanho": "não informado",
+   "unidade": "não informado",
+   "local": "Rissul",
+   "categoria": "cesta",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -6631,6 +7157,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Água sanitária Brilha Sul 5L (clube Maxireal)",
+   "produto_normalizado": "agua sanitaria brilha sul 5l",
+   "marca": "não informado",
+   "tamanho": "5l",
+   "unidade": "l",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Água sanitária Girando Sol 2L",
+   "produto_normalizado": "agua sanitaria girando sol 2l",
+   "marca": "não informado",
+   "tamanho": "2l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 4.99,
+     "preco_minimo": 4.99,
+     "preco_maximo": 4.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Água sanitária Qboa 2L",
    "produto_normalizado": "agua sanitaria qboa 2l",
    "marca": "não informado",
@@ -6829,6 +7401,29 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Amaciante concentrado Downy 1L",
+   "produto_normalizado": "amaciante concentrado downy 1l",
+   "marca": "não informado",
+   "tamanho": "1l",
+   "unidade": "l",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 14.99,
+     "preco_minimo": 14.99,
+     "preco_maximo": 14.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
@@ -7137,6 +7732,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Detergente para louça Limpol 500ml",
+   "produto_normalizado": "detergente para louca limpol 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Detergente Ypê 500ml (clube Economix)",
+   "produto_normalizado": "detergente ype 500ml",
+   "marca": "não informado",
+   "tamanho": "500ml",
+   "unidade": "L",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 1.99,
+     "preco_minimo": 1.99,
+     "preco_maximo": 1.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Detergente Ypê líquido 500ml",
    "produto_normalizado": "detergente ype liquido 500ml",
    "marca": "não informado",
@@ -7390,6 +8031,52 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Lava roupas em pó Brilhante 700g (clube Economix)",
+   "produto_normalizado": "lava roupas em po brilhante 700g",
+   "marca": "não informado",
+   "tamanho": "700g",
+   "unidade": "kg",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Lava roupas em pó Gota Limpa 4kg",
+   "produto_normalizado": "lava roupas em po gota limpa 4kg",
+   "marca": "não informado",
+   "tamanho": "4kg",
+   "unidade": "kg",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Lava-roupas em pó Omo 1,4kg",
    "produto_normalizado": "lava roupas em po omo 1 4kg",
    "marca": "não informado",
@@ -7473,7 +8160,7 @@
      "preco_mediana": 19.99,
      "preco_minimo": 19.99,
      "preco_maximo": 19.99,
-     "coletas": 1,
+     "coletas": 2,
      "variacao_rs": null,
      "variacao_pct": null,
      "ano_anterior": null
@@ -7804,6 +8491,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Papel higiênico Duetto folha dupla 12 rolos x 30m",
+   "produto_normalizado": "papel higienico duetto folha dupla 12 rolos x 30m",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "local": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 16.99,
+     "preco_minimo": 16.99,
+     "preco_maximo": 16.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Papel higiênico Duetto folha dupla 12x20m",
    "produto_normalizado": "papel higienico duetto folha dupla 12x20m",
    "marca": "não informado",
@@ -7965,6 +8675,29 @@
    "anos_comparaveis": 1
   },
   {
+   "produto": "Papel higiênico Mili Max folha dupla 4 rolos x 15m",
+   "produto_normalizado": "papel higienico mili max folha dupla 4 rolos x 15m",
+   "marca": "não informado",
+   "tamanho": "4 rolos",
+   "unidade": "rolo",
+   "local": "Rissul",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 9.9,
+     "preco_minimo": 9.9,
+     "preco_maximo": 9.9,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
    "produto": "Papel higiênico Mimmo folha dupla 30m 12 rolos",
    "produto_normalizado": "papel higienico mimmo folha dupla 30m 12 rolos",
    "marca": "não informado",
@@ -8071,6 +8804,52 @@
      "preco_mediana": 13.99,
      "preco_minimo": 13.99,
      "preco_maximo": 13.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Sirius Premier 32 rolos x 20m (clube Economix)",
+   "produto_normalizado": "papel higienico sirius premier 32 rolos x 20m",
+   "marca": "não informado",
+   "tamanho": "32 rolos",
+   "unidade": "rolo",
+   "local": "Grupo Economix — Super Economix + Eco Atacadista",
+   "categoria": "higiene",
+   "tipo_preco": "clube",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 19.99,
+     "preco_minimo": 19.99,
+     "preco_maximo": 19.99,
+     "coletas": 1,
+     "variacao_rs": null,
+     "variacao_pct": null,
+     "ano_anterior": null
+    }
+   ],
+   "anos_comparaveis": 1
+  },
+  {
+   "produto": "Papel higiênico Stylus folha dupla 12 rolos x 20m",
+   "produto_normalizado": "papel higienico stylus folha dupla 12 rolos x 20m",
+   "marca": "não informado",
+   "tamanho": "12 rolos",
+   "unidade": "rolo",
+   "local": "Monaco Atacado — São Borja, 606",
+   "categoria": "higiene",
+   "tipo_preco": "normal",
+   "anos": [
+    {
+     "ano": 2026,
+     "preco_mediana": 8.99,
+     "preco_minimo": 8.99,
+     "preco_maximo": 8.99,
      "coletas": 1,
      "variacao_rs": null,
      "variacao_pct": null,
