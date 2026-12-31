@@ -455,6 +455,20 @@
    "mercado": "Maxireal Atacados — Portão/Sapiranga/Estância Velha",
    "titulo": "Ofertas da Semana 24–26/11/2026",
    "url": "https://www.instagram.com/p/DgIIumKhq7h/"
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 1)",
+   "inicio": "31/12/2026",
+   "fim": "03/01/2027",
+   "url": "https://www.instagram.com/p/DhmLLXRtvQy/"
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 2)",
+   "inicio": "31/12/2026",
+   "fim": "03/01/2027",
+   "url": "https://www.instagram.com/p/DhmLM3jNJfG/"
   }
  ],
  "nota": "Encartes de Instagram para COPIAR para dentro deste site (não só link externo). O coletor lê a página pública de incorporação do post, baixa cada página do carrossel para arquivos/, confere a assinatura do arquivo e grava sha256 em arquivos.json. Post novo: adicionar um item aqui (mercado, titulo, inicio, fim, url). Encarte vencido fica guardado como referência, nunca apagado."

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-31T09:48:22.500759+00:00",
+ "atualizado_em": "2026-12-31T13:15:36.509530+00:00",
  "cidade": "São Leopoldo/RS",
  "regras": [
   "Preço com validade passada é referência histórica, NÃO oferta atual: confira o campo validade/vigente antes de afirmar que algo está em oferta.",
@@ -11,9 +11,9 @@
   "inflacao-ano-a-ano.json compara o mesmo produto+tamanho+local entre anos (mediana das coletas); é índice dos encartes acompanhados, NÃO inflação oficial.",
   "Produto com preservado=true: a fonte bloqueou/falhou na última coleta e o preço é o último dado bom, conferido em ultima_conferencia — NÃO é conferência de hoje. estado_validade=vencida é só referência histórica."
  ],
- "total_encartes": 94,
- "total_copias_salvas": 108,
- "total_arquivos_salvos": 475,
+ "total_encartes": 96,
+ "total_copias_salvas": 110,
+ "total_arquivos_salvos": 477,
  "encartes": [
   {
    "tipo": "mercado",
@@ -949,6 +949,28 @@
    "link_fonte": "https://www.instagram.com/p/DhiBLS1AOXO/",
    "capa_fonte": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-terca-e-quarta-das-dhibls1aoxo/capa-b9ed16ae.jpg",
    "fonte": "https://www.instagram.com/p/DhiBLS1AOXO/"
+  },
+  {
+   "tipo": "mercado",
+   "local": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 1)",
+   "inicio": "31/12/2026",
+   "fim": "03/01/2027",
+   "vigente": true,
+   "link_fonte": "https://www.instagram.com/p/DhmLLXRtvQy/",
+   "capa_fonte": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmllxrtvqy/capa-a345215e.jpg",
+   "fonte": "https://www.instagram.com/p/DhmLLXRtvQy/"
+  },
+  {
+   "tipo": "mercado",
+   "local": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 2)",
+   "inicio": "31/12/2026",
+   "fim": "03/01/2027",
+   "vigente": true,
+   "link_fonte": "https://www.instagram.com/p/DhmLM3jNJfG/",
+   "capa_fonte": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmlm3jnjfg/capa-21d87f94.jpg",
+   "fonte": "https://www.instagram.com/p/DhmLM3jNJfG/"
   },
   {
    "tipo": "loja",
@@ -2146,6 +2168,62 @@
    "validade_inicio": "2026-12-30",
    "validade_fim": "2026-12-31",
    "coletado_em": "2026-12-30T13:15:51.888673+00:00",
+   "preservacao_permanente": true
+  },
+  {
+   "id": "mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmllxrtvqy",
+   "tipo": "mercado",
+   "local": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 1)",
+   "validade": "31/12/2026 a 03/01/2027",
+   "vigente": true,
+   "fonte": "https://www.instagram.com/p/DhmLLXRtvQy/",
+   "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": null,
+   "capturado_em": null,
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmllxrtvqy/capa-a345215e.jpg",
+     "tipo": "jpg",
+     "bytes": 274692,
+     "sha256": "a345215e2f5552844198e24f1635a934a363fcb8e3f242d86e3dd69a969ca999"
+    }
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": null,
+   "validade_inicio": null,
+   "validade_fim": null,
+   "coletado_em": null,
+   "preservacao_permanente": true
+  },
+  {
+   "id": "mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmlm3jnjfg",
+   "tipo": "mercado",
+   "local": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 2)",
+   "validade": "31/12/2026 a 03/01/2027",
+   "vigente": true,
+   "fonte": "https://www.instagram.com/p/DhmLM3jNJfG/",
+   "status": "salvo neste site",
+   "tipo_copia": "encarte",
+   "rotulo_copia": null,
+   "capturado_em": null,
+   "arquivos_salvos": [
+    {
+     "url": "https://matheusfs92.github.io/fabrica-de-scripts/encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmlm3jnjfg/capa-21d87f94.jpg",
+     "tipo": "jpg",
+     "bytes": 248624,
+     "sha256": "21d87f9486a3890f9f70b4294992d921d4b4939bcaae951f240b4972d079f103"
+    }
+   ],
+   "arquivos_historicos_salvos": [],
+   "ids_historicos": [],
+   "cidade": null,
+   "validade_inicio": null,
+   "validade_fim": null,
+   "coletado_em": null,
    "preservacao_permanente": true
   },
   {

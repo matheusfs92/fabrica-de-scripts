@@ -1593,6 +1593,38 @@
    "capa_local": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-terca-e-quarta-das-dhibls1aoxo/capa-b9ed16ae.jpg",
    "capa_miniatura": "encartes-mercados/arquivos/monaco-atacado-sao-borja-606-terca-e-quarta-das-dhibls1aoxo/mini-capa-b9ed16ae.jpg",
    "registro_local": true
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 1)",
+   "inicio": "31/12/2026",
+   "fim": "03/01/2027",
+   "vigente": true,
+   "link": "https://www.instagram.com/p/DhmLLXRtvQy/",
+   "capa": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmllxrtvqy/capa-a345215e.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DhmLLXRtvQy/",
+   "id": "mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmllxrtvqy",
+   "paginas_guardadas": 1,
+   "capa_local": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmllxrtvqy/capa-a345215e.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmllxrtvqy/mini-capa-a345215e.jpg",
+   "registro_local": true
+  },
+  {
+   "mercado": "Mercado Vandeco — Scharlau",
+   "titulo": "Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 2)",
+   "inicio": "31/12/2026",
+   "fim": "03/01/2027",
+   "vigente": true,
+   "link": "https://www.instagram.com/p/DhmLM3jNJfG/",
+   "capa": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmlm3jnjfg/capa-21d87f94.jpg",
+   "paginas": [],
+   "fonte": "https://www.instagram.com/p/DhmLM3jNJfG/",
+   "id": "mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmlm3jnjfg",
+   "paginas_guardadas": 1,
+   "capa_local": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmlm3jnjfg/capa-21d87f94.jpg",
+   "capa_miniatura": "encartes-mercados/arquivos/mercado-vandeco-scharlau-oferta-quinta-a-domingo-dhmlm3jnjfg/mini-capa-21d87f94.jpg",
+   "registro_local": true
   }
  ],
  "produtos": [
@@ -2015,6 +2047,8 @@
   "Diehl Atacadista — Santos Dumont: encarte 'Terça e Quarta do Hortifruti 01–02/12/2026' copiado para dentro do site (1 página(s)), não só link externo.",
   "Monaco Atacado — São Borja, 606: encarte 'Carrinho Cheio Natal Monaco 18–20/12/2026' copiado para dentro do site (1 página(s)), não só link externo.",
   "Supermercado Vasconcelos — Campina: encarte 'Super Oferta carne moída 14/12/2026' copiado para dentro do site (1 página(s)), não só link externo.",
-  "Supermercado Vasconcelos — Campina: encarte 'Ofertas do Hortifruti 02/12/2026' copiado para dentro do site (1 página(s)), não só link externo."
+  "Supermercado Vasconcelos — Campina: encarte 'Ofertas do Hortifruti 02/12/2026' copiado para dentro do site (1 página(s)), não só link externo.",
+  "Mercado Vandeco — Scharlau: encarte 'Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 1)' copiado manualmente para dentro do site (1 página(s) guardadas).",
+  "Mercado Vandeco — Scharlau: encarte 'Oferta quinta a domingo 31/12/2026 a 03/01/2027 (parte 2)' copiado manualmente para dentro do site (1 página(s) guardadas)."
  ]
 }
