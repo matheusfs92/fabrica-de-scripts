@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-31T19:14:32.060924+00:00",
+ "atualizado_em": "2027-01-01T10:06:43.024440+00:00",
  "cidade": "São Leopoldo/RS",
  "moeda": "BRL",
  "regras": [
@@ -2045,7 +2045,7 @@
    "preservado": true,
    "fonte_bloqueada": true,
    "ultima_conferencia": "29/12/2026",
-   "estado_validade": "vencida",
+   "estado_validade": "vigente",
    "origem": "preservado: fonte bloqueada, último dado bom",
    "produto_normalizado": "dueto petitosa ervilha milho",
    "marca": "não informado",
@@ -6110,7 +6110,7 @@
    "preservado": true,
    "fonte_bloqueada": true,
    "ultima_conferencia": "29/12/2026",
-   "estado_validade": "vencida",
+   "estado_validade": "vigente",
    "origem": "preservado: fonte bloqueada, último dado bom",
    "produto_normalizado": "doce leite parmalat uru",
    "marca": "não informado",
